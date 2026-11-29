@@ -11,7 +11,7 @@
 
 - [x] T003 Add and observe a failing pre-stat protected-artifact access regression in scripts/tests/test_check_boundary.sh.
 - [x] T004 Filter protected historical artifact components before filesystem access in scripts/check-boundary.sh; retain source violation controls and verify green.
-- [ ] T005 Run full canonical baseline scripts/gates.sh under the fresh allocation, retaining all failed receipts and fixing material blockers.
+- [x] T005 Run full canonical baseline scripts/gates.sh under the fresh allocation, retaining all failed receipts and fixing material blockers.
 
 ## US1
 
@@ -74,3 +74,9 @@ First reviewable increment: safe canonical baseline plus honest delivery errors.
 ## Execution log — checkpoint001
 
 T001–T004 complete. T005: actual canonical attempt stopped on WallLimit after921 passes; unchanged full gate still required. T006: source inventory draft retained, incomplete diagnostics/field/test/proof links remain. T017/T018: CLI delivery/diagnostic portion passed four process controls; committed session delivery/retry controls remain. All other requirements retain their open state. See checkpoint-001.md and retained per-run receipts.
+
+T005 follow-up: canonical002 retained at WallLimit after922 passes; QA003 proceeds warm under the unchanged opt1 profile and limits. No checkbox is promoted by these partial runs.
+
+T005 completed: canonical004 terminal gates: OK, exit0, closed descendants;1883 Rust tests plus canonical script suites passed. Warm opt1 condition and previous failed attempts retained; native source/control subject rehashed after closure. Production requirements remain open.
+
+Session protocol increment001: internal borrowed Session, explicit origin/head/program establishment, private pending freeze, actual Store commit/idempotency retry and committed-undelivered writer path implemented. Seven behavior tests and scoped Clippy pass. T019/T020/T026–T028 remain open for late-writer, migration/evidence, trusted-v2 and full observation/source-proof coverage; T021 public facade still unbuilt. See evidence/session-protocol-001.json.

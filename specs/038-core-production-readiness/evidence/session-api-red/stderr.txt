@@ -1,0 +1,35 @@
+error[E0432]: unresolved import `behavior_store::store::session`
+ --> crates/behavior-store/tests/session_protocol.rs:9:28
+  |
+9 | use behavior_store::store::session::{Establishment, Session, SessionStatus};
+  |                            ^^^^^^^ could not find `session` in `store`
+
+error[E0603]: function import `genesis_for` is private
+   --> crates/behavior-store/tests/session_protocol.rs:90:32
+    |
+ 90 |     Store::create(b,&m,common::genesis_for(&m,EvidencePolicy::none(),common::accounts_seed())).unwrap()
+    |                                ^^^^^^^^^^^ private function import
+    |
+note: the function import `genesis_for` is defined here...
+   --> crates/behavior-store/tests/common.rs:36:5
+    |
+ 36 | use behavior_store::store::genesis_for;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+note: ...and refers to the function `genesis_for` which is defined here
+   --> crates/behavior-store/src/store.rs:720:1
+    |
+720 | / pub fn genesis_for(
+721 | |     module: &Module,
+722 | |     evidence_policy: crate::documents::EvidencePolicy,
+723 | |     seed: Vec<crate::documents::SeedEntity>,
+724 | | ) -> Genesis {
+    | |____________^ you could import this directly
+help: import `genesis_for` directly
+    |
+ 90 -     Store::create(b,&m,common::genesis_for(&m,EvidencePolicy::none(),common::accounts_seed())).unwrap()
+ 90 +     Store::create(b,&m,behavior_store::store::genesis_for(&m,EvidencePolicy::none(),common::accounts_seed())).unwrap()
+    |
+
+Some errors have detailed explanations: E0432, E0603.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `behavior-store` (test "session_protocol") due to 2 previous errors

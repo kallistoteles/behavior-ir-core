@@ -27,13 +27,15 @@ def main():
  runner.control_paths=(F,R/'scripts/check-boundary.sh',R/'scripts/tests/test_check_boundary.sh',R/'crates/behavior-cli/src/lib.rs',R/'crates/behavior-cli/tests/cli_delivery.rs')
  # Bind the actual allowed production source tree and changed/untracked CLI test.
  # These explicit index paths exclude all historical experimental artifacts.
- paths=subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','ls-files','-z','--','crates','scripts','consumer','tests','schema','.github','Cargo.toml','Cargo.lock'],cwd=R).decode().split('\0')
+ paths=subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','ls-files','-z','--','crates','scripts','consumer','tests','schema','.github','api','.cargo','ARCHITECTURE.md','README.md','rustfmt.toml','.rustfmt.toml','rust-toolchain.toml','Cargo.toml','Cargo.lock'],cwd=R).decode().split('\0')
  paths=[x for x in paths if x]+['crates/behavior-cli/tests/cli_delivery.rs']
+ for rel in ['crates/behavior-store/src/store/session.rs','crates/behavior-store/tests/session_protocol.rs']:
+  if guarded(R/rel).exists():paths.append(rel)
  refs=[]
  for rel in sorted(set(paths)):
   b=read(R/rel);refs.append({'path':rel,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v1','files':refs,'argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v1','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'profile_sha256':SHA,'files':refs,'argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}

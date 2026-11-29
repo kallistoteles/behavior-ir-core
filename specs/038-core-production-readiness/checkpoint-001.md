@@ -15,3 +15,5 @@ Storage: the closed opt0 Cargo target was qualified by ownership, absent active 
 The coverage.json inventory is a draft (39 enums/226 variants plus numeric, lifecycle and eight-observation obligations), with source hashes and open proof/test links. It is not complete language assurance.
 
 A product-contract clarification is pending: full formal source coverage for the entire language versus production hardening with explicitly bounded formal guarantees. The conservative specification remains unchanged meanwhile; common quality and concrete bug fixes proceed in either case. No trust/finality/identity contract is activated or reduced.
+
+Follow-up canonical002 also reached1800s after the cold opt1 rebuild and922 passing tests (12 preexisting ignored). No failed test result was reported before termination; it is not a complete pass. All owned descendants closed. QA003 uses the retained warm artifacts, identical native source/tests/configuration/caps, and additionally binds API/root gate inputs, Git base and controller identity in its subject manifest. Repeated raw supervisor copies in this evidence are unchanged validation tooling, not newly added product runtime.

@@ -70,3 +70,7 @@ No constitutional waiver. Full-language source correspondence is a real large ob
 ## QA follow-up002 (prospective)
 
 The opt0 cold canonical attempt reached its1800s wall cap after921 passing tests, during the1000-event lifecycle replay. Its closed failed receipt remains. QA002 uses declared dev/test opt-level1, explicit debug assertions and overflow checks, the same tests and unchanged wall/cache/RSS/free-floor caps. It binds the actual source inventory and fixes the required command-demo binary path/build prerequisite. This is a QA execution condition, not a product latency measurement.
+
+## Session increment order
+
+After baseline gates, implement the small borrowed protocol and establishment tests (T019/T020/T026–T028 portions) before broad generic evaluator replacement. This follows the published G2/G3 composition order and preserves the whole-product completion scope. Ordinary checked-replay status is explicit; no source-certified prefix or full LegacySync completion is inferred from this increment. See contracts/session.md.

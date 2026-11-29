@@ -20,3 +20,11 @@ Store resulting_state_commit_faults, creation_recovery, history_integrity, comma
 ## Alternatives
 
 Replacing everything at once discards tested behavior and compounds proof work. A finish-only opt-in route leaves most product requirements unbuilt. Selecting CompactNext or trusted checkpoints would alter the user's contract. Selected approach: incrementally close actual production seams, preserving the existing contract and an honest open readiness matrix throughout.
+
+## Session source research follow-up
+
+The actual public export_seed_at checks exact history, schema, complete Behavior validity, canonical values/lifetimes and recomputed StateId, retaining private checked facts. Genesis does not bind a Behavior program, so establishment checks an independently selected origin program even for an empty prefix. Historical reproduction binds actual module identity, not only caller-supplied map keys.
+
+Legacy action replay does not itself perform complete structural evidence policy checks. Legacy migration records deliberately omit complete legacy Evidence, retaining authorization hash and optional verification summary; adding evidence would reject/change their format. The stronger Session audit therefore uses actual legacy checkers plus optional externally retained packages keyed by exact event hash, explicitly reporting unavailable required support. V1 stays structural and v2 stays authenticated; ordinary replay behavior and old identities are unchanged.
+
+Source seams: store.rs export_seed_at/validated_versions, check_evidence, migration_evidence; replay.rs replay_behavior_with/validate_archived_event; documents.rs CommitBundle::with_trusted_evidence and legacy MigrationBundle hashing restrictions.
