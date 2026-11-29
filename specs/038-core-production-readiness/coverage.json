@@ -1,0 +1,2002 @@
+{
+  "format": "core038.source-coverage-inventory.v1",
+  "accepted_module_formats": [
+    "0.4",
+    "0.5",
+    "0.6",
+    "0.7",
+    "0.8"
+  ],
+  "source_files": [
+    {
+      "path": "crates/behavior-core/src/wire.rs",
+      "bytes": 51134,
+      "sha256": "56c7b0ec3dfd01b65bb6e0c6ca802f5d74418bd2fb371fb318f3a71b40f5aed3"
+    },
+    {
+      "path": "crates/behavior-core/src/semantic/types.rs",
+      "bytes": 22395,
+      "sha256": "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd"
+    },
+    {
+      "path": "crates/behavior-core/src/semantic/expr.rs",
+      "bytes": 7329,
+      "sha256": "e84d6b965c20e49330ad6ef719ee86a85143901b338a6079b4387bcce1311da7"
+    },
+    {
+      "path": "crates/behavior-core/src/semantic/value.rs",
+      "bytes": 4202,
+      "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+    },
+    {
+      "path": "crates/behavior-core/src/semantic/module.rs",
+      "bytes": 18054,
+      "sha256": "1676dc56729e062c123f56d43e406fe557ee2b30575d0ff55917464bd74b53e5"
+    },
+    {
+      "path": "crates/behavior-core/src/exact.rs",
+      "bytes": 9378,
+      "sha256": "881a9aeec5992cac298ec45a58f0a8d080074187f1be3eb40be04e5406e80fdd"
+    },
+    {
+      "path": "crates/behavior-core/src/decimal.rs",
+      "bytes": 5492,
+      "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+    },
+    {
+      "path": "crates/behavior-core/src/migration/mod.rs",
+      "bytes": 5768,
+      "sha256": "4a864638e4d8e0405f62911d1cfd7f70672bbccb59bb6b89159c412bee1a89ed"
+    },
+    {
+      "path": "crates/behavior-core/src/invocation.rs",
+      "bytes": 52211,
+      "sha256": "40c6d8166662d6ea55718970106c60c8a7b725294a911f4e158a349d0f7f5817"
+    },
+    {
+      "path": "crates/behavior-core/src/read.rs",
+      "bytes": 38338,
+      "sha256": "260e3b4afa6ff9f3d778eaae27a9d365b2d0fe8f5b359ecfbcf70b3361be15af"
+    },
+    {
+      "path": "crates/behavior-store/src/documents.rs",
+      "bytes": 38310,
+      "sha256": "17bb51237a4b9b2cf92ccc9e53efadda8e1cb6c4abcd77f91631880773925c69"
+    }
+  ],
+  "enums": [
+    {
+      "enum": "ModuleDecoderProfile",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 45,
+      "variants": [
+        {
+          "name": "Exact",
+          "line": 46,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Lifecycle",
+          "line": 47,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Queries",
+          "line": 48,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Reads",
+          "line": 49,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Commands",
+          "line": 50,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "WType",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 71,
+      "variants": [
+        {
+          "name": "Bool",
+          "line": 72,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Int",
+          "line": 73,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Decimal",
+          "line": 74,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "String",
+          "line": 75,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Option",
+          "line": 76,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Enum",
+          "line": 77,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Nominal",
+          "line": 78,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Exact",
+          "line": 80,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Id",
+          "line": 81,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Ref",
+          "line": 83,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Entity",
+          "line": 84,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Role",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 88,
+      "variants": [
+        {
+          "name": "State",
+          "line": 89,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Input",
+          "line": 90,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Context",
+          "line": 91,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "DerivedKind",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 95,
+      "variants": [
+        {
+          "name": "Derived",
+          "line": 96,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Rule",
+          "line": 97,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "WLifecycle",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 193,
+      "variants": [
+        {
+          "name": "Create",
+          "line": 194,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Remove",
+          "line": 200,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "WItem",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 245,
+      "variants": [
+        {
+          "name": "Field",
+          "line": 246,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Derived",
+          "line": 247,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "WReadBody",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 253,
+      "variants": [
+        {
+          "name": "Value",
+          "line": 254,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Project",
+          "line": 255,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "OpName",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 290,
+      "variants": [
+        {
+          "name": "Eq",
+          "line": 291,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Ne",
+          "line": 292,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Lt",
+          "line": 293,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Le",
+          "line": 294,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Gt",
+          "line": 295,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Ge",
+          "line": 296,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Add",
+          "line": 297,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Sub",
+          "line": 298,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Mul",
+          "line": 299,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Div",
+          "line": 300,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "And",
+          "line": 301,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Or",
+          "line": 302,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Not",
+          "line": 303,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "IsNone",
+          "line": 304,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "IsSome",
+          "line": 305,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Some",
+          "line": 306,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ToDecimal",
+          "line": 307,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Unwrap",
+          "line": 308,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ValueOr",
+          "line": 309,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Exists",
+          "line": 311,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Referenced",
+          "line": 313,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Count",
+          "line": 315,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Union",
+          "line": 317,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Intersection",
+          "line": 318,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Difference",
+          "line": 319,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "LambdaOp",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 324,
+      "variants": [
+        {
+          "name": "Where",
+          "line": 325,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Any",
+          "line": 326,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "All",
+          "line": 327,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Sum",
+          "line": 328,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Min",
+          "line": 329,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Max",
+          "line": 330,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Unique",
+          "line": 331,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "WExprKind",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 362,
+      "variants": [
+        {
+          "name": "Lit",
+          "line": 363,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Field",
+          "line": 367,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Param",
+          "line": 371,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Derived",
+          "line": 372,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Op",
+          "line": 376,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "In",
+          "line": 380,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Wrap",
+          "line": 384,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Rescale",
+          "line": 389,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Select",
+          "line": 395,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Lambda",
+          "line": 400,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "StrictUnwrap",
+          "line": 407,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EnumMap",
+          "line": 409,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "DecodeError",
+      "source": "crates/behavior-core/src/wire.rs",
+      "line": 439,
+      "variants": [
+        {
+          "name": "Structure",
+          "line": 440,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "UnsupportedVersion",
+          "line": 444,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "NeedsLifecycleVersion",
+          "line": 446,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "NeedsQueryVersion",
+          "line": 448,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "NeedsReadVersion",
+          "line": 450,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "SemanticProfile",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 16,
+      "variants": [
+        {
+          "name": "Legacy",
+          "line": 18,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "CommandIntents",
+          "line": 19,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Prim",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 51,
+      "variants": [
+        {
+          "name": "Bool",
+          "line": 52,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Int",
+          "line": 53,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Decimal",
+          "line": 54,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "String",
+          "line": 55,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Unit",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 98,
+      "variants": [
+        {
+          "name": "Dimensionless",
+          "line": 100,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Nominal",
+          "line": 102,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Type",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 123,
+      "variants": [
+        {
+          "name": "Bool",
+          "line": 124,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Int",
+          "line": 125,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Decimal",
+          "line": 126,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "String",
+          "line": 127,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Option",
+          "line": 128,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Enum",
+          "line": 129,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Nominal",
+          "line": 130,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Exact",
+          "line": 134,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Id",
+          "line": 135,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Entity",
+          "line": 137,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Conv",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 200,
+      "variants": [
+        {
+          "name": "Keep",
+          "line": 201,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ToDecimal",
+          "line": 202,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Some",
+          "line": 203,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "CmpOp",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 207,
+      "variants": [
+        {
+          "name": "Eq",
+          "line": 208,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Ne",
+          "line": 209,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Lt",
+          "line": 210,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Le",
+          "line": 211,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Gt",
+          "line": 212,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Ge",
+          "line": 213,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "ArithOp",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 217,
+      "variants": [
+        {
+          "name": "Add",
+          "line": 218,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Sub",
+          "line": 219,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Mul",
+          "line": 220,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Div",
+          "line": 221,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "OpSig",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 226,
+      "variants": [
+        {
+          "name": "Cmp",
+          "line": 227,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Arith",
+          "line": 228,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "And",
+          "line": 229,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Or",
+          "line": 230,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Not",
+          "line": 231,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "In",
+          "line": 232,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "IsNone",
+          "line": 233,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "IsSome",
+          "line": 234,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ValueOr",
+          "line": 235,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Some",
+          "line": 236,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ToDecimal",
+          "line": 237,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Wrap",
+          "line": 238,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Unwrap",
+          "line": 239,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "TypeCode",
+      "source": "crates/behavior-core/src/semantic/types.rs",
+      "line": 243,
+      "variants": [
+        {
+          "name": "TypeMismatch",
+          "line": 244,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "OpNotAllowed",
+          "line": 245,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EmptyIn",
+          "line": 246,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "NestedOption",
+          "line": 247,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "LossyConversion",
+          "line": 249,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "ExprKind",
+      "source": "crates/behavior-core/src/semantic/expr.rs",
+      "line": 9,
+      "variants": [
+        {
+          "name": "Lit",
+          "line": 10,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Field",
+          "line": 11,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Param",
+          "line": 15,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "DerivedRef",
+          "line": 17,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Cmp",
+          "line": 22,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Arith",
+          "line": 23,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "And",
+          "line": 24,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Or",
+          "line": 25,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Not",
+          "line": 26,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "In",
+          "line": 27,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "IsNone",
+          "line": 28,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "IsSome",
+          "line": 29,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ValueOr",
+          "line": 30,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Some",
+          "line": 31,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ToDecimal",
+          "line": 32,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Wrap",
+          "line": 33,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Unwrap",
+          "line": 34,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Rescale",
+          "line": 36,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Exists",
+          "line": 42,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Referenced",
+          "line": 44,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Count",
+          "line": 46,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Fold",
+          "line": 50,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "StrictUnwrap",
+          "line": 58,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EnumMap",
+          "line": 64,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "FoldOp",
+      "source": "crates/behavior-core/src/semantic/expr.rs",
+      "line": 76,
+      "variants": [
+        {
+          "name": "Any",
+          "line": 77,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "All",
+          "line": 78,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Sum",
+          "line": 79,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Min",
+          "line": 80,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Max",
+          "line": 81,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Unique",
+          "line": 82,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "SetOp",
+      "source": "crates/behavior-core/src/semantic/expr.rs",
+      "line": 100,
+      "variants": [
+        {
+          "name": "Union",
+          "line": 101,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Intersection",
+          "line": 102,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Difference",
+          "line": 103,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "QueryKind",
+      "source": "crates/behavior-core/src/semantic/expr.rs",
+      "line": 117,
+      "variants": [
+        {
+          "name": "Select",
+          "line": 119,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Where",
+          "line": 121,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Set",
+          "line": 126,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Value",
+      "source": "crates/behavior-core/src/semantic/value.rs",
+      "line": 15,
+      "variants": [
+        {
+          "name": "Bool",
+          "line": 16,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Int",
+          "line": 17,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Dec",
+          "line": 18,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Str",
+          "line": 19,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "None",
+          "line": 20,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Entity",
+          "line": 21,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Exact",
+          "line": 23,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Kind",
+      "source": "crates/behavior-core/src/semantic/module.rs",
+      "line": 13,
+      "variants": [
+        {
+          "name": "Enum",
+          "line": 14,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Nominal",
+          "line": 15,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Entity",
+          "line": 16,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Derived",
+          "line": 17,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Invariant",
+          "line": 18,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Action",
+          "line": 19,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Constraint",
+          "line": 20,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Read",
+          "line": 23,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Command",
+          "line": 24,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "ParamRole",
+      "source": "crates/behavior-core/src/semantic/module.rs",
+      "line": 45,
+      "variants": [
+        {
+          "name": "Read",
+          "line": 46,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "State",
+          "line": 47,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Input",
+          "line": 48,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Context",
+          "line": 49,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Item",
+      "source": "crates/behavior-core/src/semantic/module.rs",
+      "line": 396,
+      "variants": [
+        {
+          "name": "Field",
+          "line": 397,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Derived",
+          "line": 398,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Over",
+      "source": "crates/behavior-core/src/semantic/module.rs",
+      "line": 413,
+      "variants": [
+        {
+          "name": "Query",
+          "line": 414,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Param",
+          "line": 415,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "ReadBody",
+      "source": "crates/behavior-core/src/semantic/module.rs",
+      "line": 480,
+      "variants": [
+        {
+          "name": "Value",
+          "line": 481,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Project",
+          "line": 482,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Rounding",
+      "source": "crates/behavior-core/src/exact.rs",
+      "line": 22,
+      "variants": [
+        {
+          "name": "HalfEven",
+          "line": 23,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "HalfUp",
+          "line": 24,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Down",
+          "line": 25,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Up",
+          "line": 26,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Floor",
+          "line": 27,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Ceiling",
+          "line": 28,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "NumError",
+      "source": "crates/behavior-core/src/decimal.rs",
+      "line": 15,
+      "variants": [
+        {
+          "name": "Overflow",
+          "line": 17,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "DivisionByZero",
+          "line": 19,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Invalid",
+          "line": 21,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "ExactBound",
+          "line": 25,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "NotRepresentable",
+          "line": 29,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "FieldSource",
+      "source": "crates/behavior-core/src/migration/mod.rs",
+      "line": 76,
+      "variants": [
+        {
+          "name": "Copy",
+          "line": 78,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Expr",
+          "line": 80,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "TransportError",
+      "source": "crates/behavior-core/src/invocation.rs",
+      "line": 42,
+      "variants": [
+        {
+          "name": "Json",
+          "line": 44,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Canonical",
+          "line": 46,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "ReadSource",
+      "source": "crates/behavior-core/src/read.rs",
+      "line": 42,
+      "variants": [
+        {
+          "name": "Declared",
+          "line": 43,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "AdHoc",
+          "line": 44,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "StoreError",
+      "source": "crates/behavior-store/src/documents.rs",
+      "line": 46,
+      "variants": [
+        {
+          "name": "HistoryInvalid",
+          "line": 48,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Contract",
+          "line": 54,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "StateConflict",
+          "line": 56,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "NothingToCommit",
+          "line": 61,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EntityNotFound",
+          "line": 63,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EntityDeclarationMismatch",
+          "line": 65,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "SchemaMismatch",
+          "line": 69,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "BundleInvalid",
+          "line": 75,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EvidenceRequired",
+          "line": 77,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EvidenceMismatch",
+          "line": 79,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EntityUniverseChanged",
+          "line": 81,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "GenesisInvalid",
+          "line": 83,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "EntityIdAlreadyUsed",
+          "line": 85,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "DanglingReference",
+          "line": 87,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Backend",
+          "line": 89,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Migration",
+          "line": 94,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "Require",
+      "source": "crates/behavior-store/src/documents.rs",
+      "line": 349,
+      "variants": [
+        {
+          "name": "None",
+          "line": 350,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "CommitAuthorization",
+          "line": 351,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "EvidencePolicyDocument",
+      "source": "crates/behavior-store/src/documents.rs",
+      "line": 414,
+      "variants": [
+        {
+          "name": "Legacy",
+          "line": 415,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Trusted",
+          "line": 416,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    },
+    {
+      "enum": "CommitEvidence",
+      "source": "crates/behavior-store/src/documents.rs",
+      "line": 645,
+      "variants": [
+        {
+          "name": "Legacy",
+          "line": 646,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        },
+        {
+          "name": "Trusted",
+          "line": 647,
+          "implementation": "existing_production",
+          "native_correspondence": "open",
+          "complete_comparison": "not_yet_linked"
+        }
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "name": "invocation",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "bundle",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "commit_arguments",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "transition_record",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "before_history",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "after_history",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "post_state",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    },
+    {
+      "name": "original_property_outcomes",
+      "contract": "specs/036-core-transition-feasibility/contracts/correctness.md",
+      "native_correspondence": "open",
+      "complete_comparison": "not_yet_linked"
+    }
+  ],
+  "numeric_contract": {
+    "integer": "checked i64, first intermediate error preserved",
+    "decimal_significant_digits": 28,
+    "exact_numerator_denominator_bits": 511,
+    "rounding_modes": [
+      "half_even",
+      "half_up",
+      "down",
+      "up",
+      "floor",
+      "ceiling"
+    ],
+    "native_numeric_correspondence": "open"
+  },
+  "lifecycle": [
+    "simultaneous assignments",
+    "creates with ever-used identity checks",
+    "removals with surviving references",
+    "preconditions",
+    "postconditions",
+    "entity invariants",
+    "entity constraints",
+    "global invariants",
+    "synthesized reference constraints",
+    "command emissions with canonical duplicate multiplicity"
+  ],
+  "status": "partial_inventory_not_certification",
+  "scope_note": "Source enum and numeric/lifecycle/observation inventory draft. Request diagnostics, migration fields and test/root links still require completion; no native certification follows from enumeration."
+}

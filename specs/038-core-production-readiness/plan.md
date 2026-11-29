@@ -1,0 +1,72 @@
+# Implementation Plan: Core production readiness
+
+**Branch**: `research/038-core-production-readiness-20261129` | **Date**: 2026-11-29 | **Spec**: [spec.md](spec.md)
+
+## Summary
+
+Close the whole-Core production contract while preserving existing behavior. First unblock safe canonical validation and repair concrete delivery failures. Then compose generic admission/execution with private session authority, supported durable storage and exact replay/observations. Source proofs and performance apply to the implementation actually released, not to a renamed finish-only fragment.
+
+## Technical Context
+
+**Language/Version**: Stable Rust 1.98.1, edition 2024; existing pinned Lean/Charon/Aeneas for source correspondence, Python3/Bash for development checks.
+**Primary Dependencies**: Existing locked workspace dependencies; avoid a second runtime verifier, new crypto backend or plugin framework. A dependency addition requires a recorded need.
+**Storage**: Existing Store trait and history outbox; initial production adapter for cooperating Linux processes on local durable filesystems. Existing consumer snapshot adapter is a reference, not a scaling claim.
+**Testing**: Genuine red/green for changes; existing workspace/consumer conformance and crash corpus; canonical scripts/gates.sh; source-bound expected-type/axiom/fresh-kernel and mutation checks.
+**Target Platform**: Existing public Rust library and CLI; initial durable deployment Linux/local filesystem. Generic Core remains platform portable where existing dependencies permit.
+**Project Type**: Library/CLI, not a hosted service.
+**Performance Goals**: Complete resident local transition p50≤50ms/p95≤100ms under a frozen workload; cold replay/establishment and unrestricted global rules separately budgeted.
+**Constraints**: Preserve LegacySync bytes/identities/trust; source/error ordering/numerics/command bags exact; no protected artifact access or unknown quota increases.
+**Scale/Scope**: Complete admitted IR0.4–0.8, reads, lifecycle effects, migrations, numeric domains and governance; all P1–P8 evidence required before whole-product certification.
+
+## Constitution Check
+
+Before design: deterministic typed Core remains sole authority; no AI acceptance. Tests-first, exact observable equality, conservative dependency invalidation, source/configuration-bound proof evidence and canonical release gates are mandatory. No policy/trust amendment. After design: same checks hold; ordinary existing reference execution remains a compatibility route, with assurance explicitly distinguished. No exception for prior037 tests lacking a recorded red phase is invented.
+
+## Project Structure
+
+```text
+specs/038-core-production-readiness/
+  spec.md plan.md research.md data-model.md quickstart.md tasks.md
+  checklists/requirements.md contracts/production.md inputs/ evidence/
+crates/behavior-core/src/             # admission, semantic data, interpreter and reuse
+crates/behavior-store/src/            # sessions, authority, storage and history
+crates/behavior-engine/src/lib.rs     # deliberate public facade
+crates/behavior-cli/src/lib.rs        # physical delivery and exit behavior
+consumer/tests/                      # public API and real process/recovery tests
+scripts/check-boundary.sh            # safe complete boundary validation
+scripts/tests/test_check_boundary.sh
+```
+
+**Structure Decision**: Extend current modules and reuse Store's private snapshot/Pending/CAS seams. Add a small module only for a distinct owner (session or concrete repository); keep research supervisor code out of runtime. Keep old037 source/evidence immutable.
+
+## Phase 0 — Research decisions
+
+Two read-only independent audits inspected production semantics and storage. Findings and precise seams are in [research.md](research.md). Reuse existing generic admission and recovery where valid; do not substitute the normalized finish API. Canonical commands are bags, with per-intent multiplicity-index identities. No source-order requirement is introduced.
+
+## Phase 1 — Design and contract
+
+[contracts/production.md](contracts/production.md) defines the compatibility, authority, publication and source-proof contract. [data-model.md](data-model.md) separates semantic program evidence, session basis and physical acceptance. Acceptance rows remain open until actual evidence exists. Start from an explicit full construct inventory. Each representation change requires reclosure of affected relations.
+
+## Execution sequence
+
+1. New prospective owned build allocation, safe boundary gate, complete baseline quality and delivery-error fix with meaningful red/green.
+2. Complete supported-language/observation/guarantee inventory and independently specified normalization/reference semantics, including generic errors/numerics.
+3. Actual generic source extraction/correspondence and complete reference coverage; complete dependency/view preservation and indexed representation proof. Never certify an unproved fallback.
+4. Real facade admission/session integration with private authority, exact-parent promotion, uncertainty quarantine and reconciliation; source relation P1–P4.
+5. Supported durable backend with complete commit-product validation, initialization law and performed failure/concurrency/restart tests; P5.
+6. Exact observations and physical failure reporting, origin/endpoint-based independent replay, policy boundary and command occurrence compatibility; P6/P7 then P8.
+7. Freeze actual workload/hardware/statistics, run complete latency/lifecycle/memory/storage tests, resolve misses, independently reproduce and publish complete readiness matrix.
+
+Steps are reviewable increments, not separate substitutes for production completion. Failures remain open tasks, with retained diagnosis. A bounded attempt ending Rework cannot complete the overarching user goal.
+
+## Resource admission
+
+New goal1795987678 owns new workw039, separate from closedw037/w038. Before builds, freeze a profile with 8GiB new cache, 1GiB temporary, 32MiB evidence, 8GiB process address/RSS, one CPU worker, root free floor8GiB and data free floor4GiB. Previous caches/tools are read-only inputs, never reset allocations. Individual ordinary children≤900s, extended≤1800s, attempt≤3600s plus closure reserve. An initial eight-hour engineering phase is a checkpoint, not permission to mark unfinished production done or silently extend it. Use the reviewed supervisor, serial heavy work and source freeze until process-tree closure. Reclaim only qualified closed reproducible artifacts if required.
+
+## Complexity Tracking
+
+No constitutional waiver. Full-language source correspondence is a real large obligation; the first fragment's method is reusable but does not eliminate it. A small session and one concrete durable adapter have distinct authority/physical responsibilities; a general witness VM or recursive crypto backend is unnecessary.
+
+## QA follow-up002 (prospective)
+
+The opt0 cold canonical attempt reached its1800s wall cap after921 passing tests, during the1000-event lifecycle replay. Its closed failed receipt remains. QA002 uses declared dev/test opt-level1, explicit debug assertions and overflow checks, the same tests and unchanged wall/cache/RSS/free-floor caps. It binds the actual source inventory and fixes the required command-demo binary path/build prerequisite. This is a QA execution condition, not a product latency measurement.

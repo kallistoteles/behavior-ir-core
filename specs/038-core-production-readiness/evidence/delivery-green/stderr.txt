@@ -1,0 +1,18 @@
+error[E0277]: the `?` operator can only be used in a closure that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> crates/behavior-cli/src/lib.rs:706:46
+    |
+705 |     let module = behavior_engine::admit(&read(wire)?).map_err(|report| {
+    |                                                               -------- this function should return `Result` or `Option` to accept `?`
+706 |         emit(&report.to_json_string(), false)?;
+    |                                              ^ cannot use the `?` operator in a closure that returns `{integer}`
+
+error[E0277]: the `?` operator can only be used in a closure that returns `Result` or `Option` (or another type that implements `FromResidual`)
+   --> crates/behavior-cli/src/lib.rs:770:54
+    |
+769 |             let module = behavior_engine::admit(&read(&wire)?).map_err(|report| {
+    |                                                                        -------- this function should return `Result` or `Option` to accept `?`
+770 |                 emit(&report.to_json_string(), false)?;
+    |                                                      ^ cannot use the `?` operator in a closure that returns `{integer}`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `behavior-cli` (lib) due to 2 previous errors

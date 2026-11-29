@@ -1,0 +1,76 @@
+# Tasks: Core production readiness
+
+**Input**: spec.md, plan.md, research.md, data-model.md, contracts/production.md. Tests-first required by Constitution and FR-011.
+
+## Setup
+
+- [x] T001 Create production specification, source audits, conservative contracts and open readiness ledger in specs/038-core-production-readiness/.
+- [x] T002 Admit new ownedw039 profile/allocation and locked tool/dependency inputs in specs/038-core-production-readiness/inputs/ before heavy work.
+
+## Foundational
+
+- [x] T003 Add and observe a failing pre-stat protected-artifact access regression in scripts/tests/test_check_boundary.sh.
+- [x] T004 Filter protected historical artifact components before filesystem access in scripts/check-boundary.sh; retain source violation controls and verify green.
+- [ ] T005 Run full canonical baseline scripts/gates.sh under the fresh allocation, retaining all failed receipts and fixing material blockers.
+
+## US1
+
+Goal and independent acceptance: complete supported semantics and actual-source correspondence (SC-001/004).
+
+- [ ] T006 [US1] Inventory all supported module/type/expression/action/read/migration/error/observation constructs with source references in specs/038-core-production-readiness/coverage.json.
+- [ ] T007 [US1] Specify independent generic typed/numeric/reference/error semantics in the production proof model; record each correspondence root in specs/038-core-production-readiness/contracts/correspondence.md.
+- [ ] T008 [US1] Add failing complete normalization/admission conformance and malformed-request tests in crates/behavior-core/tests/ before changing source.
+- [ ] T009 [US1] Implement complete native program/request normalization and release/program-evidence binding in crates/behavior-core/src/admit/ without dropping metadata or diagnostics.
+- [ ] T010 [US1] Add failing generic evaluator tests for bounded numbers, first-error order, queries, negative membership, lifecycle, reads, migrations and duplicate commands in crates/behavior-core/tests/.
+- [ ] T011 [US1] Implement the complete proof-compatible reference semantic owner in crates/behavior-core/src/ preserving the independent relation and current observable results.
+- [ ] T012 [US1] Extract actual normalization/reference source, close P1/P2 with exact expected theorem types and fresh-kernel/axiom/mutation controls; retain source-bound evidence in specs/038-core-production-readiness/evidence/.
+- [ ] T013 [US1] Add failing dependency/view/invalidation/frame/unchanged-step controls in crates/behavior-core/src/eval/ and crates/behavior-store/tests/.
+- [ ] T014 [US1] Implement complete safe reuse and indexed physical views in crates/behavior-core/src/eval/ with complete reference fallback and exact subject/history invalidation.
+- [ ] T015 [US1] Close P3 and reclose every affected actual-source representation relation, including safe-but-wrong and omitted-dependency controls in specs/038-core-production-readiness/evidence/.
+- [ ] T016 [US1] Run complete legacy-result/error/identity comparisons for the entire coverage.json inventory and record coverage evidence in specs/038-core-production-readiness/.
+
+## US2
+
+Goal and independent acceptance: actual acceptance, recovery, delivery and prefix establishment (SC-003/004).
+
+- [ ] T017 [US2] Add failing CLI write/final-flush/committed-output failure tests in crates/behavior-cli/src/lib.rs and public consumer tests before modifying delivery code.
+- [ ] T018 [US2] Propagate actual CLI delivery failures without undoing accepted storage in crates/behavior-cli/src/lib.rs; verify exact retry and exit behavior.
+- [ ] T019 [US2] Add failing private authority/prepare/accept/conflict/uncertainty/restart tests in crates/behavior-store/tests/ and consumer/tests/.
+- [ ] T020 [US2] Implement source-bound admitted Session ownership and exact-parent promotion/reconciliation in crates/behavior-store/src/ using existing snapshot/Pending/CAS semantics.
+- [ ] T021 [US2] Expose compatible admission/session outcomes through crates/behavior-engine/src/lib.rs with deliberate public-surface fixtures.
+- [ ] T022 [US2] Close actual-source P4 protocol correspondence and stale-writer/program/history/imported-flag rejection controls in specs/038-core-production-readiness/evidence/.
+- [ ] T023 [US2] Add supported durable adapter conformance, complete commit-product, durable-root, sync/rename/crash and competing-writer red tests in crates/behavior-store/tests/ and consumer/tests/.
+- [ ] T024 [US2] Implement a supported Linux/local-filesystem durable adapter in crates/behavior-store/src/ with atomic initialization/publication, exact product checks and uncertain-ack recovery.
+- [ ] T025 [US2] Close P5 repository law under explicit physical premises and run performed recovery/concurrency tests in specs/038-core-production-readiness/evidence/.
+- [ ] T026 [US2] Add independently expected origin/full-HistoryRef establishment and policy/migration/fork red tests in crates/behavior-store/tests/.
+- [ ] T027 [US2] Implement exact replay-based session establishment and safe continuation in crates/behavior-store/src/ preserving current governance policies.
+- [ ] T028 [US2] Close P6 observations/delivery and P7 origin-to-endpoint replay including unchanged content, duplicate command bags and failed delivery in specs/038-core-production-readiness/evidence/.
+- [ ] T029 [US2] Compose P8 for every advertised action/profile and reject unproved fallback prefix promotion in specs/038-core-production-readiness/evidence/.
+
+## US3
+
+Goal and independent acceptance: complete measured operations and reproducible release (SC-002/005/006).
+
+- [ ] T030 [US3] Freeze complete endpoint workload, hardware, warmup, at least100 measured operations per cell and p50/p95 methodology in specs/038-core-production-readiness/inputs/performance.json.
+- [ ] T031 [US3] Measure resident transitions at frozen population/history cells, establishment, 1/8/32/128-step amortization, invalidation, restart, memory and storage in specs/038-core-production-readiness/evidence/.
+- [ ] T032 [US3] Resolve complete-operation latency/locality misses in the actual production source and reclose affected correspondence/compatibility evidence; update specs/038-core-production-readiness/readiness.md.
+- [ ] T033 [US3] Run all canonical quality, consumer, recovery, source-proof and discriminating controls against the final source in specs/038-core-production-readiness/evidence/.
+- [ ] T034 [US3] Perform fresh owned reproduction with locked inputs and source identities; record independently checked results in specs/038-core-production-readiness/evidence/.
+- [ ] T035 [US3] Write supported deployment, writer authority, filesystem/device assumptions, restore/retention and failure runbook in docs/production.md.
+
+## Polish
+
+- [ ] T036 Resolve every required open row and publish complete source-bound production result in specs/038-core-production-readiness/readiness.md; do not substitute a Rework verdict.
+- [ ] T037 Close owned process/storage fences, qualify cleanup if needed and commit/push the reviewable branch with exact validation evidence; record publication in specs/038-core-production-readiness/.
+
+## Dependencies and execution strategy
+
+Setup → Foundational → US1 reference/normalization → reuse → Session/durable/replay composition → final performance/release. T017/T018 delivery defect repair can proceed immediately after foundational red/green before generic proof work; it does not imply US2 completion. T006 coverage can proceed independently of baseline builds, but no source/control edits occur while a supervised tree is active. US1 and US2 proof closures compose before US3 acceptance. Existing tests are reused, not rewritten to mirror implementation.
+
+Parallel examples: read-only language inventory and storage audit are independent; independent test files within US1/US2 can be reviewed separately; performance documentation can be prepared while planning reproduction. Heavy build/proof operations remain serial. No new agent delegation is implied by this list.
+
+First reviewable increment: safe canonical baseline plus honest delivery errors. It is useful independently but not the final production objective. All37 tasks are required; unchecked work remains active rather than being relabeled complete.
+
+## Execution log — checkpoint001
+
+T001–T004 complete. T005: actual canonical attempt stopped on WallLimit after921 passes; unchanged full gate still required. T006: source inventory draft retained, incomplete diagnostics/field/test/proof links remain. T017/T018: CLI delivery/diagnostic portion passed four process controls; committed session delivery/retry controls remain. All other requirements retain their open state. See checkpoint-001.md and retained per-run receipts.

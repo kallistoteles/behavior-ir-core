@@ -1,0 +1,38 @@
+
+running 3 tests
+buffered_response_flush_failure_is_an_operational_error --- FAILED
+help_delivery_failure_is_an_operational_error --- FAILED
+newline_response_write_failure_is_an_operational_error --- FAILED
+
+failures:
+
+---- buffered_response_flush_failure_is_an_operational_error stdout ----
+
+thread 'buffered_response_flush_failure_is_an_operational_error' (3637940) panicked at crates/behavior-cli/tests/cli_delivery.rs:29:5:
+assertion `left == right` failed: Output { status: ExitStatus(unix_wait_status(0)), stdout: "", stderr: "" }
+  left: Some(0)
+ right: Some(3)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- help_delivery_failure_is_an_operational_error stdout ----
+
+thread 'help_delivery_failure_is_an_operational_error' (3637942) panicked at crates/behavior-cli/tests/cli_delivery.rs:35:5:
+assertion `left == right` failed: Output { status: ExitStatus(unix_wait_status(0)), stdout: "", stderr: "" }
+  left: Some(0)
+ right: Some(3)
+
+---- newline_response_write_failure_is_an_operational_error stdout ----
+
+thread 'newline_response_write_failure_is_an_operational_error' (3637944) panicked at crates/behavior-cli/tests/cli_delivery.rs:21:5:
+assertion `left == right` failed: Output { status: ExitStatus(unix_wait_status(0)), stdout: "", stderr: "" }
+  left: Some(0)
+ right: Some(3)
+
+
+failures:
+    buffered_response_flush_failure_is_an_operational_error
+    help_delivery_failure_is_an_operational_error
+    newline_response_write_failure_is_an_operational_error
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+

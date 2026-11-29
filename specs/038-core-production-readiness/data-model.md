@@ -1,0 +1,10 @@
+# Production state and evidence
+
+- **ProgramSubject**: complete canonical module/schema/policy/profile; release source proof identity is separate from per-program preservation evidence. Successful syntactic admission alone grants neither.
+- **SessionBasis**: private exact HistoryRef and subject, validated facts/views, deployment writer authority and assurance level. Never reconstructed from a serialized checked flag.
+- **Prepared**: parent-bound exact result and candidate; preparation suspends reuse authority until storage outcome is known. No child publication claim.
+- **Publication**: NotApplied, Applied(exact stored child), or Uncertain. Applied promotes once; Uncertain quarantines and reconciles the actual store. Conflicts never install provisional child.
+- **Delivery**: Pending, Delivered or Failed after acceptance. Delivery failure cannot undo durable acceptance. Exact retry uses original identity.
+- **HistoryEstablishment**: independently expected origin and endpoint, evidence policy and archived program inventory; resident continuation extends only the guarantee actually established.
+- **CommandBag**: finite unordered multiset of intents, canonically serialized with duplicates. Committed occurrence uses existing per-intent multiplicity index; no new physical execution order.
+- **ReleaseRow**: requirement/construct, actual source identity, implementation, native correspondence root, compatibility/control test, resource receipt and acceptance state. Missing evidence is Open, not Passed.

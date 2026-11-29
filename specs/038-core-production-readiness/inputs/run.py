@@ -1,0 +1,42 @@
+"""Thin production allocation adapter over the unchanged reviewed supervisor."""
+import hashlib,json,os,sys,subprocess
+from pathlib import Path
+sys.dont_write_bytecode=True
+R=Path(__file__).absolute().parents[3]
+sys.path.insert(0,str(R/'experiments/kernel037'))
+from runner import GateRunner37,read,guarded,guard_owned_path
+F=R/'specs/038-core-production-readiness'; P=Path('/var/tmp/behavior-ir-core036-v2/w039')
+SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
+def main():
+ name=sys.argv[1]
+ if not name.replace('-','').isalnum():raise ValueError('RunName')
+ tools=json.loads(read(F/'inputs/tools.json')); native=tools['native']
+ for item in native.values():
+  path=guard_owned_path(Path(item['path']));resolved=guarded(path.resolve())
+  if resolved.stat().st_size>512*1024**2:raise ValueError('ToolBinaryLimit')
+  h=hashlib.sha256()
+  with resolved.open('rb') as f:
+   for block in iter(lambda:f.read(65536),b''):h.update(block)
+  if h.hexdigest()!=item['sha256']:raise ValueError('NativeToolIdentity')
+ env=dict(tools['analysis_environment'])
+ env.pop('LD_LIBRARY_PATH',None);env.pop('CHARON_CACHE_DIR',None);env.pop('CHARON_TOOLCHAIN_IS_IN_PATH',None)
+ schema='/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin'
+ base=env['PATH'].split(':')[2:]
+ env.update(PATH=':'.join([schema,str(Path(native['rustc']['path']).parent),str(Path(native['cargo']['path']).parent),'/nix/store/r18v8s4xdj0qz2xxrm9fxij5xfi9galp-coreutils-full-9.11/bin']+base+os.environ.get('PATH','').split(':')),RUSTC=native['rustc']['path'],CARGO_HOME=str(P/'cargo-home'),CARGO_TARGET_DIR=str(P/'target'),TMPDIR=str(P/'tmp'),PYTHONDONTWRITEBYTECODE='1',RUST_TEST_THREADS='1',BEHAVIOR_BIN=str(P/'target/debug/behavior'),BEHAVIOR_COMMAND_DEMO_BIN=str(P/'target/consumer/debug/examples/durable_commands'),LC_ALL='C.UTF-8',CARGO_PROFILE_DEV_OPT_LEVEL='1',CARGO_PROFILE_TEST_OPT_LEVEL='1',CARGO_PROFILE_DEV_OVERFLOW_CHECKS='true',CARGO_PROFILE_TEST_OVERFLOW_CHECKS='true',CARGO_PROFILE_DEV_DEBUG_ASSERTIONS='true',CARGO_PROFILE_TEST_DEBUG_ASSERTIONS='true')
+ runner=GateRunner37(profile_path=F/'inputs/profile-qa-opt1.json',expected_sha=SHA,allocation_path=F/'inputs/allocation.json')
+ runner.control_paths=(F,R/'scripts/check-boundary.sh',R/'scripts/tests/test_check_boundary.sh',R/'crates/behavior-cli/src/lib.rs',R/'crates/behavior-cli/tests/cli_delivery.rs')
+ # Bind the actual allowed production source tree and changed/untracked CLI test.
+ # These explicit index paths exclude all historical experimental artifacts.
+ paths=subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','ls-files','-z','--','crates','scripts','consumer','tests','schema','.github','Cargo.toml','Cargo.lock'],cwd=R).decode().split('\0')
+ paths=[x for x in paths if x]+['crates/behavior-cli/tests/cli_delivery.rs']
+ refs=[]
+ for rel in sorted(set(paths)):
+  b=read(R/rel);refs.append({'path':rel,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+ subject=F/'evidence'/(name+'-subject.json')
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v1','files':refs,'argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
+ guarded(subject).write_bytes(subject_data)
+ ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}
+ result=runner.run(sys.argv[2:],F/'evidence'/name,env=env,wall_seconds=1800,child_kind='extended',file_limit_bytes=1024**3,incremental_storage=False,source_subject_ref=ref)
+ print(json.dumps({k:result.get(k) for k in ('exit_code','stop_reason','tree_empty','group_empty','wall_ns','outcome')},sort_keys=True))
+if __name__=='__main__':main()

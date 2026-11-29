@@ -54,16 +54,35 @@ else
 fi
 # The allow-list: specifications (historical records of the single repository; rewriting them
 # would falsify history), proposals, and this check with its tests.
-grep -vE '^(specs/|docs/proposals/|scripts/check-boundary\.sh$|scripts/tests/test_check_boundary\.sh$)' \
-  "$tmp/files" >"$tmp/checked" || true
+if grep -vE '^(specs/|docs/proposals/|scripts/check-boundary\.sh$|scripts/tests/test_check_boundary\.sh$)' \
+  "$tmp/files" >"$tmp/checked"; then
+  :
+else
+  rc=$?
+  if [ "$rc" -ne 1 ]; then
+    echo "check-boundary: cannot select source files" >&2
+    exit 2
+  fi
+fi
 
 while IFS= read -r f; do
+  # Historical proof material is not source. Exclude by path text before even
+  # statting it: grep's binary-file handling still opens the protected artifact.
+  case "/$f/" in
+    */parameters.bin/*|*/compression_prover_key.bin/*) continue ;;
+  esac
   [ -f "$root/$f" ] || continue
   if grep -nIE "$pattern" "$root/$f" >"$tmp/hits" 2>/dev/null; then
     while IFS= read -r hit; do
       echo "check-boundary: $f:$hit" >&2
     done <"$tmp/hits"
     fail=1
+  else
+    rc=$?
+    if [ "$rc" -ne 1 ]; then
+      echo "check-boundary: cannot check $f" >&2
+      exit 2
+    fi
   fi
 done <"$tmp/checked"
 

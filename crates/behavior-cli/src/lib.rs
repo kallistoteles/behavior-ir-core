@@ -3,7 +3,8 @@
 //!
 //! Exit codes: 0 admitted / ALLOW / VALUE / replay match / verified / authorized; 1 DENY /
 //! ENTITY_ID_ALREADY_USED / LIFECYCLE_CONFLICT / not verified / refused; 2 admission failure, INVALID_INPUT, INVALID_STATE, intent rejected, replay mismatch,
-//! or invalid governance input; 3 ERROR or solver unavailable; 64 usage error.
+//! or invalid governance input; 3 ERROR, solver unavailable or physical output failure;
+//! 64 usage error. A delivery failure does not roll back an already published artifact.
 #![forbid(unsafe_code)]
 
 use std::ffi::OsString;
@@ -190,23 +191,34 @@ enum GovernanceCommand {
     },
 }
 
+fn diagnostic(args: std::fmt::Arguments<'_>) -> Result<(), u8> {
+    writeln!(std::io::stderr().lock(), "{args}").map_err(|_| 3)
+}
+
+fn diagnostic_code(args: std::fmt::Arguments<'_>, code: u8) -> u8 {
+    match diagnostic(args) {
+        Ok(()) => code,
+        Err(code) => code,
+    }
+}
+
 fn trusted_error(e: behavior_engine::verify::governance::TrustedError) -> u8 {
     if e.code == "CANONICALIZATION_FAILED" {
         return canonical_error(e.message);
     }
-    eprintln!("behavior: {e}");
-    if e.code == "VERIFICATION_INFRASTRUCTURE" {
-        3
-    } else {
-        2
-    }
+    diagnostic_code(
+        format_args!("behavior: {e}"),
+        if e.code == "VERIFICATION_INFRASTRUCTURE" {
+            3
+        } else {
+            2
+        },
+    )
 }
 
 fn typed_json_file(path: &str) -> Result<serde_json::Value, u8> {
-    behavior_engine::canonical::decode_strict(&read(path)?).map_err(|e| {
-        eprintln!("behavior: {e}");
-        2
-    })
+    behavior_engine::canonical::decode_strict(&read(path)?)
+        .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 2))
 }
 
 /// Replace one complete artifact with a same-directory atomic rename. Failed
@@ -237,8 +249,10 @@ fn atomic_output(path: &str, text: &str) -> Result<(), u8> {
     })();
     if let Err(e) = write {
         let _ = std::fs::remove_file(&temp);
-        eprintln!("behavior: cannot write {path}: {e}");
-        return Err(USAGE);
+        return Err(diagnostic_code(
+            format_args!("behavior: cannot write {path}: {e}"),
+            USAGE,
+        ));
     }
     Ok(())
 }
@@ -262,13 +276,15 @@ fn proof_output(
             })
         };
         if absolute(path).ok() == absolute(out).ok() {
-            eprintln!("behavior: --diagnostics and --out must name distinct files");
-            return Err(USAGE);
+            return Err(diagnostic_code(
+                format_args!("behavior: --diagnostics and --out must name distinct files"),
+                USAGE,
+            ));
         }
         atomic_output(path, &sidecar)?;
     }
     atomic_output(out, &text)?;
-    emit(&text, false);
+    emit(&text, false)?;
     Ok(if proof.envelope.report()["result"] == "verified" {
         0
     } else {
@@ -279,9 +295,9 @@ fn proof_output(
 fn governance_command(command: GovernanceCommand) -> Result<u8, u8> {
     use behavior_engine::verify::governance as g;
     let admit = |path: &str| {
-        behavior_engine::admit(&read(path)?).map_err(|r| {
-            emit(&r.to_json_string(), false);
-            2
+        behavior_engine::admit(&read(path)?).map_err(|r| match emit(&r.to_json_string(), false) {
+            Ok(()) => 2,
+            Err(code) => code,
         })
     };
     match command {
@@ -297,10 +313,7 @@ fn governance_command(command: GovernanceCommand) -> Result<u8, u8> {
             let key = read(&seed)?;
             g::signing_key_id(key.trim()).map_err(trusted_error)?;
             let solver = behavior_engine::verify::solver::Z3Process::from_env()
-                .map_err(|e| {
-                    eprintln!("behavior: {e}");
-                    3
-                })?
+                .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 3))?
                 .with_guard(std::time::Duration::from_millis(p.wall_clock_guard_ms));
             let proof =
                 g::verify_authenticated(&g::GovernanceSubject::Module(&m), &p, key.trim(), &solver)
@@ -321,10 +334,7 @@ fn governance_command(command: GovernanceCommand) -> Result<u8, u8> {
             let key = read(&seed)?;
             g::signing_key_id(key.trim()).map_err(trusted_error)?;
             let solver = behavior_engine::verify::solver::Z3Process::from_env()
-                .map_err(|e| {
-                    eprintln!("behavior: {e}");
-                    3
-                })?
+                .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 3))?
                 .with_guard(std::time::Duration::from_millis(p.wall_clock_guard_ms));
             let proof = g::verify_migration_authenticated(&m, &s, &t, &p, key.trim(), &solver)
                 .map_err(trusted_error)?;
@@ -352,8 +362,12 @@ fn governance_command(command: GovernanceCommand) -> Result<u8, u8> {
             let q = g::AuthorizationContextV2::from_json(&read(&context)?, &p)
                 .map_err(trusted_error)?;
             if q.policy_time() != now {
-                eprintln!("behavior: CONTEXT_MISMATCH: --now differs from explicit Q.policy_time");
-                return Err(2);
+                return Err(diagnostic_code(
+                    format_args!(
+                        "behavior: CONTEXT_MISMATCH: --now differs from explicit Q.policy_time"
+                    ),
+                    2,
+                ));
             }
             let candidate =
                 g::GovernanceCandidate::from_json(&read(&candidate)?).map_err(trusted_error)?;
@@ -376,10 +390,8 @@ fn governance_command(command: GovernanceCommand) -> Result<u8, u8> {
                         let hash = if tag == "waiver" {
                             g::waiver_hash(&value.to_string()).map_err(invalid)?
                         } else {
-                            behavior_engine::canonical::tagged_hash(tag, &value).map_err(|e| {
-                                eprintln!("behavior: {e}");
-                                2
-                            })?
+                            behavior_engine::canonical::tagged_hash(tag, &value)
+                                .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 2))?
                         };
                         Ok((hash, value))
                     })
@@ -416,7 +428,7 @@ fn governance_command(command: GovernanceCommand) -> Result<u8, u8> {
             let evidence=g::EvidenceV2::from_json(&serde_json::json!({"format":"behavior.evidence.v2","execution_policy":p.as_json(),"authorization":signed.as_json(),"verifications":proofs.iter().map(|p|p.as_json()).collect::<Vec<_>>(),"waivers":waivers,"waiver_signatures":signatures}).to_string()).map_err(trusted_error)?;
             let text = canonical_text(&evidence.as_json())?;
             atomic_output(&out, &text)?;
-            emit(&text, false);
+            emit(&text, false)?;
             Ok(if auth.decision() == "allow" { 0 } else { 1 })
         }
     }
@@ -445,10 +457,8 @@ fn read_code(result: &str) -> u8 {
 }
 
 fn read(path: &str) -> Result<String, u8> {
-    std::fs::read_to_string(path).map_err(|e| {
-        eprintln!("behavior: cannot read {path}: {e}");
-        USAGE
-    })
+    std::fs::read_to_string(path)
+        .map_err(|e| diagnostic_code(format_args!("behavior: cannot read {path}: {e}"), USAGE))
 }
 
 #[derive(Subcommand)]
@@ -495,7 +505,7 @@ fn migration_inputs(
     let admit = |path: &str| match behavior_engine::admit(&read(path)?) {
         Ok(m) => Ok(m),
         Err(r) => {
-            emit(&r.to_json_string(), false);
+            emit(&r.to_json_string(), false)?;
             Err(2)
         }
     };
@@ -503,7 +513,7 @@ fn migration_inputs(
     match behavior_engine::migration::admit_migration(&s, &t, &read(migration)?) {
         Ok(m) => Ok((s, t, m)),
         Err(r) => {
-            emit(&r.to_json_string(), false);
+            emit(&r.to_json_string(), false)?;
             Err(2)
         }
     }
@@ -524,7 +534,7 @@ fn migration_command(command: MigrationCommand) -> Result<u8, u8> {
             let out = serde_json::json!({
                 "ok": true, "hash": m.hash(), "summary": m.summary(), "resolved": m.resolved(),
             });
-            emit(&canonical(&out)?, true);
+            emit(&canonical(&out)?, true)?;
             Ok(0)
         }
         MigrationCommand::Verify {
@@ -534,12 +544,8 @@ fn migration_command(command: MigrationCommand) -> Result<u8, u8> {
             profile,
         } => {
             let profile = match profile {
-                Some(p) => {
-                    behavior_engine::verify::Profile::from_json(&read(&p)?).map_err(|e| {
-                        eprintln!("behavior: {e}");
-                        USAGE
-                    })?
-                }
+                Some(p) => behavior_engine::verify::Profile::from_json(&read(&p)?)
+                    .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), USAGE))?,
                 None => behavior_engine::verify::Profile::default(),
             };
             let (s, t, m) = match migration_inputs(&source, &target, &migration) {
@@ -547,18 +553,15 @@ fn migration_command(command: MigrationCommand) -> Result<u8, u8> {
                 Err(code) => return Ok(code),
             };
             let solver = behavior_engine::verify::solver::Z3Process::from_env()
-                .map_err(|e| {
-                    eprintln!("behavior: {e}");
-                    3
-                })?
+                .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 3))?
                 .with_guard(std::time::Duration::from_millis(
                     profile.wall_clock_guard_ms,
                 ));
             if let Some(notice) = solver.version_mismatch() {
-                eprintln!("behavior: warning: {notice}");
+                diagnostic(format_args!("behavior: warning: {notice}"))?;
             }
             let a = behavior_engine::verify::verify_migration(&m, &s, &t, &profile, None, &solver);
-            emit(&a.to_json_string().map_err(canonical_error)?, false);
+            emit(&a.to_json_string().map_err(canonical_error)?, false)?;
             Ok(if a.result == "verified" { 0 } else { 1 })
         }
         MigrationCommand::Apply {
@@ -571,16 +574,15 @@ fn migration_command(command: MigrationCommand) -> Result<u8, u8> {
                 Ok(x) => x,
                 Err(code) => return Ok(code),
             };
-            let universe: Vec<serde_json::Value> =
-                serde_json::from_str(&read(&facts)?).map_err(|e| {
-                    eprintln!("behavior: {facts}: {e}");
-                    2
-                })?;
+            let universe: Vec<serde_json::Value> = serde_json::from_str(&read(&facts)?)
+                .map_err(|e| diagnostic_code(format_args!("behavior: {facts}: {e}"), 2))?;
             let mut entities = Vec::new();
             for e in universe {
                 let (Some(entity), Some(value)) = (e["entity"].as_str(), e.get("value")) else {
-                    eprintln!("behavior: {facts}: every item needs `entity` and `value`");
-                    return Ok(2);
+                    return Ok(diagnostic_code(
+                        format_args!("behavior: {facts}: every item needs `entity` and `value`"),
+                        2,
+                    ));
                 };
                 entities.push(behavior_engine::migration::SourceEntity {
                     entity: entity.to_string(),
@@ -591,19 +593,26 @@ fn migration_command(command: MigrationCommand) -> Result<u8, u8> {
             emit(
                 &canonical(&behavior_engine::migration::outcome_json(&r))?,
                 true,
-            );
+            )?;
             Ok(if r.is_ok() { 0 } else { 1 })
         }
     }
 }
 
-fn emit(text: &str, newline: bool) {
+fn output_error(error: std::io::Error) -> u8 {
+    // Diagnostic delivery is best effort: a broken stderr must not turn an
+    // operational output failure into a panic or a successful exit.
+    let _ = writeln!(std::io::stderr().lock(), "behavior: output failed: {error}");
+    3
+}
+
+fn emit(text: &str, newline: bool) -> Result<(), u8> {
     let mut out = std::io::stdout().lock();
-    let _ = out.write_all(text.as_bytes());
+    out.write_all(text.as_bytes()).map_err(output_error)?;
     if newline {
-        let _ = out.write_all(b"\n");
+        out.write_all(b"\n").map_err(output_error)?;
     }
-    let _ = out.flush();
+    out.flush().map_err(output_error)
 }
 
 fn verify(
@@ -613,29 +622,24 @@ fn verify(
     out: Option<&str>,
 ) -> Result<u8, u8> {
     let profile = match profile {
-        Some(p) => behavior_engine::verify::Profile::from_json(&read(p)?).map_err(|e| {
-            eprintln!("behavior: {e}");
-            USAGE
-        })?,
+        Some(p) => behavior_engine::verify::Profile::from_json(&read(p)?)
+            .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), USAGE))?,
         None => behavior_engine::verify::Profile::default(),
     };
     let module = match behavior_engine::admit(&read(wire)?) {
         Ok(m) => m,
         Err(r) => {
-            emit(&r.to_json_string(), false);
+            emit(&r.to_json_string(), false)?;
             return Ok(2);
         }
     };
     let solver = behavior_engine::verify::solver::Z3Process::from_env()
-        .map_err(|e| {
-            eprintln!("behavior: {e}");
-            3
-        })?
+        .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 3))?
         .with_guard(std::time::Duration::from_millis(
             profile.wall_clock_guard_ms,
         ));
     if let Some(notice) = solver.version_mismatch() {
-        eprintln!("behavior: warning: {notice}");
+        diagnostic(format_args!("behavior: warning: {notice}"))?;
     }
     let a = behavior_engine::verify::verify(
         &module,
@@ -647,17 +651,15 @@ fn verify(
     let text = a.to_json_string().map_err(canonical_error)?;
     if let Some(path) = out {
         std::fs::write(path, &text).map_err(|e| {
-            eprintln!("behavior: cannot write {path}: {e}");
-            USAGE
+            diagnostic_code(format_args!("behavior: cannot write {path}: {e}"), USAGE)
         })?;
     }
-    emit(&text, false);
+    emit(&text, false)?;
     Ok(if a.result == "verified" { 0 } else { 1 })
 }
 
 fn canonical_error(e: impl std::fmt::Display) -> u8 {
-    eprintln!("behavior: canonicalization failed: {e}");
-    2
+    diagnostic_code(format_args!("behavior: canonicalization failed: {e}"), 2)
 }
 
 fn canonical_text(value: &serde_json::Value) -> Result<String, u8> {
@@ -665,8 +667,7 @@ fn canonical_text(value: &serde_json::Value) -> Result<String, u8> {
 }
 
 fn invalid(e: impl std::fmt::Display) -> u8 {
-    eprintln!("behavior: {e}");
-    2
+    diagnostic_code(format_args!("behavior: {e}"), 2)
 }
 
 fn diagnostic_output(path: Option<&str>, diagnostics: &serde_json::Value) -> Result<(), u8> {
@@ -693,8 +694,10 @@ fn invocation_command(
     diagnostics: Option<&str>,
 ) -> Result<u8, u8> {
     let module = behavior_engine::admit(&read(wire)?).map_err(|report| {
-        emit(&report.to_json_string(), false);
-        2
+        match emit(&report.to_json_string(), false) {
+            Ok(()) => 2,
+            Err(code) => code,
+        }
     })?;
     let context = context
         .map(|path| {
@@ -716,12 +719,9 @@ fn invocation_command(
         &read(snapshot)?,
         context.as_ref(),
     )
-    .map_err(|e| {
-        eprintln!("behavior: {e}");
-        2
-    })?;
+    .map_err(|e| diagnostic_code(format_args!("behavior: {e}"), 2))?;
     diagnostic_output(diagnostics, record.diagnostics())?;
-    emit(&record.to_json_string(), false);
+    emit(&record.to_json_string(), false)?;
     Ok(if record.outcome_kind() == "evaluated" {
         0
     } else {
@@ -757,8 +757,10 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             diagnostics,
         } => {
             let module = behavior_engine::admit(&read(&wire)?).map_err(|report| {
-                emit(&report.to_json_string(), false);
-                2
+                match emit(&report.to_json_string(), false) {
+                    Ok(()) => 2,
+                    Err(code) => code,
+                }
             })?;
             let text = read(&record)?;
             check_new_transport(&module, &text)?;
@@ -767,25 +769,25 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
                 diagnostics.as_deref(),
                 &serde_json::json!({"diff":replay.diff}),
             )?;
-            emit(&replay.to_json_string(), false);
+            emit(&replay.to_json_string(), false)?;
             Ok(if replay.matches { 0 } else { 2 })
         }
         Command::Migration { command } => migration_command(command),
         Command::EngineInfo => {
-            emit(&canonical_text(&behavior_engine::engine_info())?, true);
+            emit(&canonical_text(&behavior_engine::engine_info())?, true)?;
             Ok(0)
         }
         Command::WaiverHash { waiver } => {
             let h = behavior_engine::verify::governance::waiver_hash(&read(&waiver)?)
                 .map_err(invalid)?;
-            emit(&h, true);
+            emit(&h, true)?;
             Ok(0)
         }
         Command::SignWaiver { waiver, seed } => {
             let signed =
                 behavior_engine::verify::governance::sign_waiver(&read(&seed)?, &read(&waiver)?)
                     .map_err(invalid)?;
-            emit(&canonical_text(&signed)?, false);
+            emit(&canonical_text(&signed)?, false)?;
             Ok(0)
         }
         Command::Authorize {
@@ -800,7 +802,7 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
@@ -823,7 +825,7 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
                 &now,
             )
             .map_err(invalid)?;
-            emit(&a.to_json_string().map_err(canonical_error)?, false);
+            emit(&a.to_json_string().map_err(canonical_error)?, false)?;
             Ok(if a.decision == "allow" { 0 } else { 1 })
         }
         Command::Verify {
@@ -834,29 +836,29 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
         } => verify(&wire, profile.as_deref(), cache.as_deref(), out.as_deref()),
         Command::Admit { wire } => {
             let r = behavior_engine::admission_report(&read(&wire)?);
-            emit(&r.to_json_string(), false);
+            emit(&r.to_json_string(), false)?;
             Ok(if r.ok { 0 } else { 2 })
         }
         Command::Version { wire } => {
             let r = behavior_engine::admission_report(&read(&wire)?);
             match r.behavior_version {
                 Some(v) if r.ok => {
-                    emit(&v, true);
+                    emit(&v, true)?;
                     Ok(0)
                 }
                 _ => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     Ok(2)
                 }
             }
         }
         Command::SchemaHash { wire } => match behavior_engine::admit(&read(&wire)?) {
             Ok(m) => {
-                emit(&behavior_engine::schema(&m).hash, true);
+                emit(&behavior_engine::schema(&m).hash, true)?;
                 Ok(0)
             }
             Err(r) => {
-                emit(&r.to_json_string(), false);
+                emit(&r.to_json_string(), false)?;
                 Ok(2)
             }
         },
@@ -868,10 +870,10 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
                         e.to_string(),
                     ))
                 })?;
-                emit(&canonical_text(&items)?, false);
+                emit(&canonical_text(&items)?, false)?;
                 Ok(0)
             } else {
-                emit(&r.to_json_string(), false);
+                emit(&r.to_json_string(), false)?;
                 Ok(2)
             }
         }
@@ -883,7 +885,7 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
@@ -891,7 +893,7 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             check_new_transport(&module, &text)?;
             let record = behavior_engine::evaluate(&module, &text);
             diagnostic_output(diagnostics.as_deref(), record.diagnostics())?;
-            emit(&record.to_json_string(), false);
+            emit(&record.to_json_string(), false)?;
             Ok(result_code(record.result()))
         }
         Command::Replay {
@@ -902,7 +904,7 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
@@ -910,24 +912,24 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             check_new_transport(&module, &text)?;
             let r = behavior_engine::replay(&module, &text);
             diagnostic_output(diagnostics.as_deref(), &serde_json::json!({"diff":r.diff}))?;
-            emit(&r.to_json_string(), false);
+            emit(&r.to_json_string(), false)?;
             Ok(if r.matches { 0 } else { 2 })
         }
         Command::Read { wire, request } => {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
             match behavior_engine::read::evaluate_read_request(&module, &read(&request)?) {
                 Ok(x) => {
-                    emit(&x.record.to_json_string(), false);
+                    emit(&x.record.to_json_string(), false)?;
                     Ok(read_code(x.record.result()))
                 }
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     Ok(2)
                 }
             }
@@ -936,12 +938,12 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
             let r = behavior_engine::read::replay_read(&module, &read(&record)?);
-            emit(&r.to_json_string(), false);
+            emit(&r.to_json_string(), false)?;
             Ok(if r.matches { 0 } else { 2 })
         }
         Command::ReadIntent {
@@ -953,7 +955,7 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
@@ -965,15 +967,17 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
                 Ok(x) => {
                     if let Some(path) = record {
                         std::fs::write(&path, x.record.to_json_string()).map_err(|e| {
-                            eprintln!("behavior: cannot write {path}: {e}");
-                            USAGE
+                            diagnostic_code(
+                                format_args!("behavior: cannot write {path}: {e}"),
+                                USAGE,
+                            )
                         })?;
                     }
-                    emit(&x.response.to_json_string(), false);
+                    emit(&x.response.to_json_string(), false)?;
                     Ok(read_code(x.response.result()))
                 }
                 Err(rejection) => {
-                    emit(&rejection.to_json_string(), false);
+                    emit(&rejection.to_json_string(), false)?;
                     Ok(2)
                 }
             }
@@ -982,17 +986,17 @@ fn dispatch(cli: Cli) -> Result<u8, u8> {
             let module = match behavior_engine::admit(&read(&wire)?) {
                 Ok(m) => m,
                 Err(r) => {
-                    emit(&r.to_json_string(), false);
+                    emit(&r.to_json_string(), false)?;
                     return Ok(2);
                 }
             };
             match behavior_engine::evaluate_intent(&module, &read(&intent)?, &read(&host)?) {
                 Ok(record) => {
-                    emit(&record.to_json_string(), false);
+                    emit(&record.to_json_string(), false)?;
                     Ok(result_code(record.result()))
                 }
                 Err(rejection) => {
-                    emit(&rejection.to_json_string(), false);
+                    emit(&rejection.to_json_string(), false)?;
                     Ok(2)
                 }
             }
@@ -1006,7 +1010,9 @@ pub fn run(args: Vec<OsString>) -> u8 {
     let cli = match Cli::try_parse_from(args) {
         Ok(cli) => cli,
         Err(e) => {
-            let _ = e.print();
+            if let Err(error) = e.print() {
+                return output_error(error);
+            }
             return match e.kind() {
                 clap::error::ErrorKind::DisplayHelp | clap::error::ErrorKind::DisplayVersion => 0,
                 _ => USAGE,
@@ -1014,9 +1020,12 @@ pub fn run(args: Vec<OsString>) -> u8 {
         }
     };
     let c = dispatch(cli).unwrap_or_else(|c| c);
-    let _ = std::io::stdout().flush();
-    let _ = std::io::stderr().flush();
-    c
+    let stdout = std::io::stdout().flush();
+    let stderr = std::io::stderr().flush();
+    match stdout.and(stderr) {
+        Ok(()) => c,
+        Err(error) => output_error(error),
+    }
 }
 
 #[cfg(test)]
