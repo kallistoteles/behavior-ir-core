@@ -380,6 +380,15 @@ def main():
     development_targets = []
     codec_only = declaration["slots"] == ["native-codec-controls"]
     full_native = declaration["slots"] == ["us1-native"]
+    checkpoint_controls = False
+    control_scope_path = E / "build-inputs/v2/native-control-scope.json"
+    if control_scope_path.exists():
+        if read(control_scope_path) != {
+            "format": "core036.native-control-scope.v2",
+            "scope": "architecture-checkpoint-001",
+        }:
+            raise ValueError("NativeControlScope")
+        checkpoint_controls = full_native
     operation_only = declaration["slots"] == ["us2-operation-controls"]
     us2_only = declaration["slots"] == ["us2-development"] or operation_only
     rust_only = declaration["slots"] == ["us1-native"] or us2_only or codec_only
@@ -430,6 +439,20 @@ def main():
                 "v2_core_spans",
                 "v2_core_span_clock_faults",
                 "v2_core_operation_spans",
+            ]
+        if checkpoint_controls:
+            # Bounded036 checkpoint controls, not the full feature's long-session
+            # matrix. Every executed target remains explicit in the result.
+            development_targets = [
+                "v2_native_exactness",
+                "v2_ground_lifecycle",
+                "v2_oracle_contract",
+                "v2_source_identity",
+                "v2_output",
+                "v2_mechanisms",
+                "v2_operation",
+                "v2_session_worker",
+                "v2_session_recovery_worker",
             ]
         if us2_only:
             development_targets = [
@@ -905,7 +928,7 @@ def main():
                 "--test-threads=1",
             ],
         )
-    if views_only:
+    if views_only or full_native:
         development_results["view-refinement"] = command(
             "view-refinement",
             [
@@ -1385,6 +1408,9 @@ def main():
             "lock_sha256": digest(worker / "Cargo.lock"),
             "target": str(target),
             "compiler_cache_reused": cache_reused,
+            "control_scope": "architecture-checkpoint-001"
+            if checkpoint_controls
+            else "existing-slot-default",
             "optimization_profile": optimization,
             "embedded_inputs": embedded_inputs,
             "scoped_quality": scoped_quality,

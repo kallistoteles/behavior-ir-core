@@ -605,7 +605,7 @@ impl Ground {
         let views_equal = self
             .views
             .as_ref()
-            .map(|v| v.versions_equal(&canonical) && v.materialize() == state);
+            .map(|v| v.projection_equal(&canonical, &history) && v.materialize() == state);
         Ok(crate::native_object! {
          "format" => crate::native_text!("core035.independent-state-audit.v1"),
          "history" => history.as_json(), "state" => state,
