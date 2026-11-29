@@ -1,0 +1,38 @@
+/var/tmp/behavior-ir-core036-v2/w038/project/Transition.lean:18:2: error: unsolved goals
+case pos
+s : State
+c : Child
+next revision : U64
+hs : Valid s
+hc : c ∈ rawChildren s.children
+ha : phase c.phase = Core037Model.Phase.active
+hr : ↑revision = ↑c.revision + 1
+x : Child
+hx : x ∈ rawChildren s.children
+he : bytes x.id = bytes c.id
+hm : childModel x = childModel c
+hrev : ↑x.revision = ↑c.revision
+hph : phase x.phase = Core037Model.Phase.active
+⊢ phase Phase.Terminal = Core037Model.Phase.terminal
+/var/tmp/behavior-ir-core036-v2/w038/project/Transition.lean:35:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  Core037Model.finishChildren (worldModel s).children (childModel c).id ↑next
+in the target expression
+  worldModel (candidateData s c next c.revision false).state =
+    let __src := worldModel s;
+    { parents := __src.parents, children := Core037Model.finishChildren (worldModel s).children (bytes c.id) ↑next,
+      coordinate :=
+        let __src := (worldModel s).coordinate;
+        { lineage := __src.lineage, record := __src.record, state := __src.state, position := ↑next } }
+
+s : State
+c : Child
+next : U64
+hs : Valid s
+hc : c ∈ rawChildren s.children
+ht : phase c.phase = Core037Model.Phase.terminal
+⊢ worldModel (candidateData s c next c.revision false).state =
+    let __src := worldModel s;
+    { parents := __src.parents, children := Core037Model.finishChildren (worldModel s).children (bytes c.id) ↑next,
+      coordinate :=
+        let __src := (worldModel s).coordinate;
+        { lineage := __src.lineage, record := __src.record, state := __src.state, position := ↑next } }

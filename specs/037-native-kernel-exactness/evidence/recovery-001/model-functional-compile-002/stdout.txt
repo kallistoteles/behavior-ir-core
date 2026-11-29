@@ -1,0 +1,148 @@
+/var/tmp/behavior-ir-core036-v2/w038/project/ModelLaws.lean:103:85: error: unsolved goals
+case unknown.history
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+i✝ : Core037Model.Id
+h✝¹ : ∀ c ∈ w.children, c.id ≠ i✝
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+h✝ : w.coordinate.position = maxCounter
+hb : Binding.requested childEntity i✝ = Binding.requested childEntity c✝.id
+⊢ Outcome.refused Refusal.unknownBinding =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal Preparation.historyPositionExhausted
+
+case unknown.revision
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+i✝ : Core037Model.Id
+h✝ : ∀ c ∈ w.children, c.id ≠ i✝
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+hp✝ : w.coordinate.position < maxCounter
+ha✝ : c✝.phase = Phase.active
+hr✝ : c✝.revision = maxCounter
+hb : Binding.requested childEntity i✝ = Binding.requested childEntity c✝.id
+⊢ Outcome.refused Refusal.unknownBinding =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal Preparation.entityRevisionExhausted
+
+case unknown.ready
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+i✝ : Core037Model.Id
+h✝ : ∀ c ∈ w.children, c.id ≠ i✝
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+hp✝ : w.coordinate.position < maxCounter
+hr✝ : c✝.phase = Phase.terminal ∨ c✝.revision < maxCounter
+hb : Binding.requested childEntity i✝ = Binding.requested childEntity c✝.id
+⊢ Outcome.refused Refusal.unknownBinding =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal
+      (Preparation.ready
+        { parents := w.parents, children := finishChildren w.children c✝.id (w.coordinate.position + 1),
+          coordinate :=
+            let __src := w.coordinate;
+            { lineage := __src.lineage, record := __src.record, state := __src.state,
+              position := w.coordinate.position + 1 } }
+        (c✝.phase == Phase.active))
+
+case history.history
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+c✝¹ : Child
+hc✝¹ : c✝¹ ∈ w.children
+h✝¹ : w.coordinate.position = maxCounter
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+h✝ : w.coordinate.position = maxCounter
+hb : Binding.requested childEntity c✝¹.id = Binding.requested childEntity c✝.id
+⊢ Outcome.allowed c✝¹.id c✝¹.phase Phase.terminal Preparation.historyPositionExhausted =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal Preparation.historyPositionExhausted
+
+case revision.ready
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+c✝¹ : Child
+hc✝¹ : c✝¹ ∈ w.children
+hp✝¹ : w.coordinate.position < maxCounter
+ha✝ : c✝¹.phase = Phase.active
+hr✝¹ : c✝¹.revision = maxCounter
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+hp✝ : w.coordinate.position < maxCounter
+hr✝ : c✝.phase = Phase.terminal ∨ c✝.revision < maxCounter
+hb : Binding.requested childEntity c✝¹.id = Binding.requested childEntity c✝.id
+⊢ Outcome.allowed c✝¹.id c✝¹.phase Phase.terminal Preparation.entityRevisionExhausted =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal
+      (Preparation.ready
+        { parents := w.parents, children := finishChildren w.children c✝.id (w.coordinate.position + 1),
+          coordinate :=
+            let __src := w.coordinate;
+            { lineage := __src.lineage, record := __src.record, state := __src.state,
+              position := w.coordinate.position + 1 } }
+        (c✝.phase == Phase.active))
+
+case ready.revision
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+c✝¹ : Child
+hc✝¹ : c✝¹ ∈ w.children
+hp✝¹ : w.coordinate.position < maxCounter
+hr✝¹ : c✝¹.phase = Phase.terminal ∨ c✝¹.revision < maxCounter
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+hp✝ : w.coordinate.position < maxCounter
+ha✝ : c✝.phase = Phase.active
+hr✝ : c✝.revision = maxCounter
+hb : Binding.requested childEntity c✝¹.id = Binding.requested childEntity c✝.id
+⊢ Outcome.allowed c✝¹.id c✝¹.phase Phase.terminal
+      (Preparation.ready
+        { parents := w.parents, children := finishChildren w.children c✝¹.id (w.coordinate.position + 1),
+          coordinate :=
+            let __src := w.coordinate;
+            { lineage := __src.lineage, record := __src.record, state := __src.state,
+              position := w.coordinate.position + 1 } }
+        (c✝¹.phase == Phase.active)) =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal Preparation.entityRevisionExhausted
+
+case ready.ready
+w : World
+hp : (List.map Parent.id w.parents).Nodup
+hn : (List.map Child.id w.children).Nodup
+href : ∀ c ∈ w.children, ∃ p ∈ w.parents, p.id = c.owner
+c✝¹ : Child
+hc✝¹ : c✝¹ ∈ w.children
+hp✝¹ : w.coordinate.position < maxCounter
+hr✝¹ : c✝¹.phase = Phase.terminal ∨ c✝¹.revision < maxCounter
+c✝ : Child
+hc✝ : c✝ ∈ w.children
+hp✝ : w.coordinate.position < maxCounter
+hr✝ : c✝.phase = Phase.terminal ∨ c✝.revision < maxCounter
+hb : Binding.requested childEntity c✝¹.id = Binding.requested childEntity c✝.id
+⊢ Outcome.allowed c✝¹.id c✝¹.phase Phase.terminal
+      (Preparation.ready
+        { parents := w.parents, children := finishChildren w.children c✝¹.id (w.coordinate.position + 1),
+          coordinate :=
+            let __src := w.coordinate;
+            { lineage := __src.lineage, record := __src.record, state := __src.state,
+              position := w.coordinate.position + 1 } }
+        (c✝¹.phase == Phase.active)) =
+    Outcome.allowed c✝.id c✝.phase Phase.terminal
+      (Preparation.ready
+        { parents := w.parents, children := finishChildren w.children c✝.id (w.coordinate.position + 1),
+          coordinate :=
+            let __src := w.coordinate;
+            { lineage := __src.lineage, record := __src.record, state := __src.state,
+              position := w.coordinate.position + 1 } }
+        (c✝.phase == Phase.active))

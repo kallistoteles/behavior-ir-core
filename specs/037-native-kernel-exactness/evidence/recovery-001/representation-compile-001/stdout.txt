@@ -1,0 +1,127 @@
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:71:30: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  core037_kernel.id_eq ?a ?b
+in the target expression
+  (match Parents.Cons p ps with
+    | Parents.Nil => Result.ok false
+    | Parents.Cons p rest => do
+      let b ← core037_kernel.id_eq p.id id
+      if b = true then Result.ok true else parent_exists rest id) =
+    Result.ok (decide (∃ p_1 ∈ rawParents (Parents.Cons p ps), bytes p_1.id = bytes id))
+
+case Cons
+id : core037_kernel.Id
+p : Parent
+ps : Parents
+ih : parent_exists ps id = Result.ok (decide (∃ p ∈ rawParents ps, bytes p.id = bytes id))
+⊢ (match Parents.Cons p ps with
+    | Parents.Nil => Result.ok false
+    | Parents.Cons p rest => do
+      let b ← core037_kernel.id_eq p.id id
+      if b = true then Result.ok true else parent_exists rest id) =
+    Result.ok (decide (∃ p_1 ∈ rawParents (Parents.Cons p ps), bytes p_1.id = bytes id))
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:78:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  core037_kernel.id_eq ?a ?b
+in the target expression
+  (match Children.Cons c cs with
+    | Children.Nil => Result.ok false
+    | Children.Cons c rest => do
+      let b ← core037_kernel.id_eq c.id id
+      if b = true then Result.ok true else child_exists rest id) =
+    Result.ok (decide (∃ c_1 ∈ rawChildren (Children.Cons c cs), bytes c_1.id = bytes id))
+
+case Cons
+id : core037_kernel.Id
+c : Child
+cs : Children
+ih : child_exists cs id = Result.ok (decide (∃ c ∈ rawChildren cs, bytes c.id = bytes id))
+⊢ (match Children.Cons c cs with
+    | Children.Nil => Result.ok false
+    | Children.Cons c rest => do
+      let b ← core037_kernel.id_eq c.id id
+      if b = true then Result.ok true else child_exists rest id) =
+    Result.ok (decide (∃ c_1 ∈ rawChildren (Children.Cons c cs), bytes c_1.id = bytes id))
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:85:27: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  core037_kernel.id_eq ?a ?b
+in the target expression
+  (match Children.Cons c cs with
+    | Children.Nil => Result.ok none
+    | Children.Cons c rest => do
+      let b ← core037_kernel.id_eq c.id id
+      if b = true then do
+          let c1 ← copy_child c
+          Result.ok (some c1)
+        else find_child rest id) =
+    Result.ok (List.find? (fun c => decide (bytes c.id = bytes id)) (rawChildren (Children.Cons c cs)))
+
+case Cons
+id : core037_kernel.Id
+c : Child
+cs : Children
+ih : find_child cs id = Result.ok (List.find? (fun c => decide (bytes c.id = bytes id)) (rawChildren cs))
+⊢ (match Children.Cons c cs with
+    | Children.Nil => Result.ok none
+    | Children.Cons c rest => do
+      let b ← core037_kernel.id_eq c.id id
+      if b = true then do
+          let c1 ← copy_child c
+          Result.ok (some c1)
+        else find_child rest id) =
+    Result.ok (List.find? (fun c => decide (bytes c.id = bytes id)) (rawChildren (Children.Cons c cs)))
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:92:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  parent_exists ?ps ?id
+in the target expression
+  (match Parents.Cons p ps with
+    | Parents.Nil => Result.ok true
+    | Parents.Cons p rest => do
+      let b ← parent_exists rest p.id
+      if b = true then Result.ok false else parents_unique rest) =
+    Result.ok (decide (List.map (fun p => bytes p.id) (rawParents (Parents.Cons p ps))).Nodup)
+
+case Cons
+p : Parent
+ps : Parents
+ih : parents_unique ps = Result.ok (decide (List.map (fun p => bytes p.id) (rawParents ps)).Nodup)
+⊢ (match Parents.Cons p ps with
+    | Parents.Nil => Result.ok true
+    | Parents.Cons p rest => do
+      let b ← parent_exists rest p.id
+      if b = true then Result.ok false else parents_unique rest) =
+    Result.ok (decide (List.map (fun p => bytes p.id) (rawParents (Parents.Cons p ps))).Nodup)
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:103:31: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  parent_exists ?ps ?id
+in the target expression
+  (match Children.Cons c cs with
+    | Children.Nil => Result.ok true
+    | Children.Cons c rest => do
+      let b ← parent_exists ps c.owner
+      if b = true then do
+          let b1 ← child_exists rest c.id
+          if b1 = true then Result.ok false else children_valid rest ps
+        else Result.ok false) =
+    Result.ok
+      (decide
+        ((List.map (fun c => bytes c.id) (rawChildren (Children.Cons c cs))).Nodup ∧
+          ∀ c_1 ∈ rawChildren (Children.Cons c cs), ∃ p ∈ rawParents ps, bytes p.id = bytes c_1.owner))
+
+case Cons
+ps : Parents
+c : Child
+cs : Children
+ih :
+  children_valid cs ps =
+    Result.ok
+      (decide
+        ((List.map (fun c => bytes c.id) (rawChildren cs)).Nodup ∧
+          ∀ c ∈ rawChildren cs, ∃ p ∈ rawParents ps, bytes p.id = bytes c.owner))
+⊢ (match Children.Cons c cs with
+    | Children.Nil => Result.ok true
+    | Children.Cons c rest => do
+      let b ← parent_exists ps c.owner
+      if b = true then do
+          let b1 ← child_exists rest c.id
+          if b1 = true then Result.ok false else children_valid rest ps
+        else Result.ok false) =
+    Result.ok
+      (decide
+        ((List.map (fun c => bytes c.id) (rawChildren (Children.Cons c cs))).Nodup ∧
+          ∀ c_1 ∈ rawChildren (Children.Cons c cs), ∃ p ∈ rawParents ps, bytes p.id = bytes c_1.owner))

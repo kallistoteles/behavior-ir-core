@@ -1,0 +1,75 @@
+/var/tmp/behavior-ir-core036-v2/w038/checks/core-wrong-view-proof-001/project/Execution.lean:47:6: error: unsolved goals
+case pos.none
+owner p : core037_kernel.Id
+n : U64
+vs : Views
+ih : update_views vs owner true = Result.ok (ofViews (List.map (fun p => viewStep p owner true) (rawViews vs)))
+h : bytes p = bytes owner
+hn : n.checked_sub 1#u64 = none
+⊢ (do
+      let value ←
+        match n.checked_sub 0#u64 with
+          | none => Result.ok 0#u64
+          | some m => Result.ok m
+      Result.ok
+          (Views.Cons p value
+            (ofViews
+              (List.map
+                (fun p =>
+                  (p.1,
+                    if bytes p.1 = bytes owner then
+                      match p.2.checked_sub 1#u64 with
+                      | none => 0#u64
+                      | some m => m
+                    else p.2))
+                (rawViews vs))))) =
+    Result.ok
+      (Views.Cons p 0#u64
+        (ofViews
+          (List.map
+            (fun p =>
+              (p.1,
+                if bytes p.1 = bytes owner then
+                  match p.2.checked_sub 1#u64 with
+                  | none => 0#u64
+                  | some m => m
+                else p.2))
+            (rawViews vs))))
+
+case pos.some
+owner p : core037_kernel.Id
+n : U64
+vs : Views
+ih : update_views vs owner true = Result.ok (ofViews (List.map (fun p => viewStep p owner true) (rawViews vs)))
+h : bytes p = bytes owner
+val✝ : U64
+hn : n.checked_sub 1#u64 = some val✝
+⊢ (do
+      let value ←
+        match n.checked_sub 0#u64 with
+          | none => Result.ok 0#u64
+          | some m => Result.ok m
+      Result.ok
+          (Views.Cons p value
+            (ofViews
+              (List.map
+                (fun p =>
+                  (p.1,
+                    if bytes p.1 = bytes owner then
+                      match p.2.checked_sub 1#u64 with
+                      | none => 0#u64
+                      | some m => m
+                    else p.2))
+                (rawViews vs))))) =
+    Result.ok
+      (Views.Cons p val✝
+        (ofViews
+          (List.map
+            (fun p =>
+              (p.1,
+                if bytes p.1 = bytes owner then
+                  match p.2.checked_sub 1#u64 with
+                  | none => 0#u64
+                  | some m => m
+                else p.2))
+            (rawViews vs))))

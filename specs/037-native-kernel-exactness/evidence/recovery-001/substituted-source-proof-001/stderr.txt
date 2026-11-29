@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/var/tmp/behavior-ir-core036-v2/w038/steps/substituted-source-proof-001/source/check_recovery_proof.py", line 36, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/var/tmp/behavior-ir-core036-v2/w038/steps/substituted-source-proof-001/source/check_recovery_proof.py", line 34, in main
+    result=check_declared_proof_v2(project=project,compiled=compiled,sdk=sdk,backend=Path(tools['backend']),env=env,modules=modules,roots=roots,expected_files=expected,out=work/'check',kernel_mode='selected-root-literal-replay-v2')
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/check_proofs.py", line 316, in check_declared_proof_v2
+    verify_sources()
+    ~~~~~~~~~~~~~~^^
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/check_proofs.py", line 314, in verify_sources
+    raise ValueError("DeclaredProofSourceChanged")
+ValueError: DeclaredProofSourceChanged

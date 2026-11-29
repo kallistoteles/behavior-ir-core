@@ -1,0 +1,14 @@
+/var/tmp/behavior-ir-core036-v2/w038/checks/core-unchanged-revision-proof-001/project/Execution.lean:111:4: error: unsolved goals
+case neg
+s : State
+c : Child
+next : U64
+hp : s.coordinate.position.checked_add 1#u64 = some next
+h : ¬phase c.phase = Core037Model.Phase.active
+⊢ (do
+      let revision ←
+        match c.revision.checked_add 1#u64 with
+          | none => Result.ok c.revision
+          | some revision1 => Result.ok revision1
+      Result.ok (Preparation.Ready (candidateData s c next revision true))) =
+    Result.ok (Preparation.Ready (candidateData s c next c.revision false))

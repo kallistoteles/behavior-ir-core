@@ -1,0 +1,507 @@
+{
+  "all_imported_constants_checked": false,
+  "all_required_selected_root_dependencies_freshly_checked": true,
+  "assumptions": [
+    "Pinned Rust/Aeneas/Charon frontend and generic primitive semantics",
+    "Adequate Rust stack/allocation resources; failures are operational, not semantic denial",
+    "Normalized LD8 finish only; native admission/legacy equality/authority/publication/history/durability outside scope"
+  ],
+  "benign_source_full_proof_accepted": true,
+  "controls": [
+    {
+      "case": "baseline",
+      "exit_code": 0,
+      "name": "core-proof-001",
+      "positive": true,
+      "reason": "Exact expected types, transitive axioms, fresh actual kernel and wrong-proof rejection",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "benign-core",
+      "exit_code": 0,
+      "name": "core-benign-core-proof-001",
+      "positive": true,
+      "reason": "Exact expected types, transitive axioms, fresh actual kernel and wrong-proof rejection",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "namespace",
+      "exit_code": 1,
+      "name": "core-namespace-proof-001",
+      "positive": false,
+      "reason": "lean-ProofRoot: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "omit-noop-assignment",
+      "exit_code": 1,
+      "name": "core-omit-noop-assignment-proof-001",
+      "positive": false,
+      "reason": "lean-ProofRoot: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "prefix-identity",
+      "exit_code": 1,
+      "name": "core-prefix-identity-proof-001",
+      "positive": false,
+      "reason": "lean-Equality: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "unchanged-revision",
+      "exit_code": 1,
+      "name": "core-unchanged-revision-proof-001",
+      "positive": false,
+      "reason": "lean-Execution: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "wrong-assignment",
+      "exit_code": 1,
+      "name": "core-wrong-assignment-proof-001",
+      "positive": false,
+      "reason": "lean-ProofRoot: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "wrong-binding",
+      "exit_code": 1,
+      "name": "core-wrong-binding-proof-001",
+      "positive": false,
+      "reason": "lean-ProofRoot: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "wrong-frame",
+      "exit_code": 1,
+      "name": "core-wrong-frame-proof-001",
+      "positive": false,
+      "reason": "lean-Execution: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "wrong-overflow-order",
+      "exit_code": 1,
+      "name": "core-wrong-overflow-order-proof-001",
+      "positive": false,
+      "reason": "lean-Execution: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "wrong-view",
+      "exit_code": 1,
+      "name": "core-wrong-view-proof-001",
+      "positive": false,
+      "reason": "lean-Execution: actual generated source theorem could not establish the unchanged semantic contract",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "weakened",
+      "exit_code": 1,
+      "name": "core-weakened-proof-001",
+      "positive": false,
+      "reason": "Independent expected type/axiom/source/dependency policy rejection: weakened",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "axiom",
+      "exit_code": 1,
+      "name": "core-axiom-proof-001",
+      "positive": false,
+      "reason": "Independent expected type/axiom/source/dependency policy rejection: axiom",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "post-freeze-source",
+      "exit_code": 1,
+      "name": "core-post-freeze-source-proof-001",
+      "positive": false,
+      "reason": "Independent expected type/axiom/source/dependency policy rejection: post-freeze-source",
+      "substantiated": true,
+      "tree_empty": true
+    },
+    {
+      "case": "missing-dependency",
+      "exit_code": 1,
+      "name": "core-missing-dependency-proof-001",
+      "positive": false,
+      "reason": "Independent expected type/axiom/source/dependency policy rejection: missing-dependency",
+      "substantiated": true,
+      "tree_empty": true
+    }
+  ],
+  "core_complete": false,
+  "distinct_native_mutant_and_benign_test_binaries": 10,
+  "format": "core037.complete-source-proof.v1",
+  "kernel_proof_established": true,
+  "production_ready": false,
+  "proof_closed_utc_ns": 1795972694003559380,
+  "proof_policy_controls_rejected": 4,
+  "raw_source_mutants_rejected": 9,
+  "retained_snapshots": [
+    {
+      "index": "evidence/recovery-001/axiom-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/axiom-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/benign-source-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/benign-source-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/benign-source-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/benign-source-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-axiom-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-axiom-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-benign-core-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-benign-core-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-benign-core-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-benign-core-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-missing-dependency-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-missing-dependency-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-namespace-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-namespace-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-namespace-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-namespace-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-omit-noop-assignment-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-omit-noop-assignment-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-omit-noop-assignment-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-omit-noop-assignment-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-post-freeze-source-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-post-freeze-source-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-prefix-identity-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-prefix-identity-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-prefix-identity-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-prefix-identity-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-root-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-root-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-root-complete-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-root-complete-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-unchanged-revision-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-unchanged-revision-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-unchanged-revision-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-unchanged-revision-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-weakened-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-weakened-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-assignment-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-assignment-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-binding-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-binding-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-binding-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-binding-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-frame-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-frame-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-frame-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-frame-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-overflow-order-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-overflow-order-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-overflow-order-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-overflow-order-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-view-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-view-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/core-wrong-view-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/core-wrong-view-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/equality-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/equality-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/execution-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/execution-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/execution-compile-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/execution-compile-002"
+    },
+    {
+      "index": "evidence/recovery-001/execution-compile-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/execution-compile-003"
+    },
+    {
+      "index": "evidence/recovery-001/import-8g-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/import-8g-001"
+    },
+    {
+      "index": "evidence/recovery-001/import-green-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/import-green-001"
+    },
+    {
+      "index": "evidence/recovery-001/import-red-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/import-red-001"
+    },
+    {
+      "index": "evidence/recovery-001/initialization-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/initialization-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/initialization-compile-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/initialization-compile-002"
+    },
+    {
+      "index": "evidence/recovery-001/initialization-compile-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/initialization-compile-003"
+    },
+    {
+      "index": "evidence/recovery-001/missing-dependency-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/missing-dependency-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/model-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/model-functional-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-functional-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/model-functional-compile-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-functional-compile-002"
+    },
+    {
+      "index": "evidence/recovery-001/model-functional-compile-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-functional-compile-003"
+    },
+    {
+      "index": "evidence/recovery-001/model-functional-compile-004-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-functional-compile-004"
+    },
+    {
+      "index": "evidence/recovery-001/model-functional-final-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-functional-final-001"
+    },
+    {
+      "index": "evidence/recovery-001/model-laws-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-laws-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/model-laws-compile-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-laws-compile-002"
+    },
+    {
+      "index": "evidence/recovery-001/model-laws-compile-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-laws-compile-003"
+    },
+    {
+      "index": "evidence/recovery-001/model-laws-compile-004-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/model-laws-compile-004"
+    },
+    {
+      "index": "evidence/recovery-001/native-cache-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/native-cache-001"
+    },
+    {
+      "index": "evidence/recovery-001/native-cache-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/native-cache-002"
+    },
+    {
+      "index": "evidence/recovery-001/native-quality-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/native-quality-001"
+    },
+    {
+      "index": "evidence/recovery-001/representation-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/representation-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/representation-compile-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/representation-compile-002"
+    },
+    {
+      "index": "evidence/recovery-001/representation-compile-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/representation-compile-003"
+    },
+    {
+      "index": "evidence/recovery-001/representation-compile-004-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/representation-compile-004"
+    },
+    {
+      "index": "evidence/recovery-001/representation-compile-005-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/representation-compile-005"
+    },
+    {
+      "index": "evidence/recovery-001/representation-compile-006-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/representation-compile-006"
+    },
+    {
+      "index": "evidence/recovery-001/sdk-install-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/sdk-install-001"
+    },
+    {
+      "index": "evidence/recovery-001/small-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/small-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/small-proof-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/small-proof-002"
+    },
+    {
+      "index": "evidence/recovery-001/small-proof-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/small-proof-003"
+    },
+    {
+      "index": "evidence/recovery-001/small-proof-004-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/small-proof-004"
+    },
+    {
+      "index": "evidence/recovery-001/substituted-source-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/substituted-source-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/terminal-assignment-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/terminal-assignment-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/transition-compile-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/transition-compile-001"
+    },
+    {
+      "index": "evidence/recovery-001/transition-compile-002-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/transition-compile-002"
+    },
+    {
+      "index": "evidence/recovery-001/transition-compile-003-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/transition-compile-003"
+    },
+    {
+      "index": "evidence/recovery-001/transition-compile-004-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/transition-compile-004"
+    },
+    {
+      "index": "evidence/recovery-001/transition-compile-005-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/transition-compile-005"
+    },
+    {
+      "index": "evidence/recovery-001/transition-compile-006-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/transition-compile-006"
+    },
+    {
+      "index": "evidence/recovery-001/weakened-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/weakened-proof-001"
+    },
+    {
+      "index": "evidence/recovery-001/wrong-source-extract-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/wrong-source-extract-001"
+    },
+    {
+      "index": "evidence/recovery-001/wrong-source-proof-001-source.json",
+      "retained_root": "evidence/recovery-001/source-snapshots/wrong-source-proof-001"
+    }
+  ],
+  "roots": [
+    {
+      "declaration": "Core037Proof.bytes_injective",
+      "expected_type": "Function.Injective Core037Proof.bytes",
+      "id": "byte_projection_injective"
+    },
+    {
+      "declaration": "Core037Proof.id_eq_exact",
+      "expected_type": "\u2200 (a b : core037_kernel.Id), core037_kernel.id_eq a b = Aeneas.Std.Result.ok (decide (Core037Proof.bytes a = Core037Proof.bytes b))",
+      "id": "actual_id_equality"
+    },
+    {
+      "declaration": "Core037Proof.initialization_exact",
+      "expected_type": "\u2200 (ps : core037_kernel.Parents) (cs : core037_kernel.Children) (coord : core037_kernel.Coordinate), \u2203 result, core037_kernel.\u00abinitialize\u00bb ps cs coord = Aeneas.Std.Result.ok result \u2227 (result.isSome = true \u2194 Core037Model.RefValid (Core037Proof.worldModel \u27e8ps,cs,core037_kernel.Views.Nil,coord\u27e9) \u2227 Core037Proof.CountsFit ps cs) \u2227 \u2200 s, result = some s \u2192 s.parents = ps \u2227 s.children = cs \u2227 s.coordinate = coord \u2227 Core037Proof.Valid s",
+      "id": "initialization_exact"
+    },
+    {
+      "declaration": "Core037Proof.finish_and_views_exact",
+      "expected_type": "\u2200 (s : core037_kernel.State), Core037Proof.Valid s \u2192 \u2200 (b : core037_kernel.Binding), \u2203 result, core037_kernel.finish s b = Aeneas.Std.Result.ok result \u2227 Core037Model.Finish (Core037Proof.worldModel s) (Core037Proof.bindingModel b) (Core037Proof.outcomeModel result) \u2227 \u2200 assignment candidate, result = core037_kernel.Outcome.Allowed assignment (core037_kernel.Preparation.Ready candidate) \u2192 Core037Proof.Valid candidate.state",
+      "id": "finish_and_views_exact"
+    },
+    {
+      "declaration": "Core037Proof.model_finish_functional",
+      "expected_type": "\u2200 (w : Core037Model.World), Core037Model.RefValid w \u2192 \u2200 (b : Core037Model.Binding) (r1 r2 : Core037Model.Outcome), Core037Model.Finish w b r1 \u2192 Core037Model.Finish w b r2 \u2192 r1 = r2",
+      "id": "model_finish_functional"
+    },
+    {
+      "declaration": "Core037Proof.finish_complete_exact",
+      "expected_type": "\u2200 (s : core037_kernel.State), Core037Proof.Valid s \u2192 \u2200 (b : core037_kernel.Binding), \u2203 result, core037_kernel.finish s b = Aeneas.Std.Result.ok result \u2227 (\u2200 model_result, Core037Model.Finish (Core037Proof.worldModel s) (Core037Proof.bindingModel b) model_result \u2194 model_result = Core037Proof.outcomeModel result) \u2227 \u2200 assignment candidate, result = core037_kernel.Outcome.Allowed assignment (core037_kernel.Preparation.Ready candidate) \u2192 Core037Proof.Valid candidate.state",
+      "id": "finish_complete_exact"
+    },
+    {
+      "declaration": "Core037Proof.public_projections_exact",
+      "expected_type": "\u2200 (s : core037_kernel.State) (id : core037_kernel.Id), core037_kernel.child s id = Aeneas.Std.Result.ok ((Core037Proof.rawChildren s.children).find? (fun c => decide (Core037Proof.bytes c.id = Core037Proof.bytes id))) \u2227 core037_kernel.parent s id = Aeneas.Std.Result.ok ((Core037Proof.rawParents s.parents).find? (fun p => decide (Core037Proof.bytes p.id = Core037Proof.bytes id))) \u2227 core037_kernel.position s = Aeneas.Std.Result.ok s.coordinate.position \u2227 core037_kernel.coordinate s = Aeneas.Std.Result.ok s.coordinate \u2227 core037_kernel.active_count s id = Aeneas.Std.Result.ok (((Core037Proof.rawViews s.views).find? (fun p => decide (Core037Proof.bytes p.1 = Core037Proof.bytes id))).map Prod.snd)",
+      "id": "public_projections_exact"
+    }
+  ],
+  "rust_source_sha256": "8671582bd15c8266861894df30a6698d87440bed32332b133791d1a154ec3692",
+  "selected_root_transitive_declarations": 4439,
+  "source_files": {
+    "Equality": "aab8dce4a55b498560fabc3845f2a2bbeffe49605aab4b87a2972104e2322f46",
+    "Execution": "1824a29d61b4a2a87239369682a8c75e7c32467da45936113e5aec36ef944c14",
+    "Kernel": "89247c20f5d16a0a69e572bca1d80ed3d0c5e179a04ed8a4201cb2fa6b7dddb7",
+    "Model": "0bd6256d07096f17bf00c1cdaa858e85ef8c3083020166cb952d61df5cbdbd6e",
+    "ModelLaws": "f730af09a42c5647258ad1c75d688f0db5396d8f7547c451ca31f2e83409fe6f",
+    "ProofRoot": "edfd68d885f92b3ead9b8f29a461d2d0b8daa959e6db1379b1862e0aa24f7e56",
+    "Representation": "6762a458df85c0f9106b298fe2a1b5cd27804756d0f5044b14ec168644f23425",
+    "Transition": "bdacfef0718ba2de5d0bf19c968379d58930ed774174700839f60900f2583555"
+  },
+  "status": "proved_for_declared_normalized_profile"
+}

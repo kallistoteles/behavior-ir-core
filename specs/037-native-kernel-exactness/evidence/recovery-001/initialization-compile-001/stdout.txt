@@ -1,0 +1,29 @@
+/var/tmp/behavior-ir-core036-v2/w038/project/ProofRoot.lean:20:10: error: Type mismatch: After simplification, term
+  hviews
+ has type
+  ¬CountsFit ps cs
+but is expected to have type
+  Core037Model.RefValid (worldModel { parents := ps, children := cs, views := Views.Nil, coordinate := coord }) →
+    ¬CountsFit ps cs
+/var/tmp/behavior-ir-core036-v2/w038/project/ProofRoot.lean:24:8: error: unsolved goals
+case pos.some.refine_1
+ps : Parents
+cs : Children
+coord : Coordinate
+href :
+  Core037Model.RefValid (worldModel { parents := ps, children := cs, views := Views.Nil, coordinate := coord }) ↔
+    (List.map (fun p => bytes p.id)
+          (rawParents { parents := ps, children := cs, views := Views.Nil, coordinate := coord }.parents)).Nodup ∧
+      (List.map (fun c => bytes c.id)
+            (rawChildren { parents := ps, children := cs, views := Views.Nil, coordinate := coord }.children)).Nodup ∧
+        ∀ c ∈ rawChildren { parents := ps, children := cs, views := Views.Nil, coordinate := coord }.children,
+          ∃ p ∈ rawParents { parents := ps, children := cs, views := Views.Nil, coordinate := coord }.parents,
+            bytes p.id = bytes c.owner
+hp : (List.map (fun p => bytes p.id) (rawParents ps)).Nodup
+hc :
+  (List.map (fun c => bytes c.id) (rawChildren cs)).Nodup ∧
+    ∀ c ∈ rawChildren cs, ∃ p ∈ rawParents ps, bytes p.id = bytes c.owner
+vs : Views
+ho : build_views ps cs = Result.ok (some vs)
+hviews : ViewResult ps cs (some vs)
+⊢ ∀ c ∈ rawChildren cs, ∃ p ∈ rawParents ps, bytes p.id = bytes c.owner

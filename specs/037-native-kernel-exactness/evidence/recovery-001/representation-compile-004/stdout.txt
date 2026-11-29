@@ -1,0 +1,35 @@
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:131:154: warning: This simp argument is unused:
+  List.filter_cons
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [countNat, Core037Model.activeCount, rawChildren, childModel, phase, h, Nat.add_comm, he]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:190:39: error: Tactic `rfl` failed: The left-hand side
+  build_views Parents.Nil cs
+is not definitionally equal to the right-hand side
+  Result.ok (some Views.Nil)
+
+case Nil.refine_1
+cs : Children
+⊢ build_views Parents.Nil cs = Result.ok (some Views.Nil)
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:217:8: error: unsolved goals
+case Cons.some.some.right
+cs : Children
+p : Parent
+ps : Parents
+n : U64
+hn : count_children cs p.id = Result.ok (some n)
+hcount : ↑n = countNat cs p.id
+vs : Views
+hv : build_views ps cs = Result.ok (some vs)
+hviews : CountsFit ps cs ∧ viewsModel vs = List.map (fun p => (bytes p.id, countNat cs p.id)) (rawParents ps)
+⊢ List.map (fun x => (bytes x.1, ↑x.2)) (rawViews vs) =
+    List.map (fun p => (bytes p.id, countNat cs p.id)) (rawParents ps)
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:217:47: warning: This simp argument is unused:
+  hviews.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [viewsModel, rawViews, rawParents, hcount]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`

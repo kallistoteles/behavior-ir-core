@@ -21,9 +21,9 @@ def read(path):
     path = guarded(path)
     if path.stat().st_size > 32 * 1024**2: raise ValueError("ReceiptLimit")
     return path.read_bytes()
-def validate_profile(profile):
-    raw = read(F / "inputs/profile.json")
-    if hashlib.sha256(raw).hexdigest() != PROFILE_SHA: raise ValueError("ProfileIdentity")
+def validate_profile(profile, *, profile_path=None, expected_sha=None):
+    raw = read(F / "inputs/profile.json" if profile_path is None else profile_path)
+    if hashlib.sha256(raw).hexdigest() != (PROFILE_SHA if expected_sha is None else expected_sha): raise ValueError("ProfileIdentity")
     expected = json.loads(raw)
     if profile != expected: raise ValueError("ProfileMismatch")
     for ref in profile["inputs"]:
@@ -38,18 +38,22 @@ def validate_profile(profile):
         if not path.is_dir() or st.st_uid != os.getuid() or st.st_mode & 0o077:
             raise ValueError("OwnedRoot")
     return copy.deepcopy(profile)
-def allocation_check():
-    a = json.loads(read(F/"inputs/allocation.json"))
+def allocation_check(allocation_path=None, *, repair=False):
+    a = json.loads(read(F/"inputs/allocation.json" if allocation_path is None else allocation_path))
     mono = time.monotonic_ns()
     if mono < a["clock_sample_monotonic_ns"]: raise ValueError("AllocationClockChanged")
     elapsed = max(time.time() - a["goal_created_utc_seconds"],
         (a["clock_sample_utc_ns"] - a["goal_created_utc_seconds"]*10**9 + mono - a["clock_sample_monotonic_ns"])/10**9)
-    if elapsed < 0 or elapsed >= min(a["engineering_cap_seconds"], a["tooling_cap_seconds"]):
+    cap = a["repair_cap_seconds"] if repair else min(a["engineering_cap_seconds"], a.get("tooling_cap_seconds", a["engineering_cap_seconds"]))
+    if "boot_id" in a and a["boot_id"] != Path("/proc/sys/kernel/random/boot_id").read_text().strip(): raise ValueError("AllocationBootChanged")
+    if elapsed < 0 or elapsed >= cap:
         raise ValueError("CumulativeGateAllocationExceeded")
 class GateRunner37(V2Runner):
-    def __init__(self):
-        allocation_check()
-        self.profile = validate_profile(json.loads(read(F/"inputs/profile.json")))
+    def __init__(self, *, profile_path=None, expected_sha=None, allocation_path=None, repair=False):
+        self.allocation_path, self.repair = allocation_path, repair
+        allocation_check(allocation_path, repair=repair)
+        profile_path = F/"inputs/profile.json" if profile_path is None else profile_path
+        self.profile = validate_profile(json.loads(read(profile_path)), profile_path=profile_path, expected_sha=expected_sha)
         self.limits = self.profile["limits"]
         self.roots = {k: Path(v) for k,v in self.profile["roots"].items()}
         self.started_ns = time.monotonic_ns()
@@ -63,6 +67,6 @@ class GateRunner37(V2Runner):
         self.growth_scope = "registered_actual_roots"
         self.free_scope = "actual_registered_volumes"
     def run(self, *args, **kwargs):
-        allocation_check()
+        allocation_check(self.allocation_path, repair=self.repair)
         kwargs.setdefault("file_limit_bytes", 128*1024**2)
         return super().run(*args, **kwargs)

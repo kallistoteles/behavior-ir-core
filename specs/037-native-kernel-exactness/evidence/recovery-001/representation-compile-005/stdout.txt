@@ -1,0 +1,18 @@
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:228:92: error: unsolved goals
+s : State
+⊢ ((List.map (Core037Model.Parent.id ∘ parentModel) (rawParents s.parents)).Nodup ∧
+      (List.map (Core037Model.Child.id ∘ childModel) (rawChildren s.children)).Nodup ∧
+        ∀ a ∈ rawChildren s.children, ∃ a_2 ∈ rawParents s.parents, bytes a_2.id = bytes a.owner) ↔
+    (List.map (fun p => bytes p.id) (rawParents s.parents)).Nodup ∧
+      (List.map (fun c => bytes c.id) (rawChildren s.children)).Nodup ∧
+        ∀ c ∈ rawChildren s.children, ∃ p ∈ rawParents s.parents, bytes p.id = bytes c.owner
+/var/tmp/behavior-ir-core036-v2/w038/project/Representation.lean:233:2: error: Type mismatch: After simplification, term
+  h
+ has type
+  @Eq (List (Core037Model.Id × ℕ)) (viewsModel vs)
+    (List.map (fun p => (bytes p.id, Core037Model.activeCount (List.map childModel (rawChildren cs)) (bytes p.id)))
+      (rawParents ps))
+but is expected to have type
+  @Eq (List (Core037Model.Id × ℕ)) (viewsModel vs)
+    (List.map ((fun p => (p.id, Core037Model.activeCount (List.map childModel (rawChildren cs)) p.id)) ∘ parentModel)
+      (rawParents ps))

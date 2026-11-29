@@ -1,0 +1,16 @@
+/var/tmp/behavior-ir-core036-v2/w038/checks/core-wrong-assignment-proof-001/project/ProofRoot.lean:79:8: error: unsolved goals
+case pos.some.refine_1
+s : State
+hs : Valid s
+entity id : core037_kernel.Id
+he : bytes entity = Core037Model.childEntity
+c : Child
+hf : List.find? (fun c => decide (bytes c.id = bytes id)) (rawChildren s.children) = some c
+hc : c ∈ rawChildren s.children
+hi : bytes c.id = bytes id
+hp :
+  Core037Model.Finish (worldModel s) (Core037Model.Binding.requested Core037Model.childEntity (bytes c.id))
+      (Core037Model.Outcome.allowed (bytes c.id) (phase c.phase) Core037Model.Phase.terminal
+        (preparationModel (prepData s c))) ∧
+    ∀ (cand : Candidate), prepData s c = Preparation.Ready cand → Valid cand.state
+⊢ False
