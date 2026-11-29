@@ -1,0 +1,72 @@
+{
+  "amendment": "Add the second concrete Clippy lint for the same explicit source match; no behavior change; no controls had run against original contract",
+  "baseline_source_sha256": "8671582bd15c8266861894df30a6698d87440bed32332b133791d1a154ec3692",
+  "formal_controls": "Not executed: no accepting actual-source proof path; expected type/axiom/kernel/mutant controls remain unmet",
+  "format": "core037.controls.v1",
+  "native_cases": [
+    {
+      "expected": "test-failure",
+      "id": "wrong-assignment",
+      "kind": "replace",
+      "new": "new: Phase::Active",
+      "old": "new: Phase::Terminal"
+    },
+    {
+      "expected": "test-failure",
+      "id": "omit-noop-assignment",
+      "kind": "replace",
+      "new": "if !active(&c.phase) { return Outcome::Refused(Refusal::UnknownBinding); }\n                        let assignment = Assignment {",
+      "old": "let assignment = Assignment {"
+    },
+    {
+      "expected": "test-failure",
+      "id": "wrong-binding",
+      "kind": "replace",
+      "new": "Binding::Missing => Outcome::Refused(Refusal::UnknownBinding)",
+      "old": "Binding::Missing => Outcome::Refused(Refusal::MissingBinding)"
+    },
+    {
+      "expected": "test-failure",
+      "id": "wrong-view",
+      "kind": "replace",
+      "new": "match n.checked_sub(0)",
+      "old": "match n.checked_sub(1)"
+    },
+    {
+      "expected": "test-failure",
+      "id": "wrong-frame",
+      "kind": "replace",
+      "new": "                state: copy_digest(&s.coordinate.record),",
+      "old": "                state: copy_digest(&s.coordinate.state),"
+    },
+    {
+      "expected": "test-failure",
+      "id": "wrong-overflow-order",
+      "kind": "replace",
+      "new": "fn prepare(s: &State, c: &Child) -> Preparation {\n    if active(&c.phase) && c.revision == u64::MAX { return Preparation::EntityRevisionExhausted; }",
+      "old": "fn prepare(s: &State, c: &Child) -> Preparation {"
+    },
+    {
+      "expected": "test-failure",
+      "id": "unchanged-revision",
+      "kind": "replace",
+      "new": "candidate(s, c, next, c.revision.wrapping_add(1), true)",
+      "old": "candidate(s, c, next, c.revision, false)"
+    },
+    {
+      "expected": "test-failure",
+      "id": "prefix-identity",
+      "kind": "replace",
+      "new": "(Id::Nil, _) => true,",
+      "old": "(Id::Nil, Id::Nil) => true,"
+    },
+    {
+      "expected": "pass",
+      "id": "benign-comment",
+      "kind": "append-comment",
+      "new": "\n// Behavior-preserving source-identity control.\n"
+    }
+  ],
+  "scope": "Compiled native tests only; do not establish theorem discrimination or T016-T019 acceptance",
+  "supersedes_sha256": "0474d0ca0b43e26711c218645deb206599f0c252c8430ff5145cd5aa95ce71ab"
+}

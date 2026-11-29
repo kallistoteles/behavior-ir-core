@@ -1,0 +1,80 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 10 tests
+test binding_precedes_overflow ... FAILED
+test buckets_zero_and_unknown ... FAILED
+test byte_identity ... FAILED
+test changed_finish ... FAILED
+test closed_owner_has_no_finish_guard ... FAILED
+test namespace_separation ... FAILED
+test ordered_exhaustion ... FAILED
+test other_owner_and_repeat ... FAILED
+test structural_rejection ... ok
+test unchanged_assignment_and_no_version ... FAILED
+
+failures:
+
+---- binding_precedes_overflow stdout ----
+
+thread 'binding_precedes_overflow' (3579613) panicked at tests/contract.rs:8:208:
+valid initialization refused
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- buckets_zero_and_unknown stdout ----
+
+thread 'buckets_zero_and_unknown' (3579614) panicked at tests/contract.rs:8:208:
+valid initialization refused
+
+---- byte_identity stdout ----
+
+thread 'byte_identity' (3579615) panicked at tests/contract.rs:11:29:
+assertion failed: id_eq(&id(b"\xc3\xa5/long"), &id(b"\xc3\xa5/long"))
+
+---- changed_finish stdout ----
+
+thread 'changed_finish' (3579616) panicked at tests/contract.rs:8:208:
+valid initialization refused
+
+---- closed_owner_has_no_finish_guard stdout ----
+
+thread 'closed_owner_has_no_finish_guard' (3579617) panicked at tests/contract.rs:8:208:
+valid initialization refused
+
+---- namespace_separation stdout ----
+
+thread 'namespace_separation' (3579618) panicked at tests/contract.rs:18:204:
+called `Option::unwrap()` on a `None` value
+
+---- ordered_exhaustion stdout ----
+
+thread 'ordered_exhaustion' (3579619) panicked at tests/contract.rs:8:208:
+valid initialization refused
+
+---- other_owner_and_repeat stdout ----
+
+thread 'other_owner_and_repeat' (3579620) panicked at tests/contract.rs:20:327:
+called `Option::unwrap()` on a `None` value
+
+---- unchanged_assignment_and_no_version stdout ----
+
+thread 'unchanged_assignment_and_no_version' (3579622) panicked at tests/contract.rs:8:208:
+valid initialization refused
+
+
+failures:
+    binding_precedes_overflow
+    buckets_zero_and_unknown
+    byte_identity
+    changed_finish
+    closed_owner_has_no_finish_guard
+    namespace_separation
+    ordered_exhaustion
+    other_owner_and_repeat
+    unchanged_assignment_and_no_version
+
+test result: FAILED. 1 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

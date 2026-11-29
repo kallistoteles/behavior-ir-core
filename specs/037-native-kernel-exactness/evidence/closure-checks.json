@@ -1,0 +1,514 @@
+{
+  "cleanup_reason": "No cleanup needed: allocation fits actual free floors; historical evidence preserved",
+  "cumulative_seconds_conservatively_charged_to_both_budgets": 2800.774097273,
+  "engineering_cap_seconds": 28800,
+  "formal_proof_accepted": false,
+  "format": "core037.closure-checks.v1",
+  "free_bytes": {
+    "data": 4524478464,
+    "root": 28017537024
+  },
+  "functional_foreign_functions": 3,
+  "named_tools": [
+    {
+      "bytes": 40693480,
+      "group": "native",
+      "matched": true,
+      "name": "cargo",
+      "path": "/nix/store/g3b44129gm5z6wglnia7dzhmnrzlba77-cargo-1.98.1-x86_64-unknown-linux-gnu/bin/cargo",
+      "resolved_path": "/nix/store/g3b44129gm5z6wglnia7dzhmnrzlba77-cargo-1.98.1-x86_64-unknown-linux-gnu/bin/cargo",
+      "sha256": "38ee377070f532b126fed6f02deb2bb18c0af641f756890323685872dd364396"
+    },
+    {
+      "bytes": 1287656,
+      "group": "native",
+      "matched": true,
+      "name": "cargo-clippy",
+      "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo-clippy",
+      "resolved_path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo-clippy",
+      "sha256": "6a011d6622b8b6d2a653d973a8bb704a2e4e312d310bcfcdd2efa92c0435cbb9"
+    },
+    {
+      "bytes": 11497,
+      "group": "native",
+      "matched": true,
+      "name": "cc",
+      "path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+      "resolved_path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/gcc",
+      "sha256": "450fa1e55d5a9b78873f14eb6c4c3823d3226eb1399a4554704d644364707811"
+    },
+    {
+      "bytes": 15776,
+      "group": "native",
+      "matched": true,
+      "name": "python",
+      "path": "/nix/store/9r02ykx9y35lf4gk6gc30gnag1y8ncp7-python3-3.13.15/bin/python3.13",
+      "resolved_path": "/nix/store/9r02ykx9y35lf4gk6gc30gnag1y8ncp7-python3-3.13.15/bin/python3.13",
+      "sha256": "cdb41005ecd42de8bc23631db02f2715ed71c9d03cf4f58cb764db6db005cb4f"
+    },
+    {
+      "bytes": 656848,
+      "group": "native",
+      "matched": true,
+      "name": "rustc",
+      "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "resolved_path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "sha256": "0beece94b8c81cc784a21a1d556c5915275072e767d34d0d32276af329e97250"
+    },
+    {
+      "bytes": 5302256,
+      "group": "native",
+      "matched": true,
+      "name": "rustfmt",
+      "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustfmt",
+      "resolved_path": "/nix/store/ki4ycpj1h0057vx0wa018jni1m93pkw5-rustfmt-preview-1.98.1-x86_64-unknown-linux-gnu/bin/rustfmt",
+      "sha256": "187c7a2b8302e239d9c53292df201de42cbe8a80fb1288efd64ef6a11bce94cb"
+    },
+    {
+      "bytes": 35753464,
+      "group": "analysis",
+      "matched": true,
+      "name": "aeneas",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/aeneas",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/aeneas",
+      "sha256": "dec3bea49b6e361844e03ac768ba73835b57f8eb537a48efe462fb58846f24b0"
+    },
+    {
+      "bytes": 36147120,
+      "group": "analysis",
+      "matched": true,
+      "name": "cargo",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/cargo",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/cargo",
+      "sha256": "da33dc02cca953f067dedd00c82303d94545066124569c3f8d7555273fb0fa2e"
+    },
+    {
+      "bytes": 18054048,
+      "group": "analysis",
+      "matched": true,
+      "name": "charon",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+      "sha256": "6a2488b5622780ebcb5c6a2e23f88307b4f1236f2e58ebbfbcde06890bc34724"
+    },
+    {
+      "bytes": 26883448,
+      "group": "analysis",
+      "matched": true,
+      "name": "charon-driver",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon-driver",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon-driver",
+      "sha256": "b8757eed687b6e849a0257a5be2edd249b494fe83692481907316509217c1540"
+    },
+    {
+      "bytes": 656872,
+      "group": "analysis",
+      "matched": true,
+      "name": "rustc",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/rustc",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/rustc",
+      "sha256": "d32bc350244a3e07f3408e9cc05bebb2a0b18e4b2705977626d9999e4dfa98bb"
+    },
+    {
+      "bytes": 21792,
+      "group": "lean",
+      "matched": true,
+      "name": "lake",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lake",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lake",
+      "sha256": "eb409edfe2a47792880ed9d8eec5306b185f1650ef102019cde14b6043b0a43c"
+    },
+    {
+      "bytes": 17192,
+      "group": "lean",
+      "matched": true,
+      "name": "lean",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+      "sha256": "ce564eec4a78037546ea3f6ab225899eb143e85000aa4aa830b58761d63f3b04"
+    },
+    {
+      "bytes": 71264,
+      "group": "lean",
+      "matched": true,
+      "name": "leanchecker",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "sha256": "4a80aa1617d3a981fb194652bdba2d6f97d4d93f95f22f526807c1c23cc13f1d"
+    },
+    {
+      "bytes": 9740320,
+      "group": "lean",
+      "matched": true,
+      "name": "leanchecker-paranoid",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanchecker-paranoid",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanchecker-paranoid",
+      "sha256": "8f60aa1e0c296a5fa3cc55b9c6d6136764622552c96a955434963a045704dcb7"
+    },
+    {
+      "bytes": 732856,
+      "group": "lean",
+      "matched": true,
+      "name": "leanexport",
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanexport",
+      "resolved_path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanexport",
+      "sha256": "28bd41c2b8224436c63e18d6ee682b2df462dee28bec0415cc63a9b3ef67493e"
+    }
+  ],
+  "owned_tree_fence_absent": true,
+  "receipts": [
+    {
+      "exit_code": 1,
+      "path": "specs/037-native-kernel-exactness/evidence/canonical-gate-001/receipt.json",
+      "sha256": "4487a140a3bb01f88f2d8814de4a1e19d1a06f6a12ad361f8a0f8d88c63de68e",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.496570123
+    },
+    {
+      "exit_code": 1,
+      "path": "specs/037-native-kernel-exactness/evidence/canonical-gate-002/receipt.json",
+      "sha256": "682d9ec739768479749ef5cfd23603e6783136039f0fb9af3c7c06f5637d7b1d",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 4.550231857
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/clippy-001/receipt.json",
+      "sha256": "1ca3b810e8c24b956bd5e2045ec25d79924fe626122663802b345418f4d0fedd",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.656024239
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/clippy-final-001/receipt.json",
+      "sha256": "3bb621b1c5ad7762107a8750bf654f4d0f46501c8fb977bc0c870df8a74112a0",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.518777226
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/clippy-final-002/receipt.json",
+      "sha256": "a3a97efc1025075b63a069547b86f4304237d80a7bf143ef44557d44b9c64c8f",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.592537034
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/control-benign-comment-001/receipt.json",
+      "sha256": "439f0bc6a5660fa02658bb1ace3f24c6b032abffcc0483625ff567b593c2afe1",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.92902547
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-omit-noop-assignment-001/receipt.json",
+      "sha256": "888b21d530741e313a7bddd50b5b105771cc08eb24a7de14bc4d82db3c13464e",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.873147756
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-prefix-identity-001/receipt.json",
+      "sha256": "389bbd9d993b60d794833c761a767713d5236e02b6ca508305b0e22b5e4b3a4b",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.896970302
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-unchanged-revision-001/receipt.json",
+      "sha256": "9a07120ccaf8d01a77aec555103a81191d970f618699c54dceecbfee7456a02f",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.887815414
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-wrong-assignment-001/receipt.json",
+      "sha256": "5954decc2ad18d7757f5f4af49c70ae7e43e7b8bf3cf1065e477ccda7b82e708",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.880586271
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-wrong-binding-001/receipt.json",
+      "sha256": "bfa4f811e0243b68f6c25db27e7e84383b802c0291a3ec6348d22ae095d125e9",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.890448054
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-wrong-frame-001/receipt.json",
+      "sha256": "00fb8a832d9ab14b3b7d1c8cd61c292ff86879dd650c8f3394d9b21585fa5887",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.883015883
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-wrong-overflow-order-001/receipt.json",
+      "sha256": "bfbad50378203402f74adb5330dd0f48e2ff64d8d8707e722585faa9adf4710e",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.89778108
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/control-wrong-view-001/receipt.json",
+      "sha256": "e7aaf53d8cf76bf7b3a98598c8c36b6a0916a67daa8ed3b6c1c38f3779ed1e81",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.878416388
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/extract-001/receipt.json",
+      "sha256": "6081dae0a745d6a218d93ee3668c0c68301a8cffbe783c6268e68b28b208e971",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.855626781
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/extract-002/receipt.json",
+      "sha256": "3f49052b30ac416262247477b6f06d4af5867d879f0c00139d28b18a86318b64",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.420598218
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/extract-final-001/receipt.json",
+      "sha256": "774035c6e2a4b8285b5b167c0cf08dfc4d4dec9ae5540d3800addb498f8e68f5",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 1.088104216
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/fmt-final-001/receipt.json",
+      "sha256": "eb18f9c7d493c07e66aa60c0e04113365d3767afec488a910cd71912adcdd235",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.286801732
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/fmt-final-002/receipt.json",
+      "sha256": "397e476f05bd31eda2e9e074309deb4c2c3b664243346c74e3de6dba412442e3",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.28519159
+    },
+    {
+      "exit_code": 1,
+      "path": "specs/037-native-kernel-exactness/evidence/generated-compile-001/receipt.json",
+      "sha256": "7451b0b10769f31217fd4b3e59d4ec35d31a557ee28a7cefa06ddbf504935cf3",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 42.436338539
+    },
+    {
+      "exit_code": 1,
+      "path": "specs/037-native-kernel-exactness/evidence/generated-direct-001/receipt.json",
+      "sha256": "8ba8593ef8a24993be5b69aa16cea942d31312b3ab63806599c81c5099a3a381",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 43.74285253
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/native-final-001/receipt.json",
+      "sha256": "bee39ad4a184322b2fbd3ec601b20c4f72a56b136e88b2161f3ab1460831bcfe",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 1.081193505
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/native-final-002/receipt.json",
+      "sha256": "19e862fadfc55272efcfb0b0316024492aaf862b1683f248b68057181b4d14e4",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 1.039224615
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/native-green-001/receipt.json",
+      "sha256": "d44e8f76c914d41d4d99b489ce24651940d80f3590cbcdba5de98c71c2251509",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 1.017592506
+    },
+    {
+      "exit_code": 101,
+      "path": "specs/037-native-kernel-exactness/evidence/native-red-001/receipt.json",
+      "sha256": "1d1cecf045d4be0d00a0966ce07332f4a806aa4417436533bd3444b6e9249862",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 6.648722695
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/smoke-001/receipt.json",
+      "sha256": "22b9ce300918c25e907146668e236aefc93490f60c6d9be81734503010cc440b",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 0.327020448
+    },
+    {
+      "exit_code": 1,
+      "path": "specs/037-native-kernel-exactness/evidence/translate-001/receipt.json",
+      "sha256": "9c197712c500805f7f772c4fbab5c957b3198bd0b3c0d7d3473bff5834338e9e",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 2.559831281
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/translate-002/receipt.json",
+      "sha256": "a6443c3e41e5d087c6b7da026c9b30dc1075d8a9864ccaa9e91774e78157c497",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 2.626660192
+    },
+    {
+      "exit_code": 0,
+      "path": "specs/037-native-kernel-exactness/evidence/translate-final-001/receipt.json",
+      "sha256": "c9ce9e9f862fdc6a45fddedc051319b97b59c15c417e9846958a69ed8061c9b7",
+      "stop_reason": null,
+      "tree_empty": true,
+      "wall_seconds": 3.226218474
+    }
+  ],
+  "retained_source_snapshots": [
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/canonical-gate-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/canonical-gate-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/canonical-gate-002-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/canonical-gate-002"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/clippy-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/clippy-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/clippy-final-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/clippy-final-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/clippy-final-002-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/clippy-final-002"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-benign-comment-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-benign-comment-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-omit-noop-assignment-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-omit-noop-assignment-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-prefix-identity-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-prefix-identity-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-unchanged-revision-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-unchanged-revision-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-wrong-assignment-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-wrong-assignment-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-wrong-binding-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-wrong-binding-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-wrong-frame-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-wrong-frame-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-wrong-overflow-order-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-wrong-overflow-order-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/control-wrong-view-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/control-wrong-view-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/extract-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/extract-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/extract-002-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/extract-002"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/extract-final-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/extract-final-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/fmt-final-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/fmt-final-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/fmt-final-002-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/fmt-final-002"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/generated-compile-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/generated-compile-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/generated-direct-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/generated-direct-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/native-final-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/native-final-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/native-final-002-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/native-final-002"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/native-green-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/native-green-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/native-red-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/native-red-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/smoke-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/smoke-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/translate-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/translate-001"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/translate-002-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/translate-002"
+    },
+    {
+      "index": "specs/037-native-kernel-exactness/evidence/translate-final-001-source.json",
+      "retained_root": "specs/037-native-kernel-exactness/evidence/source-snapshots/translate-final-001"
+    }
+  ],
+  "source_functions": 31,
+  "storage_cleanup_performed": false,
+  "tooling_cap_seconds": 7200
+}

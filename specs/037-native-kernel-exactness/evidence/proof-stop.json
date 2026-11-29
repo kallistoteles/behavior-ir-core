@@ -1,0 +1,29 @@
+{
+  "actual_source_attempts": [
+    "generated-compile-001",
+    "generated-direct-001"
+  ],
+  "blocking_dependencies": [
+    {
+      "exists_at_closure": true,
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/lib/lean/Lake/Toml/Data/DateTime.ir"
+    },
+    {
+      "exists_at_closure": true,
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/lib/lean/Lean/Meta/Tactic/Simp/BuiltinSimprocs/BitVec.ir"
+    }
+  ],
+  "decision": "Rework",
+  "final_source_scope": "Final source adds read-only frame projections and lint-only attributes after these failed import attempts; final source extraction/translation succeeded, but no successful Lean checking or theorem claim is made for it.",
+  "formal_roots_accepted": 0,
+  "format": "core037.proof-stop.v1",
+  "kernel_proof_accepted": false,
+  "not_conclusions": [
+    "not a semantic counterexample",
+    "not a proof of mathematical infeasibility",
+    "not a performance result",
+    "not Core036 completion"
+  ],
+  "reason": "Pinned reused Lean SDK cannot import the actual generated source; Lake and direct Lean both report missing runtime .ir files. No new general SDK/toolchain support or shadow interpretation is added under this gate.",
+  "source_target_mutants_formally_rejected": 0
+}
