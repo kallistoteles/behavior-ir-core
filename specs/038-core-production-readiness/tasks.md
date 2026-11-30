@@ -144,3 +144,7 @@ Thirteen universal roots connect all10 extracted type forms to the independent m
 ## Exact typing support (T007/T012 remain open)
 
 Seven further laws cover complete clone values, primitive construction, numeric classification/conversion, scaling and ordered promotion. All20 roots recheck5642 declarations; actual compiled/extracted wrong Int classification rejects and benign source rechecks. Complete operator dispatch/admission/execution and native heap/library/compiler/cfg remain open. A prospectively declared64MiB evidence-only profile preserves complete proof artifacts; six actual-file controls pass and original limits/statuses remain for prior runs. See checkpoint-017.md.
+
+## Exact operand/unary typing progress (T007/T012 remain open)
+
+Checkpoint018 adds twelve laws: complete operand arity, raw Not/presence/Some branches, independent-model refinement and composed results. The combined32-root baseline/benign checks pass, actual compiled wrong-arity Rust rejects, and corrected expected-type/axiom controls pass. Initial cross-module control-fixture faults are excluded and retained. Full public pre-dispatch, other operators and native/library correspondence remain required; no broader checkbox is promoted. See checkpoint-018.md and evidence/typing-operands-001.json.

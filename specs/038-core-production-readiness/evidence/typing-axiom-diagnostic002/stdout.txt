@@ -1,0 +1,9 @@
+/var/tmp/behavior-ir-core036-v2/w039/typing-axiom-diagnostic002/Diagnostic.lean:1227:0: error: Wrong expected theorem type for Core038.TypingSupport.promotion_exact: actual True; expected ∀
+  {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty},
+  Core038.TypingRepresentation.Represents a ma →
+    Core038.TypingRepresentation.Represents b mb →
+      Core038.TypingSupport.observeConversions (behavior_core.semantic.types.promote a b) =
+        Aeneas.Std.Result.ok (Core038.TypingOperators.promotion ma mb)
+
+
+diagnostic_exit 1
