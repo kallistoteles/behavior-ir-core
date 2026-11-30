@@ -11,8 +11,8 @@ SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
- if phase not in ('phase2','phase3'):raise ValueError('UnknownAllocationPhase')
- predecessor=initial if phase=='phase2' else select_allocation(root,'phase2')
+ if phase not in ('phase2','phase3','phase4'):raise ValueError('UnknownAllocationPhase')
+ predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3'}[phase])
  previous=read(predecessor);base=json.loads(previous)
  selected=guarded(root/'inputs'/('allocation-'+phase+'.json'));next_allocation=json.loads(read(selected))
  clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
@@ -28,7 +28,7 @@ def select_allocation(root, phase):
 def main():
  phase='phase1'
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
-  if sys.argv[1] not in ('--phase2','--phase3'):raise ValueError('UnknownAllocationPhase')
+  if sys.argv[1] not in ('--phase2','--phase3','--phase4'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
  if len(sys.argv)<3:raise ValueError('RunArguments')
  allocation=select_allocation(F,phase)

@@ -37,3 +37,9 @@ Four complete original gzip replay files are packed byte-for-byte in `complete-o
 Seven older typing extraction receipts001–007 are gzip-archived byte-for-byte; see `cleanup-evidence-archive012-manifest.json`. Restore original names in owned staging for historical consumers. Current extraction009 and actual-source controls010 onward remain raw.
 
 Two complete46-root proof-result JSON documents are losslessly gzip-archived; see `cleanup-proof-results-archive013-manifest.json`. Restore their original names in owned staging when reproducing historical evidence.
+
+The closed historical receipts in `cleanup-historical-receipts014-manifest.json` are losslessly gzip-archived, including their original failure/success status. Restore original filenames in owned staging for historical consumers. Current typing/extraction producers and canonical012 remain raw.
+
+Additional closed historical runtime/model/control receipts are losslessly gzip-archived with all original statuses; see `cleanup-historical-receipts017-manifest.json`. Restore original names in owned staging for historical consumers. Current typing producers and canonical012 remain raw.
+
+Historical shape/identity proof receipts are losslessly gzip-archived; see `cleanup-typing-receipts018-manifest.json`. Failed/quota statuses are preserved. Restore original names in owned staging for historical consumers. Current reuse anchor shape002, typing producers and representation receipts remain raw.

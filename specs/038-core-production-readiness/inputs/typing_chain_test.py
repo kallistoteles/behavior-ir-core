@@ -19,6 +19,7 @@ def main():
         {"producer_work":"model012","producer_run":"typing-model-control012","candidate_work":"typingcandidate012","source_case":"wrong-conversion"},
         {"producer_work":"model011","producer_run":"typing-model-control011","candidate_work":"typingcandidate010","source_case":"benign-comment"},
         {"producer_work":"model013","producer_run":"typing-model-control013","candidate_work":"typingcandidate013","source_case":"ignore-nominal-scale"},
+        {"producer_work":"model014","producer_run":"typing-model-control014","candidate_work":"typingcandidate014","source_case":"wrong-order-mask"},
     ]
     tested = []
     for plan in plans:

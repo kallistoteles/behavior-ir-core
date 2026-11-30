@@ -1,0 +1,38 @@
+E...E.
+======================================================================
+ERROR: test_complete_chain_and_current_eligibility (__main__.FourthAllocation.test_complete_chain_and_current_eligibility)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_allocation_phase4.py", line 37, in test_complete_chain_and_current_eligibility
+    selected = select_allocation(self.root,"phase4")
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 15, in select_allocation
+    predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3'}[phase])
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 15, in select_allocation
+    predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3'}[phase])
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 25, in select_allocation
+    raise ValueError('PhaseAllocationIdentity')
+ValueError: PhaseAllocationIdentity
+
+======================================================================
+ERROR: test_prior_chain_bytes_default_and_unknown_phase (__main__.FourthAllocation.test_prior_chain_bytes_default_and_unknown_phase)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_allocation_phase4.py", line 76, in test_prior_chain_bytes_default_and_unknown_phase
+    select_allocation(self.root,"phase4")
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 15, in select_allocation
+    predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3'}[phase])
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 15, in select_allocation
+    predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3'}[phase])
+                                                ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 25, in select_allocation
+    raise ValueError('PhaseAllocationIdentity')
+ValueError: PhaseAllocationIdentity
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.110s
+
+FAILED (errors=2)

@@ -136,3 +136,7 @@ TC01/TC02 pass exact-type/axiom audit and fresh kernel replay over2674 transitiv
 ## Complete extracted type identity/coercion (T007/T012 remain open)
 
 TI01/TI02 pass independent expected-type/axiom audit and fresh kernel replay over5053 declarations for all10 raw type constructors and complete metadata. Actual compiled/extracted wrong conversion and omitted nominal scale reject at their exact laws; a benign Rust-source change rechecks. Eleven source-chain controls include complete43-file inventory omission/duplication rejection. All failed attempts, including a quota-stopped proof, and complete replay bytes are retained. Native/library/cfg and full independent model representation remain open; no broader checkbox changes. See checkpoint-015.md.
+
+## Complete data-level type correspondence (T007/T012 remain open)
+
+Thirteen universal roots connect all10 extracted type forms to the independent model with bidirectional uniqueness, equality reflection, exact check_type/coercion, injective conversion decoding, complete32-byte digests and named permission-bit meanings. Existence and its exact four-bit metadata domain are proved; upper bits are never truncated. Final ordinary/benign checks revalidate5556 declarations; actual changed Rust ORDER rejects after complete translation/elaboration. Full native heap/library/compiler/cfg and remaining admission/operator/execution semantics stay open, so no broader checkbox changes. See checkpoint-016.md.

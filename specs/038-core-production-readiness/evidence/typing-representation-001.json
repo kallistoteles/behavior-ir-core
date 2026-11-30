@@ -1,0 +1,747 @@
+{
+  "format": "core038.typing-representation-evidence.v1",
+  "status": "complete_extracted_carrier_independent_type_relation_checked",
+  "whole_product_complete": false,
+  "production_runtime_changed": false,
+  "native_heap_library_compiler_cfg_correspondence": "unestablished",
+  "generic_typing_execution_admission": "open",
+  "roots": [
+    {
+      "id": "TR01",
+      "declaration": "Core038.TypingRepresentation.native_unique",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {m : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a m \u2192 Core038.TypingRepresentation.Represents b m \u2192 a = b"
+    },
+    {
+      "id": "TR02",
+      "declaration": "Core038.TypingRepresentation.model_unique",
+      "expected_type": "\u2200 {n : behavior_core.semantic.types.Type} {a b : Core038.Values.Ty}, Core038.TypingRepresentation.Represents n a \u2192 Core038.TypingRepresentation.Represents n b \u2192 a = b"
+    },
+    {
+      "id": "TR03",
+      "declaration": "Core038.TypingRepresentation.equality_reflected",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 (a = b \u2194 ma = mb)"
+    },
+    {
+      "id": "TR04",
+      "declaration": "Core038.TypingRepresentation.extracted_equality_exact",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 behavior_core.semantic.types.Type.Insts.CoreCmpPartialEqType.eq a b = Aeneas.Std.Result.ok (decide (ma = mb))"
+    },
+    {
+      "id": "TR05",
+      "declaration": "Core038.TypingRepresentation.extracted_check_type_exact",
+      "expected_type": "\u2200 {n : behavior_core.semantic.types.Type} {m : Core038.Values.Ty}, Core038.TypingRepresentation.Represents n m \u2192 behavior_core.semantic.types.check_type n = Aeneas.Std.Result.ok (if Core038.Values.wellFormed m then Aeneas.Std.core.result.Result.Ok () else Aeneas.Std.core.result.Result.Err behavior_core.semantic.types.TypeCode.NestedOption)"
+    },
+    {
+      "id": "TR06",
+      "declaration": "Core038.TypingRepresentation.permissionMask_injective",
+      "expected_type": "Function.Injective Core038.TypingRepresentation.permissionMask"
+    },
+    {
+      "id": "TR07",
+      "declaration": "Core038.TypingRepresentation.representation_exists",
+      "expected_type": "\u2200 (native : behavior_core.semantic.types.Type), Core038.TypingRepresentation.MetadataRepresentable native \u2192 \u2203 model, Core038.TypingRepresentation.Represents native model"
+    },
+    {
+      "id": "TR08",
+      "declaration": "Core038.TypingRepresentation.representation_domain_exact",
+      "expected_type": "\u2200 (native : behavior_core.semantic.types.Type), Core038.TypingRepresentation.MetadataRepresentable native \u2194 \u2203 model, Core038.TypingRepresentation.Represents native model"
+    },
+    {
+      "id": "TR09",
+      "declaration": "Core038.TypingRepresentation.represented_nominal_digest_valid",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.NominalInfo} {model : Core038.Values.NominalDecl}, Core038.TypingRepresentation.NominalRep native model \u2192 Core038.Values.DigestValid model.digest"
+    },
+    {
+      "id": "TR10",
+      "declaration": "Core038.TypingRepresentation.represented_enum_digest_valid",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.EnumInfo} {model : Core038.Values.EnumDecl}, Core038.TypingRepresentation.EnumRep native model \u2192 Core038.Values.DigestValid model.digest"
+    },
+    {
+      "id": "TR11",
+      "declaration": "Core038.TypingRepresentation.extracted_coerce_exact",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 Core038.TypingRepresentation.observeCoercion a b = Aeneas.Std.Result.ok (Core038.TypingRules.coerce ma mb)"
+    },
+    {
+      "id": "TR12",
+      "declaration": "Core038.TypingRepresentation.extracted_permission_flags",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.NominalInfo} {model : Core038.Values.NominalDecl}, Core038.TypingRepresentation.NominalRep native model \u2192 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.ORDER = Aeneas.Std.Result.ok model.operations.order \u2227 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.ADD = Aeneas.Std.Result.ok model.operations.add \u2227 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.SCALE = Aeneas.Std.Result.ok model.operations.scale \u2227 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.RATIO = Aeneas.Std.Result.ok model.operations.ratio"
+    },
+    {
+      "id": "TR13",
+      "declaration": "Core038.TypingRepresentation.decodeConversion_injective",
+      "expected_type": "Function.Injective Core038.TypingRepresentation.decodeConversion"
+    }
+  ],
+  "positive_checks": [
+    {
+      "work": "representation002",
+      "run": "typing-representation-proof002",
+      "final_13_root_subject": false,
+      "private_result_path": "typing-proofs/representation002/check/result.json",
+      "result_sha256": "14d4e394b634787681016f65aeb95a5571afc5f6765ba423125a95385dcfa167",
+      "roots": 6,
+      "selected_transitive_declarations": 5307,
+      "export_sha256": "5b46cda41b2e36a1292b31775d4fa8ea4965f8cb845939c59479d9c3cf83c4f9",
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    },
+    {
+      "work": "representation003",
+      "run": "typing-representation-proof003",
+      "final_13_root_subject": false,
+      "private_result_path": "typing-proofs/representation003/check/result.json",
+      "result_sha256": "e593c3b9ed984ca903d28560957def8868785bab7b658f7f4f3aad979ea8cf69",
+      "roots": 10,
+      "selected_transitive_declarations": 5349,
+      "export_sha256": "4901d65acb0cedc183756808c8ae8f992aff0aa7c13ba189464d235617a2af06",
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    },
+    {
+      "work": "representation007",
+      "run": "typing-representation-proof007",
+      "final_13_root_subject": false,
+      "private_result_path": "typing-proofs/representation007/check/result.json",
+      "result_sha256": "997e0cc77630d38338b881bd41dbd0ecf6399929f1aca3119aaeaeb5cdbd802a",
+      "roots": 12,
+      "selected_transitive_declarations": 5553,
+      "export_sha256": "fd80a3878e7fa575b8485b9dfd4de6527ed17866b80c3ca820cf682fbe4b07d5",
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    },
+    {
+      "work": "representationbenign011",
+      "run": "typing-representation-benign011",
+      "final_13_root_subject": true,
+      "private_result_path": "typing-proofs/representationbenign011/check/result.json",
+      "result_sha256": "875e05c62e8606743c913d1a74a9568d94756c346b1b1f6bcc4e5701058d9325",
+      "roots": 13,
+      "selected_transitive_declarations": 5556,
+      "export_sha256": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a",
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    },
+    {
+      "work": "representationbaseline012",
+      "run": "typing-representation-baseline012",
+      "final_13_root_subject": true,
+      "private_result_path": "typing-proofs/representationbaseline012/check/result.json",
+      "result_sha256": "137c5209b8b8db571bdccd692fe5b5f52998cf94179d43c13875cca8703ec020",
+      "roots": 13,
+      "selected_transitive_declarations": 5556,
+      "export_sha256": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a",
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    }
+  ],
+  "negative_controls": [
+    {
+      "work": "representationnative008",
+      "run": "typing-representation-native008",
+      "private_result_path": "typing-proofs/representationnative008/control-result.json",
+      "sha256": "ab8e892390015ad252b491a07120b294e3fe2cc478d269786857fd7513b6c0e8",
+      "result": {
+        "case": "representation-wrong-native",
+        "reason": "Actually compiled/extracted wrong Rust ORDER bit rejected at the exact permission-flag theorem",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "work": "representationweak009",
+      "run": "typing-representation-weak009",
+      "private_result_path": "typing-proofs/representationweak009/control-result.json",
+      "sha256": "b5236048bb6268f8ba97409102ec5f9efde7695b0df0e668a7248999ff16eb89",
+      "result": {
+        "case": "representation-weak",
+        "reason": "Wrong expected theorem type",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "work": "representationaxiom010",
+      "run": "typing-representation-axiom010",
+      "private_result_path": "typing-proofs/representationaxiom010/control-result.json",
+      "sha256": "99c38017db5d70b2c305e25236bf61cc949dd49f2a7859bfe712337b858ba392",
+      "result": {
+        "case": "representation-axiom",
+        "reason": "Unexpected transitive axiom",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    }
+  ],
+  "closed_runs": [
+    {
+      "run": "phase4-allocation-green001",
+      "receipt": {
+        "path": "evidence/phase4-allocation-green001/receipt.json",
+        "bytes": 6508,
+        "sha256": "9d20dd47dad2af9b3f70340d1c2052a8705fa4bab644f21e848a57b7da134c7b"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "phase4-allocation-green002",
+      "receipt": {
+        "path": "evidence/phase4-allocation-green002/receipt.json",
+        "bytes": 6518,
+        "sha256": "1616908d281a3b904f35ffb16e47a5341ebb4c09fdb3eab647f8f7c016123848"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "phase4-allocation-red001",
+      "receipt": {
+        "path": "evidence/phase4-allocation-red001/receipt.json",
+        "bytes": 6509,
+        "sha256": "f78a382e3aba75145e57202705bc563f7ec5100a0a565839eada64f3b7188fa9"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-candidate-control-extract015",
+      "receipt": {
+        "path": "evidence/typing-candidate-control-extract015/receipt.json",
+        "bytes": 123342,
+        "sha256": "0f51469337275e1290742b7835d3d9d7d65aba5ea0dbd9b229eb2e221bdeaa9b"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-candidate-control-prepare015",
+      "receipt": {
+        "path": "evidence/typing-candidate-control-prepare015/receipt.json",
+        "bytes": 6572,
+        "sha256": "93a29fb698a1ef8c9cadfa461be65b19af55a958eec5a06e1c53be9f125d3041"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-model-control014",
+      "receipt": {
+        "path": "evidence/typing-model-control014/receipt.json",
+        "bytes": 30740,
+        "sha256": "19935965b2efec9bc0031292aee326a45c9481ff955ead2c92a0e315d3877163"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-native-permission-control001",
+      "receipt": {
+        "path": "evidence/typing-native-permission-control001/receipt.json",
+        "bytes": 10228,
+        "sha256": "c526562e3d564fe2bcfe25a9b36539378c948c42647e6fd3376791f140b84fc7"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-axiom010",
+      "receipt": {
+        "path": "evidence/typing-representation-axiom010/receipt.json",
+        "bytes": 43875,
+        "sha256": "6a70931e04680bca5e46815a102a7efa138a17ce36e673c6c7998faa8431eb51"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-baseline012",
+      "receipt": {
+        "path": "evidence/typing-representation-baseline012/receipt.json",
+        "bytes": 53562,
+        "sha256": "372bc38fe8f41a3c74eb47e7f3526aa9b5f825ca441d4c7e6b891f9b4ddd5f71"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-benign011",
+      "receipt": {
+        "path": "evidence/typing-representation-benign011/receipt.json",
+        "bytes": 57377,
+        "sha256": "4d2b1ec1300b8b9cb872567f0a66ee9b5f726b96cc7b7b442b01703f776e173f"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-native008",
+      "receipt": {
+        "path": "evidence/typing-representation-native008/receipt.json",
+        "bytes": 41059,
+        "sha256": "4ff19e0ea0897f02887c5175a1333dcc1486f7cd420fb0fcce724645b7020d8c"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof001",
+      "receipt": {
+        "path": "evidence/typing-representation-proof001/receipt.json",
+        "bytes": 43893,
+        "sha256": "441a2444761fc2322d242e6bd2ab97759ba17edfca353a45bc5b5b1437275e58"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof002",
+      "receipt": {
+        "path": "evidence/typing-representation-proof002/receipt.json",
+        "bytes": 65025,
+        "sha256": "b5654cbbf3fb0a487ecc99670fa8847dfb0d0a8dc6a613b119f0ba0114a30f43"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof003",
+      "receipt": {
+        "path": "evidence/typing-representation-proof003/receipt.json",
+        "bytes": 66019,
+        "sha256": "f3eb93b1d5cc88bf3ba4aa61512be52b2c14adeb0eebaa2c5c78d65935316635"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof004",
+      "receipt": {
+        "path": "evidence/typing-representation-proof004/receipt.json",
+        "bytes": 44506,
+        "sha256": "218b52a58444a09059dad647f1f9a65fe5709c42b80ff2846dcf3fd82481ee4c"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof005",
+      "receipt": {
+        "path": "evidence/typing-representation-proof005/receipt.json",
+        "bytes": 41842,
+        "sha256": "85ef1afa57eb17e73b2f2d819e0915635e42e5812dc4a3346d0e9d8d0143b93d"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof006",
+      "receipt": {
+        "path": "evidence/typing-representation-proof006/receipt.json",
+        "bytes": 42604,
+        "sha256": "b53e4587530498bc65391ea532c42b6c9b5dfc2ef81b7b50c27cfe1a05a36fe9"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-proof007",
+      "receipt": {
+        "path": "evidence/typing-representation-proof007/receipt.json",
+        "bytes": 60744,
+        "sha256": "7ed558eba264b76a93f5ac9aee985bdf6679ebc96dea95010b02feba2f98f020"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-publish001",
+      "receipt": {
+        "path": "evidence/typing-representation-publish001/receipt.json",
+        "bytes": 8031,
+        "sha256": "cf1ed2f9e32255968b112a6fc5132a00ec34e73240ae54364ec789de3b688363"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-retain001",
+      "receipt": {
+        "path": "evidence/typing-representation-retain001/receipt.json",
+        "bytes": 49858,
+        "sha256": "b3353cb70e8c151c1616554c1d3faf2687860f2adb6a8657f2ec69a04ca26725"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-weak009",
+      "receipt": {
+        "path": "evidence/typing-representation-weak009/receipt.json",
+        "bytes": 44834,
+        "sha256": "ae0d6e01bd55847db1ea14dcaa04dd41a371f2efdd0ff920a1a1f633ec6e14a3"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "model/TypingPrimitives/Representation.lean",
+      "bytes": 19770,
+      "sha256": "57ad0487a79f5dbbe017ec8f3de48606cf7ea8c92ac5f63fab5d70187988487a"
+    },
+    {
+      "path": "model/Core038/TypingRules.lean",
+      "bytes": 680,
+      "sha256": "1c98d11aa76c715514546b0392064b041fee7d3a0fcc8d91a836a31cc8d95620"
+    },
+    {
+      "path": "inputs/typing-representation-roots.json",
+      "bytes": 4736,
+      "sha256": "78060d1e259a2689fc92df7be81b969c0a5a839d6a3ec8b16383edfc1e764848"
+    },
+    {
+      "path": "inputs/typing_proof.py",
+      "bytes": 22423,
+      "sha256": "2c421351fa29fb0a4eff1d031977e8cb14c60ff03a9e81fa3234997e36785114"
+    },
+    {
+      "path": "inputs/typing_candidate.py",
+      "bytes": 14202,
+      "sha256": "eb1e772a9a7a1a356c056646fb0a1b3d831da36d5041e4b05abf59bd2d0ae8fa"
+    },
+    {
+      "path": "inputs/typing_representation_retain.py",
+      "bytes": 7547,
+      "sha256": "ba42aedd1fb8fab0328b99ef563596b24bc74f7641efab639adbe2aaf27f889a"
+    },
+    {
+      "path": "inputs/typing_permission_control.rs",
+      "bytes": 962,
+      "sha256": "19bc937fbc47c5da77b7db05f7f9e38ef112c2862c38f25e532f044dbdb979a4"
+    },
+    {
+      "path": "inputs/typing-proof-native-control014.json",
+      "bytes": 158,
+      "sha256": "905c1631f5f96686a111643d532185a5a8a2eeb49098e8293580ef6d20b81c71"
+    },
+    {
+      "path": "inputs/typing-generated014.json",
+      "bytes": 1218,
+      "sha256": "e44318ba1d9fcd0345b8d1b40ab0e6e51b3a5eb6e8e25cee42d2829bb3baee57"
+    },
+    {
+      "path": "inputs/allocation-phase4.json",
+      "bytes": 864,
+      "sha256": "83db39819191bc7cab6dca4e71dafa6e52251f31b0bafc6b0e3e1724993a361e"
+    },
+    {
+      "path": "inputs/test_allocation_phase4.py",
+      "bytes": 4549,
+      "sha256": "6c1622a471f972819ff4f6211bb89bc413c5d2ca368f906553a120aab80252bf"
+    },
+    {
+      "path": "inputs/run.py",
+      "bytes": 7516,
+      "sha256": "e9785509ddede952ddefa205a31d84cb75187fec2d42988248a71c26c7f0abcb"
+    },
+    {
+      "path": "inputs/typing_chain_test.py",
+      "bytes": 3205,
+      "sha256": "eacafa2792b0584867e32223a2c3fbdc448bb72d1355c524d7f261231f461618"
+    }
+  ],
+  "unchanged_production_function_slices": [
+    {
+      "name": "check_type",
+      "identical": true,
+      "bytes": 245,
+      "sha256": "6e2e700f2834cb9f6410c422fea990009619d4a6fe769a8e5c4b80c185482cdf"
+    },
+    {
+      "name": "coerce",
+      "identical": true,
+      "bytes": 321,
+      "sha256": "9dbc55d31cf701b0b00ea4e5f7a83f3bb3516632c8e50a2f7da9814896f07ca7"
+    },
+    {
+      "name": "NominalInfo.has",
+      "identical": true,
+      "bytes": 69,
+      "sha256": "4d1ccda74fb0ca659ef3424c1e700c15beeb81af6b03b14378da21b0c92c5882"
+    },
+    {
+      "name": "ops module",
+      "identical": true,
+      "bytes": 365,
+      "sha256": "ab97d690f1a0a226516da0aae2a12f25e0c03a0c4bf4dff7c12fc8f11a454639"
+    }
+  ],
+  "archive": {
+    "manifest": {
+      "path": "evidence/typing-representation-001/manifest.json",
+      "bytes": 325330,
+      "sha256": "77d735d6a9bfb657b9951d71913944caa460e18163414a460ca792303d705e10"
+    },
+    "payload": {
+      "path": "evidence/typing-representation-001/inputs.tar.xz",
+      "bytes": 2949188,
+      "sha256": "563a9da3ec87e5839916f25e22b103631d9aa5feaf0106e902018b7653242bf1"
+    },
+    "actual_packer": {
+      "path": "evidence/typing-representation-001/controller.py",
+      "bytes": 7547,
+      "sha256": "ba42aedd1fb8fab0328b99ef563596b24bc74f7641efab639adbe2aaf27f889a"
+    },
+    "files": 544,
+    "unique_members": 220,
+    "complete_replay_references": [
+      {
+        "private_path": "typing-proofs/representation002/check/export-roots/stdout.txt",
+        "private_bytes": 22691047,
+        "private_sha256": "5b46cda41b2e36a1292b31775d4fa8ea4965f8cb845939c59479d9c3cf83c4f9",
+        "decoded_bytes": 22691047,
+        "decoded_sha256": "5b46cda41b2e36a1292b31775d4fa8ea4965f8cb845939c59479d9c3cf83c4f9",
+        "environment_scoped": false,
+        "archive_member": "5b46cda41b2e36a1292b31775d4fa8ea4965f8cb845939c59479d9c3cf83c4f9.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representation002/check/wrong-root-proof.jsonl",
+        "private_bytes": 22691047,
+        "private_sha256": "1eabf1f07b43e05212b0acad4ce1150c8dbdc6480a2db77cba543c6ff87ebcd9",
+        "decoded_bytes": 22691047,
+        "decoded_sha256": "1eabf1f07b43e05212b0acad4ce1150c8dbdc6480a2db77cba543c6ff87ebcd9",
+        "environment_scoped": false,
+        "archive_member": "1eabf1f07b43e05212b0acad4ce1150c8dbdc6480a2db77cba543c6ff87ebcd9.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representation003/check/export-roots/stdout.txt",
+        "private_bytes": 23379647,
+        "private_sha256": "4901d65acb0cedc183756808c8ae8f992aff0aa7c13ba189464d235617a2af06",
+        "decoded_bytes": 23379647,
+        "decoded_sha256": "4901d65acb0cedc183756808c8ae8f992aff0aa7c13ba189464d235617a2af06",
+        "environment_scoped": false,
+        "archive_member": "4901d65acb0cedc183756808c8ae8f992aff0aa7c13ba189464d235617a2af06.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representation003/check/wrong-root-proof.jsonl",
+        "private_bytes": 23379647,
+        "private_sha256": "5f1a063e0c124e5eef096235893aa50cec5cb1202c0f83934e1a71dcfa0fb7a9",
+        "decoded_bytes": 23379647,
+        "decoded_sha256": "5f1a063e0c124e5eef096235893aa50cec5cb1202c0f83934e1a71dcfa0fb7a9",
+        "environment_scoped": false,
+        "archive_member": "5f1a063e0c124e5eef096235893aa50cec5cb1202c0f83934e1a71dcfa0fb7a9.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representation007/check/export-roots/stdout.txt",
+        "private_bytes": 25285919,
+        "private_sha256": "fd80a3878e7fa575b8485b9dfd4de6527ed17866b80c3ca820cf682fbe4b07d5",
+        "decoded_bytes": 25285919,
+        "decoded_sha256": "fd80a3878e7fa575b8485b9dfd4de6527ed17866b80c3ca820cf682fbe4b07d5",
+        "environment_scoped": false,
+        "archive_member": "fd80a3878e7fa575b8485b9dfd4de6527ed17866b80c3ca820cf682fbe4b07d5.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representation007/check/wrong-root-proof.jsonl",
+        "private_bytes": 25285919,
+        "private_sha256": "6f0e8165b2ffd4a16fdea206d7a27be4c55154468a51be094c4a05e46e58e3ee",
+        "decoded_bytes": 25285919,
+        "decoded_sha256": "6f0e8165b2ffd4a16fdea206d7a27be4c55154468a51be094c4a05e46e58e3ee",
+        "environment_scoped": false,
+        "archive_member": "6f0e8165b2ffd4a16fdea206d7a27be4c55154468a51be094c4a05e46e58e3ee.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representationbaseline012/check/export-roots/stdout.txt",
+        "private_bytes": 25305570,
+        "private_sha256": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a",
+        "decoded_bytes": 25305570,
+        "decoded_sha256": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a",
+        "environment_scoped": false,
+        "archive_member": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representationbaseline012/check/wrong-root-proof.jsonl",
+        "private_bytes": 25305570,
+        "private_sha256": "5dff5087cfb2efd6d1a1d5c7cd77949d84c54341ffe5cdf8703c75faa51dc60b",
+        "decoded_bytes": 25305570,
+        "decoded_sha256": "5dff5087cfb2efd6d1a1d5c7cd77949d84c54341ffe5cdf8703c75faa51dc60b",
+        "environment_scoped": false,
+        "archive_member": "5dff5087cfb2efd6d1a1d5c7cd77949d84c54341ffe5cdf8703c75faa51dc60b.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representationbenign011/check/export-roots/stdout.txt",
+        "private_bytes": 25305570,
+        "private_sha256": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a",
+        "decoded_bytes": 25305570,
+        "decoded_sha256": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a",
+        "environment_scoped": false,
+        "archive_member": "df649e19d3e0317ce0dc8a0bd7113a9e20dd2ef05f60a355296a88cd46ba008a.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/representationbenign011/check/wrong-root-proof.jsonl",
+        "private_bytes": 25305570,
+        "private_sha256": "5dff5087cfb2efd6d1a1d5c7cd77949d84c54341ffe5cdf8703c75faa51dc60b",
+        "decoded_bytes": 25305570,
+        "decoded_sha256": "5dff5087cfb2efd6d1a1d5c7cd77949d84c54341ffe5cdf8703c75faa51dc60b",
+        "environment_scoped": false,
+        "archive_member": "5dff5087cfb2efd6d1a1d5c7cd77949d84c54341ffe5cdf8703c75faa51dc60b.payload",
+        "complete_replay": true
+      }
+    ]
+  },
+  "scope": "All10 extracted raw type constructors with complete names, ordered enum members, primitive kinds, exact operations mask, optional scale and32 digest bytes. Bidirectional uniqueness, logical equality reflection, exact extracted type check/coercion, conversion decoder injection and actual named permission-bit meanings. Existence/domain equivalence explicitly requires exactly the four-bit masks0..15 recursively for nominal units/types, without dropping upper bits. Raw scales and option nesting are preserved; this is not complete program admission. Rust/native/library/compiler/cfg and whole-Core P1-P8 remain unestablished.",
+  "allocation": {
+    "phase": 4,
+    "total_engineering_seconds": 50400,
+    "same_original_goal_clock_boot_repair_cap": true,
+    "same_storage_memory_process_limits": true,
+    "controls": "phase4-allocation-green002:6 actual-file tests; only the current phase receives eligibility checking. Earlier phases are validated for byte-linked identity, not retrospectively called eligible."
+  },
+  "attempt_classification": {
+    "typing-representation-proof001": "Proof-development namespace/identifier/case-pattern errors; no native production defect or accepted proof.",
+    "typing-representation-proof004": "Needed explicit monadic bind simplification in the candidate proof.",
+    "typing-representation-proof005": "Unnecessary change tactic rejected by warnings-as-errors; semantic proof otherwise elaborated.",
+    "typing-representation-proof006": "Missing explicit Bool equality/iff reasoning for the bitwise has lemma; not a production counterexample.",
+    "phase4-allocation-red001": "Actual unsupported-phase red before adapter implementation.",
+    "phase4-allocation-green001": "Test-fixture reserialization changed predecessor bytes before hashes were updated. The complete chain correctly refused them; fixed fixture green002 passes.",
+    "quota_status": "No phase4 supervised run in this evidence was promoted after a quota/timeout stop."
+  },
+  "quality": {
+    "warnings_as_errors": true,
+    "unused_simp_argument_lint_disabled": true,
+    "native_current_quality": "evidence/current-native-quality-002.json",
+    "canonical_pass_occurrences": 1929,
+    "all_closed_native_source_after_checks": true
+  },
+  "cleanup_manifests": [
+    "evidence/cleanup-recorder-dedup013-manifest.json",
+    "evidence/cleanup-recorder-dedup014-manifest.json",
+    "evidence/cleanup-historical-receipts014-manifest.json",
+    "evidence/cleanup-kernel-dedup015-manifest.json",
+    "evidence/cleanup-recorder-dedup016-manifest.json",
+    "evidence/cleanup-historical-receipts017-manifest.json",
+    "evidence/cleanup-typing-receipts018-manifest.json"
+  ],
+  "goal_status": "active; full production objective unchanged",
+  "final_checks": [
+    {
+      "run": "typing-chain-green005",
+      "receipt_sha256": "5711c3bb15fc0e72214cfbd46054aafd312b0681d250bcf915677b2399bf3916",
+      "passed": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-representation-inventory014",
+      "receipt_sha256": "2151a0f6f9beec73a04d95cf8b7d4d2e4fb23480e791086ded9dca331f2d7219",
+      "passed": true,
+      "native_source_unchanged": true
+    }
+  ],
+  "source_chain_controls": {
+    "run": "typing-chain-green005",
+    "count": 12,
+    "actual_stdout": "{\"format\": \"core038.typing-chain-controls.v1\", \"passed\": [\"baseline-actual-chain\", \"wrong-conversion-actual-chain\", \"benign-comment-actual-chain\", \"ignore-nominal-scale-actual-chain\", \"wrong-order-mask-actual-chain\", \"wrong-candidate-rejected\", \"wrong-producer-rejected\", \"wrong-generated-body-rejected\", \"missing-generated-body-rejected\", \"omitted-source-rejected\", \"duplicate-source-rejected\", \"empty-source-closure-rejected\"], \"count\": 12}\n"
+  }
+}
