@@ -37,5 +37,13 @@
     "Actual native/library refinements and P1-P8 composition"
   ],
   "whole_model_complete": false,
-  "native_correspondence": "unestablished"
+  "native_correspondence": "unestablished",
+  "performed_native_decimal_probe": {
+    "evidence": "evidence/native-decimal-carrier-001.json",
+    "observed": "Dec::checked_add(10^28-1,1) produces10^28; strict Dec::parse_str rejects its spelling and Exact::to_dec rejects reencoding; Exact::from_dec remains exact",
+    "dependency_identities": "66 preserved from workspace Cargo.lock; standalone default features and QA opt1",
+    "consequence": "Keep strict input grammar/representability distinct from the broader carrier and native library relation",
+    "native_correspondence": "unestablished",
+    "fresh_core_execution_counterexample": false
+  }
 }

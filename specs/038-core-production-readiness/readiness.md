@@ -13,7 +13,7 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Canonical current-source pass; release open | Canonical010 passed all13 stages,1928 Rust tests and script suites on the current runtime/controller. Native correspondence, independent release reproduction and final acceptance remain required. |
+| FR-011 release validation | Canonical current-source pass; release open | Canonical012 passed all13 stages,1929 Rust test pass occurrences and script suites, including schema-changing action recovery. Native correspondence, independent release reproduction and final acceptance remain required. |
 | FR-012 complete performance | Open | No production millisecond result established; QA timing is not endpoint latency. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
@@ -43,3 +43,5 @@ Current runtime canonical quality is complete: [checkpoint-009.md](checkpoint-00
 Typed data model increment: [checkpoint-010.md](checkpoint-010.md), [46-root fresh checking and controls](evidence/value-domain-001.json). T007 remains partial; native correspondence, complete generic semantics and production acceptance remain open. Runtime sources and their canonical quality evidence are unchanged.
 
 Complete typed representation model: [checkpoint-011.md](checkpoint-011.md), [51-root fresh checking and controls](evidence/value-representation-001.json). Equal full erasure determines at most one typed value at a fixed type/context; arbitrary raw existence and native Rust/JSON relations remain open. This closes a model lemma, not P1–P8 or T007. Runtime canonical evidence is unchanged.
+
+Current canonical and schema-changing action recovery: [checkpoint-012.md](checkpoint-012.md), [1929-pass exact source/receipt/binary evidence](evidence/current-native-quality-002.json), [performed recovery and rejection controls](evidence/schema-changing-recovery-001.json). The old accepted action is preserved across a real migration and restart; migration-operation capture, full eight-observation/read/refusal support and native correspondence remain open. The inventory now binds the expanded test. [Native decimal boundary](evidence/native-decimal-carrier-001.json) confirms why strict input and native carrier relations must remain distinct; it does not establish P2.

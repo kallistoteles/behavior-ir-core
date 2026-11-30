@@ -894,3 +894,178 @@ fn nonrestorable_builder_provenance_is_refused_before_support_or_event_publicati
     assert!(store.backend().record(1).unwrap().is_none());
     assert!(!root.0.join("operation-deep.json").exists());
 }
+
+#[test]
+fn accepted_action_survives_schema_migration_and_restart_with_its_original_observations() {
+    use behavior_store::documents::SeedEntity;
+    use behavior_store::recovery::RecoveryBackend;
+    use serde_json::json;
+    let root = Root::new();
+    let module = |name: &str| {
+        behavior_core::admit(&common::read(
+            &common::fixtures()
+                .join("migration/modules")
+                .join(format!("{name}.json")),
+        ))
+        .unwrap()
+    };
+    let source = module("cultures_v1");
+    let target = module("cultures_v2");
+    assert_ne!(
+        behavior_core::schema(&source).hash,
+        behavior_core::schema(&target).hash
+    );
+    let migration = behavior_core::migration::admit_migration(
+        &source,
+        &target,
+        &common::read(&common::fixtures().join("migration/valid/cultures_v1_to_v2.json")),
+    )
+    .unwrap();
+    let seed = vec![
+        SeedEntity {
+            entity: "Customer".into(),
+            value: json!({"id":"c1","name":"Ada","email":"a@x"}),
+        },
+        SeedEntity {
+            entity: "Culture".into(),
+            value: json!({"id":"k1","medium":"WPM","status":"ACTIVE","ph":7,
+                "legacy_code":"L1","price":"1.50","fee":"0.1235"}),
+        },
+    ];
+    let mut store = Store::create(
+        root.backend(),
+        &source,
+        behavior_store::store::genesis_for(&source, EvidencePolicy::none(), seed),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let empty_modules = BTreeMap::new();
+    let empty_migrations = BTreeMap::new();
+    let (requested, problems) = RequestedInvocation::decode(
+        &json!({"format":"behavior.invocation.v1","capability":"kill",
+            "bindings":{"culture":{"entity":"Culture","id":"k1"}},
+            "input":{},"context":{}})
+        .to_string(),
+    )
+    .unwrap();
+    assert!(problems.is_empty());
+    let (original, diagnostics, accepted) = {
+        let mut session = Session::open(
+            &mut store,
+            &source,
+            expected(&origin, &origin, &source, &empty_modules, &empty_migrations),
+        )
+        .unwrap();
+        let record = session
+            .prepare(&requested.unwrap(), common::T0, None)
+            .unwrap();
+        let original = record.to_json_string();
+        let diagnostics = record.diagnostics().clone();
+        let accepted = session
+            .commit_with_recovery("before-schema-change")
+            .unwrap();
+        (original, diagnostics, accepted)
+    };
+    let original_event = store.backend().record(1).unwrap().unwrap();
+    let original_support = store
+        .backend()
+        .load_operation("before-schema-change")
+        .unwrap()
+        .unwrap();
+    let original_snapshot =
+        serde_json::to_value(store.export_seed_at(&source, &accepted.history).unwrap()).unwrap();
+    store
+        .migrate(&migration, &source, &target, "2026-10-02T10:00:00Z", None)
+        .unwrap();
+    let head = store.current_history().unwrap();
+    assert_eq!(head.position, 2);
+    let current_snapshot =
+        serde_json::to_value(store.export_seed_at(&target, &head).unwrap()).unwrap();
+    let migration_event = store.backend().record(2).unwrap().unwrap();
+    drop(store);
+
+    let mut store = Store::open(root.backend()).unwrap();
+    let modules = BTreeMap::from([(source.behavior_version(), source.clone())]);
+    let migrations = BTreeMap::from([(
+        migration.hash().to_string(),
+        (migration, source.clone(), target.clone()),
+    )]);
+    // Retained bytes do not replace either the archived program or the complete prefix.
+    assert_eq!(
+        Session::recover(
+            &mut store,
+            &target,
+            expected(&origin, &head, &source, &empty_modules, &migrations),
+            "before-schema-change",
+        )
+        .err()
+        .unwrap()
+        .code(),
+        "SESSION_PROGRAM_MISSING"
+    );
+    assert_eq!(
+        Session::recover(
+            &mut store,
+            &target,
+            expected(&origin, &head, &source, &modules, &empty_migrations),
+            "before-schema-change",
+        )
+        .err()
+        .unwrap()
+        .code(),
+        "SESSION_PREFIX_INVALID"
+    );
+    {
+        let mut session = Session::recover(
+            &mut store,
+            &target,
+            expected(&origin, &head, &source, &modules, &migrations),
+            "before-schema-change",
+        )
+        .unwrap();
+        assert_eq!(session.observation().unwrap().to_json_string(), original);
+        assert_eq!(session.observation().unwrap().diagnostics(), &diagnostics);
+        let confirmed = session.confirmed().unwrap();
+        assert!(confirmed.publication.already);
+        assert_eq!(confirmed.history, accepted.history);
+        assert_eq!(
+            confirmed.publication.record_id,
+            accepted.publication.record_id
+        );
+        assert!(!confirmed.continuation_current);
+        let mut delivered = Vec::new();
+        session.deliver(&mut delivered).unwrap();
+        assert_eq!(delivered, original.as_bytes());
+        assert_eq!(session.status(), SessionStatus::Quarantined);
+    }
+    assert_eq!(store.current_history().unwrap(), head);
+    assert_eq!(store.history_at(0).unwrap(), origin);
+    assert_eq!(store.history_at(1).unwrap(), accepted.history);
+    assert_eq!(store.backend().record(1).unwrap().unwrap(), original_event);
+    assert_eq!(store.backend().record(2).unwrap().unwrap(), migration_event);
+    assert!(store.backend().record(3).unwrap().is_none());
+    assert_eq!(
+        store
+            .backend()
+            .load_operation("before-schema-change")
+            .unwrap()
+            .unwrap(),
+        original_support
+    );
+    assert_eq!(
+        serde_json::to_value(store.export_seed_at(&source, &accepted.history).unwrap()).unwrap(),
+        original_snapshot
+    );
+    assert_eq!(
+        serde_json::to_value(store.export_seed_at(&target, &head).unwrap()).unwrap(),
+        current_snapshot
+    );
+    let session = Session::open(
+        &mut store,
+        &target,
+        expected(&origin, &head, &source, &modules, &migrations),
+    )
+    .unwrap();
+    assert_eq!(session.status(), SessionStatus::Ready);
+    assert_eq!(session.history(), &head);
+}

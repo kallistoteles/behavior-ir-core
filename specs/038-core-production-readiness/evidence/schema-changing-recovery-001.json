@@ -1,0 +1,100 @@
+{
+  "format": "core038.schema-changing-recovery-validation.v1",
+  "coverage": "Accepted action followed by real schema-changing migration, cold journal reopen, exact original invocation/diagnostics/event/support/parent/child/historical snapshot reconstruction, current migrated snapshot preservation and obsolete-session quarantine.",
+  "test_source": {
+    "path": "crates/behavior-store/tests/journal_backend.rs",
+    "bytes": 38594,
+    "sha256": "3d58ef47b4b67670eaabedbdd3ced5c930098d0d25af7c649088d3bfe2d221c9"
+  },
+  "missing_archived_program_rejected": "SESSION_PROGRAM_MISSING",
+  "missing_migration_rejected": "SESSION_PREFIX_INVALID",
+  "fresh_current_session_established": true,
+  "new_runtime_implementation_needed": false,
+  "canonical_evidence": "evidence/current-native-quality-002.json",
+  "inventory_reference_refresh": [
+    "evidence/schema-recovery-inventory-refresh001.json",
+    "evidence/schema-recovery-inventory-refresh002.json"
+  ],
+  "receipts": [
+    {
+      "run": "schema-recovery-001",
+      "receipt_sha256": "38aab57fd38d6addd1995e100d8dedc0a27a75e75b1bc707da8aa0ac772b97d4",
+      "exit_code": 101,
+      "stop_reason": null,
+      "wall_ns": 3117349318,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "schema-recovery-002",
+      "receipt_sha256": "2e852e552d60d6ffac288df0bf7fe22aed4e9d2e33e076df538e12aee066c9e7",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 40112683265,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "canonical-011",
+      "receipt_sha256": "08a3bb224dbde075562c0ea40ff21e699fe6fc688016269cbb717e3be47a35b4",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 4270789169,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "canonical-012",
+      "receipt_sha256": "c225771b9b0b685e656c93cf55312467336ca3b10dcefd585b4211da1d86b132",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 1404715099987,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "schema-recovery-inventory-red001",
+      "receipt_sha256": "f84464a9aca2230f9f51e3385e98b50d632bbe883b438aba548fbb70ccb56047",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 2289879582,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "schema-recovery-followup001",
+      "receipt_sha256": "e812e1245bf8915dbeb30f4aa336df00cae60e88de4f02b21b8e90d13091f379",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 87102744957,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "schema-recovery-inventory-green001",
+      "receipt_sha256": "376a711432f0244f6e59577ab534ef3587833060395ba2c30bfee45123f17f36",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 3703751411,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "schema-recovery-inventory-collect002",
+      "receipt_sha256": "e842f1c1088a44499825be0cb85c9a3e37793df89c8425c78a6d48476f9cbd63",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 2295324145,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "schema-recovery-inventory-green002",
+      "receipt_sha256": "9f012085a6f5222ae661ed21af710bd3017455fc3e1a0e8b1d3fe5516c7d2956",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 3686664775,
+      "native_source_unchanged": true
+    }
+  ],
+  "failed_attempts": "schema-recovery001 initially used a wrong public import; canonical011 then rejected import ordering. Neither is a semantic red counterexample. Corrected tests/format pass in the retained final runs. The old inventory reference was genuinely stale and rejected; only that one reference was refreshed before green check/controls.",
+  "limits": [
+    "This is performed conformance for this legacy no-evidence action/migration path, not native source proof or universal language/recovery coverage",
+    "It preserves the original action response across a later migration; it does not add durable capture/recovery of the migration operation itself",
+    "All eight original observations, read/refusal recovery, P1-P8, independent release reproduction and endpoint latency remain open"
+  ],
+  "whole_product_complete": false,
+  "final_reference_validation": "A second exact-reference pass also updated the recovery contract documentation hash after its new coverage paragraph; only that document reference changed and final full inventory/controls pass."
+}
