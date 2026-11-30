@@ -256,6 +256,8 @@ fn arithmetic_engaged(t: &Type) -> bool {
 def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingCandidateName")
+    case = sys.argv[2] if len(sys.argv)>2 else "baseline"
+    if case not in ["baseline","allow-nested-option","benign-comment"]: raise ValueError("TypingCandidateControl")
     project = guarded(P / name)
     project.mkdir(exist_ok=False)
     config = json.loads(read(F / "inputs/typing-extraction.json"))
@@ -271,14 +273,21 @@ def main():
         if rel == "Cargo.toml":
             text = src.decode(); start = text.index("members = ["); end = text.index("]", start)+1
             copied = (text[:start] + 'members = ["crates/behavior-core"]' + text[end:]).encode()
-        if rel == config["owner"]["path"]: copied = transform(src.decode()).encode()
+        if rel == config["owner"]["path"]:
+            selected = transform(src.decode())
+            if case == "allow-nested-option":
+                selected = once(selected,
+                    "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),",
+                    "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),")
+            if case == "benign-comment": selected += "\n// Benign source-control comment; no Rust code or metadata changed.\n"
+            copied = selected.encode()
         if rel == "crates/behavior-core/src/lib.rs":
             copied = (b"#![cfg_attr(core038_analysis, feature(register_tool))]\n"
                 b"#![cfg_attr(core038_analysis, register_tool(aeneas))]\n" + src)
         target.write_bytes(copied)
         bindings.append({"path":rel,"original_sha256":hashlib.sha256(src).hexdigest(),
             "candidate_sha256":hashlib.sha256(copied).hexdigest(),"changed":src!=copied})
-    subject = {"format":"core038.typing-candidate-subject.v1", "scope":"Isolated whole crate; production source unchanged. Not native correspondence.",
+    subject = {"format":"core038.typing-candidate-subject.v1", "case":case,"scope":"Isolated whole crate; production source unchanged. Not native correspondence.",
         "files":bindings,"transformation_source_sha256":hashlib.sha256(read(Path(__file__))).hexdigest()}
     guarded(project / "candidate-subject.json").write_text(json.dumps(subject,sort_keys=True)+"\n")
     print(json.dumps({"project":str(project),"files":len(bindings),"changed":[x["path"] for x in bindings if x["changed"]]}))

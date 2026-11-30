@@ -11,12 +11,13 @@ SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
- if phase!='phase2':raise ValueError('UnknownAllocationPhase')
- previous=read(initial);base=json.loads(previous)
- selected=guarded(root/'inputs/allocation-phase2.json');next_allocation=json.loads(read(selected))
+ if phase not in ('phase2','phase3'):raise ValueError('UnknownAllocationPhase')
+ predecessor=initial if phase=='phase2' else select_allocation(root,'phase2')
+ previous=read(predecessor);base=json.loads(previous)
+ selected=guarded(root/'inputs'/('allocation-'+phase+'.json'));next_allocation=json.loads(read(selected))
  clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
- if (next_allocation.get('format')!='core038.allocation.phase2.v1'
-     or next_allocation.get('predecessor')!={'path':'inputs/allocation.json','sha256':hashlib.sha256(previous).hexdigest()}
+ if (next_allocation.get('format')!='core038.allocation.'+phase+'.v1'
+     or next_allocation.get('predecessor')!={'path':str(predecessor.relative_to(root)),'sha256':hashlib.sha256(previous).hexdigest()}
      or any(next_allocation.get(key)!=base.get(key) for key in clock_keys)
      or next_allocation.get('phase_extension_seconds')!=7200
      or next_allocation.get('engineering_cap_seconds')!=base['engineering_cap_seconds']+7200
@@ -27,8 +28,8 @@ def select_allocation(root, phase):
 def main():
  phase='phase1'
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
-  if sys.argv[1]!='--phase2':raise ValueError('UnknownAllocationPhase')
-  phase='phase2';sys.argv.pop(1)
+  if sys.argv[1] not in ('--phase2','--phase3'):raise ValueError('UnknownAllocationPhase')
+  phase=sys.argv.pop(1)[2:]
  if len(sys.argv)<3:raise ValueError('RunArguments')
  allocation=select_allocation(F,phase)
  allocation_bytes=read(allocation)

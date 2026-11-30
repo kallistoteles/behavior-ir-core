@@ -30,6 +30,34 @@ class AllocationControls(unittest.TestCase):
     def write_next(self):
         guarded(self.root / "inputs/allocation-phase2.json").write_text(json.dumps(self.next))
 
+    def write_third(self, changed=None):
+        third = json.loads(read(F / "inputs/allocation-phase3.json"))
+        third["predecessor"]["sha256"] = hashlib.sha256(read(self.root / "inputs/allocation-phase2.json")).hexdigest()
+        if changed: third.update(changed)
+        path = guarded(self.root / "inputs/allocation-phase3.json")
+        path.write_text(json.dumps(third))
+        return path
+
+    def test_third_phase_validates_the_complete_preserved_chain(self):
+        self.write_third()
+        selected = select_allocation(self.root, "phase3")
+        allocation_check(selected)
+        self.assertEqual(json.loads(read(selected))["engineering_cap_seconds"], 43200)
+        self.assertEqual(json.loads(read(selected))["clock_sample_monotonic_ns"], json.loads(self.base)["clock_sample_monotonic_ns"])
+
+    def test_third_phase_rejects_rebased_clock_extra_budget_and_wrong_parent(self):
+        for changed in [{"clock_sample_monotonic_ns":self.next["clock_sample_monotonic_ns"]+1},
+            {"engineering_cap_seconds":43201}, {"predecessor":{"path":"inputs/allocation.json","sha256":"0"*64}}]:
+            self.write_third(changed)
+            with self.assertRaisesRegex(ValueError, "PhaseAllocationIdentity"):
+                select_allocation(self.root,"phase3")
+
+    def test_third_phase_rejects_a_rehashed_forged_earlier_phase(self):
+        self.next["goal_created_utc_seconds"] += 1
+        self.write_next(); self.write_third()
+        with self.assertRaisesRegex(ValueError, "PhaseAllocationIdentity"):
+            select_allocation(self.root,"phase3")
+
     def test_declared_continuation_preserves_original_clock_and_accepts_real_check(self):
         selected = select_allocation(self.root, "phase2")
         allocation_check(selected)

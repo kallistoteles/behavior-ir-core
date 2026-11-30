@@ -17,3 +17,11 @@ Closed phase2 recorder dedup005 shares 13 further identical snapshots, reclaimin
 Subject archive003 losslessly compresses 29 further large legacy subjects whose exact published bytes match their closed receipt bindings, reclaiming 5500262 apparent bytes. Current v2 shared native manifests are unchanged. See cleanup-subject-archive003-manifest.json; restore raw subjects in owned staging before historical consumers.
 
 Receipt archive007 losslessly compresses closed published canonical-compile006 and canonical-prepare009 preparation receipts, reclaiming 1231532 apparent bytes. Current full canonical012 remains raw. Exact raw hashes and staging restoration mapping are in cleanup-receipt-archive007-manifest.json.
+
+Evidence archive008 losslessly compresses the published completed opt0 cleanup manifest and closed journal-integrated-validation/operation-recovery-controls receipts, reclaiming 1386282 apparent bytes. See cleanup-evidence-archive008-manifest.json for exact raw identities and restore raw paths in owned staging before historical consumers. Current canonical012 and current proof evidence are unchanged.
+
+Recorder dedup006 shares 27 further closed identical snapshots, reclaiming 1359450 unique apparent bytes; all paths/bytes remain. See cleanup-recorder-dedup006-manifest.json.
+
+The incomplete quota-stopped typing-shape-retain001 output was relocated byte-for-byte to private owned preserve-partial-retention001 storage (required evidence, not a disposable compiled cache), reclaiming 2247001 artifact bytes. Failed receipt and exact per-file hashes/backup paths remain in cleanup-partial-retention001-manifest.json. Original source/proof inputs are unchanged.
+
+Recorder dedup007 shares the two closed retain001/002 snapshots, retaining their paths/bytes and reclaiming 100700 unique apparent bytes. See cleanup-recorder-dedup007-manifest.json.

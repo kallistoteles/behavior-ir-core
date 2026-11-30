@@ -1,0 +1,177 @@
+"""Fresh kernel check of a source-bound candidate's option-shape law only."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+sys.dont_write_bytecode = True
+R = Path(__file__).absolute().parents[3]
+sys.path.insert(0, str(R / "experiments/kernel037"))
+from runner import guarded, read
+F = R / "specs/038-core-production-readiness"
+P = Path("/var/tmp/behavior-ir-core036-v2/w039")
+sys.path.insert(0, str(F / "inputs"))
+from model_gate import tools
+
+def sha(data): return hashlib.sha256(data).hexdigest()
+
+def main():
+    name = sys.argv[1]
+    if not name.isalnum(): raise ValueError("TypingProofName")
+    case = sys.argv[2] if len(sys.argv)>2 else "baseline"
+    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native"]:
+        raise ValueError("TypingProofControl")
+    config = tools()
+    roots = json.loads(read(guarded(F / "inputs/typing-proof-roots.json")))
+    plan = {"producer_work":"model005","producer_run":"typing-model-elaborate005","candidate_work":"typingcandidate008","source_case":"baseline"}
+    if len(sys.argv)>3:
+        path = guarded(Path(sys.argv[3])); path.resolve().relative_to(F/"inputs")
+        plan = json.loads(read(path))
+    if set(plan)!={"producer_work","producer_run","candidate_work","source_case"}: raise ValueError("TypingProofSourcePlan")
+    for key in ["producer_work","producer_run","candidate_work"]:
+        if not plan[key].replace("-","").isalnum(): raise ValueError("TypingProofProducerName")
+    if plan["source_case"] not in ["baseline","allow-nested-option","benign-comment"]: raise ValueError("TypingProofSourceCase")
+    producer = guarded(P / "typing-models" / plan["producer_work"])
+    producer_receipt = guarded(F / "evidence" / plan["producer_run"] / "receipt.json")
+    receipt = json.loads(read(producer_receipt))
+    after = json.loads(read(guarded(F / "evidence" / (plan["producer_run"]+"-source-after.json"))))
+    if receipt["exit_code"] != 0 or not receipt["tree_empty"] or not receipt["group_empty"] or not after["source_unchanged"]:
+        raise ValueError("TypingProofProducerNotClosed")
+    result = json.loads(read(guarded(producer / "result.json")))
+    if not result["all_generated_bodies_elaborated"]: raise ValueError("TypingProofProducerFailed")
+    previous = json.loads(read(guarded(producer / "subject.json")))
+    for item in previous["files"]:
+        if sha(read(guarded(producer / "project" / item["path"]))) != item["sha256"]:
+            raise ValueError("TypingProofProducerSource")
+    original = read(guarded(R / "crates/behavior-core/src/semantic/types.rs"))
+    candidate = read(guarded(P / plan["candidate_work"] / "crates/behavior-core/src/semantic/types.rs"))
+    baseline = read(guarded(P / "typingcandidate008/crates/behavior-core/src/semantic/types.rs"))
+    def function(data):
+        start = data.index(b"pub fn check_type(")
+        return data[start:data.index(b"\n/// How a value",start)]
+    expected = baseline
+    if plan["source_case"] == "allow-nested-option":
+        before = b"Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),"
+        if expected.count(before)!=1 or case!="wrong-native": raise ValueError("TypingWrongNativeControlPlan")
+        expected = expected.replace(before,b"Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),",1)
+    elif plan["source_case"] == "benign-comment":
+        expected += b"\n// Benign source-control comment; no Rust code or metadata changed.\n"
+    if candidate != expected: raise ValueError("TypingProofCandidateSourceCase")
+    if case=="wrong-native" and plan["source_case"]!="allow-nested-option": raise ValueError("TypingWrongNativeControlRequired")
+    if sha(original) != "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd" or (case!="wrong-native" and function(original) != function(candidate)):
+        raise ValueError("TypingProofOriginalFunctionChanged")
+    work = guarded(P / "typing-proofs" / name); work.mkdir(parents=True, exist_ok=False)
+    guarded(work / "controller.py").write_bytes(read(Path(__file__)))
+    project = guarded(work / "project"); project.mkdir()
+    compiled = guarded(work / "compiled"); compiled.mkdir()
+    imports = guarded(work / "imports"); imports.mkdir()
+    native_tools = json.loads(read(guarded(F / "inputs/tools.json")))
+    backend = guarded(Path(native_tools["backend"]))
+    entries = []
+    canonical = guarded(P / "typing-proofs/shape002/imports")
+    canonical_receipt = read(guarded(F / "evidence/typing-shape-proof002/receipt.json"))
+    canonical_status = json.loads(canonical_receipt)
+    canonical_after = json.loads(read(guarded(F / "evidence/typing-shape-proof002-source-after.json")))
+    if not canonical_status["tree_empty"] or not canonical_status["group_empty"] or not canonical_after["source_unchanged"]:
+        raise ValueError("UnclosedTypingImportReuse")
+    # The proof engine's dependency paths cover external Lake packages, not
+    # Aeneas's own output directory. Freeze that complete read-only directory
+    # in the declared import context instead of using an undeclared search path.
+    library = guarded(backend / ".lake/build/lib/lean")
+    def copy_library(directory):
+        for source in sorted(guarded(directory).iterdir()):
+            source = guarded(source)
+            if source.is_dir(): copy_library(source); continue
+            if not source.is_file(): raise ValueError("TypingLibraryImportKind")
+            relative = str(source.relative_to(library)); data = read(source)
+            target = guarded(imports / relative)
+            if target.exists(): raise ValueError("TypingImportCollision")
+            retained = guarded(canonical / relative)
+            if read(retained) != data or retained.stat().st_mode & 0o777 not in (0o600,0o644):
+                raise ValueError("TypingImportReuseIdentity")
+            target.parent.mkdir(parents=True, exist_ok=True); os.link(retained,target)
+            entries.append({"path":relative,"bytes":len(data),"sha256":sha(data)})
+            if len(entries)>4096 or sum(item["bytes"] for item in entries)>256*1024**2:
+                raise ValueError("TypingLibraryImportBudget")
+    copy_library(library)
+    # All application imports are source-bound outputs of the closed producer.
+    # They supply declarations, never acceptance: selected transitive terms will
+    # be exported and checked again by the fresh kernel below.
+    for source in sorted(guarded(producer / "compiled").rglob("*")):
+        source = guarded(source)
+        if not source.is_file(): continue
+        relative = str(source.relative_to(producer / "compiled"))
+        if not relative.startswith("BehaviorCore"): raise ValueError("UnexpectedTypingProducerOutput")
+        data = read(source); target = guarded(imports / relative)
+        target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
+        entries.append({"path":relative,"bytes":len(data),"sha256":sha(data)})
+    modules = ["Core038.Numeric", "Core038.ValueDomain", "Core038.TypingCheck"]
+    bindings = {}
+    for module in modules:
+        relative = module.replace(".","/")+".lean"
+        source = F / "model" / relative if module != "Core038.TypingCheck" else F / "model/TypingPrimitives/CheckType.lean"
+        data = read(guarded(source))
+        if module == "Core038.TypingCheck":
+            text = data.decode()
+            if case == "benign-comment": text += "\n-- Benign changed proof source; exact generated source/imports and expected roots remain.\n"
+            if case == "wrong-shape":
+                before = "SameOptionShape (.Option a) (.option b)"
+                if text.count(before)!=1: raise ValueError("TypingShapeControlAnchor")
+                text = text.replace(before,"SameOptionShape (.Option (.Option a)) (.option b)",1)
+            if case in ["weak-root","axiom-root"]:
+                start = text.index("theorem check_type_matches_shape")
+                end = text.index("theorem nested_option_exact_error",start)
+                replacement = "theorem check_type_matches_shape : True := by trivial\n\n"
+                if case == "axiom-root":
+                    ty = roots[0]["expected_type"]
+                    replacement = "axiom injectedTypingLaw : "+ty+"\ntheorem check_type_matches_shape : "+ty+" := injectedTypingLaw\n\n"
+                text = text[:start]+replacement+text[end:]
+            data = text.encode()
+        target = guarded(project / relative)
+        target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data); bindings[module] = sha(data)
+    from nonpos_lean_probe_v2 import dependency_library_paths
+    env = {**os.environ, **config["environment"], "LEAN_NUM_THREADS":"1", "MALLOC_ARENA_MAX":"2",
+        "TMPDIR":str(P / "tmp"), "LEAN_PATH":os.pathsep.join(map(str,[compiled,imports,*dependency_library_paths(backend)]))}
+    env.pop("LD_PRELOAD",None)
+    imported = {"format":"core036.declared-import-context.v2","root":str(imports),"entries":entries}
+    subject = {"format":"core038.typing-shape-proof-subject.v1","case":case,
+        "standard_library_import_reuse":{"canonical":str(canonical),"closed_receipt_sha256":sha(canonical_receipt),
+            "method":"Only byte/mode-verified read-only owned standard-library snapshots share inodes. No old tool inode or application import is linked. Never edit imports in place; complete imported inventory rechecked by the unchanged proof engine."},
+        "producer_subject_sha256":sha(read(producer / "subject.json")),
+        "producer_receipt_sha256":sha(read(producer_receipt)),"source_plan":plan,
+        "application_imports":imported,"expected_sources":bindings,"roots":roots,
+        "original_owner_sha256":sha(original),"candidate_owner_sha256":sha(candidate),
+        "original_check_type_source_sha256":sha(function(original)),"candidate_check_type_source_sha256":sha(function(candidate)),
+        "check_type_source_identical":function(original)==function(candidate),
+        "scope":"Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open."}
+    guarded(work / "subject.json").write_text(json.dumps(subject,sort_keys=True)+"\n")
+    from check_proofs import check_declared_proof_v2
+    try:
+        checked = check_declared_proof_v2(project=project,compiled=compiled,sdk=Path(config["sdk"]),backend=backend,
+            env=env,modules=modules,roots=roots,expected_files=bindings,out=guarded(work / "check"),
+            kernel_mode="selected-root-literal-replay-v2",imported_context=imported)
+    except ValueError as error:
+        if case in ["weak-root","axiom-root"]:
+            audit = read(guarded(work / "check/lean-Audit/stdout.txt")).decode()
+            reason = "Wrong expected theorem type" if case=="weak-root" else "Unexpected transitive axiom"
+            if str(error)!="DeclaredProofCommand:lean-Audit" or reason not in audit: raise
+        elif case in ["wrong-shape","wrong-native"]:
+            from model_gate import theorem_range
+            source = read(project / "Core038/TypingCheck.lean").decode()
+            start,end = theorem_range(source,"check_type_matches_shape")
+            diagnostic = read(work / "check/lean-Core038-TypingCheck/stdout.txt").decode()
+            lines = [int(v)for v in re.findall(r"\.lean:(\d+):\d+: error(?:\([^)]+\))?:",diagnostic)]
+            if str(error)!="DeclaredProofCommand:lean-Core038-TypingCheck" or "unsolved goals" not in diagnostic or not any(start<=line<=end for line in lines): raise
+            reason = "Changed option-nesting relation rejected at the expected semantic theorem" if case=="wrong-shape" else "Actually changed, extracted Rust check_type rejected at the expected semantic theorem"
+        else: raise
+        result = {"status":"rejected_by_expected_semantic_or_audit_control","case":case,"reason":reason,"whole_product_complete":False}
+        guarded(work / "control-result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
+        print(json.dumps(result,sort_keys=True)); return
+    if case in ["weak-root","axiom-root","wrong-shape","wrong-native"]: raise ValueError("TypingProofControlEscaped")
+    result = {"status":checked["status"],"case":case,"result_path":str(work / "check/result.json"),"whole_product_complete":False}
+    guarded(work / "result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
+    print(json.dumps(result,sort_keys=True))
+
+if __name__ == "__main__": main()

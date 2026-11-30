@@ -21,7 +21,9 @@ def main():
     original=guarded(R/"crates/behavior-core/src/semantic/types.rs")
     candidate=guarded(Path(sys.argv[2])).resolve()
     candidate.relative_to(P)
-    source=read(F/"inputs/typing_compare.rs").decode().replace("@ORIGINAL@",str(original)).replace("@CANDIDATE@",str(candidate))
+    harness=guarded(Path(sys.argv[3])) if len(sys.argv)>3 else F/"inputs/typing_compare.rs"
+    harness.resolve().relative_to(F/"inputs")
+    source=read(harness).decode().replace("@ORIGINAL@",str(original)).replace("@CANDIDATE@",str(candidate))
     guarded(work/"src").mkdir();guarded(work/"src/main.rs").write_text(source)
     manifest='[package]\nname="core038-typing-compare"\nversion="0.0.0"\nedition="2024"\n[workspace]\nresolver="3"\n[dependencies]\nbehavior-core={path='+json.dumps(str(R/"crates/behavior-core"))+'}\nserde_json="1"\nserde={version="1",features=["derive"]}\nsha2="0.10"\n'
     manifest += '[lints.rust]\nunexpected_cfgs={level="warn",check-cfg=["cfg(core038_analysis)"]}\n'

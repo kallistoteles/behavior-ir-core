@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_proof.py", line 177, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_proof.py", line 30, in main
+    path = guarded(Path(sys.argv[3])); path.resolve().relative_to(F/"inputs")
+                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/pathlib/_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/data/repos/behavior-ir-core036-v2/w039/typing-proof-native-control010.json' is not in the subpath of '/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs'
