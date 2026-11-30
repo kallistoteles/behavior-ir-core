@@ -84,3 +84,7 @@ Session protocol increment001: internal borrowed Session, explicit origin/head/p
 ## Journal implementation progress (open task portions)
 
 T023/T024: Linux JournalBackend, initial conformance/root/CAS/complete-product tests,16 actual publication exits and4 operational-error subprocesses implemented;192 selected tests pass with public facade/format/Clippy checks. Base Backend publication works; complete durable result/support recovery and deployment qualification remain, so these tasks are not marked complete. T025 source correspondence remains open. See contracts/journal.md and evidence/journal-001.json.
+
+## Durable action response progress (open task portions)
+
+T019/T020/T023/T024/T028: immutable RecoveryRecord, separate RecoveryBackend, precommit support barrier and exact Session recovery implemented.41 selected tests pass, including32 actual process exits, four operational-error subprocesses, support-ack quarantine, signed context disk roundtrip/rejection, archived program delivery and public consumer restart. A real support-without-genesis integrity defect was observed red and fixed. Full eight-observation/read/refusal/migration support, schema-changing migration recovery and source correspondence remain open, so the broader tasks remain unchecked. The public facade now deliberately includes147 exports.

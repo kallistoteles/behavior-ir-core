@@ -307,6 +307,9 @@ struct Shared {
     inner: std::rc::Rc<std::cell::RefCell<InMemoryBackend>>,
     fault: std::rc::Rc<std::cell::Cell<Option<Fault>>>,
     calls: std::rc::Rc<std::cell::Cell<usize>>,
+    support:
+        std::rc::Rc<std::cell::RefCell<BTreeMap<String, behavior_store::recovery::RecoveryRecord>>>,
+    support_fault: std::rc::Rc<std::cell::Cell<Option<Fault>>>,
 }
 impl Shared {
     fn new() -> Self {
@@ -314,7 +317,39 @@ impl Shared {
             inner: Default::default(),
             fault: Default::default(),
             calls: Default::default(),
+            support: Default::default(),
+            support_fault: Default::default(),
         }
+    }
+}
+impl behavior_store::recovery::RecoveryBackend for Shared {
+    fn save_operation(
+        &self,
+        id: &str,
+        record: &behavior_store::recovery::RecoveryRecord,
+    ) -> Result<(), BackendError> {
+        let fault = self.support_fault.take();
+        if fault == Some(Fault::BeforeWrite) {
+            return Err(BackendError("support prewrite fault".into()));
+        }
+        let mut saved = self.support.borrow_mut();
+        if let Some(original) = saved.get(id) {
+            if original != record {
+                return Err(BackendError("support ID conflict".into()));
+            }
+        } else {
+            saved.insert(id.into(), record.clone());
+        }
+        if fault == Some(Fault::AfterWrite) {
+            return Err(BackendError("support lost acknowledgement".into()));
+        }
+        Ok(())
+    }
+    fn load_operation(
+        &self,
+        id: &str,
+    ) -> Result<Option<behavior_store::recovery::RecoveryRecord>, BackendError> {
+        Ok(self.support.borrow().get(id).cloned())
     }
 }
 use behavior_store::documents::{
@@ -862,4 +897,99 @@ fn trusted_original_is_frozen_across_prewrite_and_lost_ack_recovery() {
         );
         assert!(store.backend().record(2).unwrap().is_none());
     }
+}
+
+#[test]
+fn uncertain_support_publication_blocks_all_commits_until_the_same_record_is_durable() {
+    for fault in [Fault::BeforeWrite, Fault::AfterWrite] {
+        let m = commands::module(true, true);
+        let authority = Authority::new();
+        let (mut store, alias) = authorized_store(&m, &authority);
+        let origin = store.current_history().unwrap();
+        let modules = BTreeMap::new();
+        let migrations = BTreeMap::new();
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            establishment(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        session
+            .prepare(&command_request("same"), commands::NOW, None)
+            .unwrap();
+        let evidence = authority.sign(&m, &session.pending_candidate().unwrap());
+        session
+            .attach_authorization(&evidence, &authority.context)
+            .unwrap();
+        alias.support_fault.set(Some(fault));
+        assert!(session.commit_with_recovery("frozen").is_err());
+        assert_eq!(session.status(), SessionStatus::Quarantined);
+        assert_eq!(alias.calls.get(), 0);
+        assert!(
+            session
+                .attach_authorization(&evidence, &authority.context)
+                .is_err()
+        );
+        assert!(session.commit().is_err());
+        assert!(session.retry_pending().is_err());
+        assert!(session.commit_with_recovery("replacement").is_err());
+        session.commit_with_recovery("frozen").unwrap();
+        assert_eq!(alias.calls.get(), 1);
+        session.deliver(&mut Vec::new()).unwrap();
+    }
+}
+#[test]
+fn signed_support_recovers_the_original_context_and_duplicate_commands() {
+    let m = commands::module(true, true);
+    let authority = Authority::new();
+    let (mut store, alias) = authorized_store(&m, &authority);
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let (original, accepted) = {
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            establishment(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        let original = session
+            .prepare(&command_request("same"), commands::NOW, None)
+            .unwrap()
+            .to_json_string();
+        let evidence = authority.sign(&m, &session.pending_candidate().unwrap());
+        session
+            .attach_authorization(&evidence, &authority.context)
+            .unwrap();
+        (original, session.commit_with_recovery("signed").unwrap())
+    };
+    drop(store);
+    let mut store = Store::open(alias.clone()).unwrap();
+    let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+    let calls = alias.calls.get();
+    {
+        let mut session = Session::recover(
+            &mut store,
+            &m,
+            establishment(&origin, &accepted.history, &m, &modules, &migrations),
+            "signed",
+        )
+        .unwrap();
+        assert_eq!(
+            session.confirmed().unwrap().publication.evidence_trust,
+            Some("authenticated")
+        );
+        let mut bytes = Vec::new();
+        session.deliver(&mut bytes).unwrap();
+        assert_eq!(bytes, original.as_bytes());
+    }
+    assert_eq!(alias.calls.get(), calls);
+    assert_eq!(
+        store
+            .commands_since(&commands::request(&origin, None, 256))
+            .unwrap()
+            .items()
+            .len(),
+        3
+    );
 }

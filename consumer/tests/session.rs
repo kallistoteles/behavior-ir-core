@@ -8,14 +8,21 @@ use std::collections::BTreeMap;
 
 #[test]
 fn public_session_establishes_prepares_commits_and_delivers_original_invocation() {
-    exercise(InMemoryBackend::new());
+    exercise(
+        InMemoryBackend::new(),
+        |session| session.commit().unwrap(),
+        true,
+    );
 }
 fn exercise<B: Backend>(
     backend: B,
+    commit: impl FnOnce(&mut Session<'_, '_, B>) -> behavior_engine::store::session::Confirmed,
+    deliver: bool,
 ) -> (
     behavior_engine::semantic::module::Module,
     HistoryRef,
     HistoryRef,
+    String,
 ) {
     let m = behavior_engine::admit(include_str!(
         "../../tests/fixtures/wire/valid/accounts.json"
@@ -56,15 +63,17 @@ fn exercise<B: Backend>(
         .prepare(&request.unwrap(), "2026-10-02T10:00:00Z", None)
         .unwrap()
         .to_json_string();
-    let receipt = session.commit().unwrap();
+    let receipt = commit(&mut session);
     assert_eq!(receipt.history.position, 1);
-    let mut delivered = Vec::new();
-    session.deliver(&mut delivered).unwrap();
-    assert_eq!(delivered, expected.as_bytes());
-    assert_eq!(session.status(), SessionStatus::Ready);
+    if deliver {
+        let mut delivered = Vec::new();
+        session.deliver(&mut delivered).unwrap();
+        assert_eq!(delivered, expected.as_bytes());
+        assert_eq!(session.status(), SessionStatus::Ready);
+    }
     drop(session);
     assert_eq!(store.current_history().unwrap(), receipt.history);
-    (m, origin, receipt.history)
+    (m, origin, receipt.history, expected)
 }
 
 #[cfg(target_os = "linux")]
@@ -89,11 +98,15 @@ fn public_durable_session_reestablishes_exact_accepted_history_after_reopen() {
     std::fs::create_dir(&path).unwrap();
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
     let root = Root(path);
-    let (m, origin, head) = exercise(JournalBackend::open(&root.0).unwrap());
+    let (m, origin, head, original) = exercise(
+        JournalBackend::open(&root.0).unwrap(),
+        |session| session.commit_with_recovery("public-original").unwrap(),
+        false,
+    );
     let mut store = Store::open(JournalBackend::open(&root.0).unwrap()).unwrap();
     let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
     let migrations = BTreeMap::new();
-    let session = Session::open(
+    let mut session = Session::recover(
         &mut store,
         &m,
         Establishment {
@@ -104,8 +117,13 @@ fn public_durable_session_reestablishes_exact_accepted_history_after_reopen() {
             migrations: &migrations,
             legacy_migration_evidence: None,
         },
+        "public-original",
     )
     .unwrap();
     assert_eq!(session.history(), &head);
+    assert_eq!(session.status(), SessionStatus::CommittedUndelivered);
+    let mut bytes = Vec::new();
+    session.deliver(&mut bytes).unwrap();
+    assert_eq!(bytes, original.as_bytes());
     assert_eq!(session.status(), SessionStatus::Ready);
 }

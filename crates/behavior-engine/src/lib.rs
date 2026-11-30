@@ -117,6 +117,10 @@ pub mod store {
     pub mod journal {
         pub use behavior_store::journal::JournalBackend;
     }
+    pub mod recovery {
+        pub use behavior_store::recovery::RecoveryBackend;
+        pub use behavior_store::recovery::RecoveryRecord;
+    }
     pub mod session {
         pub use behavior_store::store::session::Confirmed;
         pub use behavior_store::store::session::DeliveryError;

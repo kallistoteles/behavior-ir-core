@@ -8,3 +8,5 @@
 - **HistoryEstablishment**: independently expected origin and endpoint, evidence policy and archived program inventory; resident continuation extends only the guarantee actually established.
 - **CommandBag**: finite unordered multiset of intents, canonically serialized with duplicates. Committed occurrence uses existing per-intent multiplicity index; no new physical execution order.
 - **ReleaseRow**: requirement/construct, actual source identity, implementation, native correspondence root, compatibility/control test, resource receipt and acceptance state. Missing evidence is Open, not Passed.
+
+- **RecoveryRecord**: untrusted versioned original operation ID/parent/bundle/InvocationRecord bytes/context. Immutable durable support precedes semantic publication. It contains no accepted/checked flag; actual Store history determines whether it names an accepted original or an unaccepted retry.

@@ -7,8 +7,8 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-001/002 complete language and observations | Open | Existing generic production interpreter; no complete actual-source refinement to the new kernel. |
 | FR-003 reuse authority | Open | Existing private Store snapshots/Pending;037 source proof covers normalized finish only. |
 | FR-004 P1–P8 | Open |037 P2/P3 fragment; native generic normalization/session/repository/observations/history/composition remain. |
-| FR-005 session facade | Open | Public borrowed Store Session facade implemented;16 protocol tests and1 external consumer test pass, including trusted-v2 candidate binding, frozen retry, competing writers, duplicate command occurrences and legacy migration support. K/source integration and durable support remain open. |
-| FR-006 durability | Open | Linux journal adapter implemented and publicly exported;192 scoped tests pass, including crash/error recovery and shared conformance. Complete durable result/support integration, physical qualification and source P5 remain open. |
+| FR-005 session facade | Open | Public borrowed Store Session facade implemented;16 protocol tests and1 external consumer test pass, including trusted-v2 candidate binding, frozen retry, competing writers, duplicate command occurrences and legacy migration support. Action response support now survives restart through checked recovery. K/source integration and full observation support remain open. |
+| FR-006 durability | Open | Linux journal adapter implemented and publicly exported;192 scoped tests pass, including crash/error recovery and shared conformance. Durable action InvocationRecord support is now implemented and checked after restart; full observation/read/refusal/migration support, physical qualification and source P5 remain open. |
 | FR-007 command bags | Existing contract; rerun needed | Canonical multiset and per-intent multiplicity identity must remain. |
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
@@ -27,3 +27,5 @@ Session increment evidence: [session-protocol-001.json](evidence/session-protoco
 Facade/control increment: [checkpoint-002.md](checkpoint-002.md), [source-bound results](evidence/session-protocol-002.json). T021 closes the public export task only.
 
 Journal increment: [checkpoint-003.md](checkpoint-003.md), [contract](contracts/journal.md), [source-bound results](evidence/journal-001.json). This is not final release or latency acceptance.
+
+Action recovery increment: [checkpoint-004.md](checkpoint-004.md), [contract](contracts/recovery.md), [source-bound results](evidence/operation-recovery-001.json).41 selected tests pass; these are not the full final-source canonical suite.

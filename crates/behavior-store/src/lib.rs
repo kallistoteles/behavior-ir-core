@@ -13,6 +13,7 @@ pub mod documents;
 pub mod journal;
 pub mod memory;
 pub mod muhash;
+pub mod recovery;
 pub mod replay;
 pub mod store;
 

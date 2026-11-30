@@ -1,0 +1,58 @@
+error[E0599]: no method named `commit_with_recovery` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/journal_backend.rs:325:32
+    |
+325 |         let accepted = session.commit_with_recovery("request-1").unwrap();
+    |                                ^^^^^^^^^^^^^^^^^^^^ method not found in `Session<'_, '_, JournalBackend>`
+
+error[E0599]: no associated function or constant named `recover` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/journal_backend.rs:332:36
+    |
+332 |         let mut session = Session::recover(
+    |                                    ^^^^^^^ associated function or constant not found in `Session<'_, '_, _>`
+    |
+note: if you're trying to build a new `Session<'_, '_, _>`, consider using `Session::<'s, 'p, B>::open` which returns `Result<Session<'_, '_, _>, StoreError>`
+   --> crates/behavior-store/src/store/session.rs:68:5
+    |
+ 68 | /     pub fn open(
+ 69 | |         store: &'s mut Store<B>,
+ 70 | |         program: &'p Module,
+ 71 | |         expected: Establishment<'_>,
+ 72 | |     ) -> R<Self> {
+    | |________________^
+
+error[E0599]: no method named `commit_with_recovery` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/journal_backend.rs:368:17
+    |
+368 |         session.commit_with_recovery("first").unwrap();
+    |                 ^^^^^^^^^^^^^^^^^^^^ method not found in `Session<'_, '_, JournalBackend>`
+
+error[E0599]: no associated function or constant named `recover` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/journal_backend.rs:384:32
+    |
+384 |     let mut session = Session::recover(
+    |                                ^^^^^^^ associated function or constant not found in `Session<'_, '_, _>`
+    |
+note: if you're trying to build a new `Session<'_, '_, _>`, consider using `Session::<'s, 'p, B>::open` which returns `Result<Session<'_, '_, _>, StoreError>`
+   --> crates/behavior-store/src/store/session.rs:68:5
+    |
+ 68 | /     pub fn open(
+ 69 | |         store: &'s mut Store<B>,
+ 70 | |         program: &'p Module,
+ 71 | |         expected: Establishment<'_>,
+ 72 | |     ) -> R<Self> {
+    | |________________^
+
+error[E0599]: no method named `commit_with_recovery` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/journal_backend.rs:414:32
+    |
+414 |         let accepted = session.commit_with_recovery("once").unwrap();
+    |                                ^^^^^^^^^^^^^^^^^^^^ method not found in `Session<'_, '_, JournalBackend>`
+
+error[E0599]: no method named `commit_with_recovery` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/journal_backend.rs:427:25
+    |
+427 |         assert!(session.commit_with_recovery("once").is_err());
+    |                         ^^^^^^^^^^^^^^^^^^^^ method not found in `Session<'_, '_, JournalBackend>`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `behavior-store` (test "journal_backend") due to 6 previous errors

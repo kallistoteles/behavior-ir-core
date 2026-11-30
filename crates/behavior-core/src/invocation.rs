@@ -701,6 +701,23 @@ pub struct InvocationRecord {
     diagnostics: Json,
 }
 impl InvocationRecord {
+    /// Restores an original record only after reproducing its complete Core
+    /// observation. Historical Store facts require Store::replay_invocation too.
+    /// Detached source diagnostics are not part of the semantic record bytes.
+    pub fn from_replay(module: &Module, text: &str) -> Result<Self, ReplayError> {
+        let prepared = prepare_invocation_replay(module, text)?;
+        let checked = reproduce_invocation_replay(module, &prepared)?;
+        let json = checked.stored().clone();
+        let record_id = json["record_id"]
+            .as_str()
+            .ok_or_else(|| ReplayError::InvalidRecord("missing invocation identity".into()))?
+            .to_owned();
+        Ok(Self {
+            json,
+            record_id,
+            diagnostics: Json::Null,
+        })
+    }
     /// Detached provenance; never a field of the semantic invocation record.
     pub fn diagnostics(&self) -> &Json {
         &self.diagnostics

@@ -48,6 +48,7 @@ struct Pending {
     bundle: CommitBundle,
     context: Option<AuthorizationContextV2>,
     frozen: bool,
+    recovery_id: Option<String>,
 }
 pub struct Session<'s, 'p, B: Backend> {
     store: &'s mut Store<B>,
@@ -198,6 +199,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             bundle,
             context: None,
             frozen: false,
+            recovery_id: None,
         });
         self.status = if self.pending.is_some() {
             SessionStatus::Prepared
@@ -285,9 +287,13 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
                 &pending.bundle,
             ),
         }?;
+        let parent = pending.parent.clone();
+        Ok(self.accepted(&parent, publication))
+    }
+    fn accepted(&mut self, parent: &HistoryRef, publication: Committed) -> Confirmed {
         let history = HistoryRef {
             format: "behavior.history_ref.v1".into(),
-            store: pending.parent.store.clone(),
+            store: parent.store.clone(),
             state: publication.result_state.state.clone(),
             position: publication.result_state.position,
             record: publication.record_id.clone(),
@@ -310,7 +316,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         self.history = history;
         self.confirmed = Some(confirmed.clone());
         self.status = SessionStatus::CommittedUndelivered;
-        Ok(confirmed)
+        confirmed
     }
     /// Writes the original invocation bytes without a newline. Each retry needs
     /// a fresh message/sink: a failed sink may retain a partial prefix. Flush
@@ -351,6 +357,231 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             self.status = SessionStatus::Ready;
         }
         Ok(confirmed)
+    }
+}
+
+impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
+    /// Durably retains the original response and frozen commit support before
+    /// any Store attempt. On support error, repeat this method with the same ID.
+    /// Once Store was attempted, use retry_pending for that exact original.
+    pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {
+        crate::recovery::validate_id(operation_id)
+            .map_err(|error| contract("SESSION_OPERATION_ID_INVALID", error.0))?;
+        let pending = self
+            .pending
+            .as_mut()
+            .ok_or_else(|| contract("SESSION_NO_PENDING", "no prepared action"))?;
+        if pending.frozen
+            || !matches!(
+                self.status,
+                SessionStatus::Prepared | SessionStatus::Quarantined
+            )
+            || (self.status == SessionStatus::Quarantined && pending.recovery_id.is_none())
+        {
+            return Err(contract(
+                "SESSION_NOT_PREPARED",
+                "no unattempted recoverable action",
+            ));
+        }
+        if pending
+            .recovery_id
+            .as_deref()
+            .is_some_and(|id| id != operation_id)
+        {
+            return Err(contract(
+                "SESSION_OPERATION_ID_MISMATCH",
+                "original operation ID is frozen",
+            ));
+        }
+        pending.recovery_id = Some(operation_id.into());
+        self.status = SessionStatus::Quarantined;
+        let record = crate::recovery::RecoveryRecord {
+            format: crate::recovery::FORMAT.into(),
+            operation_id: operation_id.into(),
+            parent: pending.parent.clone(),
+            bundle: pending.bundle.clone(),
+            observation: self
+                .observation
+                .as_ref()
+                .ok_or_else(|| {
+                    contract(
+                        "SESSION_OBSERVATION_MISSING",
+                        "missing original observation",
+                    )
+                })?
+                .to_json_string(),
+            context: pending
+                .context
+                .as_ref()
+                .map(AuthorizationContextV2::as_json),
+        };
+        self.store
+            .backend()
+            .save_operation(operation_id, &record)
+            .map_err(super::backend_err)?;
+        self.status = SessionStatus::Prepared;
+        self.commit()
+    }
+
+    /// Reestablishes the expected prefix and checks original operation support.
+    /// No persisted acceptance/validity flag is accepted. An accepted old result
+    /// can be delivered even after later writers; an unaccepted retry needs its
+    /// exact parent and current program. Historical programs are explicit inputs.
+    pub fn recover(
+        store: &'s mut Store<B>,
+        program: &'p Module,
+        expected: Establishment<'_>,
+        operation_id: &str,
+    ) -> R<Self> {
+        crate::recovery::validate_id(operation_id)
+            .map_err(|error| contract("SESSION_OPERATION_ID_INVALID", error.0))?;
+        let original = store
+            .backend()
+            .load_operation(operation_id)
+            .map_err(super::backend_err)?
+            .ok_or_else(|| {
+                contract(
+                    "SESSION_OPERATION_MISSING",
+                    "no retained original operation",
+                )
+            })?;
+        let operation_program = if program.behavior_version() == original.bundle.behavior_version {
+            program
+        } else {
+            expected
+                .historical_modules
+                .get(&original.bundle.behavior_version)
+                .ok_or_else(|| {
+                    contract(
+                        "SESSION_PROGRAM_MISSING",
+                        "original operation program is required",
+                    )
+                })?
+        };
+        let mut session = Self::open(store, program, expected)?;
+        if original.format != crate::recovery::FORMAT
+            || original.operation_id != operation_id
+            || original.parent.store != session.history.store
+            || original.parent.position > session.history.position
+            || session.store.history_at(original.parent.position)? != original.parent
+            || original.bundle.evaluated_state != original.parent.state_ref()
+            || original.bundle.store != original.parent.store
+            || original.bundle.behavior_version != operation_program.behavior_version()
+            || (original.bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2
+                && original.bundle.evaluated_history.as_ref() != Some(&original.parent))
+        {
+            return Err(contract(
+                "SESSION_OPERATION_MISMATCH",
+                "retained operation subject/history differs",
+            ));
+        }
+        original.bundle.hash()?;
+        let observation = InvocationRecord::from_replay(operation_program, &original.observation)
+            .map_err(|error| {
+            contract("SESSION_OPERATION_OBSERVATION_INVALID", error.to_string())
+        })?;
+        if observation.to_json_string() != original.observation
+            || observation.inner_record() != Some(&original.bundle.record)
+            || observation.as_json()["data_version"]
+                != crate::documents::data_version(
+                    &original.parent.store,
+                    &original.parent.state_ref(),
+                )
+            || !session
+                .store
+                .replay_invocation(operation_program, &original.observation)?
+                .matches
+        {
+            return Err(contract(
+                "SESSION_OPERATION_OBSERVATION_INVALID",
+                "original response is not exact historical evidence",
+            ));
+        }
+        let context = original
+            .context
+            .as_ref()
+            .map(|raw| {
+                let evidence = original
+                    .bundle
+                    .evidence
+                    .as_ref()
+                    .and_then(|e| e.as_trusted())
+                    .ok_or_else(|| {
+                        contract(
+                            "SESSION_OPERATION_CONTEXT_INVALID",
+                            "context has no trusted policy",
+                        )
+                    })?;
+                AuthorizationContextV2::from_json(&raw.to_string(), evidence.execution_policy())
+                    .map_err(|error| {
+                        contract("SESSION_OPERATION_CONTEXT_INVALID", error.to_string())
+                    })
+            })
+            .transpose()?;
+        let next = original
+            .parent
+            .position
+            .checked_add(1)
+            .ok_or_else(|| contract("HISTORY_POSITION_EXHAUSTED", "history cannot advance"))?;
+        session.observation = Some(observation);
+        if let Some(event) = session
+            .store
+            .backend()
+            .record(next)
+            .map_err(super::backend_err)?
+        {
+            let mut archived = original.bundle.clone();
+            archived.authorization_context = original.context.clone();
+            if event.bundle.as_ref() != Some(&archived)
+                || event.committed_on != original.parent.state_ref()
+                || event.previous_record != original.parent.record
+            {
+                return Err(contract(
+                    "SESSION_OPERATION_CONFLICT",
+                    "a different event follows the original parent",
+                ));
+            }
+            // Actual Store idempotency verifies the complete original event;
+            // the existing immutable event prevents any new publication here.
+            let publication = match &context {
+                Some(context) => session.store.commit_with_context(
+                    operation_program,
+                    &original.bundle.evaluated_state,
+                    &original.bundle,
+                    context,
+                ),
+                None => session.store.commit(
+                    operation_program,
+                    &original.bundle.evaluated_state,
+                    &original.bundle,
+                ),
+            }?;
+            if !publication.already {
+                return Err(contract(
+                    "SESSION_OPERATION_INVALID",
+                    "recovery did not recognize its original event",
+                ));
+            }
+            session.accepted(&original.parent, publication);
+        } else {
+            if session.history != original.parent
+                || program.behavior_version() != original.bundle.behavior_version
+            {
+                return Err(contract(
+                    "SESSION_HISTORY_MOVED",
+                    "unaccepted original cannot extend this current subject",
+                ));
+            }
+            session.pending = Some(Pending {
+                parent: original.parent,
+                bundle: original.bundle,
+                context,
+                frozen: true,
+                recovery_id: Some(operation_id.into()),
+            });
+            session.status = SessionStatus::Quarantined;
+        }
+        Ok(session)
     }
 }
 

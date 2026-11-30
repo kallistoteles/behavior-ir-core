@@ -1,0 +1,20 @@
+
+running 1 test
+journal::tests::operation_response_survives_real_process_exits --- FAILED
+
+failures:
+
+---- journal::tests::operation_response_survives_real_process_exits stdout ----
+
+thread 'journal::tests::operation_response_survives_real_process_exits' (3734971) panicked at crates/behavior-store/src/journal.rs:591:17:
+assertion `left == right` failed: transition/after-temp-create
+  left: false
+ right: true
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    journal::tests::operation_response_survives_real_process_exits
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 95 filtered out; finished in 0.53s
+

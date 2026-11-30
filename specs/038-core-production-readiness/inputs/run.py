@@ -29,7 +29,7 @@ def main():
  # These explicit index paths exclude all historical experimental artifacts.
  paths=subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','ls-files','-z','--','crates','scripts','consumer','tests','schema','.github','api','.cargo','ARCHITECTURE.md','README.md','rustfmt.toml','.rustfmt.toml','rust-toolchain.toml','Cargo.toml','Cargo.lock'],cwd=R).decode().split('\0')
  paths=[x for x in paths if x]+['crates/behavior-cli/tests/cli_delivery.rs']
- for rel in ['crates/behavior-store/src/store/session.rs','crates/behavior-store/tests/session_protocol.rs','consumer/tests/session.rs','crates/behavior-store/src/journal.rs','crates/behavior-store/tests/journal_backend.rs']:
+ for rel in ['crates/behavior-store/src/store/session.rs','crates/behavior-store/tests/session_protocol.rs','consumer/tests/session.rs','crates/behavior-store/src/journal.rs','crates/behavior-store/tests/journal_backend.rs','crates/behavior-store/src/recovery.rs','crates/behavior-core/tests/invocation_recovery.rs']:
   if guarded(R/rel).exists():paths.append(rel)
  refs=[]
  for rel in sorted(set(paths)):

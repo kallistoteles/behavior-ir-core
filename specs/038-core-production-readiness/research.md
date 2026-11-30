@@ -28,3 +28,11 @@ The actual public export_seed_at checks exact history, schema, complete Behavior
 Legacy action replay does not itself perform complete structural evidence policy checks. Legacy migration records deliberately omit complete legacy Evidence, retaining authorization hash and optional verification summary; adding evidence would reject/change their format. The stronger Session audit therefore uses actual legacy checkers plus optional externally retained packages keyed by exact event hash, explicitly reporting unavailable required support. V1 stays structural and v2 stays authenticated; ordinary replay behavior and old identities are unchanged.
 
 Source seams: store.rs export_seed_at/validated_versions, check_evidence, migration_evidence; replay.rs replay_behavior_with/validate_archived_event; documents.rs CommitBundle::with_trusted_evidence and legacy MigrationBundle hashing restrictions.
+
+## Durable action response increment
+
+Selected prepublication support plus exact existing event reconciliation. A separate RecoveryBackend capability avoids changing Backend or Core event identities. The engine retains original response/bundle/context under an immutable host operation ID before invoking Store, then resolves uncertain acceptance against actual history. A persisted boolean is unnecessary. Store replay and original bundle comparison remain required after deserialization.
+
+The performed orphan control found a real partial-storage bug in the new support namespace: operations without genesis were treated as absence. Opening now rejects this state without rewriting it. The native controls also distinguish support-publication faults from transition-publication faults; a deliberate inactive target selector failed before activation.
+
+This increment remains the action InvocationRecord adapter. Full observation diagnostics/provenance, reads/refusals, migrations, admission/source proof and complete performance are open; do not extend its guarantee by inference.
