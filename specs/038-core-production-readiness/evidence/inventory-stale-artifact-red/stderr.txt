@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py", line 188, in <module>
+    main()
+    ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py", line 179, in main
+    compare(json.loads(read(guarded(F / "coverage.json"))), actual)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py", line 140, in compare
+    raise ValueError("InventoryMismatch: source, fields, schemas, configuration or generator changed")
+ValueError: InventoryMismatch: source, fields, schemas, configuration or generator changed

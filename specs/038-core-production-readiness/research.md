@@ -36,3 +36,9 @@ Selected prepublication support plus exact existing event reconciliation. A sepa
 The performed orphan control found a real partial-storage bug in the new support namespace: operations without genesis were treated as absence. Opening now rejects this state without rewriting it. The native controls also distinguish support-publication faults from transition-publication faults; a deliberate inactive target selector failed before activation.
 
 This increment remains the action InvocationRecord adapter. Full observation diagnostics/provenance, reads/refusals, migrations, admission/source proof and complete performance are open; do not extend its guarantee by inference.
+
+## Inventory and independent-semantic prerequisites
+
+The source/schema inventory now uses the already locked syn parser instead of a handwritten approximation of Rust syntax. It catalogs data constructors/fields, associated types/constants, function signatures and diagnostic/tag literal sites with actual locations, and retains complete JSON schema documents plus object pointers/keywords. The inventory is not a compiled call-closure proof; external primitive/native refinements are still required.
+
+Current exact arithmetic follows004;003's older rounded division table is historical, though its six rescale modes remain. Actual MAX_BITS is511 and is checked from source, so loose512-bit wording cannot enlarge the native domain. Module decoder dispatch establishes fresh0.4–0.8 acceptance, rather than the set of retained schemas/constants. Canonical command multisets from013 govern despite older ordered-command wording. These distinctions are explicit inputs to the still-open generic model/correspondence work.

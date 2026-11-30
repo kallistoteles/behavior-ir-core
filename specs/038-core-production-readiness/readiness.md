@@ -29,3 +29,5 @@ Facade/control increment: [checkpoint-002.md](checkpoint-002.md), [source-bound 
 Journal increment: [checkpoint-003.md](checkpoint-003.md), [contract](contracts/journal.md), [source-bound results](evidence/journal-001.json). This is not final release or latency acceptance.
 
 Action recovery increment: [checkpoint-004.md](checkpoint-004.md), [contract](contracts/recovery.md), [source-bound results](evidence/operation-recovery-001.json).41 selected tests pass; these are not the full final-source canonical suite.
+
+Language/observation inventory is complete: [readable index](coverage-index.md), [full machine catalog](coverage.json), [required correspondence roots](contracts/correspondence.md). Actual native/formal relations and per-construct executed comparison coverage remain open; no production or language correctness follows from this catalog.
