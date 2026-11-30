@@ -30,7 +30,7 @@ Journal increment: [checkpoint-003.md](checkpoint-003.md), [contract](contracts/
 
 Action recovery increment: [checkpoint-004.md](checkpoint-004.md), [contract](contracts/recovery.md), [source-bound results](evidence/operation-recovery-001.json).41 selected tests pass; these are not the full final-source canonical suite.
 
-Language/observation inventory is complete: [readable index](coverage-index.md), [full machine catalog](coverage.json), [required correspondence roots](contracts/correspondence.md). Actual native/formal relations and per-construct executed comparison coverage remain open; no production or language correctness follows from this catalog.
+Language/observation inventory is complete: [readable index](coverage-index.md), [full machine catalog](coverage.json.gz), [required correspondence roots](contracts/correspondence.md). Actual native/formal relations and per-construct executed comparison coverage remain open; no production or language correctness follows from this catalog.
 
 Independent model increment: [checkpoint-006.md](checkpoint-006.md), [model scope](model/README.md), [fresh proof/control results](evidence/semantic-model-001.json).30 arithmetic/sequencing roots passed; no native correspondence or whole-language closure follows.
 
@@ -69,3 +69,5 @@ Actual native typing/library binding: [checkpoint-022.md](checkpoint-022.md), [s
 Common nominal helper and canonical cache domain: [checkpoint-023.md](checkpoint-023.md), [exact-source/type/axiom/replay/control index](evidence/typing-comparisons-001.json). Three roots pass ordinary/benign checks over4696 declarations with identical exports; all current negative controls reject. Nine native history-identity tests pass, including signed float zeros outside the successful canonical hash domain. Production function sources are unchanged; canonical018 with the added test passed all13 stages and1938 Rust test occurrences. Full operators/native/P1–P8/performance/release remain open.
 
 Current native quality: [canonical018 source/receipt/index](evidence/current-native-quality-004.json). All13 stages pass with1938 Rust pass occurrences; only the integration test changed since canonical017. Full product/native proof/performance/release acceptance remains open.
+
+Immutable heap/source-algorithm progress: [checkpoint024](checkpoint-024.md), [source/type/axiom/replay/control index](evidence/heap-equality-001.json). Six roots pass two fresh checks over4873 selected declarations; exact source substitution, wrong model/type/axiom controls and all15 source-chain controls pass. Concrete native primitive/memory adequacy and all whole-Core obligations remain open. Native sources and canonical018 are unchanged.

@@ -17,7 +17,7 @@
 
 Goal and independent acceptance: complete supported semantics and actual-source correspondence (SC-001/004).
 
-- [x] T006 [US1] Inventory all supported module/type/expression/action/read/migration/error/observation constructs with source references in specs/038-core-production-readiness/coverage.json.
+- [x] T006 [US1] Inventory all supported module/type/expression/action/read/migration/error/observation constructs with source references in specs/038-core-production-readiness/coverage.json.gz (complete standard gzip JSON).
 - [ ] T007 [US1] Specify independent generic typed/numeric/reference/error semantics in the production proof model; record each correspondence root in specs/038-core-production-readiness/contracts/correspondence.md.
 - [ ] T008 [US1] Add failing complete normalization/admission conformance and malformed-request tests in crates/behavior-core/tests/ before changing source.
 - [ ] T009 [US1] Implement complete native program/request normalization and release/program-evidence binding in crates/behavior-core/src/admit/ without dropping metadata or diagnostics.

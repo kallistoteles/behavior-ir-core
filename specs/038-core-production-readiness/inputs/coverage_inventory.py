@@ -1,5 +1,7 @@
 """Source/schema inventory. This does not execute Core or establish proof coverage."""
 import hashlib
+import gzip
+import io
 import json
 from pathlib import Path
 import subprocess
@@ -171,6 +173,15 @@ def self_check(actual):
     assert after["declarations"][1]["variants"][1]["name"] == "B"
 
 
+def read_catalog(path, max_bytes=32*1024**2):
+    path=guarded(path)
+    data=read(path)
+    if path.suffix==".gz":
+        with gzip.GzipFile(fileobj=io.BytesIO(data)) as stream:
+            data=stream.read(max_bytes+1)
+    if len(data)>max_bytes:raise ValueError("CoverageCatalogDecodeBound")
+    return json.loads(data)
+
 def main():
     mode = sys.argv[1]
     actual = collect()
@@ -178,7 +189,7 @@ def main():
         output = guarded(Path(sys.argv[2]))
         output.write_text(json.dumps(actual, indent=2) + "\n")
     elif mode == "check":
-        compare(json.loads(read(guarded(F / "coverage.json"))), actual)
+        compare(read_catalog(F / "coverage.json.gz"), actual)
     elif mode == "controls":
         self_check(actual)
     else:

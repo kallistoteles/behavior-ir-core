@@ -2,7 +2,7 @@
 
 This catalogs the current syntax and schema surface. It does not certify execution or establish per-construct test coverage. All native correspondence roots P1–P8 remain open. Test links below are candidate regression evidence, not a passing coverage matrix.
 
-Canonical machine-readable fields, types, locations, attributes, schema pointers and hashes are in [coverage.json](coverage.json). Planned whole-Core theorem requirements are in [contracts/correspondence.md](contracts/correspondence.md).
+Canonical machine-readable fields, types, locations, attributes, schema pointers and hashes are in [coverage.json](coverage.json.gz). Planned whole-Core theorem requirements are in [contracts/correspondence.md](contracts/correspondence.md).
 
 | Captured surface | Count |
 |---|---:|
@@ -157,3 +157,5 @@ Every variant includes its tuple/named fields in the machine catalog. The39 prev
 This is the explicit source syntax union, with cfg attributes retained and inline test-only items omitted. It is not the compiled monomorphized extraction/call closure. Uppercase literal sites contain diagnostics, labels and tags, so they are not an assertion that every literal is an emitted error. Historical schemas/constants are cataloged without broadening fresh module acceptance beyond0.4–0.8. Numeric limits are read from actual MAX_DIGITS/MAX_BITS constants.
 
 The complete comparison, generic independent formal semantics, source/library refinements and final native theorem evidence remain open.037 evidence remains valid only for its original normalized fragment.
+
+The full catalog uses standard gzip JSON. `inputs/coverage_inventory.py check` reads it with a32MiB decoded bound and compares the complete current source inventory. The previous exact catalog and refreshed generator/linked-reference provenance are preserved in [the codec mapping](evidence/cleanup-coverage052-manifest.json).

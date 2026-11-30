@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py", line 201, in <module>
+    main()
+    ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py", line 192, in main
+    compare(read_catalog(F / "coverage.json.gz"), actual)
+            ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py", line 178, in read_catalog
+    data=read(path)
+  File "/data/repos/behavior-ir-core-033/experiments/kernel037/runner.py", line 22, in read
+    if path.stat().st_size > 32 * 1024**2: raise ValueError("ReceiptLimit")
+       ~~~~~~~~~^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/pathlib/_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/coverage.json.gz'
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_codec_controls.py", line 23, in <module>
+    subprocess.run([sys.executable,"-B",str(F/"inputs/coverage_inventory.py"),mode],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/subprocess.py", line 577, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin/python3', '-B', '/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/coverage_inventory.py', 'check']' returned non-zero exit status 1.
