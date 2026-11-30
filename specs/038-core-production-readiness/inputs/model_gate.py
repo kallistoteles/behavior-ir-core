@@ -16,6 +16,9 @@ F = R / "specs/038-core-production-readiness"
 P = Path("/var/tmp/behavior-ir-core036-v2/w039")
 
 CONTROL_TARGETS = {
+    "unchecked-entity-schema": ("Core038.ValueRepresentation", "entity_schema_declared"),
+    "unchecked-field-type": ("Core038.ValueRepresentation", "field_type_matches"),
+    "unbound-representation-type": ("Core038.ValueRepresentation", "representation_functional"),
     "wide-int": ("Core038.Numeric", "checkedInt_sound"),
     "wide-exact": ("Core038.Numeric", "checkedExact_511_bounds"),
     "wrong-half-up": ("Core038.Numeric", "round_half_up_negative"),
@@ -62,7 +65,33 @@ theorem checkedInt_i64_bounds (n value : Int) (h : checkedInt n = .ok value) :
             return source[:start] + replacement + source[end:]
         if case == "benign-comment":
             return source + "\n-- Deliberate benign source change; all expected roots must still recheck.\n"
+    if module == "Core038.ValueRepresentation":
+        if case == "benign-representation-comment":
+            return source + "\n-- Benign changed representation proof source; recheck every root.\n"
+        if case == "unbound-representation-type":
+            changed = replace_once(source, "WellTyped context value ∧ typeOf value = ty ∧ erase value = raw",
+                "WellTyped context value ∧ True ∧ erase value = raw")
+            return replace_once(changed, "def Represents (context : Context) (ty : Ty)",
+                "def Represents (context : Context) (_ty : Ty)")
+        if case in ["weak-representation-root", "axiom-representation-root"]:
+            start = source.index("theorem representation_functional")
+            end = source.index("end Core038.Values", start)
+            replacement = "theorem representation_functional : True := by trivial\n\n"
+            if case == "axiom-representation-root":
+                replacement = """axiom injectedRepresentation : ∀ (context : Context) (ty : Ty) (raw : RawValue) (a b : Value),
+  Represents context ty raw a → Represents context ty raw b → a = b
+theorem representation_functional (context : Context) (ty : Ty) (raw : RawValue) (a b : Value)
+    (ha : Represents context ty raw a) (hb : Represents context ty raw b) : a = b :=
+  injectedRepresentation context ty raw a b ha hb
+
+"""
+            return source[:start] + replacement + source[end:]
     if module == "Core038.ValueDomain":
+        if case == "unchecked-entity-schema":
+            return replace_once(source, "(declared : context name = some schema)", "(declared : True)")
+        if case == "unchecked-field-type":
+            return replace_once(source, "(typed : WellTyped context value) (kind : typeOf value = ty)",
+                "(typed : WellTyped context value) (kind : True)")
         if case == "benign-value-comment":
             return source + "\n-- Benign changed typed-value source; all declared roots must still recheck.\n"
         if case in ["weak-value-root", "axiom-value-root"]:
@@ -135,7 +164,7 @@ def main():
     case = sys.argv[3] if len(sys.argv) > 3 else "baseline"
     if mode not in ["smoke", "proof"] or not name.replace("-", "").isalnum():
         raise ValueError("ModelSubject")
-    if case not in ["baseline", "benign-comment", "benign-value-comment", "weak-root", "axiom-root", "weak-value-root", "axiom-value-root", *CONTROL_TARGETS]:
+    if case not in ["baseline", "benign-comment", "benign-value-comment", "benign-representation-comment", "weak-root", "axiom-root", "weak-value-root", "axiom-value-root", "weak-representation-root", "axiom-representation-root", *CONTROL_TARGETS]:
         raise ValueError("ModelControl")
     config = tools()
     sdk = guarded(Path(config["sdk"]))
@@ -144,7 +173,7 @@ def main():
     project = guarded(work / "project")
     compiled = guarded(work / "compiled")
     project.mkdir(); compiled.mkdir()
-    modules = ["Core038.Numeric", "Core038.Sequencing", "Core038.ValueDomain", "Core038.ProofRoot"]
+    modules = ["Core038.Numeric", "Core038.Sequencing", "Core038.ValueDomain", "Core038.ValueRepresentation", "Core038.ProofRoot"]
     bindings = {}
     for module in modules:
         relative = module.replace(".", "/") + ".lean"
@@ -177,7 +206,7 @@ def main():
                 print(child.stdout.decode(errors="replace")); print(child.stderr.decode(errors="replace"))
                 if case in CONTROL_TARGETS and CONTROL_TARGETS[case][0] == module:
                     start, end = theorem_range(read(guarded(project / (module.replace(".", "/") + ".lean"))).decode(), CONTROL_TARGETS[case][1])
-                    failed_lines = [int(v) for v in re.findall(r"\.lean:(\d+):\d+: error:", child.stdout.decode())]
+                    failed_lines = [int(v) for v in re.findall(r"\.lean:(\d+):\d+: error(?:\([^)]+\))?:", child.stdout.decode())]
                     if any(start <= line <= end for line in failed_lines):
                         result = {"status": "rejected_by_model_theorem", "case": case, "subject": subject,
                             "failed_module": module, "expected_failed_theorem": CONTROL_TARGETS[case][1]}
@@ -198,17 +227,17 @@ def main():
                 roots=roots, expected_files=bindings, out=guarded(work / "check"),
                 kernel_mode="selected-root-literal-replay-v2")
         except ValueError as error:
-            if case not in ["weak-root", "axiom-root", "weak-value-root", "axiom-value-root"]:
+            if case not in ["weak-root", "axiom-root", "weak-value-root", "axiom-value-root", "weak-representation-root", "axiom-representation-root"]:
                 raise
             audit = read(guarded(work / "check/lean-Audit/stdout.txt")).decode()
-            expected = "Wrong expected theorem type" if case in ["weak-root", "weak-value-root"] else "Unexpected transitive axiom"
+            expected = "Wrong expected theorem type" if case in ["weak-root", "weak-value-root", "weak-representation-root"] else "Unexpected transitive axiom"
             if str(error) != "DeclaredProofCommand:lean-Audit" or expected not in audit:
                 raise
             result = {"status": "rejected_by_expected_type_or_axiom_audit", "case": case,
                 "reason": expected, "subject": subject}
             guarded(work / "control-result.json").write_text(json.dumps(result, sort_keys=True) + "\n")
             print(json.dumps(result, sort_keys=True)); return
-        if case in ["weak-root", "axiom-root", "weak-value-root", "axiom-value-root"]:
+        if case in ["weak-root", "axiom-root", "weak-value-root", "axiom-value-root", "weak-representation-root", "axiom-representation-root"]:
             raise ValueError("ModelPolicyMutationEscaped")
         print(json.dumps({"status": result["status"], "subject": subject,
             "result_path": str(work / "check/result.json")}, sort_keys=True))

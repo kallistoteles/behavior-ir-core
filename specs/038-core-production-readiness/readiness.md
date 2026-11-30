@@ -41,3 +41,5 @@ Bounded source-evidence/build follow-up: [checkpoint-008.md](checkpoint-008.md),
 Current runtime canonical quality is complete: [checkpoint-009.md](checkpoint-009.md), [exact source/receipt/binary evidence](evidence/current-native-quality-001.json). T033/FR-011 remain open for whole-source proof and independent release reproduction, and other production requirements remain open.
 
 Typed data model increment: [checkpoint-010.md](checkpoint-010.md), [46-root fresh checking and controls](evidence/value-domain-001.json). T007 remains partial; native correspondence, complete generic semantics and production acceptance remain open. Runtime sources and their canonical quality evidence are unchanged.
+
+Complete typed representation model: [checkpoint-011.md](checkpoint-011.md), [51-root fresh checking and controls](evidence/value-representation-001.json). Equal full erasure determines at most one typed value at a fixed type/context; arbitrary raw existence and native Rust/JSON relations remain open. This closes a model lemma, not P1–P8 or T007. Runtime canonical evidence is unchanged.

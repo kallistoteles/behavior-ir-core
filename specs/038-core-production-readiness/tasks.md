@@ -116,3 +116,7 @@ Canonical010 completed unchanged scripts/gates.sh: all13 stages,1928 Rust test p
 ## Independent typed data (T007 remains open)
 
 Added all ten mathematical type forms, full nominal/enum declaration descriptors, explicit option typing, primitive erasure and contextual complete entity fields. Sixteen new universal roots combine with the earlier30; all46 passed fresh kernel/type/axiom checks over2559 declarations. Six wrong semantic models, weakened theorem and injected axiom reject; a benign value-source change rechecks. Complete generic execution/admission/errors and native/library relations remain required, so T007 stays unchecked. See checkpoint-010.md and evidence/value-domain-001.json.
+
+## Complete typed representation uniqueness (T007 remains open)
+
+Five further universal laws prove complete nested-value/field erasure uniqueness at a fixed context/type/schema and explicit entity-declaration/field-type obligations. All51 roots pass independent type/axiom audit and fresh kernel checking over2604 declarations. Three semantic mutants, a weakened theorem and an injected axiom reject; benign representation source rechecks. Earlier quota/detector failures are retained and distinguished from successful controls. Native source is unchanged, canonical010 remains applicable, and T007/native production rows stay unchecked. See checkpoint-011.md and evidence/value-representation-001.json.

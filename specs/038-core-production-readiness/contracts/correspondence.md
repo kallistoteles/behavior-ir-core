@@ -38,3 +38,5 @@ Native controls must reject safe-but-wrong operations, omitted dependencies/fiel
 ## Inventory and next closure
 
 coverage.json is an AST/schema inventory with exact file hashes, declaration/field locations, diagnostic/tag literal sites, complete JSON-schema pointers,15 semantic/interface families and candidate regression links. Its cfg-bearing syntax union is not the compiled extraction closure; P1/P2 closure must still identify and prove that actual closure. Every family and P1–P8 root remains open until its source-bound evidence is checked. T007 additionally requires the independent executable/formal model; this document alone does not complete it.
+
+Independent data foundation: Core038.ValueRepresentation proves complete nested typed-value/field erasure uniqueness and a functional mathematical representation relation at fixed context/type/schema; see checkpoint-011.md. These51-root model results discharge no native P1–P8 adapter, JSON or generic execution obligation.

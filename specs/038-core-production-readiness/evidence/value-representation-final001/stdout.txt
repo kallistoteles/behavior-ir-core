@@ -1,0 +1,99 @@
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationcontext002/project/Core038/ValueRepresentation.lean:12:62: error: Application type mismatch: The argument
+  declared
+has type
+  True
+but is expected to have type
+  context name = some schema
+in the application
+  And.intro declared
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationcontext002/project/Core038/ValueRepresentation.lean:113:77: error: Application type mismatch: The argument
+  otherDeclared
+has type
+  True
+but is expected to have type
+  context name = some otherSchema
+in the application
+  Eq.trans (Eq.symm declared) otherDeclared
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationcontext002/project/Core038/ValueRepresentation.lean:158:4: error: Application type mismatch: The argument
+  entity_unique context
+has type
+  ∀ (name : String) (fields : Fields) (schema : List (String × Ty)),
+    context name = some schema →
+      (List.map Prod.fst schema).Nodup →
+        FieldsTyped context fields schema →
+          FieldsUnique context fields schema → ValueUnique context (Value.entity name fields)
+but is expected to have type
+  ∀ (name : String) (fields : Fields) (schema : List (String × Ty)),
+    True →
+      (List.map Prod.fst schema).Nodup →
+        FieldsTyped context fields schema →
+          FieldsUnique context fields schema → ValueUnique context (Value.entity name fields)
+in the application
+  WellTyped.rec (primitive_unique context) (enumeration_unique context) (nominal_unique context)
+    (identifier_unique context) (absent_unique context) (present_unique context) (entity_unique context)
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationcontext002/project/Core038/ValueRepresentation.lean:169:4: error: Application type mismatch: The argument
+  entity_unique context
+has type
+  ∀ (name : String) (fields : Fields) (schema : List (String × Ty)),
+    context name = some schema →
+      (List.map Prod.fst schema).Nodup →
+        FieldsTyped context fields schema →
+          FieldsUnique context fields schema → ValueUnique context (Value.entity name fields)
+but is expected to have type
+  ∀ (name : String) (fields : Fields) (schema : List (String × Ty)),
+    True →
+      (List.map Prod.fst schema).Nodup →
+        FieldsTyped context fields schema →
+          FieldsUnique context fields schema → ValueUnique context (Value.entity name fields)
+in the application
+  FieldsTyped.rec (primitive_unique context) (enumeration_unique context) (nominal_unique context)
+    (identifier_unique context) (absent_unique context) (present_unique context) (entity_unique context)
+
+
+{"case": "unchecked-entity-schema", "expected_failed_theorem": "entity_schema_declared", "failed_module": "Core038.ValueRepresentation", "status": "rejected_by_model_theorem", "subject": {"case": "unchecked-entity-schema", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb", "Core038.ProofRoot": "fc83173622d4eb5109ef4e85811b75dcdf7a4fd300cb227b79459787ffdffc81", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673", "Core038.ValueDomain": "ff39b38b1d0b1a4288c802a79743b614f765fdfeb51588c1e22484fcc627cbf6", "Core038.ValueRepresentation": "d8ff506283e6d6e23ed57d5e2d157d622ad913b15de402a5d7cfd95572d58bff"}, "whole_model_complete": false}}
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationfield002/project/Core038/ValueRepresentation.lean:19:21: error: Type mismatch
+  kind
+has type
+  True
+but is expected to have type
+  typeOf value = ty
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationfield002/project/Core038/ValueRepresentation.lean:147:88: error(lean.invalidField): Invalid field `symm`: The environment does not contain `True.symm`, so it is not possible to project the field `symm` from an expression
+  headKind
+of type `True`
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationfield002/project/Core038/ValueRepresentation.lean:159:5: error: Type mismatch
+  fields_cons_unique context
+has type
+  WellTyped context ?m.8 →
+    typeOf ?m.8 = ?m.10 →
+      FieldsTyped context ?m.9 ?m.11 →
+        ValueUnique context ?m.8 →
+          FieldsUnique context ?m.9 ?m.11 → FieldsUnique context (Fields.cons ?m.7 ?m.8 ?m.9) ((?m.7, ?m.10) :: ?m.11)
+but is expected to have type
+  WellTyped context value✝ →
+    True →
+      FieldsTyped context rest✝ schema✝ →
+        ValueUnique context value✝ →
+          FieldsUnique context rest✝ schema✝ →
+            FieldsUnique context (Fields.cons name✝ value✝ rest✝) ((name✝, ty✝) :: schema✝)
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationfield002/project/Core038/ValueRepresentation.lean:170:5: error: Type mismatch
+  fields_cons_unique context
+has type
+  WellTyped context ?m.8 →
+    typeOf ?m.8 = ?m.10 →
+      FieldsTyped context ?m.9 ?m.11 →
+        ValueUnique context ?m.8 →
+          FieldsUnique context ?m.9 ?m.11 → FieldsUnique context (Fields.cons ?m.7 ?m.8 ?m.9) ((?m.7, ?m.10) :: ?m.11)
+but is expected to have type
+  WellTyped context value✝ →
+    True →
+      FieldsTyped context rest✝ schema✝ →
+        ValueUnique context value✝ →
+          FieldsUnique context rest✝ schema✝ →
+            FieldsUnique context (Fields.cons name✝ value✝ rest✝) ((name✝, ty✝) :: schema✝)
+
+
+{"case": "unchecked-field-type", "expected_failed_theorem": "field_type_matches", "failed_module": "Core038.ValueRepresentation", "status": "rejected_by_model_theorem", "subject": {"case": "unchecked-field-type", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb", "Core038.ProofRoot": "fc83173622d4eb5109ef4e85811b75dcdf7a4fd300cb227b79459787ffdffc81", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673", "Core038.ValueDomain": "15f21debc1d1abd81aeff694d7fec2bab8894baaa8461f70a709b1e0f235815a", "Core038.ValueRepresentation": "d8ff506283e6d6e23ed57d5e2d157d622ad913b15de402a5d7cfd95572d58bff"}, "whole_model_complete": false}}
+{"result_path": "/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationproof002/check/result.json", "status": "proved_for_declared_subject", "subject": {"case": "baseline", "format": "core038.semantic-model-subject.v1", "mode": "proof", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb", "Core038.ProofRoot": "fc83173622d4eb5109ef4e85811b75dcdf7a4fd300cb227b79459787ffdffc81", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673", "Core038.ValueDomain": "31b279b0e8885eac3e48ffc29c8d613a868e4f1dbc77570d31282b9c5f51cf13", "Core038.ValueRepresentation": "d8ff506283e6d6e23ed57d5e2d157d622ad913b15de402a5d7cfd95572d58bff"}, "whole_model_complete": false}}
+{"case": "weak-representation-root", "reason": "Wrong expected theorem type", "status": "rejected_by_expected_type_or_axiom_audit", "subject": {"case": "weak-representation-root", "format": "core038.semantic-model-subject.v1", "mode": "proof", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb", "Core038.ProofRoot": "fc83173622d4eb5109ef4e85811b75dcdf7a4fd300cb227b79459787ffdffc81", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673", "Core038.ValueDomain": "31b279b0e8885eac3e48ffc29c8d613a868e4f1dbc77570d31282b9c5f51cf13", "Core038.ValueRepresentation": "5430c36aaebcc2d55fe9475de77bd74af6992b175e8cbaafa574a858673cf2fb"}, "whole_model_complete": false}}
+{"case": "axiom-representation-root", "reason": "Unexpected transitive axiom", "status": "rejected_by_expected_type_or_axiom_audit", "subject": {"case": "axiom-representation-root", "format": "core038.semantic-model-subject.v1", "mode": "proof", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb", "Core038.ProofRoot": "fc83173622d4eb5109ef4e85811b75dcdf7a4fd300cb227b79459787ffdffc81", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673", "Core038.ValueDomain": "31b279b0e8885eac3e48ffc29c8d613a868e4f1dbc77570d31282b9c5f51cf13", "Core038.ValueRepresentation": "097c71afbb34d1ea3bfaec68caa43fd4ba8d7b212394b52301fd8a95ba8acfa5"}, "whole_model_complete": false}}
+{"result_path": "/var/tmp/behavior-ir-core036-v2/w039/model-checks/valuerepresentationbenign001/check/result.json", "status": "proved_for_declared_subject", "subject": {"case": "benign-representation-comment", "format": "core038.semantic-model-subject.v1", "mode": "proof", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb", "Core038.ProofRoot": "fc83173622d4eb5109ef4e85811b75dcdf7a4fd300cb227b79459787ffdffc81", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673", "Core038.ValueDomain": "31b279b0e8885eac3e48ffc29c8d613a868e4f1dbc77570d31282b9c5f51cf13", "Core038.ValueRepresentation": "8d4405b3c84557d83f72934b5b6dd9eb1c10b8005103e32d4b7a05365096db71"}, "whole_model_complete": false}}
