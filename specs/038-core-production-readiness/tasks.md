@@ -132,3 +132,7 @@ Actual production extraction was attempted first. A private whole-crate candidat
 ## Source-associated option-shape laws (T007/T012 remain open)
 
 TC01/TC02 pass exact-type/axiom audit and fresh kernel replay over2674 transitive declarations. Weakened theorem, forbidden axiom and wrong shape relation reject; an actually compiled/extracted wrong Rust function fails the semantic theorem after clean elaboration, while changed benign Rust source rechecks. The relation preserves constructors/option nesting only, not full metadata. Original function bytes match the ordinary candidate; complete native representation/cfg/library linkage and other typing/execution bodies remain open. Phase3 preserves the original cumulative clock, with eight allocation controls. All failed attempts and complete replay data are retained in a verified standard archive. See checkpoint-014.md.
+
+## Complete extracted type identity/coercion (T007/T012 remain open)
+
+TI01/TI02 pass independent expected-type/axiom audit and fresh kernel replay over5053 declarations for all10 raw type constructors and complete metadata. Actual compiled/extracted wrong conversion and omitted nominal scale reject at their exact laws; a benign Rust-source change rechecks. Eleven source-chain controls include complete43-file inventory omission/duplication rejection. All failed attempts, including a quota-stopped proof, and complete replay bytes are retained. Native/library/cfg and full independent model representation remain open; no broader checkbox changes. See checkpoint-015.md.

@@ -25,3 +25,15 @@ Recorder dedup006 shares 27 further closed identical snapshots, reclaiming 13594
 The incomplete quota-stopped typing-shape-retain001 output was relocated byte-for-byte to private owned preserve-partial-retention001 storage (required evidence, not a disposable compiled cache), reclaiming 2247001 artifact bytes. Failed receipt and exact per-file hashes/backup paths remain in cleanup-partial-retention001-manifest.json. Original source/proof inputs are unchanged.
 
 Recorder dedup007 shares the two closed retain001/002 snapshots, retaining their paths/bytes and reclaiming 100700 unique apparent bytes. See cleanup-recorder-dedup007-manifest.json.
+
+The three historical shared source inventories in `cleanup-source-inventories009-manifest.json` are losslessly gzip-archived. Restore their exact original filenames/bytes in owned staging for historical consumers. The current97eb inventory remains raw.
+
+Four complete historical receipts in `cleanup-evidence-archive010-manifest.json` are losslessly gzip-archived. Decode them to their original names in owned staging for historical consumers. Current canonical012 and typing-model005 receipts remain raw.
+
+The exact `typing-candidate-extract009/receipt.json` was restored from its verified gzip archive for current typing-chain validation. Both preserved representations remain; other archive010 receipts require staging restoration.
+
+Four complete original gzip replay files are packed byte-for-byte in `complete-original-replays-011.tar.xz`; `cleanup-replay-archive011-manifest.json` maps members to original names/hashes. Extract into owned staging before historical consumers; then apply the original gzip decoding. No proof terms were dropped or re-encoded.
+
+Seven older typing extraction receipts001–007 are gzip-archived byte-for-byte; see `cleanup-evidence-archive012-manifest.json`. Restore original names in owned staging for historical consumers. Current extraction009 and actual-source controls010 onward remain raw.
+
+Two complete46-root proof-result JSON documents are losslessly gzip-archived; see `cleanup-proof-results-archive013-manifest.json`. Restore their original names in owned staging when reproducing historical evidence.

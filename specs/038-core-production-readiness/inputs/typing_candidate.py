@@ -253,11 +253,23 @@ fn arithmetic_engaged(t: &Type) -> bool {
         '#[cfg_attr(core038_analysis, aeneas::rename("QuantityUnit"))]\npub enum Unit {')
     return split_dispatch(s)
 
+def ignore_nominal_scale(source):
+    source = once(source, "#[derive(Debug, Clone, PartialEq, Eq)]\npub struct NominalInfo {",
+        "#[derive(Debug, Clone, Eq)]\npub struct NominalInfo {")
+    return once(source, "impl NominalInfo {", """impl PartialEq for NominalInfo {
+    fn eq(&self, other: &Self) -> bool {
+        self.ops == other.ops && self.name == other.name &&
+            self.underlying == other.underlying && self.hash == other.hash
+    }
+}
+
+impl NominalInfo {""")
+
 def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingCandidateName")
     case = sys.argv[2] if len(sys.argv)>2 else "baseline"
-    if case not in ["baseline","allow-nested-option","benign-comment"]: raise ValueError("TypingCandidateControl")
+    if case not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale"]: raise ValueError("TypingCandidateControl")
     project = guarded(P / name)
     project.mkdir(exist_ok=False)
     config = json.loads(read(F / "inputs/typing-extraction.json"))
@@ -279,6 +291,10 @@ def main():
                 selected = once(selected,
                     "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),",
                     "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),")
+            if case == "ignore-nominal-scale": selected = ignore_nominal_scale(selected)
+            if case == "wrong-conversion":
+                selected = once(selected, "(Type::Decimal, Type::Int) => Some(Conv::ToDecimal),",
+                    "(Type::Decimal, Type::Int) => Some(Conv::Keep),")
             if case == "benign-comment": selected += "\n// Benign source-control comment; no Rust code or metadata changed.\n"
             copied = selected.encode()
         if rel == "crates/behavior-core/src/lib.rs":

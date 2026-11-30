@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_chain_test.py", line 44, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_chain_test.py", line 24, in main
+    validate_translation_chain(plan, subject)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_proof.py", line 41, in validate_translation_chain
+    or subject["projection"]["case"] != plan["source_case"]):
+       ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+KeyError: 'case'

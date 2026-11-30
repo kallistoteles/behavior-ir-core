@@ -4,6 +4,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 
 sys.dont_write_bytecode = True
@@ -17,14 +18,85 @@ from model_gate import tools
 
 def sha(data): return hashlib.sha256(data).hexdigest()
 
+def validate_source_inventory(refs, expected):
+    if (not isinstance(refs, list)
+            or any(not isinstance(item, dict) or set(item) != {"path","sha256"}
+                or not isinstance(item["path"], str)
+                or not isinstance(item["sha256"], str)
+                or not re.fullmatch("[0-9a-f]{64}", item["sha256"]) for item in refs)
+            or len(expected) != len(set(expected))
+            or sorted(item["path"] for item in refs) != sorted(expected)):
+        raise ValueError("TypingChainSourceInventory")
+
+def validate_translation_chain(plan, previous):
+    """Bind the closed model's unchanged bodies to this exact Rust candidate."""
+    translation = previous["translation"]
+    candidate_name = plan["candidate_work"]
+    run = translation["producer"]
+    if (translation.get("input_kind") != "extraction"
+            or translation.get("input_work") != candidate_name
+            or not candidate_name.isalnum()
+            or not run.replace("-", "").isalnum()):
+        raise ValueError("TypingChainProducerIdentity")
+    candidate = guarded(P / candidate_name)
+    extraction = guarded(P / "typing-extractions" / candidate_name)
+    receipt = json.loads(read(guarded(F / "evidence" / run / "receipt.json")))
+    after = json.loads(read(guarded(F / "evidence" / (run+"-source-after.json"))))
+    if (receipt["exit_code"] != 0 or not receipt["tree_empty"]
+            or not receipt["group_empty"] or not after["source_unchanged"]):
+        raise ValueError("TypingChainUnclosedProducer")
+    if str(extraction) not in receipt["argv"] and str(candidate) not in receipt["argv"]:
+        raise ValueError("TypingChainProducerArguments")
+    subject = json.loads(read(guarded(extraction / "subject.json")))
+    source_case = subject["projection"].get("case")
+    # The fixed pre-control baseline snapshot predates the case field.
+    if source_case is None and candidate_name == "typingcandidate008": source_case = "baseline"
+    if (subject["source_root"] != str(candidate)
+            or source_case != plan["source_case"]):
+        raise ValueError("TypingChainSourceIdentity")
+    config_path = guarded(Path(subject["config_path"]))
+    config_path.resolve().relative_to(F / "inputs")
+    config = read(config_path)
+    if sha(config) != subject["config_sha256"] or json.loads(config) != subject["config"]:
+        raise ValueError("TypingChainConfiguration")
+    expected_sources = subprocess.check_output([
+        "/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git",
+        "ls-files", "-z", "--", "crates/behavior-core/src",
+        "crates/behavior-core/Cargo.toml", "Cargo.toml", "Cargo.lock"], cwd=R).decode().split("\0")
+    validate_source_inventory(subject["source_bindings"], [path for path in expected_sources if path])
+    for item in subject["source_bindings"]:
+        relative = Path(item["path"])
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("TypingChainSourcePath")
+        if sha(read(guarded(candidate / relative))) != item["sha256"]:
+            raise ValueError("TypingChainChangedCandidate")
+    generated = guarded(extraction / "generated")
+    inventory = sorted(path.name for path in generated.iterdir() if guarded(path).is_file())
+    if sorted(item["path"] for item in translation["files"]) != inventory:
+        raise ValueError("TypingChainGeneratedInventory")
+    project = guarded(P / "typing-models" / plan["producer_work"] / "project/BehaviorCore")
+    for item in translation["files"]:
+        relative = Path(item["path"])
+        if len(relative.parts) != 1:
+            raise ValueError("TypingChainGeneratedPath")
+        data = read(guarded(generated / relative))
+        if len(data) != item["bytes"] or sha(data) != item["sha256"]:
+            raise ValueError("TypingChainGeneratedBytes")
+        if item["path"] in ("Types.lean", "Funs.lean") and read(guarded(project / relative)) != data:
+            raise ValueError("TypingChainChangedGeneratedBody")
+    result = json.loads(read(guarded(extraction / "result.json")))
+    if not result["charon_succeeded"] or not result["aeneas_succeeded"]:
+        raise ValueError("TypingChainTranslationFailed")
+
 def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingProofName")
     case = sys.argv[2] if len(sys.argv)>2 else "baseline"
-    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native"]:
+    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native","identity","identity-wrong-native","identity-weak","identity-axiom","identity-wrong-metadata"]:
         raise ValueError("TypingProofControl")
     config = tools()
-    roots = json.loads(read(guarded(F / "inputs/typing-proof-roots.json")))
+    identity = case.startswith("identity")
+    roots = json.loads(read(guarded(F / ("inputs/typing-identity-roots.json" if identity else "inputs/typing-proof-roots.json"))))
     plan = {"producer_work":"model005","producer_run":"typing-model-elaborate005","candidate_work":"typingcandidate008","source_case":"baseline"}
     if len(sys.argv)>3:
         path = guarded(Path(sys.argv[3])); path.resolve().relative_to(F/"inputs")
@@ -32,7 +104,7 @@ def main():
     if set(plan)!={"producer_work","producer_run","candidate_work","source_case"}: raise ValueError("TypingProofSourcePlan")
     for key in ["producer_work","producer_run","candidate_work"]:
         if not plan[key].replace("-","").isalnum(): raise ValueError("TypingProofProducerName")
-    if plan["source_case"] not in ["baseline","allow-nested-option","benign-comment"]: raise ValueError("TypingProofSourceCase")
+    if plan["source_case"] not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale"]: raise ValueError("TypingProofSourceCase")
     producer = guarded(P / "typing-models" / plan["producer_work"])
     producer_receipt = guarded(F / "evidence" / plan["producer_run"] / "receipt.json")
     receipt = json.loads(read(producer_receipt))
@@ -42,6 +114,7 @@ def main():
     result = json.loads(read(guarded(producer / "result.json")))
     if not result["all_generated_bodies_elaborated"]: raise ValueError("TypingProofProducerFailed")
     previous = json.loads(read(guarded(producer / "subject.json")))
+    validate_translation_chain(plan, previous)
     for item in previous["files"]:
         if sha(read(guarded(producer / "project" / item["path"]))) != item["sha256"]:
             raise ValueError("TypingProofProducerSource")
@@ -56,8 +129,18 @@ def main():
         before = b"Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),"
         if expected.count(before)!=1 or case!="wrong-native": raise ValueError("TypingWrongNativeControlPlan")
         expected = expected.replace(before,b"Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),",1)
+    elif plan["source_case"] == "ignore-nominal-scale":
+        from typing_candidate import ignore_nominal_scale
+        if case != "identity-wrong-metadata": raise ValueError("TypingWrongMetadataPlan")
+        expected = ignore_nominal_scale(expected.decode()).encode()
+    elif plan["source_case"] == "wrong-conversion":
+        before = b"(Type::Decimal, Type::Int) => Some(Conv::ToDecimal),"
+        if expected.count(before)!=1 or case!="identity-wrong-native": raise ValueError("TypingWrongConversionPlan")
+        expected = expected.replace(before,b"(Type::Decimal, Type::Int) => Some(Conv::Keep),",1)
     elif plan["source_case"] == "benign-comment":
         expected += b"\n// Benign source-control comment; no Rust code or metadata changed.\n"
+    if case=="identity-wrong-native" and plan["source_case"]!="wrong-conversion": raise ValueError("TypingWrongConversionRequired")
+    if case=="identity-wrong-metadata" and plan["source_case"]!="ignore-nominal-scale": raise ValueError("TypingWrongMetadataRequired")
     if candidate != expected: raise ValueError("TypingProofCandidateSourceCase")
     if case=="wrong-native" and plan["source_case"]!="allow-nested-option": raise ValueError("TypingWrongNativeControlRequired")
     if sha(original) != "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd" or (case!="wrong-native" and function(original) != function(candidate)):
@@ -107,12 +190,19 @@ def main():
         data = read(source); target = guarded(imports / relative)
         target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data)
         entries.append({"path":relative,"bytes":len(data),"sha256":sha(data)})
-    modules = ["Core038.Numeric", "Core038.ValueDomain", "Core038.TypingCheck"]
+    modules = ["Core038.TypingIdentity"] if identity else ["Core038.Numeric", "Core038.ValueDomain", "Core038.TypingCheck"]
     bindings = {}
     for module in modules:
         relative = module.replace(".","/")+".lean"
-        source = F / "model" / relative if module != "Core038.TypingCheck" else F / "model/TypingPrimitives/CheckType.lean"
+        source = F / "model/TypingPrimitives/Identity.lean" if identity else (F / "model" / relative if module != "Core038.TypingCheck" else F / "model/TypingPrimitives/CheckType.lean")
         data = read(guarded(source))
+        if identity and case in ["identity-weak","identity-axiom"]:
+            text = data.decode(); start = text.index("theorem coerce_exact"); end = text.index("end Core038.TypingIdentity",start)
+            replacement = "theorem coerce_exact : True := by trivial\n\n"
+            if case == "identity-axiom":
+                ty = roots[1]["expected_type"]
+                replacement = "axiom injectedIdentityLaw : "+ty+"\ntheorem coerce_exact : "+ty+" := injectedIdentityLaw\n\n"
+            data = (text[:start]+replacement+text[end:]).encode()
         if module == "Core038.TypingCheck":
             text = data.decode()
             if case == "benign-comment": text += "\n-- Benign changed proof source; exact generated source/imports and expected roots remain.\n"
@@ -145,7 +235,7 @@ def main():
         "original_owner_sha256":sha(original),"candidate_owner_sha256":sha(candidate),
         "original_check_type_source_sha256":sha(function(original)),"candidate_check_type_source_sha256":sha(function(candidate)),
         "check_type_source_identical":function(original)==function(candidate),
-        "scope":"Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open."}
+        "scope":("Full raw type/metadata equality and exact conversion of the source-bound extracted candidate. No mask/scale truncation or hash injectivity assumption. Rust heap/library/compiler/cfg adequacy and whole-Core remain unestablished." if identity else "Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open.")}
     guarded(work / "subject.json").write_text(json.dumps(subject,sort_keys=True)+"\n")
     from check_proofs import check_declared_proof_v2
     try:
@@ -153,23 +243,26 @@ def main():
             env=env,modules=modules,roots=roots,expected_files=bindings,out=guarded(work / "check"),
             kernel_mode="selected-root-literal-replay-v2",imported_context=imported)
     except ValueError as error:
-        if case in ["weak-root","axiom-root"]:
+        if case in ["weak-root","axiom-root","identity-weak","identity-axiom"]:
             audit = read(guarded(work / "check/lean-Audit/stdout.txt")).decode()
-            reason = "Wrong expected theorem type" if case=="weak-root" else "Unexpected transitive axiom"
+            reason = "Wrong expected theorem type" if case in ["weak-root","identity-weak"] else "Unexpected transitive axiom"
             if str(error)!="DeclaredProofCommand:lean-Audit" or reason not in audit: raise
-        elif case in ["wrong-shape","wrong-native"]:
+        elif case in ["wrong-shape","wrong-native","identity-wrong-native","identity-wrong-metadata"]:
             from model_gate import theorem_range
-            source = read(project / "Core038/TypingCheck.lean").decode()
-            start,end = theorem_range(source,"check_type_matches_shape")
-            diagnostic = read(work / "check/lean-Core038-TypingCheck/stdout.txt").decode()
+            source = read(project / ("Core038/TypingIdentity.lean" if identity else "Core038/TypingCheck.lean")).decode()
+            start,end = theorem_range(source,"nominal_eq_exact" if case=="identity-wrong-metadata" else ("coerce_exact" if identity else "check_type_matches_shape"))
+            label = "lean-Core038-TypingIdentity" if identity else "lean-Core038-TypingCheck"
+            diagnostic = read(work / ("check/"+label+"/stdout.txt")).decode()
             lines = [int(v)for v in re.findall(r"\.lean:(\d+):\d+: error(?:\([^)]+\))?:",diagnostic)]
-            if str(error)!="DeclaredProofCommand:lean-Core038-TypingCheck" or "unsolved goals" not in diagnostic or not any(start<=line<=end for line in lines): raise
+            if str(error)!="DeclaredProofCommand:"+label or "unsolved goals" not in diagnostic or not any(start<=line<=end for line in lines): raise
             reason = "Changed option-nesting relation rejected at the expected semantic theorem" if case=="wrong-shape" else "Actually changed, extracted Rust check_type rejected at the expected semantic theorem"
+            if identity: reason = "Actually compiled/extracted wrong Rust conversion rejected at the exact conversion theorem"
+            if case=="identity-wrong-metadata": reason = "Actually compiled/extracted Rust metadata omission rejected at complete nominal equality theorem"
         else: raise
         result = {"status":"rejected_by_expected_semantic_or_audit_control","case":case,"reason":reason,"whole_product_complete":False}
         guarded(work / "control-result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
         print(json.dumps(result,sort_keys=True)); return
-    if case in ["weak-root","axiom-root","wrong-shape","wrong-native"]: raise ValueError("TypingProofControlEscaped")
+    if case in ["weak-root","axiom-root","wrong-shape","wrong-native","identity-weak","identity-axiom","identity-wrong-native","identity-wrong-metadata"]: raise ValueError("TypingProofControlEscaped")
     result = {"status":checked["status"],"case":case,"result_path":str(work / "check/result.json"),"whole_product_complete":False}
     guarded(work / "result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
     print(json.dumps(result,sort_keys=True))
