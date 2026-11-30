@@ -1,0 +1,32 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+error[E0609]: no field `evidence` on type `std::option::Option<documents::CommitBundle>`
+   --> crates/behavior-store/src/store/session.rs:662:22
+    |
+662 |                     .evidence
+    |                      ^^^^^^^^ unknown field
+    |
+help: one of the expressions' fields has a field of the same name
+    |
+662 |                     .unwrap().evidence
+    |                      +++++++++
+
+error[E0308]: mismatched types
+   --> crates/behavior-store/src/store/session.rs:775:22
+    |
+775 |                 .get(retained_program.behavior_version())
+    |                  --- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&_`, found `String`
+    |                  |
+    |                  arguments to this method are incorrect
+    |
+    = note: expected reference `&_`
+                  found struct `std::string::String`
+note: method defined here
+   --> /rustc/48a229ceaefd4985c50990b14116b6d856af0985/library/alloc/src/collections/btree/map.rs:717:11
+help: consider borrowing here
+    |
+775 |                 .get(&retained_program.behavior_version())
+    |                      +
+
+Some errors have detailed explanations: E0308, E0609.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `behavior-store` (lib) due to 2 previous errors

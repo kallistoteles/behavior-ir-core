@@ -8,12 +8,12 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 |---|---:|
 | rust_source_files | 69 |
 | schemas | 19 |
-| declarations | 589 |
+| declarations | 590 |
 | enums | 100 |
-| variants | 432 |
-| fields | 1703 |
-| callables | 1762 |
-| uppercase_literal_sites | 724 |
+| variants | 433 |
+| fields | 1705 |
+| callables | 1765 |
+| uppercase_literal_sites | 741 |
 | schema_sites | 4454 |
 | families | 15 |
 

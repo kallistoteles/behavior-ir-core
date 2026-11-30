@@ -1,0 +1,65 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-021",
+  "source_git_parent": "3d66934e94809ecc0d8b852836014451c3cc2aa5",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "5fcd7f668593772eab89da023fec90a17c55e2cbcb4287511ea8ffd718b78eb0",
+  "subject_sha256": "40e80dc5aae243ca9f863ee44f0bef3b5681c173dd29cbbf4ae81b9d9767993b",
+  "source_after_sha256": "dedacade7af708768b11832a29503d0baf2993d52933d547c37d4cbf14721281",
+  "files_manifest": {
+    "bytes": 251959,
+    "path": "source-inputs-388290db652ce1888e15b8b0050b92ece93e7a6a1b744ba2ab4a7e31f94f7790.json",
+    "root_id": "work",
+    "sha256": "388290db652ce1888e15b8b0050b92ece93e7a6a1b744ba2ab4a7e31f94f7790"
+  },
+  "native_input_files_rechecked": 1621,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1944,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 252,
+  "wall_ns": 1363705952783,
+  "profile_sha256": "b27590ee733ffc32242776a6c94941c59ecf30d0a2f3107ce3de99d842f23a7c",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11139776,
+      "sha256": "08d1b1fa5cf755d83609be7908cee8055f12d119707194af2a810287136496c7"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10898584,
+      "sha256": "73ce9b97a26afafb21ff6d5af9f40e0b2a5a8eabae2db1dfc8b9ffbab225246d"
+    }
+  ],
+  "native_input_changes_since_canonical018": [
+    "consumer/tests/session.rs",
+    "crates/behavior-store/src/recovery.rs",
+    "crates/behavior-store/src/store/session.rs",
+    "crates/behavior-store/tests/journal_backend.rs",
+    "crates/behavior-store/tests/session_protocol.rs",
+    "docs/production.md"
+  ],
+  "runtime_function_sources_changed_since_canonical018": true,
+  "scope": "Complete unchanged thirteen-stage canonical suite for v3 noncommitting response persistence/recovery/delivery and compatible v1/v2 action recovery. Exact native inputs rechecked after closed child/group, no leftovers killed. QA opt1 assertions/overflow checks. Two actual30-minute WallLimit failures retained; prospective wall-only40-minute profile and original phase11 cumulative clock declared before this run. No whole native mathematical correspondence, final release reproduction or complete endpoint/lifecycle latency acceptance follows.",
+  "whole_product_complete": false
+}

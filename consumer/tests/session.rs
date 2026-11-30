@@ -78,7 +78,7 @@ fn exercise<B: Backend>(
 
 #[cfg(target_os = "linux")]
 #[test]
-fn public_durable_session_reestablishes_exact_accepted_history_after_reopen() {
+fn public_durable_session_recovers_committed_and_noncommitting_responses() {
     use behavior_engine::store::journal::JournalBackend;
     use std::os::unix::fs::PermissionsExt;
     struct Root(std::path::PathBuf);
@@ -126,4 +126,51 @@ fn public_durable_session_reestablishes_exact_accepted_history_after_reopen() {
     session.deliver(&mut bytes).unwrap();
     assert_eq!(bytes, original.as_bytes());
     assert_eq!(session.status(), SessionStatus::Ready);
+    let (requested, problems) = RequestedInvocation::decode(
+        &json!({"format":"behavior.invocation.v1",
+        "capability":"deposit","bindings":{"account":{"entity":"Account","id":"missing"}},
+        "input":{"amount":"1.00"},"context":{}})
+        .to_string(),
+    )
+    .unwrap();
+    assert!(problems.is_empty());
+    let record = session
+        .prepare(&requested.unwrap(), "2026-10-02T10:00:00Z", None)
+        .unwrap();
+    let original_refusal = record.to_json_string();
+    let original_diagnostics = record.diagnostics().clone();
+    session.retain_observation("public-refusal").unwrap();
+    assert_eq!(session.status(), SessionStatus::ObservationUndelivered);
+    assert!(session.confirmed().is_none());
+    drop(session);
+    drop(store);
+    let mut store = Store::open(JournalBackend::open(&root.0).unwrap()).unwrap();
+    {
+        let mut session = Session::recover(
+            &mut store,
+            &m,
+            Establishment {
+                expected_origin: &origin,
+                expected_head: &head,
+                origin_program: &m,
+                historical_modules: &modules,
+                migrations: &migrations,
+                legacy_migration_evidence: None,
+            },
+            "public-refusal",
+        )
+        .unwrap();
+        assert_eq!(session.status(), SessionStatus::ObservationUndelivered);
+        assert!(session.confirmed().is_none());
+        assert_eq!(
+            session.observation().unwrap().diagnostics(),
+            &original_diagnostics
+        );
+        let mut bytes = Vec::new();
+        session.deliver_observation(&mut bytes).unwrap();
+        assert_eq!(bytes, original_refusal.as_bytes());
+        assert_eq!(session.status(), SessionStatus::Ready);
+    }
+    assert_eq!(store.current_history().unwrap(), head);
+    assert!(store.backend().record(2).unwrap().is_none());
 }

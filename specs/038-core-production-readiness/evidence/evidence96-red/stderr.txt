@@ -1,0 +1,58 @@
+EFEE
+======================================================================
+ERROR: test_changed_profile_rejected_even_with_rebound_pin (__main__.Amendment.test_changed_profile_rejected_even_with_rebound_pin)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_evidence96.py", line 23, in test_changed_profile_rejected_even_with_rebound_pin
+    with patch.object(run,"PRODUCTION_EVIDENCE_SHA",hashlib.sha256(raw).hexdigest()):
+         ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/unittest/mock.py", line 1503, in __enter__
+    original, local = self.get_original()
+                      ~~~~~~~~~~~~~~~~~^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/unittest/mock.py", line 1473, in get_original
+    raise AttributeError(
+        "%s does not have the attribute %r" % (target, name)
+    )
+AttributeError: <module 'run' from '/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py'> does not have the attribute 'PRODUCTION_EVIDENCE_SHA'
+
+======================================================================
+ERROR: test_prior_profiles_unchanged_and_unknown_mode_refused (__main__.Amendment.test_prior_profiles_unchanged_and_unknown_mode_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_evidence96.py", line 31, in test_prior_profiles_unchanged_and_unknown_mode_refused
+    names=["profile-qa-opt1.json","profile-evidence64.json","profile-endpoint-release.json"];before=[read(self.root/"inputs"/name)for name in names];run.select_profile(self.root,"production-evidence96");self.assertEqual(before,[read(self.root/"inputs"/name)for name in names])
+                                                                                                                                                     ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 40, in select_profile
+    if mode!='evidence64':raise ValueError('UnknownEvidenceProfile')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: UnknownEvidenceProfile
+
+======================================================================
+ERROR: test_valid_only_evidence_change (__main__.Amendment.test_valid_only_evidence_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_evidence96.py", line 15, in test_valid_only_evidence_change
+    old=run.select_profile(self.root,"endpoint-release");new=run.select_profile(self.root,"production-evidence96")
+                                                             ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 40, in select_profile
+    if mode!='evidence64':raise ValueError('UnknownEvidenceProfile')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: UnknownEvidenceProfile
+
+======================================================================
+FAIL: test_forged_amendment_refused (__main__.Amendment.test_forged_amendment_refused)
+----------------------------------------------------------------------
+ValueError: UnknownEvidenceProfile
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_evidence96.py", line 29, in test_forged_amendment_refused
+    with self.assertRaisesRegex(ValueError,"ProductionEvidenceAmendmentIdentity"):run.select_profile(self.root,"production-evidence96")
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "ProductionEvidenceAmendmentIdentity" does not match "UnknownEvidenceProfile"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.123s
+
+FAILED (failures=1, errors=3)

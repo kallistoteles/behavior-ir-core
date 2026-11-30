@@ -27,6 +27,7 @@ pub enum SessionStatus {
     Prepared,
     Quarantined,
     CommittedUndelivered,
+    ObservationUndelivered,
 }
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Confirmed {
@@ -56,6 +57,8 @@ pub struct Session<'s, 'p, B: Backend> {
     history: HistoryRef,
     status: SessionStatus,
     observation: Option<InvocationRecord>,
+    observation_parent: Option<HistoryRef>,
+    observation_recovery_id: Option<String>,
     pending: Option<Pending>,
     confirmed: Option<Confirmed>,
 }
@@ -121,6 +124,8 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             history: expected.expected_head.clone(),
             status: SessionStatus::Ready,
             observation: None,
+            observation_parent: None,
+            observation_recovery_id: None,
             pending: None,
             confirmed: None,
         })
@@ -193,6 +198,8 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             ));
         }
         self.confirmed = None;
+        self.observation_parent = invocation.bundle.is_none().then(|| parent.clone());
+        self.observation_recovery_id = None;
         self.observation = Some(invocation.record);
         self.pending = invocation.bundle.map(|bundle| Pending {
             parent,
@@ -318,6 +325,34 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         self.status = SessionStatus::CommittedUndelivered;
         confirmed
     }
+    /// Delivers a durably retained read/refusal observation. No commit or
+    /// acceptance receipt is created. Retry a failed write with a fresh sink.
+    pub fn deliver_observation<W: Write>(&mut self, out: &mut W) -> Result<(), DeliveryError> {
+        let fail = |source| DeliveryError {
+            confirmed: None,
+            source,
+        };
+        if self.status != SessionStatus::ObservationUndelivered || self.confirmed.is_some() {
+            return Err(fail(io::Error::other(
+                "no retained noncommitting observation",
+            )));
+        }
+        let observation = self
+            .observation
+            .as_ref()
+            .ok_or_else(|| fail(io::Error::other("missing original observation")))?;
+        out.write_all(observation.to_json_string().as_bytes())
+            .and_then(|()| out.flush())
+            .map_err(fail)?;
+        self.status = SessionStatus::Quarantined;
+        if self.require_current().is_ok() {
+            self.observation_parent = None;
+            self.observation_recovery_id = None;
+            self.status = SessionStatus::Ready;
+        }
+        Ok(())
+    }
+
     /// Writes the original invocation bytes without a newline. Each retry needs
     /// a fresh message/sink: a failed sink may retain a partial prefix. Flush
     /// acknowledges the supplied sink, not filesystem durability or business I/O.
@@ -361,6 +396,76 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
 }
 
 impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
+    /// Retains the exact prepared noncommitting response under an immutable ID.
+    /// A support error freezes that response/ID; retry this method with the same
+    /// ID. This method never publishes a Core event or establishes acceptance.
+    pub fn retain_observation(&mut self, operation_id: &str) -> R<()> {
+        crate::recovery::validate_id(operation_id)
+            .map_err(|error| contract("SESSION_OPERATION_ID_INVALID", error.0))?;
+        if self.pending.is_some()
+            || self.confirmed.is_some()
+            || !(self.status == SessionStatus::Ready
+                || (self.status == SessionStatus::Quarantined
+                    && self.observation_recovery_id.is_some()))
+        {
+            return Err(contract(
+                "SESSION_NO_OBSERVATION",
+                "no unattempted or uncertain noncommitting response",
+            ));
+        }
+        if self
+            .observation_recovery_id
+            .as_deref()
+            .is_some_and(|id| id != operation_id)
+        {
+            return Err(contract(
+                "SESSION_OPERATION_ID_MISMATCH",
+                "original operation ID is frozen",
+            ));
+        }
+        let parent = self
+            .observation_parent
+            .as_ref()
+            .ok_or_else(|| contract("SESSION_NO_OBSERVATION", "no noncommitting parent"))?
+            .clone();
+        if self.store.history_at(parent.position)? != parent {
+            self.status = SessionStatus::Quarantined;
+            return Err(contract(
+                "SESSION_OPERATION_MISMATCH",
+                "original observation parent differs",
+            ));
+        }
+        let observation = self.observation.as_ref().ok_or_else(|| {
+            contract(
+                "SESSION_OBSERVATION_MISSING",
+                "missing original observation",
+            )
+        })?;
+        let text = observation.to_json_string();
+        let provenance = crate::recovery::RecoveryProvenance::capture(
+            self.program,
+            &text,
+            observation.diagnostics(),
+        )?;
+        let record = crate::recovery::RecoveryRecord {
+            format: crate::recovery::OBSERVATION_FORMAT.into(),
+            operation_id: operation_id.into(),
+            parent,
+            bundle: None,
+            observation: text,
+            context: None,
+            provenance: Some(provenance),
+        };
+        self.observation_recovery_id = Some(operation_id.into());
+        self.status = SessionStatus::Quarantined;
+        self.store
+            .backend()
+            .save_operation(operation_id, &record)
+            .map_err(super::backend_err)?;
+        self.status = SessionStatus::ObservationUndelivered;
+        Ok(())
+    }
+
     /// Durably retains the original response and frozen commit support before
     /// any Store attempt. On support error, repeat this method with the same ID.
     /// Once Store was attempted, use retry_pending for that exact original.
@@ -413,7 +518,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             format: crate::recovery::FORMAT.into(),
             operation_id: operation_id.into(),
             parent: pending.parent.clone(),
-            bundle: pending.bundle.clone(),
+            bundle: Some(pending.bundle.clone()),
             observation: original_text,
             context: pending
                 .context
@@ -451,12 +556,21 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                     "no retained original operation",
                 )
             })?;
-        let operation_program = if program.behavior_version() == original.bundle.behavior_version {
+        if original.format == crate::recovery::OBSERVATION_FORMAT {
+            return Self::recover_observation(store, program, expected, operation_id, original);
+        }
+        let bundle = original.bundle.ok_or_else(|| {
+            contract(
+                "SESSION_OPERATION_MISMATCH",
+                "action recovery requires its original bundle",
+            )
+        })?;
+        let operation_program = if program.behavior_version() == bundle.behavior_version {
             program
         } else {
             expected
                 .historical_modules
-                .get(&original.bundle.behavior_version)
+                .get(&bundle.behavior_version)
                 .ok_or_else(|| {
                     contract(
                         "SESSION_PROGRAM_MISSING",
@@ -469,11 +583,11 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             || original.parent.store != session.history.store
             || original.parent.position > session.history.position
             || session.store.history_at(original.parent.position)? != original.parent
-            || original.bundle.evaluated_state != original.parent.state_ref()
-            || original.bundle.store != original.parent.store
-            || original.bundle.behavior_version != operation_program.behavior_version()
-            || (original.bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2
-                && original.bundle.evaluated_history.as_ref() != Some(&original.parent))
+            || bundle.evaluated_state != original.parent.state_ref()
+            || bundle.store != original.parent.store
+            || bundle.behavior_version != operation_program.behavior_version()
+            || (bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2
+                && bundle.evaluated_history.as_ref() != Some(&original.parent))
         {
             return Err(contract(
                 "SESSION_OPERATION_MISMATCH",
@@ -511,7 +625,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 "retained program subject differs",
             ));
         }
-        original.bundle.hash()?;
+        bundle.hash()?;
         let observation = InvocationRecord::from_replay(replay_program, &original.observation)
             .map_err(|error| {
                 contract("SESSION_OPERATION_OBSERVATION_INVALID", error.to_string())
@@ -523,7 +637,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             ));
         }
         if observation.to_json_string() != original.observation
-            || observation.inner_record() != Some(&original.bundle.record)
+            || observation.inner_record() != Some(&bundle.record)
             || observation.as_json()["data_version"]
                 != crate::documents::data_version(
                     &original.parent.store,
@@ -543,8 +657,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             .context
             .as_ref()
             .map(|raw| {
-                let evidence = original
-                    .bundle
+                let evidence = bundle
                     .evidence
                     .as_ref()
                     .and_then(|e| e.as_trusted())
@@ -572,7 +685,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             .record(next)
             .map_err(super::backend_err)?
         {
-            let mut archived = original.bundle.clone();
+            let mut archived = bundle.clone();
             archived.authorization_context = original.context.clone();
             if event.bundle.as_ref() != Some(&archived)
                 || event.committed_on != original.parent.state_ref()
@@ -588,15 +701,13 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             let publication = match &context {
                 Some(context) => session.store.commit_with_context(
                     operation_program,
-                    &original.bundle.evaluated_state,
-                    &original.bundle,
+                    &bundle.evaluated_state,
+                    &bundle,
                     context,
                 ),
-                None => session.store.commit(
-                    operation_program,
-                    &original.bundle.evaluated_state,
-                    &original.bundle,
-                ),
+                None => session
+                    .store
+                    .commit(operation_program, &bundle.evaluated_state, &bundle),
             }?;
             if !publication.already {
                 return Err(contract(
@@ -607,7 +718,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             session.accepted(&original.parent, publication);
         } else {
             if session.history != original.parent
-                || program.behavior_version() != original.bundle.behavior_version
+                || program.behavior_version() != bundle.behavior_version
             {
                 return Err(contract(
                     "SESSION_HISTORY_MOVED",
@@ -616,13 +727,113 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             }
             session.pending = Some(Pending {
                 parent: original.parent,
-                bundle: original.bundle,
+                bundle,
                 context,
                 frozen: true,
                 recovery_id: Some(operation_id.into()),
             });
             session.status = SessionStatus::Quarantined;
         }
+        Ok(session)
+    }
+    fn recover_observation(
+        store: &'s mut Store<B>,
+        program: &'p Module,
+        expected: Establishment<'_>,
+        operation_id: &str,
+        original: crate::recovery::RecoveryRecord,
+    ) -> R<Self> {
+        if original.operation_id != operation_id
+            || original.bundle.is_some()
+            || original.context.is_some()
+        {
+            return Err(contract(
+                "SESSION_OPERATION_MISMATCH",
+                "invalid noncommitting recovery envelope",
+            ));
+        }
+        original.parent.validate()?;
+        let provenance = original.provenance.as_ref().ok_or_else(|| {
+            contract(
+                "SESSION_OPERATION_PROVENANCE_INVALID",
+                "noncommitting recovery requires original provenance",
+            )
+        })?;
+        let retained_program = behavior_core::admit(&provenance.program).map_err(|_| {
+            contract(
+                "SESSION_OPERATION_PROVENANCE_INVALID",
+                "retained program cannot be admitted",
+            )
+        })?;
+        let operation_program = if program.behavior_version() == retained_program.behavior_version()
+        {
+            program
+        } else {
+            expected
+                .historical_modules
+                .get(&retained_program.behavior_version())
+                .ok_or_else(|| {
+                    contract(
+                        "SESSION_PROGRAM_MISSING",
+                        "original observation program is required",
+                    )
+                })?
+        };
+        if retained_program.behavior_version() != operation_program.behavior_version()
+            || retained_program.semantic_profile() != operation_program.semantic_profile()
+            || behavior_core::schema(&retained_program).hash
+                != behavior_core::schema(operation_program).hash
+        {
+            return Err(contract(
+                "SESSION_OPERATION_PROVENANCE_INVALID",
+                "retained program subject differs",
+            ));
+        }
+        let mut session = Self::open(store, program, expected)?;
+        if original.parent.store != session.history.store
+            || original.parent.position > session.history.position
+            || session.store.history_at(original.parent.position)? != original.parent
+        {
+            return Err(contract(
+                "SESSION_OPERATION_MISMATCH",
+                "observation parent differs from established history",
+            ));
+        }
+        let observation = InvocationRecord::from_replay(&retained_program, &original.observation)
+            .map_err(|error| {
+            contract("SESSION_OPERATION_OBSERVATION_INVALID", error.to_string())
+        })?;
+        if observation.as_json()["kind"] == "action"
+            && observation
+                .inner_record()
+                .is_some_and(|inner| inner["result"] == "ALLOW")
+        {
+            return Err(contract(
+                "SESSION_OPERATION_OBSERVATION_INVALID",
+                "an allowed action requires commit recovery",
+            ));
+        }
+        if observation.to_json_string() != original.observation
+            || &provenance.diagnostics != observation.diagnostics()
+            || observation.as_json()["data_version"]
+                != crate::documents::data_version(
+                    &original.parent.store,
+                    &original.parent.state_ref(),
+                )
+            || !session
+                .store
+                .replay_invocation(operation_program, &original.observation)?
+                .matches
+        {
+            return Err(contract(
+                "SESSION_OPERATION_OBSERVATION_INVALID",
+                "noncommitting response is not exact historical evidence",
+            ));
+        }
+        session.observation = Some(observation);
+        session.observation_parent = Some(original.parent);
+        session.observation_recovery_id = Some(operation_id.into());
+        session.status = SessionStatus::ObservationUndelivered;
         Ok(session)
     }
 }

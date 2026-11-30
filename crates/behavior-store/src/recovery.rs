@@ -5,6 +5,7 @@ use crate::{Backend, BackendError};
 use serde::{Deserialize, Serialize};
 
 pub(crate) const FORMAT: &str = "behavior.operation_recovery.v2";
+pub(crate) const OBSERVATION_FORMAT: &str = "behavior.operation_recovery.v3";
 pub(crate) const LEGACY_FORMAT: &str = "behavior.operation_recovery.v1";
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -53,7 +54,8 @@ pub struct RecoveryRecord {
     pub(crate) format: String,
     pub(crate) operation_id: String,
     pub(crate) parent: HistoryRef,
-    pub(crate) bundle: CommitBundle,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub(crate) bundle: Option<CommitBundle>,
     pub(crate) observation: String,
     pub(crate) context: Option<serde_json::Value>,
     #[serde(default, skip_serializing_if = "Option::is_none")]

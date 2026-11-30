@@ -1,0 +1,9 @@
+# Noncommitting invocation recovery contract
+
+Implemented candidate, semantic red observed at missing bundle and scoped green obtained: retain and reproduce exact read/refusal/action-denial InvocationRecord bytes and detached diagnostics without a commit or acceptance receipt. Existing v1/v2 action recovery bytes remain compatible. New v3 envelopes omit bundle and have no authorization context; a present bundle/context is invalid. All IDs share the existing immutable operation namespace.
+
+A checked historical full parent and explicit original/current or archived module must bind the result. Persisted provenance and flags confer no authority. Core exact reproduction and Store historical reproduction are both required on recovery. ALLOW actions cannot be reclassified as noncommitting observations. Successful recovery enters ObservationUndelivered, keeps confirmed absent and never publishes an event. Delivery writes original bytes and flushes; errors retain the exact retryable response without an acceptance claim. Preparing replacement material is blocked during uncertain retention or undelivered output. Continuation requires the independently established head to remain current. Distinct supported module/program provenance, actual schema migration, tampered historical facts, ID conflict, support acknowledgement loss, and sink failure require controls.
+
+This extends operation-response persistence, not the Core finality/trust/history contract or physical exactly-once delivery. It does not by itself close the formal P4-P8 source obligations or complete all observation/migration support.
+
+Reproduction validates the returned semantics against the named historical state; it does not certify client issuance, wall-clock time, authorship, latest-head authority or exactly-once physical delivery. Original retained source locations/diagnostics remain under the same disclosed immutable host-storage premise as v2 support.

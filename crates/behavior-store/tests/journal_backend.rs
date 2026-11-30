@@ -1069,3 +1069,311 @@ fn accepted_action_survives_schema_migration_and_restart_with_its_original_obser
     assert_eq!(session.status(), SessionStatus::Ready);
     assert_eq!(session.history(), &head);
 }
+
+#[test]
+fn noncommitting_observation_envelopes_recover_without_claiming_acceptance() {
+    use behavior_store::recovery::{RecoveryBackend, RecoveryRecord};
+    use behavior_store::store::session::Session;
+    use std::collections::BTreeMap;
+    let root = Root::new();
+    let dir = common::fixtures().join("invocation");
+    let module = behavior_core::admit(&common::read(&dir.join("modules/ledger.json"))).unwrap();
+    let snapshot = common::json(&dir.join("snapshots/s1.json"));
+    let seed = snapshot["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|value| behavior_store::documents::SeedEntity {
+            entity: value["entity"].as_str().unwrap().into(),
+            value: value["value"].clone(),
+        })
+        .collect();
+    let mut store = Store::create(
+        root.backend(),
+        &module,
+        behavior_store::store::genesis_for(&module, EvidencePolicy::none(), seed),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let mut reads = 0;
+    let mut refusals = 0;
+    for (index, path) in common::files(&dir.join("invocations"), ".json")
+        .iter()
+        .enumerate()
+    {
+        let requested = behavior_core::invocation::RequestedInvocation::decode(&common::read(path))
+            .unwrap()
+            .0
+            .unwrap();
+        let original = store
+            .invoke(&module, &requested, common::T0, None, None)
+            .unwrap();
+        if original.bundle.is_some() {
+            continue;
+        }
+        if original.record.as_json()["kind"] == "read" {
+            reads += 1;
+        }
+        if original.record.outcome_kind() == "pre_evaluation_refusal" {
+            refusals += 1;
+        }
+        let id = format!("observation-{index}");
+        let envelope = serde_json::json!({
+            "format":"behavior.operation_recovery.v3", "operation_id":id,
+            "parent":origin, "observation":original.record.to_json_string(), "context":null,
+            "provenance":{"program":behavior_core::serialize::to_wire_json(&module),
+                "diagnostics":original.record.diagnostics()}
+        });
+        let record: RecoveryRecord = serde_json::from_value(envelope).unwrap();
+        store.backend().save_operation(&id, &record).unwrap();
+        let session = Session::recover(
+            &mut store,
+            &module,
+            expected(&origin, &origin, &module, &modules, &migrations),
+            &id,
+        )
+        .unwrap();
+        assert_eq!(format!("{:?}", session.status()), "ObservationUndelivered");
+        assert!(session.confirmed().is_none());
+        assert_eq!(
+            session.observation().unwrap().to_json_string(),
+            original.record.to_json_string()
+        );
+        assert_eq!(
+            session.observation().unwrap().diagnostics(),
+            original.record.diagnostics()
+        );
+    }
+    assert!(reads >= 4, "read corpus did not run: {reads}");
+    assert!(refusals >= 2, "refusal corpus did not run: {refusals}");
+    assert_eq!(store.current_history().unwrap(), origin);
+    assert!(store.backend().record(1).unwrap().is_none());
+}
+
+#[test]
+fn noncommitting_recovery_rejects_mixed_authority_and_altered_envelopes() {
+    use serde_json::json;
+    let root = Root::new();
+    let m = common::accounts();
+    let mut store = create(&root);
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let mut raw = request().as_json();
+    raw["bindings"]["account"]["id"] = json!("missing");
+    let missing = RequestedInvocation::decode(&raw.to_string())
+        .unwrap()
+        .0
+        .unwrap();
+    {
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            expected(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        session.prepare(&missing, common::T0, None).unwrap();
+        session.retain_observation("untrusted-observation").unwrap();
+    }
+    let path = root.0.join("operation-untrusted-observation.json");
+    let original = std::fs::read(&path).unwrap();
+    let base: serde_json::Value = serde_json::from_slice(&original).unwrap();
+    assert!(base.get("bundle").is_none());
+    assert_eq!(base["format"], "behavior.operation_recovery.v3");
+    let allowed = store
+        .invoke(&m, &request(), common::T0, None, None)
+        .unwrap();
+    let allowed_bundle = serde_json::to_value(allowed.bundle.unwrap()).unwrap();
+    for case in 0..9 {
+        let mut changed = base.clone();
+        match case {
+            0 => changed["bundle"] = allowed_bundle.clone(),
+            1 => changed["context"] = json!({}),
+            2 => {
+                changed.as_object_mut().unwrap().remove("provenance");
+            }
+            3 => changed["format"] = json!("behavior.operation_recovery.v2"),
+            4 => changed["parent"]["record"] = json!(format!("sha256:{}", "1".repeat(64))),
+            5 => changed["operation_id"] = json!("foreign-id"),
+            6 => changed["observation"] = json!(allowed.record.to_json_string()),
+            7 => changed["provenance"]["diagnostics"] = json!({"forged":true}),
+            _ => changed["parent"]["position"] = json!(1),
+        }
+        std::fs::write(&path, serde_json::to_vec(&changed).unwrap()).unwrap();
+        assert!(
+            Session::recover(
+                &mut store,
+                &m,
+                expected(&origin, &origin, &m, &modules, &migrations),
+                "untrusted-observation"
+            )
+            .is_err(),
+            "case {case}"
+        );
+        assert_eq!(store.current_history().unwrap(), origin);
+        assert!(store.backend().record(1).unwrap().is_none());
+    }
+    std::fs::write(&path, original).unwrap();
+    let mut session = Session::recover(
+        &mut store,
+        &m,
+        expected(&origin, &origin, &m, &modules, &migrations),
+        "untrusted-observation",
+    )
+    .unwrap();
+    assert!(session.confirmed().is_none());
+    session.deliver_observation(&mut Vec::new()).unwrap();
+}
+
+#[test]
+fn noncommitting_original_survives_real_schema_migration_and_restart() {
+    use behavior_store::documents::SeedEntity;
+    use behavior_store::recovery::RecoveryBackend;
+    use serde_json::json;
+    let root = Root::new();
+    let module = |name: &str| {
+        behavior_core::admit(&common::read(
+            &common::fixtures()
+                .join("migration/modules")
+                .join(format!("{name}.json")),
+        ))
+        .unwrap()
+    };
+    let source = module("cultures_v1");
+    let target = module("cultures_v2");
+    let migration = behavior_core::migration::admit_migration(
+        &source,
+        &target,
+        &common::read(&common::fixtures().join("migration/valid/cultures_v1_to_v2.json")),
+    )
+    .unwrap();
+    let seed = vec![
+        SeedEntity {
+            entity: "Customer".into(),
+            value: json!({"id":"c1","name":"Ada","email":"a@x"}),
+        },
+        SeedEntity {
+            entity: "Culture".into(),
+            value: json!({"id":"k1","medium":"WPM","status":"ACTIVE","ph":7,
+            "legacy_code":"L1","price":"1.50","fee":"0.1235"}),
+        },
+    ];
+    let mut store = Store::create(
+        root.backend(),
+        &source,
+        behavior_store::store::genesis_for(&source, EvidencePolicy::none(), seed),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let empty_modules = BTreeMap::new();
+    let empty_migrations = BTreeMap::new();
+    let requested = RequestedInvocation::decode(
+        &json!({"format":"behavior.invocation.v1","capability":"kill",
+        "bindings":{"culture":{"entity":"Culture","id":"missing"}},"input":{},"context":{}})
+        .to_string(),
+    )
+    .unwrap()
+    .0
+    .unwrap();
+    let (original, diagnostics) = {
+        let mut session = Session::open(
+            &mut store,
+            &source,
+            expected(&origin, &origin, &source, &empty_modules, &empty_migrations),
+        )
+        .unwrap();
+        let observed = session.prepare(&requested, common::T0, None).unwrap();
+        assert_eq!(observed.refusal_stage(), Some("BINDING"));
+        let result = (observed.to_json_string(), observed.diagnostics().clone());
+        session
+            .retain_observation("noncommit-before-migration")
+            .unwrap();
+        assert!(session.confirmed().is_none());
+        result
+    };
+    assert!(store.backend().record(1).unwrap().is_none());
+    let support = store
+        .backend()
+        .load_operation("noncommit-before-migration")
+        .unwrap()
+        .unwrap();
+    let old_snapshot =
+        serde_json::to_value(store.export_seed_at(&source, &origin).unwrap()).unwrap();
+    store
+        .migrate(&migration, &source, &target, "2026-10-02T10:00:00Z", None)
+        .unwrap();
+    let head = store.current_history().unwrap();
+    assert_eq!(head.position, 1);
+    let event = store.backend().record(1).unwrap().unwrap();
+    drop(store);
+    let mut store = Store::open(root.backend()).unwrap();
+    let modules = BTreeMap::from([(source.behavior_version(), source.clone())]);
+    let migrations = BTreeMap::from([(
+        migration.hash().to_string(),
+        (migration, source.clone(), target.clone()),
+    )]);
+    assert_eq!(
+        Session::recover(
+            &mut store,
+            &target,
+            expected(&origin, &head, &source, &empty_modules, &migrations),
+            "noncommit-before-migration"
+        )
+        .err()
+        .unwrap()
+        .code(),
+        "SESSION_PROGRAM_MISSING"
+    );
+    assert_eq!(
+        Session::recover(
+            &mut store,
+            &target,
+            expected(&origin, &head, &source, &modules, &empty_migrations),
+            "noncommit-before-migration"
+        )
+        .err()
+        .unwrap()
+        .code(),
+        "SESSION_PREFIX_INVALID"
+    );
+    {
+        let mut session = Session::recover(
+            &mut store,
+            &target,
+            expected(&origin, &head, &source, &modules, &migrations),
+            "noncommit-before-migration",
+        )
+        .unwrap();
+        assert_eq!(session.status(), SessionStatus::ObservationUndelivered);
+        assert!(session.confirmed().is_none());
+        assert_eq!(session.observation().unwrap().to_json_string(), original);
+        assert_eq!(session.observation().unwrap().diagnostics(), &diagnostics);
+        let mut delivered = Vec::new();
+        session.deliver_observation(&mut delivered).unwrap();
+        assert_eq!(delivered, original.as_bytes());
+        assert_eq!(session.status(), SessionStatus::Ready);
+        assert_eq!(session.history(), &head);
+        let current = session.prepare(&requested, common::T0, None).unwrap();
+        assert_eq!(
+            current.as_json()["data_version"],
+            behavior_store::documents::data_version(&head.store, &head.state_ref())
+        );
+    }
+    assert_eq!(store.current_history().unwrap(), head);
+    assert_eq!(store.backend().record(1).unwrap().unwrap(), event);
+    assert!(store.backend().record(2).unwrap().is_none());
+    assert_eq!(
+        serde_json::to_value(store.export_seed_at(&source, &origin).unwrap()).unwrap(),
+        old_snapshot
+    );
+    assert_eq!(
+        store
+            .backend()
+            .load_operation("noncommit-before-migration")
+            .unwrap()
+            .unwrap(),
+        support
+    );
+}

@@ -993,3 +993,180 @@ fn signed_support_recovers_the_original_context_and_duplicate_commands() {
         3
     );
 }
+
+#[test]
+fn noncommitting_support_uncertainty_freezes_original_without_acceptance() {
+    for support_fault in [Fault::BeforeWrite, Fault::AfterWrite] {
+        for denied_action in [false, true] {
+            let m = common::accounts();
+            let backend = Shared::new();
+            let alias = backend.clone();
+            let mut store = Store::create(
+                backend,
+                &m,
+                behavior_store::store::genesis_for(
+                    &m,
+                    EvidencePolicy::none(),
+                    common::accounts_seed(),
+                ),
+            )
+            .unwrap();
+            let origin = store.current_history().unwrap();
+            let mut raw = request(&m, if denied_action { "a1" } else { "missing" }).as_json();
+            if denied_action {
+                raw["input"]["amount"] = json!("-1.00");
+            }
+            let requested = RequestedInvocation::decode(&raw.to_string())
+                .unwrap()
+                .0
+                .unwrap();
+            let modules = BTreeMap::new();
+            let migrations = BTreeMap::new();
+            {
+                let mut session = Session::open(
+                    &mut store,
+                    &m,
+                    establishment(&origin, &origin, &m, &modules, &migrations),
+                )
+                .unwrap();
+                let record = session.prepare(&requested, common::T0, None).unwrap();
+                if denied_action {
+                    assert_eq!(record.inner_record().unwrap()["result"], "DENY");
+                }
+                let bytes = record.to_json_string();
+                alias.support_fault.set(Some(support_fault));
+                assert!(session.retain_observation("frozen-observation").is_err());
+                assert_eq!(session.status(), SessionStatus::Quarantined);
+                assert!(session.confirmed().is_none());
+                assert!(session.prepare(&requested, common::T0, None).is_err());
+                assert!(session.commit().is_err());
+                assert!(session.retry_pending().is_err());
+                assert!(session.retain_observation("different-id").is_err());
+                session.retain_observation("frozen-observation").unwrap();
+                assert_eq!(session.status(), SessionStatus::ObservationUndelivered);
+                assert!(session.prepare(&requested, common::T0, None).is_err());
+                assert!(
+                    session
+                        .deliver(&mut Vec::new())
+                        .unwrap_err()
+                        .confirmed
+                        .is_none()
+                );
+                for flush in [false, true] {
+                    let error = session
+                        .deliver_observation(&mut FailingSink { flush })
+                        .unwrap_err();
+                    assert!(error.confirmed.is_none());
+                    assert_eq!(session.status(), SessionStatus::ObservationUndelivered);
+                    assert_eq!(session.observation().unwrap().to_json_string(), bytes);
+                }
+                let mut delivered = Vec::new();
+                session.deliver_observation(&mut delivered).unwrap();
+                assert_eq!(delivered, bytes.as_bytes());
+                assert_eq!(session.status(), SessionStatus::Ready);
+                assert!(session.confirmed().is_none());
+                assert!(session.retain_observation("delivered-again").is_err());
+            }
+            assert_eq!(alias.calls.get(), 0);
+            assert_eq!(alias.support.borrow().len(), 1);
+            assert_eq!(store.current_history().unwrap(), origin);
+            assert!(store.backend().record(1).unwrap().is_none());
+        }
+    }
+}
+
+#[test]
+fn allowed_actions_and_noncommitting_support_keep_separate_authority_in_one_namespace() {
+    let m = common::accounts();
+    let backend = Shared::new();
+    let alias = backend.clone();
+    let mut store = Store::create(
+        backend,
+        &m,
+        behavior_store::store::genesis_for(&m, EvidencePolicy::none(), common::accounts_seed()),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    {
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            establishment(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        session
+            .prepare(&request(&m, "missing"), common::T0, None)
+            .unwrap();
+        session.retain_observation("shared-id").unwrap();
+        session.deliver_observation(&mut Vec::new()).unwrap();
+        session
+            .prepare(&request(&m, "a1"), common::T0, None)
+            .unwrap();
+        assert_eq!(session.status(), SessionStatus::Prepared);
+        assert!(
+            session
+                .retain_observation("allowed-is-not-observation")
+                .is_err()
+        );
+        assert!(session.deliver_observation(&mut Vec::new()).is_err());
+        assert_eq!(session.status(), SessionStatus::Prepared);
+        assert!(session.commit_with_recovery("shared-id").is_err());
+        assert_eq!(session.status(), SessionStatus::Quarantined);
+        assert!(session.retry_pending().is_err());
+    }
+    assert_eq!(alias.calls.get(), 0);
+    assert_eq!(alias.support.borrow().len(), 1);
+    assert_eq!(store.current_history().unwrap(), origin);
+}
+
+#[test]
+fn live_observation_delivery_never_continues_from_a_parent_advanced_by_another_writer() {
+    let m = common::accounts();
+    let backend = Shared::new();
+    let alias = backend.clone();
+    let mut store = Store::create(
+        backend,
+        &m,
+        behavior_store::store::genesis_for(&m, EvidencePolicy::none(), common::accounts_seed()),
+    )
+    .unwrap();
+    let mut other = Store::open(alias.clone()).unwrap();
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    {
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            establishment(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        let original = session
+            .prepare(&request(&m, "missing"), common::T0, None)
+            .unwrap()
+            .to_json_string();
+        session.retain_observation("old-observation").unwrap();
+        let bundle = other
+            .invoke(&m, &request(&m, "a1"), common::T0, None, None)
+            .unwrap()
+            .bundle
+            .unwrap();
+        other.commit(&m, &bundle.evaluated_state, &bundle).unwrap();
+        let before = alias.calls.get();
+        let mut delivered = Vec::new();
+        session.deliver_observation(&mut delivered).unwrap();
+        assert_eq!(delivered, original.as_bytes());
+        assert_eq!(session.status(), SessionStatus::Quarantined);
+        assert!(session.confirmed().is_none());
+        assert!(
+            session
+                .prepare(&request(&m, "a1"), common::T0, None)
+                .is_err()
+        );
+        assert_eq!(alias.calls.get(), before);
+    }
+    assert_eq!(store.current().unwrap().position, 1);
+    assert!(store.backend().record(2).unwrap().is_none());
+}

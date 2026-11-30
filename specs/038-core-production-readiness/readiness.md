@@ -9,11 +9,11 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-004 P1–P8 | Open |037 P2/P3 fragment; native generic normalization/session/repository/observations/history/composition remain. |
 | FR-005 session facade | Open | Public borrowed Store Session facade implemented;16 protocol tests and1 external consumer test pass, including trusted-v2 candidate binding, frozen retry, competing writers, duplicate command occurrences and legacy migration support. Action response support now survives restart through checked recovery. K/source integration and full observation support remain open. |
 | FR-006 durability | Open | Linux journal adapter implemented and publicly exported;192 scoped tests pass, including crash/error recovery and shared conformance. Durable action InvocationRecord support is now implemented and checked after restart; full observation/read/refusal/migration support, physical qualification and source P5 remain open. |
-| FR-007 command bags | Existing contract; rerun needed | Canonical multiset and per-intent multiplicity identity must remain. |
+| FR-007 command bags | Native tests rerun; source proof open | Canonical021 includes signed candidate/support/duplicate-occurrence tests. Complete multiset and per-intent multiplicity source correspondence remains required. |
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Canonical current-source pass; release open | Canonical018 passed all13 stages,1938 Rust test pass occurrences and script suites, including exact-record hash reuse and fresh-read integrity/error-order controls. Native correspondence, independent release reproduction and final acceptance remain required. |
+| FR-011 release validation | Canonical current-source pass; release open | Canonical021 passed all13 stages,1944 Rust test pass occurrences and script suites, including exact-record hash reuse and fresh-read integrity/error-order controls. Native correspondence, independent release reproduction and final acceptance remain required. |
 | FR-012 complete performance | Open — measured miss | Corrected release Session/Journal diagnostic:512 exact measured transitions;256-object p95 425.708/460.446ms, with full native QA pass. The whole-Head cache was rejected on three actual-read regressions. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
@@ -79,3 +79,16 @@ Actual native SDK equality-chain identification: [checkpoint026](checkpoint-026.
 ## Checkpoint027 — conditional intrinsic composition
 
 Six exact roots and fresh-kernel/type/axiom/semantic controls pass for explicit compare_bytes/raw32 contracts composed with complete nominal/enum views. The contracts have a proved consistency witness. Actual native span/provenance/caller/loop representation, complete language/P1-P8, release and endpoint latency remain open; no production row changes state. Native inputs remain unchanged and canonical018 applies. See [checkpoint027](checkpoint-027.md) and [evidence](evidence/native-intrinsic-001.json).
+
+
+## Checkpoint028 — noncommitting original-response recovery
+
+V3 persistence/recovery/delivery now supports exact reads, resolution refusals and denied actions on the decoded-request Session path, without a new event or Confirmed receipt.43 scoped tests, Store Clippy and the public consumer pass; existing v1/v2 action behavior remains. The source inventory is refreshed and controlled. The current native source has changed: canonical018 is historical baseline evidence; canonical021 now passes after the retained WallLimit attempts019/020. Raw-document/intent and migration-operation responses, builder coverage, complete native/P1-P8/release/performance requirements remain open. See [checkpoint028](checkpoint-028.md). No readiness requirement or task checkbox is promoted by the scoped results.
+
+
+Full-canonical continuation: attempts019/020 are retained as closed WallLimit failures, with unchanged native sources.020 reported1944 Rust pass occurrences and31 Python tests but did not finish its shell suite. Phase11 preserves the original cumulative clock and extends its declared total by7200 seconds; amendment004 prospectively changes only the extended-child ceiling30→40 minutes. Six allocation and four discriminating profile controls pass, including the actual2400-second controller limit. The entire unchanged13-stage command subsequently passes as canonical021; neither partial attempt is promoted. See inputs/allocation-phase11.md and evidence/phase11-gates40-001.json.
+
+
+## Current native quality — canonical021
+
+All13 unchanged stages pass with1944 Rust pass occurrences,0 failures,34 preexisting ignores,252 result groups and the script suites including31 Python tests. Exact1621-input source recheck and complete process closure pass, without killed leftovers. See [current native quality005](evidence/current-native-quality-005.json). Attempts019/020 remain incomplete WallLimit failures. The complete production source/release/performance rows above remain open; a native test pass does not close their mathematical or complete-cost requirements.

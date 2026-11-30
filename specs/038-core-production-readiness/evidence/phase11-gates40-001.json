@@ -1,0 +1,43 @@
+{
+  "format": "core038.prospective-continuation.v1",
+  "controls": [
+    {
+      "run": "allocation-phase11-red",
+      "exit_code": 1,
+      "wall_limit_ns": 1800000000000,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "allocation-phase11-green",
+      "exit_code": 0,
+      "wall_limit_ns": 1800000000000,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "gates40-red",
+      "exit_code": 1,
+      "wall_limit_ns": 1800000000000,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "run": "gates40-green",
+      "exit_code": 0,
+      "wall_limit_ns": 2400000000000,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    }
+  ],
+  "allocation": "inputs/allocation-phase11.json",
+  "resource_amendment": "inputs/resource-amendment-004.json",
+  "only_profile_resource_change": "extended child ceiling1800\u21922400 seconds",
+  "original_clock_preserved": true,
+  "original_other_resource_caps_preserved": true,
+  "whole_product_complete": false
+}

@@ -174,3 +174,16 @@ Canonical018 follow-up: all13 unchanged stages pass in1315.045s,1938 Rust pass o
 ## Conditional native primitive composition (T007/T012 remain open)
 
 Checkpoint027 checks six explicit primitive-contract/value-composition roots, consistency and baseline/benign/scale/type/axiom/literal controls. Native caller/span/provenance/loop execution and the remaining whole-source relations are not discharged. Full goal and task checkboxes remain unchanged. Closed receipt gzip mappings preserve all bytes/statuses and require raw restoration for historical path consumers.
+
+
+## Noncommitting response persistence (T019/T020/T023/T024/T028 remain open)
+
+Checkpoint028 adds v3 exact read/refusal/denial retention, checked historical recovery and separate receipt-free delivery, preserving v1/v2 action paths.43 scoped tests, Clippy and two public-consumer tests pass, including actual schema migration/restart and nine hostile envelopes. Inventory refresh/controls pass. Native source changed; canonical021 now passes the complete unchanged13-stage command. Complete raw-document/intent/migration-operation response integration, builder/source/P4-P8 and remaining requirements still prevent closing these broader tasks.
+
+
+Full-canonical continuation: attempts019/020 are retained as closed WallLimit failures, with unchanged native sources.020 reported1944 Rust pass occurrences and31 Python tests but did not finish its shell suite. Phase11 preserves the original cumulative clock and extends its declared total by7200 seconds; amendment004 prospectively changes only the extended-child ceiling30→40 minutes. Six allocation and four discriminating profile controls pass, including the actual2400-second controller limit. The entire unchanged13-stage command subsequently passes as canonical021; neither partial attempt is promoted. See inputs/allocation-phase11.md and evidence/phase11-gates40-001.json.
+
+
+## Current canonical closure after noncommitting recovery
+
+Canonical021 passes every unchanged scripts/gates.sh stage,1944 Rust pass occurrences,0 failures and34 preexisting ignores; all1621 actual native inputs recheck unchanged and owned child/group close with no killed leftovers.019/020 retain their real WallLimit outcomes. This completes the current native-test portion of T033, while full source/P1-P8/release/performance and the other open task requirements remain. See evidence/current-native-quality-005.json and checkpoint-028.md.
