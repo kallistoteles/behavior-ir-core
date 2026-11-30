@@ -35,3 +35,5 @@ Language/observation inventory is complete: [readable index](coverage-index.md),
 Independent model increment: [checkpoint-006.md](checkpoint-006.md), [model scope](model/README.md), [fresh proof/control results](evidence/semantic-model-001.json).30 arithmetic/sequencing roots passed; no native correspondence or whole-language closure follows.
 
 Original provenance recovery and prepublication reconstruction: [checkpoint-007.md](checkpoint-007.md), [66-check validation summary](evidence/operation-provenance-001.json), [operations runbook](../../docs/production.md). Full final-source canonical acceptance remains open; no latency result follows. Valid builder programs outside the retained wire representation are refused before publication, so complete durable coverage remains open.
+
+Bounded source-evidence/build follow-up: [checkpoint-008.md](checkpoint-008.md), [shared-manifest controls](evidence/source-manifest-001.json). All default/feature/consumer builds are prepared; full canonical acceptance remains pending. v2 native-quality subjects require their referenced shared manifest and successful after-source check.

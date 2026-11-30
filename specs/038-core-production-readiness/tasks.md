@@ -104,3 +104,7 @@ T035 complete: docs/production.md names the Linux/local-filesystem/ownership pre
 ## Original provenance and prepublication reconstruction
 
 T019/T020/T023/T024/T028 portions: v2 support retains program provenance and detached diagnostics; actual Core replay preserves diagnostics. Capture checks exact reconstruction before any support/event publication. Three genuine red counterexamples were fixed;26 applicable Core checks and40 final Store checks pass, including four fresh journal process suites. Full canonical005 was intentionally interrupted, and no-run preparation does not close T033. Whole-Core proof/full observation/builder representation/performance rows stay open. See checkpoint-007.md and evidence/operation-provenance-001.json.
+
+## Source evidence and final build preparation
+
+Three source-manifest controls plus two actual adapter runs establish shared exact input binding and after-source validation. No resource cap changed. Default/feature/workspace/consumer no-run preparation completed; canonical007 and quota-stopped prepare008 remain incomplete. T033 remains open pending the full unchanged gate and broader proof/reproduction requirements. T007 type-domain source audit remains preparatory, not a model/native theorem. See checkpoint-008.md.

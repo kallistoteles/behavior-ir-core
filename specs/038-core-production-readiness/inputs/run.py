@@ -5,6 +5,7 @@ sys.dont_write_bytecode=True
 R=Path(__file__).absolute().parents[3]
 sys.path.insert(0,str(R/'experiments/kernel037'))
 from runner import GateRunner37,read,guarded,guard_owned_path
+from source_manifest import collect,retain,verify
 F=R/'specs/038-core-production-readiness'; P=Path('/var/tmp/behavior-ir-core036-v2/w039')
 SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
 def main():
@@ -39,14 +40,22 @@ def main():
  paths=[x for x in paths if x]+['crates/behavior-cli/tests/cli_delivery.rs']
  for rel in ['crates/behavior-store/src/store/session.rs','crates/behavior-store/tests/session_protocol.rs','consumer/tests/session.rs','crates/behavior-store/src/journal.rs','crates/behavior-store/tests/journal_backend.rs','crates/behavior-store/src/recovery.rs','crates/behavior-core/tests/invocation_recovery.rs','docs/production.md']:
   if guarded(R/rel).exists():paths.append(rel)
- refs=[]
- for rel in sorted(set(paths)):
-  b=read(R/rel);refs.append({'path':rel,'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest()})
+ refs=collect(R,sorted(set(paths)))
+ manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v1','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'profile_sha256':SHA,'files':refs,'argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'profile_sha256':SHA,'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}
  result=runner.run(sys.argv[2:],F/'evidence'/name,env=env,wall_seconds=1800,child_kind='extended',file_limit_bytes=1024**3,incremental_storage=False,source_subject_ref=ref)
- print(json.dumps({k:result.get(k) for k in ('exit_code','stop_reason','tree_empty','group_empty','wall_ns','outcome')},sort_keys=True))
+ if not result.get('tree_empty') or not result.get('group_empty'):raise ValueError('UnclosedNativeTree')
+ source_error=None
+ try:verify(R,F/'evidence',manifest)
+ except (OSError,ValueError) as error:source_error=type(error).__name__+': '+str(error)
+ check={'format':'core038.native-source-after.v1','run':name,'manifest':manifest,'source_unchanged':source_error is None,'error':source_error}
+ after=guarded(F/'evidence'/(name+'-source-after.json'))
+ if after.exists():raise ValueError('SourceAfterAlreadyExists')
+ after.write_text(json.dumps(check,sort_keys=True)+'\n')
+ print(json.dumps({**{k:result.get(k) for k in ('exit_code','stop_reason','tree_empty','group_empty','wall_ns','outcome')},'source_unchanged':source_error is None},sort_keys=True))
+ if source_error is not None:raise ValueError('NativeSourceAfterMismatch: '+source_error)
 if __name__=='__main__':main()

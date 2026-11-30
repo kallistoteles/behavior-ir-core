@@ -1,0 +1,41 @@
+{
+  "format": "core038.type-domain-source-audit.v1",
+  "sources": [
+    {
+      "path": "crates/behavior-core/src/semantic/value.rs",
+      "bytes": 4202,
+      "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+    },
+    {
+      "path": "crates/behavior-core/src/semantic/types.rs",
+      "bytes": 22395,
+      "sha256": "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd"
+    },
+    {
+      "path": "crates/behavior-core/src/decimal.rs",
+      "bytes": 5492,
+      "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+    },
+    {
+      "path": "crates/behavior-core/src/eval.rs",
+      "bytes": 170716,
+      "sha256": "32fb860ca10bd48bc605f49e3a99cdc9e40adbdf80b34602205b884a1491b82c"
+    }
+  ],
+  "status": "source reading only; no new model/native theorem",
+  "findings": [
+    "Native Value has seven erased constructors: enum/id/string use Str, nominal values use their underlying representation, and Some is transparent. A typed semantic relation must preserve declaration/type context.",
+    "Native Type has ten forms. Enum and nominal equality compares complete declarations, including names, values/underlying, operations/scale and hash. Hash-only abstraction needs an admitted-declaration theorem.",
+    "decode_scalar for a nominal delegates to the underlying primitive. eval::decode_param then calls check_fixed, which reports OFF_GRID before OUT_OF_RANGE. Neither helper alone proves the complete input contract.",
+    "Decimal input accepts plain strings with optional minus and decimal fraction, at most28 significant digits and at most28 fractional digits, or JSON i64/u64 integer shapes. A numerically integral floating JSON representation is not that integer shape. Parser spelling, decoded value and runtime operation domains must be separate.",
+    "Existing DecimalValid represents mathematical28-digit representability, not an established theorem about every public Dec operation or historical profile. Full numeric/library/source correspondence remains open."
+  ],
+  "next_required_model_work": [
+    "Independent typed values and declaration context, including erased option/nominal relations",
+    "Complete raw-input/error construction and ordering",
+    "All generic expression/query/rule/lifecycle/read/migration semantics",
+    "Actual native/library refinements and P1-P8 composition"
+  ],
+  "whole_model_complete": false,
+  "native_correspondence": "unestablished"
+}
