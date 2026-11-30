@@ -156,3 +156,7 @@ Checkpoint019 proves a generic bounded scan and four complete candidate public u
 ## Production-profile endpoint diagnostic (T030–T032 remain open)
 
 Four current-source Session/Journal cells complete with8 warmups and128 measured operations each; all512 original reply/history/record/support comparisons, full final seed comparisons and four actual fresh-process recoveries pass. Two-object p95 is53–86ms;256-object p95 is975–1023ms. Full-eight/Safety/other-operation/native-proof/invalidation/release requirements remain, so no checkbox is promoted. Complete closed artifacts/build failures/profile changes and22 source-after/resource receipts are retained. See checkpoint-020.md and evidence/endpoint-baseline-001.json.
+
+## Corrected physical reuse and complete native QA (T013/T014/T032 portions; all remain open)
+
+The first whole-Head cache is rejected after three unchanged actual-header/error-order tests failed. Corrected private two-record exact-input hash reuse preserves all actual reads;83 targeted tests and8 work-counter controls pass. Canonical017 completes all13 unchanged stages with1937 Rust pass occurrences and all script controls. Corrected release measurements have512 exact samples, four actual recoveries and1920 byte-identical cross-binary artifacts;256-object p50 is406/433ms and p95 is426/460ms, still above target. Complete source proofs, language/observations/recovery, memory/invalidation and final release reproduction remain open. No checkbox is promoted. See checkpoint-021.md and evidence/history-hash-reuse-001.json.

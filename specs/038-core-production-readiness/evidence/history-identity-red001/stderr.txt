@@ -1,0 +1,10 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+    Finished `test` profile [optimized] target(s) in 9.03s
+     Running tests/history_identity_reuse.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/history_identity_reuse-30c6088f97d5ec2e)
+
+thread 'repeated_current_identity_reads_the_head_without_reloading_immutable_records' (3882840) panicked at crates/behavior-store/tests/history_identity_reuse.rs:62:38:
+assertion `left == right` failed: warm identity reloaded complete immutable events
+  left: 64
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p behavior-store --test history_identity_reuse`

@@ -1,0 +1,32 @@
+# Checkpoint021 — exact-input history hash reuse
+
+**The corrected production source passes the complete native quality gate and reduces the measured256-object endpoint p50 by about54.5–54.9%. Core remains incomplete for production acceptance.** The two-object diagnostic p95 is38–57ms;256-object p95 is426–460ms, above100ms. Whole-Core source proofs, complete requested observations/Safety/recovery, memory/invalidation qualification and independent final reproduction remain open.
+
+| Objects | Initial history | Original p50 ms | Corrected p50 ms | Original p95 ms | Corrected p95 ms |
+|---:|---:|---:|---:|---:|---:|
+| 2 | 8 | 45.879 | 35.195 | 85.776 | 56.826 |
+| 256 | 8 | 892.501 | 405.758 | 974.942 | 425.708 |
+| 2 | 128 | 45.273 | 29.748 | 53.429 | 37.722 |
+| 256 | 128 | 960.443 | 433.291 | 1022.569 | 460.446 |
+
+Each cell retains8 warmups and128 measured real finish/activate transitions from the unchanged frozen baseline plan. Measured positions are17–144 or137–264 as history grows. Request decode, prepare, durable support/commit and response file+directory sync/close are timed; reference/audit, acquisition, establishment and restart are separate. Nearest-rank observations do not establish statistical product SLOs. Native source ownership changed only Store history computation and its new test file. Public API, canonical formats, Core identities and trust/finality defaults remain unchanged.
+
+The first implementation reused a complete HistoryRef at an unchanged Head. Although512 happy-path comparisons and1920 cross-binary files matched, the full canonical gate found three real regressions in replay_evidence_authority: required actual header reads and their error order were skipped. That candidate is rejected. Its exact source/tests/contract, executable, measurements and failed gate remain in the separately labelled rejected archive. The corresponding performance figures are not accepted results. No existing integrity test was weakened.
+
+The corrected implementation retains only successful pure hash computation over at most two complete records. Head, current-record and parent-record reads still occur. Complete newly acquired record equality permits reuse of the earlier hash/kind result; changed metadata, nested values or integer/float representation misses. Changed heads, histories and actual read errors follow the original control flow. The mathematical argument is congruence of the unchanged pure function over equal complete inputs, with cache entries created only from actual successful computation. Full native source correspondence remains a required proof obligation.
+
+Eighty-three targeted native tests pass, including all57 existing replay-evidence-authority cases and18 Session cases. Eight diagnostic-feature controls also pass:32 head reads and64 current/parent record reads still occur during repeated identity checks, while actual document_hash_calls is0. These counters are diagnostics, not validity authority. The cache is private, starts empty, clears on mutable backend access, and is not serialized/imported. It retains two complete records, so memory cost depends on their sizes; final memory acceptance remains open.
+
+Canonical017 passed unchanged scripts/gates.sh in1368.033 seconds: all13 stages,1937 Rust pass occurrences,0 failures,34 preexisting ignored occurrences and252 result groups, plus script controls. Native inputs1621 were rehashed unchanged after completion, with no descendant/group left and no leftovers killed. The conditions use declared QA opt1 with assertions/overflow checks. This is native quality, not a whole-Core mathematical certificate. Canonical013/015/016 time-cap attempts and canonical014 semantic failure retain their exact statuses and complete lossless receipts; the successful current canonical017 and prior canonical012 remain raw.
+
+A separate release binary was rebuilt with opt3, overflow checks, no debug assertions, generic x86-64, one CPU and the same baseline plan. Baseline, rejected and corrected binaries have distinct SHA256 identities. All512 corrected measured comparisons and four actual fresh-process recoveries pass, with1920 non-timing journal/support/response/contract files byte-identical to the original binary. The final complete seed is equal. Full original-eight materialization and external behavior-models Safety certification were not added to the measured boundary; other operations/policies remain outside this diagnostic.
+
+At256 objects/history8, corrected component medians are80.630ms prepare,307.798ms commit_with_recovery and16.690ms delivery. At history128 the endpoint median is433.291ms. Component medians are not additive decompositions of the total median. New-process recovery still takes about41.6s and78.2s in the two256-object cases; no fast historical-prefix or independent-verifier claim follows. Establishment and1/8/32/128-operation amortization are retained separately.
+
+Phase7 prospectively adds7200 seconds to the same original cumulative clock, for72000 seconds, with six actual chain/clock/expiry/forgery controls. No boot/clock/repair or memory/cache/temp/evidence/CPU/per-job limit resets or increases. Existing profile amendment002 and resource floors remain explicit. Closed recorder dedup026/028 and receipt archives027/029 reclaim4837795 bytes of duplicate representation while preserving all paths/bytes or verified gzip restoration. No unique evidence, protected parameter artifact or unrelated process is accessed.
+
+The corrected standard archive retains1995 exact files as1644 unique members; its compressed size is2985500 bytes. Both publication and staging verify complete members, private input hashes and modes. All48 new controlled runs are terminal with unchanged native inputs; failures remain failures. No broader task checkbox is promoted.
+
+Next work must preserve these actual-read/error-order obligations while investigating the remaining commit/provenance/materialization cost. Complete generic semantics and actual-source P1–P8, full observation/recovery support, target endpoint performance and independent final release reproduction remain the production objective.
+
+[Source/profile/build/timing/control results](evidence/history-hash-reuse-001.json) · [Complete native quality](evidence/current-native-quality-003.json) · [Corrected archive](evidence/endpoint-history-hash-001/manifest.json) · [Rejected archive](evidence/endpoint-head-cache-rejected-001/manifest.json) · [Contract](contracts/history-identity-reuse.md)

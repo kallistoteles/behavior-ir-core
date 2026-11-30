@@ -43,3 +43,7 @@ The closed historical receipts in `cleanup-historical-receipts014-manifest.json`
 Additional closed historical runtime/model/control receipts are losslessly gzip-archived with all original statuses; see `cleanup-historical-receipts017-manifest.json`. Restore original names in owned staging for historical consumers. Current typing producers and canonical012 remain raw.
 
 Historical shape/identity proof receipts are losslessly gzip-archived; see `cleanup-typing-receipts018-manifest.json`. Failed/quota statuses are preserved. Restore original names in owned staging for historical consumers. Current reuse anchor shape002, typing producers and representation receipts remain raw.
+
+Closed recorder dedup026 shares 47 further identical owned recorder snapshots; all paths/bytes/modes remain. Never modify aliases in place. Receipt archive027 preserves unsuccessful canonical013 (time cap) and canonical014 (three actual-header/error-order regressions) byte-for-byte as gzip. Restore exact original names/hashes in owned staging when needed. Current accepted canonical012 remains raw. Both attempts retain their original failure statuses.
+
+Recorder dedup028 preserves eight further closed snapshot paths/bytes as identical owned hardlinks. Receipt archive029 preserves the complete unsuccessful time-limit attempts canonical015/016 as verified gzip; original statuses remain. Restore exact raw names/hashes into owned staging for historical consumers. Current successful canonical017 and prior canonical012 remain raw.

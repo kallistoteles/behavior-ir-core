@@ -325,11 +325,13 @@
         "crates/behavior-core/tests/canonical.rs",
         "crates/behavior-core/tests/hash_properties.rs",
         "crates/behavior-core/tests/serialize.rs",
-        "crates/behavior-core/tests/source_location_portability.rs"
+        "crates/behavior-core/tests/source_location_portability.rs",
+        "crates/behavior-store/tests/history_identity_reuse.rs"
       ],
       "contracts": [
         "specs/013-durable-command-intents/contracts/identity-and-records.md",
-        "specs/036-core-transition-feasibility/contracts/correctness.md"
+        "specs/036-core-transition-feasibility/contracts/correctness.md",
+        "specs/038-core-production-readiness/contracts/history-identity-reuse.md"
       ],
       "required_correspondence": [
         "P1",
@@ -349,10 +351,12 @@
       ],
       "test_candidates": [
         "crates/behavior-core/tests/resulting_state_metamorphic.rs",
-        "crates/behavior-store/tests/resulting_state_commit_faults.rs"
+        "crates/behavior-store/tests/resulting_state_commit_faults.rs",
+        "crates/behavior-store/tests/history_identity_reuse.rs"
       ],
       "contracts": [
-        "specs/038-core-production-readiness/contracts/production.md"
+        "specs/038-core-production-readiness/contracts/production.md",
+        "specs/038-core-production-readiness/contracts/history-identity-reuse.md"
       ],
       "required_correspondence": [
         "P3"
@@ -399,10 +403,12 @@
       ],
       "test_candidates": [
         "crates/behavior-store/tests/history_integrity.rs",
-        "crates/behavior-core/tests/replay_evidence_authority.rs"
+        "crates/behavior-core/tests/replay_evidence_authority.rs",
+        "crates/behavior-store/tests/history_identity_reuse.rs"
       ],
       "contracts": [
-        "specs/005-persistence-contract/contracts/store-api.md"
+        "specs/005-persistence-contract/contracts/store-api.md",
+        "specs/038-core-production-readiness/contracts/history-identity-reuse.md"
       ],
       "required_correspondence": [
         "P7"

@@ -200,6 +200,34 @@ impl<B: Backend> Store<B> {
     pub fn history_at(&self, position: u64) -> R<crate::documents::HistoryRef> {
         self.history_with_head(position, &self.head()?)
     }
+    // These are pure results over complete freshly acquired records. Required
+    // backend reads and their error order remain in history_with_head. A hit
+    // compares every record field, including complete nested bundle JSON.
+    fn retained_record_kind(&self, record: &TransitionRecord) -> R<()> {
+        if let Ok(cached) = self.history_hashes.lock()
+            && cached.iter().any(|(value, _)| value == record)
+        {
+            return Ok(());
+        }
+        record.check_kind()
+    }
+    fn retained_record_hash(&self, record: TransitionRecord) -> R<String> {
+        if let Ok(cached) = self.history_hashes.lock()
+            && let Some((_, digest)) = cached.iter().find(|(value, _)| value == &record)
+        {
+            return Ok(digest.clone());
+        }
+        let digest = record.hash()?;
+        if let Ok(mut cached) = self.history_hashes.lock()
+            && !cached.iter().any(|(value, _)| value == &record)
+        {
+            if cached.len() == 2 {
+                cached.remove(0);
+            }
+            cached.push((record, digest.clone()));
+        }
+        Ok(digest)
+    }
     pub(crate) fn history_with_head(
         &self,
         position: u64,
@@ -244,7 +272,7 @@ impl<B: Backend> Store<B> {
                 .record(position)
                 .map_err(backend_err)?
                 .ok_or_else(|| invalid("committed history event missing"))?;
-            event.check_kind()?;
+            self.retained_record_kind(&event)?;
             if event.position != position
                 || event.result_state.position != position
                 || event.committed_on.position.checked_add(1) != Some(position)
@@ -254,16 +282,20 @@ impl<B: Backend> Store<B> {
             let previous = if position == 1 {
                 self.store_id.clone()
             } else {
-                self.backend
-                    .record(position - 1)
-                    .map_err(backend_err)?
-                    .ok_or_else(|| invalid("history parent missing"))?
-                    .hash()?
+                self.retained_record_hash(
+                    self.backend
+                        .record(position - 1)
+                        .map_err(backend_err)?
+                        .ok_or_else(|| invalid("history parent missing"))?,
+                )?
             };
             if event.previous_record != previous {
                 return Err(invalid("history parent hash differs"));
             }
-            (event.result_state.state.clone(), event.hash()?)
+            (
+                event.result_state.state.clone(),
+                self.retained_record_hash(event)?,
+            )
         };
         let history = crate::documents::HistoryRef {
             format: "behavior.history_ref.v1".into(),
@@ -644,6 +676,9 @@ pub struct Store<B: Backend> {
     genesis_schema: SchemaRef,
     /// Engine-owned evidence, bounded to one immutable snapshot. Not part of persistence.
     validated: Mutex<Option<ValidatedSnapshot>>,
+    /// At most two complete records and their successfully computed pure hashes.
+    /// Required reads still execute; no persisted or semantic validity authority.
+    history_hashes: Mutex<Vec<(TransitionRecord, String)>>,
 }
 
 // Certificates are private reconstructible evidence for the corrected validator.
@@ -1070,6 +1105,7 @@ impl<B: Backend> Store<B> {
         Ok(Self {
             backend,
             validated: Mutex::new(None),
+            history_hashes: Mutex::new(Vec::new()),
             genesis_schema: genesis_schema_of(&genesis, &store_id),
             genesis: Arc::new(genesis),
             store_id,
@@ -1127,6 +1163,11 @@ impl<B: Backend> Store<B> {
         // Caller access can change storage outside the engine's validity derivation.
         *self.validated.get_mut().unwrap_or_else(|p| p.into_inner()) = None;
         self.validated.clear_poison();
+        self.history_hashes
+            .get_mut()
+            .unwrap_or_else(|p| p.into_inner())
+            .clear();
+        self.history_hashes.clear_poison();
         &mut self.backend
     }
 

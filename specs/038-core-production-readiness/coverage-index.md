@@ -11,8 +11,8 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 | declarations | 589 |
 | enums | 100 |
 | variants | 432 |
-| fields | 1702 |
-| callables | 1760 |
+| fields | 1703 |
+| callables | 1762 |
 | uppercase_literal_sites | 724 |
 | schema_sites | 4454 |
 | families | 15 |
@@ -30,10 +30,10 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 | reads | P1, P2, P6, P7 — open | [read_eval.rs](../../crates/behavior-core/tests/read_eval.rs), [read_replay_integrity.rs](../../crates/behavior-core/tests/read_replay_integrity.rs), [read_admission.rs](../../crates/behavior-core/tests/read_admission.rs) |
 | migrations | P1, P2, P6, P7 — open | [migration_admission.rs](../../crates/behavior-core/tests/migration_admission.rs), [migration_apply.rs](../../crates/behavior-core/tests/migration_apply.rs) |
 | commands | P1, P2, P6, P7 — open | [command_evaluation.rs](../../crates/behavior-core/tests/command_evaluation.rs), [command_identity.rs](../../crates/behavior-core/tests/command_identity.rs), [command_replay.rs](../../crates/behavior-core/tests/command_replay.rs), [session_protocol.rs](../../crates/behavior-store/tests/session_protocol.rs) |
-| identities-and-observations | P1, P6, P7 — open | [record_validation.rs](../../crates/behavior-core/tests/record_validation.rs), [canonical.rs](../../crates/behavior-core/tests/canonical.rs), [hash_properties.rs](../../crates/behavior-core/tests/hash_properties.rs), [serialize.rs](../../crates/behavior-core/tests/serialize.rs), [source_location_portability.rs](../../crates/behavior-core/tests/source_location_portability.rs) |
-| reuse | P3 — open | [resulting_state_metamorphic.rs](../../crates/behavior-core/tests/resulting_state_metamorphic.rs), [resulting_state_commit_faults.rs](../../crates/behavior-store/tests/resulting_state_commit_faults.rs) |
+| identities-and-observations | P1, P6, P7 — open | [record_validation.rs](../../crates/behavior-core/tests/record_validation.rs), [canonical.rs](../../crates/behavior-core/tests/canonical.rs), [hash_properties.rs](../../crates/behavior-core/tests/hash_properties.rs), [serialize.rs](../../crates/behavior-core/tests/serialize.rs), [source_location_portability.rs](../../crates/behavior-core/tests/source_location_portability.rs), [history_identity_reuse.rs](../../crates/behavior-store/tests/history_identity_reuse.rs) |
+| reuse | P3 — open | [resulting_state_metamorphic.rs](../../crates/behavior-core/tests/resulting_state_metamorphic.rs), [resulting_state_commit_faults.rs](../../crates/behavior-store/tests/resulting_state_commit_faults.rs), [history_identity_reuse.rs](../../crates/behavior-store/tests/history_identity_reuse.rs) |
 | session-and-publication | P4, P5, P6, P8 — open | [session_protocol.rs](../../crates/behavior-store/tests/session_protocol.rs), [journal_backend.rs](../../crates/behavior-store/tests/journal_backend.rs), [creation_contract.rs](../../crates/behavior-store/tests/creation_contract.rs), [creation_recovery.rs](../../crates/behavior-store/tests/creation_recovery.rs), [session.rs](../../consumer/tests/session.rs) |
-| history-replay | P7 — open | [history_integrity.rs](../../crates/behavior-store/tests/history_integrity.rs), [replay_evidence_authority.rs](../../crates/behavior-core/tests/replay_evidence_authority.rs) |
+| history-replay | P7 — open | [history_integrity.rs](../../crates/behavior-store/tests/history_integrity.rs), [replay_evidence_authority.rs](../../crates/behavior-core/tests/replay_evidence_authority.rs), [history_identity_reuse.rs](../../crates/behavior-store/tests/history_identity_reuse.rs) |
 | governance-and-program-evidence | P1, P2, P4, P7 — open | [trusted_governance.rs](../../crates/behavior-store/tests/trusted_governance.rs), [strict_bundle_evidence.rs](../../crates/behavior-store/tests/strict_bundle_evidence.rs) |
 | public-and-support-interfaces | P1, P8 — open | [builder.rs](../../crates/behavior-core/tests/builder.rs), [pretty_roundtrip.rs](../../crates/behavior-core/tests/pretty_roundtrip.rs), [conformance.rs](../../crates/behavior-store/tests/conformance.rs) |
 

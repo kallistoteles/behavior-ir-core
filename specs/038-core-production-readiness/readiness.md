@@ -13,12 +13,12 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Canonical current-source pass; release open | Canonical012 passed all13 stages,1929 Rust test pass occurrences and script suites, including schema-changing action recovery. Native correspondence, independent release reproduction and final acceptance remain required. |
-| FR-012 complete performance | Open — measured miss | Current release Session/Journal diagnostic:512 exact measured transitions;256-object p95 974.942/1022.569ms. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
+| FR-011 release validation | Canonical current-source pass; release open | Canonical017 passed all13 stages,1937 Rust test pass occurrences and script suites, including exact-record hash reuse and fresh-read integrity/error-order controls. Native correspondence, independent release reproduction and final acceptance remain required. |
+| FR-012 complete performance | Open — measured miss | Corrected release Session/Journal diagnostic:512 exact measured transitions;256-object p95 425.708/460.446ms, with full native QA pass. The whole-Head cache was rejected on three actual-read regressions. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
 
-Current engineering evidence: [checkpoint-020.md](checkpoint-020.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
+Current engineering evidence: [checkpoint-021.md](checkpoint-021.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
 
 Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
@@ -61,3 +61,5 @@ Exact arity and unary typing branches: [checkpoint-018.md](checkpoint-018.md), [
 Complete candidate unary pre-dispatch: [checkpoint-019.md](checkpoint-019.md), [five-root source/control/archive evidence](evidence/typing-dispatch-001.json). Not, IsNone, IsSome and Some now have full public candidate typing laws, including Some Exact LossyConversion. Two complete checks pass over5785 declarations; actual Rust bypass rejects. Forty expected original/candidate cases pass. Other operators, private/native correspondence and all broader production requirements remain open. Runtime/canonical012 are unchanged.
 
 Durable endpoint baseline: [checkpoint-020.md](checkpoint-020.md), [512-operation/source/profile/receipt results](evidence/endpoint-baseline-001.json). Actual restart succeeds in all four cells; population scaling and prefix establishment remain expensive. Full original-eight/Safety/mathematical release acceptance is not claimed.
+
+Exact-input history hash reuse: [checkpoint-021.md](checkpoint-021.md), [complete source-bound results](evidence/history-hash-reuse-001.json), [current1937-pass native quality](evidence/current-native-quality-003.json). Actual header reads and error order remain; only successful pure hashes over fully equal freshly acquired records are reused. Whole production acceptance remains open.

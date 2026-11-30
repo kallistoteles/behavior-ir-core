@@ -1,0 +1,16 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+    Finished `test` profile [optimized] target(s) in 8.16s
+     Running tests/history_identity_reuse.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/history_identity_reuse-30c6088f97d5ec2e)
+
+thread 'a_changed_actual_record_never_hits_a_header_only_cache' (3899253) panicked at crates/behavior-store/tests/history_identity_reuse.rs:251:9:
+changed complete record was hidden by cached identity
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'a_float_cannot_reuse_the_hash_of_an_integer_record' (3899254) panicked at crates/behavior-store/tests/history_identity_reuse.rs:267:5:
+assertion failed: s.current_history().is_err()
+
+thread 'repeated_current_identity_keeps_actual_header_reads_and_reuses_pure_hashes' (3899259) panicked at crates/behavior-store/tests/history_identity_reuse.rs:160:5:
+assertion `left == right` failed: warm identity omitted required current/parent record reads
+  left: 0
+ right: 64
+error: test failed, to rerun pass `-p behavior-store --test history_identity_reuse`

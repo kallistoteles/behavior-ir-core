@@ -1,0 +1,16 @@
+
+running 6 tests
+test equal_state_after_roundtrip_never_reuses_an_earlier_history ... ok
+test independent_writer_changes_the_exact_cached_history ... ok
+test mutable_backend_access_requires_a_fresh_record_check_and_propagates_failure ... ok
+test reopening_does_not_import_another_handles_cached_identity ... ok
+test repeated_current_identity_reads_the_head_without_reloading_immutable_records ... FAILED
+test same_position_and_state_with_a_different_head_record_is_rejected ... ok
+
+failures:
+
+failures:
+    repeated_current_identity_reads_the_head_without_reloading_immutable_records
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
