@@ -140,3 +140,7 @@ TI01/TI02 pass independent expected-type/axiom audit and fresh kernel replay ove
 ## Complete data-level type correspondence (T007/T012 remain open)
 
 Thirteen universal roots connect all10 extracted type forms to the independent model with bidirectional uniqueness, equality reflection, exact check_type/coercion, injective conversion decoding, complete32-byte digests and named permission-bit meanings. Existence and its exact four-bit metadata domain are proved; upper bits are never truncated. Final ordinary/benign checks revalidate5556 declarations; actual changed Rust ORDER rejects after complete translation/elaboration. Full native heap/library/compiler/cfg and remaining admission/operator/execution semantics stay open, so no broader checkbox changes. See checkpoint-016.md.
+
+## Exact typing support (T007/T012 remain open)
+
+Seven further laws cover complete clone values, primitive construction, numeric classification/conversion, scaling and ordered promotion. All20 roots recheck5642 declarations; actual compiled/extracted wrong Int classification rejects and benign source rechecks. Complete operator dispatch/admission/execution and native heap/library/compiler/cfg remain open. A prospectively declared64MiB evidence-only profile preserves complete proof artifacts; six actual-file controls pass and original limits/statuses remain for prior runs. See checkpoint-017.md.

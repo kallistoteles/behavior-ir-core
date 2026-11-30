@@ -269,7 +269,7 @@ def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingCandidateName")
     case = sys.argv[2] if len(sys.argv)>2 else "baseline"
-    if case not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale","wrong-order-mask"]: raise ValueError("TypingCandidateControl")
+    if case not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale","wrong-order-mask","wrong-integer-classifier"]: raise ValueError("TypingCandidateControl")
     project = guarded(P / name)
     project.mkdir(exist_ok=False)
     config = json.loads(read(F / "inputs/typing-extraction.json"))
@@ -291,6 +291,8 @@ def main():
                 selected = once(selected,
                     "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),",
                     "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),")
+            if case == "wrong-integer-classifier":
+                selected = once(selected, "matches!(self, Type::Int | Type::Decimal)", "matches!(self, Type::Decimal)")
             if case == "wrong-order-mask":
                 selected = once(selected, "pub const ORDER: u8 = 1;", "pub const ORDER: u8 = 2;")
             if case == "ignore-nominal-scale": selected = ignore_nominal_scale(selected)

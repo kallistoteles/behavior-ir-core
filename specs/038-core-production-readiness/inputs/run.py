@@ -8,6 +8,27 @@ from runner import GateRunner37,read,guarded,guard_owned_path
 from source_manifest import collect,retain,verify
 F=R/'specs/038-core-production-readiness'; P=Path('/var/tmp/behavior-ir-core036-v2/w039')
 SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
+EVIDENCE64_SHA='63c5b1772b5220d482ac827a049aad13d8a01242ca0a004c4e6f0dff5f4be02d'
+def select_profile(root, mode):
+ base_path=guarded(root/'inputs/profile-qa-opt1.json');base_bytes=read(base_path)
+ if hashlib.sha256(base_bytes).hexdigest()!=SHA:raise ValueError('EvidenceProfileIdentity')
+ if mode=='standard':return base_path,SHA
+ if mode!='evidence64':raise ValueError('UnknownEvidenceProfile')
+ path=guarded(root/'inputs/profile-evidence64.json');raw=read(path)
+ if hashlib.sha256(raw).hexdigest()!=EVIDENCE64_SHA:raise ValueError('EvidenceProfileIdentity')
+ base=json.loads(base_bytes);next_profile=json.loads(raw)
+ restored=json.loads(raw);restored['limits']['evidence_bytes']=base['limits']['evidence_bytes']
+ for key in ('record_id','reason'):restored[key]=base[key]
+ if restored!=base or next_profile['limits']['evidence_bytes']!=67108864:raise ValueError('EvidenceProfileIdentity')
+ amendment=json.loads(read(guarded(root/'inputs/resource-amendment-001.json')))
+ allocation=read(guarded(root/'inputs/allocation-phase4.json'))
+ if (amendment.get('format')!='core038.resource-amendment.v1'
+     or amendment.get('base_profile')!={'path':'inputs/profile-qa-opt1.json','sha256':SHA}
+     or amendment.get('next_profile')!={'path':'inputs/profile-evidence64.json','sha256':EVIDENCE64_SHA}
+     or amendment.get('allocation')!={'path':'inputs/allocation-phase4.json','sha256':hashlib.sha256(allocation).hexdigest()}
+     or amendment.get('only_resource_change')!={'field':'limits.evidence_bytes','before':33554432,'after':67108864}):
+  raise ValueError('EvidenceAmendmentIdentity')
+ return path,EVIDENCE64_SHA
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
@@ -30,7 +51,11 @@ def main():
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
   if sys.argv[1] not in ('--phase2','--phase3','--phase4'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
+ evidence_mode='standard'
+ if len(sys.argv)>1 and sys.argv[1]=='--evidence64':
+  sys.argv.pop(1);evidence_mode='evidence64'
  if len(sys.argv)<3:raise ValueError('RunArguments')
+ profile_path,profile_sha=select_profile(F,evidence_mode)
  allocation=select_allocation(F,phase)
  allocation_bytes=read(allocation)
  allocation_ref={'path':str(allocation.relative_to(R)),'bytes':len(allocation_bytes),'sha256':hashlib.sha256(allocation_bytes).hexdigest(),'phase':phase}
@@ -49,7 +74,7 @@ def main():
  schema='/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin'
  base=env['PATH'].split(':')[2:]
  env.update(PATH=':'.join([schema,str(Path(native['rustc']['path']).parent),str(Path(native['cargo']['path']).parent),'/nix/store/r18v8s4xdj0qz2xxrm9fxij5xfi9galp-coreutils-full-9.11/bin']+base+os.environ.get('PATH','').split(':')),RUSTC=native['rustc']['path'],CARGO_HOME=str(P/'cargo-home'),CARGO_TARGET_DIR=str(P/'target'),TMPDIR=str(P/'tmp'),PYTHONDONTWRITEBYTECODE='1',RUST_TEST_THREADS='1',BEHAVIOR_BIN=str(P/'target/debug/behavior'),BEHAVIOR_COMMAND_DEMO_BIN=str(P/'target/consumer/debug/examples/durable_commands'),LC_ALL='C.UTF-8',CARGO_PROFILE_DEV_OPT_LEVEL='1',CARGO_PROFILE_TEST_OPT_LEVEL='1',CARGO_PROFILE_DEV_OVERFLOW_CHECKS='true',CARGO_PROFILE_TEST_OVERFLOW_CHECKS='true',CARGO_PROFILE_DEV_DEBUG_ASSERTIONS='true',CARGO_PROFILE_TEST_DEBUG_ASSERTIONS='true')
- runner=GateRunner37(profile_path=F/'inputs/profile-qa-opt1.json',expected_sha=SHA,allocation_path=allocation)
+ runner=GateRunner37(profile_path=profile_path,expected_sha=profile_sha,allocation_path=allocation)
  runner.control_paths=(F,R/'docs/production.md',R/'scripts/check-boundary.sh',R/'scripts/tests/test_check_boundary.sh',R/'crates/behavior-cli/src/lib.rs',R/'crates/behavior-cli/tests/cli_delivery.rs')
  if any('inputs/model_gate.py' in str(arg) for arg in sys.argv[2:]):
   proof_tools=json.loads(read(F/'inputs/semantic-model-tools.json'))
@@ -68,7 +93,7 @@ def main():
  refs=collect(R,sorted(set(paths)))
  manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':SHA,'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}

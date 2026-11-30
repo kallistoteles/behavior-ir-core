@@ -89,3 +89,7 @@ Phase2 prioritizes actual typing-owner extraction and its relation to independen
 # Explicit third bounded continuation
 
 After complete private typing-owner translation/elaboration and two option-shape laws passing exact-type/axiom audit and fresh kernel replay over2674 declarations, continue with actual-source negative controls and general typing refinement. inputs/allocation-phase3.json adds7200 seconds prospectively to the phase2 cumulative engineering cap, for43200 seconds from the same original goal/clock. Its predecessor binds the exact phase2 bytes and the selector validates the complete chain. Original boot/clock/repair and all memory/cache/evidence/tmp/process limits remain. This does not narrow the production objective, establish P1–P8 or authorize deployment. It is a bounded investment, not a completion-time promise.
+
+## Prospective retained-evidence amendment001
+
+Complete source/replay evidence now uses the explicitly selected profile-evidence64.json, bound by resource-amendment-001.json and six actual-file controls. Its only resource change is retained evidence32→64MiB; all compute/memory/cache/temporary/free-space/time limits and the original cumulative clock remain. Earlier profiles and failed outcomes retain their recorded meaning. Keeping standard complete archives under this bounded retention budget is simpler than introducing a custom cross-generation proof codec. This is investigation storage, not a product trust/finality or latency change.

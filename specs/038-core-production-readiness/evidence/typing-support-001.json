@@ -1,0 +1,611 @@
+{
+  "format": "core038.typing-support-evidence.v1",
+  "status": "seven_extracted_typing_support_laws_checked_with_previous_thirteen",
+  "whole_product_complete": false,
+  "production_runtime_changed": false,
+  "native_heap_library_compiler_cfg_correspondence": "unestablished",
+  "complete_operator_dispatch_and_execution": "open",
+  "roots": [
+    {
+      "id": "TR01",
+      "declaration": "Core038.TypingRepresentation.native_unique",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {m : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a m \u2192 Core038.TypingRepresentation.Represents b m \u2192 a = b"
+    },
+    {
+      "id": "TR02",
+      "declaration": "Core038.TypingRepresentation.model_unique",
+      "expected_type": "\u2200 {n : behavior_core.semantic.types.Type} {a b : Core038.Values.Ty}, Core038.TypingRepresentation.Represents n a \u2192 Core038.TypingRepresentation.Represents n b \u2192 a = b"
+    },
+    {
+      "id": "TR03",
+      "declaration": "Core038.TypingRepresentation.equality_reflected",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 (a = b \u2194 ma = mb)"
+    },
+    {
+      "id": "TR04",
+      "declaration": "Core038.TypingRepresentation.extracted_equality_exact",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 behavior_core.semantic.types.Type.Insts.CoreCmpPartialEqType.eq a b = Aeneas.Std.Result.ok (decide (ma = mb))"
+    },
+    {
+      "id": "TR05",
+      "declaration": "Core038.TypingRepresentation.extracted_check_type_exact",
+      "expected_type": "\u2200 {n : behavior_core.semantic.types.Type} {m : Core038.Values.Ty}, Core038.TypingRepresentation.Represents n m \u2192 behavior_core.semantic.types.check_type n = Aeneas.Std.Result.ok (if Core038.Values.wellFormed m then Aeneas.Std.core.result.Result.Ok () else Aeneas.Std.core.result.Result.Err behavior_core.semantic.types.TypeCode.NestedOption)"
+    },
+    {
+      "id": "TR06",
+      "declaration": "Core038.TypingRepresentation.permissionMask_injective",
+      "expected_type": "Function.Injective Core038.TypingRepresentation.permissionMask"
+    },
+    {
+      "id": "TR07",
+      "declaration": "Core038.TypingRepresentation.representation_exists",
+      "expected_type": "\u2200 (native : behavior_core.semantic.types.Type), Core038.TypingRepresentation.MetadataRepresentable native \u2192 \u2203 model, Core038.TypingRepresentation.Represents native model"
+    },
+    {
+      "id": "TR08",
+      "declaration": "Core038.TypingRepresentation.representation_domain_exact",
+      "expected_type": "\u2200 (native : behavior_core.semantic.types.Type), Core038.TypingRepresentation.MetadataRepresentable native \u2194 \u2203 model, Core038.TypingRepresentation.Represents native model"
+    },
+    {
+      "id": "TR09",
+      "declaration": "Core038.TypingRepresentation.represented_nominal_digest_valid",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.NominalInfo} {model : Core038.Values.NominalDecl}, Core038.TypingRepresentation.NominalRep native model \u2192 Core038.Values.DigestValid model.digest"
+    },
+    {
+      "id": "TR10",
+      "declaration": "Core038.TypingRepresentation.represented_enum_digest_valid",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.EnumInfo} {model : Core038.Values.EnumDecl}, Core038.TypingRepresentation.EnumRep native model \u2192 Core038.Values.DigestValid model.digest"
+    },
+    {
+      "id": "TR11",
+      "declaration": "Core038.TypingRepresentation.extracted_coerce_exact",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 Core038.TypingRepresentation.observeCoercion a b = Aeneas.Std.Result.ok (Core038.TypingRules.coerce ma mb)"
+    },
+    {
+      "id": "TR12",
+      "declaration": "Core038.TypingRepresentation.extracted_permission_flags",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.NominalInfo} {model : Core038.Values.NominalDecl}, Core038.TypingRepresentation.NominalRep native model \u2192 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.ORDER = Aeneas.Std.Result.ok model.operations.order \u2227 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.ADD = Aeneas.Std.Result.ok model.operations.add \u2227 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.SCALE = Aeneas.Std.Result.ok model.operations.scale \u2227 behavior_core.semantic.types.NominalInfo.has native behavior_core.semantic.types.ops.RATIO = Aeneas.Std.Result.ok model.operations.ratio"
+    },
+    {
+      "id": "TR13",
+      "declaration": "Core038.TypingRepresentation.decodeConversion_injective",
+      "expected_type": "Function.Injective Core038.TypingRepresentation.decodeConversion"
+    },
+    {
+      "id": "TS01",
+      "declaration": "Core038.TypingSupport.unit_clone_exact",
+      "expected_type": "\u2200 (value : behavior_core.semantic.types.QuantityUnit), behavior_core.semantic.types.Unit.Insts.CoreCloneClone.clone value = Aeneas.Std.Result.ok value"
+    },
+    {
+      "id": "TS02",
+      "declaration": "Core038.TypingSupport.type_clone_exact",
+      "expected_type": "\u2200 (value : behavior_core.semantic.types.Type), behavior_core.semantic.types.Type.Insts.CoreCloneClone.clone value = Aeneas.Std.Result.ok value"
+    },
+    {
+      "id": "TS03",
+      "declaration": "Core038.TypingSupport.primitive_type_exact",
+      "expected_type": "\u2200 (value : behavior_core.semantic.types.Prim), \u2203 native, behavior_core.semantic.types.Prim.to_type value = Aeneas.Std.Result.ok native \u2227 Core038.TypingRepresentation.Represents native (Core038.TypingOperators.primitiveType (Core038.TypingRepresentation.primitive value))"
+    },
+    {
+      "id": "TS04",
+      "declaration": "Core038.TypingSupport.numeric_exact",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.Type} {model : Core038.Values.Ty}, Core038.TypingRepresentation.Represents native model \u2192 behavior_core.semantic.types.Type.is_numeric native = Aeneas.Std.Result.ok (Core038.TypingOperators.numeric model)"
+    },
+    {
+      "id": "TS05",
+      "declaration": "Core038.TypingSupport.numeric_conversion_exact",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.Type} {model : Core038.Values.Ty}, Core038.TypingRepresentation.Represents native model \u2192 Core038.TypingSupport.observeConversion (behavior_core.semantic.types.numeric_conv native) = Aeneas.Std.Result.ok (Core038.TypingOperators.numericConversion model)"
+    },
+    {
+      "id": "TS06",
+      "declaration": "Core038.TypingSupport.scale_conversion_exact",
+      "expected_type": "\u2200 {native : behavior_core.semantic.types.NominalInfo} {model : Core038.Values.NominalDecl} {scalar : behavior_core.semantic.types.Type} {modelScalar : Core038.Values.Ty}, Core038.TypingRepresentation.NominalRep native model \u2192 Core038.TypingRepresentation.Represents scalar modelScalar \u2192 Core038.TypingSupport.observeConversion (behavior_core.semantic.types.scale_conv native scalar) = Aeneas.Std.Result.ok (Core038.TypingOperators.scaleConversion model modelScalar)"
+    },
+    {
+      "id": "TS07",
+      "declaration": "Core038.TypingSupport.promotion_exact",
+      "expected_type": "\u2200 {a b : behavior_core.semantic.types.Type} {ma mb : Core038.Values.Ty}, Core038.TypingRepresentation.Represents a ma \u2192 Core038.TypingRepresentation.Represents b mb \u2192 Core038.TypingSupport.observeConversions (behavior_core.semantic.types.promote a b) = Aeneas.Std.Result.ok (Core038.TypingOperators.promotion ma mb)"
+    }
+  ],
+  "positive_checks": [
+    {
+      "work": "support002",
+      "run": "typing-support-proof002",
+      "private_result_path": "typing-proofs/support002/check/result.json",
+      "result_sha256": "405867131c15ef72acdeb7a7365b5b2bf98e7ae56fc0a449af04242269510cdd",
+      "export_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+      "roots": 20,
+      "selected_transitive_declarations": 5642,
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    },
+    {
+      "work": "supportbenign006",
+      "run": "typing-support-benign006",
+      "private_result_path": "typing-proofs/supportbenign006/check/result.json",
+      "result_sha256": "639a6b237e8623971c1bea364fd256fd8fbf6ac586762b15bbd2af5ade690c9d",
+      "export_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+      "roots": 20,
+      "selected_transitive_declarations": 5642,
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    },
+    {
+      "work": "supportbaseline007",
+      "run": "typing-support-baseline007",
+      "private_result_path": "typing-proofs/supportbaseline007/check/result.json",
+      "result_sha256": "66b368f805f4d626e46dfb4c2faa432f7b085f91d13cc4bda131fa0e1034b68f",
+      "export_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+      "roots": 20,
+      "selected_transitive_declarations": 5642,
+      "foundations": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "all_imported_constants_rechecked": false,
+      "invalid_literal_proof_exit_code": 1
+    }
+  ],
+  "negative_controls": [
+    {
+      "work": "supportnative003",
+      "run": "typing-support-native003",
+      "private_result_path": "typing-proofs/supportnative003/control-result.json",
+      "sha256": "cb578042f3eee8dccaafeae6d02b5cf921c0058b9ff3864526ac78bd30c74118",
+      "result": {
+        "case": "support-wrong-native",
+        "reason": "Actually compiled/extracted wrong Rust Int numeric classifier rejected at the exact numeric theorem",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "work": "supportweak004",
+      "run": "typing-support-weak004",
+      "private_result_path": "typing-proofs/supportweak004/control-result.json",
+      "sha256": "b225710c28df1a678bdb60cdb4450cf01d2a9648f65a04e14a09289611200f76",
+      "result": {
+        "case": "support-weak",
+        "reason": "Wrong expected theorem type",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "work": "supportaxiom005",
+      "run": "typing-support-axiom005",
+      "private_result_path": "typing-proofs/supportaxiom005/control-result.json",
+      "sha256": "0c07d814b4be082f72734cbcdb83d591fa977bdac0a4b51cd7c37c484d6d36a8",
+      "result": {
+        "case": "support-axiom",
+        "reason": "Unexpected transitive axiom",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    }
+  ],
+  "closed_runs": [
+    {
+      "run": "evidence-profile-green001",
+      "receipt": {
+        "path": "evidence/evidence-profile-green001/receipt.json",
+        "bytes": 6507,
+        "sha256": "be6434450712f244c768cccd00e30fffa4b220515e5fc96968f528c28f213b82"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "evidence-profile-red001",
+      "receipt": {
+        "path": "evidence/evidence-profile-red001/receipt.json",
+        "bytes": 6505,
+        "sha256": "1edd131ebd94adcf23cd047ad328e576ebd19430f1f1f2e8bf592c9abee5caa1"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-candidate-control-extract016",
+      "receipt": {
+        "path": "evidence/typing-candidate-control-extract016/receipt.json",
+        "bytes": 108110,
+        "sha256": "dc24836e18f7533a8391334f375496aed5eb5d9fd9ce0a6d087e15988301ce2e"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-candidate-control-prepare016",
+      "receipt": {
+        "path": "evidence/typing-candidate-control-prepare016/receipt.json",
+        "bytes": 6587,
+        "sha256": "c26d8522fc64079de6014e7f74d47605c2460cba184fa43cedabdb30f5e1be87"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-model-control015",
+      "receipt": {
+        "path": "evidence/typing-model-control015/receipt.json",
+        "bytes": 26585,
+        "sha256": "f20f215dd9ed311f148e1b34ac4964498fffcf8bf89a287bd0ab4785c0767e9e"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-native-numeric-control001",
+      "receipt": {
+        "path": "evidence/typing-native-numeric-control001/receipt.json",
+        "bytes": 9368,
+        "sha256": "2fb6b197908ac13bc18bb847bd90770ec8dcd10bf6d87c635fb023e61e420c94"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-axiom005",
+      "receipt": {
+        "path": "evidence/typing-support-axiom005/receipt.json",
+        "bytes": 40703,
+        "sha256": "ee31fa0055ba45e609021eff5d28e08515c3cfd8c53ecdc5b3eb62ace4bd2d91"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-baseline007",
+      "receipt": {
+        "path": "evidence/typing-support-baseline007/receipt.json",
+        "bytes": 53855,
+        "sha256": "c8fe394df412acd478ee8798ab81a09dd44628c2c29f48a5c724050eadaea5c6"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-benign006",
+      "receipt": {
+        "path": "evidence/typing-support-benign006/receipt.json",
+        "bytes": 53466,
+        "sha256": "f619d88a280f253d93a265cf7aae2cdb3ee6b2469a48469e8178b6d803aac0bc"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-native003",
+      "receipt": {
+        "path": "evidence/typing-support-native003/receipt.json",
+        "bytes": 39220,
+        "sha256": "1537f22b60ac4b2299612096503668f8d9be44494b49143fc8ee025f59fed47b"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-proof001",
+      "receipt": {
+        "path": "evidence/typing-support-proof001/receipt.json",
+        "bytes": 39452,
+        "sha256": "100c8ea04ae3ec9c794afe27e79b37d0b3162c31da05fb890e9bac04057fd92e"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-proof002",
+      "receipt": {
+        "path": "evidence/typing-support-proof002/receipt.json",
+        "bytes": 56987,
+        "sha256": "a05374ee13bf497f414b3eada4ff81879c88b3e689e93c2ba71efb7885cb9dae"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-publish001",
+      "receipt": {
+        "path": "evidence/typing-support-publish001/receipt.json",
+        "bytes": 7513,
+        "sha256": "9949ab0020e3cfd41f6dd4b1afeb634e7adeac63e39dd17369b07c47ba6d386e"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-retain001",
+      "receipt": {
+        "path": "evidence/typing-support-retain001/receipt.json",
+        "bytes": 19926,
+        "sha256": "f44d1922e772ce1808e4808ea7495250de5f2a1034e4df1b1165702a9937b727"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-weak004",
+      "receipt": {
+        "path": "evidence/typing-support-weak004/receipt.json",
+        "bytes": 42908,
+        "sha256": "4cdc440c9e3d10693eba362a2c3ff8973220570ca8e183e9e9001b291d08c95e"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "tree_empty": true,
+      "group_empty": true,
+      "native_source_unchanged": true
+    }
+  ],
+  "sources": [
+    {
+      "path": "model/Core038/TypingOperators.lean",
+      "bytes": 933,
+      "sha256": "174f2ca97bd3c6b1f6aa3ebc3ef2d3258988990c09185fcd1f91bb4be6fd2804"
+    },
+    {
+      "path": "model/TypingPrimitives/Support.lean",
+      "bytes": 4393,
+      "sha256": "9403adca411bf091d6bc7490c3a90769ef796e9db68bcf8ea3b836d6ea25c505"
+    },
+    {
+      "path": "inputs/typing-support-roots.json",
+      "bytes": 7490,
+      "sha256": "07f4c061273048189df8462a3bc31e7dbf97e0ac701a7529eac9536c89d6ea50"
+    },
+    {
+      "path": "inputs/typing_proof.py",
+      "bytes": 24473,
+      "sha256": "b179992ee03e9e3132c9c411dc964ea202d9d8798226f33cb14efb73e9ec8dbe"
+    },
+    {
+      "path": "inputs/typing_candidate.py",
+      "bytes": 14400,
+      "sha256": "4be5ea0df5bef283e6b2f7e79ab8c26b66ae10a3e08ef2fd89fbda7248144dd0"
+    },
+    {
+      "path": "inputs/typing_support_retain.py",
+      "bytes": 7439,
+      "sha256": "195fed675f80fca9bfc6efb0389ead95757a46cdee1a3884eb27847a9d21253a"
+    },
+    {
+      "path": "inputs/typing_numeric_control.rs",
+      "bytes": 610,
+      "sha256": "1b08445c95d560e01b77523980545ec20912a6b4db8d107e0a42db46319c2996"
+    },
+    {
+      "path": "inputs/typing-proof-native-control015.json",
+      "bytes": 166,
+      "sha256": "6375c5c96d51b7d0d763993330d2ecb46ffa9d70fe2163faf45f2deb57e22486"
+    },
+    {
+      "path": "inputs/typing-generated015.json",
+      "bytes": 1239,
+      "sha256": "d7f505d6b07b63208d1d51df5f92c4b22237a5f4e62d3453eeb6b36465b6a9b7"
+    },
+    {
+      "path": "inputs/profile-evidence64.json",
+      "bytes": 2787,
+      "sha256": "63c5b1772b5220d482ac827a049aad13d8a01242ca0a004c4e6f0dff5f4be02d"
+    },
+    {
+      "path": "inputs/resource-amendment-001.json",
+      "bytes": 905,
+      "sha256": "15e0ddbfdeb124f1c571973f053e3f2fc6e6b1280dd3a1fa909d34dd6398a126"
+    },
+    {
+      "path": "inputs/run.py",
+      "bytes": 9456,
+      "sha256": "79ced646319bc2d4146a7faaea66ace2856e1730c00371e9d1600f4020719f03"
+    },
+    {
+      "path": "inputs/typing_chain_test.py",
+      "bytes": 3363,
+      "sha256": "72f541233d00ce95fb161172a6e987af354cef001c842466784b3e2091aa5f9c"
+    },
+    {
+      "path": "inputs/test_evidence_profile.py",
+      "bytes": 3823,
+      "sha256": "6d738fc62fa243a0593cc624e49f41269c5d93312ef2664ca0b87cdd9b9dee13"
+    }
+  ],
+  "archive": {
+    "manifest": {
+      "path": "evidence/typing-support-001/manifest.json",
+      "bytes": 240121,
+      "sha256": "9eb557df22fd2fcc6ff24c00b3cf564bb40e4e3fbe270d83b612a966a07b8951"
+    },
+    "payload": {
+      "path": "evidence/typing-support-001/inputs.tar.xz",
+      "bytes": 3061740,
+      "sha256": "5d216506d81642a27722953a73684979da374604160b4d4adc2ea1bde8b1d850"
+    },
+    "actual_packer": {
+      "path": "evidence/typing-support-001/controller.py",
+      "bytes": 7439,
+      "sha256": "195fed675f80fca9bfc6efb0389ead95757a46cdee1a3884eb27847a9d21253a"
+    },
+    "files": 407,
+    "unique_members": 157,
+    "complete_replay_references": [
+      {
+        "private_path": "typing-proofs/support002/check/export-roots/stdout.txt",
+        "private_bytes": 26876846,
+        "private_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+        "decoded_bytes": 26876846,
+        "decoded_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+        "environment_scoped": false,
+        "archive_member": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/support002/check/wrong-root-proof.jsonl",
+        "private_bytes": 26876846,
+        "private_sha256": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542",
+        "decoded_bytes": 26876846,
+        "decoded_sha256": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542",
+        "environment_scoped": false,
+        "archive_member": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/supportbaseline007/check/export-roots/stdout.txt",
+        "private_bytes": 26876846,
+        "private_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+        "decoded_bytes": 26876846,
+        "decoded_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+        "environment_scoped": false,
+        "archive_member": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/supportbaseline007/check/wrong-root-proof.jsonl",
+        "private_bytes": 26876846,
+        "private_sha256": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542",
+        "decoded_bytes": 26876846,
+        "decoded_sha256": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542",
+        "environment_scoped": false,
+        "archive_member": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/supportbenign006/check/export-roots/stdout.txt",
+        "private_bytes": 26876846,
+        "private_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+        "decoded_bytes": 26876846,
+        "decoded_sha256": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661",
+        "environment_scoped": false,
+        "archive_member": "c73d9935a5b1cf9bedaf7cfe966951ce04f31073f128169cd0fc0e5839efa661.payload",
+        "complete_replay": true
+      },
+      {
+        "private_path": "typing-proofs/supportbenign006/check/wrong-root-proof.jsonl",
+        "private_bytes": 26876846,
+        "private_sha256": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542",
+        "decoded_bytes": 26876846,
+        "decoded_sha256": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542",
+        "environment_scoped": false,
+        "archive_member": "5f19bfd585c868b2be203f618aa81f13cb84edce4ef97a1191943165ef57c542.payload",
+        "complete_replay": true
+      }
+    ]
+  },
+  "scope": "Seven new universal laws: exact unit/type clone value, primitive type construction, numeric classification, numeric conversion, nominal scale conversion and ordered two-operand promotion. Previous13 complete type-representation laws are rechecked in the same subject. Independent operator-support definitions import no extracted code. Cloning covers all raw type constructors without the four-bit representation premise; actual native allocator/heap effects remain unadmitted. Full operator dispatch, admission, execution, queries, observations, P1-P8 and release/performance remain open.",
+  "attempt_classification": {
+    "typing-support-proof001": "Genuine preimplementation proof obligations left explicit: undecided conversion predicates and vector/lift normalization. No production defect or accepted proof.",
+    "evidence-profile-red001": "Genuine preimplementation missing explicit profile selector.",
+    "native_control": "Compiled original Int is_numeric=true versus private mutant=false; full68-body translation and five-module elaboration succeed, then numeric_exact cannot be proved."
+  },
+  "resources": {
+    "amendment": {
+      "path": "inputs/resource-amendment-001.json",
+      "bytes": 905,
+      "sha256": "15e0ddbfdeb124f1c571973f053e3f2fc6e6b1280dd3a1fa909d34dd6398a126"
+    },
+    "profile": {
+      "path": "inputs/profile-evidence64.json",
+      "bytes": 2787,
+      "sha256": "63c5b1772b5220d482ac827a049aad13d8a01242ca0a004c4e6f0dff5f4be02d"
+    },
+    "retained_evidence_cap_bytes": 67108864,
+    "earlier_profile_and_failed_run_statuses_preserved": true,
+    "other_limits_and_original_cumulative_clock_unchanged": true,
+    "controller_tests": "evidence-profile-green002:6 actual-file tests including an altered limit with recomputed amendment hash; previous red/green attempts preserved.",
+    "note": "The support packer explicitly reserves space under this64MiB profile. Earlier packers retain their original32MiB guard."
+  },
+  "quality": {
+    "native_quality": "evidence/current-native-quality-002.json",
+    "canonical_pass_occurrences": 1929,
+    "source_after_checked_for_all_runs": true,
+    "warnings_as_errors": true,
+    "unused_simp_lint_disabled": true
+  },
+  "cleanup_manifests": [
+    "evidence/cleanup-recorder-dedup020-manifest.json",
+    "evidence/cleanup-kernel-dedup021-manifest.json"
+  ],
+  "goal_status": "active; full production objective unchanged",
+  "final_checks": [
+    {
+      "run": "evidence-profile-green002",
+      "receipt_sha256": "8a7e616121734e856d9ead0e449b121ab5513b32e806cd498467f0ecd47fd4f0",
+      "passed": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-chain-green006",
+      "receipt_sha256": "d01cb010f2f9f18fc830a0c9d1c15b3821d83e66e7c0a841b69b1e4a5c8617ec",
+      "passed": true,
+      "native_source_unchanged": true
+    },
+    {
+      "run": "typing-support-inventory015",
+      "receipt_sha256": "2f0f144f12d436d37689fe4e0913c10a5a3dd1a99fec23455153d45b04650719",
+      "passed": true,
+      "native_source_unchanged": true
+    }
+  ],
+  "source_chain_controls": {
+    "run": "typing-chain-green006",
+    "count": 13,
+    "actual_stdout": "{\"format\": \"core038.typing-chain-controls.v1\", \"passed\": [\"baseline-actual-chain\", \"wrong-conversion-actual-chain\", \"benign-comment-actual-chain\", \"ignore-nominal-scale-actual-chain\", \"wrong-order-mask-actual-chain\", \"wrong-integer-classifier-actual-chain\", \"wrong-candidate-rejected\", \"wrong-producer-rejected\", \"wrong-generated-body-rejected\", \"missing-generated-body-rejected\", \"omitted-source-rejected\", \"duplicate-source-rejected\", \"empty-source-closure-rejected\"], \"count\": 13}\n"
+  }
+}
