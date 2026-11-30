@@ -1,0 +1,123 @@
+{
+  "format": "core038.byte-text-metadata-view-progress.v1",
+  "new_formal_roots": 20,
+  "roots_file": "inputs/byte-equality-roots.json",
+  "positive_checks": [
+    {
+      "work": "byteeq002",
+      "run": "byte-equality-proof002",
+      "status": "proved_for_declared_subject",
+      "root_count": 20,
+      "declaration_count": 4967,
+      "export_sha256": "b1af45ee2c70cbd5288a6cee4369dee8a684694600839a46e8628ce834db42df",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "wrong_literal_proof_rejected": true
+    },
+    {
+      "work": "byteeqbenign001",
+      "run": "byte-equality-benign001",
+      "status": "proved_for_declared_subject",
+      "root_count": 20,
+      "declaration_count": 4967,
+      "export_sha256": "b1af45ee2c70cbd5288a6cee4369dee8a684694600839a46e8628ce834db42df",
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "kernel_scope": "selected_expected_root_transitive_dependencies",
+      "wrong_literal_proof_rejected": true
+    }
+  ],
+  "identical_complete_exports": true,
+  "negative_controls": [
+    {
+      "case": "byte-eq-wrong-model",
+      "reason": "Wrong equal-length/different-content slice result rejected at slice_eq_exact",
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "whole_product_complete": false
+    },
+    {
+      "case": "byte-eq-wrong-byte",
+      "reason": "Lossy four-bit byte projection rejected at toByte_nat",
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "whole_product_complete": false
+    },
+    {
+      "case": "byte-eq-weak",
+      "reason": "Wrong expected theorem type",
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "whole_product_complete": false
+    },
+    {
+      "case": "byte-eq-axiom",
+      "reason": "Unexpected transitive axiom",
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "whole_product_complete": false
+    }
+  ],
+  "source_chain_controls": {
+    "run": "byte-equality-chain001",
+    "passed": 15
+  },
+  "source_parent": {
+    "configuration_sha256": "ba88dde7c1b11b12b9749b3d375fd47534cf8b36bac4973f28e2232145470183",
+    "index_sha256": "47155a22254e63693a64b194710b7aeefae56e0daf320e5df18aeff4d16910ca",
+    "archive": {
+      "path": "evidence/heap-equality-001/inputs.tar.xz",
+      "bytes": 2662540,
+      "sha256": "0ade5ce478dec30c30acc3b6a2d122b3d00b227b4975f8bed5b1e89d46edb016"
+    },
+    "decoded_manifest_sha256": "9ea93c34065c8304d525855a16073e0942c54bd5752e3a4ce5f3e409dd772e86",
+    "private_references": 430,
+    "archive_members": 206,
+    "native_adequacy_proved": false
+  },
+  "source_parent_controls": {
+    "configuration_sha256": "ba88dde7c1b11b12b9749b3d375fd47534cf8b36bac4973f28e2232145470183",
+    "index_sha256": "47155a22254e63693a64b194710b7aeefae56e0daf320e5df18aeff4d16910ca",
+    "archive": {
+      "path": "evidence/heap-equality-001/inputs.tar.xz",
+      "bytes": 2662540,
+      "sha256": "0ade5ce478dec30c30acc3b6a2d122b3d00b227b4975f8bed5b1e89d46edb016"
+    },
+    "decoded_manifest_sha256": "9ea93c34065c8304d525855a16073e0942c54bd5752e3a4ce5f3e409dd772e86",
+    "private_references": 430,
+    "archive_members": 206,
+    "native_adequacy_proved": false,
+    "cochanged_index_rejected": true,
+    "changed_manifest_rejected": true,
+    "changed_archive_rejected": true,
+    "unmodified_parent_accepted": true
+  },
+  "development_attempts": {
+    "byte-equality-smoke001": "elaboration_only of initial byte/text/view primitives; no fresh proof acceptance.",
+    "byte-equality-smoke002": "warnings-as-errors: two unnecessary simpa uses in hash-width laws; remains failed.",
+    "byte-equality-smoke003": "elaboration_only of complete model; later complete checks supersede its assurance.",
+    "byte-equality-proof001": "CacheGrowthLimit; no complete pipeline acceptance.",
+    "byte-equality-publish001": "Refused for insufficient artifact headroom; no archive was published by that run.",
+    "byte-equality-publish002": "complete archive/member/private-input and immutable-parent checks passed; published."
+  },
+  "archive": {
+    "path": "byte-equality-001/inputs.tar.xz",
+    "bytes": 2127100,
+    "sha256": "fc83b41f49e25b6cd0abfa386a1ab61f3ece18b38f3da8e4c1c2f64e50fb2f33",
+    "manifest_gzip_path": "byte-equality-001/manifest.json.gz",
+    "manifest_gzip_sha256": "2336fb5491a4cbd984f2acf1407f9e1be17700682c659b15e5e2c0b595ec0ab6",
+    "decoded_manifest_sha256": "b2b7f1ef6f74770ba69afad727ea84e6577e95977e6701e57b3f0664f4181b74",
+    "files": 242,
+    "unique_members": 103,
+    "complete_replay_references": 6,
+    "roundtrip_verified": true
+  },
+  "native_sources_changed": false,
+  "native_quality": "current-native-quality-004.json: canonical018 remains current",
+  "native_adequacy_proved": false,
+  "whole_product_complete": false,
+  "scope": "Pure complete byte/text/U8 and nominal/enum value-view/pointer-model composition. Current native field/span/provenance/intrinsic/UTF-8/compiler adequacy remains open. Generic list comparison has an explicit pure child-comparison law, instantiated by checked complete byte equality. No arbitrary native callback/effect/clone/allocator or whole P1-P8 acceptance follows."
+}

@@ -92,10 +92,11 @@ def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingProofName")
     case = sys.argv[2] if len(sys.argv)>2 else "baseline"
-    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native","identity","identity-wrong-native","identity-weak","identity-axiom","identity-wrong-metadata","representation","representation-wrong-native","representation-weak","representation-axiom","representation-benign","support","support-wrong-native","support-weak","support-axiom","support-benign","operands","operands-weak","operands-axiom","operands-benign","operands-wrong-native","dispatch","dispatch-benign","dispatch-weak","dispatch-axiom","dispatch-wrong-native","comparisons","comparisons-benign","comparisons-weak","comparisons-axiom","comparisons-wrong-model","comparisons-wrong-metadata","heap-eq","heap-eq-benign","heap-eq-weak","heap-eq-axiom","heap-eq-wrong-model"]:
+    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native","identity","identity-wrong-native","identity-weak","identity-axiom","identity-wrong-metadata","representation","representation-wrong-native","representation-weak","representation-axiom","representation-benign","support","support-wrong-native","support-weak","support-axiom","support-benign","operands","operands-weak","operands-axiom","operands-benign","operands-wrong-native","dispatch","dispatch-benign","dispatch-weak","dispatch-axiom","dispatch-wrong-native","comparisons","comparisons-benign","comparisons-weak","comparisons-axiom","comparisons-wrong-model","comparisons-wrong-metadata","heap-eq","heap-eq-benign","heap-eq-weak","heap-eq-axiom","heap-eq-wrong-model","byte-eq","byte-eq-benign","byte-eq-weak","byte-eq-axiom","byte-eq-wrong-model","byte-eq-wrong-byte"]:
         raise ValueError("TypingProofControl")
     config = tools()
-    heap_eq = case.startswith("heap-eq")
+    byte_eq = case.startswith("byte-eq")
+    heap_eq = case.startswith("heap-eq") or byte_eq
     comparisons = case.startswith("comparisons")
     dispatch = case.startswith("dispatch") or comparisons
     operands = case.startswith("operands") or dispatch
@@ -105,6 +106,7 @@ def main():
     roots_file = "inputs/typing-dispatch-roots.json" if dispatch else ("inputs/typing-operands-roots.json" if operands else ("inputs/typing-support-roots.json" if support else ("inputs/typing-representation-roots.json" if representation else ("inputs/typing-identity-roots.json" if identity else "inputs/typing-proof-roots.json"))))
     if comparisons: roots_file = "inputs/typing-comparison-roots.json"
     if heap_eq: roots_file = "inputs/heap-equality-roots.json"
+    if byte_eq: roots_file = "inputs/byte-equality-roots.json"
     roots = json.loads(read(guarded(F / roots_file)))
     plan = {"producer_work":"model005","producer_run":"typing-model-elaborate005","candidate_work":"typingcandidate008","source_case":"baseline"}
     if len(sys.argv)>3:
@@ -243,10 +245,11 @@ def main():
     if dispatch: modules += ["Core038.UnaryDispatch", "Core038.TypingDispatch"]
     if comparisons: modules += ["Core038.ComparisonTyping", "Core038.TypingComparisons"]
     if heap_eq: modules += ["Core038.HeapEquality"]
+    if byte_eq: modules += ["Core038.ByteEquality"]
     bindings = {}
     for module in modules:
         relative = module.replace(".","/")+".lean"
-        typing_sources = {"Core038.TypingIdentity":"Identity.lean","Core038.TypingCheck":"CheckType.lean","Core038.TypingRepresentation":"Representation.lean","Core038.TypingSupport":"Support.lean","Core038.TypingOperands":"Operands.lean","Core038.TypingDispatch":"Dispatch.lean","Core038.TypingComparisons":"Comparisons.lean","Core038.HeapEquality":"HeapEquality.lean"}
+        typing_sources = {"Core038.TypingIdentity":"Identity.lean","Core038.TypingCheck":"CheckType.lean","Core038.TypingRepresentation":"Representation.lean","Core038.TypingSupport":"Support.lean","Core038.TypingOperands":"Operands.lean","Core038.TypingDispatch":"Dispatch.lean","Core038.TypingComparisons":"Comparisons.lean","Core038.HeapEquality":"HeapEquality.lean","Core038.ByteEquality":"ByteEquality.lean"}
         source = F / "model/TypingPrimitives" / typing_sources[module] if module in typing_sources else F / "model" / relative
         data = read(guarded(source))
         if identity and case in ["identity-weak","identity-axiom"]:
@@ -282,6 +285,25 @@ def main():
                 if case=="heap-eq-axiom":
                     ty=next(root["expected_type"] for root in roots if root["declaration"]=="Core038.HeapEquality.alias_call_count_differs")
                     replacement="axiom injectedHeapLaw : "+ty+"\ntheorem alias_call_count_differs : "+ty+" := injectedHeapLaw\n\n"
+                text=text[:start]+replacement+text[end:]
+            data=text.encode()
+        if module == "Core038.ByteEquality":
+            text=data.decode()
+            if case=="byte-eq-benign":text += "\n-- Benign changed byte-view proof source; all expected contracts remain.\n"
+            if case=="byte-eq-wrong-model":
+                before="if a.length = b.length then byteEq a b else false"
+                if text.count(before)!=1:raise ValueError("ByteSliceMutationAnchor")
+                text=text.replace(before,"if a.length = b.length then true else false",1)
+            if case=="byte-eq-wrong-byte":
+                before="UInt8.ofNat value.val"
+                if text.count(before)!=1:raise ValueError("ByteScalarMutationAnchor")
+                text=text.replace(before,"UInt8.ofNat (value.val % 16)",1)
+            if case in ["byte-eq-weak","byte-eq-axiom"]:
+                start=text.index("theorem enum_arc_bridge");end=text.index("end Core038.ByteEquality",start)
+                replacement="theorem enum_arc_bridge : True := by trivial\n\n"
+                if case=="byte-eq-axiom":
+                    ty=next(root["expected_type"] for root in roots if root["declaration"]=="Core038.ByteEquality.enum_arc_bridge")
+                    replacement="axiom injectedByteLaw : "+ty+"\ntheorem enum_arc_bridge : "+ty+" := injectedByteLaw\n\n"
                 text=text[:start]+replacement+text[end:]
             data=text.encode()
         if module == "Core038.TypingComparisons":
@@ -357,7 +379,7 @@ def main():
         "TMPDIR":str(P / "tmp"), "LEAN_PATH":os.pathsep.join(map(str,[compiled,imports,*dependency_library_paths(backend)]))}
     env.pop("LD_PRELOAD",None)
     imported = {"format":"core036.declared-import-context.v2","root":str(imports),"entries":entries}
-    subject = {"format":("core038.heap-equality-proof-subject.v1" if heap_eq else ("core038.typing-comparison-proof-subject.v1" if comparisons else ("core038.typing-representation-proof-subject.v1" if representation else "core038.typing-shape-proof-subject.v1"))),"heap_source_bindings":heap_sources,"case":case,
+    subject = {"format":("core038.byte-equality-proof-subject.v1" if byte_eq else "core038.heap-equality-proof-subject.v1" if heap_eq else ("core038.typing-comparison-proof-subject.v1" if comparisons else ("core038.typing-representation-proof-subject.v1" if representation else "core038.typing-shape-proof-subject.v1"))),"heap_source_bindings":heap_sources,"case":case,
         "standard_library_import_reuse":{"canonical":str(canonical),"closed_receipt_sha256":sha(canonical_receipt),
             "method":"Only byte/mode-verified read-only owned standard-library snapshots share inodes. No old tool inode or application import is linked. Never edit imports in place; complete imported inventory rechecked by the unchanged proof engine."},
         "producer_subject_sha256":sha(read(producer / "subject.json")),
@@ -367,7 +389,7 @@ def main():
         "original_nominal_pair_sha256":sha(pair_source(original)),"candidate_nominal_pair_sha256":sha(pair_source(candidate)),"nominal_pair_source_identical":pair_source(original)==pair_source(candidate),
         "original_check_type_source_sha256":sha(function(original)),"candidate_check_type_source_sha256":sha(function(candidate)),
         "check_type_source_identical":function(original)==function(candidate),
-        "scope":("Typed immutable heap/source pointer-shortcut view, complete extracted NominalInfo/EnumInfo payload model instantiations and explicit effect/nonreflexive counterexamples. Concrete native heap/UTF-8/scalar/intrinsic adequacy and whole Core remain open." if heap_eq else "Complete extracted common-nominal selection: all raw type constructors and complete represented metadata; the production helper source bytes are identical. Full ordering/equality public dispatch, native/library/heap/resource and whole Core remain open." if comparisons else "Complete extracted public Not/IsNone/IsSome/Some typing, exact pre-dispatch scans and Some Exact rejection. Native/library/compiler/cfg/refactor correspondence, other operators and whole Core remain open." if dispatch else "Exact arity and three unary branch helpers against independent semantics; public exact_op dispatcher, native/library/cfg correspondence and whole Core remain open." if operands else "Complete field-preserving extracted-carrier/independent-model representation laws. No native heap/library/compiler/cfg admission follows. Whole Core remains incomplete." if representation else ("Full raw type/metadata equality and exact conversion of the source-bound extracted candidate. No mask/scale truncation or hash injectivity assumption. Rust heap/library/compiler/cfg adequacy and whole-Core remain unestablished." if identity else "Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open."))}
+        "scope":("Read-only byte/text/U8 and complete NominalInfo/EnumInfo value-view/pointer model composition only. Actual native field/span/provenance/intrinsic/UTF-8/compiler adequacy remains open; no clone/allocator or whole-Core acceptance." if byte_eq else "Typed immutable heap/source pointer-shortcut view, complete extracted NominalInfo/EnumInfo payload model instantiations and explicit effect/nonreflexive counterexamples. Concrete native heap/UTF-8/scalar/intrinsic adequacy and whole Core remain open." if heap_eq else "Complete extracted common-nominal selection: all raw type constructors and complete represented metadata; the production helper source bytes are identical. Full ordering/equality public dispatch, native/library/heap/resource and whole Core remain open." if comparisons else "Complete extracted public Not/IsNone/IsSome/Some typing, exact pre-dispatch scans and Some Exact rejection. Native/library/compiler/cfg/refactor correspondence, other operators and whole Core remain open." if dispatch else "Exact arity and three unary branch helpers against independent semantics; public exact_op dispatcher, native/library/cfg correspondence and whole Core remain open." if operands else "Complete field-preserving extracted-carrier/independent-model representation laws. No native heap/library/compiler/cfg admission follows. Whole Core remains incomplete." if representation else ("Full raw type/metadata equality and exact conversion of the source-bound extracted candidate. No mask/scale truncation or hash injectivity assumption. Rust heap/library/compiler/cfg adequacy and whole-Core remain unestablished." if identity else "Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open."))}
     guarded(work / "subject.json").write_text(json.dumps(subject,sort_keys=True)+"\n")
     from check_proofs import check_declared_proof_v2
     try:
@@ -375,15 +397,17 @@ def main():
             env=env,modules=modules,roots=roots,expected_files=bindings,out=guarded(work / "check"),
             kernel_mode="selected-root-literal-replay-v2",imported_context=imported)
     except ValueError as error:
-        if case in ["weak-root","axiom-root","identity-weak","identity-axiom","representation-weak","representation-axiom","support-weak","support-axiom","operands-weak","operands-axiom","dispatch-weak","dispatch-axiom","comparisons-weak","comparisons-axiom","heap-eq-weak","heap-eq-axiom"]:
+        if case in ["weak-root","axiom-root","identity-weak","identity-axiom","representation-weak","representation-axiom","support-weak","support-axiom","operands-weak","operands-axiom","dispatch-weak","dispatch-axiom","comparisons-weak","comparisons-axiom","heap-eq-weak","heap-eq-axiom","byte-eq-weak","byte-eq-axiom"]:
             audit = read(guarded(work / "check/lean-Audit/stdout.txt")).decode()
-            reason = "Wrong expected theorem type" if case in ["weak-root","identity-weak","representation-weak","support-weak","operands-weak","dispatch-weak","comparisons-weak","heap-eq-weak"] else "Unexpected transitive axiom"
+            reason = "Wrong expected theorem type" if case in ["weak-root","identity-weak","representation-weak","support-weak","operands-weak","dispatch-weak","comparisons-weak","heap-eq-weak","byte-eq-weak"] else "Unexpected transitive axiom"
             if str(error)!="DeclaredProofCommand:lean-Audit" or reason not in audit: raise
             if case=="operands-axiom" and "Unexpected transitive axiom in Core038.TypingOperands.present_exact" not in audit: raise
             if case=="dispatch-axiom" and "Unexpected transitive axiom in Core038.TypingDispatch.present_exact" not in audit: raise
-        elif case in ["wrong-shape","wrong-native","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","support-wrong-native","operands-wrong-native","dispatch-wrong-native","comparisons-wrong-model","comparisons-wrong-metadata","heap-eq-wrong-model"]:
+        elif case in ["wrong-shape","wrong-native","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","support-wrong-native","operands-wrong-native","dispatch-wrong-native","comparisons-wrong-model","comparisons-wrong-metadata","heap-eq-wrong-model","byte-eq-wrong-model","byte-eq-wrong-byte"]:
             from model_gate import theorem_range
-            if case=="heap-eq-wrong-model": module_name, theorem_name = "HeapEquality", "view_eq_exact"
+            if case=="byte-eq-wrong-model": module_name, theorem_name = "ByteEquality", "slice_eq_exact"
+            elif case=="byte-eq-wrong-byte": module_name, theorem_name = "ByteEquality", "toByte_nat"
+            elif case=="heap-eq-wrong-model": module_name, theorem_name = "HeapEquality", "view_eq_exact"
             elif case=="comparisons-wrong-model": module_name, theorem_name = "TypingComparisons", "nominal_pair_raw"
             elif case=="comparisons-wrong-metadata": module_name, theorem_name = "TypingIdentity", "nominal_eq_exact"
             elif dispatch: module_name, theorem_name = "TypingDispatch", "op_present_pre"
@@ -408,6 +432,8 @@ def main():
             if identity: reason = "Actually compiled/extracted wrong Rust conversion rejected at the exact conversion theorem"
             if operands: reason = "Actually compiled/extracted wrong Rust unary arity rejected at one_operand_exact"
             if dispatch: reason = "Actually compiled/extracted Rust bypass of Some pre-dispatch rejected at op_present_pre"
+            if case=="byte-eq-wrong-model": reason = "Wrong equal-length/different-content slice result rejected at slice_eq_exact"
+            if case=="byte-eq-wrong-byte": reason = "Lossy four-bit byte projection rejected at toByte_nat"
             if case=="heap-eq-wrong-model": reason = "Wrong different-address payload comparison rejected at view_eq_exact"
             if case=="comparisons-wrong-model": reason = "Wrong independent common-nominal selector rejected at nominal_pair_raw"
             if case=="comparisons-wrong-metadata": reason = "Actually compiled/extracted omitted nominal scale rejected in prerequisite nominal_eq_exact; no downstream comparison acceptance"
@@ -416,7 +442,7 @@ def main():
         result = {"status":"rejected_by_expected_semantic_or_audit_control","case":case,"reason":reason,"whole_product_complete":False}
         guarded(work / "control-result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
         print(json.dumps(result,sort_keys=True)); return
-    if case in ["weak-root","axiom-root","wrong-shape","wrong-native","identity-weak","identity-axiom","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","representation-weak","representation-axiom","support-wrong-native","support-weak","support-axiom","operands-weak","operands-axiom","operands-wrong-native","dispatch-weak","dispatch-axiom","dispatch-wrong-native","comparisons-weak","comparisons-axiom","comparisons-wrong-model","comparisons-wrong-metadata","heap-eq-weak","heap-eq-axiom","heap-eq-wrong-model"]: raise ValueError("TypingProofControlEscaped")
+    if case in ["weak-root","axiom-root","wrong-shape","wrong-native","identity-weak","identity-axiom","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","representation-weak","representation-axiom","support-wrong-native","support-weak","support-axiom","operands-weak","operands-axiom","operands-wrong-native","dispatch-weak","dispatch-axiom","dispatch-wrong-native","comparisons-weak","comparisons-axiom","comparisons-wrong-model","comparisons-wrong-metadata","heap-eq-weak","heap-eq-axiom","heap-eq-wrong-model","byte-eq-wrong-model","byte-eq-wrong-byte","byte-eq-weak","byte-eq-axiom"]: raise ValueError("TypingProofControlEscaped")
     result = {"status":checked["status"],"case":case,"result_path":str(work / "check/result.json"),"whole_product_complete":False}
     guarded(work / "result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
     print(json.dumps(result,sort_keys=True))

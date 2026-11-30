@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_byte_retain.py", line 148, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/typing_byte_retain.py", line 137, in main
+    if artifact_bytes()+sum(map(len,payloads.values()))+200000>67108864:raise ValueError("HeapRetentionNeedsArtifactHeadroom")
+                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: HeapRetentionNeedsArtifactHeadroom

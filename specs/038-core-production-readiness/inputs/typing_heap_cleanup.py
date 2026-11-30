@@ -11,7 +11,7 @@ def main():
  d=json.loads(read(guarded(E/run/"receipt.json")));a=json.loads(read(guarded(E/(run+"-source-after.json"))))
  if not d["tree_empty"] or not d["group_empty"] or not a["source_unchanged"] or name not in d["argv"]:raise ValueError("HeapCleanupUnclosed")
  if d["leftovers_killed"] and not (d["stop_reason"]=="CacheGrowthLimit" and d["exit_code"]==-9):raise ValueError("HeapCleanupUnexpectedTermination")
- work=guarded(P/"typing-proofs"/name);references=[guarded(P/"typing-proofs/heapeq001"),guarded(P/"typing-proofs/heapeq002"),guarded(P/"typing-proofs/heapeq003")];rows=[]
+ work=guarded(P/"typing-proofs"/name);references=[guarded(P/"typing-proofs/heapeq001"),guarded(P/"typing-proofs/heapeq002"),guarded(P/"typing-proofs/heapeq003"),guarded(P/"typing-proofs/byteeq002")];rows=[]
  paths=[]
  for dr,ds,fs in os.walk(guarded(work/"compiled")):
   ds[:]=[n for n in ds if n not in ("parameters.bin","compression_prover_key.bin")]
