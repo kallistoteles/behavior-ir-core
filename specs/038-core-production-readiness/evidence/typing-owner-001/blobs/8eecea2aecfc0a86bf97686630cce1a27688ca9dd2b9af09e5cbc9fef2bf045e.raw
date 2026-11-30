@@ -1,0 +1,13 @@
+[package]
+name="core038-typing-compare"
+version="0.0.0"
+edition="2024"
+[workspace]
+resolver="3"
+[dependencies]
+behavior-core={path="/data/repos/behavior-ir-core-033/crates/behavior-core"}
+serde_json="1"
+serde={version="1",features=["derive"]}
+sha2="0.10"
+[lints.rust]
+unexpected_cfgs={level="warn",check-cfg=["cfg(core038_analysis)"]}

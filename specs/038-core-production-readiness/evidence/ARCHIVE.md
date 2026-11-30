@@ -7,3 +7,13 @@ Archive002 likewise preserves the closed Session/journal/operation subjects list
 Receipt archive003 preserves the three older incomplete canonical001/002/003 receipts as verified lossless gzip, with raw Git blobs at61819906. The completed canonical004/010 receipts remain raw. Dedup002 preserves every immutable recorder snapshot path/byte through identical hardlinks; do not modify snapshot aliases in place. See the corresponding manifests and cleanup-evidence-reclamation003-result.json.
 
 Additional closed incomplete canonical005/007 receipts are losslessly compressed with raw hashes and published original commit in cleanup-receipt-archive004-manifest.json. Restore/decompress into owned staging when checking historical raw paths; do not edit retained evidence in place.
+
+Superseded successful canonical010 is also losslessly archived; canonical012 remains directly readable. cleanup-receipt-archive005-manifest.json binds the original published raw receipt and checked gzip. Restore raw historical paths only into owned staging when required.
+
+Closed phase2 recorder dedup004 preserves every snapshot path and byte, sharing 25 further identical snapshots; 1258750 unique apparent bytes reclaimed. See cleanup-recorder-dedup004-manifest.json.
+
+Closed phase2 recorder dedup005 shares 13 further identical snapshots, reclaiming 654550 unique apparent bytes. Baseline canonical004 is losslessly archived as receipt.json.gz (archive006), retaining its exact published raw hash; canonical012 remains the raw current-source result. Restore archived raw paths in owned staging before old consumers that require them. The first archive attempt stopped before archival because an old separate source-after path does not exist; the manifest does not assert that check.
+
+Subject archive003 losslessly compresses 29 further large legacy subjects whose exact published bytes match their closed receipt bindings, reclaiming 5500262 apparent bytes. Current v2 shared native manifests are unchanged. See cleanup-subject-archive003-manifest.json; restore raw subjects in owned staging before historical consumers.
+
+Receipt archive007 losslessly compresses closed published canonical-compile006 and canonical-prepare009 preparation receipts, reclaiming 1231532 apparent bytes. Current full canonical012 remains raw. Exact raw hashes and staging restoration mapping are in cleanup-receipt-archive007-manifest.json.

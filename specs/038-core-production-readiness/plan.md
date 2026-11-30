@@ -78,3 +78,11 @@ After baseline gates, implement the small borrowed protocol and establishment te
 ## Journal adapter increment
 
 Use one immutable synchronized publication file per creation/transition and reconstruct the existing Memory indexes on cold open. Resident refresh consumes only later events, avoiding per-commit whole-history file rewriting. Reuse the exact Memory commit-product checker before physical publication. See contracts/journal.md for ownership, durability, capacity and assurance premises. Durable invocation result/support and actual-source P5 remain required; the base adapter does not close them.
+
+## Prospective continuation phase2
+
+Checkpoint012 closes the initial engineering results published at5ccb2d73: canonical1929-pass quality, schema-changing action recovery conformance and51 independent model roots. Whole native P1–P8 and complete generic semantics remain open. The previous goal turn made concrete implementation/evidence progress; it was not a blocked or completed goal.
+
+The user has authorized continuing until whole production readiness. A new explicit two-hour continuation is declared before its jobs: allocation-phase2.json keeps the original goal1795987678, boot and both clock samples, extending the cumulative engineering ceiling from28800 to36000 seconds. The original allocation.json is unchanged and remains the default. Use inputs/run.py --phase2 only for this declared continuation. No cache/tmp/evidence/RSS/CPU/free-floor cap or repair allowance resets or increases. The same w039 usage continues to count. Exact predecessor hash/clock/budget identity and real expiry controls are required; subjects record the selected allocation identity. This is a prospective checkpoint extension, not production acceptance.
+
+Phase2 prioritizes actual typing-owner extraction and its relation to independently defined type/operation semantics. Start with the complete production typing owner rather than adding unconnected model laws; record actual unsupported dependencies and close source-bound subrelations with explicit scope. Generic execution/admission, observation/recovery and P1–P8 remain the final objective. Never promote a supported leaf or a stopped tool attempt to whole-Core correspondence.

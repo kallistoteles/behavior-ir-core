@@ -8,7 +8,31 @@ from runner import GateRunner37,read,guarded,guard_owned_path
 from source_manifest import collect,retain,verify
 F=R/'specs/038-core-production-readiness'; P=Path('/var/tmp/behavior-ir-core036-v2/w039')
 SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
+def select_allocation(root, phase):
+ initial=guarded(root/'inputs/allocation.json')
+ if phase=='phase1':return initial
+ if phase!='phase2':raise ValueError('UnknownAllocationPhase')
+ previous=read(initial);base=json.loads(previous)
+ selected=guarded(root/'inputs/allocation-phase2.json');next_allocation=json.loads(read(selected))
+ clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
+ if (next_allocation.get('format')!='core038.allocation.phase2.v1'
+     or next_allocation.get('predecessor')!={'path':'inputs/allocation.json','sha256':hashlib.sha256(previous).hexdigest()}
+     or any(next_allocation.get(key)!=base.get(key) for key in clock_keys)
+     or next_allocation.get('phase_extension_seconds')!=7200
+     or next_allocation.get('engineering_cap_seconds')!=base['engineering_cap_seconds']+7200
+     or set(next_allocation)!=set(base)|{'phase_extension_seconds','predecessor'}):
+  raise ValueError('PhaseAllocationIdentity')
+ return selected
+
 def main():
+ phase='phase1'
+ if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
+  if sys.argv[1]!='--phase2':raise ValueError('UnknownAllocationPhase')
+  phase='phase2';sys.argv.pop(1)
+ if len(sys.argv)<3:raise ValueError('RunArguments')
+ allocation=select_allocation(F,phase)
+ allocation_bytes=read(allocation)
+ allocation_ref={'path':str(allocation.relative_to(R)),'bytes':len(allocation_bytes),'sha256':hashlib.sha256(allocation_bytes).hexdigest(),'phase':phase}
  name=sys.argv[1]
  if not name.replace('-','').isalnum():raise ValueError('RunName')
  tools=json.loads(read(F/'inputs/tools.json')); native=tools['native']
@@ -24,7 +48,7 @@ def main():
  schema='/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin'
  base=env['PATH'].split(':')[2:]
  env.update(PATH=':'.join([schema,str(Path(native['rustc']['path']).parent),str(Path(native['cargo']['path']).parent),'/nix/store/r18v8s4xdj0qz2xxrm9fxij5xfi9galp-coreutils-full-9.11/bin']+base+os.environ.get('PATH','').split(':')),RUSTC=native['rustc']['path'],CARGO_HOME=str(P/'cargo-home'),CARGO_TARGET_DIR=str(P/'target'),TMPDIR=str(P/'tmp'),PYTHONDONTWRITEBYTECODE='1',RUST_TEST_THREADS='1',BEHAVIOR_BIN=str(P/'target/debug/behavior'),BEHAVIOR_COMMAND_DEMO_BIN=str(P/'target/consumer/debug/examples/durable_commands'),LC_ALL='C.UTF-8',CARGO_PROFILE_DEV_OPT_LEVEL='1',CARGO_PROFILE_TEST_OPT_LEVEL='1',CARGO_PROFILE_DEV_OVERFLOW_CHECKS='true',CARGO_PROFILE_TEST_OVERFLOW_CHECKS='true',CARGO_PROFILE_DEV_DEBUG_ASSERTIONS='true',CARGO_PROFILE_TEST_DEBUG_ASSERTIONS='true')
- runner=GateRunner37(profile_path=F/'inputs/profile-qa-opt1.json',expected_sha=SHA,allocation_path=F/'inputs/allocation.json')
+ runner=GateRunner37(profile_path=F/'inputs/profile-qa-opt1.json',expected_sha=SHA,allocation_path=allocation)
  runner.control_paths=(F,R/'docs/production.md',R/'scripts/check-boundary.sh',R/'scripts/tests/test_check_boundary.sh',R/'crates/behavior-cli/src/lib.rs',R/'crates/behavior-cli/tests/cli_delivery.rs')
  if any('inputs/model_gate.py' in str(arg) for arg in sys.argv[2:]):
   proof_tools=json.loads(read(F/'inputs/semantic-model-tools.json'))
@@ -43,7 +67,7 @@ def main():
  refs=collect(R,sorted(set(paths)))
  manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'profile_sha256':SHA,'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':SHA,'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}

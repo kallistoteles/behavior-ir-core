@@ -20,7 +20,7 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 
 Current engineering evidence: [checkpoint-001.md](checkpoint-001.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
 
-Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [complete canonical receipt](evidence/canonical-004/receipt.json). This closes the baseline infrastructure task only.
+Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
 Session increment evidence: [session-protocol-001.json](evidence/session-protocol-001.json). Baseline canonical004 predates these new runtime files; a final-source full gate is still required after implementation.
 
@@ -45,3 +45,5 @@ Typed data model increment: [checkpoint-010.md](checkpoint-010.md), [46-root fre
 Complete typed representation model: [checkpoint-011.md](checkpoint-011.md), [51-root fresh checking and controls](evidence/value-representation-001.json). Equal full erasure determines at most one typed value at a fixed type/context; arbitrary raw existence and native Rust/JSON relations remain open. This closes a model lemma, not P1–P8 or T007. Runtime canonical evidence is unchanged.
 
 Current canonical and schema-changing action recovery: [checkpoint-012.md](checkpoint-012.md), [1929-pass exact source/receipt/binary evidence](evidence/current-native-quality-002.json), [performed recovery and rejection controls](evidence/schema-changing-recovery-001.json). The old accepted action is preserved across a real migration and restart; migration-operation capture, full eight-observation/read/refusal support and native correspondence remain open. The inventory now binds the expanded test. [Native decimal boundary](evidence/native-decimal-carrier-001.json) confirms why strict input and native carrier relations must remain distinct; it does not establish P2.
+
+Typing-owner translation feasibility: [checkpoint-013.md](checkpoint-013.md), [retained source/failed-and-successful attempt index](evidence/typing-owner-001.json), [generic primitive obligations](contracts/typing-primitives.md). The private complete typing candidate now translates and elaborates, with finite original conformance and an actual wrong-error rejection. This does not close native refinement, generic primitive admission, T007/T012 or any whole-Core P1–P8 root. Production source and canonical012 remain unchanged.
