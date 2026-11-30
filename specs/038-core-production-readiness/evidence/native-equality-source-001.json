@@ -1,0 +1,144 @@
+{
+  "format": "core038.native-equality-source-boundary-progress.v1",
+  "new_formal_roots": 3,
+  "roots_file": "inputs/native-equality-order-roots.json",
+  "positive_checks": [
+    {
+      "work": "nativeorder002",
+      "status": "proved_for_declared_subject",
+      "root_count": 3,
+      "declaration_count": 195,
+      "export_sha256": "c1fa10848d1144fcfd51a072432121942f78d365837449289690477a732ed643",
+      "axioms": [
+        "propext"
+      ],
+      "kernel_wrong_proof_rejected": true,
+      "kernel_scope": "selected_expected_root_transitive_dependencies"
+    },
+    {
+      "work": "nativeorderbenign001",
+      "status": "proved_for_declared_subject",
+      "root_count": 3,
+      "declaration_count": 195,
+      "export_sha256": "c1fa10848d1144fcfd51a072432121942f78d365837449289690477a732ed643",
+      "axioms": [
+        "propext"
+      ],
+      "kernel_wrong_proof_rejected": true,
+      "kernel_scope": "selected_expected_root_transitive_dependencies"
+    }
+  ],
+  "identical_complete_exports": true,
+  "negative_model_type_axiom_controls": [
+    {
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "case": "wrong-order",
+      "reason": "Omitted operation-byte comparison rejected at pure_order",
+      "whole_product_complete": false
+    },
+    {
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "case": "weak",
+      "reason": "Wrong expected theorem type",
+      "whole_product_complete": false
+    },
+    {
+      "status": "rejected_by_expected_semantic_or_audit_control",
+      "case": "axiom",
+      "reason": "Unexpected transitive axiom",
+      "whole_product_complete": false
+    }
+  ],
+  "selected_native_mir_runs": {
+    "1": {
+      "files": 21,
+      "bytes": 41041,
+      "plan_sha256": "ce8e175a5a7052f8b7e2cbc21f80cf6805e9031b6c52807e9116979bf223a75a"
+    },
+    "3": {
+      "files": 116,
+      "bytes": 651440,
+      "plan_sha256": "26e116a494ca09ad0a8a1867d6dcbbaebf799342802a6030d315f481db18e172"
+    },
+    "4": {
+      "files": 21,
+      "bytes": 77135,
+      "plan_sha256": "facef2f8f3f8d4ce2c880b49ca01157448829cd962d070509165cb2e55082747"
+    }
+  },
+  "native_mir_coverage": {
+    "format": "core038.native-equality-mir-coverage.v1",
+    "binding_sha256": "6bcf43700295d62f573bab8b53242ab86563c5afe0f656fc4b2c6ec78f59ccd3",
+    "selected_files": 6,
+    "nominal_field_read_order": {
+      "1": [
+        2,
+        0,
+        1,
+        3,
+        4
+      ],
+      "2": [
+        2,
+        0,
+        1,
+        3,
+        4
+      ]
+    },
+    "remaining_calls": {
+      "nominal": [
+        "compare_bytes",
+        "raw_eq::<[u8; 32]>"
+      ],
+      "enum": [
+        "<std::string::String as core::slice::cmp::SlicePartialEq<std::string::String>>::equal_same_length",
+        "compare_bytes",
+        "raw_eq::<[u8; 32]>"
+      ]
+    },
+    "pair_forwarding_and_pointer_chain_observed": true,
+    "coverage_controls": [
+      "missing_scale-rejected",
+      "unknown_callee-rejected"
+    ],
+    "scope": "Diagnostic field/callee coverage and frozen byte bindings only. NOT semantic mutation proofs, a MIR interpreter, native memory/view adequacy or a native certificate.",
+    "native_adequacy_proved": false,
+    "whole_product_complete": false
+  },
+  "failed_attempts": {
+    "native-typing-target-mir002": "Compiler exit0 but requested PreCodegen pass name emitted no files; controller correctly rejects missing target.",
+    "native-order-proof001": "Warnings-as-errors on unused simp argument and missing concrete Except decidability; failed, then corrected without disabling lint.",
+    "native-mir-coverage001": "Checker-file creation failed syntax precheck; subsequent attempted command could not find checker. Remains a development failure, not a coverage or semantic control.",
+    "native-equality-publish001": "Artifact headroom refusal; no publication by that run."
+  },
+  "archive": {
+    "path": "native-equality-001/inputs.tar.xz",
+    "bytes": 99068,
+    "sha256": "98791f1b1b49c6fdb723b8faf310333fb30243ef2b8bf6d66cd54a4ccf858f48",
+    "manifest_gzip_path": "native-equality-001/manifest.json.gz",
+    "manifest_gzip_sha256": "15136a9a70d9dfb178657f9ba8d7fded37905bfddca59fdbd2405e1d8a623ef3",
+    "decoded_manifest_sha256": "410f2eff27b50e57df2a515ffd000b3bea0cea1230f9a3221186cbda148b4df6",
+    "files": 366,
+    "unique_members": 258,
+    "complete_replay_references": 4,
+    "parent_source_evidence": {
+      "configuration_sha256": "ba88dde7c1b11b12b9749b3d375fd47534cf8b36bac4973f28e2232145470183",
+      "index_sha256": "47155a22254e63693a64b194710b7aeefae56e0daf320e5df18aeff4d16910ca",
+      "archive": {
+        "path": "evidence/heap-equality-001/inputs.tar.xz",
+        "bytes": 2662540,
+        "sha256": "0ade5ce478dec30c30acc3b6a2d122b3d00b227b4975f8bed5b1e89d46edb016"
+      },
+      "decoded_manifest_sha256": "9ea93c34065c8304d525855a16073e0942c54bd5752e3a4ce5f3e409dd772e86",
+      "private_references": 430,
+      "archive_members": 206,
+      "native_adequacy_proved": false
+    },
+    "roundtrip_verified": true
+  },
+  "native_source_changes": false,
+  "native_adequacy_proved": false,
+  "whole_product_complete": false,
+  "scope": "Actual native compiler/SDK callee and field identification, plus checked pure-Boolean order adaptation/bound/counterexample. MIR coverage is not semantic validation. Concrete native input/view/validity and source-execution correspondence remain open; no whole P1-P8 or production acceptance."
+}
