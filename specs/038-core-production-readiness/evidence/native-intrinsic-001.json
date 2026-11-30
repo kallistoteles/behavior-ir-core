@@ -1,0 +1,132 @@
+{
+  "format": "core038.native-intrinsic-composition-index.v1",
+  "whole_product_complete": false,
+  "native_adequacy": false,
+  "roots": "inputs/native-intrinsic-roots.json",
+  "root_count": 6,
+  "runs": [
+    {
+      "run": "native-intrinsic-proof001",
+      "receipt_gzip": "evidence/native-intrinsic-proof001/receipt.json.gz",
+      "original_receipt_sha256": "11dfd02b6b3077d7c4e37453974db2f7b0bd043548753d0057bece8d9880e46f",
+      "exit_code": 0,
+      "wall_ns": 93757982999,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": "proved_for_declared_subject",
+      "export_sha256": "54bdaae45852ae57205e40ecb84ee014a19eade85f95664d42bc83bd6f9448c8",
+      "control": null
+    },
+    {
+      "run": "native-intrinsic-proof002",
+      "receipt_gzip": "evidence/native-intrinsic-proof002/receipt.json.gz",
+      "original_receipt_sha256": "4155be31cb55c0768271410ca279250a02465d2ad6e65cba83808c2315716479",
+      "exit_code": 0,
+      "wall_ns": 101723191936,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": "proved_for_declared_subject",
+      "export_sha256": "0289aee0e019f69ebec7957bc1b70212081755a9db2080e217f08be1f4ee8b1e",
+      "control": null
+    },
+    {
+      "run": "native-intrinsic-scale001",
+      "receipt_gzip": "evidence/native-intrinsic-scale001/receipt.json.gz",
+      "original_receipt_sha256": "3fc41c4ab5cae56f487e397f4c68b5bc0b662f152580052af6ef34887c394a02",
+      "exit_code": 1,
+      "wall_ns": 71895567405,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": null,
+      "export_sha256": null,
+      "control": null
+    },
+    {
+      "run": "native-intrinsic-scale002",
+      "receipt_gzip": "evidence/native-intrinsic-scale002/receipt.json.gz",
+      "original_receipt_sha256": "afbf123932905ddf36dd34fb304d4e15d9e1ed3d68e38a5c188b788ceaa4ba71",
+      "exit_code": 0,
+      "wall_ns": 68015717797,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": null,
+      "export_sha256": null,
+      "control": {
+        "case": "intrinsic-wrong-scale",
+        "reason": "Omitted native optional-scale comparison rejected at nominal_model",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "run": "native-intrinsic-weak001",
+      "receipt_gzip": "evidence/native-intrinsic-weak001/receipt.json.gz",
+      "original_receipt_sha256": "39ee01eee9f04cb29760081eb47030d931648389a7c5acc94bcb8e49957029ed",
+      "exit_code": 0,
+      "wall_ns": 76077132534,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": null,
+      "export_sha256": null,
+      "control": {
+        "case": "intrinsic-weak",
+        "reason": "Wrong expected theorem type",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "run": "native-intrinsic-axiom001",
+      "receipt_gzip": "evidence/native-intrinsic-axiom001/receipt.json.gz",
+      "original_receipt_sha256": "c2a3082a6903d5d3d1598df2066ee8111c30b2e315696838d49718469c6a0d6c",
+      "exit_code": 0,
+      "wall_ns": 74053936900,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": null,
+      "export_sha256": null,
+      "control": {
+        "case": "intrinsic-axiom",
+        "reason": "Unexpected transitive axiom",
+        "status": "rejected_by_expected_semantic_or_audit_control",
+        "whole_product_complete": false
+      }
+    },
+    {
+      "run": "native-intrinsic-benign001",
+      "receipt_gzip": "evidence/native-intrinsic-benign001/receipt.json.gz",
+      "original_receipt_sha256": "22f5dd06e5e7a09f71620274cb56dd82843681d810cc58e672466bf674f838c4",
+      "exit_code": 0,
+      "wall_ns": 101774935421,
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true,
+      "proof_result": "proved_for_declared_subject",
+      "export_sha256": "0289aee0e019f69ebec7957bc1b70212081755a9db2080e217f08be1f4ee8b1e",
+      "control": null
+    }
+  ],
+  "archive": {
+    "path": "evidence/native-intrinsic-001/inputs.tar.xz",
+    "bytes": 2720596,
+    "sha256": "271b252393861f381e9b1610eee960cbc37f63b5d643743581cadd7ddd1996e3",
+    "private_references": 300,
+    "members": 134,
+    "complete_replay_references": 6
+  },
+  "manifest_gzip_sha256": "0775582b690606e3e0c508ffb634acefd65b6cfe2b52b53fe91a72bb8c01dcab",
+  "final_export_sha256": "0289aee0e019f69ebec7957bc1b70212081755a9db2080e217f08be1f4ee8b1e",
+  "foundational_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "native_quality": "evidence/current-native-quality-004.json",
+  "scope": "Conditional functional compiler-primitive composition and consistency, not a proof of native argument/span/provenance/representation or machine execution. Initial proof001 has five roots; proof002 and benign001 have all six. Scale001 remains a failed diagnostic-classification attempt, not an accepted control. No native source or measured endpoint performance change."
+}

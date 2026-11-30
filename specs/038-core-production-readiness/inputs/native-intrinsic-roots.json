@@ -1,0 +1,32 @@
+[
+  {
+    "id": "NI00",
+    "declaration": "Core038.NativeIntrinsics.contract_consistent",
+    "expected_type": "Core038.NativeIntrinsics.Contract Core038.NativeIntrinsics.referenceOperations"
+  },
+  {
+    "id": "NI01",
+    "declaration": "Core038.NativeIntrinsics.span_exact",
+    "expected_type": "\u2200 (ops : Core038.NativeIntrinsics.Operations), Core038.NativeIntrinsics.Contract ops \u2192 \u2200 (a b : List UInt8), Core038.NativeIntrinsics.spanEq ops a b = decide (a = b)"
+  },
+  {
+    "id": "NI02",
+    "declaration": "Core038.NativeIntrinsics.nominal_model",
+    "expected_type": "\u2200 (ops : Core038.NativeIntrinsics.Operations), Core038.NativeIntrinsics.Contract ops \u2192 \u2200 (a b : Core038.ByteEquality.NominalView), a.hashBytes.length = 32 \u2192 b.hashBytes.length = 32 \u2192 Core038.NativeIntrinsics.nominalAlgorithm ops a b = Core038.ByteEquality.nominalEq a b"
+  },
+  {
+    "id": "NI03",
+    "declaration": "Core038.NativeIntrinsics.nominal_payload",
+    "expected_type": "\u2200 (ops : Core038.NativeIntrinsics.Operations), Core038.NativeIntrinsics.Contract ops \u2192 \u2200 (a b : behavior_core.semantic.types.NominalInfo), Core038.NativeIntrinsics.nominalAlgorithm ops (Core038.ByteEquality.nominalView a) (Core038.ByteEquality.nominalView b) = decide (a = b)"
+  },
+  {
+    "id": "NI04",
+    "declaration": "Core038.NativeIntrinsics.enum_model",
+    "expected_type": "\u2200 (ops : Core038.NativeIntrinsics.Operations), Core038.NativeIntrinsics.Contract ops \u2192 \u2200 (a b : Core038.ByteEquality.EnumView), a.hashBytes.length = 32 \u2192 b.hashBytes.length = 32 \u2192 Core038.NativeIntrinsics.enumAlgorithm ops a b = decide (a = b)"
+  },
+  {
+    "id": "NI05",
+    "declaration": "Core038.NativeIntrinsics.enum_payload",
+    "expected_type": "\u2200 (ops : Core038.NativeIntrinsics.Operations), Core038.NativeIntrinsics.Contract ops \u2192 \u2200 (a b : behavior_core.semantic.types.EnumInfo), Core038.NativeIntrinsics.enumAlgorithm ops (Core038.ByteEquality.enumView a) (Core038.ByteEquality.enumView b) = decide (a = b)"
+  }
+]

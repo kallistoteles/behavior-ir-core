@@ -44,3 +44,7 @@ Independent data foundation: Core038.ValueRepresentation proves complete nested 
 Data-level typing progress: checkpoint016 establishes full field-preserving extracted-carrier/independent-type representation, bidirectional uniqueness, exact existence/domain, equality/type-check/coercion and permission meanings with13 freshly checked roots. The operation-mask domain is explicit, with no upper-bit truncation; full program admission must prove its own bounds. Actual native heap/library/compiler/cfg and the remaining generic language/observation relations are still open. These partial source-associated results discharge no whole-Core P1–P8 root.
 
 Common nominal helper progress: checkpoint023 adds three checked raw/model/composition roots, with identical original production helper source and complete metadata comparison. This narrows a typing dependency; it does not close full P1/P2 or native/library/heap adequacy. Full public comparison semantics remain open.
+
+## Conditional primitive composition checkpoint027
+
+NI00–NI05 in inputs/native-intrinsic-roots.json check a consistency witness and pure byte/native-order nominal/ordered-enum composition under explicit compiler-primitive functional premises. Native field/span/provenance/borrow/actual-loop relations remain outstanding. These roots do not close P1/P2 or whole native Core. See [checkpoint027](../checkpoint-027.md).
