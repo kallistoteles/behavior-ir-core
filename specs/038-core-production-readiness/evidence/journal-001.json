@@ -1,0 +1,124 @@
+{
+  "format": "core038.journal-validation.v1",
+  "source_subject": "journal-integrated-validation-subject.json",
+  "tests_passed": 192,
+  "test_groups": [
+    {
+      "passed": 90,
+      "failed": 0,
+      "ignored": 5
+    },
+    {
+      "passed": 33,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 21,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 8,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 6,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 16,
+      "failed": 0,
+      "ignored": 0
+    },
+    {
+      "passed": 2,
+      "failed": 0,
+      "ignored": 0
+    }
+  ],
+  "controls": {
+    "actual_publication_process_exits": 16,
+    "injected_operational_error_processes": 4,
+    "genuine_racing_writers": 2,
+    "malformed_product_cases": 5,
+    "public_surface_items": 145
+  },
+  "checks": [
+    "Store all-target Clippy -D warnings",
+    "consumer session Clippy -D warnings",
+    "workspace formatting",
+    "changed consumer formatting",
+    "public-surface inventory"
+  ],
+  "receipts": [
+    {
+      "run": "journal-api-red",
+      "receipt_sha256": "2df0cde21ca5420bdc1c0da9d472eaea531fa03d08786504534b780428d617d8",
+      "exit_code": 101,
+      "stop_reason": null,
+      "wall_ns": 1072117472
+    },
+    {
+      "run": "journal-initial",
+      "receipt_sha256": "1bbdaaf4a5c434d9b2b099498d1f07f083a9866acc2d21a14ab587a15bb4f5e8",
+      "exit_code": 101,
+      "stop_reason": null,
+      "wall_ns": 65568738362
+    },
+    {
+      "run": "journal-crash-red",
+      "receipt_sha256": "aab0f37980f7c31a8194823ef93da3045f209a9e91cb954c1c9b3f54343bf2a3",
+      "exit_code": 101,
+      "stop_reason": null,
+      "wall_ns": 70085142668
+    },
+    {
+      "run": "journal-crash-and-conformance",
+      "receipt_sha256": "7b24ad53101d834e257d7a8c6d762838ae405847d5a11069f3766add4c866ed9",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 142239180335
+    },
+    {
+      "run": "journal-consumer-red",
+      "receipt_sha256": "681c20dbd21bb67718bc74debede984e7d5eccabc25cb216d949680588bee3f0",
+      "exit_code": 101,
+      "stop_reason": null,
+      "wall_ns": 24244353256
+    },
+    {
+      "run": "journal-integrated-validation",
+      "receipt_sha256": "33cd6b97dd229e3ce09dcdd29f4a96f73beb9d60684e3396389b113197e2b85c",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 436560071405
+    }
+  ],
+  "diagnostics": {
+    "journal-api-red": "Actual missing behavior_store::journal API compilation failure before implementation",
+    "journal-initial": "Five tests passed; Clippy rejected large enum variant; Genesis boxed without serialized format changes",
+    "journal-crash-red": "Actual dormant-selector failure: worker exited zero instead of expected86 before fault injection activation",
+    "journal-consumer-red": "Actual missing behavior_engine::store::journal export before facade wiring"
+  },
+  "environment": {
+    "platform": "Linux x86_64",
+    "kernel": "6.18.55",
+    "test_temporary_filesystem": "ext4",
+    "qa_profile": "QA opt1 with debug assertions and overflow checks; no latency claim"
+  },
+  "limits": [
+    "Process-exit/error controls do not establish power-loss/device honesty",
+    "Private durably established stable root and cooperating writers required",
+    "Resident indexes retain the complete history; cold open reconstructs it",
+    "Full invocation result/support recovery and source P5/P8 remain open",
+    "Final canonical gates and complete endpoint performance remain open"
+  ]
+}

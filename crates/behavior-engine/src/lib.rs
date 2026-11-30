@@ -113,6 +113,10 @@ pub mod serialize {
     pub use behavior_core::serialize::to_wire_json;
 }
 pub mod store {
+    #[cfg(target_os = "linux")]
+    pub mod journal {
+        pub use behavior_store::journal::JournalBackend;
+    }
     pub mod session {
         pub use behavior_store::store::session::Confirmed;
         pub use behavior_store::store::session::DeliveryError;

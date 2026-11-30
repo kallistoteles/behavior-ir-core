@@ -74,3 +74,7 @@ The opt0 cold canonical attempt reached its1800s wall cap after921 passing tests
 ## Session increment order
 
 After baseline gates, implement the small borrowed protocol and establishment tests (T019/T020/T026–T028 portions) before broad generic evaluator replacement. This follows the published G2/G3 composition order and preserves the whole-product completion scope. Ordinary checked-replay status is explicit; no source-certified prefix or full LegacySync completion is inferred from this increment. See contracts/session.md.
+
+## Journal adapter increment
+
+Use one immutable synchronized publication file per creation/transition and reconstruct the existing Memory indexes on cold open. Resident refresh consumes only later events, avoiding per-commit whole-history file rewriting. Reuse the exact Memory commit-product checker before physical publication. See contracts/journal.md for ownership, durability, capacity and assurance premises. Durable invocation result/support and actual-source P5 remain required; the base adapter does not close them.

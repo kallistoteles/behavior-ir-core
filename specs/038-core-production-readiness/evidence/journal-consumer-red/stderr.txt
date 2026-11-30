@@ -1,0 +1,8 @@
+error[E0432]: unresolved import `behavior_engine::store::journal`
+  --> tests/session.rs:73:33
+   |
+73 |     use behavior_engine::store::journal::JournalBackend;
+   |                                 ^^^^^^^ could not find `journal` in `store`
+
+For more information about this error, try `rustc --explain E0432`.
+error: could not compile `behavior-engine-consumer` (test "session") due to 1 previous error

@@ -9,6 +9,8 @@
 pub mod commands;
 pub mod conformance;
 pub mod documents;
+#[cfg(target_os = "linux")]
+pub mod journal;
 pub mod memory;
 pub mod muhash;
 pub mod replay;

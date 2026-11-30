@@ -8,7 +8,7 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-003 reuse authority | Open | Existing private Store snapshots/Pending;037 source proof covers normalized finish only. |
 | FR-004 P1–P8 | Open |037 P2/P3 fragment; native generic normalization/session/repository/observations/history/composition remain. |
 | FR-005 session facade | Open | Public borrowed Store Session facade implemented;16 protocol tests and1 external consumer test pass, including trusted-v2 candidate binding, frozen retry, competing writers, duplicate command occurrences and legacy migration support. K/source integration and durable support remain open. |
-| FR-006 durability | Open | Memory backend shipped; Linux filesystem adapter test-only. |
+| FR-006 durability | Open | Linux journal adapter implemented and publicly exported;192 scoped tests pass, including crash/error recovery and shared conformance. Complete durable result/support integration, physical qualification and source P5 remain open. |
 | FR-007 command bags | Existing contract; rerun needed | Canonical multiset and per-intent multiplicity identity must remain. |
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
@@ -25,3 +25,5 @@ Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [com
 Session increment evidence: [session-protocol-001.json](evidence/session-protocol-001.json). Baseline canonical004 predates these new runtime files; a final-source full gate is still required after implementation.
 
 Facade/control increment: [checkpoint-002.md](checkpoint-002.md), [source-bound results](evidence/session-protocol-002.json). T021 closes the public export task only.
+
+Journal increment: [checkpoint-003.md](checkpoint-003.md), [contract](contracts/journal.md), [source-bound results](evidence/journal-001.json). This is not final release or latency acceptance.

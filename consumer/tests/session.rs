@@ -1,13 +1,22 @@
 //! The public facade supports checked Session use without private core crates.
 use behavior_engine::invocation::RequestedInvocation;
-use behavior_engine::store::documents::{EvidencePolicy, SeedEntity};
+use behavior_engine::store::documents::{EvidencePolicy, HistoryRef, SeedEntity};
 use behavior_engine::store::session::{Establishment, Session, SessionStatus};
-use behavior_engine::store::{InMemoryBackend, Store};
+use behavior_engine::store::{Backend, InMemoryBackend, Store};
 use serde_json::json;
 use std::collections::BTreeMap;
 
 #[test]
 fn public_session_establishes_prepares_commits_and_delivers_original_invocation() {
+    exercise(InMemoryBackend::new());
+}
+fn exercise<B: Backend>(
+    backend: B,
+) -> (
+    behavior_engine::semantic::module::Module,
+    HistoryRef,
+    HistoryRef,
+) {
     let m = behavior_engine::admit(include_str!(
         "../../tests/fixtures/wire/valid/accounts.json"
     ))
@@ -23,7 +32,7 @@ fn public_session_establishes_prepares_commits_and_delivers_original_invocation(
         },
     ];
     let genesis = behavior_engine::store::store::genesis_for(&m, EvidencePolicy::none(), seed);
-    let mut store = Store::create(InMemoryBackend::new(), &m, genesis).unwrap();
+    let mut store = Store::create(backend, &m, genesis).unwrap();
     let origin = store.history_at(0).unwrap();
     let modules = BTreeMap::new();
     let migrations = BTreeMap::new();
@@ -55,4 +64,48 @@ fn public_session_establishes_prepares_commits_and_delivers_original_invocation(
     assert_eq!(session.status(), SessionStatus::Ready);
     drop(session);
     assert_eq!(store.current_history().unwrap(), receipt.history);
+    (m, origin, receipt.history)
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn public_durable_session_reestablishes_exact_accepted_history_after_reopen() {
+    use behavior_engine::store::journal::JournalBackend;
+    use std::os::unix::fs::PermissionsExt;
+    struct Root(std::path::PathBuf);
+    impl Drop for Root {
+        fn drop(&mut self) {
+            std::fs::remove_dir_all(&self.0).unwrap();
+        }
+    }
+    let path = std::env::temp_dir().join(format!(
+        "core038-public-journal-{}-{}",
+        std::process::id(),
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    std::fs::create_dir(&path).unwrap();
+    std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
+    let root = Root(path);
+    let (m, origin, head) = exercise(JournalBackend::open(&root.0).unwrap());
+    let mut store = Store::open(JournalBackend::open(&root.0).unwrap()).unwrap();
+    let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+    let migrations = BTreeMap::new();
+    let session = Session::open(
+        &mut store,
+        &m,
+        Establishment {
+            expected_origin: &origin,
+            expected_head: &head,
+            origin_program: &m,
+            historical_modules: &modules,
+            migrations: &migrations,
+            legacy_migration_evidence: None,
+        },
+    )
+    .unwrap();
+    assert_eq!(session.history(), &head);
+    assert_eq!(session.status(), SessionStatus::Ready);
 }

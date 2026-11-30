@@ -80,3 +80,7 @@ T005 follow-up: canonical002 retained at WallLimit after922 passes; QA003 procee
 T005 completed: canonical004 terminal gates: OK, exit0, closed descendants;1883 Rust tests plus canonical script suites passed. Warm opt1 condition and previous failed attempts retained; native source/control subject rehashed after closure. Production requirements remain open.
 
 Session protocol increment001: internal borrowed Session, explicit origin/head/program establishment, private pending freeze, actual Store commit/idempotency retry and committed-undelivered writer path implemented. Seven behavior tests and scoped Clippy pass. T019/T020/T026–T028 remain open for late-writer, migration/evidence, trusted-v2 and full observation/source-proof coverage; T021 public facade still unbuilt. See evidence/session-protocol-001.json.
+
+## Journal implementation progress (open task portions)
+
+T023/T024: Linux JournalBackend, initial conformance/root/CAS/complete-product tests,16 actual publication exits and4 operational-error subprocesses implemented;192 selected tests pass with public facade/format/Clippy checks. Base Backend publication works; complete durable result/support recovery and deployment qualification remain, so these tasks are not marked complete. T025 source correspondence remains open. See contracts/journal.md and evidence/journal-001.json.
