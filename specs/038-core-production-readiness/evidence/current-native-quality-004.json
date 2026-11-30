@@ -1,0 +1,60 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-018",
+  "source_git_parent": "5d1e40c0bc7e2c405dcebdf1035817ca6243ffa1",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "c1da7ecf20c60151854f6c6a6ca6920ae9f877689fb6a1b1b46570f6c739ae60",
+  "subject_sha256": "da86981af02dc28ff01d6f597cc1f7c0a2996dd6e630f71ff65f5c387e58e78b",
+  "source_after_sha256": "6e2a152d7ce7961f1d10e4d9d5e6ac3c260deccf02971836470e859c36348094",
+  "files_manifest": {
+    "bytes": 251959,
+    "path": "source-inputs-6c940477c56e4d178ac9d4422121c11975a214d1322bc600b71a49f379a253f7.json",
+    "root_id": "work",
+    "sha256": "6c940477c56e4d178ac9d4422121c11975a214d1322bc600b71a49f379a253f7"
+  },
+  "native_input_files_rechecked": 1621,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1938,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 252,
+  "wall_ns": 1315045447106,
+  "profile_sha256": "875887d9d6a5e37a17840581e216afc94403c01e36888b5c86d6b865a6443fbd",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11139872,
+      "sha256": "52de2061538d1e01c9bab106ad3add9277812b8efee4decceb20efa8696ebeec"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10900072,
+      "sha256": "2c6895b6a8e26f9fedbb80a7943cf4f18439481965ea7d9567a6150427696061"
+    }
+  ],
+  "native_input_changes_since_canonical017": [
+    "crates/behavior-store/tests/history_identity_reuse.rs"
+  ],
+  "runtime_function_sources_changed_since_canonical017": false,
+  "scope": "Complete unchanged thirteen-stage canonical suite, with the added signed-float-zero successful-canonical-domain history regression. Exact native inputs rechecked after closed child/group, no leftovers killed. QA opt1 assertions/overflow checks. Whole native mathematical correspondence, full endpoint latency and independent final release reproduction remain open.",
+  "whole_product_complete": false
+}

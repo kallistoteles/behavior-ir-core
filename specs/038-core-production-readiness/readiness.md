@@ -13,12 +13,12 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Canonical current-source pass; release open | Canonical017 passed all13 stages,1937 Rust test pass occurrences and script suites, including exact-record hash reuse and fresh-read integrity/error-order controls. Native correspondence, independent release reproduction and final acceptance remain required. |
+| FR-011 release validation | Canonical current-source pass; release open | Canonical018 passed all13 stages,1938 Rust test pass occurrences and script suites, including exact-record hash reuse and fresh-read integrity/error-order controls. Native correspondence, independent release reproduction and final acceptance remain required. |
 | FR-012 complete performance | Open — measured miss | Corrected release Session/Journal diagnostic:512 exact measured transitions;256-object p95 425.708/460.446ms, with full native QA pass. The whole-Head cache was rejected on three actual-read regressions. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
 
-Current engineering evidence: [checkpoint-022.md](checkpoint-022.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
+Current engineering evidence: [checkpoint-023.md](checkpoint-023.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
 
 Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
@@ -65,3 +65,7 @@ Durable endpoint baseline: [checkpoint-020.md](checkpoint-020.md), [512-operatio
 Exact-input history hash reuse: [checkpoint-021.md](checkpoint-021.md), [complete source-bound results](evidence/history-hash-reuse-001.json), [current1937-pass native quality](evidence/current-native-quality-003.json). Actual header reads and error order remain; only successful pure hashes over fully equal freshly acquired records are reused. Whole production acceptance remains open.
 
 Actual native typing/library binding: [checkpoint-022.md](checkpoint-022.md), [source/probe/control/archive index](evidence/native-typing-boundary-001.json). Original production types pass49,173 finite native clone/projection cases and36 metadata distinctions. Eight of ten selected source ranges match across distinct libraries; complete native heap/library/refactor relations remain open. The oversized MIR diagnostic remains failed/unadmitted; no new formal or whole-product acceptance is claimed. Canonical017 remains current.
+
+Common nominal helper and canonical cache domain: [checkpoint-023.md](checkpoint-023.md), [exact-source/type/axiom/replay/control index](evidence/typing-comparisons-001.json). Three roots pass ordinary/benign checks over4696 declarations with identical exports; all current negative controls reject. Nine native history-identity tests pass, including signed float zeros outside the successful canonical hash domain. Production function sources are unchanged; canonical018 with the added test passed all13 stages and1938 Rust test occurrences. Full operators/native/P1–P8/performance/release remain open.
+
+Current native quality: [canonical018 source/receipt/index](evidence/current-native-quality-004.json). All13 stages pass with1938 Rust pass occurrences; only the integration test changed since canonical017. Full product/native proof/performance/release acceptance remains open.

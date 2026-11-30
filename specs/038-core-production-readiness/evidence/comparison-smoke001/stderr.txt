@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/comparison_smoke.py", line 36, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/comparison_smoke.py", line 33, in main
+    if child.returncode:print(child.stdout.decode(errors="replace"));raise ValueError("ComparisonSmokeElaboration:"+module)
+                                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ComparisonSmokeElaboration:Core038.ComparisonTyping

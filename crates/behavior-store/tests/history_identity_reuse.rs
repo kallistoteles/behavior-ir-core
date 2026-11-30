@@ -266,3 +266,34 @@ fn a_float_cannot_reuse_the_hash_of_an_integer_record() {
     s.backend().0.borrow_mut().record_override = Some(event);
     assert!(s.current_history().is_err());
 }
+
+#[test]
+fn equal_signed_float_zeros_never_enter_the_history_hash_cache() {
+    let positive = json!(0.0);
+    let negative = json!(-0.0);
+    assert_eq!(positive, negative);
+    assert_ne!(positive.to_string(), negative.to_string());
+    let m = module();
+    let mut s = seeded(&m);
+    change(&mut s, &m, 2);
+    let original = s.backend().0.borrow().data.record(1).unwrap().unwrap();
+    let canonical = s.current_history().unwrap();
+    for zero in [positive, negative] {
+        for in_version in [false, true] {
+            let mut event = original.clone();
+            if in_version {
+                event.new_versions[0].value["x"] = zero.clone();
+            } else {
+                event.bundle.as_mut().unwrap().record["signed_zero_probe"] =
+                    json!({"nested": [zero.clone()]});
+            }
+            // Successful full canonical hashing is the cache-entry premise.
+            // Neither numerically equal float can ever establish that premise.
+            assert!(event.hash().is_err());
+            s.backend().0.borrow_mut().record_override = Some(event);
+            assert!(s.current_history().is_err());
+            s.backend().0.borrow_mut().record_override = None;
+            assert_eq!(s.current_history().unwrap(), canonical);
+        }
+    }
+}

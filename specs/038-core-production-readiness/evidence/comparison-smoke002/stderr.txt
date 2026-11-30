@@ -1,0 +1,20 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/comparison_smoke.py", line 45, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/comparison_smoke.py", line 40, in main
+    child=subprocess.run(argv,env=env,capture_output=True,timeout=180)
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/subprocess.py", line 556, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/subprocess.py", line 1222, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/subprocess.py", line 2155, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/subprocess.py", line 1269, in _check_timeout
+    raise TimeoutExpired(
+    ...<2 lines>...
+            stderr=b''.join(stderr_seq) if stderr_seq else None)
+subprocess.TimeoutExpired: Command '['/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean', '-j1', '-M3072', '-s131072', '-R', '/var/tmp/behavior-ir-core036-v2/w039/comparison-smokes/ordering002/project', '-o', '/var/tmp/behavior-ir-core036-v2/w039/comparison-smokes/ordering002/compiled/Core038/TypingComparisons.olean', '/var/tmp/behavior-ir-core036-v2/w039/comparison-smokes/ordering002/project/Core038/TypingComparisons.lean']' timed out after 180 seconds
