@@ -1,0 +1,152 @@
+[
+  {
+    "declaration": "Core038.checkedInt_i64_bounds",
+    "expected_type": "\u2200 (n value : Int), Core038.checkedInt n = Except.ok value \u2192 -(2 ^ 63) \u2264 value \u2227 value \u2264 2 ^ 63 - 1",
+    "id": "M01"
+  },
+  {
+    "declaration": "Core038.checkedInt_complete",
+    "expected_type": "\u2200 (n : Int), (-(2 ^ 63) \u2264 n \u2227 n \u2264 2 ^ 63 - 1) \u2192 Core038.checkedInt n = Except.ok n",
+    "id": "M02"
+  },
+  {
+    "declaration": "Core038.checkedExact_511_bounds",
+    "expected_type": "\u2200 (q value : Rat), Core038.checkedExact q = Except.ok value \u2192 value.num.natAbs < 2 ^ 511 \u2227 value.den < 2 ^ 511",
+    "id": "M03"
+  },
+  {
+    "declaration": "Core038.checkedExact_complete",
+    "expected_type": "\u2200 (q : Rat), (q.num.natAbs < 2 ^ 511 \u2227 q.den < 2 ^ 511) \u2192 Core038.checkedExact q = Except.ok q",
+    "id": "M04"
+  },
+  {
+    "declaration": "Core038.exactDiv_zero",
+    "expected_type": "\u2200 (a : Rat), Core038.exactDiv a 0 = Except.error Core038.NumericError.divisionByZero",
+    "id": "M05"
+  },
+  {
+    "declaration": "Core038.exactDiv_nonzero",
+    "expected_type": "\u2200 (a b : Rat), b.num \u2260 0 \u2192 Core038.exactDiv a b = Core038.checkedExact (a / b)",
+    "id": "M06"
+  },
+  {
+    "declaration": "Core038.intSumFrom_first_error",
+    "expected_type": "\u2200 (acc x : Int) (xs : List Int), \u00ac Core038.IntValid (acc + x) \u2192 Core038.intSumFrom acc (x :: xs) = Except.error Core038.NumericError.overflow",
+    "id": "M07"
+  },
+  {
+    "declaration": "Core038.rescale_sound",
+    "expected_type": "\u2200 (mode : Core038.Rounding) (scale : Nat) (q value : Rat), Core038.rescale mode scale q = Except.ok value \u2192 Core038.FixedValid scale value",
+    "id": "M08"
+  },
+  {
+    "declaration": "Core038.rescale_exact",
+    "expected_type": "\u2200 (mode : Core038.Rounding) (scale : Nat) (q value : Rat), Core038.rescale mode scale q = Except.ok value \u2192 value = mkRat (Core038.roundInteger mode (q * ((10 ^ scale : Nat) : Rat))) (10 ^ scale)",
+    "id": "M09"
+  },
+  {
+    "declaration": "Core038.roundInteger_integral",
+    "expected_type": "\u2200 (mode : Core038.Rounding) (n : Int), Core038.roundInteger mode (n : Rat) = n",
+    "id": "M10"
+  },
+  {
+    "declaration": "Core038.Sequencing.bind_error",
+    "expected_type": "\u2200 (\u03b5 observation \u03b1 \u03b2 : Type) (error : \u03b5) (events : List observation) (next : \u03b1 \u2192 Core038.Sequencing.Evaluation \u03b5 observation \u03b2), Core038.Sequencing.bind (\u03b1 := \u03b1) \u27e8Except.error error, events\u27e9 next = \u27e8Except.error error, events\u27e9",
+    "id": "M11"
+  },
+  {
+    "declaration": "Core038.Sequencing.bind_success",
+    "expected_type": "\u2200 (\u03b5 observation \u03b1 \u03b2 : Type) (value : \u03b1) (events : List observation) (next : \u03b1 \u2192 Core038.Sequencing.Evaluation \u03b5 observation \u03b2), Core038.Sequencing.bind \u27e8Except.ok value, events\u27e9 next = \u27e8(next value).outcome, events ++ (next value).events\u27e9",
+    "id": "M12"
+  },
+  {
+    "declaration": "Core038.Sequencing.and_false",
+    "expected_type": "\u2200 (\u03b5 observation : Type) (events : List observation) (later : Unit \u2192 Core038.Sequencing.Evaluation \u03b5 observation Bool), Core038.Sequencing.andThen \u27e8Except.ok false, events\u27e9 later = \u27e8Except.ok false, events\u27e9",
+    "id": "M13"
+  },
+  {
+    "declaration": "Core038.Sequencing.or_true",
+    "expected_type": "\u2200 (\u03b5 observation : Type) (events : List observation) (later : Unit \u2192 Core038.Sequencing.Evaluation \u03b5 observation Bool), Core038.Sequencing.orThen \u27e8Except.ok true, events\u27e9 later = \u27e8Except.ok true, events\u27e9",
+    "id": "M14"
+  },
+  {
+    "declaration": "Core038.Sequencing.present_skips_default",
+    "expected_type": "\u2200 (\u03b5 observation \u03b1 : Type) (value : \u03b1) (events : List observation) (fallback : Unit \u2192 Core038.Sequencing.Evaluation \u03b5 observation \u03b1), Core038.Sequencing.valueOr \u27e8Except.ok (some value), events\u27e9 fallback = \u27e8Except.ok value, events\u27e9",
+    "id": "M15"
+  },
+  {
+    "declaration": "Core038.Sequencing.false_guard_skips_payload",
+    "expected_type": "\u2200 (\u03b5 observation \u03b1 : Type) (events : List observation) (payload : Unit \u2192 Core038.Sequencing.Evaluation \u03b5 observation \u03b1), Core038.Sequencing.guarded \u27e8Except.ok false, events\u27e9 payload = \u27e8Except.ok none, events\u27e9",
+    "id": "M16"
+  },
+  {
+    "declaration": "Core038.Sequencing.guard_error",
+    "expected_type": "\u2200 (\u03b5 observation \u03b1 : Type) (error : \u03b5) (events : List observation) (payload : Unit \u2192 Core038.Sequencing.Evaluation \u03b5 observation \u03b1), Core038.Sequencing.guarded \u27e8Except.error error, events\u27e9 payload = \u27e8Except.error error, events\u27e9",
+    "id": "M17"
+  },
+  {
+    "declaration": "Core038.integer_add_overflow",
+    "expected_type": "Core038.intAdd Core038.intMax 1 = Except.error Core038.NumericError.overflow",
+    "id": "M18"
+  },
+  {
+    "declaration": "Core038.integer_sub_overflow",
+    "expected_type": "Core038.intSub Core038.intMin 1 = Except.error Core038.NumericError.overflow",
+    "id": "M19"
+  },
+  {
+    "declaration": "Core038.integer_sum_intermediate_overflow",
+    "expected_type": "Core038.intSum [Core038.intMax, 1, -1] = Except.error Core038.NumericError.overflow",
+    "id": "M20"
+  },
+  {
+    "declaration": "Core038.round_half_even_positive",
+    "expected_type": "Core038.roundInteger Core038.Rounding.halfEven (mkRat 5 2) = 2",
+    "id": "M21"
+  },
+  {
+    "declaration": "Core038.round_half_even_negative",
+    "expected_type": "Core038.roundInteger Core038.Rounding.halfEven (mkRat (-5) 2) = -2",
+    "id": "M22"
+  },
+  {
+    "declaration": "Core038.round_half_up_negative",
+    "expected_type": "Core038.roundInteger Core038.Rounding.halfUp (mkRat (-5) 2) = -3",
+    "id": "M23"
+  },
+  {
+    "declaration": "Core038.round_down_negative",
+    "expected_type": "Core038.roundInteger Core038.Rounding.down (mkRat (-121) 100) = -1",
+    "id": "M24"
+  },
+  {
+    "declaration": "Core038.round_up_negative",
+    "expected_type": "Core038.roundInteger Core038.Rounding.up (mkRat (-121) 100) = -2",
+    "id": "M25"
+  },
+  {
+    "declaration": "Core038.round_floor_negative",
+    "expected_type": "Core038.roundInteger Core038.Rounding.floor (mkRat (-121) 100) = -2",
+    "id": "M26"
+  },
+  {
+    "declaration": "Core038.round_ceiling_negative",
+    "expected_type": "Core038.roundInteger Core038.Rounding.ceiling (mkRat (-121) 100) = -1",
+    "id": "M27"
+  },
+  {
+    "declaration": "Core038.rescale_eighth_half_even",
+    "expected_type": "Core038.rescale Core038.Rounding.halfEven 2 (mkRat 1 8) = Except.ok (mkRat 3 25)",
+    "id": "M28"
+  },
+  {
+    "declaration": "Core038.division_zero_regression",
+    "expected_type": "Core038.exactDiv 1 0 = Except.error Core038.NumericError.divisionByZero",
+    "id": "M29"
+  },
+  {
+    "declaration": "Core038.exact_511_bound_regression",
+    "expected_type": "Core038.checkedExact (mkRat (2 ^ 511) 1) = Except.error Core038.NumericError.exactBound",
+    "id": "M30"
+  }
+]

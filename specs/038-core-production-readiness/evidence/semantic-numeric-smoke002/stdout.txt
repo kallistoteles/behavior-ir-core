@@ -1,0 +1,30 @@
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric002/project/Core038/Numeric.lean:103:51: error: unsolved goals
+acc x : Int
+xs : List Int
+h : ¬IntValid (acc + x)
+⊢ (do
+      let next ← Except.error NumericError.overflow
+      intSumFrom next xs) =
+    Except.error NumericError.overflow
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric002/project/Core038/Numeric.lean:104:43: warning: This simp argument is unused:
+  Except.bind
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [intSumFrom, intAdd, checkedInt, h]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric002/project/Core038/Numeric.lean:126:67: error: Tactic `decide` failed to reduce
+  @decide (rescale Rounding.halfEven 2 (mkRat 1 8) = Except.ok (mkRat 3 25))
+    (instDecidableEqExcept_core038 (rescale Rounding.halfEven 2 (mkRat 1 8)) (Except.ok (mkRat 3 25)))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqExcept_core038`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decLe`, `Nat.decLt`, and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match rescale Rounding.halfEven 2 (mkRat 1 8), Except.ok (mkRat 3 25) with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric002/project/Core038/Numeric.lean:128:70: warning: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric002/project/Core038/Numeric.lean:128:70: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information

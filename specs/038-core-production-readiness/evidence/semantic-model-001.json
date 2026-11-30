@@ -1,0 +1,164 @@
+{
+  "format": "core038.semantic-model-validation.v1",
+  "subject": "Independent bounded numeric and evaluation-sequencing foundations only",
+  "proofs": [
+    {
+      "case": "baseline",
+      "proof_result": "evidence/semantic-model-001/finalbase001-proof-result.json",
+      "proof_result_sha256": "d57c2e3c91c0e24fd4e1e780c5248fb08c32c317ee700fbb1b1042d3343fd7f3",
+      "source_subject": "evidence/semantic-model-001/finalbase001-subject.json",
+      "export": "evidence/semantic-model-001/finalbase001-roots.jsonl.gz",
+      "export_gzip_sha256": "08fad5357fb47b7743c0aa24475fda77e58712c44dacadf6e120872abe0d5b28",
+      "export_sha256": "ec93c8624949375bf2be8007b8af1559711da3859ab732c5b4824f9cc22fa85a",
+      "export_bytes": 6595891,
+      "gzip_bytes": 1058428,
+      "roots": 30,
+      "declarations": 2224,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scope": "selected_expected_root_transitive_dependencies"
+    },
+    {
+      "case": "benign-comment",
+      "proof_result": "evidence/semantic-model-001/finalbenign001-proof-result.json",
+      "proof_result_sha256": "9212d4a0fd11ef4436c7a8a2d9ff06692d2b11b6a7d439c4961aa6ba0ef5b8b2",
+      "source_subject": "evidence/semantic-model-001/finalbenign001-subject.json",
+      "export": "evidence/semantic-model-001/finalbenign001-roots.jsonl.gz",
+      "export_gzip_sha256": "08fad5357fb47b7743c0aa24475fda77e58712c44dacadf6e120872abe0d5b28",
+      "export_sha256": "ec93c8624949375bf2be8007b8af1559711da3859ab732c5b4824f9cc22fa85a",
+      "export_bytes": 6595891,
+      "gzip_bytes": 1058428,
+      "roots": 30,
+      "declarations": 2224,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "scope": "selected_expected_root_transitive_dependencies"
+    }
+  ],
+  "controls": [
+    {
+      "case": "wide-int",
+      "status": "rejected_by_model_theorem",
+      "result": "evidence/semantic-model-001/finalwideint001-control.json",
+      "sha256": "213c898882ed018f49cc6b6a3a4bdbef5867912285b9063fb66d9a58522ea866"
+    },
+    {
+      "case": "wide-exact",
+      "status": "rejected_by_model_theorem",
+      "result": "evidence/semantic-model-001/finalwideexact001-control.json",
+      "sha256": "e1caaba27cddf57055f429012f9a0b88a37767ed42b1b3d2c5dae75e788fca31"
+    },
+    {
+      "case": "wrong-half-up",
+      "status": "rejected_by_model_theorem",
+      "result": "evidence/semantic-model-001/finalhalfup001-control.json",
+      "sha256": "aef34e6ea68da0d9d7302ed7c67d95d9cd1f4a8b8ee9a230cfab7354e7e966e8"
+    },
+    {
+      "case": "late-overflow",
+      "status": "rejected_by_model_theorem",
+      "result": "evidence/semantic-model-001/finaloverflow001-control.json",
+      "sha256": "8782911bef0e18c87c876efedc3f035783c15cccd90d8448a93fd8e776902523"
+    },
+    {
+      "case": "eager-and",
+      "status": "rejected_by_model_theorem",
+      "result": "evidence/semantic-model-001/finaleager001-control.json",
+      "sha256": "e31d72a310558e0cedf0eb3f14da34fb38fb5f77df86cba385de7f51e0f90922"
+    },
+    {
+      "case": "weak-root",
+      "status": "rejected_by_expected_type_or_axiom_audit",
+      "result": "evidence/semantic-model-001/finalweak001-control.json",
+      "sha256": "8f369ed51f316190453ae3c4a23bde882520e07f8d4e4a93b7f5f5d7bb22ddc3"
+    },
+    {
+      "case": "axiom-root",
+      "status": "rejected_by_expected_type_or_axiom_audit",
+      "result": "evidence/semantic-model-001/finalaxiom001-control.json",
+      "sha256": "b023efe808ada52a7fff4a1c0e73386df615adf094eba4e2bf6f53c141d3fb01"
+    }
+  ],
+  "receipts": [
+    {
+      "run": "semantic-numeric-smoke001",
+      "receipt_sha256": "18c9ff4225976b8b4704cc30e3f2e15952a95544dbe59f7e8c6218e8f69ee30c",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 21966939329
+    },
+    {
+      "run": "semantic-numeric-smoke002",
+      "receipt_sha256": "09b2f5e2addab41f180b10c4e02e72e31ccdc3ac48917cc85ecde23b03fc55ab",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 2092835490
+    },
+    {
+      "run": "semantic-numeric-smoke003",
+      "receipt_sha256": "cfbdedbe7b7d3e3c6cb4f8dde72abb50313979fc0215c23a1bbe7a7b00cd626b",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 2123501233
+    },
+    {
+      "run": "semantic-model-smoke004",
+      "receipt_sha256": "91ee1a915a1bc2c36a64306ac1a8279d2d36a5670958466100d8d39e4978abee",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 2364765228
+    },
+    {
+      "run": "semantic-model-smoke005",
+      "receipt_sha256": "6b1efa3d9ba4db20e94b9a1443cc06354b02d414730392e067f6f8d58611c02d",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 3442597169
+    },
+    {
+      "run": "semantic-model-proof001",
+      "receipt_sha256": "41fa48420a9b6e089b5a31c38f6a943ae831c19e9accc921b664eb266b716bbd",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 103257540096
+    },
+    {
+      "run": "semantic-model-controls001",
+      "receipt_sha256": "d54c83796a3d9ced722417f6227ea2fb9efdc49b2fec5ce6160f97e42322d2ab",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 9526432603
+    },
+    {
+      "run": "semantic-model-policy-controls001",
+      "receipt_sha256": "10317142177259ede6edd060707a19e189a0e45398bed0ace9a312fffc11317d",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 132069001216
+    },
+    {
+      "run": "semantic-model-final001",
+      "receipt_sha256": "ff23aa41eef960453c923d65a8af0230de103bf9288a4d68085740638f2ad85e",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 169242112573
+    }
+  ],
+  "checker_source_files": 43,
+  "runtime_source_changed": false,
+  "native_correspondence": "unestablished",
+  "whole_model_complete": false,
+  "whole_product_complete": false,
+  "limits": [
+    "No generic expression/query/rule/migration/normalization model closure",
+    "No actual Rust/native P1-P8 closure follows from model proofs",
+    "Decimal/exact text grammar and full representation/library refinement remain open",
+    "No final canonical release, independent product reproduction or endpoint latency acceptance"
+  ]
+}

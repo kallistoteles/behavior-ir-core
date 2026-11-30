@@ -1,0 +1,39 @@
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:97:18: warning: This simp argument is unused:
+  Rat.ofInt
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [exactDiv]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:101:51: error: unsolved goals
+acc x : Int
+xs : List Int
+h : ¬IntValid (acc + x)
+⊢ (do
+      let next ← Except.error NumericError.overflow
+      intSumFrom next xs) =
+    Except.error NumericError.overflow
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:105:51: error: failed to synthesize
+  Decidable (intAdd intMax 1 = Except.error NumericError.overflow)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:106:51: error: failed to synthesize
+  Decidable (intSub intMin 1 = Except.error NumericError.overflow)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:107:58: error: failed to synthesize
+  Decidable (intSum [intMax, 1, -1] = Except.error NumericError.overflow)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:115:67: error: failed to synthesize
+  Decidable (rescale Rounding.halfEven 2 (mkRat 1 8) = Except.ok (mkRat 3 25))
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:116:54: error: failed to synthesize
+  Decidable (exactDiv 1 0 = Except.error NumericError.divisionByZero)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/numeric001/project/Core038/Numeric.lean:117:70: error: failed to synthesize
+  Decidable (checkedExact (mkRat (2 ^ 511) 1) = Except.error NumericError.exactBound)
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.

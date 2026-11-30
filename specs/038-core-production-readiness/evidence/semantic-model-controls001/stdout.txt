@@ -1,0 +1,95 @@
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:91:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the type `Except.ok n = Except.ok value` of `h`
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+n value : Int
+h : Except.ok n = Except.ok value
+⊢ value = n ∧ IntValid value
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:94:54: error: unsolved goals
+n : Int
+⊢ IntValid n
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:109:2: error: Tactic `rfl` failed: The left-hand side
+  do
+    let next ← Except.ok (acc + x)
+    intSumFrom next xs
+is not definitionally equal to the right-hand side
+  Except.error NumericError.overflow
+
+acc x : Int
+xs : List Int
+h : ¬IntValid (acc + x)
+⊢ (do
+      let next ← Except.ok (acc + x)
+      intSumFrom next xs) =
+    Except.error NumericError.overflow
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:108:45: error: This simp argument is unused:
+  ite_eq_right h
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [intSumFrom, intAdd, checkedInt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:127:20: error: This simp argument is unused:
+  valid
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [checkedInt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:153:72: error: Tactic `decide` proved that the proposition
+  intAdd intMax 1 = Except.error NumericError.overflow
+is false
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:154:72: error: Tactic `decide` proved that the proposition
+  intSub intMin 1 = Except.error NumericError.overflow
+is false
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideint001/project/Core038/Numeric.lean:155:92: error: Tactic `decide` proved that the proposition
+  intSum [intMax, 1, -1] = Except.error NumericError.overflow
+is false
+
+
+{"case": "wide-int", "expected_failed_theorem": "checkedInt_sound", "failed_module": "Core038.Numeric", "status": "rejected_by_model_theorem", "subject": {"case": "wide-int", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "4e20be0d3d93b1337a1150bb1e1783b656511fd40c20040f0e024b5a942ca935", "Core038.ProofRoot": "c45864dfdda12bf28a236177d6a8bc047393d3f45aebc93440a0f9d929e775c1", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673"}, "whole_model_complete": false}}
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideexact001/project/Core038/Numeric.lean:131:2: error: Type mismatch
+  (checkedExact_sound q value h).right
+has type
+  ExactValid value
+but is expected to have type
+  value.num.natAbs < 2 ^ 511 ∧ value.den < 2 ^ 511
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideexact001/project/Core038/Numeric.lean:135:31: error: Type mismatch
+  h
+has type
+  q.num.natAbs < 2 ^ 511 ∧ q.den < 2 ^ 511
+but is expected to have type
+  ExactValid q
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/wideexact001/project/Core038/Numeric.lean:168:97: error: Tactic `decide` proved that the proposition
+  checkedExact (mkRat (2 ^ 511) 1) = Except.error NumericError.exactBound
+is false
+
+
+{"case": "wide-exact", "expected_failed_theorem": "checkedExact_native_bounds", "failed_module": "Core038.Numeric", "status": "rejected_by_model_theorem", "subject": {"case": "wide-exact", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "8f6eae70635cef90d912b9accd48a7b7f8bb5084e5df9324dabd2447529939e6", "Core038.ProofRoot": "c45864dfdda12bf28a236177d6a8bc047393d3f45aebc93440a0f9d929e775c1", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673"}, "whole_model_complete": false}}
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/halfup001/project/Core038/Numeric.lean:158:80: error: Tactic `decide` proved that the proposition
+  roundInteger Rounding.halfUp (mkRat (-5) 2) = -3
+is false
+
+
+{"case": "wrong-half-up", "expected_failed_theorem": "round_half_up_negative", "failed_module": "Core038.Numeric", "status": "rejected_by_model_theorem", "subject": {"case": "wrong-half-up", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "878f52485d6ff6356f8292b301d70a7b29ea0a9aa70c9f103dadd95b2868725d", "Core038.ProofRoot": "c45864dfdda12bf28a236177d6a8bc047393d3f45aebc93440a0f9d929e775c1", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673"}, "whole_model_complete": false}}
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/overflow001/project/Core038/Numeric.lean:155:92: error: Tactic `decide` proved that the proposition
+  intSum [intMax, 1, -1] = Except.error NumericError.overflow
+is false
+
+
+{"case": "late-overflow", "expected_failed_theorem": "integer_sum_intermediate_overflow", "failed_module": "Core038.Numeric", "status": "rejected_by_model_theorem", "subject": {"case": "late-overflow", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "1eb5e6dda6491ccdf15f216bfebfaebc3f4d3ea32e9f2be78f116c1d6a549d00", "Core038.ProofRoot": "c45864dfdda12bf28a236177d6a8bc047393d3f45aebc93440a0f9d929e775c1", "Core038.Sequencing": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673"}, "whole_model_complete": false}}
+/var/tmp/behavior-ir-core036-v2/w039/model-checks/eagerand001/project/Core038/Sequencing.lean:50:63: error: unsolved goals
+ε observation : Type
+events : List observation
+later : Unit → Evaluation ε observation Bool
+⊢ (match (later ()).outcome with
+        | Except.error error => { outcome := Except.error error, events := (later ()).events }
+        | Except.ok value => { outcome := Except.ok false, events := (later ()).events }).outcome =
+      Except.ok false ∧
+    (match (later ()).outcome with
+        | Except.error error => { outcome := Except.error error, events := (later ()).events }
+        | Except.ok value => { outcome := Except.ok false, events := (later ()).events }).events =
+      []
+
+
+{"case": "eager-and", "expected_failed_theorem": "and_false", "failed_module": "Core038.Sequencing", "status": "rejected_by_model_theorem", "subject": {"case": "eager-and", "format": "core038.semantic-model-subject.v1", "mode": "smoke", "native_correspondence": "unestablished", "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b", "source_sha256": {"Core038.Numeric": "f597f2fa39befb469899a764113f45758416619ca9efc8e43641306ce05869b5", "Core038.ProofRoot": "c45864dfdda12bf28a236177d6a8bc047393d3f45aebc93440a0f9d929e775c1", "Core038.Sequencing": "53b31eb64a4d1598b286fe7eb24faec99ceba9246c55c7ccdb0198ebb7324791"}, "whole_model_complete": false}}

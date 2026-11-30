@@ -92,3 +92,7 @@ T019/T020/T023/T024/T028: immutable RecoveryRecord, separate RecoveryBackend, pr
 ## Language/observation inventory completion
 
 T006 complete: source-bound AST catalog of69 Rust files,100 enums/432 variants,1698 fields,1759 callable signatures and19 complete schema documents/4454 object sites, with15 families, existing candidate regression links and required P1–P8 root links. Three tool tests, Clippy/format checks, actual changed-Rust shape controls, omission controls and stale-artifact red/new-artifact green passed. The39 old variant lists are retained as an independent scope check. Numeric constants and supported module versions are obtained from actual source. See coverage-index.md; this closes inventory only. T007 and every actual-source root remain open; contracts/correspondence.md is a theorem contract, not a checked model.
+
+## Independent model foundations (T007 remains open)
+
+Thirty arithmetic/sequencing roots passed fresh kernel checking over2224 transitive declarations, with five semantic mutation rejections, expected-type/axiom controls and a benign-source rerun. This is an independent partial model; generic typed language, queries, lifecycle, reads, migrations, normalization and native/library representation relations remain. See model/README.md and evidence/semantic-model-001.json.

@@ -31,3 +31,5 @@ Journal increment: [checkpoint-003.md](checkpoint-003.md), [contract](contracts/
 Action recovery increment: [checkpoint-004.md](checkpoint-004.md), [contract](contracts/recovery.md), [source-bound results](evidence/operation-recovery-001.json).41 selected tests pass; these are not the full final-source canonical suite.
 
 Language/observation inventory is complete: [readable index](coverage-index.md), [full machine catalog](coverage.json), [required correspondence roots](contracts/correspondence.md). Actual native/formal relations and per-construct executed comparison coverage remain open; no production or language correctness follows from this catalog.
+
+Independent model increment: [checkpoint-006.md](checkpoint-006.md), [model scope](model/README.md), [fresh proof/control results](evidence/semantic-model-001.json).30 arithmetic/sequencing roots passed; no native correspondence or whole-language closure follows.

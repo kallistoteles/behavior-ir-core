@@ -25,6 +25,14 @@ def main():
  env.update(PATH=':'.join([schema,str(Path(native['rustc']['path']).parent),str(Path(native['cargo']['path']).parent),'/nix/store/r18v8s4xdj0qz2xxrm9fxij5xfi9galp-coreutils-full-9.11/bin']+base+os.environ.get('PATH','').split(':')),RUSTC=native['rustc']['path'],CARGO_HOME=str(P/'cargo-home'),CARGO_TARGET_DIR=str(P/'target'),TMPDIR=str(P/'tmp'),PYTHONDONTWRITEBYTECODE='1',RUST_TEST_THREADS='1',BEHAVIOR_BIN=str(P/'target/debug/behavior'),BEHAVIOR_COMMAND_DEMO_BIN=str(P/'target/consumer/debug/examples/durable_commands'),LC_ALL='C.UTF-8',CARGO_PROFILE_DEV_OPT_LEVEL='1',CARGO_PROFILE_TEST_OPT_LEVEL='1',CARGO_PROFILE_DEV_OVERFLOW_CHECKS='true',CARGO_PROFILE_TEST_OVERFLOW_CHECKS='true',CARGO_PROFILE_DEV_DEBUG_ASSERTIONS='true',CARGO_PROFILE_TEST_DEBUG_ASSERTIONS='true')
  runner=GateRunner37(profile_path=F/'inputs/profile-qa-opt1.json',expected_sha=SHA,allocation_path=F/'inputs/allocation.json')
  runner.control_paths=(F,R/'scripts/check-boundary.sh',R/'scripts/tests/test_check_boundary.sh',R/'crates/behavior-cli/src/lib.rs',R/'crates/behavior-cli/tests/cli_delivery.rs')
+ if any('inputs/model_gate.py' in str(arg) for arg in sys.argv[2:]):
+  proof_tools=json.loads(read(F/'inputs/semantic-model-tools.json'))
+  checker_paths=[]
+  for ref in proof_tools['checker_sources']:
+   path=guarded(R/ref['path']);data=read(path)
+   if len(data)!=ref['bytes'] or hashlib.sha256(data).hexdigest()!=ref['sha256']:raise ValueError('ModelCheckerSourceIdentity')
+   checker_paths.append(path)
+  runner.control_paths=(*runner.control_paths,*checker_paths)
  # Bind the actual allowed production source tree and changed/untracked CLI test.
  # These explicit index paths exclude all historical experimental artifacts.
  paths=subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','ls-files','-z','--','crates','scripts','consumer','tests','schema','.github','api','.cargo','ARCHITECTURE.md','README.md','rustfmt.toml','.rustfmt.toml','rust-toolchain.toml','Cargo.toml','Cargo.lock'],cwd=R).decode().split('\0')
