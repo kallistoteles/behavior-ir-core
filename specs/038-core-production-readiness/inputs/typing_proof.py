@@ -92,14 +92,15 @@ def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingProofName")
     case = sys.argv[2] if len(sys.argv)>2 else "baseline"
-    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native","identity","identity-wrong-native","identity-weak","identity-axiom","identity-wrong-metadata","representation","representation-wrong-native","representation-weak","representation-axiom","representation-benign","support","support-wrong-native","support-weak","support-axiom","support-benign","operands","operands-weak","operands-axiom","operands-benign","operands-wrong-native"]:
+    if case not in ["baseline","benign-comment","weak-root","axiom-root","wrong-shape","wrong-native","identity","identity-wrong-native","identity-weak","identity-axiom","identity-wrong-metadata","representation","representation-wrong-native","representation-weak","representation-axiom","representation-benign","support","support-wrong-native","support-weak","support-axiom","support-benign","operands","operands-weak","operands-axiom","operands-benign","operands-wrong-native","dispatch","dispatch-benign","dispatch-weak","dispatch-axiom","dispatch-wrong-native"]:
         raise ValueError("TypingProofControl")
     config = tools()
-    operands = case.startswith("operands")
+    dispatch = case.startswith("dispatch")
+    operands = case.startswith("operands") or dispatch
     identity = case.startswith("identity")
     representation = case.startswith("representation") or case.startswith("support") or operands
     support = case.startswith("support") or operands
-    roots_file = "inputs/typing-operands-roots.json" if operands else ("inputs/typing-support-roots.json" if support else ("inputs/typing-representation-roots.json" if representation else ("inputs/typing-identity-roots.json" if identity else "inputs/typing-proof-roots.json")))
+    roots_file = "inputs/typing-dispatch-roots.json" if dispatch else ("inputs/typing-operands-roots.json" if operands else ("inputs/typing-support-roots.json" if support else ("inputs/typing-representation-roots.json" if representation else ("inputs/typing-identity-roots.json" if identity else "inputs/typing-proof-roots.json"))))
     roots = json.loads(read(guarded(F / roots_file)))
     plan = {"producer_work":"model005","producer_run":"typing-model-elaborate005","candidate_work":"typingcandidate008","source_case":"baseline"}
     if len(sys.argv)>3:
@@ -108,7 +109,7 @@ def main():
     if set(plan)!={"producer_work","producer_run","candidate_work","source_case"}: raise ValueError("TypingProofSourcePlan")
     for key in ["producer_work","producer_run","candidate_work"]:
         if not plan[key].replace("-","").isalnum(): raise ValueError("TypingProofProducerName")
-    if plan["source_case"] not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale","wrong-order-mask","wrong-integer-classifier","wrong-unary-arity"]: raise ValueError("TypingProofSourceCase")
+    if plan["source_case"] not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale","wrong-order-mask","wrong-integer-classifier","wrong-unary-arity","wrong-some-dispatch"]: raise ValueError("TypingProofSourceCase")
     producer = guarded(P / "typing-models" / plan["producer_work"])
     producer_receipt = guarded(F / "evidence" / plan["producer_run"] / "receipt.json")
     receipt = json.loads(read(producer_receipt))
@@ -133,6 +134,10 @@ def main():
         before = b"Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),"
         if expected.count(before)!=1 or case!="wrong-native": raise ValueError("TypingWrongNativeControlPlan")
         expected = expected.replace(before,b"Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),",1)
+    elif plan["source_case"] == "wrong-some-dispatch":
+        before = b"fn exact_op(sig: &OpSig, operands: &[Type]) -> Option<Typed> {\n"
+        if expected.count(before)!=1 or case!="dispatch-wrong-native": raise ValueError("TypingWrongDispatchPlan")
+        expected = expected.replace(before,before+b"    if matches!(sig, OpSig::Some) { return None; }\n",1)
     elif plan["source_case"] == "wrong-unary-arity":
         before = b"if operands.len() != 1 { return Err(TypeCode::TypeMismatch); }"
         if expected.count(before)!=1 or case!="operands-wrong-native": raise ValueError("TypingWrongArityPlan")
@@ -158,6 +163,7 @@ def main():
     if case=="identity-wrong-native" and plan["source_case"]!="wrong-conversion": raise ValueError("TypingWrongConversionRequired")
     if case=="identity-wrong-metadata" and plan["source_case"]!="ignore-nominal-scale": raise ValueError("TypingWrongMetadataRequired")
     if case=="representation-wrong-native" and plan["source_case"]!="wrong-order-mask": raise ValueError("TypingWrongPermissionRequired")
+    if case=="dispatch-wrong-native" and plan["source_case"]!="wrong-some-dispatch": raise ValueError("TypingWrongDispatchRequired")
     if case=="operands-wrong-native" and plan["source_case"]!="wrong-unary-arity": raise ValueError("TypingWrongArityRequired")
     if case=="support-wrong-native" and plan["source_case"]!="wrong-integer-classifier": raise ValueError("TypingWrongNumericRequired")
     if candidate != expected: raise ValueError("TypingProofCandidateSourceCase")
@@ -212,10 +218,11 @@ def main():
     modules = ["Core038.TypingIdentity"] if identity else (["Core038.Numeric", "Core038.ValueDomain", "Core038.TypingRules", "Core038.TypingIdentity", "Core038.TypingCheck", "Core038.TypingRepresentation"] if representation else ["Core038.Numeric", "Core038.ValueDomain", "Core038.TypingCheck"])
     if support: modules += ["Core038.TypingOperators", "Core038.TypingSupport"]
     if operands: modules += ["Core038.UnaryTyping", "Core038.TypingOperands"]
+    if dispatch: modules += ["Core038.UnaryDispatch", "Core038.TypingDispatch"]
     bindings = {}
     for module in modules:
         relative = module.replace(".","/")+".lean"
-        typing_sources = {"Core038.TypingIdentity":"Identity.lean","Core038.TypingCheck":"CheckType.lean","Core038.TypingRepresentation":"Representation.lean","Core038.TypingSupport":"Support.lean","Core038.TypingOperands":"Operands.lean"}
+        typing_sources = {"Core038.TypingIdentity":"Identity.lean","Core038.TypingCheck":"CheckType.lean","Core038.TypingRepresentation":"Representation.lean","Core038.TypingSupport":"Support.lean","Core038.TypingOperands":"Operands.lean","Core038.TypingDispatch":"Dispatch.lean"}
         source = F / "model/TypingPrimitives" / typing_sources[module] if module in typing_sources else F / "model" / relative
         data = read(guarded(source))
         if identity and case in ["identity-weak","identity-axiom"]:
@@ -234,6 +241,17 @@ def main():
                 if case == "representation-axiom":
                     ty = next(root["expected_type"] for root in roots if root["declaration"]=="Core038.TypingRepresentation.extracted_permission_flags")
                     replacement = "axiom injectedRepresentationLaw : "+ty+"\ntheorem extracted_permission_flags : "+ty+" := injectedRepresentationLaw\n\n"
+                text = text[:start]+replacement+text[end:]
+            data = text.encode()
+        if module == "Core038.TypingDispatch":
+            text = data.decode()
+            if case == "dispatch-benign": text += "\n-- Benign public dispatch proof comment.\n"
+            if case in ["dispatch-weak","dispatch-axiom"]:
+                start = text.index("theorem present_exact"); end = text.index("end Core038.TypingDispatch",start)
+                replacement = "theorem present_exact : True := by trivial\n\n"
+                if case == "dispatch-axiom":
+                    ty = next(root["expected_type"] for root in roots if root["declaration"]=="Core038.TypingDispatch.present_exact")
+                    replacement = "axiom injectedDispatchLaw : "+ty+"\ntheorem present_exact : "+ty+" := injectedDispatchLaw\n\n"
                 text = text[:start]+replacement+text[end:]
             data = text.encode()
         if module == "Core038.TypingOperands":
@@ -274,7 +292,7 @@ def main():
                     replacement = "axiom injectedTypingLaw : "+ty+"\ntheorem check_type_matches_shape : "+ty+" := injectedTypingLaw\n\n"
                 text = text[:start]+replacement+text[end:]
             data = text.encode()
-        if operands and module != "Core038.TypingOperands" and data != read(guarded(source)):
+        if operands and module != ("Core038.TypingDispatch" if dispatch else "Core038.TypingOperands") and data != read(guarded(source)):
             raise ValueError("OperandControlEscapedModule")
         target = guarded(project / relative)
         target.parent.mkdir(parents=True, exist_ok=True); target.write_bytes(data); bindings[module] = sha(data)
@@ -292,7 +310,7 @@ def main():
         "original_owner_sha256":sha(original),"candidate_owner_sha256":sha(candidate),
         "original_check_type_source_sha256":sha(function(original)),"candidate_check_type_source_sha256":sha(function(candidate)),
         "check_type_source_identical":function(original)==function(candidate),
-        "scope":("Exact arity and three unary branch helpers against independent semantics; public exact_op dispatcher, native/library/cfg correspondence and whole Core remain open." if operands else "Complete field-preserving extracted-carrier/independent-model representation laws. No native heap/library/compiler/cfg admission follows. Whole Core remains incomplete." if representation else ("Full raw type/metadata equality and exact conversion of the source-bound extracted candidate. No mask/scale truncation or hash injectivity assumption. Rust heap/library/compiler/cfg adequacy and whole-Core remain unestablished." if identity else "Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open."))}
+        "scope":("Complete extracted public Not/IsNone/IsSome/Some typing, exact pre-dispatch scans and Some Exact rejection. Native/library/compiler/cfg/refactor correspondence, other operators and whole Core remain open." if dispatch else "Exact arity and three unary branch helpers against independent semantics; public exact_op dispatcher, native/library/cfg correspondence and whole Core remain open." if operands else "Complete field-preserving extracted-carrier/independent-model representation laws. No native heap/library/compiler/cfg admission follows. Whole Core remains incomplete." if representation else ("Full raw type/metadata equality and exact conversion of the source-bound extracted candidate. No mask/scale truncation or hash injectivity assumption. Rust heap/library/compiler/cfg adequacy and whole-Core remain unestablished." if identity else "Candidate check_type option-shape law against the independent model, all type constructors. Ordinary/benign cases retain production function bytes; wrong-native explicitly changes one branch and must fail the semantic theorem. Complete metadata/native/library/cfg refinement is not established. Other67 bodies and whole-Core P1-P8 remain open."))}
     guarded(work / "subject.json").write_text(json.dumps(subject,sort_keys=True)+"\n")
     from check_proofs import check_declared_proof_v2
     try:
@@ -300,16 +318,23 @@ def main():
             env=env,modules=modules,roots=roots,expected_files=bindings,out=guarded(work / "check"),
             kernel_mode="selected-root-literal-replay-v2",imported_context=imported)
     except ValueError as error:
-        if case in ["weak-root","axiom-root","identity-weak","identity-axiom","representation-weak","representation-axiom","support-weak","support-axiom","operands-weak","operands-axiom"]:
+        if case in ["weak-root","axiom-root","identity-weak","identity-axiom","representation-weak","representation-axiom","support-weak","support-axiom","operands-weak","operands-axiom","dispatch-weak","dispatch-axiom"]:
             audit = read(guarded(work / "check/lean-Audit/stdout.txt")).decode()
-            reason = "Wrong expected theorem type" if case in ["weak-root","identity-weak","representation-weak","support-weak","operands-weak"] else "Unexpected transitive axiom"
+            reason = "Wrong expected theorem type" if case in ["weak-root","identity-weak","representation-weak","support-weak","operands-weak","dispatch-weak"] else "Unexpected transitive axiom"
             if str(error)!="DeclaredProofCommand:lean-Audit" or reason not in audit: raise
             if case=="operands-axiom" and "Unexpected transitive axiom in Core038.TypingOperands.present_exact" not in audit: raise
-        elif case in ["wrong-shape","wrong-native","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","support-wrong-native","operands-wrong-native"]:
+            if case=="dispatch-axiom" and "Unexpected transitive axiom in Core038.TypingDispatch.present_exact" not in audit: raise
+        elif case in ["wrong-shape","wrong-native","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","support-wrong-native","operands-wrong-native","dispatch-wrong-native"]:
             from model_gate import theorem_range
-            source = read(project / ("Core038/TypingOperands.lean" if operands else ("Core038/TypingSupport.lean" if support else ("Core038/TypingRepresentation.lean" if representation else ("Core038/TypingIdentity.lean" if identity else "Core038/TypingCheck.lean"))))).decode()
-            start,end = theorem_range(source,"one_operand_exact" if operands else ("numeric_exact" if support else ("extracted_permission_flags" if representation else ("nominal_eq_exact" if case=="identity-wrong-metadata" else ("coerce_exact" if identity else "check_type_matches_shape")))))
-            label = "lean-Core038-TypingOperands" if operands else ("lean-Core038-TypingSupport" if support else ("lean-Core038-TypingRepresentation" if representation else ("lean-Core038-TypingIdentity" if identity else "lean-Core038-TypingCheck")))
+            if dispatch: module_name, theorem_name = "TypingDispatch", "op_present_pre"
+            elif operands: module_name, theorem_name = "TypingOperands", "one_operand_exact"
+            elif support: module_name, theorem_name = "TypingSupport", "numeric_exact"
+            elif representation: module_name, theorem_name = "TypingRepresentation", "extracted_permission_flags"
+            elif identity: module_name, theorem_name = "TypingIdentity", ("nominal_eq_exact" if case=="identity-wrong-metadata" else "coerce_exact")
+            else: module_name, theorem_name = "TypingCheck", "check_type_matches_shape"
+            source = read(project / ("Core038/"+module_name+".lean")).decode()
+            start,end = theorem_range(source,theorem_name)
+            label = "lean-Core038-"+module_name
             diagnostic = read(work / ("check/"+label+"/stdout.txt")).decode()
             lines = [int(v)for v in re.findall(r"\.lean:(\d+):\d+: error(?:\([^)]+\))?:",diagnostic)]
             if str(error)!="DeclaredProofCommand:"+label or "unsolved goals" not in diagnostic or not any(start<=line<=end for line in lines): raise
@@ -318,12 +343,13 @@ def main():
             if support: reason = "Actually compiled/extracted wrong Rust Int numeric classifier rejected at the exact numeric theorem"
             if identity: reason = "Actually compiled/extracted wrong Rust conversion rejected at the exact conversion theorem"
             if operands: reason = "Actually compiled/extracted wrong Rust unary arity rejected at one_operand_exact"
+            if dispatch: reason = "Actually compiled/extracted Rust bypass of Some pre-dispatch rejected at op_present_pre"
             if case=="identity-wrong-metadata": reason = "Actually compiled/extracted Rust metadata omission rejected at complete nominal equality theorem"
         else: raise
         result = {"status":"rejected_by_expected_semantic_or_audit_control","case":case,"reason":reason,"whole_product_complete":False}
         guarded(work / "control-result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
         print(json.dumps(result,sort_keys=True)); return
-    if case in ["weak-root","axiom-root","wrong-shape","wrong-native","identity-weak","identity-axiom","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","representation-weak","representation-axiom","support-wrong-native","support-weak","support-axiom","operands-weak","operands-axiom","operands-wrong-native"]: raise ValueError("TypingProofControlEscaped")
+    if case in ["weak-root","axiom-root","wrong-shape","wrong-native","identity-weak","identity-axiom","identity-wrong-native","identity-wrong-metadata","representation-wrong-native","representation-weak","representation-axiom","support-wrong-native","support-weak","support-axiom","operands-weak","operands-axiom","operands-wrong-native","dispatch-weak","dispatch-axiom","dispatch-wrong-native"]: raise ValueError("TypingProofControlEscaped")
     result = {"status":checked["status"],"case":case,"result_path":str(work / "check/result.json"),"whole_product_complete":False}
     guarded(work / "result.json").write_text(json.dumps(result,sort_keys=True)+"\n")
     print(json.dumps(result,sort_keys=True))

@@ -33,3 +33,7 @@ Checkpoint017 establishes logical unit/type clone identity and exact primitive c
 ## Operand and unary branch progress — checkpoint018
 
 Twelve new roots prove exact one/two/other arity and raw/represented/composed Not, option-presence and Some branch results, preserving complete types, conversion order and exact errors. An actual compiled/extracted wrong-arity Rust control fails one_operand_exact. The combined32 roots pass fresh checking; full public exact_op pre-dispatch and other operators remain open. No P1–P8 closure follows. See ../checkpoint-018.md and ../evidence/typing-operands-001.json.
+
+## Complete candidate unary pre-dispatch — checkpoint019
+
+Five roots prove generic bounded scanning and complete candidate public type_of_op results for Not, IsNone, IsSome and Some under the full declared representation. Some Exact returns LossyConversion before the branch helper; raw helper behavior alone is insufficient. Actual source mutation, exact-type/axiom controls, benign changed source and40 expected native scenarios discriminate this boundary. Other operators, native/refactor/library adequacy and P1–P8 remain open. See ../checkpoint-019.md.

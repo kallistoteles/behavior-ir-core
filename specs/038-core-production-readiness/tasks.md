@@ -148,3 +148,7 @@ Seven further laws cover complete clone values, primitive construction, numeric 
 ## Exact operand/unary typing progress (T007/T012 remain open)
 
 Checkpoint018 adds twelve laws: complete operand arity, raw Not/presence/Some branches, independent-model refinement and composed results. The combined32-root baseline/benign checks pass, actual compiled wrong-arity Rust rejects, and corrected expected-type/axiom controls pass. Initial cross-module control-fixture faults are excluded and retained. Full public pre-dispatch, other operators and native/library correspondence remain required; no broader checkbox is promoted. See checkpoint-018.md and evidence/typing-operands-001.json.
+
+## Public unary pre-dispatch progress (T007/T012 remain open)
+
+Checkpoint019 proves a generic bounded scan and four complete candidate public unary typing cases through the actual pre-dispatch. Five fresh roots pass with actual Rust Some bypass, theorem/axiom and benign-source controls;40 expected original/candidate scenarios pass. Other operators, private/native correspondence and all broader obligations remain open. No checkbox is promoted. See checkpoint-019.md and evidence/typing-dispatch-001.json.

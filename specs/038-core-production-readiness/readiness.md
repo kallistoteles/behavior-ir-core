@@ -18,7 +18,7 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
 
-Current engineering evidence: [checkpoint-018.md](checkpoint-018.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
+Current engineering evidence: [checkpoint-019.md](checkpoint-019.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
 
 Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
@@ -57,3 +57,5 @@ Complete data-level type correspondence: [checkpoint-016.md](checkpoint-016.md),
 Exact operator support: [checkpoint-017.md](checkpoint-017.md), [combined20-root source/audit/replay evidence](evidence/typing-support-001.json). Seven helper laws are added to the13 data-representation roots, with actual changed-Rust numeric classification rejection. Complete operator typing and native/library correspondence remain open. The evidence-only64MiB profile is explicitly prospective; runtime and canonical012 are unchanged.
 
 Exact arity and unary typing branches: [checkpoint-018.md](checkpoint-018.md), [32-root source/control/archive evidence](evidence/typing-operands-001.json). Twelve new laws cover all operand arities and three complete unary branch helpers. Two complete32-root checks pass over6001 declarations; actual wrong Rust arity rejects. Corrected controls exclude the initial cross-module fixture fault. Public pre-dispatch/full operators, native correspondence and all broader production obligations remain open. Runtime/canonical012 are unchanged.
+
+Complete candidate unary pre-dispatch: [checkpoint-019.md](checkpoint-019.md), [five-root source/control/archive evidence](evidence/typing-dispatch-001.json). Not, IsNone, IsSome and Some now have full public candidate typing laws, including Some Exact LossyConversion. Two complete checks pass over5785 declarations; actual Rust bypass rejects. Forty expected original/candidate cases pass. Other operators, private/native correspondence and all broader production requirements remain open. Runtime/canonical012 are unchanged.

@@ -22,6 +22,7 @@ def main():
         {"producer_work":"model014","producer_run":"typing-model-control014","candidate_work":"typingcandidate014","source_case":"wrong-order-mask"},
         {"producer_work":"model015","producer_run":"typing-model-control015","candidate_work":"typingcandidate015","source_case":"wrong-integer-classifier"},
         {"producer_work":"model016","producer_run":"typing-model-control016","candidate_work":"typingcandidate016","source_case":"wrong-unary-arity"},
+        {"producer_work":"model017","producer_run":"typing-model-control017","candidate_work":"typingcandidate017","source_case":"wrong-some-dispatch"},
     ]
     tested = []
     for plan in plans:

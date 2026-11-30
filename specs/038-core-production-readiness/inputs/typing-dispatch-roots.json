@@ -1,0 +1,27 @@
+[
+  {
+    "id": "TD01",
+    "declaration": "Core038.TypingDispatch.scan_exact",
+    "expected_type": "\u2200 (predicate : behavior_core.semantic.types.Type \u2192 Bool) (fallback : Bool) (values : Aeneas.Std.Slice behavior_core.semantic.types.Type) (index : Aeneas.Std.Usize), index.val \u2264 values.val.length \u2192 Aeneas.Std.loop (Core038.TypingDispatch.scanBody predicate fallback values) index = Aeneas.Std.Result.ok ((values.val.drop index.val).any predicate || fallback)"
+  },
+  {
+    "id": "TD02",
+    "declaration": "Core038.TypingDispatch.not_exact",
+    "expected_type": "\u2200 (values : Aeneas.Std.Slice behavior_core.semantic.types.Type) (model : List Core038.Values.Ty), List.Forall\u2082 Core038.TypingRepresentation.Represents values.val model \u2192 \u2203 result, behavior_core.semantic.types.type_of_op behavior_core.semantic.types.OpSig.Not values = Aeneas.Std.Result.ok result \u2227 Core038.TypingOperands.OutcomeRep result (Core038.UnaryTyping.logicalNot model)"
+  },
+  {
+    "id": "TD03",
+    "declaration": "Core038.TypingDispatch.none_exact",
+    "expected_type": "\u2200 (values : Aeneas.Std.Slice behavior_core.semantic.types.Type) (model : List Core038.Values.Ty), List.Forall\u2082 Core038.TypingRepresentation.Represents values.val model \u2192 \u2203 result, behavior_core.semantic.types.type_of_op behavior_core.semantic.types.OpSig.IsNone values = Aeneas.Std.Result.ok result \u2227 Core038.TypingOperands.OutcomeRep result (Core038.UnaryTyping.presence model)"
+  },
+  {
+    "id": "TD04",
+    "declaration": "Core038.TypingDispatch.presence_exact",
+    "expected_type": "\u2200 (values : Aeneas.Std.Slice behavior_core.semantic.types.Type) (model : List Core038.Values.Ty), List.Forall\u2082 Core038.TypingRepresentation.Represents values.val model \u2192 \u2203 result, behavior_core.semantic.types.type_of_op behavior_core.semantic.types.OpSig.IsSome values = Aeneas.Std.Result.ok result \u2227 Core038.TypingOperands.OutcomeRep result (Core038.UnaryTyping.presence model)"
+  },
+  {
+    "id": "TD05",
+    "declaration": "Core038.TypingDispatch.present_exact",
+    "expected_type": "\u2200 (values : Aeneas.Std.Slice behavior_core.semantic.types.Type) (model : List Core038.Values.Ty), List.Forall\u2082 Core038.TypingRepresentation.Represents values.val model \u2192 \u2203 result, behavior_core.semantic.types.type_of_op behavior_core.semantic.types.OpSig.Some values = Aeneas.Std.Result.ok result \u2227 Core038.TypingOperands.OutcomeRep result (Core038.UnaryDispatch.present model)"
+  }
+]

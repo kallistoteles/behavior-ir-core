@@ -269,7 +269,7 @@ def main():
     name = sys.argv[1]
     if not name.isalnum(): raise ValueError("TypingCandidateName")
     case = sys.argv[2] if len(sys.argv)>2 else "baseline"
-    if case not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale","wrong-order-mask","wrong-integer-classifier","wrong-unary-arity"]: raise ValueError("TypingCandidateControl")
+    if case not in ["baseline","allow-nested-option","benign-comment","wrong-conversion","ignore-nominal-scale","wrong-order-mask","wrong-integer-classifier","wrong-unary-arity","wrong-some-dispatch"]: raise ValueError("TypingCandidateControl")
     project = guarded(P / name)
     project.mkdir(exist_ok=False)
     config = json.loads(read(F / "inputs/typing-extraction.json"))
@@ -291,6 +291,9 @@ def main():
                 selected = once(selected,
                     "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Err(TypeCode::NestedOption),",
                     "Type::Option(inner) if matches!(**inner, Type::Option(_)) => Ok(()),")
+            if case == "wrong-some-dispatch":
+                selected = once(selected, "fn exact_op(sig: &OpSig, operands: &[Type]) -> Option<Typed> {\n",
+                    "fn exact_op(sig: &OpSig, operands: &[Type]) -> Option<Typed> {\n    if matches!(sig, OpSig::Some) { return None; }\n")
             if case == "wrong-unary-arity":
                 selected = once(selected, "if operands.len() != 1 { return Err(TypeCode::TypeMismatch); }",
                     "if operands.len() > 2 { return Err(TypeCode::TypeMismatch); }")
