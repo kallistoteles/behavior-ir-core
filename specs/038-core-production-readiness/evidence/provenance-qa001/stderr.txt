@@ -1,0 +1,178 @@
+   Compiling behavior-core v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-core)
+    Finished `test` profile [optimized] target(s) in 8.84s
+     Running tests/invocation_intents.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/invocation_intents-403d81efd75ffbb3)
+     Running tests/invocation_plain.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/invocation_plain-ebf41d9d355f99a0)
+     Running tests/invocation_recovery.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/invocation_recovery-f438a21fbff3a805)
+     Running tests/invocation_replay.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/invocation_replay-738d75addcbb2310)
+     Running tests/read_soundness.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/read_soundness-24489e48af8c7b0d)
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+    Finished `test` profile [optimized] target(s) in 1m 33s
+     Running tests/journal_backend.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/journal_backend-1fa4cde79e113aa3)
+     Running tests/session_protocol.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/session_protocol-1586b087871805c0)
+    Checking behavior-core v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-core)
+    Checking behavior-verify v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-verify)
+    Checking behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+error: used `unwrap()` on a `Result` value
+ --> crates/behavior-core/tests/invocation_recovery.rs:4:9
+  |
+4 | /         behavior_core::admit(include_str!(
+5 | |             "../../../tests/fixtures/replay/018/rows/M08-H-D/module.json"
+6 | |         ))
+7 | |         .unwrap(),
+  | |_________________^
+  |
+  = note: if this value is an `Err`, it will panic
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+  = note: requested on the command line with `-D clippy::unwrap-used`
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:16:39
+   |
+16 |     let original: serde_json::Value = serde_json::from_str(&text).unwrap();
+   |                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:17:18
+   |
+17 |     let record = InvocationRecord::from_replay(&module, &text).unwrap();
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:19:36
+   |
+19 |     assert_eq!(record.record_id(), original["record_id"].as_str().unwrap());
+   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:25:43
+   |
+25 |     let mut original: serde_json::Value = serde_json::from_str(&text).unwrap();
+   |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:41:19
+   |
+41 |     for action in wire["actions"].as_array_mut().unwrap() {
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:44:5
+   |
+44 | /     wire["actions"]
+45 | |         .as_array_mut()
+46 | |         .unwrap()
+   | |_________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:48:18
+   |
+48 |     let module = behavior_core::admit(&wire.to_string()).unwrap();
+   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:49:20
+   |
+49 |       let snapshot = Snapshot::decode(&module, &common::read(&dir.join("snapshots/s1.json")))
+   |  ____________________^
+50 | |         .unwrap()
+51 | |         .0
+52 | |         .unwrap();
+   | |_________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:49:20
+   |
+49 |       let snapshot = Snapshot::decode(&module, &common::read(&dir.join("snapshots/s1.json")))
+   |  ____________________^
+50 | |         .unwrap()
+   | |_________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:55:25
+   |
+55 |           let requested = RequestedInvocation::decode(&common::read(&path))
+   |  _________________________^
+56 | |             .unwrap()
+57 | |             .0
+58 | |             .unwrap();
+   | |_____________________^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:55:25
+   |
+55 |           let requested = RequestedInvocation::decode(&common::read(&path))
+   |  _________________________^
+56 | |             .unwrap()
+   | |_____________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:59:24
+   |
+59 |         let original = invoke_with_snapshot(&module, &requested, &snapshot).unwrap();
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:61:13
+   |
+61 | /             with_intent_metadata(original, Some(serde_json::json!({"request":"original"})))
+62 | |                 .unwrap();
+   | |_________________________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on a `Result` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:63:24
+   |
+63 |         let restored = InvocationRecord::from_replay(&module, &original.to_json_string()).unwrap();
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: used `unwrap()` on an `Option` value
+  --> crates/behavior-core/tests/invocation_recovery.rs:72:30
+   |
+72 |             diagnosed.insert(original.as_json()["kind"].as_str().unwrap().to_owned());
+   |                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: if this value is `None`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#unwrap_used
+
+error: could not compile `behavior-core` (test "invocation_recovery") due to 16 previous errors

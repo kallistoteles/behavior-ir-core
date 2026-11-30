@@ -393,6 +393,20 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 "original operation ID is frozen",
             ));
         }
+        // Refuse an unreconstructable response before freezing support or
+        // publishing anything. Builder programs need not fit the wire parser.
+        let observation = self.observation.as_ref().ok_or_else(|| {
+            contract(
+                "SESSION_OBSERVATION_MISSING",
+                "missing original observation",
+            )
+        })?;
+        let original_text = observation.to_json_string();
+        let provenance = crate::recovery::RecoveryProvenance::capture(
+            self.program,
+            &original_text,
+            observation.diagnostics(),
+        )?;
         pending.recovery_id = Some(operation_id.into());
         self.status = SessionStatus::Quarantined;
         let record = crate::recovery::RecoveryRecord {
@@ -400,20 +414,12 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             operation_id: operation_id.into(),
             parent: pending.parent.clone(),
             bundle: pending.bundle.clone(),
-            observation: self
-                .observation
-                .as_ref()
-                .ok_or_else(|| {
-                    contract(
-                        "SESSION_OBSERVATION_MISSING",
-                        "missing original observation",
-                    )
-                })?
-                .to_json_string(),
+            observation: original_text,
             context: pending
                 .context
                 .as_ref()
                 .map(AuthorizationContextV2::as_json),
+            provenance: Some(provenance),
         };
         self.store
             .backend()
@@ -459,8 +465,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 })?
         };
         let mut session = Self::open(store, program, expected)?;
-        if original.format != crate::recovery::FORMAT
-            || original.operation_id != operation_id
+        if original.operation_id != operation_id
             || original.parent.store != session.history.store
             || original.parent.position > session.history.position
             || session.store.history_at(original.parent.position)? != original.parent
@@ -475,11 +480,48 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 "retained operation subject/history differs",
             ));
         }
+        let provenance = match (original.format.as_str(), original.provenance.as_ref()) {
+            (crate::recovery::FORMAT, Some(provenance)) => Some(provenance),
+            (crate::recovery::LEGACY_FORMAT, None) => None,
+            _ => {
+                return Err(contract(
+                    "SESSION_OPERATION_PROVENANCE_INVALID",
+                    "invalid recovery format/provenance",
+                ));
+            }
+        };
+        let retained_program = provenance
+            .map(|provenance| {
+                behavior_core::admit(&provenance.program).map_err(|_| {
+                    contract(
+                        "SESSION_OPERATION_PROVENANCE_INVALID",
+                        "retained program cannot be admitted",
+                    )
+                })
+            })
+            .transpose()?;
+        let replay_program = retained_program.as_ref().unwrap_or(operation_program);
+        if replay_program.behavior_version() != operation_program.behavior_version()
+            || replay_program.semantic_profile() != operation_program.semantic_profile()
+            || behavior_core::schema(replay_program).hash
+                != behavior_core::schema(operation_program).hash
+        {
+            return Err(contract(
+                "SESSION_OPERATION_PROVENANCE_INVALID",
+                "retained program subject differs",
+            ));
+        }
         original.bundle.hash()?;
-        let observation = InvocationRecord::from_replay(operation_program, &original.observation)
+        let observation = InvocationRecord::from_replay(replay_program, &original.observation)
             .map_err(|error| {
-            contract("SESSION_OPERATION_OBSERVATION_INVALID", error.to_string())
-        })?;
+                contract("SESSION_OPERATION_OBSERVATION_INVALID", error.to_string())
+            })?;
+        if provenance.is_some_and(|saved| &saved.diagnostics != observation.diagnostics()) {
+            return Err(contract(
+                "SESSION_OPERATION_PROVENANCE_INVALID",
+                "retained diagnostics differ from reproduction",
+            ));
+        }
         if observation.to_json_string() != original.observation
             || observation.inner_record() != Some(&original.bundle.record)
             || observation.as_json()["data_version"]

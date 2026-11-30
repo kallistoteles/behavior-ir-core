@@ -123,6 +123,7 @@ pub struct ReproducedInvocationReplay {
     claims: Vec<ClaimDemand>,
     requests: Vec<ReplayEvidenceRequest>,
     comparison: ReplayResult,
+    pub(super) diagnostics: Json,
 }
 
 impl ReproducedInvocationReplay {
@@ -309,7 +310,8 @@ pub fn reproduce_invocation_replay(
     prepared: &PreparedInvocationReplay,
 ) -> Result<ReproducedInvocationReplay, ReplayError> {
     prepared.module.check(module)?;
-    let comparison = replay_document(module, &prepared.original_text)?;
+    let reproduced = reproduce_record(module, &prepared.original_text)?;
+    let comparison = crate::record::compare(&prepared.stored, reproduced.as_json());
     if !comparison.matches {
         // compare constructs every mismatch with its nonempty first difference.
         return Err(ReplayError::InvalidRecord(
@@ -442,6 +444,7 @@ pub fn reproduce_invocation_replay(
         claims,
         requests,
         comparison,
+        diagnostics: reproduced.diagnostics,
     })
 }
 

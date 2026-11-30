@@ -56,7 +56,7 @@ Goal and independent acceptance: complete measured operations and reproducible r
 - [ ] T032 [US3] Resolve complete-operation latency/locality misses in the actual production source and reclose affected correspondence/compatibility evidence; update specs/038-core-production-readiness/readiness.md.
 - [ ] T033 [US3] Run all canonical quality, consumer, recovery, source-proof and discriminating controls against the final source in specs/038-core-production-readiness/evidence/.
 - [ ] T034 [US3] Perform fresh owned reproduction with locked inputs and source identities; record independently checked results in specs/038-core-production-readiness/evidence/.
-- [ ] T035 [US3] Write supported deployment, writer authority, filesystem/device assumptions, restore/retention and failure runbook in docs/production.md.
+- [x] T035 [US3] Write supported deployment, writer authority, filesystem/device assumptions, restore/retention and failure runbook in docs/production.md.
 
 ## Polish
 
@@ -96,3 +96,11 @@ T006 complete: source-bound AST catalog of69 Rust files,100 enums/432 variants,1
 ## Independent model foundations (T007 remains open)
 
 Thirty arithmetic/sequencing roots passed fresh kernel checking over2224 transitive declarations, with five semantic mutation rejections, expected-type/axiom controls and a benign-source rerun. This is an independent partial model; generic typed language, queries, lifecycle, reads, migrations, normalization and native/library representation relations remain. See model/README.md and evidence/semantic-model-001.json.
+
+## Operations runbook
+
+T035 complete: docs/production.md names the Linux/local-filesystem/ownership premises, deployment inputs, uncertainty and delivery actions, v1/v2 support limits, capacity/retention and quiescent backup/restore procedure. It explicitly retains all open release/formal/performance requirements; documentation completion is not product release approval.
+
+## Original provenance and prepublication reconstruction
+
+T019/T020/T023/T024/T028 portions: v2 support retains program provenance and detached diagnostics; actual Core replay preserves diagnostics. Capture checks exact reconstruction before any support/event publication. Three genuine red counterexamples were fixed;26 applicable Core checks and36 final Store checks pass. Full canonical005 was intentionally interrupted, and no-run preparation does not close T033. Whole-Core proof/full observation/builder representation/performance rows stay open. See checkpoint-007.md and evidence/operation-provenance-001.json.

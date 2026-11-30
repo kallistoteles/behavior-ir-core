@@ -33,3 +33,5 @@ Action recovery increment: [checkpoint-004.md](checkpoint-004.md), [contract](co
 Language/observation inventory is complete: [readable index](coverage-index.md), [full machine catalog](coverage.json), [required correspondence roots](contracts/correspondence.md). Actual native/formal relations and per-construct executed comparison coverage remain open; no production or language correctness follows from this catalog.
 
 Independent model increment: [checkpoint-006.md](checkpoint-006.md), [model scope](model/README.md), [fresh proof/control results](evidence/semantic-model-001.json).30 arithmetic/sequencing roots passed; no native correspondence or whole-language closure follows.
+
+Original provenance recovery and prepublication reconstruction: [checkpoint-007.md](checkpoint-007.md), [source-bound62-check summary](evidence/operation-provenance-001.json), [operations runbook](../../docs/production.md). Full final-source canonical acceptance remains open; no latency result follows. Valid builder programs outside the retained wire representation are refused before publication, so complete durable coverage remains open.

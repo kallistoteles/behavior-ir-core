@@ -703,7 +703,8 @@ pub struct InvocationRecord {
 impl InvocationRecord {
     /// Restores an original record only after reproducing its complete Core
     /// observation. Historical Store facts require Store::replay_invocation too.
-    /// Detached source diagnostics are not part of the semantic record bytes.
+    /// Diagnostics are recomputed from the supplied module provenance; they
+    /// are detached from the semantic record bytes and identity.
     pub fn from_replay(module: &Module, text: &str) -> Result<Self, ReplayError> {
         let prepared = prepare_invocation_replay(module, text)?;
         let checked = reproduce_invocation_replay(module, &prepared)?;
@@ -715,7 +716,7 @@ impl InvocationRecord {
         Ok(Self {
             json,
             record_id,
-            diagnostics: Json::Null,
+            diagnostics: checked.diagnostics.clone(),
         })
     }
     /// Detached provenance; never a field of the semantic invocation record.
@@ -1282,7 +1283,7 @@ fn decode_replay_record(module: &Module, text: &str) -> Result<Json, ReplayError
     Ok(stored)
 }
 
-fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, ReplayError> {
+fn reproduce_record(module: &Module, text: &str) -> Result<InvocationRecord, ReplayError> {
     let stored = decode_replay_record(module, text)?;
     if let Some(evidence) = stored["outcome"].get("decode_evidence") {
         let dv = stored["data_version"].as_str().unwrap_or_default();
@@ -1306,7 +1307,6 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
             _ => return Err("outcome.decode_evidence.source_kind: unsupported".into()),
         };
         return expected
-            .map(|record| crate::record::compare(&stored, record.as_json()))
             .ok_or_else(|| "outcome.decode_evidence: no decode refusal was reproduced".into());
     }
     let data_version = stored["data_version"]
@@ -1325,7 +1325,7 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
                 binding_facts: Vec::new(),
             },
         )?;
-        return Ok(crate::record::compare(&stored, expected.as_json()));
+        return Ok(expected);
     };
     let facts: Vec<BindingFact> = serde_json::from_value(stored["binding_facts"].clone())
         .map_err(ReplayError::BindingFacts)?;
@@ -1481,8 +1481,7 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
         if !metadata.is_object() {
             return Err("intent_metadata: expected an object".into());
         }
-        expected.json["intent_metadata"] = metadata.clone();
-        expected = finish_record(expected.json)?;
+        expected = with_intent_metadata(expected, Some(metadata.clone()))?;
     }
-    Ok(crate::record::compare(&stored, expected.as_json()))
+    Ok(expected)
 }

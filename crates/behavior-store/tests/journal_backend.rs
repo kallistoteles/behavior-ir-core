@@ -453,7 +453,7 @@ fn altered_or_foreign_recovery_material_never_installs_an_accepted_result() {
     let path = root.0.join("operation-check.json");
     let original = std::fs::read(&path).unwrap();
     let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
-    for variant in 0..4 {
+    for variant in 0..9 {
         let mut raw: serde_json::Value = serde_json::from_slice(&original).unwrap();
         match variant {
             0 => {
@@ -468,9 +468,17 @@ fn altered_or_foreign_recovery_material_never_installs_an_accepted_result() {
                 response["record_id"] = serde_json::json!("invocation:forged");
                 raw["observation"] = serde_json::json!(response.to_string());
             }
-            _ => {
+            3 => {
                 raw["context"] = serde_json::json!({"format":"behavior.authorization_context.v2"});
             }
+            4 => raw["provenance"]["diagnostics"] = serde_json::json!({"forged":true}),
+            5 => raw["provenance"]["program"] = serde_json::json!("{}"),
+            6 => {
+                raw["provenance"]["program"] =
+                    serde_json::json!(behavior_core::serialize::to_wire_json(&common::ledger()))
+            }
+            7 => raw["provenance"] = serde_json::Value::Null,
+            _ => raw["format"] = serde_json::json!("behavior.operation_recovery.v1"),
         }
         std::fs::write(&path, serde_json::to_vec(&raw).unwrap()).unwrap();
         assert!(
@@ -658,4 +666,231 @@ fn accepted_delivery_uses_its_archived_program_instead_of_a_new_current_program(
     assert_eq!(session.status(), SessionStatus::Ready);
     session.prepare(&request(), common::T0, None).unwrap();
     assert_eq!(session.status(), SessionStatus::Prepared);
+}
+
+#[test]
+fn recovery_keeps_original_diagnostics_when_current_source_locations_change() {
+    use behavior_verify::governance::trusted::EvidencePolicyV2;
+    fn relocate(value: &mut serde_json::Value) {
+        match value {
+            serde_json::Value::Object(object) => {
+                if object.contains_key("loc") {
+                    object.insert(
+                        "loc".into(),
+                        serde_json::json!({"file":"relocated.beh","line":99}),
+                    );
+                }
+                for child in object.values_mut() {
+                    relocate(child);
+                }
+            }
+            serde_json::Value::Array(values) => {
+                for child in values {
+                    relocate(child);
+                }
+            }
+            _ => {}
+        }
+    }
+    let root = Root::new();
+    let mut wire = common::json(&common::fixtures().join("wire/valid/accounts.json"));
+    wire["ir_version"] = serde_json::json!("0.8");
+    wire["commands"] = serde_json::json!([]);
+    wire["reads"] = serde_json::json!([]);
+    wire["actions"]
+        .as_array_mut()
+        .unwrap()
+        .retain(|action| action["name"] == "deposit");
+    for action in wire["actions"].as_array_mut().unwrap() {
+        action["command_effects"] = serde_json::json!([]);
+    }
+    let original_module = behavior_core::admit(&wire.to_string()).unwrap();
+    relocate(&mut wire);
+    let relocated = behavior_core::admit(&wire.to_string()).unwrap();
+    assert_eq!(
+        original_module.behavior_version(),
+        relocated.behavior_version()
+    );
+    assert_ne!(
+        behavior_core::serialize::to_wire_json(&original_module),
+        behavior_core::serialize::to_wire_json(&relocated)
+    );
+    let policy = EvidencePolicyV2::from_json(r#"{"format":"behavior.evidence_policy.v2","require":"none","trusted_authorities":[],"execution_policies":[]}"#).unwrap();
+    let mut store = Store::create(
+        root.backend(),
+        &original_module,
+        behavior_store::store::genesis_v2_for(&original_module, policy, common::accounts_seed())
+            .unwrap(),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let (text, diagnostics, accepted) = {
+        let mut session = Session::open(
+            &mut store,
+            &original_module,
+            expected(&origin, &origin, &original_module, &modules, &migrations),
+        )
+        .unwrap();
+        let record = session.prepare(&request(), common::T0, None).unwrap();
+        let text = record.to_json_string();
+        let diagnostics = record.diagnostics().clone();
+        assert!(!diagnostics.is_null());
+        (
+            text,
+            diagnostics,
+            session.commit_with_recovery("provenance").unwrap(),
+        )
+    };
+    drop(store);
+    let mut store = Store::open(root.backend()).unwrap();
+    let modules = BTreeMap::from([(relocated.behavior_version(), relocated.clone())]);
+    let mut session = Session::recover(
+        &mut store,
+        &relocated,
+        expected(
+            &origin,
+            &accepted.history,
+            &relocated,
+            &modules,
+            &migrations,
+        ),
+        "provenance",
+    )
+    .unwrap();
+    assert_eq!(session.observation().unwrap().to_json_string(), text);
+    assert_eq!(session.observation().unwrap().diagnostics(), &diagnostics);
+    session.deliver(&mut Vec::new()).unwrap();
+    assert_eq!(store.current_history().unwrap(), accepted.history);
+}
+
+#[test]
+fn legacy_v1_support_keeps_semantic_recovery_without_claiming_original_diagnostics() {
+    let root = Root::new();
+    let m = common::accounts();
+    let mut store = create(&root);
+    let origin = store.current_history().unwrap();
+    let migrations = BTreeMap::new();
+    let modules = BTreeMap::new();
+    let (text, accepted) = {
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            expected(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        let text = session
+            .prepare(&request(), common::T0, None)
+            .unwrap()
+            .to_json_string();
+        (text, session.commit_with_recovery("legacy").unwrap())
+    };
+    drop(store);
+    let path = root.0.join("operation-legacy.json");
+    let mut raw: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    assert_eq!(raw["format"], "behavior.operation_recovery.v2");
+    raw["format"] = serde_json::json!("behavior.operation_recovery.v1");
+    raw.as_object_mut().unwrap().remove("provenance");
+    std::fs::write(path, serde_json::to_vec(&raw).unwrap()).unwrap();
+    let mut store = Store::open(root.backend()).unwrap();
+    let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+    let mut session = Session::recover(
+        &mut store,
+        &m,
+        expected(&origin, &accepted.history, &m, &modules, &migrations),
+        "legacy",
+    )
+    .unwrap();
+    assert_eq!(session.observation().unwrap().to_json_string(), text);
+    assert!(session.confirmed().unwrap().publication.already);
+    session.deliver(&mut Vec::new()).unwrap();
+    assert_eq!(store.current_history().unwrap(), accepted.history);
+    assert!(store.backend().record(2).unwrap().is_none());
+}
+
+#[test]
+fn nonrestorable_builder_provenance_is_refused_before_support_or_event_publication() {
+    use behavior_core::builder::{Builder, ScopeSite};
+    use behavior_core::wire::{Loc, Role, WField, WParam, WType};
+    let loc = Loc {
+        file: "builder.beh".into(),
+        line: 1,
+    };
+    let mut builder = Builder::new();
+    builder
+        .declare_entity(
+            "Flag",
+            vec![WField {
+                name: "enabled".into(),
+                ty: WType::Bool,
+                loc: loc.clone(),
+            }],
+            loc.clone(),
+        )
+        .unwrap();
+    let params = vec![WParam {
+        name: "flag".into(),
+        role: Some(Role::State),
+        ty: WType::Entity("Flag".into()),
+    }];
+    builder
+        .push_scope(ScopeSite::Action, params.clone(), loc.clone())
+        .unwrap();
+    let mut condition = builder.field("flag", "enabled", loc.clone()).unwrap();
+    for _ in 0..80 {
+        condition = builder.op("not", vec![condition], loc.clone()).unwrap();
+    }
+    let value = builder.field("flag", "enabled", loc.clone()).unwrap();
+    builder.pop_scope();
+    builder
+        .add_action(
+            "retain",
+            params,
+            vec![(condition, loc.clone())],
+            vec![("flag".into(), "enabled".into(), value, loc.clone())],
+            vec![],
+            vec![],
+            loc,
+        )
+        .unwrap();
+    let module = builder.finish(None).unwrap();
+    // The native construction route permits this tree, while the retained JSON
+    // parser's depth bound cannot admit its serialized representation.
+    assert!(behavior_core::admit(&behavior_core::serialize::to_wire_json(&module)).is_err());
+    let root = Root::new();
+    let mut store = Store::create(
+        root.backend(),
+        &module,
+        behavior_store::store::genesis_for(
+            &module,
+            EvidencePolicy::none(),
+            vec![behavior_store::documents::SeedEntity {
+                entity: "Flag".into(),
+                value: serde_json::json!({"id":"f1","enabled":true}),
+            }],
+        ),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let migrations = BTreeMap::new();
+    let modules = BTreeMap::new();
+    let (request, problems) = RequestedInvocation::decode(&serde_json::json!({"format":"behavior.invocation.v1","capability":"retain","bindings":{"flag":{"entity":"Flag","id":"f1"}},"input":{},"context":{}}).to_string()).unwrap();
+    assert!(problems.is_empty());
+    let mut session = Session::open(
+        &mut store,
+        &module,
+        expected(&origin, &origin, &module, &modules, &migrations),
+    )
+    .unwrap();
+    session
+        .prepare(&request.unwrap(), common::T0, None)
+        .unwrap();
+    assert!(session.commit_with_recovery("deep").is_err());
+    assert_eq!(session.status(), SessionStatus::Prepared);
+    drop(session);
+    assert_eq!(store.current_history().unwrap(), origin);
+    assert!(store.backend().record(1).unwrap().is_none());
+    assert!(!root.0.join("operation-deep.json").exists());
 }
