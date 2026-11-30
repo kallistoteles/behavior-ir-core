@@ -33,8 +33,8 @@
     },
     {
       "path": "docs/production.md",
-      "bytes": 10293,
-      "sha256": "11a9057e20ae4b2997ca3a54f3ab31edad1adbfcf2b7d60e53acac7c50eb8328"
+      "bytes": 10714,
+      "sha256": "544163b6044faf16e1f384a846c479893f8f1cd00ea4a10100870957001dcefd"
     }
   ],
   "receipts": [
@@ -141,15 +141,44 @@
       "stop_reason": null,
       "wall_ns": 105049416464,
       "test_passes": 36
+    },
+    {
+      "run": "provenance-inventory-final001",
+      "receipt_sha256": "4026c500cb5f699cd152812c4d16a481d65528029d911ac486cdc26b3cbd0eea",
+      "exit_code": null,
+      "stop_reason": "ArtifactGrowthLimit",
+      "wall_ns": 525975844
+    },
+    {
+      "run": "provenance-inventory-final002",
+      "receipt_sha256": "9071a3b9203199a3f9c6f171df494bdab8020897851e56b28370a1fa1a18756e",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 5549127254
+    },
+    {
+      "run": "provenance-inventory-check003",
+      "receipt_sha256": "8b5ecff52f3646f8c5f6fa57b5dd0b74153cf011ee70aa0e7a916dc9b5c85f60",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 3709391469
+    },
+    {
+      "run": "provenance-process-final001",
+      "receipt_sha256": "be13e7680b4b668d9e7fd6b608f3903a3ecb2091990ef995725189776fddcb43",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 81201514139
     }
   ],
   "selected_checks": {
     "core": 26,
-    "final_store": 36,
-    "total_distinct": 62,
-    "core_applicability": "Unchanged Core/runtime/fixture inputs from qa001; the three recovery tests reran with the standard lint policy in qa002. Final Store-only change checked in builder-green001.",
+    "final_store": 40,
+    "total_distinct": 66,
+    "core_applicability": "Unchanged Core/runtime/fixture inputs from qa001; the three recovery tests reran with the standard lint policy in qa002. Final Store-only change checked in builder-green001. The four journal process tests reran on the final code in process-final001.",
     "unchanged_core_input_files": 1301,
-    "unchanged_core_input_manifest_sha256": "4fe9b63d4d7baf67c69c811c5f640219c9e7ef6f7a73b119e86a801396ee35ca"
+    "unchanged_core_input_manifest_sha256": "4fe9b63d4d7baf67c69c811c5f640219c9e7ef6f7a73b119e86a801396ee35ca",
+    "journal_process_suite": 4
   },
   "genuine_red_controls": [
     "provenance-red003: original read diagnostics restored as null",
@@ -167,5 +196,8 @@
     "Builder program representations that cannot roundtrip are refused before support/event publication; complete durable coverage remains open",
     "The exact prepublication reconstruction is real additional endpoint work; no latency acceptance is established"
   ],
-  "whole_product_complete": false
+  "whole_product_complete": false,
+  "inventory_followup": "final001 stopped before execution on ArtifactGrowthLimit. After losslessly archiving14 closed published source subjects, final002 collected current source catalog and passed public surface/format. Documentation source hashes corrected; full canonical still required.",
+  "cleanup_archive": "cleanup-subject-archive001-manifest.json/result.json retain every raw source-subject byte in verified deterministic gzip; original raw paths remain at Git commit b529897d.2651812 duplicate-representation bytes reclaimed.",
+  "metadata_correction": "Published b529897d retained an older catalog and document hash after an inventory collection was resource-stopped. Follow-up final002/check003 verified the current catalog and corrected the document/source hashes; runtime changes and their test results are unchanged."
 }

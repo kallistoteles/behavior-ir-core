@@ -1,0 +1,3 @@
+# Closed source-subject archive
+
+The14 subjects listed in cleanup-subject-archive001-manifest.json are retained as deterministic lossless gzip files. Decompress to a separately owned staging location and check the recorded raw byte length/SHA256 before auditing the original receipt's source_subject_ref. The original raw files are also available at Git commit b529897d with their original paths. This changes storage representation only; every receipt and unique source-subject byte remains retained. No proof export, runtime source or protected artifact was removed. The result records performed decompression verification and reclaimed duplicate representation bytes.
