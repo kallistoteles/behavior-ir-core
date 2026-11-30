@@ -108,3 +108,7 @@ T019/T020/T023/T024/T028 portions: v2 support retains program provenance and det
 ## Source evidence and final build preparation
 
 Three source-manifest controls plus two actual adapter runs establish shared exact input binding and after-source validation. No resource cap changed. Default/feature/workspace/consumer no-run preparation completed; canonical007 and quota-stopped prepare008 remain incomplete. T033 remains open pending the full unchanged gate and broader proof/reproduction requirements. T007 type-domain source audit remains preparatory, not a model/native theorem. See checkpoint-008.md.
+
+## Complete current-source canonical pass
+
+Canonical010 completed unchanged scripts/gates.sh: all13 stages,1928 Rust test pass occurrences,0 failures, declared preexisting ignores, exact native inputs rechecked and descendants closed. This completes the native canonical portion of T033; actual-source proof/control closure and independent release reproduction remain required, so the checkbox stays open. See checkpoint-009.md and evidence/current-native-quality-001.json.

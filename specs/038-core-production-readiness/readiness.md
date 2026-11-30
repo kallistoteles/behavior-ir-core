@@ -13,7 +13,7 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Open | Baseline canonical004 passed all gates,1883 Rust tests and script suites, under declared warm opt1 configuration. Final-source validation remains required after implementation. |
+| FR-011 release validation | Canonical current-source pass; release open | Canonical010 passed all13 stages,1928 Rust tests and script suites on the current runtime/controller. Native correspondence, independent release reproduction and final acceptance remain required. |
 | FR-012 complete performance | Open | No production millisecond result established; QA timing is not endpoint latency. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
@@ -37,3 +37,5 @@ Independent model increment: [checkpoint-006.md](checkpoint-006.md), [model scop
 Original provenance recovery and prepublication reconstruction: [checkpoint-007.md](checkpoint-007.md), [66-check validation summary](evidence/operation-provenance-001.json), [operations runbook](../../docs/production.md). Full final-source canonical acceptance remains open; no latency result follows. Valid builder programs outside the retained wire representation are refused before publication, so complete durable coverage remains open.
 
 Bounded source-evidence/build follow-up: [checkpoint-008.md](checkpoint-008.md), [shared-manifest controls](evidence/source-manifest-001.json). All default/feature/consumer builds are prepared; full canonical acceptance remains pending. v2 native-quality subjects require their referenced shared manifest and successful after-source check.
+
+Current runtime canonical quality is complete: [checkpoint-009.md](checkpoint-009.md), [exact source/receipt/binary evidence](evidence/current-native-quality-001.json). T033/FR-011 remain open for whole-source proof and independent release reproduction, and other production requirements remain open.
