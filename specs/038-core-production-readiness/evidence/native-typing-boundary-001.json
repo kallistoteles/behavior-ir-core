@@ -1,0 +1,160 @@
+{
+  "format": "core038.native-typing-boundary-progress.v1",
+  "source_git_parent": "a652a2b7357ee94f8e2cfaeffbe86074f9a253d3",
+  "native_source_manifest": "source-inputs-8511c4b97602efd58b80c477991c943217f69563a29d74e96bdf8e30c9c1cd67.json",
+  "native_compiler_reported_commit": "48a229ceaefd4985c50990b14116b6d856af0985",
+  "actual_owner_sha256": "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd",
+  "native_probe": {
+    "format": "core038.native-typing-probe-result.v1",
+    "subject_sha256": "80f9dbbb0ed7701b4ebe48dfb415d592655cf4c02881bdb04d1848dd9602be78",
+    "binary_sha256": "c07d9fbb4ffbfbb19aaccf0c76d103b34410b1f2366c3a187649772fd6190908",
+    "binary_bytes": 891576,
+    "observed_run_ns": 156356155,
+    "observations": {
+      "actual_core_type_clone_cases": 49173,
+      "arbitrary_eq_model_counterexample": {
+        "direct_payload_calls": 1,
+        "native_payload_calls": 0,
+        "native_same_pointer_result": true,
+        "payload_comparison_result": false
+      },
+      "arc_clone_shares_pointer_and_balances_refcount": true,
+      "box_ne_calls_actual_ne": true,
+      "effectful_lawful_eq_counterexample": {
+        "direct_payload_calls": 1,
+        "native_payload_calls": 0
+      },
+      "format": "core038.native-typing-primitive-observations.v1",
+      "full_32_byte_hash_checked": true,
+      "metadata_field_rejections": 36,
+      "native_adequacy_proved": false,
+      "nested_option_depth80": true,
+      "option_none_some_observed": true,
+      "raw_scale255_preserved": true,
+      "raw_upper_operation_bits_preserved": true,
+      "separate_equal_allocations_equal": true,
+      "whole_product_complete": false
+    },
+    "native_adequacy_proved": false,
+    "scope": "Finite actual native Core type/standard-library observations and explicit out-of-domain counterexamples. Allocation/refcount abort, entire native heap/library/cfg/compiler relation and complete language remain unproved."
+  },
+  "source_ranges": {
+    "identical": [
+      "option_eq",
+      "option_branch",
+      "box_ne",
+      "string_clone",
+      "string_layout_and_derive",
+      "arc_deref",
+      "arc_specialized_eq",
+      "arc_specialized_ne"
+    ],
+    "different": [
+      "option_from_residual",
+      "arc_clone"
+    ]
+  },
+  "archive": {
+    "path": "native-typing-001/inputs.tar.xz",
+    "bytes": 486540,
+    "sha256": "11dbd45c85aeaa1e4c2df7ce9272d62968c87a27182f4532dce4193d0b9cafe0",
+    "files": 54,
+    "members": 49,
+    "manifest_sha256": "3e95d0634a4c0973cc129978291ac50d5ed6128b9543ab0e3e34bcecea848619",
+    "staging_and_publication_roundtrips": true
+  },
+  "runs": [
+    {
+      "name": "native-typing-library-collect001",
+      "exit_code": 0,
+      "wall_ns": 11034392239,
+      "receipt_sha256": "04ed55718db4868a9afd15eb5d04e3b42c1b7d6f6a8b3d2c20d7f76e00254747",
+      "source_after_sha256": "cef66adf73bba9394c028cbf8a2857167649ebc36ce992c64b251f1d39fb193c",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-library-controls001",
+      "exit_code": 0,
+      "wall_ns": 7913371919,
+      "receipt_sha256": "b028b4f659c9db18904b31f3f63512153f9bf40837c22e1771e368780415ea96",
+      "source_after_sha256": "8378d55d9997dc223352ce0eba0c29e03f21e4fff8884d7c38a0d63be69c1429",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-primitive-probe001",
+      "exit_code": 0,
+      "wall_ns": 7952998600,
+      "receipt_sha256": "48e32cb1030cd9b538016ad93f4079bbfb699a0e813da2400426692e0c8616a5",
+      "source_after_sha256": "4437171b486bac633cde91cb8e24392c121f348ebb3bbf9a2cc7765c671849fc",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-dependencies001",
+      "exit_code": 0,
+      "wall_ns": 8061341427,
+      "receipt_sha256": "8e037f7351bc3dd37ff515da6e7b9011ce27af4c2c39c2e6461d3ee5d90d6d3d",
+      "source_after_sha256": "2641eda99e911beec4a3b64373a334588395d7e6f6ff0abc947537bf2e594f9d",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-mir001",
+      "exit_code": 1,
+      "wall_ns": 103256628938,
+      "receipt_sha256": "6489d19e66ddbf32a35bb8682fe9f40f29557084abd6ee4c4a5565ae12c32fc5",
+      "source_after_sha256": "39058cb5d24d16404526d3d9702245ae9794d47bf99515374c78258ae6d09a75",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-ranges001",
+      "exit_code": 0,
+      "wall_ns": 8095403904,
+      "receipt_sha256": "2aa1401eeb7903bfaab77c102e1c873196c888527461311df14803691bb99df5",
+      "source_after_sha256": "63384eea86c88b94eb5b1ca6455220ab97c01c3687d3969c5482725d50a8dcce",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-retain001",
+      "exit_code": 0,
+      "wall_ns": 8071919526,
+      "receipt_sha256": "477da1ddbcb96edf107b9d897551eabd0bce550aa1e46d0f53c26208ec4c3595",
+      "source_after_sha256": "825cf43195fd1db1cffa915b2ee755fbc20ad45b602caabb2f7c3ae444837b78",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    },
+    {
+      "name": "native-typing-publish001",
+      "exit_code": 0,
+      "wall_ns": 8039422506,
+      "receipt_sha256": "74b11f6ad77d7c2ec644737c88aa7484b9666b2da4a17b682f9454d73b02bfea",
+      "source_after_sha256": "71a11c7884580019b96101b5476c4547a7f0d36cec2df44be12a4ca96e4220c0",
+      "tree_empty": true,
+      "group_empty": true,
+      "source_unchanged": true
+    }
+  ],
+  "mir_diagnostic_status": "compiler_exit0; controller_exit1_NativeMirBound; oversized_output_not_admitted_or_inspected",
+  "cleanup": {
+    "manifest": "cleanup-recorder-dedup030-manifest.json",
+    "closed_exact_duplicate_files": 8,
+    "reclaimed_unique_bytes": 402800
+  },
+  "new_formal_roots": 0,
+  "native_adequacy_proved": false,
+  "compiler_build_attested": false,
+  "transitive_library_closure_complete": false,
+  "whole_product_complete": false,
+  "next_required": "Discharge reached-library/heap/resource and actual original/private lowering relations under explicit ordinary compiler assumptions; complete generic typing/admission/execution and P1-P8. Preserve final performance and release requirements."
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native_typing_mir.py", line 30, in <module>
+    if __name__=="__main__":main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native_typing_mir.py", line 23, in main
+    if output.stat().st_size>plan["max_mir_bytes"]:raise ValueError("NativeMirBound")
+                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: NativeMirBound
