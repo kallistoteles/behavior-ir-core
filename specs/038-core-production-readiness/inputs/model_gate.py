@@ -21,6 +21,12 @@ CONTROL_TARGETS = {
     "wrong-half-up": ("Core038.Numeric", "round_half_up_negative"),
     "late-overflow": ("Core038.Numeric", "integer_sum_intermediate_overflow"),
     "eager-and": ("Core038.Sequencing", "and_false"),
+    "nominal-hash-only": ("Core038.ValueDomain", "sameNominal_sound"),
+    "enum-hash-only": ("Core038.ValueDomain", "sameEnum_sound"),
+    "erased-present": ("Core038.ValueDomain", "erase_present"),
+    "omitted-entity-field": ("Core038.ValueDomain", "entity_erasure_names"),
+    "nested-option": ("Core038.ValueDomain", "wellFormed_option_iff"),
+    "present-type-loss": ("Core038.ValueDomain", "present_has_option_type"),
 }
 
 
@@ -56,6 +62,42 @@ theorem checkedInt_i64_bounds (n value : Int) (h : checkedInt n = .ok value) :
             return source[:start] + replacement + source[end:]
         if case == "benign-comment":
             return source + "\n-- Deliberate benign source change; all expected roots must still recheck.\n"
+    if module == "Core038.ValueDomain":
+        if case == "benign-value-comment":
+            return source + "\n-- Benign changed typed-value source; all declared roots must still recheck.\n"
+        if case in ["weak-value-root", "axiom-value-root"]:
+            start = source.index("theorem enum_and_id_need_context")
+            end = source.index("end Core038.Values", start)
+            replacement = "theorem enum_and_id_need_context : True := by trivial\n\n"
+            if case == "axiom-value-root":
+                replacement = """axiom injectedTypedContext : ∀ (d : EnumDecl) (entity member : String),
+  erase (.enumeration d member) = erase (.identifier entity member) ∧
+  typeOf (.enumeration d member) ≠ typeOf (.identifier entity member)
+theorem enum_and_id_need_context (d : EnumDecl) (entity member : String) :
+    erase (.enumeration d member) = erase (.identifier entity member) ∧
+    typeOf (.enumeration d member) ≠ typeOf (.identifier entity member) :=
+  injectedTypedContext d entity member
+
+"""
+            return source[:start] + replacement + source[end:]
+
+        if case == "nominal-hash-only":
+            return replace_once(source, "def sameNominal (a b : NominalDecl) : Bool := decide (a = b)",
+                "def sameNominal (a b : NominalDecl) : Bool := decide (a.digest = b.digest)")
+        if case == "enum-hash-only":
+            return replace_once(source, "def sameEnum (a b : EnumDecl) : Bool := decide (a = b)",
+                "def sameEnum (a b : EnumDecl) : Bool := decide (a.digest = b.digest)")
+        if case == "erased-present":
+            return replace_once(source, "| .present value => erase value", "| .present _ => .absent")
+        if case == "omitted-entity-field":
+            return replace_once(source, "| .cons name value rest => .cons name (erase value) (eraseFields rest)",
+                "| .cons _ _ rest => eraseFields rest")
+        if case == "nested-option":
+            return replace_once(source, "| .option inner => !isOption inner && wellFormed inner",
+                "| .option inner => wellFormed inner")
+        if case == "present-type-loss":
+            return replace_once(source, "| .present value => .option (typeOf value)",
+                "| .present value => typeOf value")
     if module == "Core038.Sequencing" and case == "eager-and":
         return replace_once(source, "bind first (fun value => if value then later () else pure false)",
             "bind first (fun value => if value then later () else bind (later ()) (fun _ => pure false))")
@@ -93,7 +135,7 @@ def main():
     case = sys.argv[3] if len(sys.argv) > 3 else "baseline"
     if mode not in ["smoke", "proof"] or not name.replace("-", "").isalnum():
         raise ValueError("ModelSubject")
-    if case not in ["baseline", "benign-comment", "weak-root", "axiom-root", *CONTROL_TARGETS]:
+    if case not in ["baseline", "benign-comment", "benign-value-comment", "weak-root", "axiom-root", "weak-value-root", "axiom-value-root", *CONTROL_TARGETS]:
         raise ValueError("ModelControl")
     config = tools()
     sdk = guarded(Path(config["sdk"]))
@@ -102,7 +144,7 @@ def main():
     project = guarded(work / "project")
     compiled = guarded(work / "compiled")
     project.mkdir(); compiled.mkdir()
-    modules = ["Core038.Numeric", "Core038.Sequencing", "Core038.ProofRoot"]
+    modules = ["Core038.Numeric", "Core038.Sequencing", "Core038.ValueDomain", "Core038.ProofRoot"]
     bindings = {}
     for module in modules:
         relative = module.replace(".", "/") + ".lean"
@@ -156,17 +198,17 @@ def main():
                 roots=roots, expected_files=bindings, out=guarded(work / "check"),
                 kernel_mode="selected-root-literal-replay-v2")
         except ValueError as error:
-            if case not in ["weak-root", "axiom-root"]:
+            if case not in ["weak-root", "axiom-root", "weak-value-root", "axiom-value-root"]:
                 raise
             audit = read(guarded(work / "check/lean-Audit/stdout.txt")).decode()
-            expected = "Wrong expected theorem type" if case == "weak-root" else "Unexpected transitive axiom"
+            expected = "Wrong expected theorem type" if case in ["weak-root", "weak-value-root"] else "Unexpected transitive axiom"
             if str(error) != "DeclaredProofCommand:lean-Audit" or expected not in audit:
                 raise
             result = {"status": "rejected_by_expected_type_or_axiom_audit", "case": case,
                 "reason": expected, "subject": subject}
             guarded(work / "control-result.json").write_text(json.dumps(result, sort_keys=True) + "\n")
             print(json.dumps(result, sort_keys=True)); return
-        if case in ["weak-root", "axiom-root"]:
+        if case in ["weak-root", "axiom-root", "weak-value-root", "axiom-value-root"]:
             raise ValueError("ModelPolicyMutationEscaped")
         print(json.dumps({"status": result["status"], "subject": subject,
             "result_path": str(work / "check/result.json")}, sort_keys=True))

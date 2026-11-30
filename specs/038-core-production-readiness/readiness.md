@@ -39,3 +39,5 @@ Original provenance recovery and prepublication reconstruction: [checkpoint-007.
 Bounded source-evidence/build follow-up: [checkpoint-008.md](checkpoint-008.md), [shared-manifest controls](evidence/source-manifest-001.json). All default/feature/consumer builds are prepared; full canonical acceptance remains pending. v2 native-quality subjects require their referenced shared manifest and successful after-source check.
 
 Current runtime canonical quality is complete: [checkpoint-009.md](checkpoint-009.md), [exact source/receipt/binary evidence](evidence/current-native-quality-001.json). T033/FR-011 remain open for whole-source proof and independent release reproduction, and other production requirements remain open.
+
+Typed data model increment: [checkpoint-010.md](checkpoint-010.md), [46-root fresh checking and controls](evidence/value-domain-001.json). T007 remains partial; native correspondence, complete generic semantics and production acceptance remain open. Runtime sources and their canonical quality evidence are unchanged.

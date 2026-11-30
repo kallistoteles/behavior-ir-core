@@ -148,5 +148,85 @@
     "declaration": "Core038.exact_511_bound_regression",
     "expected_type": "Core038.checkedExact (mkRat (2 ^ 511) 1) = Except.error Core038.NumericError.exactBound",
     "id": "M30"
+  },
+  {
+    "id": "M31",
+    "declaration": "Core038.Values.wellFormed_option_iff",
+    "expected_type": "\u2200 (t : Core038.Values.Ty), Core038.Values.wellFormed (Core038.Values.Ty.option t) = true \u2194 Core038.Values.isOption t = false \u2227 Core038.Values.wellFormed t = true"
+  },
+  {
+    "id": "M32",
+    "declaration": "Core038.Values.nested_option_rejected",
+    "expected_type": "\u2200 (t : Core038.Values.Ty), Core038.Values.wellFormed (Core038.Values.Ty.option (Core038.Values.Ty.option t)) = false"
+  },
+  {
+    "id": "M33",
+    "declaration": "Core038.Values.sameNominal_sound",
+    "expected_type": "\u2200 (a b : Core038.Values.NominalDecl), Core038.Values.sameNominal a b = true \u2192 a = b"
+  },
+  {
+    "id": "M34",
+    "declaration": "Core038.Values.nominal_fields_must_match",
+    "expected_type": "\u2200 (a b : Core038.Values.NominalDecl), Core038.Values.sameNominal a b = true \u2192 a.name = b.name \u2227 a.underlying = b.underlying \u2227 a.operations = b.operations \u2227 a.scale = b.scale \u2227 a.digest = b.digest"
+  },
+  {
+    "id": "M35",
+    "declaration": "Core038.Values.sameEnum_sound",
+    "expected_type": "\u2200 (a b : Core038.Values.EnumDecl), Core038.Values.sameEnum a b = true \u2192 a = b"
+  },
+  {
+    "id": "M36",
+    "declaration": "Core038.Values.primitive_erasure_injective",
+    "expected_type": "\u2200 (a b : Core038.Values.PrimitiveValue), Core038.Values.erasePrimitive a = Core038.Values.erasePrimitive b \u2192 a = b"
+  },
+  {
+    "id": "M37",
+    "declaration": "Core038.Values.erase_present",
+    "expected_type": "\u2200 (v : Core038.Values.Value), Core038.Values.erase (Core038.Values.Value.present v) = Core038.Values.erase v"
+  },
+  {
+    "id": "M38",
+    "declaration": "Core038.Values.absent_has_option_type",
+    "expected_type": "\u2200 (t : Core038.Values.Ty), Core038.Values.typeOf (Core038.Values.Value.absent t) = Core038.Values.Ty.option t"
+  },
+  {
+    "id": "M39",
+    "declaration": "Core038.Values.present_has_option_type",
+    "expected_type": "\u2200 (v : Core038.Values.Value), Core038.Values.typeOf (Core038.Values.Value.present v) = Core038.Values.Ty.option (Core038.Values.typeOf v)"
+  },
+  {
+    "id": "M40",
+    "declaration": "Core038.Values.entity_erasure_names",
+    "expected_type": "\u2200 (fields : Core038.Values.Fields), Core038.Values.rawNames (Core038.Values.eraseFields fields) = Core038.Values.fieldNames fields"
+  },
+  {
+    "id": "M41",
+    "declaration": "Core038.Values.fields_typing_complete",
+    "expected_type": "\u2200 (context : Core038.Values.Context) (fields : Core038.Values.Fields) (schema : List (String \u00d7 Core038.Values.Ty)), Core038.Values.FieldsTyped context fields schema \u2192 Core038.Values.fieldNames fields = schema.map Prod.fst"
+  },
+  {
+    "id": "M42",
+    "declaration": "Core038.Values.well_typed_type",
+    "expected_type": "\u2200 (context : Core038.Values.Context) (v : Core038.Values.Value), Core038.Values.WellTyped context v \u2192 Core038.Values.wellFormed (Core038.Values.typeOf v) = true"
+  },
+  {
+    "id": "M43",
+    "declaration": "Core038.Values.nonoptional_not_absent",
+    "expected_type": "\u2200 (context : Core038.Values.Context) (v : Core038.Values.Value), Core038.Values.WellTyped context v \u2192 Core038.Values.isOption (Core038.Values.typeOf v) = false \u2192 Core038.Values.isAbsent (Core038.Values.erase v) = false"
+  },
+  {
+    "id": "M44",
+    "declaration": "Core038.Values.present_not_absent",
+    "expected_type": "\u2200 (context : Core038.Values.Context) (v : Core038.Values.Value), Core038.Values.WellTyped context (Core038.Values.Value.present v) \u2192 Core038.Values.isAbsent (Core038.Values.erase (Core038.Values.Value.present v)) = false"
+  },
+  {
+    "id": "M45",
+    "declaration": "Core038.Values.nominal_type_distinct",
+    "expected_type": "\u2200 (a b : Core038.Values.NominalDecl) (p q : Core038.Values.PrimitiveValue), a \u2260 b \u2192 Core038.Values.typeOf (Core038.Values.Value.nominal a p) \u2260 Core038.Values.typeOf (Core038.Values.Value.nominal b q)"
+  },
+  {
+    "id": "M46",
+    "declaration": "Core038.Values.enum_and_id_need_context",
+    "expected_type": "\u2200 (d : Core038.Values.EnumDecl) (entity member : String), Core038.Values.erase (Core038.Values.Value.enumeration d member) = Core038.Values.erase (Core038.Values.Value.identifier entity member) \u2227 Core038.Values.typeOf (Core038.Values.Value.enumeration d member) \u2260 Core038.Values.typeOf (Core038.Values.Value.identifier entity member)"
   }
 ]

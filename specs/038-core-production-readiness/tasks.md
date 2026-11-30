@@ -112,3 +112,7 @@ Three source-manifest controls plus two actual adapter runs establish shared exa
 ## Complete current-source canonical pass
 
 Canonical010 completed unchanged scripts/gates.sh: all13 stages,1928 Rust test pass occurrences,0 failures, declared preexisting ignores, exact native inputs rechecked and descendants closed. This completes the native canonical portion of T033; actual-source proof/control closure and independent release reproduction remain required, so the checkbox stays open. See checkpoint-009.md and evidence/current-native-quality-001.json.
+
+## Independent typed data (T007 remains open)
+
+Added all ten mathematical type forms, full nominal/enum declaration descriptors, explicit option typing, primitive erasure and contextual complete entity fields. Sixteen new universal roots combine with the earlier30; all46 passed fresh kernel/type/axiom checks over2559 declarations. Six wrong semantic models, weakened theorem and injected axiom reject; a benign value-source change rechecks. Complete generic execution/admission/errors and native/library relations remain required, so T007 stays unchecked. See checkpoint-010.md and evidence/value-domain-001.json.
