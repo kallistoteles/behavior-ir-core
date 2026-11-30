@@ -37,7 +37,7 @@ Goal and independent acceptance: actual acceptance, recovery, delivery and prefi
 - [ ] T018 [US2] Propagate actual CLI delivery failures without undoing accepted storage in crates/behavior-cli/src/lib.rs; verify exact retry and exit behavior.
 - [ ] T019 [US2] Add failing private authority/prepare/accept/conflict/uncertainty/restart tests in crates/behavior-store/tests/ and consumer/tests/.
 - [ ] T020 [US2] Implement source-bound admitted Session ownership and exact-parent promotion/reconciliation in crates/behavior-store/src/ using existing snapshot/Pending/CAS semantics.
-- [ ] T021 [US2] Expose compatible admission/session outcomes through crates/behavior-engine/src/lib.rs with deliberate public-surface fixtures.
+- [x] T021 [US2] Expose compatible admission/session outcomes through crates/behavior-engine/src/lib.rs with deliberate public-surface fixtures.
 - [ ] T022 [US2] Close actual-source P4 protocol correspondence and stale-writer/program/history/imported-flag rejection controls in specs/038-core-production-readiness/evidence/.
 - [ ] T023 [US2] Add supported durable adapter conformance, complete commit-product, durable-root, sync/rename/crash and competing-writer red tests in crates/behavior-store/tests/ and consumer/tests/.
 - [ ] T024 [US2] Implement a supported Linux/local-filesystem durable adapter in crates/behavior-store/src/ with atomic initialization/publication, exact product checks and uncertain-ack recovery.

@@ -8,10 +8,10 @@ use std::sync::{Arc, Mutex};
 mod creation_tests;
 mod incremental;
 mod initialization;
-pub mod session;
 #[cfg(test)]
 mod local_validation;
 mod replay_evidence;
+pub mod session;
 
 use serde_json::{Map, Value as Json, json};
 

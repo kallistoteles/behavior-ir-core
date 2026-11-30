@@ -1,4 +1,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used)]
+#[path = "support/command_history.rs"]
+mod commands;
 mod common;
 use behavior_core::invocation::RequestedInvocation;
 use behavior_core::semantic::module::Module;
@@ -296,4 +298,568 @@ fn nonempty_establishment_requires_actual_historical_module() {
     )
     .unwrap();
     assert_eq!(session.history(), &head);
+}
+
+// A cooperating shared backend permits a second genuine Store writer while
+// Session exclusively borrows the first Store. Only fault selection is synthetic.
+#[derive(Clone)]
+struct Shared {
+    inner: std::rc::Rc<std::cell::RefCell<InMemoryBackend>>,
+    fault: std::rc::Rc<std::cell::Cell<Option<Fault>>>,
+    calls: std::rc::Rc<std::cell::Cell<usize>>,
+}
+impl Shared {
+    fn new() -> Self {
+        Self {
+            inner: Default::default(),
+            fault: Default::default(),
+            calls: Default::default(),
+        }
+    }
+}
+use behavior_store::documents::{
+    EntityKey, EntityVersion, Genesis, Head, RefChange, TransitionRecord,
+};
+use behavior_store::{BackendError, CasOutcome, RefEdge};
+macro_rules! shared_reads {
+    ($(fn $name:ident(&self $(,$arg:ident:$ty:ty)*) -> $ret:ty;)*) => {
+        $(fn $name(&self $(,$arg:$ty)*) -> $ret {self.inner.borrow().$name($($arg),*)})*
+    }
+}
+impl Backend for Shared {
+    shared_reads! {
+        fn genesis(&self)->Result<Option<Genesis>,BackendError>;
+        fn head(&self)->Result<Option<Head>,BackendError>;
+        fn version_at(&self,k:&EntityKey,p:u64)->Result<Option<EntityVersion>,BackendError>;
+        fn version(&self,k:&EntityKey,r:u64)->Result<Option<EntityVersion>,BackendError>;
+        fn record(&self,p:u64)->Result<Option<TransitionRecord>,BackendError>;
+        fn removed_at(&self,k:&EntityKey)->Result<Option<u64>,BackendError>;
+        fn incoming_at(&self,k:&EntityKey,p:u64)->Result<Vec<RefEdge>,BackendError>;
+        fn keys_at(&self,t:&str,p:u64)->Result<Vec<EntityKey>,BackendError>;
+        fn keys_by_field_at(&self,t:&str,f:&str,v:&serde_json::Value,p:u64)->Result<Option<Vec<EntityKey>>,BackendError>;
+    }
+    fn create(
+        &mut self,
+        g: &Genesis,
+        h: &Head,
+        v: &[EntityVersion],
+        r: &[RefChange],
+    ) -> Result<(), BackendError> {
+        self.inner.borrow_mut().create(g, h, v, r)
+    }
+    fn commit(
+        &mut self,
+        e: &str,
+        v: &[EntityVersion],
+        r: &[EntityKey],
+        f: &[RefChange],
+        t: &TransitionRecord,
+        h: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        self.calls.set(self.calls.get() + 1);
+        let fault = self.fault.take();
+        if fault == Some(Fault::BeforeWrite) {
+            return Err(BackendError("before write".into()));
+        }
+        let result = self.inner.borrow_mut().commit(e, v, r, f, t, h)?;
+        if fault == Some(Fault::AfterWrite) && result == CasOutcome::Applied {
+            return Err(BackendError("lost acknowledgement".into()));
+        }
+        Ok(result)
+    }
+}
+#[test]
+fn later_writer_does_not_hide_original_acceptance_or_allow_stale_continuation() {
+    let m = common::accounts();
+    let backend = Shared::new();
+    let alias = backend.clone();
+    let mut a = Store::create(
+        backend,
+        &m,
+        behavior_store::store::genesis_for(&m, EvidencePolicy::none(), common::accounts_seed()),
+    )
+    .unwrap();
+    let mut b = Store::open(alias.clone()).unwrap();
+    let origin = a.history_at(0).unwrap();
+    let req = request(&m, "a1");
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let mut session = Session::open(
+        &mut a,
+        &m,
+        establishment(&origin, &origin, &m, &modules, &migrations),
+    )
+    .unwrap();
+    let original = session
+        .prepare(&req, common::T0, None)
+        .unwrap()
+        .to_json_string();
+    alias.fault.set(Some(Fault::AfterWrite));
+    assert!(session.commit().is_err());
+    let next = b
+        .invoke(&m, &req, common::T0, None, None)
+        .unwrap()
+        .bundle
+        .unwrap();
+    b.commit(&m, &next.evaluated_state, &next).unwrap();
+    assert_eq!(b.current().unwrap().position, 2);
+    let before = alias.calls.get();
+    let recovered = session.retry_pending().unwrap();
+    assert!(recovered.publication.already);
+    assert_eq!(recovered.history.position, 1);
+    assert!(!recovered.continuation_current);
+    assert_eq!(alias.calls.get(), before);
+    let mut output = Vec::new();
+    session.deliver(&mut output).unwrap();
+    assert_eq!(output, original.as_bytes());
+    assert_eq!(session.status(), SessionStatus::Quarantined);
+    assert!(session.prepare(&req, common::T0, None).is_err());
+}
+#[test]
+fn changed_parent_before_first_commit_never_publishes_the_prepared_candidate() {
+    let m = common::accounts();
+    let backend = Shared::new();
+    let alias = backend.clone();
+    let mut a = Store::create(
+        backend,
+        &m,
+        behavior_store::store::genesis_for(&m, EvidencePolicy::none(), common::accounts_seed()),
+    )
+    .unwrap();
+    let mut b = Store::open(alias.clone()).unwrap();
+    let origin = a.history_at(0).unwrap();
+    let req = request(&m, "a1");
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let mut session = Session::open(
+        &mut a,
+        &m,
+        establishment(&origin, &origin, &m, &modules, &migrations),
+    )
+    .unwrap();
+    session.prepare(&req, common::T0, None).unwrap();
+    let next = b
+        .invoke(&m, &req, common::T0, None, None)
+        .unwrap()
+        .bundle
+        .unwrap();
+    b.commit(&m, &next.evaluated_state, &next).unwrap();
+    let before = alias.calls.get();
+    assert!(session.commit().is_err());
+    assert_eq!(alias.calls.get(), before);
+    assert_eq!(session.status(), SessionStatus::Quarantined);
+    assert!(session.retry_pending().is_err());
+    assert_eq!(b.current().unwrap().position, 1);
+}
+struct PartialSink {
+    prefix: Vec<u8>,
+}
+impl Write for PartialSink {
+    fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
+        if self.prefix.is_empty() {
+            let n = bytes.len().min(3);
+            self.prefix.extend_from_slice(&bytes[..n]);
+            Ok(n)
+        } else {
+            Err(io::Error::other("partial output fault"))
+        }
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+#[test]
+fn partial_output_can_be_retried_on_a_fresh_sink_without_another_commit() {
+    let m = common::accounts();
+    let mut s = common::accounts_store();
+    let origin = s.history_at(0).unwrap();
+    let req = request(&m, "a1");
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    {
+        let mut session = Session::open(
+            &mut s,
+            &m,
+            establishment(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        let original = session
+            .prepare(&req, common::T0, None)
+            .unwrap()
+            .to_json_string();
+        let accepted = session.commit().unwrap();
+        let mut partial = PartialSink { prefix: Vec::new() };
+        let failure = session.deliver(&mut partial).unwrap_err();
+        assert_eq!(partial.prefix, &original.as_bytes()[..3]);
+        assert_eq!(failure.confirmed.unwrap().history, accepted.history);
+        let mut fresh = Vec::new();
+        session.deliver(&mut fresh).unwrap();
+        assert_eq!(fresh, original.as_bytes());
+    }
+    assert_eq!(s.current().unwrap().position, 1);
+    assert!(s.backend().record(2).unwrap().is_none());
+}
+
+// Same structural legacy evidence shape as the historical migration contract.
+// This fixture is not an authenticated v2 proof or a source certificate.
+fn migration_history(
+    with_evidence: bool,
+) -> (
+    Store<InMemoryBackend>,
+    Module,
+    Module,
+    behavior_core::migration::Migration,
+    Option<behavior_store::documents::Evidence>,
+    HistoryRef,
+) {
+    use behavior_verify::governance::authorize_migration;
+    use behavior_verify::hashing::{TAG_VERIFICATION, document_hash};
+    let module = |name: &str| {
+        behavior_core::admit(&common::read(
+            &common::fixtures()
+                .join("migration/modules")
+                .join(format!("{name}.json")),
+        ))
+        .unwrap()
+    };
+    let source = module("cultures_v1");
+    let target = module("cultures_v2");
+    let migration = behavior_core::migration::admit_migration(
+        &source,
+        &target,
+        &common::read(&common::fixtures().join("migration/valid/cultures_v1_to_v2.json")),
+    )
+    .unwrap();
+    let seed = vec![
+        behavior_store::documents::SeedEntity {
+            entity: "Customer".into(),
+            value: json!({"id":"c1","name":"Ada","email":"a@x"}),
+        },
+        behavior_store::documents::SeedEntity {
+            entity: "Culture".into(),
+            value: json!({"id":"k1","medium":"WPM","status":"ACTIVE","ph":7,"legacy_code":"L1","price":"1.50","fee":"0.1235"}),
+        },
+    ];
+    let mut store = Store::create(
+        InMemoryBackend::new(),
+        &source,
+        behavior_store::store::genesis_for(&source, EvidencePolicy::none(), seed),
+    )
+    .unwrap();
+    let origin = store.history_at(0).unwrap();
+    let evidence=with_evidence.then(|| {
+        let mut att=json!({"attestation_version":"1","subject":"migration","migration_hash":migration.hash(),
+            "source":migration.source_schema(),"target":migration.target_schema(),"profile":{"hash":"sha256:00"},
+            "verifier_version":behavior_verify::VERIFIER_VERSION,"result":"verified","checks":[],"findings":[]});
+        att["hash"]=json!(document_hash(TAG_VERIFICATION,&att).unwrap());
+        let policy=common::read(&common::fixtures().join("governance/require_verified.json"));
+        let auth=authorize_migration(&policy,&migration,&behavior_store::documents::data_version(&store.store_id().unwrap(),&store.current().unwrap()),
+            Some(&att.to_string()),&[],&[],"2026-10-02T10:00:00Z").unwrap();
+        assert_eq!(auth.decision,"allow");
+        behavior_store::documents::Evidence{authorization:auth.value,execution_policy:None,attestation:Some(att),waivers:vec![]}
+    });
+    store
+        .migrate(
+            &migration,
+            &source,
+            &target,
+            "2026-10-02T10:00:00Z",
+            evidence.clone(),
+        )
+        .unwrap();
+    (store, source, target, migration, evidence, origin)
+}
+#[test]
+fn legacy_authorized_migration_needs_external_support_without_changing_its_identity() {
+    let (mut store, source, target, migration, evidence, origin) = migration_history(true);
+    let head = store.current_history().unwrap();
+    let event = store.backend().record(1).unwrap().unwrap();
+    assert!(event.migration.as_ref().unwrap().evidence.is_none());
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::from([(
+        migration.hash().to_string(),
+        (migration, source.clone(), target.clone()),
+    )]);
+    // Ordinary historical execution is readable, but the stronger audit must
+    // distinguish evidence absent from the archive from evidence checked.
+    assert!(
+        behavior_store::replay::replay_behavior_with(
+            &store,
+            &modules,
+            &migrations,
+            &origin.state_ref(),
+            &head.state_ref()
+        )
+        .ok
+    );
+    let error = Session::open(
+        &mut store,
+        &target,
+        establishment(&origin, &head, &source, &modules, &migrations),
+    )
+    .err()
+    .unwrap();
+    assert_eq!(error.code(), "SESSION_ARCHIVED_EVIDENCE_REQUIRED");
+    let packages = BTreeMap::from([(event.hash().unwrap(), evidence.unwrap())]);
+    let mut inputs = establishment(&origin, &head, &source, &modules, &migrations);
+    inputs.legacy_migration_evidence = Some(&packages);
+    let session = Session::open(&mut store, &target, inputs).unwrap();
+    assert_eq!(session.history(), &head);
+    drop(session);
+    assert_eq!(store.backend().record(1).unwrap().unwrap(), event);
+}
+#[test]
+fn wrong_event_key_or_corrupt_legacy_support_cannot_establish_authority() {
+    let (mut store, source, target, migration, evidence, origin) = migration_history(true);
+    let head = store.current_history().unwrap();
+    let hash = store.backend().record(1).unwrap().unwrap().hash().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::from([(
+        migration.hash().to_string(),
+        (migration, source.clone(), target.clone()),
+    )]);
+    let wrong = BTreeMap::from([("unrelated-event".into(), evidence.clone().unwrap())]);
+    let mut inputs = establishment(&origin, &head, &source, &modules, &migrations);
+    inputs.legacy_migration_evidence = Some(&wrong);
+    assert_eq!(
+        Session::open(&mut store, &target, inputs)
+            .err()
+            .unwrap()
+            .code(),
+        "SESSION_ARCHIVED_EVIDENCE_REQUIRED"
+    );
+    let mut corrupt = evidence.unwrap();
+    corrupt.authorization["data_version"] = json!("another-parent");
+    let packages = BTreeMap::from([(hash, corrupt)]);
+    let mut inputs = establishment(&origin, &head, &source, &modules, &migrations);
+    inputs.legacy_migration_evidence = Some(&packages);
+    assert!(Session::open(&mut store, &target, inputs).is_err());
+    assert_eq!(store.current_history().unwrap(), head);
+}
+#[test]
+fn unsigned_legacy_migration_under_none_policy_needs_no_invented_evidence() {
+    let (mut store, source, target, migration, _, origin) = migration_history(false);
+    let head = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::from([(
+        migration.hash().to_string(),
+        (migration, source.clone(), target.clone()),
+    )]);
+    let session = Session::open(
+        &mut store,
+        &target,
+        establishment(&origin, &head, &source, &modules, &migrations),
+    )
+    .unwrap();
+    assert_eq!(session.history(), &head);
+}
+
+use behavior_verify::governance::trusted::{
+    AuthorizationContextV2, EvidencePolicyV2, EvidenceV2, ExecutionPolicyV2, GovernanceCandidate,
+    GovernanceSubject, authorize_trusted, sign_authorization,
+};
+struct Authority {
+    execution: ExecutionPolicyV2,
+    policy: EvidencePolicyV2,
+    context: AuthorizationContextV2,
+}
+impl Authority {
+    fn new() -> Self {
+        let fixture =
+            |name: &str| common::read(&common::fixtures().join("governance-v2").join(name));
+        let execution = ExecutionPolicyV2::from_json(&fixture("policy-none.json")).unwrap();
+        let mut raw: serde_json::Value =
+            serde_json::from_str(&fixture("evidence-policy.json")).unwrap();
+        raw["execution_policies"] = json!([execution.hash()]);
+        let policy = EvidencePolicyV2::from_json(&raw.to_string()).unwrap();
+        let context =
+            AuthorizationContextV2::from_json(&fixture("context-unbound.json"), &execution)
+                .unwrap();
+        Self {
+            execution,
+            policy,
+            context,
+        }
+    }
+    fn sign(&self, module: &Module, candidate: &GovernanceCandidate) -> EvidenceV2 {
+        let seed = common::read(&common::fixtures().join("governance-v2/authorizer.seed"));
+        let issuer = behavior_verify::governance::trusted::signing_key_id(seed.trim()).unwrap();
+        let authorization = authorize_trusted(
+            &GovernanceSubject::Module(module),
+            candidate,
+            &self.policy,
+            &self.execution,
+            &[],
+            &issuer,
+            &self.context,
+        )
+        .unwrap();
+        let signed = sign_authorization(&authorization, seed.trim()).unwrap();
+        EvidenceV2::from_json(
+            &json!({"format":"behavior.evidence.v2",
+            "execution_policy":self.execution.as_json(),"authorization":signed.as_json(),
+            "verifications":[],"waivers":[],"waiver_signatures":[]})
+            .to_string(),
+        )
+        .unwrap()
+    }
+}
+fn command_request(recipient: &str) -> RequestedInvocation {
+    let (request, errors) = RequestedInvocation::decode(
+        &json!({
+            "format":"behavior.invocation.v1", "capability":"receipt", "bindings":{},
+            "input":{"recipient":recipient}, "context":{}
+        })
+        .to_string(),
+    )
+    .unwrap();
+    assert!(errors.is_empty());
+    request.unwrap()
+}
+fn authorized_store(module: &Module, authority: &Authority) -> (Store<Shared>, Shared) {
+    let backend = Shared::new();
+    let alias = backend.clone();
+    let store = Store::create(
+        backend,
+        module,
+        behavior_store::store::genesis_v2_for(module, authority.policy.clone(), vec![]).unwrap(),
+    )
+    .unwrap();
+    (store, alias)
+}
+#[test]
+fn required_trusted_authority_is_not_bypassed_by_session() {
+    let m = commands::module(true, true);
+    let authority = Authority::new();
+    let (mut store, alias) = authorized_store(&m, &authority);
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let mut session = Session::open(
+        &mut store,
+        &m,
+        establishment(&origin, &origin, &m, &modules, &migrations),
+    )
+    .unwrap();
+    session
+        .prepare(&command_request("same"), commands::NOW, None)
+        .unwrap();
+    assert!(session.commit().is_err());
+    assert_eq!(session.status(), SessionStatus::Quarantined);
+    assert_eq!(alias.calls.get(), 0);
+    assert_eq!(alias.head().unwrap().unwrap().state_ref.position, 0);
+}
+#[test]
+fn signed_candidate_rejects_other_payload_and_preserves_duplicate_occurrences() {
+    let m = commands::module(true, true);
+    let authority = Authority::new();
+    let (mut store, _) = authorized_store(&m, &authority);
+    let origin = store.current_history().unwrap();
+    let other = store
+        .invoke(&m, &command_request("different"), commands::NOW, None, None)
+        .unwrap()
+        .bundle
+        .unwrap();
+    let wrong = authority.sign(&m, &other.governance_candidate().unwrap());
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    {
+        let mut session = Session::open(
+            &mut store,
+            &m,
+            establishment(&origin, &origin, &m, &modules, &migrations),
+        )
+        .unwrap();
+        let original = session
+            .prepare(&command_request("same"), commands::NOW, None)
+            .unwrap()
+            .to_json_string();
+        assert!(
+            session
+                .attach_authorization(&wrong, &authority.context)
+                .is_err()
+        );
+        assert_eq!(session.status(), SessionStatus::Prepared);
+        let evidence = authority.sign(&m, &session.pending_candidate().unwrap());
+        session
+            .attach_authorization(&evidence, &authority.context)
+            .unwrap();
+        session.commit().unwrap();
+        let mut bytes = Vec::new();
+        session.deliver(&mut bytes).unwrap();
+        assert_eq!(bytes, original.as_bytes());
+    }
+    let head = store.current_history().unwrap();
+    assert_eq!(head.state, origin.state);
+    assert_ne!(head.record, origin.record);
+    let page = store
+        .commands_since(&commands::request(&origin, Some(&head), 256))
+        .unwrap();
+    assert_eq!(page.items().len(), 3);
+    let ids: std::collections::BTreeSet<_> = page
+        .items()
+        .iter()
+        .map(|item| item.command_occurrence_id())
+        .collect();
+    assert_eq!(ids.len(), 3);
+    let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+    assert!(
+        Session::open(
+            &mut store,
+            &m,
+            establishment(&origin, &head, &m, &modules, &migrations)
+        )
+        .is_ok()
+    );
+}
+#[test]
+fn trusted_original_is_frozen_across_prewrite_and_lost_ack_recovery() {
+    for fault in [Fault::BeforeWrite, Fault::AfterWrite] {
+        let m = commands::module(true, true);
+        let authority = Authority::new();
+        let (mut store, alias) = authorized_store(&m, &authority);
+        let origin = store.current_history().unwrap();
+        let modules = BTreeMap::new();
+        let migrations = BTreeMap::new();
+        {
+            let mut session = Session::open(
+                &mut store,
+                &m,
+                establishment(&origin, &origin, &m, &modules, &migrations),
+            )
+            .unwrap();
+            session
+                .prepare(&command_request("same"), commands::NOW, None)
+                .unwrap();
+            let evidence = authority.sign(&m, &session.pending_candidate().unwrap());
+            session
+                .attach_authorization(&evidence, &authority.context)
+                .unwrap();
+            alias.fault.set(Some(fault));
+            assert!(session.commit().is_err());
+            assert!(
+                session
+                    .attach_authorization(&evidence, &authority.context)
+                    .is_err()
+            );
+            assert!(
+                session
+                    .prepare(&command_request("different"), commands::NOW, None)
+                    .is_err()
+            );
+            let recovered = session.retry_pending().unwrap();
+            assert_eq!(recovered.publication.already, fault == Fault::AfterWrite);
+            session.deliver(&mut Vec::new()).unwrap();
+        }
+        assert_eq!(store.current().unwrap().position, 1);
+        assert_eq!(
+            store
+                .commands_since(&commands::request(&origin, None, 256))
+                .unwrap()
+                .items()
+                .len(),
+            3
+        );
+        assert!(store.backend().record(2).unwrap().is_none());
+    }
 }

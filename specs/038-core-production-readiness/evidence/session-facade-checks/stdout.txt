@@ -1,0 +1,14 @@
+check-public-surface: OK (144 items)
+Diff in /data/repos/behavior-ir-core-033/crates/behavior-store/src/store.rs:8:
+ mod creation_tests;
+ mod incremental;
+ mod initialization;
+-pub mod session;
+ #[cfg(test)]
+ mod local_validation;
+ mod replay_evidence;
+Diff in /data/repos/behavior-ir-core-033/crates/behavior-store/src/store.rs:15:
++pub mod session;
+ 
+ use serde_json::{Map, Value as Json, json};
+ 

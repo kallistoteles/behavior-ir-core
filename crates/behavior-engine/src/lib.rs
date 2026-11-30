@@ -113,6 +113,13 @@ pub mod serialize {
     pub use behavior_core::serialize::to_wire_json;
 }
 pub mod store {
+    pub mod session {
+        pub use behavior_store::store::session::Confirmed;
+        pub use behavior_store::store::session::DeliveryError;
+        pub use behavior_store::store::session::Establishment;
+        pub use behavior_store::store::session::Session;
+        pub use behavior_store::store::session::SessionStatus;
+    }
     pub mod commands {
         pub use behavior_store::commands::CommandStreamPage;
         pub use behavior_store::commands::CommandStreamRequest;
