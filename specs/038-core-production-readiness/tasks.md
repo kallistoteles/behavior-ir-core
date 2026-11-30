@@ -152,3 +152,7 @@ Checkpoint018 adds twelve laws: complete operand arity, raw Not/presence/Some br
 ## Public unary pre-dispatch progress (T007/T012 remain open)
 
 Checkpoint019 proves a generic bounded scan and four complete candidate public unary typing cases through the actual pre-dispatch. Five fresh roots pass with actual Rust Some bypass, theorem/axiom and benign-source controls;40 expected original/candidate scenarios pass. Other operators, private/native correspondence and all broader obligations remain open. No checkbox is promoted. See checkpoint-019.md and evidence/typing-dispatch-001.json.
+
+## Production-profile endpoint diagnostic (T030–T032 remain open)
+
+Four current-source Session/Journal cells complete with8 warmups and128 measured operations each; all512 original reply/history/record/support comparisons, full final seed comparisons and four actual fresh-process recoveries pass. Two-object p95 is53–86ms;256-object p95 is975–1023ms. Full-eight/Safety/other-operation/native-proof/invalidation/release requirements remain, so no checkbox is promoted. Complete closed artifacts/build failures/profile changes and22 source-after/resource receipts are retained. See checkpoint-020.md and evidence/endpoint-baseline-001.json.

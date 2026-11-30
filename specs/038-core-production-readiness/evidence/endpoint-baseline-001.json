@@ -1,0 +1,1096 @@
+{
+  "format": "core038.endpoint-baseline-result.v1",
+  "native_source_manifest": {
+    "path": "evidence/source-inputs-97eb9207c1e4fbb34d07ebd76688b1abd54127f65199fb4792c119ee30ffb99c.json",
+    "bytes": 251804,
+    "sha256": "97eb9207c1e4fbb34d07ebd76688b1abd54127f65199fb4792c119ee30ffb99c"
+  },
+  "plan": {
+    "path": "inputs/performance-baseline-001.json",
+    "bytes": 2909,
+    "sha256": "3e69b1ccb450e3defeb7d8c4bff09d5bc87bd48d99ab153a325011ac5c5b28c5"
+  },
+  "profile": {
+    "path": "inputs/profile-endpoint-release.json",
+    "bytes": 3120,
+    "sha256": "875887d9d6a5e37a17840581e216afc94403c01e36888b5c86d6b865a6443fbd"
+  },
+  "amendment": {
+    "path": "inputs/resource-amendment-002.json",
+    "bytes": 1292,
+    "sha256": "61fdb2c65224389dcf222f6ae2d33eca07c3fbe13b3fc7636b33c804736ef3e7"
+  },
+  "allocation": {
+    "path": "inputs/allocation-phase6.json",
+    "bytes": 857,
+    "sha256": "860ede977b123f412868720355659ea3483643ff2fcad47a26c4e83a8254c08d"
+  },
+  "hardware": {
+    "kernel": "6.18.55",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+    "affinity": [
+      0
+    ],
+    "measurement_filesystem": {
+      "mount": "/",
+      "type": "ext4",
+      "source": "/dev/vda2",
+      "options": "rw,relatime"
+    }
+  },
+  "build": {
+    "binary_bytes": 11079512,
+    "binary_sha256": "3333ac05bed5246096fd75ad93588aee513ae4a892ac95b1beb903a4e84b618e",
+    "controller_sha256": "421a165402a7d7ec0912c41ec008443ff6eeabc9c5630bc949d7ba02a535f06a",
+    "format": "core038.endpoint-build-result.v1",
+    "release_flags_observed": true,
+    "subject_sha256": "9fdb735da2e9b3240525ab817a29b5a3f57cd67f8ca99571518e4a1c534630bf"
+  },
+  "cells": [
+    {
+      "id": "n2-h8",
+      "population": 2,
+      "initial_history": 8,
+      "warmup": 8,
+      "sample_count": 128,
+      "measured_positions": [
+        17,
+        144
+      ],
+      "p50_ns": 45879350,
+      "p95_ns": 85775986,
+      "establishment_ns": 90581119,
+      "history_acquisition_ns": 324244505,
+      "journal_creation_ns": 7231035,
+      "final_audit_ns": 6054777,
+      "restart": {
+        "exact_original_response": true,
+        "format": "core038.native-endpoint-restart.v1",
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 144,
+          "record": "sha256:cc25eb83ab3e7beb1b0acfc78c12a511cdce112afa276919c81edc123e2b7814",
+          "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+          "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+        },
+        "native_ns": 1607631228,
+        "no_append": true,
+        "response_sha256": "255aed364099215cdd7849f43f092607b00364298cd23e01ac7bc82c2dcd6bb7",
+        "whole_product_complete": false
+      },
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 135166127,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 493888470,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 1801819097,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 6704390401,
+          "operations": 128
+        }
+      ],
+      "phases": {
+        "decode_ns": {
+          "p50": 8479,
+          "p95": 10506
+        },
+        "prepare_ns": {
+          "p50": 7283633,
+          "p95": 8115142
+        },
+        "commit_with_recovery_ns": {
+          "p50": 32672586,
+          "p95": 59178701
+        },
+        "delivery_ns": {
+          "p50": 5372835,
+          "p95": 18070561
+        },
+        "reference_ns": {
+          "p50": 16802030,
+          "p95": 18408309
+        },
+        "audit_ns": {
+          "p50": 413815,
+          "p95": 462587
+        },
+        "response_bytes": {
+          "p50": 2736,
+          "p95": 3160
+        }
+      },
+      "exact_comparisons": true,
+      "cell_result": {
+        "path": "endpoint-projects/endpoint002/cell-n2-h8.result.json",
+        "bytes": 99525,
+        "sha256": "9c83f3fca46008c319de7661d56d0938619b11b81c2b718c0def4799af750aad"
+      },
+      "restart_result": {
+        "path": "endpoint-projects/endpoint002/restart-n2-h8.result.json",
+        "bytes": 954,
+        "sha256": "c27115205560e63cdf9e729632ba84ea28b50135e59c871d3fa9c0f98a11701e"
+      }
+    },
+    {
+      "id": "n256-h8",
+      "population": 256,
+      "initial_history": 8,
+      "warmup": 8,
+      "sample_count": 128,
+      "measured_positions": [
+        17,
+        144
+      ],
+      "p50_ns": 892500713,
+      "p95_ns": 974942290,
+      "establishment_ns": 2694315659,
+      "history_acquisition_ns": 7074017862,
+      "journal_creation_ns": 128438955,
+      "final_audit_ns": 309005571,
+      "restart": {
+        "exact_original_response": true,
+        "format": "core038.native-endpoint-restart.v1",
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 144,
+          "record": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "native_ns": 43511891405,
+        "no_append": true,
+        "response_sha256": "5f7a50b0af977fa288fec62f1bb4671d1072c29bfd28dd382f764b0f8d388469",
+        "whole_product_complete": false
+      },
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 3484799777,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 9394823053,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 29747383277,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 116459543158,
+          "operations": 128
+        }
+      ],
+      "phases": {
+        "decode_ns": {
+          "p50": 18868,
+          "p95": 25821
+        },
+        "prepare_ns": {
+          "p50": 282933335,
+          "p95": 307887069
+        },
+        "commit_with_recovery_ns": {
+          "p50": 522014412,
+          "p95": 570686058
+        },
+        "delivery_ns": {
+          "p50": 87341679,
+          "p95": 101237854
+        },
+        "reference_ns": {
+          "p50": 517932769,
+          "p95": 558344647
+        },
+        "audit_ns": {
+          "p50": 11160870,
+          "p95": 12345673
+        },
+        "response_bytes": {
+          "p50": 104336,
+          "p95": 104774
+        }
+      },
+      "exact_comparisons": true,
+      "cell_result": {
+        "path": "endpoint-projects/endpoint002/cell-n256-h8.result.json",
+        "bytes": 100922,
+        "sha256": "f15b14f7f338fc5cc6042fa424ee510aebedcd8863ec333c88a52f0ce10d4cd2"
+      },
+      "restart_result": {
+        "path": "endpoint-projects/endpoint002/restart-n256-h8.result.json",
+        "bytes": 962,
+        "sha256": "f10446457e08a301f569f1421495c96351e86166d22feff3d3c40a89ac28bb5e"
+      }
+    },
+    {
+      "id": "n2-h128",
+      "population": 2,
+      "initial_history": 128,
+      "warmup": 8,
+      "sample_count": 128,
+      "measured_positions": [
+        137,
+        264
+      ],
+      "p50_ns": 45272597,
+      "p95_ns": 53429235,
+      "establishment_ns": 1405784519,
+      "history_acquisition_ns": 6927227646,
+      "journal_creation_ns": 28252201,
+      "final_audit_ns": 5983228,
+      "restart": {
+        "exact_original_response": true,
+        "format": "core038.native-endpoint-restart.v1",
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 264,
+          "record": "sha256:b8c5357c0e930dd4150fbf626d90bd8066ec932c25e88e5c60e1b843e4a389c3",
+          "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+          "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+        },
+        "native_ns": 3025968046,
+        "no_append": true,
+        "response_sha256": "11f450daa36dfcf94b44dab1f8c955bc3d1e39a01b80c7d4d69fe58d809a7f10",
+        "whole_product_complete": false
+      },
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 1509910240,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 1978139531,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 3102107519,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 7628038403,
+          "operations": 128
+        }
+      ],
+      "phases": {
+        "decode_ns": {
+          "p50": 8624,
+          "p95": 12684
+        },
+        "prepare_ns": {
+          "p50": 7214247,
+          "p95": 8181307
+        },
+        "commit_with_recovery_ns": {
+          "p50": 33029224,
+          "p95": 37688039
+        },
+        "delivery_ns": {
+          "p50": 5454161,
+          "p95": 6128571
+        },
+        "reference_ns": {
+          "p50": 16719410,
+          "p95": 19544199
+        },
+        "audit_ns": {
+          "p50": 425849,
+          "p95": 477086
+        },
+        "response_bytes": {
+          "p50": 2736,
+          "p95": 3160
+        }
+      },
+      "exact_comparisons": true,
+      "cell_result": {
+        "path": "endpoint-projects/endpoint002/cell-n2-h128.result.json",
+        "bytes": 99707,
+        "sha256": "81d9e794629b6d7a1feaccc9fcca0d686b980b8393f9cbf6770aa00ce1320353"
+      },
+      "restart_result": {
+        "path": "endpoint-projects/endpoint002/restart-n2-h128.result.json",
+        "bytes": 960,
+        "sha256": "927b0bebf4a5fe49aa252ce79408c53348a432917341cc18de13ab401e6abfe2"
+      }
+    },
+    {
+      "id": "n256-h128",
+      "population": 256,
+      "initial_history": 128,
+      "warmup": 8,
+      "sample_count": 128,
+      "measured_positions": [
+        137,
+        264
+      ],
+      "p50_ns": 960442772,
+      "p95_ns": 1022568839,
+      "establishment_ns": 38830386603,
+      "history_acquisition_ns": 126346837364,
+      "journal_creation_ns": 133830105,
+      "final_audit_ns": 353757389,
+      "restart": {
+        "exact_original_response": true,
+        "format": "core038.native-endpoint-restart.v1",
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 264,
+          "record": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "native_ns": 77200613877,
+        "no_append": true,
+        "response_sha256": "973764204aa1aac09c720251fc4d768a1294110ce0628b5cb46213f8f1b9e40f",
+        "whole_product_complete": false
+      },
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 39602659141,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 45194489459,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 64413324465,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 154029285051,
+          "operations": 128
+        }
+      ],
+      "phases": {
+        "decode_ns": {
+          "p50": 22702,
+          "p95": 29461
+        },
+        "prepare_ns": {
+          "p50": 280660334,
+          "p95": 339197164
+        },
+        "commit_with_recovery_ns": {
+          "p50": 537751685,
+          "p95": 597570659
+        },
+        "delivery_ns": {
+          "p50": 92944283,
+          "p95": 107756958
+        },
+        "reference_ns": {
+          "p50": 499249294,
+          "p95": 603068622
+        },
+        "audit_ns": {
+          "p50": 10994663,
+          "p95": 13558548
+        },
+        "response_bytes": {
+          "p50": 104336,
+          "p95": 104774
+        }
+      },
+      "exact_comparisons": true,
+      "cell_result": {
+        "path": "endpoint-projects/endpoint002/cell-n256-h128.result.json",
+        "bytes": 101154,
+        "sha256": "466816c094501beb1639a993d313b0653f7772aeb0034347d371517f2b1d3ae3"
+      },
+      "restart_result": {
+        "path": "endpoint-projects/endpoint002/restart-n256-h128.result.json",
+        "bytes": 968,
+        "sha256": "957c90e71878319fbfdac920485ddb91bcd7b5635dc1e36499bea24769cd4a7e"
+      }
+    }
+  ],
+  "measured_operations": 512,
+  "warmup_operations": 32,
+  "runs": [
+    {
+      "id": "phase6-allocation-red001",
+      "receipt": {
+        "path": "evidence/phase6-allocation-red001/receipt.json",
+        "bytes": 6502,
+        "sha256": "b28325315ee4d95706bed9cd004b23650b9ffbd6393665fb9753a7cd39ae446f"
+      },
+      "source_after": {
+        "path": "evidence/phase6-allocation-red001-source-after.json",
+        "bytes": 325,
+        "sha256": "05e11c8beb11af5a5504d702b1e89607977ea006ea253aa131d992f221853ca5"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 7716600603,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303941632,
+          "root": 15720308736
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 46708645,
+          "cache": 7869465061,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9483849728,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "phase6-allocation-green001",
+      "receipt": {
+        "path": "evidence/phase6-allocation-green001/receipt.json",
+        "bytes": 6518,
+        "sha256": "99238c6431f4ee841b98fa772c9278799a1377ee16e34381170896897cee08c4"
+      },
+      "source_after": {
+        "path": "evidence/phase6-allocation-green001-source-after.json",
+        "bytes": 327,
+        "sha256": "47b1f61c45967bce676d9dc151e39826e33d4ccb31265467205059fbf45cba80"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7499751059,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303765504,
+          "root": 15719636992
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 46844975,
+          "cache": 7869465063,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9495957504,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-profile-red001",
+      "receipt": {
+        "path": "evidence/endpoint-profile-red001/receipt.json",
+        "bytes": 6498,
+        "sha256": "404f2c6806be6d992f604b7994c4ace06f4d710f0226dc8088ebdce7a379c29e"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-profile-red001-source-after.json",
+        "bytes": 324,
+        "sha256": "4d895fffbeb344ff84c9c437a27af6bd39c7dfd61b9ac33d3929dfd47211f84b"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 7496712489,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303847424,
+          "root": 15719968768
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 46781682,
+          "cache": 7869465060,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9483673600,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-profile-green001",
+      "receipt": {
+        "path": "evidence/endpoint-profile-green001/receipt.json",
+        "bytes": 6507,
+        "sha256": "c1287f042f5e8e484291b95e79fd6e12cf86faa2a57d2fcd46b16befa07c11fb"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-profile-green001-source-after.json",
+        "bytes": 326,
+        "sha256": "384c229a90ccd2e60aa21c9847c9a5481c240872a7bbb4be61ee8eb9467da406"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7821608656,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303683584,
+          "root": 15719137280
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 46905907,
+          "cache": 7869465062,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9476042752,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-protocol-red001",
+      "receipt": {
+        "path": "evidence/endpoint-protocol-red001/receipt.json",
+        "bytes": 6509,
+        "sha256": "27c3ad2c8c73d6271651a6e29be9f884d05e43c89c26556f6da1b8af82866773"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-protocol-red001-source-after.json",
+        "bytes": 325,
+        "sha256": "897380b46b00737d5049fc68d8299133446421e609d1a741187fa39337a86e06"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 7757311793,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303556608,
+          "root": 15717523456
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47001552,
+          "cache": 7869465061,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9484226560,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-protocol-green001",
+      "receipt": {
+        "path": "evidence/endpoint-protocol-green001/receipt.json",
+        "bytes": 6511,
+        "sha256": "2f9b4bfc96cb8628dea24988cff387a41a5531e232b1711c46bec42b6fed67d2"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-protocol-green001-source-after.json",
+        "bytes": 327,
+        "sha256": "83193f39adaeec675eb2e03c5668886d94b284e409be4e88ab3bc0e5db19381b"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7625311463,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303466496,
+          "root": 15717068800
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47071416,
+          "cache": 7869465063,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9478598656,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-prepare001",
+      "receipt": {
+        "path": "evidence/endpoint-prepare001/receipt.json",
+        "bytes": 7372,
+        "sha256": "de61292a80a4cb63cc133c77fa79a8391f78495f4f568f8d79ef006669aa9e9a"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-prepare001-source-after.json",
+        "bytes": 320,
+        "sha256": "0ddb9ce2620732f45015360a8e6ac9c465503527585c2afeac9140d53d75f200"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 10264344529,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303384576,
+          "root": 15712260096
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47132861,
+          "cache": 7873659924,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9469472768,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-release-build001",
+      "receipt": {
+        "path": "evidence/endpoint-release-build001/receipt.json",
+        "bytes": 95707,
+        "sha256": "d6263a76992c83ab0e62c91f2cefc5c3d4309f77f511c3ce11da507a6c5d3b3a"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-release-build001-source-after.json",
+        "bytes": 326,
+        "sha256": "fb63b6ca03a7cd3e6f5155b4e63c24f33e687a7de32a038402b763c49bb1291a"
+      },
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 256838670575,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303302656,
+          "root": 15564648448
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47195495,
+          "cache": 8018604073,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9469730816,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-prepare002",
+      "receipt": {
+        "path": "evidence/endpoint-prepare002/receipt.json",
+        "bytes": 6509,
+        "sha256": "146f266f2ab087bca82e77189c227b822f03d7b8d1e3ea1427e7a26df0f0e5a8"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-prepare002-source-after.json",
+        "bytes": 320,
+        "sha256": "3982f398f3c35138ca90e7f8ed9c57c9acec0f441be2d5a6f9a030a781b54533"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7961426028,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303126528,
+          "root": 15563964416
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47346232,
+          "cache": 8019093551,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9480822784,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-release-build002",
+      "receipt": {
+        "path": "evidence/endpoint-release-build002/receipt.json",
+        "bytes": 17033,
+        "sha256": "8b7698e4bd50efd6930dec5b21a5e0246dfd198bf7ea4e75d3c1cd2d0aaba0be"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-release-build002-source-after.json",
+        "bytes": 326,
+        "sha256": "e5b2aaa312b0dbb95fba36be095a00b6fcf34b7ffd1f948ace9a55455a4890f0"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 37171385788,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4303044608,
+          "root": 15541698560
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47407175,
+          "cache": 8041283598,
+          "shared_store": 0,
+          "temporary": 13400172
+        },
+        "host_available_bytes": 9473478656,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-smoke001",
+      "receipt": {
+        "path": "evidence/endpoint-smoke001/receipt.json",
+        "bytes": 6515,
+        "sha256": "9e7e91c00417d3a81675e02db475adc9a2306bcafcb381bfb0da962a9188f21d"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-smoke001-source-after.json",
+        "bytes": 318,
+        "sha256": "04f5889df5fcf18668f445accea1c93388295bcc27cd32ad5174c3d0f3cc1c55"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7537533446,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302950400,
+          "root": 15541510144
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47478643,
+          "cache": 8041297597,
+          "shared_store": 0,
+          "temporary": 13495690
+        },
+        "host_available_bytes": 9497309184,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-smoke-restart001",
+      "receipt": {
+        "path": "evidence/endpoint-smoke-restart001/receipt.json",
+        "bytes": 6542,
+        "sha256": "9459af4a929d312ccecb545f60c4db7dcc40a801989e61cdb2deb90a36c1aac0"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-smoke-restart001-source-after.json",
+        "bytes": 326,
+        "sha256": "0a9a52461c1a8e69ecf25ff6d759e5f7381bf4266b2cd95083159aac40935be2"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7773473618,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302868480,
+          "root": 15541452800
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47539591,
+          "cache": 8041309983,
+          "shared_store": 0,
+          "temporary": 13499387
+        },
+        "host_available_bytes": 9489326080,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-cell-n2-h8-001",
+      "receipt": {
+        "path": "evidence/endpoint-cell-n2-h8-001/receipt.json",
+        "bytes": 8575,
+        "sha256": "22b269f00b3f21969acf8d44b0742efb8a8f0c74f71470e75a65f92040cb9b3d"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-cell-n2-h8-001-source-after.json",
+        "bytes": 324,
+        "sha256": "d95b51264e412ea22b5b439cb05e4db2451ea04090bce429b7fb68f897446035"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 15191430817,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302774272,
+          "root": 15536345088
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47600568,
+          "cache": 8041420511,
+          "shared_store": 0,
+          "temporary": 16918357
+        },
+        "host_available_bytes": 9497124864,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-restart-n2-h8-001",
+      "receipt": {
+        "path": "evidence/endpoint-restart-n2-h8-001/receipt.json",
+        "bytes": 6546,
+        "sha256": "8d92414b6031e342b3a77f5284577d3cfc96a03569576474381ac746dda8fde4"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-restart-n2-h8-001-source-after.json",
+        "bytes": 327,
+        "sha256": "96da8065e49ff50abe4d9ffa5d2b9d5a694cea8b9be69d7c8bad3dbd9ff6b0fa"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 7898837535,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302688256,
+          "root": 15536254976
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47663582,
+          "cache": 8041432899,
+          "shared_store": 0,
+          "temporary": 16922060
+        },
+        "host_available_bytes": 9481797632,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-cell-n256-h8-001",
+      "receipt": {
+        "path": "evidence/endpoint-cell-n256-h8-001/receipt.json",
+        "bytes": 64184,
+        "sha256": "c0b439fb04b7304e6bbdb8dccd6deb962ac8baa0b277b04c1ab555af4630a4cf"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-cell-n256-h8-001-source-after.json",
+        "bytes": 326,
+        "sha256": "7c7f4ecbb93368bb7019df551100138cdae1ce19b05f23c000046796933e95b2"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 210922819811,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302606336,
+          "root": 15457943552
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47724566,
+          "cache": 8041544833,
+          "shared_store": 0,
+          "temporary": 93845565
+        },
+        "host_available_bytes": 9492275200,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-restart-n256-h8-001",
+      "receipt": {
+        "path": "evidence/endpoint-restart-n256-h8-001/receipt.json",
+        "bytes": 18219,
+        "sha256": "b958e3f07ff126804ca11818b3ad1a068ece627432b902681e5cf1717f4b91ef"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-restart-n256-h8-001-source-after.json",
+        "bytes": 329,
+        "sha256": "ae3f9d751ada4f1df2fe440942430b29ca11a58ce34e4d1caf60ea735894523e"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 49282123972,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302467072,
+          "root": 15457775616
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47843193,
+          "cache": 8041557232,
+          "shared_store": 0,
+          "temporary": 93950883
+        },
+        "host_available_bytes": 9484886016,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-cell-n2-h128-001",
+      "receipt": {
+        "path": "evidence/endpoint-cell-n2-h128-001/receipt.json",
+        "bytes": 11313,
+        "sha256": "395859d212663a1e278d0d9e247dab5a1f9c9fc84936d5ce9f5eadf8343c060d"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-cell-n2-h128-001-source-after.json",
+        "bytes": 326,
+        "sha256": "f6f3c1147959cf6ba47d98789a2d59fb5fcf334f8aabc75f6dfbc21254709319"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 24241819370,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302364672,
+          "root": 15452229632
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47921465,
+          "cache": 8041667947,
+          "shared_store": 0,
+          "temporary": 98002612
+        },
+        "host_available_bytes": 9484546048,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-restart-n2-h128-001",
+      "receipt": {
+        "path": "evidence/endpoint-restart-n2-h128-001/receipt.json",
+        "bytes": 7230,
+        "sha256": "d7c8744a7957584972a8443173aca0bd6d72f62c6062edeeac48c3333b408995"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-restart-n2-h128-001-source-after.json",
+        "bytes": 329,
+        "sha256": "6bb7416771ec4476c75a5e546fef81c3ffd7723e06cb4ecda4d904e055e107cc"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 10039276139,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302278656,
+          "root": 15452135424
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 47987221,
+          "cache": 8041680343,
+          "shared_store": 0,
+          "temporary": 98006315
+        },
+        "host_available_bytes": 9483763712,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-cell-n256-h128-001",
+      "receipt": {
+        "path": "evidence/endpoint-cell-n256-h128-001/receipt.json",
+        "bytes": 108385,
+        "sha256": "7cceab9b6875c1dd67e5ac9976c0624ecbc4036f6e70607a775baa9cffec33dd"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-cell-n256-h128-001-source-after.json",
+        "bytes": 328,
+        "sha256": "152a81d7794cd1f0a7f0796f2009ba081345b077a98b8e6e3f81988b98f112ee"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 368495238223,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302196736,
+          "root": 15359221760
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 48048893,
+          "cache": 8041792516,
+          "shared_store": 0,
+          "temporary": 189447950
+        },
+        "host_available_bytes": 9498177536,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-restart-n256-h128-001",
+      "receipt": {
+        "path": "evidence/endpoint-restart-n256-h128-001/receipt.json",
+        "bytes": 27871,
+        "sha256": "5d473319cd15a35951272911d88a32fcddd7ee305bd941b362bfe68a29707bf3"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-restart-n256-h128-001-source-after.json",
+        "bytes": 331,
+        "sha256": "c5b3e9ee6c0fd5126575688a19fb09f2a5553a3a1f738df769b5355933f7f36e"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 84304706172,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4302012416,
+          "root": 15359041536
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 48211725,
+          "cache": 8041804923,
+          "shared_store": 0,
+          "temporary": 189553268
+        },
+        "host_available_bytes": 9500303360,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-retain001",
+      "receipt": {
+        "path": "evidence/endpoint-retain001/receipt.json",
+        "bytes": 13960,
+        "sha256": "c4adfb076c860295d418e57b1f949fcaeb2e2eacaec389e56a8e33c30cf61c29"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-retain001-source-after.json",
+        "bytes": 319,
+        "sha256": "dab42e579f3f8b5841556fd619605329bcbaaf7f6c7e835049b6564998f87c8a"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 44394117708,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4301910016,
+          "root": 15354998784
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 48294019,
+          "cache": 8045782803,
+          "shared_store": 0,
+          "temporary": 189553268
+        },
+        "host_available_bytes": 9506021376,
+        "observed_descendant_rss_bytes": 0
+      }
+    },
+    {
+      "id": "endpoint-retain-publish001",
+      "receipt": {
+        "path": "evidence/endpoint-retain-publish001/receipt.json",
+        "bytes": 8504,
+        "sha256": "616f7010712928a0881d857a17583944f7d5eec2a7062b396c42145dee01ca8e"
+      },
+      "source_after": {
+        "path": "evidence/endpoint-retain-publish001-source-after.json",
+        "bytes": 327,
+        "sha256": "596d476968f1ed5c250f528626346c96633be5a4282ccb133504b1c8af40ddee"
+      },
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 17439927284,
+      "final_resource_observation": {
+        "free_volume_bytes": {
+          "data": 4297830400,
+          "root": 15354974208
+        },
+        "growth_apparent_unique_inode_bytes": {
+          "artifacts": 52340288,
+          "cache": 8045782811,
+          "shared_store": 0,
+          "temporary": 189553268
+        },
+        "host_available_bytes": 9497092096,
+        "observed_descendant_rss_bytes": 0
+      }
+    }
+  ],
+  "archive": {
+    "manifest": {
+      "path": "evidence/endpoint-baseline-001/manifest.json",
+      "bytes": 1015931,
+      "sha256": "c04926d1ba7e599ead2c269a8c9717d9212f999128e44f74906dbcdf3a43540d"
+    },
+    "archive": {
+      "path": "evidence/endpoint-baseline-001/inputs.tar.xz",
+      "bytes": 2956348,
+      "sha256": "c51dd99cdd530366d89a4859b05dea2e5c2287b90734164afcace175dc1a13c9"
+    },
+    "files": 2026,
+    "unique_members": 1652
+  },
+  "whole_product_complete": false,
+  "scope": "Release current-source Session/Journal diagnostics with independently computed original replies/history/records/support and final exact seed. Two local actions only; full eight observations, external Safety certification, other operations/policies, native mathematical correspondence and independent product release reproduction are not accepted."
+}

@@ -9,7 +9,31 @@ from source_manifest import collect,retain,verify
 F=R/'specs/038-core-production-readiness'; P=Path('/var/tmp/behavior-ir-core036-v2/w039')
 SHA='2d31524be91b5d003541745ec273c5f32b4e4150348d6ce81686a7c9a85eb707'
 EVIDENCE64_SHA='63c5b1772b5220d482ac827a049aad13d8a01242ca0a004c4e6f0dff5f4be02d'
+ENDPOINT_RELEASE_SHA='875887d9d6a5e37a17840581e216afc94403c01e36888b5c86d6b865a6443fbd'
+ENDPOINT_RELEASE_CONFIG={'optimization':3,'debug':0,'debug_assertions':False,'overflow_checks':True,'lto':False,'codegen_units':16,'incremental':False,'scope':'Declared diagnostic release profile; no performance or full source-correspondence acceptance.'}
 def select_profile(root, mode):
+ if mode=='endpoint-release':
+  base_path,base_sha=select_profile(root,'evidence64');base=json.loads(read(base_path))
+  path=guarded(root/'inputs/profile-endpoint-release.json');raw=read(path)
+  if hashlib.sha256(raw).hexdigest()!=ENDPOINT_RELEASE_SHA:raise ValueError('EndpointProfileIdentity')
+  selected=json.loads(raw);restored=json.loads(raw)
+  if selected['native_profile'].get('release')!=ENDPOINT_RELEASE_CONFIG:raise ValueError('EndpointProfileIdentity')
+  restored['native_profile'].pop('release')
+  for key in ('data_admission_bytes','data_stop_bytes'):
+   if selected['limits'].get(key)!=4026531840:raise ValueError('EndpointProfileIdentity')
+   restored['limits'][key]=base['limits'][key]
+  for key in ('record_id','reason'):restored[key]=base[key]
+  if restored!=base:raise ValueError('EndpointProfileIdentity')
+  allocation=select_allocation(root,'phase6')
+  amendment=json.loads(read(guarded(root/'inputs/resource-amendment-002.json')))
+  if (set(amendment)!={'format','base_profile','next_profile','allocation','resource_changes','release_configuration','reason'}
+      or amendment.get('format')!='core038.resource-amendment.v2'
+      or amendment.get('base_profile')!={'path':'inputs/profile-evidence64.json','sha256':base_sha}
+      or amendment.get('next_profile')!={'path':'inputs/profile-endpoint-release.json','sha256':ENDPOINT_RELEASE_SHA}
+      or amendment.get('allocation')!={'path':'inputs/allocation-phase6.json','sha256':hashlib.sha256(read(allocation)).hexdigest()}
+      or amendment.get('resource_changes')!=[{'field':'limits.'+key,'before':4294967296,'after':4026531840}for key in ('data_admission_bytes','data_stop_bytes')]
+      or amendment.get('release_configuration')!=ENDPOINT_RELEASE_CONFIG):raise ValueError('EndpointAmendmentIdentity')
+  return path,ENDPOINT_RELEASE_SHA
  base_path=guarded(root/'inputs/profile-qa-opt1.json');base_bytes=read(base_path)
  if hashlib.sha256(base_bytes).hexdigest()!=SHA:raise ValueError('EvidenceProfileIdentity')
  if mode=='standard':return base_path,SHA
@@ -32,8 +56,8 @@ def select_profile(root, mode):
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
- if phase not in ('phase2','phase3','phase4','phase5'):raise ValueError('UnknownAllocationPhase')
- predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4'}[phase])
+ if phase not in ('phase2','phase3','phase4','phase5','phase6'):raise ValueError('UnknownAllocationPhase')
+ predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5'}[phase])
  previous=read(predecessor);base=json.loads(previous)
  selected=guarded(root/'inputs'/('allocation-'+phase+'.json'));next_allocation=json.loads(read(selected))
  clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
@@ -49,11 +73,13 @@ def select_allocation(root, phase):
 def main():
  phase='phase1'
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
-  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5'):raise ValueError('UnknownAllocationPhase')
+  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
  evidence_mode='standard'
  if len(sys.argv)>1 and sys.argv[1]=='--evidence64':
   sys.argv.pop(1);evidence_mode='evidence64'
+ elif len(sys.argv)>1 and sys.argv[1]=='--endpoint-release':
+  sys.argv.pop(1);evidence_mode='endpoint-release'
  if len(sys.argv)<3:raise ValueError('RunArguments')
  profile_path,profile_sha=select_profile(F,evidence_mode)
  allocation=select_allocation(F,phase)
@@ -93,7 +119,7 @@ def main():
  refs=collect(R,sorted(set(paths)))
  manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}
