@@ -647,3 +647,266 @@ fn actual_ld8_invocation_retains_prepared_basis_and_local_work() {
         "LD8 still reconstructs a full snapshot: {work:?}"
     );
 }
+
+#[cfg(all(feature = "validation-work", target_os = "linux"))]
+#[test]
+fn recovery_publication_reuses_exact_checked_invocation() {
+    fn run(reference: bool) -> (Json, Vec<behavior_core::eval::work::Work>) {
+        with_reference(reference, || {
+            use crate::recovery::RecoveryBackend;
+            use std::os::unix::fs::PermissionsExt;
+            use std::sync::atomic::{AtomicU64, Ordering};
+            static NEXT: AtomicU64 = AtomicU64::new(0);
+            struct Root(std::path::PathBuf);
+            impl Drop for Root {
+                fn drop(&mut self) {
+                    std::fs::remove_dir_all(&self.0).unwrap();
+                }
+            }
+            let root = Root(std::env::temp_dir().join(format!(
+                "core038-recovery-reuse-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            )));
+            std::fs::create_dir(&root.0).unwrap();
+            std::fs::set_permissions(&root.0, std::fs::Permissions::from_mode(0o700)).unwrap();
+            let module = ld8_fixture::module(false, false).unwrap();
+            let mut seed = vec![];
+            for i in 0..128 {
+                let parent = format!("p{i:04}");
+                seed.push(crate::documents::SeedEntity {
+                    entity: "Parent".into(),
+                    value: json!({"id":parent,"phase":"Open"}),
+                });
+                seed.push(crate::documents::SeedEntity {
+                    entity: "Child".into(),
+                    value: json!({"id":format!("c{i:04}"),"owner":parent,"phase":"Active"}),
+                });
+            }
+            let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+                r#"{"format":"behavior.evidence_policy.v2","require":"none","trusted_authorities":[],"execution_policies":[]}"#).unwrap();
+            let genesis = crate::store::genesis_v2_for(&module, policy, seed).unwrap();
+            let mut store = Store::create(
+                crate::journal::JournalBackend::open(&root.0).unwrap(),
+                &module,
+                genesis,
+            )
+            .unwrap();
+            let origin = store.current_history().unwrap();
+            let request = |action: &str| {
+                let bindings = if action == "finish" {
+                    json!({"c":{"entity":"Child","id":"c0000"}})
+                } else {
+                    json!({"c":{"entity":"Child","id":"c0000"},"p":{"entity":"Parent","id":"p0000"}})
+                };
+                behavior_core::invocation::RequestedInvocation::decode(
+                    &json!({
+                    "format":"behavior.invocation.v1","capability":action,
+                    "bindings":bindings,"input":{},"context":{}})
+                    .to_string(),
+                )
+                .unwrap()
+                .0
+                .unwrap()
+            };
+            const NOW: &str = "2026-10-18T00:00:00Z";
+            for i in 0..8 {
+                let evaluated = store
+                    .invoke(
+                        &module,
+                        &request(if i % 2 == 0 { "finish" } else { "activate" }),
+                        NOW,
+                        None,
+                        None,
+                    )
+                    .unwrap();
+                let bundle = evaluated.bundle.unwrap();
+                store
+                    .commit(&module, &bundle.evaluated_state, &bundle)
+                    .unwrap();
+            }
+            let head = store.current_history().unwrap();
+            let modules = BTreeMap::from([(module.behavior_version(), module.clone())]);
+            let migrations = BTreeMap::new();
+            let mut observed = vec![];
+            let mut works = vec![];
+            {
+                let mut session = crate::store::session::Session::open(
+                    &mut store,
+                    &module,
+                    crate::store::session::Establishment {
+                        expected_origin: &origin,
+                        expected_head: &head,
+                        origin_program: &module,
+                        historical_modules: &modules,
+                        migrations: &migrations,
+                        legacy_migration_evidence: None,
+                    },
+                )
+                .unwrap();
+                for (id, action) in [("reuse-first", "finish"), ("reuse-second", "activate")] {
+                    let observation = session.prepare(&request(action), NOW, None).unwrap();
+                    let text = observation.to_json_string();
+                    let diagnostics = observation.diagnostics().clone();
+                    behavior_core::eval::work::reset();
+                    behavior_core::eval::work::allowed_rows([
+                        ("Child".into(), "c0000".into()),
+                        ("Parent".into(), "p0000".into()),
+                    ]);
+                    let confirmed = session.commit_with_recovery(id).unwrap();
+                    works.push(behavior_core::eval::work::read());
+                    behavior_core::eval::work::reset();
+                    let mut delivered = Vec::new();
+                    session.deliver(&mut delivered).unwrap();
+                    assert_eq!(delivered, text.as_bytes());
+                    observed.push(json!({"id":id,"invocation":text,"diagnostics":diagnostics,
+                        "delivered":delivered,"commit":{"record_id":confirmed.publication.record_id,
+                            "result_state":confirmed.publication.result_state,"already":confirmed.publication.already,
+                            "evidence_trust":confirmed.publication.evidence_trust},
+                        "history":confirmed.history,"continuation_current":confirmed.continuation_current}));
+                }
+            }
+            let head = store.current_history().unwrap();
+            let events = (1..=head.position)
+                .map(|p| store.backend().record(p).unwrap().unwrap())
+                .collect::<Vec<_>>();
+            let supports = ["reuse-first", "reuse-second"]
+                .map(|id| store.backend().load_operation(id).unwrap().unwrap());
+            let post = store.export_seed_at(&module, &head).unwrap();
+            (
+                json!({"observations":observed,"events":events,"support":supports,"head":head,"seed":post}),
+                works,
+            )
+        })
+    }
+    let (actual, works) = run(false);
+    let (reference, reference_works) = run(true);
+    pretty_assertions::assert_eq!(actual, reference);
+    for (step, (work, original)) in works.iter().zip(&reference_works).enumerate() {
+        eprintln!("RECOVERY_REUSE_WORK step={step} actual={work:?} reference={original:?}");
+        assert!(
+            original.unrelated_row_checks > 0,
+            "missing full-reference positive control"
+        );
+    }
+    assert!(
+        works.iter().all(|w| w.record_parse_calls <= 2),
+        "resident commit repeatedly normalizes the same candidate: {works:?}"
+    );
+    assert!(
+        works.iter().all(|w| w.unrelated_row_checks == 0),
+        "resident response publication repeats unrelated semantic validation: {works:?}"
+    );
+}
+
+#[cfg(feature = "validation-work")]
+#[test]
+fn candidate_normalization_scopes_preserve_validation_and_isolate_stores() {
+    use crate::documents::candidate_memo;
+    let module = ld8_fixture::module(false, false).unwrap();
+    let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+        r#"{"format":"behavior.evidence_policy.v2","require":"none","trusted_authorities":[],"execution_policies":[]}"#).unwrap();
+    let seed = vec![
+        crate::documents::SeedEntity {
+            entity: "Parent".into(),
+            value: json!({"id":"p0000","phase":"Open"}),
+        },
+        crate::documents::SeedEntity {
+            entity: "Child".into(),
+            value: json!({"id":"c0000","owner":"p0000","phase":"Active"}),
+        },
+    ];
+    let genesis = crate::store::genesis_v2_for(&module, policy, seed).unwrap();
+    let store = Store::create(InMemoryBackend::new(), &module, genesis).unwrap();
+    let requested=behavior_core::invocation::RequestedInvocation::decode(&json!({"format":"behavior.invocation.v1",
+        "capability":"finish","bindings":{"c":{"entity":"Child","id":"c0000"}},"input":{},"context":{}}).to_string()).unwrap().0.unwrap();
+    let bundle = store
+        .invoke(&module, &requested, "2026-10-18T00:00:00Z", None, None)
+        .unwrap()
+        .bundle
+        .unwrap();
+    let expected = bundle.governance_candidate().unwrap().as_json();
+    let a = candidate_memo::new();
+    let b = candidate_memo::new();
+    {
+        let _a = candidate_memo::scope(Some(&a));
+        behavior_core::eval::work::reset();
+        assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
+        assert_eq!(behavior_core::eval::work::read().record_parse_calls, 1);
+        behavior_core::eval::work::reset();
+        assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
+        assert_eq!(behavior_core::eval::work::read().record_parse_calls, 0);
+        {
+            let _b = candidate_memo::scope(Some(&b));
+            behavior_core::eval::work::reset();
+            assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
+            assert_eq!(
+                behavior_core::eval::work::read().record_parse_calls,
+                1,
+                "another Store warmed this Store's memo"
+            );
+        }
+        behavior_core::eval::work::reset();
+        assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
+        assert_eq!(
+            behavior_core::eval::work::read().record_parse_calls,
+            0,
+            "nested scope did not restore its predecessor"
+        );
+        let mut wrong = bundle.clone();
+        wrong.transition_hash =
+            "sha256:0000000000000000000000000000000000000000000000000000000000000000".into();
+        assert_eq!(wrong.governance_candidate().unwrap().as_json(), expected);
+        assert!(
+            wrong.hash().is_err(),
+            "cached normalization authorized a supplied transition hash"
+        );
+        let mut wrong = bundle.clone();
+        wrong.evaluated_state.position += 1;
+        let error = wrong.governance_candidate().unwrap_err().to_string();
+        {
+            let _none = candidate_memo::scope(None);
+            assert_eq!(wrong.governance_candidate().unwrap_err().to_string(), error);
+        }
+        let mut wrong = bundle.clone();
+        wrong.record["result"] = json!("DENY");
+        let error = wrong.governance_candidate().unwrap_err().to_string();
+        {
+            let _none = candidate_memo::scope(None);
+            assert_eq!(wrong.governance_candidate().unwrap_err().to_string(), error);
+        }
+        let mut changed = bundle.clone();
+        // A non-origin parent may name another well-formed historical record.
+        // Position zero must keep its genesis anchor, as the original validator requires.
+        changed.evaluated_state.position = 1;
+        changed.evaluated_history.as_mut().unwrap().position = 1;
+        for byte in ["1", "2", "3"] {
+            changed.evaluated_history.as_mut().unwrap().record =
+                format!("sha256:{}", byte.repeat(64));
+            behavior_core::eval::work::reset();
+            let actual = changed.governance_candidate().unwrap().as_json();
+            assert_eq!(
+                behavior_core::eval::work::read().record_parse_calls,
+                1,
+                "changed complete content used a cached claim"
+            );
+            let _none = candidate_memo::scope(None);
+            assert_eq!(actual, changed.governance_candidate().unwrap().as_json());
+        }
+        behavior_core::eval::work::reset();
+        assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
+        assert_eq!(
+            behavior_core::eval::work::read().record_parse_calls,
+            1,
+            "entry budget did not evict old content"
+        );
+    }
+    behavior_core::eval::work::reset();
+    assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
+    assert_eq!(
+        behavior_core::eval::work::read().record_parse_calls,
+        1,
+        "standalone validation inherited a Store scope"
+    );
+    behavior_core::eval::work::reset();
+}

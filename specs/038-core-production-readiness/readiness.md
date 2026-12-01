@@ -13,12 +13,12 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Current native gate passes; release remains open | Canonical025 passes all13 unchanged stages,1949 Rust pass occurrences and31 Python tests, with exact1622-input recheck and closed descendants. Full native/P1-P8, independent release reproduction and final acceptance remain required. |
-| FR-012 complete performance | Open — measured miss | Corrected release Session/Journal diagnostic:512 exact measured transitions;256-object p95 425.708/460.446ms, with full native QA pass. The whole-Head cache was rejected on three actual-read regressions. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
+| FR-011 release validation | Current native gate complete; whole release open | Canonical026 passes all13 unchanged stages,1953 Rust pass occurrences and both Python suites (11+31), with exact1623-input recheck and closed descendants/no killed leftovers. Full native/P1-P8, independent release reproduction and final acceptance remain required; see checkpoint031. |
+| FR-012 complete performance | Open — measured miss | Frozen256-object/history8 diagnostic improves to223.390/256.253ms p50/p95 with420 identical non-timing files and exact no-append restart. Resident reproduction alone gives no total gain; both cohorts are retained. The100ms target, complete original-eight/Safety-inclusive costs, full lifecycle/matrix and whole-product acceptance remain; see checkpoint031. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
 
-Current engineering evidence: [checkpoint-030.md](checkpoint-030.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
+Current engineering evidence: [checkpoint031](checkpoint-031.md) and [its source-bound result index](evidence/candidate-reuse-001.json). The changed runtime passes canonical026. Source-level whole-Core, remaining session/durable operation integration, independent release reproduction and complete performance rows remain open.
 
 Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
@@ -38,7 +38,7 @@ Original provenance recovery and prepublication reconstruction: [checkpoint-007.
 
 Bounded source-evidence/build follow-up: [checkpoint-008.md](checkpoint-008.md), [shared-manifest controls](evidence/source-manifest-001.json). All default/feature/consumer builds are prepared; full canonical acceptance remains pending. v2 native-quality subjects require their referenced shared manifest and successful after-source check.
 
-Current runtime canonical quality is complete: [checkpoint-009.md](checkpoint-009.md), [exact source/receipt/binary evidence](evidence/current-native-quality-001.json). T033/FR-011 remain open for whole-source proof and independent release reproduction, and other production requirements remain open.
+Current runtime canonical quality is complete: [checkpoint031](checkpoint-031.md), [exact source/receipt/binary evidence](evidence/current-native-quality-008.json). Earlier canonical results retain their historical source scope. T033/FR-011 remain open for whole-source proof and independent release reproduction, and other production requirements remain open.
 
 Typed data model increment: [checkpoint-010.md](checkpoint-010.md), [46-root fresh checking and controls](evidence/value-domain-001.json). T007 remains partial; native correspondence, complete generic semantics and production acceptance remain open. Runtime sources and their canonical quality evidence are unchanged.
 

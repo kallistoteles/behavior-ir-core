@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/cleanup088.py", line 78, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/cleanup088.py", line 46, in main
+    if p.name=='receipt.json':closed(p.parent.name)
+                              ~~~~~~^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/cleanup088.py", line 11, in closed
+    if r.get('format')!='core036.resource.v2' or r.get('tree_empty') is not True or r.get('group_empty') is not True or r.get('leftovers_killed') is not False or a.get('source_unchanged') is not True:raise ValueError('CleanupUnclosed:'+run)
+                                                                                                                                                                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: CleanupUnclosed:canonical-020

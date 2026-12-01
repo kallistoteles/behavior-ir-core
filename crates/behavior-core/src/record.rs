@@ -372,6 +372,28 @@ pub(crate) fn reproduce_requested_with(
         .map(Reproduced::into_parts)
 }
 
+/// Reuse only an already matching execution. A mismatched parent/request/source
+/// takes ordinary replay; it must never evaluate recorded facts using an unrelated
+/// parent's inherited validity. Strict profile and full result checks stay below.
+pub(crate) fn reproduce_requested_retained(
+    module: &Module,
+    record: &str,
+    request: &Json,
+    provider: &dyn crate::EvaluationFacts,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+    hint: &crate::eval::prepared::CheckedEvaluation,
+) -> Result<(DecisionRecord, crate::Observed), RecordError> {
+    if !hint.matches(module, &request.to_string(), parent) {
+        return reproduce_requested_with(module, record, request, provider);
+    }
+    let replay = PreparedReplay {
+        parent,
+        hint: Some(hint),
+    };
+    reproduce_record(module, record, Some(provider), Some(request), Some(&replay))
+        .map(Reproduced::into_parts)
+}
+
 struct PreparedReplay<'a> {
     parent: &'a crate::eval::prepared::PreparedSnapshot,
     hint: Option<&'a crate::eval::prepared::CheckedEvaluation>,

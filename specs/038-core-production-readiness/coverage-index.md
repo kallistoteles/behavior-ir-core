@@ -6,13 +6,13 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 
 | Captured surface | Count |
 |---|---:|
-| rust_source_files | 69 |
+| rust_source_files | 70 |
 | schemas | 19 |
-| declarations | 590 |
+| declarations | 597 |
 | enums | 100 |
 | variants | 433 |
-| fields | 1705 |
-| callables | 1772 |
+| fields | 1712 |
+| callables | 1791 |
 | uppercase_literal_sites | 740 |
 | schema_sites | 4454 |
 | families | 15 |
@@ -65,10 +65,10 @@ Every variant includes its tuple/named fields in the machine catalog. The39 prev
 | `ReadSource` | [read.rs:39](../../crates/behavior-core/src/read.rs#L39) | `Declared`, `AdHoc` |
 | `RecordedReadKind` | [read.rs:143](../../crates/behavior-core/src/read.rs#L143) | `HistoricalV1`, `CurrentV2` |
 | `ReplayError` | [record.rs:196](../../crates/behavior-core/src/record.rs#L196) | `InvalidRecord`, `ModuleMismatch`, `ModuleRepresentationMismatch`, `Canonical`, `Invocation`, `ReadJson`, `BindingFacts`, `ReadDefinition`, `Facts`, `Decision`, `EntityValue`, `QueryClaim`, `Evidence`, `ReadProfile` |
-| `Reproduced` | [record.rs:402](../../crates/behavior-core/src/record.rs#L402) | `Ordinary`, `Checked` |
-| `RecordExecution` | [record.rs:513](../../crates/behavior-core/src/record.rs#L513) | `Current`, `Archived` |
-| `ObligationKind` | [record.rs:783](../../crates/behavior-core/src/record.rs#L783) | `Invariant`, `Constraint` |
-| `ChildObligation` | [record.rs:790](../../crates/behavior-core/src/record.rs#L790) | `Declared`, `SynthesizedReference` |
+| `Reproduced` | [record.rs:424](../../crates/behavior-core/src/record.rs#L424) | `Ordinary`, `Checked` |
+| `RecordExecution` | [record.rs:535](../../crates/behavior-core/src/record.rs#L535) | `Current`, `Archived` |
+| `ObligationKind` | [record.rs:805](../../crates/behavior-core/src/record.rs#L805) | `Invariant`, `Constraint` |
+| `ChildObligation` | [record.rs:812](../../crates/behavior-core/src/record.rs#L812) | `Declared`, `SynthesizedReference` |
 | `ExprKind` | [semantic/expr.rs:8](../../crates/behavior-core/src/semantic/expr.rs#L8) | `Lit`, `Field`, `Param`, `DerivedRef`, `Cmp`, `Arith`, `And`, `Or`, `Not`, `In`, `IsNone`, `IsSome`, `ValueOr`, `Some`, `ToDecimal`, `Wrap`, `Unwrap`, `Rescale`, `Exists`, `Referenced`, `Count`, `Fold`, `StrictUnwrap`, `EnumMap` |
 | `FoldOp` | [semantic/expr.rs:74](../../crates/behavior-core/src/semantic/expr.rs#L74) | `Any`, `All`, `Sum`, `Min`, `Max`, `Unique` |
 | `SetOp` | [semantic/expr.rs:98](../../crates/behavior-core/src/semantic/expr.rs#L98) | `Union`, `Intersection`, `Difference` |
@@ -108,15 +108,15 @@ Every variant includes its tuple/named fields in the machine catalog. The39 prev
 | `Mode` | [conformance/creation.rs:23](../../crates/behavior-store/src/conformance/creation.rs#L23) | `Normal`, `NoPublication`, `GenesisOnly`, `MissingHead`, `MissingSeed`, `CorruptContent`, `CorruptAnchor`, `MissingRefs` |
 | `CreateFault` | [conformance/creation.rs:37](../../crates/behavior-store/src/conformance/creation.rs#L37) | `BeforePublish`, `AfterPublish` |
 | `ReadFault` | [conformance/creation.rs:42](../../crates/behavior-store/src/conformance/creation.rs#L42) | `Genesis`, `Head`, `VersionAt`, `Version`, `Record`, `Removed`, `Incoming`, `Keys`, `Used`, `FieldIndex` |
-| `StoreError` | [documents.rs:44](../../crates/behavior-store/src/documents.rs#L44) | `HistoryInvalid`, `Contract`, `StateConflict`, `NothingToCommit`, `EntityNotFound`, `EntityDeclarationMismatch`, `SchemaMismatch`, `BundleInvalid`, `EvidenceRequired`, `EvidenceMismatch`, `EntityUniverseChanged`, `GenesisInvalid`, `EntityIdAlreadyUsed`, `DanglingReference`, `Backend`, `Migration` |
-| `Require` | [documents.rs:347](../../crates/behavior-store/src/documents.rs#L347) | `None`, `CommitAuthorization` |
-| `EvidencePolicyDocument` | [documents.rs:410](../../crates/behavior-store/src/documents.rs#L410) | `Legacy`, `Trusted` |
-| `CommitEvidence` | [documents.rs:643](../../crates/behavior-store/src/documents.rs#L643) | `Legacy`, `Trusted` |
+| `StoreError` | [documents.rs:45](../../crates/behavior-store/src/documents.rs#L45) | `HistoryInvalid`, `Contract`, `StateConflict`, `NothingToCommit`, `EntityNotFound`, `EntityDeclarationMismatch`, `SchemaMismatch`, `BundleInvalid`, `EvidenceRequired`, `EvidenceMismatch`, `EntityUniverseChanged`, `GenesisInvalid`, `EntityIdAlreadyUsed`, `DanglingReference`, `Backend`, `Migration` |
+| `Require` | [documents.rs:348](../../crates/behavior-store/src/documents.rs#L348) | `None`, `CommitAuthorization` |
+| `EvidencePolicyDocument` | [documents.rs:411](../../crates/behavior-store/src/documents.rs#L411) | `Legacy`, `Trusted` |
+| `CommitEvidence` | [documents.rs:644](../../crates/behavior-store/src/documents.rs#L644) | `Legacy`, `Trusted` |
 | `Entry` | [journal.rs:21](../../crates/behavior-store/src/journal.rs#L21) | `Creation`, `Transition` |
 | `CasOutcome` | [lib.rs:33](../../crates/behavior-store/src/lib.rs#L33) | `Applied`, `HeadMoved` |
 | `ExecutionMode` | [store.rs:43](../../crates/behavior-store/src/store.rs#L43) | `Fresh`, `ArchivedRead`, `Replay` |
-| `DecisionPurpose` | [store.rs:606](../../crates/behavior-store/src/store.rs#L606) | `Current`, `Historical` |
-| `EvidencePurpose` | [store.rs:3519](../../crates/behavior-store/src/store.rs#L3519) | `Current`, `Archived` |
+| `DecisionPurpose` | [store.rs:639](../../crates/behavior-store/src/store.rs#L639) | `Current`, `Historical` |
+| `EvidencePurpose` | [store.rs:3629](../../crates/behavior-store/src/store.rs#L3629) | `Current`, `Archived` |
 | `SessionStatus` | [store/session.rs:24](../../crates/behavior-store/src/store/session.rs#L24) | `Ready`, `Prepared`, `Quarantined`, `CommittedUndelivered` |
 | `Outcome` | [checks.rs:21](../../crates/behavior-verify/src/checks.rs#L21) | `Proven`, `Counterexample`, `Inconclusive` |
 | `Search` | [checks.rs:191](../../crates/behavior-verify/src/checks.rs#L191) | `Unsat`, `Unknown`, `Models` |

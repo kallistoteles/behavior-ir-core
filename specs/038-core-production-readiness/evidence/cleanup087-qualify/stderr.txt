@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/cleanup087.py", line 76, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/cleanup087.py", line 23, in main
+    receipt=guarded(child/'receipt.json');after=guarded(E/(run+'-source-after.json'));p=guarded(child/'source-context/recorder.py')
+  File "/data/repos/behavior-ir-core-033/experiments/kernel037/runner.py", line 18, in guarded
+    _unlinked_parents(path)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/native_accessor_source_canary_v2.py", line 1230, in _unlinked_parents
+    info = os.lstat(parent)
+NotADirectoryError: [Errno 20] Not a directory: '/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/ARCHIVE.md/receipt.json'

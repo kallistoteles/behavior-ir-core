@@ -40,6 +40,7 @@
     "crates/behavior-store/src/conformance.rs",
     "crates/behavior-store/src/conformance/creation.rs",
     "crates/behavior-store/src/documents.rs",
+    "crates/behavior-store/src/documents/candidate_memo.rs",
     "crates/behavior-store/src/journal.rs",
     "crates/behavior-store/src/lib.rs",
     "crates/behavior-store/src/memory.rs",
@@ -321,7 +322,8 @@
         "crates/behavior-core/src/schema.rs",
         "crates/behavior-store/src/documents.rs",
         "crates/behavior-store/src/muhash.rs",
-        "crates/behavior-verify/src/hashing.rs"
+        "crates/behavior-verify/src/hashing.rs",
+        "crates/behavior-store/src/documents/candidate_memo.rs"
       ],
       "test_candidates": [
         "crates/behavior-core/tests/record_validation.rs",
@@ -329,12 +331,16 @@
         "crates/behavior-core/tests/hash_properties.rs",
         "crates/behavior-core/tests/serialize.rs",
         "crates/behavior-core/tests/source_location_portability.rs",
-        "crates/behavior-store/tests/history_identity_reuse.rs"
+        "crates/behavior-store/tests/history_identity_reuse.rs",
+        "crates/behavior-store/src/store/incremental/workload_tests.rs",
+        "crates/behavior-core/src/eval/prepared_tests.rs"
       ],
       "contracts": [
         "specs/013-durable-command-intents/contracts/identity-and-records.md",
         "specs/036-core-transition-feasibility/contracts/correctness.md",
-        "specs/038-core-production-readiness/contracts/history-identity-reuse.md"
+        "specs/038-core-production-readiness/contracts/history-identity-reuse.md",
+        "specs/038-core-production-readiness/contracts/candidate-reuse.md",
+        "specs/038-core-production-readiness/contracts/recovery-work-reuse.md"
       ],
       "required_correspondence": [
         "P1",
@@ -350,16 +356,21 @@
         "crates/behavior-core/src/eval/prepared.rs",
         "crates/behavior-core/src/eval/work.rs",
         "crates/behavior-store/src/store/incremental/",
-        "crates/behavior-store/src/store.rs"
+        "crates/behavior-store/src/store.rs",
+        "crates/behavior-store/src/documents/candidate_memo.rs"
       ],
       "test_candidates": [
         "crates/behavior-core/tests/resulting_state_metamorphic.rs",
         "crates/behavior-store/tests/resulting_state_commit_faults.rs",
-        "crates/behavior-store/tests/history_identity_reuse.rs"
+        "crates/behavior-store/tests/history_identity_reuse.rs",
+        "crates/behavior-store/src/store/incremental/workload_tests.rs",
+        "crates/behavior-core/src/eval/prepared_tests.rs"
       ],
       "contracts": [
         "specs/038-core-production-readiness/contracts/production.md",
-        "specs/038-core-production-readiness/contracts/history-identity-reuse.md"
+        "specs/038-core-production-readiness/contracts/history-identity-reuse.md",
+        "specs/038-core-production-readiness/contracts/candidate-reuse.md",
+        "specs/038-core-production-readiness/contracts/recovery-work-reuse.md"
       ],
       "required_correspondence": [
         "P3"

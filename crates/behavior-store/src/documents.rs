@@ -2,6 +2,7 @@
 //! the store genesis and its evidence policy, commit bundles, transition records, and replay
 //! reports. Every document is canonical JSON identified by a domain-tagged SHA-256.
 
+pub(crate) mod candidate_memo;
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -707,6 +708,12 @@ impl CommitBundle {
     pub fn governance_candidate(
         &self,
     ) -> R<behavior_verify::governance::trusted::GovernanceCandidate> {
+        let candidate = self.governance_candidate_shared()?;
+        Ok(std::sync::Arc::try_unwrap(candidate).unwrap_or_else(|shared| (*shared).clone()))
+    }
+    pub(crate) fn governance_candidate_shared(
+        &self,
+    ) -> R<std::sync::Arc<behavior_verify::governance::trusted::GovernanceCandidate>> {
         if self.format != TAG_COMMIT_BUNDLE_V2 {
             return Err(StoreError::Contract {
                 code: "HISTORY_FORMAT_UPGRADE_REQUIRED",
@@ -725,18 +732,13 @@ impl CommitBundle {
         }
         let content = serde_json::json!({"kind":"action","store":self.store,"evaluated_history":history,"behavior_version":self.behavior_version,"record":self.record,
             "entity_declarations":self.entity_declarations,"read_set":self.read_set,"read_facts":if self.read_facts.is_null(){serde_json::json!({})}else{self.read_facts.clone()},"write_set":self.write_set,"write_lifecycle":self.write_lifecycle});
-        let transition = hash_of(
-            behavior_verify::hashing::TAG_CANDIDATE_TRANSITION_V2,
-            &content,
-        )?;
-        behavior_verify::governance::trusted::GovernanceCandidate::from_json(&serde_json::json!({"format":"behavior.governance_candidate.v2","content":content,"transition_hash":transition}).to_string())
-            .map_err(|e|StoreError::BundleInvalid(e.to_string()))
+        candidate_memo::normalize(&content)
     }
     pub fn with_trusted_evidence(
         &self,
         evidence: &behavior_verify::governance::trusted::EvidenceV2,
     ) -> R<Self> {
-        let candidate = self.governance_candidate()?;
+        let candidate = self.governance_candidate_shared()?;
         if candidate.hash() != self.transition_hash
             || evidence.as_json()["authorization"]["content"]["candidate_transition_hash"]
                 != self.transition_hash
@@ -766,7 +768,7 @@ impl CommitBundle {
                 hash_of(TAG_COMMIT_BUNDLE, self)
             }
             TAG_COMMIT_BUNDLE_V2 => {
-                if self.governance_candidate()?.hash() != self.transition_hash {
+                if self.governance_candidate_shared()?.hash() != self.transition_hash {
                     return Err(StoreError::BundleInvalid(
                         "v2 candidate identity differs".into(),
                     ));

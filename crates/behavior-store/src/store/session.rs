@@ -174,6 +174,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         commit_time: &str,
         evidence: Option<Evidence>,
     ) -> R<&InvocationRecord> {
+        let _document_scope = self.store.document_scope();
         let parent = self.begin_prepare()?;
         let invocation = self.store.invoke(
             self.program,
@@ -193,6 +194,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         context: &serde_json::Value,
         commit_time: &str,
     ) -> R<&InvocationRecord> {
+        let _document_scope = self.store.document_scope();
         let parent = self.begin_prepare()?;
         let invocation = self.store.invoke_intent(
             self.program,
@@ -248,6 +250,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             .ok_or_else(|| contract("SESSION_OBSERVATION_MISSING", "no invocation observation"))
     }
     pub fn pending_candidate(&self) -> R<GovernanceCandidate> {
+        let _document_scope = self.store.document_scope();
         self.pending
             .as_ref()
             .ok_or_else(|| contract("SESSION_NO_PENDING", "no prepared action"))?
@@ -259,6 +262,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         evidence: &EvidenceV2,
         context: &AuthorizationContextV2,
     ) -> R<()> {
+        let _document_scope = self.store.document_scope();
         if self.status != SessionStatus::Prepared {
             return Err(contract(
                 "SESSION_NOT_PREPARED",
@@ -281,6 +285,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         Ok(())
     }
     pub fn commit(&mut self) -> R<Confirmed> {
+        let _document_scope = self.store.document_scope();
         if self.status != SessionStatus::Prepared {
             return Err(contract(
                 "SESSION_NOT_PREPARED",
@@ -291,6 +296,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         self.attempt()
     }
     pub fn retry_pending(&mut self) -> R<Confirmed> {
+        let _document_scope = self.store.document_scope();
         if self.status != SessionStatus::Quarantined
             || self.confirmed.is_some()
             || self.pending.as_ref().is_none_or(|p| !p.frozen)
@@ -430,6 +436,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
     /// A support error freezes that response/ID; retry this method with the same
     /// ID. This method never publishes a Core event or establishes acceptance.
     pub fn retain_observation(&mut self, operation_id: &str) -> R<()> {
+        let _document_scope = self.store.document_scope();
         crate::recovery::validate_id(operation_id)
             .map_err(|error| contract("SESSION_OPERATION_ID_INVALID", error.0))?;
         if self.pending.is_some()
@@ -472,8 +479,9 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             )
         })?;
         let text = observation.to_json_string();
-        let provenance = crate::recovery::RecoveryProvenance::capture(
+        let provenance = self.store.capture_invocation_provenance(
             self.program,
+            &parent,
             &text,
             observation.diagnostics(),
         )?;
@@ -500,6 +508,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
     /// any Store attempt. On support error, repeat this method with the same ID.
     /// Once Store was attempted, use retry_pending for that exact original.
     pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {
+        let _document_scope = self.store.document_scope();
         crate::recovery::validate_id(operation_id)
             .map_err(|error| contract("SESSION_OPERATION_ID_INVALID", error.0))?;
         let pending = self
@@ -537,8 +546,9 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             )
         })?;
         let original_text = observation.to_json_string();
-        let provenance = crate::recovery::RecoveryProvenance::capture(
+        let provenance = self.store.capture_invocation_provenance(
             self.program,
+            &pending.parent,
             &original_text,
             observation.diagnostics(),
         )?;

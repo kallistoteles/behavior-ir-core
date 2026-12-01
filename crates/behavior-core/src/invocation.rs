@@ -708,6 +708,25 @@ impl InvocationRecord {
     pub fn from_replay(module: &Module, text: &str) -> Result<Self, ReplayError> {
         let prepared = prepare_invocation_replay(module, text)?;
         let checked = reproduce_invocation_replay(module, &prepared)?;
+        Self::from_reproduced(checked)
+    }
+    /// Resident Store integration only. The sealed evaluation can save repeated
+    /// computation at its exact private parent/request/module binding. Every
+    /// record/envelope comparison and diagnostic reconstruction still executes.
+    /// Ordinary and independent replay keep their original full computation.
+    #[doc(hidden)]
+    pub fn from_replay_retained(
+        module: &Module,
+        text: &str,
+        parent: &crate::eval::prepared::PreparedSnapshot,
+        hint: &crate::eval::prepared::CheckedEvaluation,
+    ) -> Result<Self, ReplayError> {
+        let prepared = prepare_invocation_replay(module, text)?;
+        let checked =
+            replay::reproduce_invocation_replay_retained(module, &prepared, parent, hint)?;
+        Self::from_reproduced(checked)
+    }
+    fn from_reproduced(checked: ReproducedInvocationReplay) -> Result<Self, ReplayError> {
         let json = checked.stored().clone();
         let record_id = json["record_id"]
             .as_str()
@@ -1316,6 +1335,17 @@ fn decode_replay_record(module: &Module, text: &str) -> Result<Json, ReplayError
 }
 
 fn reproduce_record(module: &Module, text: &str) -> Result<InvocationRecord, ReplayError> {
+    reproduce_record_with_retained(module, text, None)
+}
+
+fn reproduce_record_with_retained(
+    module: &Module,
+    text: &str,
+    retained: Option<(
+        &crate::eval::prepared::PreparedSnapshot,
+        &crate::eval::prepared::CheckedEvaluation,
+    )>,
+) -> Result<InvocationRecord, ReplayError> {
     let stored = decode_replay_record(module, text)?;
     if let Some(evidence) = stored["outcome"].get("decode_evidence") {
         let dv = stored["data_version"].as_str().unwrap_or_default();
@@ -1485,15 +1515,23 @@ fn reproduce_record(module: &Module, text: &str) -> Result<InvocationRecord, Rep
                 // accepting an authentic but unrelated inner computation.
                 // Typed decoding preserves legitimate normalization of values
                 // such as Money("100") to the canonical "100.00".
-                Some(
-                    crate::record::reproduce_requested_with(
+                let reproduced = match retained {
+                    Some((parent, hint)) => crate::record::reproduce_requested_retained(
                         module,
                         &inner.to_string(),
                         &request,
                         &evaluation_facts,
-                    )
-                    .map_err(ReplayError::Decision)?,
-                )
+                        parent,
+                        hint,
+                    ),
+                    None => crate::record::reproduce_requested_with(
+                        module,
+                        &inner.to_string(),
+                        &request,
+                        &evaluation_facts,
+                    ),
+                };
+                Some(reproduced.map_err(ReplayError::Decision)?)
             } else {
                 None
             };

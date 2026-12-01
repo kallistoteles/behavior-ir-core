@@ -194,6 +194,7 @@ impl<B: Backend> Store<B> {
         Ok(versions)
     }
     pub fn current_history(&self) -> R<crate::documents::HistoryRef> {
+        let _document_scope = self.document_scope();
         let head = self.head()?;
         self.history_with_head(head.state_ref.position, &head)
     }
@@ -679,6 +680,8 @@ pub struct Store<B: Backend> {
     /// At most two complete records and their successfully computed pure hashes.
     /// Required reads still execute; no persisted or semantic validity authority.
     history_hashes: Mutex<Vec<(TransitionRecord, String)>>,
+    /// Successful pure document normalization only; independent of validity and backend state.
+    candidate_memo: crate::documents::candidate_memo::Shared,
 }
 
 // Certificates are private reconstructible evidence for the corrected validator.
@@ -1106,6 +1109,7 @@ impl<B: Backend> Store<B> {
             backend,
             validated: Mutex::new(None),
             history_hashes: Mutex::new(Vec::new()),
+            candidate_memo: crate::documents::candidate_memo::new(),
             genesis_schema: genesis_schema_of(&genesis, &store_id),
             genesis: Arc::new(genesis),
             store_id,
@@ -1306,6 +1310,14 @@ impl<B: Backend> Store<B> {
         })
     }
 
+    fn document_scope(&self) -> crate::documents::candidate_memo::Scope {
+        #[cfg(test)]
+        if incremental::reference_enabled() {
+            return crate::documents::candidate_memo::scope(None);
+        }
+        crate::documents::candidate_memo::scope(Some(&self.candidate_memo))
+    }
+
     fn validation_cache(&self) -> R<std::sync::MutexGuard<'_, Option<ValidatedSnapshot>>> {
         self.validated
             .lock()
@@ -1365,6 +1377,43 @@ impl<B: Backend> Store<B> {
             cached.checked.clone(),
         ))
     }
+    /// Original-response reconstruction can reuse only this resident execution
+    /// at the complete known parent and exact source/profile. No backend result
+    /// or persisted flag constructs the private checked epoch. This is not a
+    /// current-head/acceptance check; ordinary commit/CAS still performs those.
+    fn capture_invocation_provenance(
+        &self,
+        module: &Module,
+        parent: &crate::documents::HistoryRef,
+        observation: &str,
+        diagnostics: &Json,
+    ) -> R<crate::recovery::RecoveryProvenance> {
+        let behavior = behavior_core::serialize::to_wire_json(module);
+        let retained = self.validated.lock().ok().and_then(|cache| {
+            let cached = cache.as_ref()?;
+            if cached.identity.history != *parent
+                || cached.identity.behavior != behavior
+                || cached.identity.validation_profile != CURRENT_VALIDATION_PROFILE
+            {
+                return None;
+            }
+            Some((
+                Arc::clone(cached.prepared.as_ref()?),
+                cached.checked.clone()?,
+            ))
+        });
+        match retained {
+            Some((prepared, checked)) => crate::recovery::RecoveryProvenance::capture_retained(
+                module,
+                observation,
+                diagnostics,
+                &prepared,
+                &checked,
+            ),
+            None => crate::recovery::RecoveryProvenance::capture(module, observation, diagnostics),
+        }
+    }
+
     fn retain_checked(
         &self,
         snapshot: &Arc<SeedFacts>,
@@ -2006,7 +2055,7 @@ impl<B: Backend> Store<B> {
             authorization_context: None,
         };
         if v2 {
-            bundle.transition_hash = bundle.governance_candidate()?.hash().into();
+            bundle.transition_hash = bundle.governance_candidate_shared()?.hash().into();
         }
         Ok(bundle)
     }
@@ -2089,6 +2138,7 @@ impl<B: Backend> Store<B> {
         at: Option<&StateRef>,
         mode: ExecutionMode<'_>,
     ) -> R<Invocation> {
+        let _document_scope = self.document_scope();
         use behavior_core::invocation::{capability_params, invoke_resolved, refusal_record};
         let head = self.head()?;
         let at = at.cloned().unwrap_or_else(|| head.state_ref.clone());
@@ -2242,6 +2292,7 @@ impl<B: Backend> Store<B> {
         bundle: &CommitBundle,
         context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,
     ) -> R<Committed> {
+        let _document_scope = self.document_scope();
         let v2 = self.genesis.evidence_policy.as_trusted().is_some();
         if v2 != (bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2) {
             return Err(invalid("bundle/genesis format pairing differs"));
@@ -2268,7 +2319,7 @@ impl<B: Backend> Store<B> {
         }
         if bundle.transition_hash
             != if v2 {
-                bundle.governance_candidate()?.hash().to_string()
+                bundle.governance_candidate_shared()?.hash().to_string()
             } else {
                 transition_hash(&bundle.record)?
             }
@@ -2352,7 +2403,7 @@ impl<B: Backend> Store<B> {
                 check_reproduced_decision_evidence(
                     module,
                     &original.record,
-                    &original.governance_candidate()?,
+                    original.governance_candidate_shared()?.as_ref(),
                     &genesis,
                     original.evidence.as_ref(),
                     original
@@ -2483,7 +2534,7 @@ impl<B: Backend> Store<B> {
         }
         let evidence_policy = genesis.evidence_policy.hash()?;
         let authorization = if v2 {
-            let candidate = bundle.governance_candidate()?;
+            let candidate = bundle.governance_candidate_shared()?;
             let identity = check_trusted_evidence(
                 &behavior_verify::governance::trusted::GovernanceSubject::Module(module),
                 &candidate,

@@ -1,0 +1,15 @@
+{
+  "format": "core038.recovery-cost-profile-plan.v1",
+  "baseline_project": "endpoint032",
+  "study": "recovery-profile032",
+  "population": 256,
+  "initial_history": 8,
+  "warmup": 0,
+  "samples": 2,
+  "source_basis": "Every input in the closed endpoint032 build source manifest; exact copies checked before changing the isolated diagnostic clone. Production source is not instrumented.",
+  "profile": "Same pinned release optimization/overflow/CPU configuration, plus existing validation-work in the private Core/Store clone. Remove only the diagnostic hash-byte counter serialization to avoid measuring its extra JSON encoding; retain call counts.",
+  "timers": "Inclusive function times and call counts for Core record parsing/canonicalization/replay, Store candidate/hash/commit/recovery, MuHash state identity, and Journal refresh/locking/read/publication. Nested timings overlap and must not be added as disjoint costs.",
+  "comparison": "Run original unchanged endpoint032 executable and separately compiled instrumented clone through the same actual two-operation worker; compare every non-timing file exactly. Frozen128-operation result remains the product-path diagnostic and is never replaced by these two samples.",
+  "limits": "Only diagnosis; no product p95, causal performance acceptance, mathematical/source correctness or complete Safety/P1-P8/release claim. Original/reference/audit work remains charged separately.",
+  "whole_product_complete": false
+}

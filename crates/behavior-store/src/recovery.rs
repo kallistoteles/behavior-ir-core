@@ -44,6 +44,28 @@ impl RecoveryProvenance {
         observation: &str,
         diagnostics: &serde_json::Value,
     ) -> crate::documents::R<Self> {
+        Self::capture_with(module, observation, diagnostics, None)
+    }
+
+    pub(crate) fn capture_retained(
+        module: &behavior_core::semantic::module::Module,
+        observation: &str,
+        diagnostics: &serde_json::Value,
+        parent: &behavior_core::eval::prepared::PreparedSnapshot,
+        hint: &behavior_core::eval::prepared::CheckedEvaluation,
+    ) -> crate::documents::R<Self> {
+        Self::capture_with(module, observation, diagnostics, Some((parent, hint)))
+    }
+
+    fn capture_with(
+        module: &behavior_core::semantic::module::Module,
+        observation: &str,
+        diagnostics: &serde_json::Value,
+        retained: Option<(
+            &behavior_core::eval::prepared::PreparedSnapshot,
+            &behavior_core::eval::prepared::CheckedEvaluation,
+        )>,
+    ) -> crate::documents::R<Self> {
         let invalid = || crate::documents::StoreError::Contract {
             code: "SESSION_OPERATION_PROVENANCE_INVALID",
             message: "original program/diagnostics cannot be restored exactly".into(),
@@ -51,9 +73,18 @@ impl RecoveryProvenance {
         let program = behavior_core::serialize::to_wire_json(module);
         // The caller already holds an admitted program. Replay against that
         // actual object; wire-parser limits do not invalidate its semantics.
-        let reproduced =
-            behavior_core::invocation::InvocationRecord::from_replay(module, observation)
-                .map_err(|_| invalid())?;
+        let reproduced = match retained {
+            Some((parent, hint)) => {
+                behavior_core::invocation::InvocationRecord::from_replay_retained(
+                    module,
+                    observation,
+                    parent,
+                    hint,
+                )
+            }
+            None => behavior_core::invocation::InvocationRecord::from_replay(module, observation),
+        }
+        .map_err(|_| invalid())?;
         if reproduced.to_json_string() != observation || reproduced.diagnostics() != diagnostics {
             return Err(invalid());
         }

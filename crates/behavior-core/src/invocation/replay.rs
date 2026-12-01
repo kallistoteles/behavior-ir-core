@@ -309,8 +309,33 @@ pub fn reproduce_invocation_replay(
     module: &Module,
     prepared: &PreparedInvocationReplay,
 ) -> Result<ReproducedInvocationReplay, ReplayError> {
+    reproduce_invocation_replay_with(module, prepared, None)
+}
+
+pub(super) fn reproduce_invocation_replay_retained(
+    module: &Module,
+    prepared: &PreparedInvocationReplay,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+    hint: &crate::eval::prepared::CheckedEvaluation,
+) -> Result<ReproducedInvocationReplay, ReplayError> {
+    reproduce_invocation_replay_with(module, prepared, Some((parent, hint)))
+}
+
+fn reproduce_invocation_replay_with(
+    module: &Module,
+    prepared: &PreparedInvocationReplay,
+    retained: Option<(
+        &crate::eval::prepared::PreparedSnapshot,
+        &crate::eval::prepared::CheckedEvaluation,
+    )>,
+) -> Result<ReproducedInvocationReplay, ReplayError> {
     prepared.module.check(module)?;
-    let reproduced = reproduce_record(module, &prepared.original_text)?;
+    let reproduced = match retained {
+        None => reproduce_record(module, &prepared.original_text)?,
+        Some(retained) => {
+            reproduce_record_with_retained(module, &prepared.original_text, Some(retained))?
+        }
+    };
     let comparison = crate::record::compare(&prepared.stored, reproduced.as_json());
     if !comparison.matches {
         // compare constructs every mismatch with its nonempty first difference.

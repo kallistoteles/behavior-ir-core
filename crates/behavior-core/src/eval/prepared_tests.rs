@@ -467,3 +467,112 @@ fn prepared_nested_derived_memo_observations_match_reference() {
         }
     }
 }
+
+#[cfg(feature = "validation-work")]
+#[test]
+fn retained_invocation_replay_binds_epoch_request_and_complete_source() {
+    use crate::invocation::{
+        InvocationRecord, RequestedInvocation, Resolver, invoke_resolved_prepared, resolve,
+    };
+    struct Lookup<'a>(&'a Facts);
+    impl Resolver for Lookup<'_> {
+        fn exists(&self, key: &crate::invocation::EntityKey) -> bool {
+            self.value(key).is_some()
+        }
+        fn value(&self, key: &crate::invocation::EntityKey) -> Option<Json> {
+            self.0.universe.get(&key.entity)?.get(&key.id).cloned()
+        }
+        fn data_version(&self) -> String {
+            "seed".into()
+        }
+    }
+    let m = module();
+    let facts = facts();
+    let parent = PreparedSnapshot::new(&m, &facts).unwrap().unwrap();
+    let requested = RequestedInvocation::decode(
+        &json!({"format":"behavior.invocation.v1",
+        "capability":"set","bindings":{"e":{"entity":"E","id":"e0"}},"input":{},"context":{}})
+        .to_string(),
+    )
+    .unwrap()
+    .0
+    .unwrap();
+    let resolved = resolve(&m, &requested, &Lookup(&facts)).unwrap();
+    let (original, _, hint) = invoke_resolved_prepared(&m, resolved, &facts, &parent).unwrap();
+    let hint = hint.unwrap();
+    let text = original.to_json_string();
+    let expected = InvocationRecord::from_replay(&m, &text).unwrap();
+    assert_eq!(expected.as_json(), original.as_json());
+    assert_eq!(expected.diagnostics(), original.diagnostics());
+    work::reset();
+    let actual = InvocationRecord::from_replay_retained(&m, &text, &parent, &hint).unwrap();
+    assert_eq!(actual.as_json(), expected.as_json());
+    assert_eq!(actual.diagnostics(), expected.diagnostics());
+    assert_eq!(work::read().snapshot_rows, 0);
+    assert_eq!(work::read().predicate_evaluations, 0);
+    // Equal full source from another allocation still has the same meaning.
+    let equivalent = module();
+    work::reset();
+    let actual =
+        InvocationRecord::from_replay_retained(&equivalent, &text, &parent, &hint).unwrap();
+    assert_eq!(actual.as_json(), expected.as_json());
+    assert_eq!(work::read().snapshot_rows, 0);
+
+    let other_parent = PreparedSnapshot::new(&m, &facts).unwrap().unwrap();
+    let mut other_request: Json = serde_json::from_str(&request()).unwrap();
+    other_request["data_version"] = json!("different");
+    let other_hint = parent.evaluate(&m, &other_request.to_string(), &facts);
+    for (name, p, h) in [
+        ("epoch", &other_parent, &hint),
+        ("request", &parent, &other_hint),
+    ] {
+        work::reset();
+        let actual = InvocationRecord::from_replay_retained(&m, &text, p, h).unwrap();
+        assert_eq!(actual.as_json(), expected.as_json(), "{name}");
+        assert_eq!(actual.diagnostics(), expected.diagnostics(), "{name}");
+        assert!(
+            work::read().snapshot_rows > 0,
+            "{name} used an unrelated prepared parent instead of ordinary replay"
+        );
+    }
+    let mut relocated = wire();
+    relocated["constraints"][0]["body"]["loc"] = json!({"file":"relocated-capture.beh","line":91});
+    let relocated = crate::admit(&relocated.to_string()).unwrap();
+    assert_eq!(relocated.behavior_version(), m.behavior_version());
+    let expected = InvocationRecord::from_replay(&relocated, &text).unwrap();
+    work::reset();
+    let actual = InvocationRecord::from_replay_retained(&relocated, &text, &parent, &hint).unwrap();
+    assert_eq!(actual.as_json(), expected.as_json());
+    assert_eq!(actual.diagnostics(), expected.diagnostics());
+    assert!(
+        work::read().snapshot_rows > 0,
+        "semantic identity waived complete source matching"
+    );
+
+    let mut malformed = vec![];
+    let mut bad = original.as_json().clone();
+    bad["input"]["unexpected"] = json!(1);
+    malformed.push(bad);
+    let mut bad = original.as_json().clone();
+    bad["outcome"]["record"]["result"] = json!("DENY");
+    malformed.push(bad);
+    let mut bad = original.as_json().clone();
+    bad["outcome"]["record"]["record_version"] = json!("unknown");
+    malformed.push(bad);
+    let mut bad = original.as_json().clone();
+    bad["binding_facts"][0]["param"] = json!("wrong");
+    malformed.push(bad);
+    let mut bad = original.as_json().clone();
+    bad["record_id"] = json!("forged");
+    malformed.push(bad);
+    for bad in malformed {
+        let reference = InvocationRecord::from_replay(&m, &bad.to_string())
+            .unwrap_err()
+            .to_string();
+        let actual = InvocationRecord::from_replay_retained(&m, &bad.to_string(), &parent, &hint)
+            .unwrap_err()
+            .to_string();
+        assert_eq!(actual, reference);
+    }
+    work::reset();
+}
