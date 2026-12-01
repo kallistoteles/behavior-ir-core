@@ -1,0 +1,14 @@
+error[E0433]: cannot find type `EvidencePolicyV2` in this scope
+   --> crates/behavior-store/tests/history_identity_reuse.rs:183:21
+    |
+183 |                     EvidencePolicyV2::from_json(
+    |                     ^^^^^^^^^^^^^^^^ use of undeclared type `EvidencePolicyV2`
+    |
+help: a struct with a similar name exists
+    |
+183 -                     EvidencePolicyV2::from_json(
+183 +                     EvidencePolicy::from_json(
+    |
+
+For more information about this error, try `rustc --explain E0433`.
+error: could not compile `behavior-store` (test "history_identity_reuse") due to 1 previous error

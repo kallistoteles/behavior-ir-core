@@ -1,0 +1,7 @@
+
+thread 'freshly_committed_identity_keeps_fresh_reads_without_rehashing_the_same_event' (339390) panicked at crates/behavior-store/tests/history_identity_reuse.rs:212:13:
+assertion `left == right` failed: trusted=false, position=1: the already hashed complete event was hashed again
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p behavior-store --test history_identity_reuse`

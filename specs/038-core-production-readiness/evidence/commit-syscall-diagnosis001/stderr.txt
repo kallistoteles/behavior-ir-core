@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/commit_syscall_diagnosis.py", line 20, in <module>
+    tracer=guarded(Path('/run/current-system/sw/bin/strace'));tracer_real=guarded(tracer.resolve())
+  File "/data/repos/behavior-ir-core-033/experiments/kernel037/runner.py", line 18, in guarded
+    _unlinked_parents(path)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/native_accessor_source_canary_v2.py", line 1234, in _unlinked_parents
+    raise ValueError("NativeAccessorCanarySourceLink")
+ValueError: NativeAccessorCanarySourceLink

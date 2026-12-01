@@ -1,0 +1,15 @@
+{
+  "format": "core038.commit-syscall-diagnosis-plan.v1",
+  "source_parent": "4cf5bd16350f9c28b1c3e01dd83cc9f9c25837fb",
+  "binary_project": "endpoint036once",
+  "binary_sha256": "a48d420523ae5d0cd5eb043e3e1570ab2adb51beb132ce3b513ec311c782d23a",
+  "tracer": "/nix/store/088p1bsyjryahsfq6rac8cbgpfxn202j-strace-7.2/bin/strace",
+  "population": 256,
+  "history": 8,
+  "warmup": 0,
+  "samples": 2,
+  "method": "Launch the unchanged retained release executable under strace -f -c -w. Bind its original closed build source to canonical031, record actual tracer identity/version, retain all stdout/stderr, syscall wall-time summary and exact original native result. Use a fresh owned root. No attach, injection or unrelated process access.",
+  "interpretation": "Syscall times cover the entire traced cohort including genesis, history acquisition, establishment, reference and audits. They are not per-operation attribution or untraced product latency. The two measured operations remain diagnostic only. Compare total traced syscall time with measured endpoint intervals only as an inclusive cost diagnostic; do not infer a general SLO or causal optimization gain.",
+  "resources": "Existing phase19/evidence128 supervisor, one CPU, unchanged limits; subprocess timeout1200 seconds. No native source or workload change.",
+  "whole_product_complete": false
+}

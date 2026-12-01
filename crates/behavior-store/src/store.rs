@@ -2840,7 +2840,9 @@ impl<B: Backend> Store<B> {
             removed,
             ref_changes: ref_changes.clone(),
         };
-        let record_id = record.hash()?;
+        // Retain only the pure digest of this complete immutable event. Later
+        // history queries still acquire and compare actual backend records.
+        let record_id = self.retained_record_hash(record.clone())?;
         let (n, d) = acc.normalize()?.to_hex();
         let new_head = Head {
             state_ref: result_state.clone(),

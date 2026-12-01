@@ -1,0 +1,71 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-032",
+  "source_git_parent": "4cf5bd16350f9c28b1c3e01dd83cc9f9c25837fb",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "6c5b3376349ce3eb009b936dc591de78c4f9bf4e8462a3c7dcb1aa4868573c4d",
+  "subject_sha256": "c4cf94504445be01b27fbe0a201cb517bc74fadcb9199e43748f7831b5e75b8f",
+  "source_after_sha256": "726bfc7b84252252d80d9b9454a512ce2d214d2e80b4ec62a4c606b88f902b1a",
+  "files_manifest": {
+    "bytes": 252878,
+    "path": "source-inputs-a5b0ca581d0441ff0a1418bb123ce5fb4d486990cafc3df0f9bfc6c61ff6fc88.json",
+    "root_id": "work",
+    "sha256": "a5b0ca581d0441ff0a1418bb123ce5fb4d486990cafc3df0f9bfc6c61ff6fc88"
+  },
+  "native_input_files_rechecked": 1627,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1981,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 255,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 25.135
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 9.51
+    }
+  ],
+  "wall_ns": 1555389043023,
+  "profile_sha256": "2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11116952,
+      "sha256": "d5626bf3d998d276d3cdd6db08c176eaa69056204ea30477221ba21158a712fc"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10903912,
+      "sha256": "c7e6d7a706e4b80fa141e904953dbd620690658336ffa13183a93afd92c0e5f1"
+    }
+  ],
+  "native_input_changes_since_canonical031": [
+    "crates/behavior-store/src/store.rs",
+    "crates/behavior-store/tests/history_identity_reuse.rs"
+  ],
+  "scope": "Complete unchanged thirteen-stage native suite for retaining an initial complete action-event successful hash through the existing pure-result memo. Complete Store source frame apart from one call/two comments, fresh backend reads, error order, authority, publication and existing memo bodies remain unchanged. Separate feature-enabled history suite has10 passes, including exact expected identities and fresh reads at3positions in both formats with zero repeated hashes instead of one legacy/three v2. Fresh128-sample diagnostic cohorts observe218.257/241.428ms baseline and190.184/223.361ms candidate p50/p95. Historical baseline build reuse is explicit; actual binaries differ. All420 non-timing originals and independent no-append restarts match. No causal gain or general SLO inference;100ms target remains unmet. QA opt1, assertions/overflow checks. Complete native inputs rechecked after full process closure without killed leftovers. Complete native/P1-P8/Safety, all-language comparisons, full performance/lifecycle and independent release remain open.",
+  "whole_product_complete": false
+}

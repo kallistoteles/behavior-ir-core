@@ -143,3 +143,5 @@ Every variant and its complete field structure appears in the machine catalog. T
 | `UnknownReason` | [solver.rs:24](../../crates/behavior-verify/src/solver.rs#L24) | `SolverUnknown`, `ResourceLimit`, `WallClockGuard`, `Error` |
 | `SolverAnswer` | [solver.rs:43](../../crates/behavior-verify/src/solver.rs#L43) | `Sat`, `Unsat`, `Unknown` |
 | `SolverError` | [solver.rs:59](../../crates/behavior-verify/src/solver.rs#L59) | `Spawn` |
+
+Checkpoint037 updates exact Store/test source identities and links the constructed-history-hash contract. Counts are unchanged; native correspondence and per-construct executed comparison coverage remain open.

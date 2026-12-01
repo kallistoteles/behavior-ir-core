@@ -1,0 +1,330 @@
+{
+  "format": "core038.commit-syscall-diagnosis.v1",
+  "plan_sha256": "a1baf4c87cf8faf18d61e01141a2730a194c2eec5907ec88565ed5f82e38b8cc",
+  "command": {
+    "argv": [
+      "/nix/store/088p1bsyjryahsfq6rac8cbgpfxn202j-strace-7.2/bin/strace",
+      "-f",
+      "-c",
+      "-w",
+      "-U",
+      "total-time,calls,errors,name",
+      "-o",
+      "/var/tmp/behavior-ir-core036-v2/w039/commit-syscall-diagnosis001/syscalls.txt",
+      "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/endpoint036once/endpoint.exe",
+      "run",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint-syscall037-n256-h8",
+      "256",
+      "8",
+      "0",
+      "2"
+    ],
+    "exit_code": 0,
+    "process_wall_ns": 7451509182,
+    "tracer_path": "/nix/store/088p1bsyjryahsfq6rac8cbgpfxn202j-strace-7.2/bin/strace",
+    "tracer_sha256": "7c733d7de800c1896ab01f968084bf022c759f9b7e78857df78aa1b67a6cc2c2",
+    "binary_sha256": "a48d420523ae5d0cd5eb043e3e1570ab2adb51beb132ce3b513ec311c782d23a"
+  },
+  "native_source_manifest": {
+    "bytes": 252878,
+    "path": "source-inputs-f4152671b92c4ad78e67148ca63997fdc1a8223cea46108b3a6dbc1d20f70576.json",
+    "root_id": "work",
+    "sha256": "f4152671b92c4ad78e67148ca63997fdc1a8223cea46108b3a6dbc1d20f70576"
+  },
+  "native_result": {
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 4475608515,
+        "operations": 1
+      }
+    ],
+    "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+    "debug_assertions": false,
+    "establishment_ns": 4230137217,
+    "final_audit_ns": 188808088,
+    "final_history": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "format": "core038.native-endpoint-baseline.v1",
+    "full_original_eight_observations": false,
+    "history_acquisition_ns": 1736322472,
+    "initial_history": 8,
+    "journal_creation_ns": 426050271,
+    "p50_ns": 181669615,
+    "p95_ns": 245471298,
+    "population": 256,
+    "program_ns": 2045894,
+    "sample_count": 2,
+    "samples": [
+      {
+        "action": "finish",
+        "affected_entities": 1,
+        "audit_ns": 8819442,
+        "commit_with_recovery_ns": 159372270,
+        "complete_ns": 245471298,
+        "decode_ns": 238760,
+        "delivery_ns": 15892577,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 69966431,
+        "reference_ns": 134366577,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497"
+      },
+      {
+        "action": "activate",
+        "affected_entities": 1,
+        "audit_ns": 9585970,
+        "commit_with_recovery_ns": 122546897,
+        "complete_ns": 181669615,
+        "decode_ns": 22003,
+        "delivery_ns": 11499615,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 47599997,
+        "reference_ns": 91947448,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+      }
+    ],
+    "scope": "Current Session/Journal endpoint diagnostic; external Safety certification and full-eight materialization excluded; reference/audit charged separately.",
+    "warmup": 0,
+    "whole_product_complete": false
+  },
+  "native_result_sha256": "a13c9a18a64a1ee5f84a77bcea45492b0987dffe5c20c0a2d5ab8137924d6b3a",
+  "syscall_summary_sha256": "1040932b5dfcd8385b524f0e6730e6bc5d3cb036cbf768f3930979ae9358017c",
+  "syscalls": [
+    {
+      "syscall": "openat",
+      "wall_ns": 502140000,
+      "calls": 19330,
+      "errors": 9648
+    },
+    {
+      "syscall": "close",
+      "wall_ns": 200161000,
+      "calls": 9682,
+      "errors": 0
+    },
+    {
+      "syscall": "flock",
+      "wall_ns": 166272000,
+      "calls": 9643,
+      "errors": 0
+    },
+    {
+      "syscall": "statx",
+      "wall_ns": 160104000,
+      "calls": 9677,
+      "errors": 13
+    },
+    {
+      "syscall": "fsync",
+      "wall_ns": 158207000,
+      "calls": 40,
+      "errors": 0
+    },
+    {
+      "syscall": "brk",
+      "wall_ns": 13159000,
+      "calls": 492,
+      "errors": 0
+    },
+    {
+      "syscall": "write",
+      "wall_ns": 3736000,
+      "calls": 31,
+      "errors": 0
+    },
+    {
+      "syscall": "rename",
+      "wall_ns": 1138000,
+      "calls": 13,
+      "errors": 0
+    },
+    {
+      "syscall": "read",
+      "wall_ns": 825000,
+      "calls": 20,
+      "errors": 0
+    },
+    {
+      "syscall": "mmap",
+      "wall_ns": 675000,
+      "calls": 20,
+      "errors": 0
+    },
+    {
+      "syscall": "munmap",
+      "wall_ns": 568000,
+      "calls": 5,
+      "errors": 0
+    },
+    {
+      "syscall": "mkdir",
+      "wall_ns": 358000,
+      "calls": 3,
+      "errors": 0
+    },
+    {
+      "syscall": "execve",
+      "wall_ns": 334000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "getpid",
+      "wall_ns": 239000,
+      "calls": 13,
+      "errors": 0
+    },
+    {
+      "syscall": "mprotect",
+      "wall_ns": 191000,
+      "calls": 6,
+      "errors": 0
+    },
+    {
+      "syscall": "fstat",
+      "wall_ns": 104000,
+      "calls": 5,
+      "errors": 0
+    },
+    {
+      "syscall": "chmod",
+      "wall_ns": 101000,
+      "calls": 3,
+      "errors": 0
+    },
+    {
+      "syscall": "getdents64",
+      "wall_ns": 83000,
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "syscall": "rt_sigaction",
+      "wall_ns": 69000,
+      "calls": 5,
+      "errors": 0
+    },
+    {
+      "syscall": "newfstatat",
+      "wall_ns": 57000,
+      "calls": 3,
+      "errors": 2
+    },
+    {
+      "syscall": "lseek",
+      "wall_ns": 57000,
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "syscall": "sigaltstack",
+      "wall_ns": 49000,
+      "calls": 3,
+      "errors": 0
+    },
+    {
+      "syscall": "prlimit64",
+      "wall_ns": 31000,
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "syscall": "pread64",
+      "wall_ns": 30000,
+      "calls": 2,
+      "errors": 0
+    },
+    {
+      "syscall": "rseq",
+      "wall_ns": 26000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "access",
+      "wall_ns": 20000,
+      "calls": 1,
+      "errors": 1
+    },
+    {
+      "syscall": "poll",
+      "wall_ns": 17000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "getrandom",
+      "wall_ns": 16000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "arch_prctl",
+      "wall_ns": 15000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "sched_getaffinity",
+      "wall_ns": 14000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "set_robust_list",
+      "wall_ns": 13000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "set_tid_address",
+      "wall_ns": 13000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "gettid",
+      "wall_ns": 12000,
+      "calls": 1,
+      "errors": 0
+    },
+    {
+      "syscall": "total",
+      "wall_ns": 1208835000,
+      "calls": 49012,
+      "errors": 9664
+    }
+  ],
+  "measured_endpoint_sum_ns": 427140913,
+  "scope": "Syscall times cover the entire traced cohort including genesis, history acquisition, establishment, reference and audits. They are not per-operation attribution or untraced product latency. The two measured operations remain diagnostic only. Compare total traced syscall time with measured endpoint intervals only as an inclusive cost diagnostic; do not infer a general SLO or causal optimization gain.",
+  "controller_sha256": "2350ad083a04edff6caa5bbedc431986154fabef3566bbd0a6889fb80232b7ec",
+  "whole_product_complete": false
+}

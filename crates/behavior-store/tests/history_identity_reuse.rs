@@ -170,6 +170,59 @@ fn repeated_current_identity_keeps_actual_header_reads_and_reuses_pure_hashes() 
     );
 }
 #[test]
+#[cfg(feature = "validation-work")]
+fn freshly_committed_identity_keeps_fresh_reads_without_rehashing_the_same_event() {
+    let m = module();
+    let mut rehashes = Vec::new();
+    for trusted in [false, true] {
+        let mut s = if trusted {
+            Store::create(
+                Shared::default(),
+                &m,
+                behavior_store::store::genesis_v2_for(
+                    &m,
+                    behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+                        r#"{"execution_policies":[],"format":"behavior.evidence_policy.v2","require":"none","trusted_authorities":[]}"#,
+                    )
+                    .unwrap(),
+                    vec![SeedEntity {
+                        entity: "E".into(),
+                        value: json!({"id":"e0","x":1,"y":2}),
+                    }],
+                )
+                .unwrap(),
+            )
+            .unwrap()
+        } else {
+            seeded(&m)
+        };
+        for n in 2..5 {
+            change(&mut s, &m, n);
+            let position = (n - 1) as u64;
+            let want = expected(&s, position);
+            {
+                let mut probe = s.backend().0.borrow_mut();
+                probe.records = 0;
+                probe.heads = 0;
+            }
+            behavior_core::eval::work::reset();
+            assert_eq!(s.current_history().unwrap(), want);
+            let probe = s.backend().0.borrow();
+            assert_eq!(probe.heads, 1, "fresh head was not acquired");
+            assert_eq!(probe.records, if position == 1 { 1 } else { 2 });
+            rehashes.push((
+                trusted,
+                position,
+                behavior_core::eval::work::read().document_hash_calls,
+            ));
+        }
+    }
+    assert!(
+        rehashes.iter().all(|(_, _, count)| *count == 0),
+        "already hashed complete events were hashed again: {rehashes:?}"
+    );
+}
+#[test]
 fn independent_writer_changes_the_exact_cached_history() {
     let m = module();
     let mut a = seeded(&m);
