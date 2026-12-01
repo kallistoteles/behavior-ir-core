@@ -135,3 +135,8 @@ The completed040 native assessment closes five implementation/test tasks, bringi
 ## Checkpoint042 — independent relational composition
 
 [Fourteen relational laws](evidence/relational-model-001.json) pass fresh type/axiom/kernel checking for ordinary and benign changed source, with34 closed regressions and discriminating semantic/audit controls. Definitions cover the three query forms and six folds; complete expression-body/phase/capture/key/observation/native relations and general min/max optimality remain open. All16 supervised model/retention subjects close without quota stops or killed leftovers. Native source remains unchanged and quality015 still applies. No T007/P1–P8, latency, whole-product or release acceptance is promoted;15/37 tasks remain complete. See [checkpoint042](checkpoint-042.md).
+
+
+## Checkpoint043 — concrete independent expression candidate
+
+[Six general laws and41 closed claims](evidence/expression-model-001.json) pass independent type/axiom/fresh-kernel checking for the all24-expression evaluator, with concrete query/fold bodies and discriminating controls. This advances T007 but does not close typing/admission, native resolution, facts/key/library/error/observation relations, complete transitions or P1–P8. The initial import, spawn and quota failures remain failures. Full archive/cleanup and phase22 controls are retained. Native source/applications/benchmark remain unchanged and quality015 applies;15/37 tasks remain complete. Existing latency/lifecycle/release requirements remain unresolved. See [checkpoint043](checkpoint-043.md).

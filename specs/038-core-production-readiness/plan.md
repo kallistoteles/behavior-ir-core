@@ -67,6 +67,10 @@ New goal1795987678 owns new workw039, separate from closedw037/w038. Before buil
 
 No constitutional waiver. Full-language source correspondence is a real large obligation; the first fragment's method is reusable but does not eliminate it. A small session and one concrete durable adapter have distinct authority/physical responsibilities; a general witness VM or recursive crypto backend is unnecessary.
 
+## Prospective phase22 after checkpoint042
+
+Continue the full production objective by connecting concrete expression semantics to the independently checked numeric/reference/relational foundations. `inputs/allocation-phase22.json` extends cumulative admission eligibility172800→180000 seconds from the same original clock/boot/goal, binding exact phase21 bytes and preserving the repair allowance. No CPU/memory/address/cache/temp/evidence/free-floor or child bound changes. The missing-selector red runs under still-eligible phase21; six green identity/forgery/expiry controls are required under phase22. Full T007/native P1–P8, complete observations, latency/lifecycle and independent release remain required.
+
 ## QA follow-up002 (prospective)
 
 The opt0 cold canonical attempt reached its1800s wall cap after921 passing tests, during the1000-event lifecycle replay. Its closed failed receipt remains. QA002 uses declared dev/test opt-level1, explicit debug assertions and overflow checks, the same tests and unchanged wall/cache/RSS/free-floor caps. It binds the actual source inventory and fixes the required command-demo binary path/build prerequisite. This is a QA execution condition, not a product latency measurement.

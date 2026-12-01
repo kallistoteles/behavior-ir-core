@@ -1,0 +1,915 @@
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/derived-capture/project/Core038/ExpressionLaws.lean:43:80: error: unsolved goals
+context : Context
+info bodyInfo : Info
+names : String × String
+target : List UInt8
+actuals : List String
+formals : List (String × Ty)
+order : Nat
+inner : Env
+missing : String
+bound : argumentEnv context.env formals actuals = Except.ok inner
+absent : lookupEnv inner missing = Except.error (Cause.missingParameter missing)
+⊢ (match
+        (match
+            (match
+                (match
+                    (match lookupEnv context.env missing with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error cause =>
+                        { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                          events := [] }).outcome with
+                  | Except.error error =>
+                    { outcome := Except.error error,
+                      events :=
+                        (match lookupEnv context.env missing with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error cause =>
+                            { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                              events := [] }).events }
+                  | Except.ok value =>
+                    { outcome := Except.ok value,
+                      events :=
+                        (match lookupEnv context.env missing with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error cause =>
+                              { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                events := [] }).events ++
+                          [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+              | Except.ok value =>
+                { outcome := Except.ok value,
+                  events :=
+                    (match
+                          (match lookupEnv context.env missing with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error cause =>
+                              { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).events }
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).events ++
+                                [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                      [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+              | Except.error error =>
+                { outcome := Except.error error,
+                  events :=
+                    (match
+                          (match lookupEnv context.env missing with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error cause =>
+                              { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).events }
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).events ++
+                                [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                      [Event.failed bodyInfo context.phase error.cause] }).outcome with
+          | Except.error error =>
+            { outcome := Except.error error,
+              events :=
+                (match
+                    (match
+                        (match lookupEnv context.env missing with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error cause =>
+                            { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                              events := [] }).outcome with
+                      | Except.error error =>
+                        { outcome := Except.error error,
+                          events :=
+                            (match lookupEnv context.env missing with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error cause =>
+                                { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                  events := [] }).events }
+                      | Except.ok value =>
+                        { outcome := Except.ok value,
+                          events :=
+                            (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).events ++
+                              [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                  | Except.ok value =>
+                    { outcome := Except.ok value,
+                      events :=
+                        (match
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error cause =>
+                                      {
+                                        outcome :=
+                                          Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                        events := [] }).events }
+                            | Except.ok value =>
+                              { outcome := Except.ok value,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events ++
+                                    [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                          [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                  | Except.error error =>
+                    { outcome := Except.error error,
+                      events :=
+                        (match
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error cause =>
+                                      {
+                                        outcome :=
+                                          Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                        events := [] }).events }
+                            | Except.ok value =>
+                              { outcome := Except.ok value,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events ++
+                                    [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                          [Event.failed bodyInfo context.phase error.cause] }).events }
+          | Except.ok value =>
+            { outcome := Except.ok value,
+              events :=
+                (match
+                      (match
+                          (match lookupEnv context.env missing with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error cause =>
+                              { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).events }
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).events ++
+                                [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                    | Except.ok value =>
+                      { outcome := Except.ok value,
+                        events :=
+                          (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                            [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                            [Event.failed bodyInfo context.phase error.cause] }).events ++
+                  [Event.derived info context.phase names target inner order value] }).outcome with
+      | Except.ok value =>
+        { outcome := Except.ok value,
+          events :=
+            (match
+                  (match
+                      (match
+                          (match lookupEnv context.env missing with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error cause =>
+                              { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).events }
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).events ++
+                                [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                    | Except.ok value =>
+                      { outcome := Except.ok value,
+                        events :=
+                          (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                            [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                            [Event.failed bodyInfo context.phase error.cause] }).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (match
+                          (match
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error cause =>
+                                      {
+                                        outcome :=
+                                          Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                        events := [] }).events }
+                            | Except.ok value =>
+                              { outcome := Except.ok value,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events ++
+                                    [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).outcome with
+                                  | Except.error error =>
+                                    { outcome := Except.error error,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error cause =>
+                                            {
+                                              outcome :=
+                                                Except.error
+                                                  { cause := cause, info := bodyInfo, phase := context.phase },
+                                              events := [] }).events }
+                                  | Except.ok value =>
+                                    { outcome := Except.ok value,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events ++
+                                          [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).outcome with
+                                  | Except.error error =>
+                                    { outcome := Except.error error,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error cause =>
+                                            {
+                                              outcome :=
+                                                Except.error
+                                                  { cause := cause, info := bodyInfo, phase := context.phase },
+                                              events := [] }).events }
+                                  | Except.ok value =>
+                                    { outcome := Except.ok value,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events ++
+                                          [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                [Event.failed bodyInfo context.phase error.cause] }).events }
+                | Except.ok value =>
+                  { outcome := Except.ok value,
+                    events :=
+                      (match
+                            (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                          | Except.ok value =>
+                            { outcome := Except.ok value,
+                              events :=
+                                (match
+                                      (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).outcome with
+                                    | Except.error error =>
+                                      { outcome := Except.error error,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events }
+                                    | Except.ok value =>
+                                      { outcome := Except.ok value,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                                              | Except.error cause =>
+                                                {
+                                                  outcome :=
+                                                    Except.error
+                                                      { cause := cause, info := bodyInfo, phase := context.phase },
+                                                  events := [] }).events ++
+                                            [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                  [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (match
+                                      (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).outcome with
+                                    | Except.error error =>
+                                      { outcome := Except.error error,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events }
+                                    | Except.ok value =>
+                                      { outcome := Except.ok value,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                                              | Except.error cause =>
+                                                {
+                                                  outcome :=
+                                                    Except.error
+                                                      { cause := cause, info := bodyInfo, phase := context.phase },
+                                                  events := [] }).events ++
+                                            [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                  [Event.failed bodyInfo context.phase error.cause] }).events ++
+                        [Event.derived info context.phase names target inner order value] }).events ++
+              [Event.computed info context.phase Mode.normal (resultValue Mode.normal value)] }
+      | Except.error error =>
+        { outcome := Except.error error,
+          events :=
+            (match
+                  (match
+                      (match
+                          (match lookupEnv context.env missing with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error cause =>
+                              { outcome := Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).events }
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).events ++
+                                [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                    | Except.ok value =>
+                      { outcome := Except.ok value,
+                        events :=
+                          (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                            [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                            [Event.failed bodyInfo context.phase error.cause] }).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (match
+                          (match
+                              (match lookupEnv context.env missing with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error cause =>
+                                  {
+                                    outcome :=
+                                      Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                    events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error cause =>
+                                      {
+                                        outcome :=
+                                          Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                        events := [] }).events }
+                            | Except.ok value =>
+                              { outcome := Except.ok value,
+                                events :=
+                                  (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events ++
+                                    [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                        | Except.ok value =>
+                          { outcome := Except.ok value,
+                            events :=
+                              (match
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).outcome with
+                                  | Except.error error =>
+                                    { outcome := Except.error error,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error cause =>
+                                            {
+                                              outcome :=
+                                                Except.error
+                                                  { cause := cause, info := bodyInfo, phase := context.phase },
+                                              events := [] }).events }
+                                  | Except.ok value =>
+                                    { outcome := Except.ok value,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events ++
+                                          [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).outcome with
+                                  | Except.error error =>
+                                    { outcome := Except.error error,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error cause =>
+                                            {
+                                              outcome :=
+                                                Except.error
+                                                  { cause := cause, info := bodyInfo, phase := context.phase },
+                                              events := [] }).events }
+                                  | Except.ok value =>
+                                    { outcome := Except.ok value,
+                                      events :=
+                                        (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events ++
+                                          [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                [Event.failed bodyInfo context.phase error.cause] }).events }
+                | Except.ok value =>
+                  { outcome := Except.ok value,
+                    events :=
+                      (match
+                            (match
+                                (match lookupEnv context.env missing with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error cause =>
+                                    {
+                                      outcome :=
+                                        Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                      events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error cause =>
+                                        {
+                                          outcome :=
+                                            Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                          events := [] }).events }
+                              | Except.ok value =>
+                                { outcome := Except.ok value,
+                                  events :=
+                                    (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).events ++
+                                      [Event.parameterRead bodyInfo context.phase missing value] }).outcome with
+                          | Except.ok value =>
+                            { outcome := Except.ok value,
+                              events :=
+                                (match
+                                      (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).outcome with
+                                    | Except.error error =>
+                                      { outcome := Except.error error,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events }
+                                    | Except.ok value =>
+                                      { outcome := Except.ok value,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                                              | Except.error cause =>
+                                                {
+                                                  outcome :=
+                                                    Except.error
+                                                      { cause := cause, info := bodyInfo, phase := context.phase },
+                                                  events := [] }).events ++
+                                            [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                  [Event.computed bodyInfo context.phase Mode.normal (resultValue Mode.normal value)] }
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (match
+                                      (match lookupEnv context.env missing with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          {
+                                            outcome :=
+                                              Except.error { cause := cause, info := bodyInfo, phase := context.phase },
+                                            events := [] }).outcome with
+                                    | Except.error error =>
+                                      { outcome := Except.error error,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              {
+                                                outcome :=
+                                                  Except.error
+                                                    { cause := cause, info := bodyInfo, phase := context.phase },
+                                                events := [] }).events }
+                                    | Except.ok value =>
+                                      { outcome := Except.ok value,
+                                        events :=
+                                          (match lookupEnv context.env missing with
+                                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                                              | Except.error cause =>
+                                                {
+                                                  outcome :=
+                                                    Except.error
+                                                      { cause := cause, info := bodyInfo, phase := context.phase },
+                                                  events := [] }).events ++
+                                            [Event.parameterRead bodyInfo context.phase missing value] }).events ++
+                                  [Event.failed bodyInfo context.phase error.cause] }).events ++
+                        [Event.derived info context.phase names target inner order value] }).events ++
+              [Event.failed info context.phase error.cause] }).outcome =
+    Except.error { cause := Cause.missingParameter missing, info := bodyInfo, phase := context.phase }
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/derived-capture/project/Core038/ExpressionLaws.lean:44:65: error: This simp argument is unused:
+  absent
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [evaluate, capture, finish, causeChecked, failure, bound, Sequencing.bind, Sequencing.pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+

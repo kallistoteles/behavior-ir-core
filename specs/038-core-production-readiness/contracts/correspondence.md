@@ -60,3 +60,10 @@ Native Facts/Store acquisition, schema/state validity and uniqueness, sorting/de
 RL01–RL14 in [relational-model-roots.json](../inputs/relational-model-roots.json) specify finite query/fold composition laws, pure membership/any/all/uniqueness completeness, error/short-circuit/tie behavior and numeric conversion soundness. Ordinary and benign changed source pass fresh type/axiom/kernel checks; five semantic controls, a weakened theorem and an added axiom reject. These are independent mathematical roots, not native P2 roots.
 
 Expression-body meanings, canonical candidate acquisition/order, uniqueness-key encoding, payload/rational interpretation, error lifting, captures/phases and all original observations still need concrete relations. Pure-body completeness does not establish an observed native-query theorem, and general min/max optimality is not yet proved. [Checkpoint042](../checkpoint-042.md) records exact outcomes and retained development failures. T007 and P1–P8 remain open.
+
+
+## Independent expression candidate checkpoint043
+
+EL01–EL06 and EC001–EC041 in [expression-model-roots.json](../inputs/expression-model-roots.json) are six general mathematical laws and41 closed expected claims over the concrete expression evaluator. Ordinary/benign sources pass fresh type/axiom/kernel checks; five changed definitions and weakened-type/axiom controls reject. All24 expression forms and concrete query/fold bodies are defined, with proved structural termination and retained type/hash/location/name metadata.
+
+These are not native P2 roots. Finite-body expansion must still be related to native name/hash resolution and DAGs; annotations/displays are not admission evidence. Native numeric/container/key and canonical-field relations, facts/acquisition/errors, complete diagnostic/observation encoding, full action/read/migration transitions and actual-source P1–P8 remain open. The41 closed claims do not replace those obligations. [Checkpoint043](../checkpoint-043.md) preserves setup/spawn/quota failures and exact scopes. T007 remains unchecked.

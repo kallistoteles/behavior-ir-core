@@ -1,0 +1,256 @@
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/stale-state/project/Core038/ExpressionChecks.lean:110:97: error: Tactic `decide` proved that the proposition
+  Except.map
+      (fun value =>
+        match value with
+        | RawValue.boolean b => some b
+        | x => none)
+      (Except.mapError (fun e => e.cause)
+        (Except.ok
+          (RawValue.boolean
+            (References.hasEntity
+              {
+                rows :=
+                  [{ key := { entity := "Child", id := "c0" },
+                      fields :=
+                        Fields.cons "id" (Value.identifier "Child" "c0")
+                          (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                            (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3)) Fields.nil)) },
+                    { key := { entity := "Parent", id := "p0" },
+                      fields := Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                used := [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+              { entity := "Parent", id := "p0" })))) =
+    Except.ok (some false)
+is false
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/stale-state/project/Core038/ExpressionChecks.lean:119:100: error: Tactic `decide` proved that the proposition
+  Except.map
+      (fun value =>
+        match value with
+        | RawValue.integer n => some n
+        | x => none)
+      (Except.mapError (fun e => e.cause)
+        (match
+            (if
+                  IntValid
+                    ↑(if
+                            References.hasEntity
+                                {
+                                  rows :=
+                                    [{ key := { entity := "Child", id := "c0" },
+                                        fields :=
+                                          Fields.cons "id" (Value.identifier "Child" "c0")
+                                            (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                              (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                                Fields.nil)) },
+                                      { key := { entity := "Parent", id := "p0" },
+                                        fields := Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                                  used := [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+                                { entity := "Parent", id := "p0" } =
+                              true then
+                          [{ key := { entity := "Child", id := "c0" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "Child" "c0")
+                                  (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                    (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3)) Fields.nil)) }]
+                        else []).length then
+                {
+                  outcome :=
+                    Except.ok
+                      (RawValue.integer
+                        ↑(if
+                                References.hasEntity
+                                    {
+                                      rows :=
+                                        [{ key := { entity := "Child", id := "c0" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "Child" "c0")
+                                                (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                  (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                                    Fields.nil)) },
+                                          { key := { entity := "Parent", id := "p0" },
+                                            fields := Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                                      used := [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+                                    { entity := "Parent", id := "p0" } =
+                                  true then
+                              [{ key := { entity := "Child", id := "c0" },
+                                  fields :=
+                                    Fields.cons "id" (Value.identifier "Child" "c0")
+                                      (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                        (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                          Fields.nil)) }]
+                            else []).length),
+                  events := [] }
+              else
+                {
+                  outcome :=
+                    Except.error { cause := Cause.countOverflow, info := { ty := Ty.integer }, phase := Phase.after },
+                  events := [] }).outcome with
+          | Except.ok value =>
+            { outcome := Except.ok value,
+              events :=
+                Event.computed { ty := Ty.identifier "Parent" } Phase.after Mode.normal (RawValue.text "p0") ::
+                  Event.computed { ty := Ty.boolean } Phase.after Mode.normal
+                      (RawValue.boolean
+                        (References.hasEntity
+                          {
+                            rows :=
+                              [{ key := { entity := "Child", id := "c0" },
+                                  fields :=
+                                    Fields.cons "id" (Value.identifier "Child" "c0")
+                                      (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                        (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                          Fields.nil)) },
+                                { key := { entity := "Parent", id := "p0" },
+                                  fields := Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                            used := [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+                          { entity := "Parent", id := "p0" })) ::
+                    ((if
+                            IntValid
+                              ↑(if
+                                      References.hasEntity
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "Child", id := "c0" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "Child" "c0")
+                                                      (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                        (Fields.cons "score"
+                                                          (Value.primitive (PrimitiveValue.integer 3)) Fields.nil)) },
+                                                { key := { entity := "Parent", id := "p0" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                                            used :=
+                                              [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+                                          { entity := "Parent", id := "p0" } =
+                                        true then
+                                    [{ key := { entity := "Child", id := "c0" },
+                                        fields :=
+                                          Fields.cons "id" (Value.identifier "Child" "c0")
+                                            (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                              (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                                Fields.nil)) }]
+                                  else []).length then
+                          {
+                            outcome :=
+                              Except.ok
+                                (RawValue.integer
+                                  ↑(if
+                                          References.hasEntity
+                                              {
+                                                rows :=
+                                                  [{ key := { entity := "Child", id := "c0" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "Child" "c0")
+                                                          (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                            (Fields.cons "score"
+                                                              (Value.primitive (PrimitiveValue.integer 3))
+                                                              Fields.nil)) },
+                                                    { key := { entity := "Parent", id := "p0" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                                                used :=
+                                                  [{ entity := "Child", id := "c0" },
+                                                    { entity := "Parent", id := "p0" }] }
+                                              { entity := "Parent", id := "p0" } =
+                                            true then
+                                        [{ key := { entity := "Child", id := "c0" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "Child" "c0")
+                                                (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                  (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                                    Fields.nil)) }]
+                                      else []).length),
+                            events := [] }
+                        else
+                          {
+                            outcome :=
+                              Except.error
+                                { cause := Cause.countOverflow, info := { ty := Ty.integer }, phase := Phase.after },
+                            events := [] }).events ++
+                      [Event.computed { ty := Ty.integer } Phase.after Mode.normal value]) }
+          | Except.error error =>
+            { outcome := Except.error error,
+              events :=
+                Event.computed { ty := Ty.identifier "Parent" } Phase.after Mode.normal (RawValue.text "p0") ::
+                  Event.computed { ty := Ty.boolean } Phase.after Mode.normal
+                      (RawValue.boolean
+                        (References.hasEntity
+                          {
+                            rows :=
+                              [{ key := { entity := "Child", id := "c0" },
+                                  fields :=
+                                    Fields.cons "id" (Value.identifier "Child" "c0")
+                                      (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                        (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                          Fields.nil)) },
+                                { key := { entity := "Parent", id := "p0" },
+                                  fields := Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                            used := [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+                          { entity := "Parent", id := "p0" })) ::
+                    ((if
+                            IntValid
+                              ↑(if
+                                      References.hasEntity
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "Child", id := "c0" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "Child" "c0")
+                                                      (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                        (Fields.cons "score"
+                                                          (Value.primitive (PrimitiveValue.integer 3)) Fields.nil)) },
+                                                { key := { entity := "Parent", id := "p0" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                                            used :=
+                                              [{ entity := "Child", id := "c0" }, { entity := "Parent", id := "p0" }] }
+                                          { entity := "Parent", id := "p0" } =
+                                        true then
+                                    [{ key := { entity := "Child", id := "c0" },
+                                        fields :=
+                                          Fields.cons "id" (Value.identifier "Child" "c0")
+                                            (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                              (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                                Fields.nil)) }]
+                                  else []).length then
+                          {
+                            outcome :=
+                              Except.ok
+                                (RawValue.integer
+                                  ↑(if
+                                          References.hasEntity
+                                              {
+                                                rows :=
+                                                  [{ key := { entity := "Child", id := "c0" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "Child" "c0")
+                                                          (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                            (Fields.cons "score"
+                                                              (Value.primitive (PrimitiveValue.integer 3))
+                                                              Fields.nil)) },
+                                                    { key := { entity := "Parent", id := "p0" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "Parent" "p0") Fields.nil }],
+                                                used :=
+                                                  [{ entity := "Child", id := "c0" },
+                                                    { entity := "Parent", id := "p0" }] }
+                                              { entity := "Parent", id := "p0" } =
+                                            true then
+                                        [{ key := { entity := "Child", id := "c0" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "Child" "c0")
+                                                (Fields.cons "owner" (Value.identifier "Parent" "p0")
+                                                  (Fields.cons "score" (Value.primitive (PrimitiveValue.integer 3))
+                                                    Fields.nil)) }]
+                                      else []).length),
+                            events := [] }
+                        else
+                          {
+                            outcome :=
+                              Except.error
+                                { cause := Cause.countOverflow, info := { ty := Ty.integer }, phase := Phase.after },
+                            events := [] }).events ++
+                      [Event.failed { ty := Ty.integer } Phase.after error.cause]) }).outcome) =
+    Except.ok (some 0)
+is false
+
+

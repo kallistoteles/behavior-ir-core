@@ -1,0 +1,26 @@
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/baseline2/project/Core038/Expressions.lean:339:39: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  Decidable (value ∈ values)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/baseline2/project/Core038/Expressions.lean:401:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  DecidableEq (Result Mode.normal)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/baseline2/project/Core038/Expressions.lean:426:26: error: unsolved goals
+context : Context
+mode : Mode
+info : Info
+operands : List Expr
+operand : { value // value ∈ operands }
+smaller : sizeOf operand.val < sizeOf operands
+⊢ sizeOf operand.val ≤ sizeOf info + sizeOf operands + 1
+/var/tmp/behavior-ir-core036-v2/w039/expression-model-checks/baseline2/project/Core038/Expressions.lean:426:26: error: unsolved goals
+context : Context
+mode : Mode
+info : Info
+operands : List Expr
+operand : { value // value ∈ operands }
+smaller : sizeOf operand.val < sizeOf operands
+⊢ sizeOf operand.val ≤ sizeOf info + sizeOf operands + 1
+
+
