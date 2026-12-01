@@ -35,15 +35,15 @@ Goal and independent acceptance: actual acceptance, recovery, delivery and prefi
 
 - [x] T017 [US2] Add failing CLI write/final-flush/committed-output failure tests in crates/behavior-cli/src/lib.rs and public consumer tests before modifying delivery code.
 - [x] T018 [US2] Propagate actual CLI delivery failures without undoing accepted storage in crates/behavior-cli/src/lib.rs; verify exact retry and exit behavior.
-- [ ] T019 [US2] Add failing private authority/prepare/accept/conflict/uncertainty/restart tests in crates/behavior-store/tests/ and consumer/tests/.
+- [x] T019 [US2] Add failing private authority/prepare/accept/conflict/uncertainty/restart tests in crates/behavior-store/tests/ and consumer/tests/.
 - [ ] T020 [US2] Implement source-bound admitted Session ownership and exact-parent promotion/reconciliation in crates/behavior-store/src/ using existing snapshot/Pending/CAS semantics.
 - [x] T021 [US2] Expose compatible admission/session outcomes through crates/behavior-engine/src/lib.rs with deliberate public-surface fixtures.
 - [ ] T022 [US2] Close actual-source P4 protocol correspondence and stale-writer/program/history/imported-flag rejection controls in specs/038-core-production-readiness/evidence/.
-- [ ] T023 [US2] Add supported durable adapter conformance, complete commit-product, durable-root, sync/rename/crash and competing-writer red tests in crates/behavior-store/tests/ and consumer/tests/.
-- [ ] T024 [US2] Implement a supported Linux/local-filesystem durable adapter in crates/behavior-store/src/ with atomic initialization/publication, exact product checks and uncertain-ack recovery.
+- [x] T023 [US2] Add supported durable adapter conformance, complete commit-product, durable-root, sync/rename/crash and competing-writer red tests in crates/behavior-store/tests/ and consumer/tests/.
+- [x] T024 [US2] Implement a supported Linux/local-filesystem durable adapter in crates/behavior-store/src/ with atomic initialization/publication, exact product checks and uncertain-ack recovery.
 - [ ] T025 [US2] Close P5 repository law under explicit physical premises and run performed recovery/concurrency tests in specs/038-core-production-readiness/evidence/.
-- [ ] T026 [US2] Add independently expected origin/full-HistoryRef establishment and policy/migration/fork red tests in crates/behavior-store/tests/.
-- [ ] T027 [US2] Implement exact replay-based session establishment and safe continuation in crates/behavior-store/src/ preserving current governance policies.
+- [x] T026 [US2] Add independently expected origin/full-HistoryRef establishment and policy/migration/fork red tests in crates/behavior-store/tests/.
+- [x] T027 [US2] Implement exact replay-based session establishment and safe continuation in crates/behavior-store/src/ preserving current governance policies.
 - [ ] T028 [US2] Close P6 observations/delivery and P7 origin-to-endpoint replay including unchanged content, duplicate command bags and failed delivery in specs/038-core-production-readiness/evidence/.
 - [ ] T029 [US2] Compose P8 for every advertised action/profile and reject unproved fallback prefix promotion in specs/038-core-production-readiness/evidence/.
 
@@ -265,3 +265,17 @@ Standards findings on filename ordering and unit coverage are corrected after re
 ## Checkpoint039 — measured record components
 
 [Seven actual components](evidence/record-components-001.json) have8 warmups/128 repeated observations over the retained121,163-byte position10 record. Clone/drop and warm journal record reads are approximately1ms, full equality0.127ms. Direct document hashing runs outside Store's private candidate memo and is not established Session hashing cost. Five fixture discrimination controls pass after the retained missing-module API red; all raw data, binaries and sources are retained. The complete journal inventory and all1,627 native inputs remain unchanged, so native quality014 remains current. Qualified cleanup116 reclaims4,430,800 apparent unique-inode bytes through identical closed monitor sharing without losing content. No broad task or product acceptance is promoted; full goal remains active10/37. See checkpoint-039.md.
+
+
+## Checkpoint040 in progress — complete boundary matrix and exact valid-branch control
+
+Journal8 tests pass with72 actual process exits across the shared9-stage matrix, after a genuine missing-before-staging coverage red. All22 Session tests pass, including two genuinely valid same-state/same-position histories with distinct event identities: the wrong expected branch rejects, matching branches establish Ready. Journal production prefix and every preexisting Session test byte are preserved. Contracts reconcile adapters implemented through035 with still-open formal obligations.
+
+Canonical033 stopped at its2400-second WallLimit after1039 Rust pass occurrences/147 completed groups and no reported test failures; it is incomplete, not a passed full gate. Its native source-after recheck and complete process closure succeed without killed leftovers. A fresh unchanged full run034 follows with prepared compilation cache. Phase21 prospectively adds7200seconds to the original cumulative eligibility cap,165600→172800, without resetting clocks/boot/repair or changing evidence160/CPU/memory/cache/temp/free-space/child-wall limits. The lightweight bounded old-selector bootstrap probe records six controls with3 failures/2 errors before support is added; the actual supervised phase21 green passes all6. No task checkbox or whole production acceptance is promoted before the full current-source result and concrete task assessment.
+
+
+## Checkpoint040 completed native increment
+
+All13 unchanged canonical034 stages pass on the final two-test-file subject:1983 Rust pass occurrences,0 failures,34 preexisting ignores,255 result groups and42 Python checks. All1627 native inputs and actual process closure are rechecked with no killed leftovers. Canonical033 remains an incomplete WallLimit attempt. Complete source frames preserve the journal production prefix and every preexisting Session test byte.
+
+The independent Standards/Spec reviews report0 hard/0 Spec findings, with one nonblocking resource-registry maintainability suggestion. The concrete task audit closes T019/T023/T024/T026/T027 as native test/implementation work, separately from P4/P5/P6/P7/P8 proof tasks.15/37 tasks are now complete. See task-audit-040.md, current-native-quality-015.json and checkpoint-040.md. Whole production readiness, complete native/Safety/language/observations/performance/lifecycle and independent release remain open.

@@ -1,0 +1,21 @@
+{
+  "format": "core038.resource-amendment.v6",
+  "base_profile": {
+    "path": "inputs/profile-production-evidence128.json",
+    "sha256": "2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1"
+  },
+  "next_profile": {
+    "path": "inputs/profile-production-evidence160.json",
+    "sha256": "cd0e596eeef00ca53643d6fcda4aaec77abe4df7852d64b0c59beae7e7dcf6c1"
+  },
+  "allocation": {
+    "path": "inputs/allocation-phase20.json",
+    "sha256": "510284ab9af18e86d7d31f2af8d0d2fbbb0f2a4ce0ba6cc6e7f0607fdda12ad4"
+  },
+  "only_resource_change": {
+    "field": "limits.evidence_bytes",
+    "before": 134217728,
+    "after": 167772160
+  },
+  "reason": "Prospective retained-evidence capacity128 to160MiB for the unchanged full production goal. Preserve original cumulative clocks, all previous outcomes and all CPU/memory/address/cache/temp/free-space/wall/product contracts. Current128MiB artifact admission stopped before inventory child start; this outcome remains failed. Qualified cleanup117 freed155754496 allocated bytes, leaving space for32MiB retained evidence growth above the unchanged data floor."
+}

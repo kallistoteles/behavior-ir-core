@@ -13,8 +13,26 @@ ENDPOINT_RELEASE_SHA='875887d9d6a5e37a17840581e216afc94403c01e36888b5c86d6b865a6
 ENDPOINT_RELEASE_CONFIG={'optimization':3,'debug':0,'debug_assertions':False,'overflow_checks':True,'lto':False,'codegen_units':16,'incremental':False,'scope':'Declared diagnostic release profile; no performance or full source-correspondence acceptance.'}
 PRODUCTION_EVIDENCE_SHA='208e8965af70807cf8ac35b549019fd571f3f166d2f6ea5d325bc4efbc7e62d1'
 GATES40_SHA='b27590ee733ffc32242776a6c94941c59ecf30d0a2f3107ce3de99d842f23a7c'
+EVIDENCE160_SHA='cd0e596eeef00ca53643d6fcda4aaec77abe4df7852d64b0c59beae7e7dcf6c1'
 EVIDENCE128_SHA='2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1'
 def select_profile(root, mode):
+ if mode=='production-evidence160':
+  base_path,base_sha=select_profile(root,'production-evidence128');base=json.loads(read(base_path))
+  path=guarded(root/'inputs/profile-production-evidence160.json');raw=read(path)
+  if hashlib.sha256(raw).hexdigest()!=EVIDENCE160_SHA:raise ValueError('Evidence160ProfileIdentity')
+  selected=json.loads(raw);restored=json.loads(raw)
+  if selected['limits']['evidence_bytes']!=167772160:raise ValueError('Evidence160ProfileIdentity')
+  restored['limits']['evidence_bytes']=base['limits']['evidence_bytes']
+  for key in ('record_id','reason'):restored[key]=base[key]
+  if restored!=base:raise ValueError('Evidence160ProfileIdentity')
+  allocation=select_allocation(root,'phase20');amendment=json.loads(read(guarded(root/'inputs/resource-amendment-006.json')))
+  if (set(amendment)!={'format','base_profile','next_profile','allocation','only_resource_change','reason'}
+      or amendment.get('format')!='core038.resource-amendment.v6'
+      or amendment.get('base_profile')!={'path':'inputs/profile-production-evidence128.json','sha256':base_sha}
+      or amendment.get('next_profile')!={'path':'inputs/profile-production-evidence160.json','sha256':EVIDENCE160_SHA}
+      or amendment.get('allocation')!={'path':'inputs/allocation-phase20.json','sha256':hashlib.sha256(read(allocation)).hexdigest()}
+      or amendment.get('only_resource_change')!={'field':'limits.evidence_bytes','before':134217728,'after':167772160}):raise ValueError('Evidence160AmendmentIdentity')
+  return path,EVIDENCE160_SHA
  if mode=='production-evidence128':
   base_path,base_sha=select_profile(root,'production-gates40');base=json.loads(read(base_path))
   path=guarded(root/'inputs/profile-production-evidence128.json');raw=read(path)
@@ -110,8 +128,8 @@ def select_profile(root, mode):
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
- if phase not in ('phase2','phase3','phase4','phase5','phase6','phase7','phase8','phase9','phase10','phase11','phase12','phase13','phase14','phase15','phase16','phase17','phase18','phase19','phase20'):raise ValueError('UnknownAllocationPhase')
- predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5','phase7':'phase6','phase8':'phase7','phase9':'phase8','phase10':'phase9','phase11':'phase10','phase12':'phase11','phase13':'phase12','phase14':'phase13','phase15':'phase14','phase16':'phase15','phase17':'phase16','phase18':'phase17','phase19':'phase18','phase20':'phase19'}[phase])
+ if phase not in ('phase2','phase3','phase4','phase5','phase6','phase7','phase8','phase9','phase10','phase11','phase12','phase13','phase14','phase15','phase16','phase17','phase18','phase19','phase20','phase21'):raise ValueError('UnknownAllocationPhase')
+ predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5','phase7':'phase6','phase8':'phase7','phase9':'phase8','phase10':'phase9','phase11':'phase10','phase12':'phase11','phase13':'phase12','phase14':'phase13','phase15':'phase14','phase16':'phase15','phase17':'phase16','phase18':'phase17','phase19':'phase18','phase20':'phase19','phase21':'phase20'}[phase])
  previous=read(predecessor);base=json.loads(previous)
  selected=guarded(root/'inputs'/('allocation-'+phase+'.json'));next_allocation=json.loads(read(selected))
  clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
@@ -127,11 +145,13 @@ def select_allocation(root, phase):
 def main():
  phase='phase1'
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
-  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20'):raise ValueError('UnknownAllocationPhase')
+  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20','--phase21'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
  evidence_mode='standard'
  if len(sys.argv)>1 and sys.argv[1]=='--evidence64':
   sys.argv.pop(1);evidence_mode='evidence64'
+ elif len(sys.argv)>1 and sys.argv[1]=='--production-evidence160':
+  sys.argv.pop(1);evidence_mode='production-evidence160'
  elif len(sys.argv)>1 and sys.argv[1]=='--production-evidence128':
   sys.argv.pop(1);evidence_mode='production-evidence128'
  elif len(sys.argv)>1 and sys.argv[1]=='--production-gates40':
@@ -179,7 +199,7 @@ def main():
  refs=collect(R,sorted(set(paths)))
  manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-005.json' if evidence_mode=='production-evidence128' else 'inputs/resource-amendment-004.json' if evidence_mode=='production-gates40' else 'inputs/resource-amendment-003.json' if evidence_mode=='production-evidence96' else 'inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-006.json' if evidence_mode=='production-evidence160' else 'inputs/resource-amendment-005.json' if evidence_mode=='production-evidence128' else 'inputs/resource-amendment-004.json' if evidence_mode=='production-gates40' else 'inputs/resource-amendment-003.json' if evidence_mode=='production-evidence96' else 'inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}

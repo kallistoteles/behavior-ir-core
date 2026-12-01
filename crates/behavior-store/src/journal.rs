@@ -464,6 +464,37 @@ mod tests {
     use behavior_core::semantic::module::Module;
     use serde_json::json;
     use std::collections::BTreeMap;
+    const CRASH_STAGES: &[&str] = &[
+        "before-staging",
+        "after-temp-create",
+        "after-partial-write",
+        "after-complete-write",
+        "after-file-sync",
+        "before-rename",
+        "after-rename",
+        "before-directory-sync",
+        "after-directory-sync",
+    ];
+
+    #[test]
+    fn crash_matrix_exercises_every_declared_publication_boundary() {
+        let source = include_str!("journal.rs")
+            .split("\nmod tests {")
+            .next()
+            .unwrap();
+        let declared: std::collections::BTreeSet<_> = source
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("boundary(\""))
+            .map(|line| line.split('"').next().unwrap())
+            .collect();
+        assert_eq!(declared.len(), 9);
+        let exercised: std::collections::BTreeSet<_> = CRASH_STAGES.iter().copied().collect();
+        assert_eq!(
+            exercised, declared,
+            "every publication boundary needs a real process exit"
+        );
+    }
+
     const NOW: &str = "2026-10-05T12:00:00Z";
     struct Root(PathBuf);
     impl Root {
@@ -780,16 +811,7 @@ mod tests {
         let (target, migration) = migration_fixture(&source);
         for trusted in [false, true] {
             for publication in ["operation", "transition"] {
-                for stage in [
-                    "after-temp-create",
-                    "after-partial-write",
-                    "after-complete-write",
-                    "after-file-sync",
-                    "before-rename",
-                    "after-rename",
-                    "before-directory-sync",
-                    "after-directory-sync",
-                ] {
+                for &stage in CRASH_STAGES {
                     let root = Root::new();
                     let mut store = if trusted {
                         let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
@@ -929,16 +951,7 @@ mod tests {
         let exe = std::env::current_exe().unwrap();
         let m = module();
         for publication in ["operation", "transition"] {
-            for stage in [
-                "after-temp-create",
-                "after-partial-write",
-                "after-complete-write",
-                "after-file-sync",
-                "before-rename",
-                "after-rename",
-                "before-directory-sync",
-                "after-directory-sync",
-            ] {
+            for &stage in CRASH_STAGES {
                 let root = Root::new();
                 let store = create(&root.0, &m);
                 let origin = store.current_history().unwrap();
@@ -1020,16 +1033,7 @@ mod tests {
         let exe = std::env::current_exe().unwrap();
         let m = module();
         for mode in ["creation", "transition"] {
-            for stage in [
-                "after-temp-create",
-                "after-partial-write",
-                "after-complete-write",
-                "after-file-sync",
-                "before-rename",
-                "after-rename",
-                "before-directory-sync",
-                "after-directory-sync",
-            ] {
+            for &stage in CRASH_STAGES {
                 let root = Root::new();
                 let original = if mode == "transition" {
                     let store = create(&root.0, &m);

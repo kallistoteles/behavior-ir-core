@@ -1170,3 +1170,52 @@ fn live_observation_delivery_never_continues_from_a_parent_advanced_by_another_w
     assert_eq!(store.current().unwrap().position, 1);
     assert!(store.backend().record(2).unwrap().is_none());
 }
+#[test]
+fn establishment_rejects_another_valid_branch_with_the_same_state_and_position() {
+    let m = common::accounts();
+    let mut left = common::accounts_store();
+    let mut right = common::accounts_store();
+    let origin = left.current_history().unwrap();
+    assert_eq!(right.current_history().unwrap(), origin);
+    let requested = request(&m, "a1");
+    for (store, time) in [
+        (&mut left, common::T0),
+        (&mut right, "2026-09-27T12:00:01Z"),
+    ] {
+        let invocation = store.invoke(&m, &requested, time, None, None).unwrap();
+        let bundle = invocation.bundle.unwrap();
+        store.commit(&m, &bundle.evaluated_state, &bundle).unwrap();
+    }
+    let left_head = left.current_history().unwrap();
+    let right_head = right.current_history().unwrap();
+    assert_eq!(left_head.state_ref(), right_head.state_ref());
+    assert_ne!(left_head.record, right_head.record);
+    let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+    let migrations = BTreeMap::new();
+    let error = Session::open(
+        &mut left,
+        &m,
+        establishment(&origin, &right_head, &m, &modules, &migrations),
+    )
+    .err()
+    .unwrap();
+    assert!(matches!(
+        error,
+        behavior_store::documents::StoreError::Contract {
+            code: "SESSION_HISTORY_MISMATCH",
+            ..
+        }
+    ));
+    assert_eq!(left.current_history().unwrap(), left_head);
+    assert!(left.backend().record(2).unwrap().is_none());
+    for (store, head) in [(&mut left, &left_head), (&mut right, &right_head)] {
+        let session = Session::open(
+            store,
+            &m,
+            establishment(&origin, head, &m, &modules, &migrations),
+        )
+        .unwrap();
+        assert_eq!(session.status(), SessionStatus::Ready);
+        assert_eq!(session.history(), head);
+    }
+}
