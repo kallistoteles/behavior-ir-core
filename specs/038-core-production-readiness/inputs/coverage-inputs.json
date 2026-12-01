@@ -54,6 +54,7 @@
     "crates/behavior-store/src/store/initialization.rs",
     "crates/behavior-store/src/store/replay_evidence.rs",
     "crates/behavior-store/src/store/session.rs",
+    "crates/behavior-store/src/store/session/migration.rs",
     "crates/behavior-verify/src/cache.rs",
     "crates/behavior-verify/src/checks.rs",
     "crates/behavior-verify/src/confirm.rs",
@@ -271,18 +272,22 @@
       "id": "migrations",
       "sources": [
         "crates/behavior-core/src/migration/",
+        "crates/behavior-store/src/store/session/migration.rs",
         "crates/behavior-verify/src/migration.rs"
       ],
       "test_candidates": [
         "crates/behavior-core/tests/migration_admission.rs",
         "crates/behavior-core/tests/migration_apply.rs",
-        "crates/behavior-store/tests/prepared_migration_parent.rs"
+        "crates/behavior-store/tests/prepared_migration_parent.rs",
+        "crates/behavior-store/tests/migration_response.rs",
+        "consumer/tests/session.rs"
       ],
       "contracts": [
         "specs/009-schema-evolution/contracts/migration-wire.md",
         "specs/009-schema-evolution/contracts/migration-api.md",
         "specs/038-core-production-readiness/contracts/prepared-migration-parent.md",
-        "specs/038-core-production-readiness/contracts/migration-retry.md"
+        "specs/038-core-production-readiness/contracts/migration-retry.md",
+        "specs/038-core-production-readiness/contracts/migration-response.md"
       ],
       "required_correspondence": [
         "P1",
@@ -387,12 +392,13 @@
     {
       "id": "session-and-publication",
       "sources": [
-        "crates/behavior-store/src/store/",
-        "crates/behavior-store/src/store.rs",
         "crates/behavior-store/src/journal.rs",
-        "crates/behavior-store/src/recovery.rs",
+        "crates/behavior-store/src/lib.rs",
         "crates/behavior-store/src/memory.rs",
-        "crates/behavior-store/src/lib.rs"
+        "crates/behavior-store/src/recovery.rs",
+        "crates/behavior-store/src/store.rs",
+        "crates/behavior-store/src/store/",
+        "crates/behavior-store/src/store/session/migration.rs"
       ],
       "test_candidates": [
         "crates/behavior-store/tests/session_protocol.rs",
@@ -402,7 +408,8 @@
         "consumer/tests/session.rs",
         "crates/behavior-store/tests/session_documents.rs",
         "crates/behavior-store/tests/prepared_migration_parent.rs",
-        "crates/behavior-cli/tests/cli_delivery.rs"
+        "crates/behavior-cli/tests/cli_delivery.rs",
+        "crates/behavior-store/tests/migration_response.rs"
       ],
       "contracts": [
         "specs/038-core-production-readiness/contracts/session.md",
@@ -411,7 +418,8 @@
         "specs/038-core-production-readiness/contracts/session-documents.md",
         "specs/038-core-production-readiness/contracts/prepared-migration-parent.md",
         "specs/038-core-production-readiness/contracts/delivery.md",
-        "specs/038-core-production-readiness/contracts/migration-retry.md"
+        "specs/038-core-production-readiness/contracts/migration-retry.md",
+        "specs/038-core-production-readiness/contracts/migration-response.md"
       ],
       "required_correspondence": [
         "P4",

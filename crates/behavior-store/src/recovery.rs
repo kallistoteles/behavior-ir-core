@@ -123,6 +123,72 @@ pub trait RecoveryBackend: Backend {
     fn load_operation(&self, id: &str) -> Result<Option<RecoveryRecord>, BackendError>;
 }
 
+pub(crate) const MIGRATION_FORMAT: &str = "behavior.migration_operation_recovery.v1";
+
+/// Untrusted original migration support. Its private fields confer no prepared
+/// or accepted authority; checked migration recovery reproduces every outcome.
+/// Existing action/read RecoveryRecord encoding and strictness are unchanged.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct MigrationRecoveryRecord {
+    pub(crate) format: String,
+    pub(crate) operation_id: String,
+    pub(crate) parent: HistoryRef,
+    pub(crate) source_program: String,
+    pub(crate) target_program: String,
+    pub(crate) migration: String,
+    pub(crate) commit_time: String,
+    pub(crate) observation: String,
+    pub(crate) candidate: Option<serde_json::Value>,
+    pub(crate) evidence: Option<serde_json::Value>,
+    pub(crate) context: Option<serde_json::Value>,
+    pub(crate) binding: String,
+}
+
+impl MigrationRecoveryRecord {
+    fn binding_digest(&self) -> crate::documents::R<String> {
+        let mut content = serde_json::to_value(self)
+            .map_err(|e| crate::documents::StoreError::BundleInvalid(e.to_string()))?;
+        content
+            .as_object_mut()
+            .ok_or_else(|| {
+                crate::documents::StoreError::BundleInvalid(
+                    "migration support is not an object".into(),
+                )
+            })?
+            .remove("binding");
+        crate::documents::hash_of(MIGRATION_FORMAT, &content)
+    }
+    pub(crate) fn seal(&mut self) -> crate::documents::R<()> {
+        self.binding = self.binding_digest()?;
+        Ok(())
+    }
+    pub(crate) fn verify_binding(&self) -> crate::documents::R<()> {
+        if self.binding_digest()? != self.binding {
+            return Err(crate::documents::StoreError::BundleInvalid(
+                "retained migration support binding differs".into(),
+            ));
+        }
+        Ok(())
+    }
+}
+
+/// Optional migration support capability. IDs share the same immutable namespace
+/// as RecoveryBackend when both capabilities exist. Another operation kind is
+/// a conflict. Equal retry and successful read complete the declared persistence
+/// barrier; no record establishes semantic validity or storage acceptance.
+pub trait MigrationRecoveryBackend: Backend {
+    fn save_migration_operation(
+        &self,
+        id: &str,
+        record: &MigrationRecoveryRecord,
+    ) -> Result<(), BackendError>;
+    fn load_migration_operation(
+        &self,
+        id: &str,
+    ) -> Result<Option<MigrationRecoveryRecord>, BackendError>;
+}
+
 pub(crate) fn validate_id(id: &str) -> Result<(), BackendError> {
     if id.is_empty()
         || id.len() > 128

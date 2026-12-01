@@ -1,0 +1,21 @@
+{
+  "format": "core038.resource-amendment.v5",
+  "base_profile": {
+    "path": "inputs/profile-production-gates40.json",
+    "sha256": "b27590ee733ffc32242776a6c94941c59ecf30d0a2f3107ce3de99d842f23a7c"
+  },
+  "next_profile": {
+    "path": "inputs/profile-production-evidence128.json",
+    "sha256": "2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1"
+  },
+  "allocation": {
+    "path": "inputs/allocation-phase17.json",
+    "sha256": "46b3d937b71c651a4e78ce456bd00deb430568e7289d02ae7054cf92b045fdfb"
+  },
+  "only_resource_change": {
+    "field": "limits.evidence_bytes",
+    "before": 100663296,
+    "after": 134217728
+  },
+  "reason": "Retain complete native source versions, failures and performed recovery evidence for the unchanged full production goal. Earlier receipts are not reclassified. Actual data free about4.2GB leaves room for the additional32MiB above the unchanged3.75GiB floor; all compute/cache/temp/physical publication and product semantics remain unchanged."
+}

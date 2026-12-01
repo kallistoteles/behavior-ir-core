@@ -1,0 +1,126 @@
+
+running 23 tests
+test absent_is_distinct_from_partial_or_untrusted_storage ... ok
+test accepted_action_survives_schema_migration_and_restart_with_its_original_observations ... ok
+test accepted_delivery_uses_its_archived_program_instead_of_a_new_current_program ... ok
+test accepted_response_survives_a_later_writer_but_cannot_continue_from_old_parent ... ok
+test actual_racing_writers_publish_one_complete_event ... ok
+test admitted_deep_builder_program_recovery_uses_exact_known_source ... ok
+test altered_or_foreign_recovery_material_never_installs_an_accepted_result ... ok
+test an_operation_key_cannot_be_rebound_to_another_parent ... ok
+test authenticated_context_survives_actual_journal_serialization_and_restart ... ok
+test independent_handles_serialize_compare_and_set ... ok
+test legacy_v1_support_keeps_semantic_recovery_without_claiming_original_diagnostics ... ok
+test malformed_commit_products_never_publish_any_component ... ok
+test noncommitting_observation_envelopes_recover_without_claiming_acceptance ... ok
+test noncommitting_original_survives_real_schema_migration_and_restart ... ok
+test noncommitting_recovery_rejects_mixed_authority_and_altered_envelopes ... ok
+test original_undelivered_response_is_recovered_after_restart_without_recommit ... ok
+test orphaned_or_truncated_events_are_integrity_errors ... ok
+test raw_intent_session_preserves_original_response_across_restart ... ok
+test recovery_keeps_original_diagnostics_when_current_source_locations_change ... ok
+test reopen_and_equivalent_create_preserve_original_lineage_and_exact_retry ... ok
+test retained_operation_without_genesis_is_corruption_not_an_absent_target ... ok
+test shared_reference_host_conformance ... ok
+test symlink_and_unsafe_root_are_refused ... ok
+
+test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.62s
+
+
+running 13 tests
+test a_recomputed_checksum_cannot_replace_core_or_actual_event_checks ... ok
+test accepted_migration_retains_recovers_and_delivers_the_exact_original_core_response ... ok
+test altered_original_migration_support_cannot_relabel_time_or_source_metadata ... ok
+test authenticated_rewritten_migration_recovers_original_evidence_context_and_response ... ok
+test commit_acknowledgement_recovery_and_failed_delivery_never_recommit ... ok
+test continuation_requires_the_exact_target_including_source_metadata ... ok
+test old_and_migration_support_share_one_immutable_id_namespace ... ok
+test old_migration_responses_after_later_writers_never_promote_the_old_parent ... ok
+test published_support_can_recover_an_unaccepted_original_after_reopen ... ok
+test refused_delivery_errors_preserve_original_without_creating_acceptance ... ok
+test refused_migration_recovers_its_complete_response_without_an_event_or_receipt ... ok
+test support_acknowledgement_errors_freeze_original_id_and_precede_any_commit ... ok
+test unaccepted_original_cannot_rebase_over_an_independent_writer ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.76s
+
+
+running 4 tests
+test prepared_migration_never_rebases_onto_a_cooperating_writer ... migration parent schedules: trusted=false, interrupted=4, ordinary=12
+migration parent schedules: trusted=true, interrupted=4, ordinary=12
+ok
+test prepared_migration_recognizes_exact_acceptance_after_lost_ack_and_later_writer ... migration retry: trusted=true, preceding_migration=false, changed-time case=false
+migration retry: trusted=true, preceding_migration=true, changed-time case=false
+migration retry: trusted=false, preceding_migration=false, changed-time case=false
+migration retry: trusted=false, preceding_migration=true, changed-time case=false
+ok
+test prepared_migration_retry_rejects_a_different_original_timestamp ... migration retry: trusted=true, preceding_migration=false, changed-time case=true
+migration retry: trusted=true, preceding_migration=true, changed-time case=true
+migration retry: trusted=false, preceding_migration=false, changed-time case=true
+migration retry: trusted=false, preceding_migration=true, changed-time case=true
+ok
+test prepared_migration_retry_rejects_a_valid_but_wrong_physical_result ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+
+
+running 4 tests
+test documents_cannot_bypass_a_moved_session_parent_or_commit_historical_results ... ok
+test raw_document_sessions_recover_exact_committed_and_noncommitting_originals ... ok
+test raw_documents_preserve_complete_core_results_and_candidate_authority ... ok
+test transport_errors_quarantine_without_a_response_or_publication ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.47s
+
+
+running 21 tests
+test allowed_actions_and_noncommitting_support_keep_separate_authority_in_one_namespace ... ok
+test borrowed_establishment_rejects_wrong_full_head_without_losing_store ... ok
+test changed_parent_before_first_commit_never_publishes_the_prepared_candidate ... ok
+test delivery_failures_preserve_commit_and_resend_without_recommit ... ok
+test empty_prefix_checks_origin_program_and_current_program_validity ... ok
+test later_writer_does_not_hide_original_acceptance_or_allow_stale_continuation ... ok
+test legacy_authorized_migration_needs_external_support_without_changing_its_identity ... ok
+test live_observation_delivery_never_continues_from_a_parent_advanced_by_another_writer ... ok
+test noncommitting_support_uncertainty_freezes_original_without_acceptance ... ok
+test nonempty_establishment_requires_actual_historical_module ... ok
+test partial_output_can_be_retried_on_a_fresh_sink_without_another_commit ... ok
+test prepare_is_read_only_and_exact_commit_then_delivery_enables_next_step ... ok
+test prewrite_error_and_lost_ack_retry_exact_original_once ... ok
+test refusal_matches_original_and_keeps_established_parent ... ok
+test required_trusted_authority_is_not_bypassed_by_session ... ok
+test signed_candidate_rejects_other_payload_and_preserves_duplicate_occurrences ... ok
+test signed_support_recovers_the_original_context_and_duplicate_commands ... ok
+test trusted_original_is_frozen_across_prewrite_and_lost_ack_recovery ... ok
+test uncertain_support_publication_blocks_all_commits_until_the_same_record_is_durable ... ok
+test unsigned_legacy_migration_under_none_policy_needs_no_invented_evidence ... ok
+test wrong_event_key_or_corrupt_legacy_support_cannot_establish_authority ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+
+
+running 21 tests
+test authenticated_commit_requires_independent_context_and_archives_the_compared_value ... ok
+test authenticated_recovery_uses_original_archived_context_after_later_commits ... ok
+test both_replays_check_authenticated_history_and_archived_policy_context ... ok
+test bound_bundle_time_is_checked_without_changing_candidate_identity ... ok
+test cross_store_candidate_and_authorization_cannot_be_reused ... ok
+test current_010_policy_is_explicit_and_does_not_rewrite_frozen_09_policy ... ok
+test exact_behavior_and_store_rederived_delta_cannot_be_substituted_after_authorization ... ok
+test historical_required_store_recovery_remains_read_only_and_structural ... ok
+test independent_context_substitution_is_refused_even_with_valid_signed_context ... ok
+test legacy_adoption_exports_exact_live_state_into_a_distinct_v2_lineage ... ok
+test legacy_required_store_refuses_a_new_self_hashed_allow_before_mutation ... ok
+test migration_uses_the_same_trusted_relation_and_independent_context ... ok
+test missing_required_verification_cannot_be_replaced_with_a_valid_authorizer_signature ... ok
+test new_governance_and_store_schemas_match_closed_fixture_and_runtime_shapes ... ok
+test none_policy_still_rejects_supplied_invalid_evidence_before_any_write ... ok
+test schema_current_action08_and_archived07_nested_records ... ok
+test schema_current_verifier010_and_authentic_archive08_09_provenance ... ok
+test schema_nested_current_profile_closure_controls ... ok
+test v2_genesis_rejects_noncanonical_seed_identity_and_declaration_representations ... ok
+test v2_migration_rejects_legacy_raw_verification_instead_of_claiming_authenticated_proof ... ok
+test v2_migration_replay_binds_candidate_to_actual_source_reads_and_transformation ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 28.43s
+

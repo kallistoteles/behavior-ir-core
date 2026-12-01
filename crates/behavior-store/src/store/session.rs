@@ -11,6 +11,9 @@ use behavior_verify::governance::trusted::{
 use std::collections::BTreeMap;
 use std::io::{self, Write};
 
+mod migration;
+pub use migration::MigrationSession;
+
 pub struct Establishment<'a> {
     pub expected_origin: &'a HistoryRef,
     pub expected_head: &'a HistoryRef,
@@ -141,6 +144,16 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
     }
     pub fn confirmed(&self) -> Option<&Confirmed> {
         self.confirmed.as_ref()
+    }
+    /// Consumes a ready checked Session into one original migration operation.
+    /// An error releases the Store borrow and requires fresh establishment.
+    pub fn prepare_migration(
+        self,
+        target: &Module,
+        migration: &behavior_core::migration::Migration,
+        commit_time: &str,
+    ) -> R<MigrationSession<'s, 'p, B>> {
+        MigrationSession::prepare(self, target, migration, commit_time)
     }
     fn require_current(&mut self) -> R<()> {
         match self.store.current_history() {
@@ -396,7 +409,23 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             .observation
             .as_ref()
             .ok_or_else(|| fail(io::Error::other("missing original observation")))?;
-        out.write_all(observation.to_json_string().as_bytes())
+        self.deliver_observation_bytes(out, observation.to_json_string().as_bytes())
+    }
+    fn deliver_observation_bytes<W: Write>(
+        &mut self,
+        out: &mut W,
+        bytes: &[u8],
+    ) -> Result<(), DeliveryError> {
+        let fail = |source| DeliveryError {
+            confirmed: None,
+            source,
+        };
+        if self.status != SessionStatus::ObservationUndelivered || self.confirmed.is_some() {
+            return Err(fail(io::Error::other(
+                "no retained noncommitting observation",
+            )));
+        }
+        out.write_all(bytes)
             .and_then(|()| out.flush())
             .map_err(fail)?;
         self.status = SessionStatus::Quarantined;
@@ -433,7 +462,28 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             )
         })?;
         let bytes = observation.to_json_string();
-        out.write_all(bytes.as_bytes())
+        self.deliver_committed_bytes(out, bytes.as_bytes())
+    }
+    fn deliver_committed_bytes<W: Write>(
+        &mut self,
+        out: &mut W,
+        bytes: &[u8],
+    ) -> Result<Confirmed, DeliveryError> {
+        let fail = |confirmed: Option<Confirmed>, source| DeliveryError {
+            confirmed: confirmed.map(Box::new),
+            source,
+        };
+        if self.status != SessionStatus::CommittedUndelivered {
+            return Err(fail(
+                self.confirmed.clone(),
+                io::Error::other("no committed undelivered result"),
+            ));
+        }
+        let confirmed = self
+            .confirmed
+            .clone()
+            .ok_or_else(|| fail(None, io::Error::other("missing acceptance")))?;
+        out.write_all(bytes)
             .and_then(|()| out.flush())
             .map_err(|source| fail(Some(confirmed.clone()), source))?;
         self.status = SessionStatus::Quarantined;

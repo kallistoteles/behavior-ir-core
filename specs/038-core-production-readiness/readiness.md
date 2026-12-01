@@ -118,3 +118,10 @@ The genuine legacy prepared-migration race is fixed and fully native-validated. 
 ## Checkpoint034 — exact original migration acceptance
 
 Legacy lost-ack recognition and v2 changed-original-time defects are repaired. Both formats compare complete expected events built through the unchanged original product body; actual target-valid but wrong physical results reject. Seventy-eight scoped tests, signed rewritten-entity/archived-evidence retries and canonical029 pass, with14 full source versions retained. This completes the native retry prerequisite, not migration response recovery or any whole-Core formal/performance/release requirement. No broader task checkbox changes. See [checkpoint034](checkpoint-034.md).
+
+
+## Checkpoint035 — original migration response adapter
+
+Original accepted/refused migration responses now retain/recover/deliver through an opaque wrapper around existing Session/Store authority. Final14 integration tests,32 actual publication exits, four public consumer tests and canonical030 pass. The full gate reports1979 Rust pass occurrences,42 Python checks and1627 rechecked native inputs after complete process closure. Exact source payloads cover28 input tables. Failed API/semantic-integrity/fixture/syntax/argument/resource-selector outcomes remain distinct. See [checkpoint035](checkpoint-035.md), [native quality012](evidence/current-native-quality-012.json) and [the result index](evidence/migration-response-001.json).
+
+The migration support format is separate and explicit; the base Backend, previous RecoveryRecord formats and transition/history/command identities are unchanged. Immutable host storage and stated filesystem/device premises remain essential. Whole native/P1–P8/Safety, complete performance/lifecycle and independent release remain required. Production is open with10/37 task checkboxes complete; prior timings remain scoped to their original sources.

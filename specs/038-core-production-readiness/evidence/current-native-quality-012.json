@@ -1,0 +1,78 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-030",
+  "source_git_parent": "c3332c65630bb5de9612d7dc890aae09296ad951",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "6fcabdb00d5bf9c81e5db5d41e4d13d0ff69b1abca1a11ccfcae37f78c5a57ce",
+  "subject_sha256": "dc499490d904d052dad8748ddfdc0419c709c6c31db73f6f8d9bde9bf32f5d15",
+  "source_after_sha256": "ef93eabd83eb806202031951102af374a1fdd11d8ddc501ea5f5fab93aa234c6",
+  "files_manifest": {
+    "bytes": 252878,
+    "path": "source-inputs-3f91839af66fc87d073c6c96cc2cae87becb898fbcbd80f925503f3a4a7420c9.json",
+    "root_id": "work",
+    "sha256": "3f91839af66fc87d073c6c96cc2cae87becb898fbcbd80f925503f3a4a7420c9"
+  },
+  "native_input_files_rechecked": 1627,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1979,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 255,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 22.652
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 10.495
+    }
+  ],
+  "wall_ns": 1606185506683,
+  "profile_sha256": "2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11117360,
+      "sha256": "61d71357da6b2a12ad2bdeb525501e6101558f7ab75fbb0a9e13d61261add6b6"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10899936,
+      "sha256": "0dd4b9163bb6934d262aa70ad4094df3adda6d9eee0b02b7b0129f2b23275036"
+    }
+  ],
+  "native_input_changes_since_canonical029": [
+    "api/engine-surface.txt",
+    "consumer/tests/session.rs",
+    "crates/behavior-engine/src/lib.rs",
+    "crates/behavior-store/src/journal.rs",
+    "crates/behavior-store/src/recovery.rs",
+    "crates/behavior-store/src/store/session.rs",
+    "crates/behavior-store/src/store/session/migration.rs",
+    "crates/behavior-store/tests/migration_response.rs",
+    "docs/production.md"
+  ],
+  "scope": "Complete unchanged thirteen-stage native suite for original migration response integration. Includes actual process-exit matrix, immutable shared operation-ID namespace, original Core bytes, refusal/no-event behavior, signed rewritten migration, corrupt/rebound support, stale writers, exact deep builder recovery and public consumer. QA opt1, assertions/overflow checks. Complete native inputs rechecked after full process closure without killed leftovers. Complete native/P1-P8/Safety, full performance/lifecycle and independent release remain open.",
+  "whole_product_complete": false
+}

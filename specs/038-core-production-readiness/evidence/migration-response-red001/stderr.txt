@@ -1,0 +1,30 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+error[E0432]: unresolved import `behavior_store::store::session::MigrationSession`
+  --> crates/behavior-store/tests/migration_response.rs:10:53
+   |
+10 | use behavior_store::store::session::{Establishment, MigrationSession, Session, SessionStatus};
+   |                                                     ^^^^^^^^^^^^^^^^ no `MigrationSession` in `store::session`
+
+error[E0599]: no method named `prepare_migration` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/migration_response.rs:122:14
+    |
+121 |           let mut operation = session
+    |  _____________________________-
+122 | |             .prepare_migration(&target, &migration, common::T0)
+    | |             -^^^^^^^^^^^^^^^^^ method not found in `Session<'_, '_, JournalBackend>`
+    | |_____________|
+    |
+
+error[E0599]: no method named `prepare_migration` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/migration_response.rs:185:14
+    |
+184 |           let mut operation = session
+    |  _____________________________-
+185 | |             .prepare_migration(&target, &migration, common::T0)
+    | |             -^^^^^^^^^^^^^^^^^ method not found in `Session<'_, '_, JournalBackend>`
+    | |_____________|
+    |
+
+Some errors have detailed explanations: E0432, E0599.
+For more information about an error, try `rustc --explain E0432`.
+error: could not compile `behavior-store` (test "migration_response") due to 3 previous errors

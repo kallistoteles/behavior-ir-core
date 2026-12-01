@@ -118,6 +118,8 @@ pub mod store {
         pub use behavior_store::journal::JournalBackend;
     }
     pub mod recovery {
+        pub use behavior_store::recovery::MigrationRecoveryBackend;
+        pub use behavior_store::recovery::MigrationRecoveryRecord;
         pub use behavior_store::recovery::RecoveryBackend;
         pub use behavior_store::recovery::RecoveryRecord;
     }
@@ -125,6 +127,7 @@ pub mod store {
         pub use behavior_store::store::session::Confirmed;
         pub use behavior_store::store::session::DeliveryError;
         pub use behavior_store::store::session::Establishment;
+        pub use behavior_store::store::session::MigrationSession;
         pub use behavior_store::store::session::Session;
         pub use behavior_store::store::session::SessionStatus;
     }

@@ -1,0 +1,24 @@
+
+running 14 tests
+test a_recomputed_checksum_cannot_replace_core_or_actual_event_checks ... ok
+test accepted_migration_retains_recovers_and_delivers_the_exact_original_core_response ... ok
+test altered_original_migration_support_cannot_relabel_time_or_source_metadata ... ok
+test authenticated_rewritten_migration_recovers_original_evidence_context_and_response ... ok
+test commit_acknowledgement_recovery_and_failed_delivery_never_recommit ... ok
+test continuation_requires_the_exact_target_including_source_metadata ... ok
+test exact_deep_builder_programs_and_migration_recover_without_wire_readmission ... FAILED
+test old_and_migration_support_share_one_immutable_id_namespace ... ok
+test old_migration_responses_after_later_writers_never_promote_the_old_parent ... ok
+test published_support_can_recover_an_unaccepted_original_after_reopen ... ok
+test refused_delivery_errors_preserve_original_without_creating_acceptance ... ok
+test refused_migration_recovers_its_complete_response_without_an_event_or_receipt ... ok
+test support_acknowledgement_errors_freeze_original_id_and_precede_any_commit ... ok
+test unaccepted_original_cannot_rebase_over_an_independent_writer ... ok
+
+failures:
+
+failures:
+    exact_deep_builder_programs_and_migration_recover_without_wire_readmission
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.60s
+

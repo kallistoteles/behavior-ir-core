@@ -276,3 +276,146 @@ fn public_durable_session_recovers_committed_and_noncommitting_responses() {
     assert_eq!(store.current_history().unwrap(), head);
     assert!(store.backend().record(2).unwrap().is_none());
 }
+
+#[cfg(target_os = "linux")]
+#[test]
+fn public_migration_response_recovers_both_accepted_and_refused_originals() {
+    use behavior_engine::store::journal::JournalBackend;
+    use behavior_engine::store::session::MigrationSession;
+    use std::os::unix::fs::DirBuilderExt;
+    struct Root(std::path::PathBuf);
+    impl Drop for Root {
+        fn drop(&mut self) {
+            std::fs::remove_dir_all(&self.0).unwrap();
+        }
+    }
+    let source = behavior_engine::admit(include_str!(
+        "../../tests/fixtures/wire/valid/accounts.json"
+    ))
+    .unwrap();
+    let mut wire: serde_json::Value =
+        serde_json::from_str(&behavior_engine::serialize::to_wire_json(&source)).unwrap();
+    let loc = json!({"file":"public-migration.beh","line":1});
+    wire["entities"]
+        .as_array_mut()
+        .unwrap()
+        .push(json!({"name":"NewEmptyType","fields":[],"loc":loc}));
+    let target = behavior_engine::admit(&wire.to_string()).unwrap();
+    for refused in [false, true] {
+        let path = std::env::temp_dir().join(format!(
+            "core038-public-migration-{}-{refused}",
+            std::process::id()
+        ));
+        std::fs::DirBuilder::new()
+            .mode(0o700)
+            .create(&path)
+            .unwrap();
+        let root = Root(path);
+        let migration = behavior_engine::migration::admit_migration(&source,&target,&json!({
+            "migration_ir":"0.1", "name":"public_response",
+            "source":behavior_engine::schema(&source).hash,"target":behavior_engine::schema(&target).hash,
+            "constants":[],"transforms":[],"retire":[],
+            "requirements":if refused {json!([{"name":"refused","body":{"op":"lit","type":{"t":"bool"},"value":false,"loc":loc},"loc":loc}])} else {json!([])}
+        }).to_string()).unwrap();
+        let seed = vec![
+            SeedEntity {
+                entity: "Customer".into(),
+                value: json!({"id":"c1","name":"Ada"}),
+            },
+            SeedEntity {
+                entity: "Account".into(),
+                value: json!({"id":"a1","owner":"c1","balance":"10.00"}),
+            },
+        ];
+        let entities = seed
+            .iter()
+            .map(|e| behavior_engine::migration::SourceEntity {
+                entity: e.entity.clone(),
+                value: e.value.clone(),
+            })
+            .collect::<Vec<_>>();
+        let outcome =
+            behavior_engine::migration::apply_migration(&migration, &source, &target, &entities);
+        assert_eq!(outcome.is_err(), refused);
+        let expected = format!(
+            "{}\n",
+            behavior_engine::canonical::to_canonical_string(
+                &behavior_engine::migration::outcome_json(&outcome)
+            )
+            .unwrap()
+        );
+        let genesis =
+            behavior_engine::store::store::genesis_for(&source, EvidencePolicy::none(), seed);
+        let mut store =
+            Store::create(JournalBackend::open(&root.0).unwrap(), &source, genesis).unwrap();
+        let origin = store.current_history().unwrap();
+        let modules = BTreeMap::from([
+            (source.behavior_version(), source.clone()),
+            (target.behavior_version(), target.clone()),
+        ]);
+        let migrations = BTreeMap::from([(
+            migration.hash(),
+            (migration.clone(), source.clone(), target.clone()),
+        )]);
+        let session = Session::open(
+            &mut store,
+            &source,
+            Establishment {
+                expected_origin: &origin,
+                expected_head: &origin,
+                origin_program: &source,
+                historical_modules: &modules,
+                migrations: &migrations,
+                legacy_migration_evidence: None,
+            },
+        )
+        .unwrap();
+        let mut operation = session
+            .prepare_migration(&target, &migration, "2026-10-02T10:00:00Z")
+            .unwrap();
+        if refused {
+            operation
+                .retain_observation("public-original-migration")
+                .unwrap();
+        } else {
+            operation
+                .commit_with_recovery("public-original-migration")
+                .unwrap();
+        }
+        drop(operation);
+        let head = store.current_history().unwrap();
+        drop(store);
+        let current = if refused { &source } else { &target };
+        let mut store = Store::open(JournalBackend::open(&root.0).unwrap()).unwrap();
+        let mut operation = MigrationSession::recover(
+            &mut store,
+            current,
+            Establishment {
+                expected_origin: &origin,
+                expected_head: &head,
+                origin_program: &source,
+                historical_modules: &modules,
+                migrations: &migrations,
+                legacy_migration_evidence: None,
+            },
+            "public-original-migration",
+        )
+        .unwrap();
+        assert_eq!(operation.confirmed().is_some(), !refused);
+        let mut bytes = Vec::new();
+        if refused {
+            operation.deliver_observation(&mut bytes).unwrap();
+        } else {
+            operation.deliver(&mut bytes).unwrap();
+        }
+        assert_eq!(bytes, expected.as_bytes());
+        let next = operation.into_session(current).unwrap();
+        assert_eq!(next.history(), &head);
+        drop(next);
+        assert_eq!(
+            store.current_history().unwrap().position,
+            u64::from(!refused)
+        );
+        assert!(store.backend().record(head.position + 1).unwrap().is_none());
+    }
+}
