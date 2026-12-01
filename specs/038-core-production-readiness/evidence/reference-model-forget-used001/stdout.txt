@@ -1,0 +1,22 @@
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/forget-used/project/Core038/References.lean:151:0: error: Not a definitional equality: the left-hand side
+  (removeEntity state key).used
+is not definitionally equal to the right-hand side
+  state.used
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/forget-used/project/Core038/References.lean:152:50: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  (removeEntity state key).used = state.used
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/forget-used/project/Core038/References.lean:154:0: error: Not a definitional equality: the left-hand side
+  wasUsed (removeEntity state removed) queried
+is not definitionally equal to the right-hand side
+  wasUsed state queried
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/forget-used/project/Core038/References.lean:155:76: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  wasUsed (removeEntity state removed) queried = wasUsed state queried
+
+

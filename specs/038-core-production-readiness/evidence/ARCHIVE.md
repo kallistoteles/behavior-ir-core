@@ -105,3 +105,5 @@ Sharing116 preserves identical monitor bytes, paths, modes and ownership for qua
 Cleanup117 reclaims only the closed raw endpoint037base and endpoint037memo n256/h8 output copies after all844 files and modes match constructed-history-pilot-001/inputs.tar.xz and its published manifest. All bytes, unique timings and results remain in that unchanged standard archive; source/binary/project summaries remain. cleanup117-manifest.json gives original directory/file modes, archive-member mapping and exact restore instructions. Restore the original root before historical raw-only consumers. No current source, active benchmark, protected parameters or unique failed MIR is touched.
 
 Sharing118 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup118-manifest.json; no decoding or semantic status change is involved.
+
+Sharing119 preserves three closed identical reference-checker executables as one inode. Qualification precedes replacement in cleanup119-plan.json; cleanup119-manifest.json records the result. Proof exports, logs, source and the partial quota-failed executable remain intact.

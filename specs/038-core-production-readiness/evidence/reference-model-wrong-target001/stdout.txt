@@ -1,0 +1,17 @@
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/wrong-target/project/Core038/ReferenceChecks.lean:23:51: error: Tactic `decide` proved that the proposition
+  allEdges schema state = Except.ok [edge]
+is false
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/wrong-target/project/Core038/ReferenceChecks.lean:24:58: error: Tactic `decide` proved that the proposition
+  incoming schema state parent = Except.ok [edge]
+is false
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/wrong-target/project/Core038/ReferenceChecks.lean:26:58: error: Tactic `decide` proved that the proposition
+  referenced schema state parent = Except.ok true
+is false
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/wrong-target/project/Core038/ReferenceChecks.lean:31:76: error: Tactic `decide` proved that the proposition
+  decodeReference child optionalOwner (some (Values.Value.identifier "Parent" "p0").present) = Except.ok (some parent)
+is false
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/wrong-target/project/Core038/ReferenceChecks.lean:47:80: error: Tactic `decide` proved that the proposition
+  referenced schema (removeEntity state parent) parent = Except.ok true
+is false
+
+

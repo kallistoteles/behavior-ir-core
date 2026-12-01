@@ -1,0 +1,14 @@
+/var/tmp/behavior-ir-core036-v2/w039/reference-model-checks/omit-incoming/project/Core038/References.lean:142:2: error: Tactic `rfl` failed: The left-hand side
+  Except.map (fun edges => List.filter (fun edge => decide (edge.target = target) && false) edges) (Except.ok edges)
+is not definitionally equal to the right-hand side
+  Except.ok (List.filter (fun edge => decide (edge.target = target)) edges)
+
+schema : Schema
+state : State
+target : Identity
+edges : List Edge
+complete : allEdges schema state = Except.ok edges
+⊢ Except.map (fun edges => List.filter (fun edge => decide (edge.target = target) && false) edges) (Except.ok edges) =
+    Except.ok (List.filter (fun edge => decide (edge.target = target)) edges)
+
+

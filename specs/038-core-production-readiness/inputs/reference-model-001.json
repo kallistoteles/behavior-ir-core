@@ -1,0 +1,12 @@
+{
+  "format": "core038.reference-model-plan.v1",
+  "source_parent": "033ebb31d8f1af823e25ad50f227ebed33075906",
+  "task": "T007",
+  "scope": "Independent complete-state reference interpretation needed by the generic expression/query model: entity existence, schema-declared direct/optional reference fields, incoming edges including negative membership, first malformed-reference error, and retained identity-use history after removal. Reuse existing typed value/numeric data; no native equivalence, complete admission, full T007 or P1-P8 completion follows from this layer.",
+  "model_modules": ["Core038.Numeric", "Core038.ValueDomain", "Core038.References", "Core038.ReferenceChecks"],
+  "tests_first": "The reference checks are written before References.lean. Observe missing-module/API failure, then baseline examples and universal laws; separate semantic mutations must reject changed edge target, omitted incoming membership and forgotten history-use data.",
+  "resources": "Existing phase21/profile-production-evidence160, one CPU, unchanged memory/address/cache/temp/free-space and child limits. SDK is the read-only pinned semantic-model toolchain; all compilation occurs in a fresh owned w039 project.",
+  "model_boundary": "State carries complete rows and retained used identities. Schema lists all reference declarations for each known entity. Ordinary field typing, row/schema uniqueness and acquisition correspondence are separate requirements. Errors here have explicit structured reference causes; mapping to complete original Core error construction remains open. Dangling references are observable and do not imply a globally valid state.",
+  "native_owner_candidates": ["crates/behavior-core/src/facts.rs", "crates/behavior-core/src/eval.rs", "crates/behavior-store/src/store.rs"],
+  "whole_product_complete": false
+}

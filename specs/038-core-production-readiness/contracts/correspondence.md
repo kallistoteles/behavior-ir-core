@@ -48,3 +48,9 @@ Common nominal helper progress: checkpoint023 adds three checked raw/model/compo
 ## Conditional primitive composition checkpoint027
 
 NI00–NI05 in inputs/native-intrinsic-roots.json check a consistency witness and pure byte/native-order nominal/ordered-enum composition under explicit compiler-primitive functional premises. Native field/span/provenance/borrow/actual-loop relations remain outstanding. These roots do not close P1/P2 or whole native Core. See [checkpoint027](../checkpoint-027.md).
+
+## Independent reference foundation checkpoint041
+
+RS01–RS15 in [reference-model-roots.json](../inputs/reference-model-roots.json) are independently specified theorem types over `Core038.References`, not native P2 roots. They cover missing/unknown/first errors, exact positive and negative incoming membership, empty states, first-field lookup, removal absence and preservation of used identities. Ordinary and benign changed model sources pass fresh checks; semantic and expected-type/axiom controls discriminate the named failures. [Checkpoint041](../checkpoint-041.md) records the exact boundary.
+
+Native Facts/Store acquisition, schema/state validity and uniqueness, sorting/deduplication of raw model edges, complete original error construction and the language execution relation remain open. No native helper equivalence is inferred from malformed-input model errors. Neither T007 nor P1–P8 is closed by these fifteen roots.
