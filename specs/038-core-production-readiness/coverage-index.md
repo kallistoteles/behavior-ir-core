@@ -12,7 +12,7 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 | enums | 100 |
 | variants | 433 |
 | fields | 1712 |
-| callables | 1793 |
+| callables | 1795 |
 | uppercase_literal_sites | 740 |
 | schema_sites | 4454 |
 | families | 15 |
@@ -115,8 +115,8 @@ Every variant includes its tuple/named fields in the machine catalog. The39 prev
 | `Entry` | [journal.rs:21](../../crates/behavior-store/src/journal.rs#L21) | `Creation`, `Transition` |
 | `CasOutcome` | [lib.rs:33](../../crates/behavior-store/src/lib.rs#L33) | `Applied`, `HeadMoved` |
 | `ExecutionMode` | [store.rs:43](../../crates/behavior-store/src/store.rs#L43) | `Fresh`, `ArchivedRead`, `Replay` |
-| `DecisionPurpose` | [store.rs:653](../../crates/behavior-store/src/store.rs#L653) | `Current`, `Historical` |
-| `EvidencePurpose` | [store.rs:3682](../../crates/behavior-store/src/store.rs#L3682) | `Current`, `Archived` |
+| `DecisionPurpose` | [store.rs:703](../../crates/behavior-store/src/store.rs#L703) | `Current`, `Historical` |
+| `EvidencePurpose` | [store.rs:3798](../../crates/behavior-store/src/store.rs#L3798) | `Current`, `Archived` |
 | `SessionStatus` | [store/session.rs:24](../../crates/behavior-store/src/store/session.rs#L24) | `Ready`, `Prepared`, `Quarantined`, `CommittedUndelivered`, `ObservationUndelivered` |
 | `Outcome` | [checks.rs:21](../../crates/behavior-verify/src/checks.rs#L21) | `Proven`, `Counterexample`, `Inconclusive` |
 | `Search` | [checks.rs:191](../../crates/behavior-verify/src/checks.rs#L191) | `Unsat`, `Unknown`, `Models` |
@@ -163,3 +163,5 @@ The full catalog uses standard gzip JSON. `inputs/coverage_inventory.py check` r
 Invocation reuse refresh: the current syntax catalog includes the fresh prepared invocation adapter and complete fresh-record hash reuse. The invocation family links their candidate contract and native LD8 work fixture. This inventory does not discharge any native/P1–P8 correspondence obligation.
 
 Prepared migration refresh: the migrations and session/publication families bind the actual exact-parent regression and its contract. The 32 schedules and full uncontended publication products are finite native checks, not P1–P8 proofs.
+
+Migration retry refresh: the two internal product/parent helpers and exact-original retry contract are inventoried. Native lost-ack/time/wrong-result/authenticated controls remain finite evidence; all whole-Core correspondence roots stay open.

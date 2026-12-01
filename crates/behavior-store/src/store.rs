@@ -472,15 +472,19 @@ impl<B: Backend> Store<B> {
                     code: "HISTORY_POSITION_EXHAUSTED",
                     message: "history position cannot advance".into(),
                 })?;
-        let existing = if v2 {
-            self.backend.record(next).map_err(backend_err)?
-        } else {
-            None
-        };
-        let historical = existing
-            .as_ref()
-            .and_then(|event| event.migration.as_ref())
-            .is_some_and(|bundle| bundle.candidate.as_ref() == Some(&prepared.candidate.as_json()));
+        let existing = self.backend.record(next).map_err(backend_err)?;
+        let historical = existing.as_ref().is_some_and(|event| {
+            event.migration.as_ref().is_some_and(|bundle| {
+                if v2 {
+                    bundle.candidate.as_ref() == Some(&prepared.candidate.as_json())
+                } else {
+                    bundle.format.is_none()
+                        && bundle.migration_hash == migration.hash()
+                        && event.committed_on == prepared.history.state_ref()
+                        && event.previous_record == prepared.history.record
+                }
+            })
+        });
         let again = self.prepare_migration_for(
             source,
             target,
@@ -503,7 +507,7 @@ impl<B: Backend> Store<B> {
             .map(|e| crate::documents::CommitEvidence::Trusted(Box::new(e)));
         // Recovery uses the original archived context and event, even after later commits.
         if v2
-            && let Some(event) = existing
+            && let Some(event) = existing.as_ref()
             && let Some(mb) = event.migration.as_ref()
             && mb.candidate.as_ref() == Some(&prepared.candidate.as_json())
         {
@@ -512,6 +516,7 @@ impl<B: Backend> Store<B> {
                 || event.previous_record != prepared.history.record
                 || event.committed_on != prepared.history.state_ref()
                 || event.bundle_hash != mb.hash()?
+                || mb.commit_time != prepared.commit_time
             {
                 return Err(invalid(
                     "migration recovery differs from the original complete event",
@@ -525,12 +530,33 @@ impl<B: Backend> Store<B> {
                 q.as_ref(),
                 &mb.commit_time,
             )?;
+            let parent_head =
+                self.migration_parent_head(&prepared.history, &again.parent_versions)?;
+            let (expected, _) = self.migration_products(
+                migration,
+                source,
+                target,
+                &parent_head,
+                &again.parent_versions,
+                again.outcome,
+                &prepared.commit_time,
+                None,
+                Some((
+                    prepared.candidate.as_json(),
+                    mb.evidence.clone(),
+                    mb.authorization_context.clone(),
+                    auth.clone(),
+                )),
+            )?;
+            if expected != *event {
+                return Err(invalid("migration recovery complete publication differs"));
+            }
             if auth != event.authorization || self.history_at(next)?.record != event.hash()? {
                 return Err(invalid("migration recovered authorization/history differs"));
             }
             return Ok(Committed {
                 record_id: event.hash()?,
-                result_state: event.result_state,
+                result_state: event.result_state.clone(),
                 already: true,
                 evidence_trust: auth.as_ref().map(|_| "authenticated"),
             });
@@ -544,6 +570,30 @@ impl<B: Backend> Store<B> {
             }
             if evidence.is_some() {
                 return Err(invalid("trusted evidence cannot be used in legacy history"));
+            }
+            if historical && let Some(event) = existing.as_ref() {
+                let parent_head =
+                    self.migration_parent_head(&prepared.history, &again.parent_versions)?;
+                let (expected, _) = self.migration_products(
+                    migration,
+                    source,
+                    target,
+                    &parent_head,
+                    &again.parent_versions,
+                    again.outcome,
+                    &prepared.commit_time,
+                    None,
+                    None,
+                )?;
+                if expected != *event || self.history_at(next)?.record != event.hash()? {
+                    return Err(invalid("migration recovery complete publication differs"));
+                }
+                return Ok(Committed {
+                    record_id: event.hash()?,
+                    result_state: event.result_state.clone(),
+                    already: true,
+                    evidence_trust: None,
+                });
             }
             let head = self.head()?;
             if self.history_with_head(head.state_ref.position, &head)? != prepared.history {
@@ -2949,6 +2999,70 @@ impl<B: Backend> Store<B> {
             Option<String>,
         )>,
     ) -> R<Committed> {
+        let authenticated = trusted.is_some();
+        let (record, new_head) = self.migration_products(
+            migration,
+            source,
+            target,
+            head,
+            parent_versions,
+            out,
+            commit_time,
+            legacy_evidence,
+            trusted,
+        )?;
+        let parent = head.state_ref.clone();
+        let result_state = record.result_state.clone();
+        let record_id = new_head.last_record.clone();
+        match self
+            .backend
+            .commit(
+                &head.last_record,
+                &record.new_versions,
+                &[],
+                &record.ref_changes,
+                &record,
+                &new_head,
+            )
+            .map_err(backend_err)?
+        {
+            CasOutcome::Applied => Ok(Committed {
+                record_id,
+                result_state,
+                already: false,
+                evidence_trust: record.authorization.as_ref().map(|_| {
+                    if authenticated {
+                        "authenticated"
+                    } else {
+                        "structural"
+                    }
+                }),
+            }),
+            CasOutcome::HeadMoved => {
+                let now = self.head()?;
+                Err(self.conflict(&now, &parent))
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments, clippy::type_complexity)]
+    fn migration_products(
+        &self,
+        migration: &behavior_core::migration::Migration,
+        source: &Module,
+        target: &Module,
+        head: &Head,
+        parent_versions: &BTreeMap<EntityKey, EntityVersion>,
+        out: behavior_core::migration::Migrated,
+        commit_time: &str,
+        legacy_evidence: Option<&Evidence>,
+        trusted: Option<(
+            Json,
+            Option<crate::documents::CommitEvidence>,
+            Option<Json>,
+            Option<String>,
+        )>,
+    ) -> R<(TransitionRecord, Head)> {
         let parent = head.state_ref.clone();
         let current = self.head_schema(head)?;
         let (_, target_schema) = migration.schemas();
@@ -3088,35 +3202,37 @@ impl<B: Backend> Store<B> {
                 migration_record: record_id.clone(),
             }),
         };
-        match self
-            .backend
-            .commit(
-                &head.last_record,
-                &new_versions,
-                &[],
-                &ref_changes,
-                &record,
-                &new_head,
-            )
-            .map_err(backend_err)?
-        {
-            CasOutcome::Applied => Ok(Committed {
-                record_id,
-                result_state,
-                already: false,
-                evidence_trust: record.authorization.as_ref().map(|_| {
-                    if trusted.is_some() {
-                        "authenticated"
-                    } else {
-                        "structural"
-                    }
-                }),
-            }),
-            CasOutcome::HeadMoved => {
-                let now = self.head()?;
-                Err(self.conflict(&now, &parent))
-            }
+        Ok((record, new_head))
+    }
+
+    /// Reconstructs an immutable original parent for exact publication comparison.
+    /// It grants no current-head authority and is never used for a fresh CAS.
+    fn migration_parent_head(
+        &self,
+        history: &crate::documents::HistoryRef,
+        versions: &BTreeMap<EntityKey, EntityVersion>,
+    ) -> R<Head> {
+        if self.history_at(history.position)? != *history {
+            return Err(invalid(
+                "migration retry parent differs from actual history",
+            ));
         }
+        let schema = self.schema_at_position(history.position)?;
+        let mut acc = Accumulator::empty();
+        for version in versions.values() {
+            acc.insert(&version.content_hash)?;
+        }
+        if acc.state_id()? != history.state {
+            return Err(invalid("migration retry parent content differs"));
+        }
+        let (acc_num, acc_den) = acc.normalize()?.to_hex();
+        Ok(Head {
+            state_ref: history.state_ref(),
+            acc_num,
+            acc_den,
+            last_record: history.record.clone(),
+            schema: (schema.since != 0).then_some(schema),
+        })
     }
 
     /// The governance evidence a migration needs under the store's evidence policy (FR-019b):

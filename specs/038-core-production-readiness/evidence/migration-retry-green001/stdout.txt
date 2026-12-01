@@ -1,0 +1,18 @@
+
+running 3 tests
+test prepared_migration_never_rebases_onto_a_cooperating_writer ... migration parent schedules: trusted=false, interrupted=4, ordinary=12
+migration parent schedules: trusted=true, interrupted=4, ordinary=12
+ok
+test prepared_migration_recognizes_exact_acceptance_after_lost_ack_and_later_writer ... migration retry: trusted=true, preceding_migration=false, changed-time case=false
+migration retry: trusted=true, preceding_migration=true, changed-time case=false
+migration retry: trusted=false, preceding_migration=false, changed-time case=false
+migration retry: trusted=false, preceding_migration=true, changed-time case=false
+ok
+test prepared_migration_retry_rejects_a_different_original_timestamp ... migration retry: trusted=true, preceding_migration=false, changed-time case=true
+migration retry: trusted=true, preceding_migration=true, changed-time case=true
+migration retry: trusted=false, preceding_migration=false, changed-time case=true
+migration retry: trusted=false, preceding_migration=true, changed-time case=true
+ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.84s
+

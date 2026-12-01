@@ -65,3 +65,33 @@ Cleanup095 losslessly archives the closed historical canonical027 and workspace-
 Sharing096 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup096-manifest.json; no decoding or semantic status change is involved.
 
 Cleanup097 losslessly archives the closed superseded green native input inventories listed in cleanup097-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Sharing098 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup098-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup099 losslessly archives the closed closed failed native input inventory listed in cleanup099-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Cleanup100 losslessly archives the closed closed failed native input inventory listed in cleanup100-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Sharing101 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup101-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup102 losslessly archives the closed closed historical receipt and superseded green native input inventory listed in cleanup102-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Cleanup103 losslessly archives the closed superseded green native input inventory listed in cleanup103-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Cleanup105 losslessly archives the closed qualified closed historical native preparation/scoped receipts listed in cleanup105-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Sharing106 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup106-manifest.json; no decoding or semantic status change is involved.
+
+Sharing107 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup107-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup108 losslessly archives the closed closed workspace preparation receipt listed in cleanup108-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Sharing109 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup109-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup110 losslessly archives the closed closed consumer preparation receipt listed in cleanup110-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Cleanup111 losslessly archives the closed qualified closed historical native receipts listed in cleanup111-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Sharing112 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup112-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup113 losslessly retains the superseded canonical027/028 native inventories as standard gzip. Exact original bytes/modes, closure/source qualifications and private backups are in cleanup113-manifest.json. Restore exact raw paths/modes before historical raw-only readers. Current canonical029 input inventory and all protected proof anchors remain raw.

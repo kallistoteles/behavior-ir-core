@@ -624,6 +624,23 @@ fn migration_uses_the_same_trusted_relation_and_independent_context() {
         .unwrap();
     assert_eq!(c.evidence_trust, Some("authenticated"));
     assert_eq!(c.result_state.position, 1);
+    let accepted = s.backend().record(1).unwrap().unwrap();
+    let head = s.backend().head().unwrap();
+    assert!(!accepted.new_versions.is_empty());
+    // Both explicit original evidence and the existing archived-evidence retry
+    // reproduce the complete authenticated migration, including rewritten values.
+    for (evidence, context) in [(Some(&ev), Some(&q)), (None, None)] {
+        let retried = s
+            .commit_prepared_migration(&source, &target, &migration, &prepared, evidence, context)
+            .unwrap();
+        assert!(retried.already);
+        assert_eq!(retried.record_id, c.record_id);
+        assert_eq!(retried.result_state, c.result_state);
+        assert_eq!(retried.evidence_trust, c.evidence_trust);
+        assert_eq!(s.backend().record(1).unwrap(), Some(accepted.clone()));
+        assert_eq!(s.backend().head().unwrap(), head);
+        assert!(s.backend().record(2).unwrap().is_none());
+    }
 }
 
 #[test]

@@ -1,0 +1,184 @@
+{
+  "format": "core038.exact-migration-acceptance.v1",
+  "checks": [
+    {
+      "run": "migration-retry-red001",
+      "receipt_sha256": "757937fae6c0ae0029380bce99837aa43a557455af3625c5521737dbd5dafcee",
+      "exit_code": 101,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 1,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 24768342589
+    },
+    {
+      "run": "migration-retry-red002",
+      "receipt_sha256": "e46db3e030a8215bead05adfd296910c50a9db3907ba6254f2e11093ee02a8a0",
+      "exit_code": null,
+      "stop_reason": "ArtifactGrowthLimit",
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 8137826927
+    },
+    {
+      "run": "migration-retry-red003",
+      "receipt_sha256": "eeb5d3537918645e6222d43e34905c4646a9ef97f9afa9ce36c75de1dfc58e1b",
+      "exit_code": 101,
+      "stop_reason": null,
+      "rust_passed": 1,
+      "rust_failed": 2,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 25515995658
+    },
+    {
+      "run": "migration-retry-green001",
+      "receipt_sha256": "7db97af2cf9ffee0a6dadf7821b30b7bcbc20f4030419349e38f1243f8f22546",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 3,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 46932219155
+    },
+    {
+      "run": "migration-retry-green002",
+      "receipt_sha256": "9da5f403213446206087cadd68026ad4104f51bc7e5dd0450a7a4082f69f7393",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 4,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 23926828629
+    },
+    {
+      "run": "migration-retry-scoped001",
+      "receipt_sha256": "b8d992ff219b1c33a1a648ef14657709c5add7989a3d67b2ad77e0672ad7bc56",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 78,
+      "rust_failed": 0,
+      "rust_ignored": 1,
+      "reported_python_tests": [],
+      "wall_ns": 396047465243
+    },
+    {
+      "run": "migration-retry-clippy001",
+      "receipt_sha256": "ab2b770389f452be1d5318239bc793171613d7c844070df0ff06ffb86fc4a974",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 44314963661
+    },
+    {
+      "run": "migration-retry-inventory001",
+      "receipt_sha256": "05ad1fd27d8f7ed9c2a260026f73af0fba9e07c1309b4d48cac4bf836db403f6",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 11892248106
+    },
+    {
+      "run": "migration-retry-inventory-controls001",
+      "receipt_sha256": "1ef3dd2cfff009b6d1ea7b069e270541436540f5258657ae1708c3634e1308fd",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 12413200295
+    },
+    {
+      "run": "migration-retry-workspace-prepare001",
+      "receipt_sha256": "24daefc29cdaf675f222122df778ec977c071af84f6a4c76cc22d109cc955a3c",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 1107572063835
+    },
+    {
+      "run": "migration-retry-consumer-prepare001",
+      "receipt_sha256": "840710dc77688b5cf9b23dda3e4ed349b73574fda44e5dd7450d3fab5b3ff6bb",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [],
+      "wall_ns": 417379497830
+    }
+  ],
+  "allocation_checks": [
+    {
+      "run": "allocation-phase17-red",
+      "receipt_sha256": "16dc4a065d2887f6c7942de1c26f4a2f42089bf218996e1cfb3e62b9a9230908",
+      "exit_code": 1,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [
+        6
+      ],
+      "wall_ns": 12311543594
+    },
+    {
+      "run": "allocation-phase17-green",
+      "receipt_sha256": "96a722cad12d6581bc96a17af0fd5cf1597de4d70e86571d3d1d7366208556f9",
+      "exit_code": 0,
+      "stop_reason": null,
+      "rust_passed": 0,
+      "rust_failed": 0,
+      "rust_ignored": 0,
+      "reported_python_tests": [
+        6
+      ],
+      "wall_ns": 11629417614
+    }
+  ],
+  "current_native_quality": {
+    "path": "evidence/current-native-quality-011.json",
+    "sha256": "a8f13a88e6be5e418e31b7de5e4e2e416e9c83de8b27a5aaaea8fa1699e269a0"
+  },
+  "complete_source_retention": {
+    "path": "evidence/migration-retry-sources-001/index.json",
+    "sha256": "0db680cf9a2be76aaff95f59f968dad80387b974fb50e3b6d6006415c64226ce"
+  },
+  "constructor_body": {
+    "bytes": 5703,
+    "sha256": "8a91acb83ddc023c11124dfca137552ea76c2c72595388035c0e4b224278eeac",
+    "old_store_sha256": "23063c1a9e88115ecd9c065cd42741e6dff04ea4f150c5bc1f5e6f82a397f2ab",
+    "new_store_sha256": "f162dd94f74a47905c0fcedb3cef0558541a3a175c697c2fd39a9c49e808e6e9",
+    "exact_source_body_equal": true,
+    "scope": "Product construction body only; not a native/compiler/P5 proof."
+  },
+  "counterexamples": [
+    "V2 accepts a prepared operation with a changed original commit time as already accepted (red001 and separate red003 timestamp test).",
+    "Legacy fails to recognize its already published migration after actual lost acknowledgement, journal reopen and a later independent writer (red003 retry test)."
+  ],
+  "native_controls": [
+    "Both history formats, genesis/earlier-migration parents, actual journal publication followed by lost acknowledgement, reopen, independent later writer, two exact retries and changed-time refusal.",
+    "A real structurally consistent journal publication with an unrequested deposit passes actual target snapshot validation but is refused as a different complete original event in both formats.",
+    "Authenticated migration with nonempty rewritten entity versions recognizes both explicit original evidence/context and existing archived-evidence retries without changing event/head or appending again.",
+    "All32 original parent-interleaving schedules and complete ordinary publication-product comparisons still pass."
+  ],
+  "source_note": "Red002 never starts. Red003 separates two genuine defects. Its retry-only progress label is overbroad; green source prints the explicit changed-time-case boolean. Assertion outcomes determine acceptance. All raw failures and source variants remain exact.",
+  "scope": "Exact original migration acceptance prerequisite. Shared original product construction and actual historical-parent validation, never fresh authority from a reconstructed old head. No format/identity/trust/finality change. Original migration response retention/recovery, complete native/P1-P8/Safety, full performance/lifecycle and independent release remain open.",
+  "controller_sha256": "5a6c752bb47c96acb8f00286b28f51a0698f92b2e6afb77304eb27f2f9a24dfb",
+  "whole_product_complete": false
+}

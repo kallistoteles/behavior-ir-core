@@ -40,6 +40,7 @@ struct Control {
     reads: Cell<usize>,
     fired: Cell<bool>,
     publishing: Cell<bool>,
+    lose_ack: Cell<bool>,
     writer: RefCell<Option<Box<dyn FnOnce()>>>,
 }
 struct Interleaved {
@@ -98,7 +99,142 @@ impl Backend for Interleaved {
         h: &Head,
     ) -> Result<CasOutcome, BackendError> {
         self.control.publishing.set(true);
-        self.inner.commit(e, v, r, c, t, h)
+        let result = self.inner.commit(e, v, r, c, t, h)?;
+        if result == CasOutcome::Applied && self.control.lose_ack.replace(false) {
+            return Err(BackendError(
+                "migration committed; acknowledgement lost".into(),
+            ));
+        }
+        Ok(result)
+    }
+}
+
+fn migration_retry_scenario(check_changed_time: bool) {
+    fn extended(
+        source: &behavior_core::semantic::module::Module,
+        name: &str,
+    ) -> behavior_core::semantic::module::Module {
+        let mut wire: Value =
+            serde_json::from_str(&behavior_core::serialize::to_wire_json(source)).unwrap();
+        wire["entities"].as_array_mut().unwrap().push(json!({
+            "name": name, "fields": [], "loc": {"file":"migration-retry.beh", "line":1}
+        }));
+        behavior_core::admit(&wire.to_string()).unwrap()
+    }
+    for trusted in [true, false] {
+        for preceding_migration in [false, true] {
+            let original = common::accounts();
+            let root = Root::new();
+            let control = Rc::new(Control::default());
+            let mut store = Store::create(
+                Interleaved {
+                    inner: root.backend(),
+                    control: Rc::clone(&control),
+                },
+                &original,
+                genesis(&original, trusted),
+            )
+            .unwrap();
+            let source = if preceding_migration {
+                let source = extended(&original, "EarlierEmptyType");
+                let first = migration(&original, &source);
+                store
+                    .migrate(&first, &original, &source, common::T0, None)
+                    .unwrap();
+                source
+            } else {
+                original
+            };
+            let target = extended(&source, "NextEmptyType");
+            let migration = migration(&source, &target);
+            let parent = store.current_history().unwrap();
+            let prepared = store
+                .prepare_migration(&source, &target, &migration, common::T0, Some(&parent))
+                .unwrap();
+            control.lose_ack.set(true);
+            let failure = store
+                .commit_prepared_migration(&source, &target, &migration, &prepared, None, None)
+                .unwrap_err();
+            assert_eq!(failure.code(), "BACKEND_ERROR");
+            let accepted = store
+                .backend()
+                .record(parent.position + 1)
+                .unwrap()
+                .unwrap();
+            assert!(accepted.is_migration());
+            assert_eq!(accepted.previous_record, parent.record);
+            drop(store);
+
+            // Reopen the real journal, then let an independent Store publish a
+            // subsequent action. Recognizing acceptance must not need the old head.
+            let mut other = Store::open(root.backend()).unwrap();
+            let request = RequestedInvocation::decode(&json!({"format":"behavior.invocation.v1","capability":"deposit","bindings":{"account":{"entity":"Account","id":"a1"}},"input":{"amount":"1.00"},"context":{}}).to_string()).unwrap().0.unwrap();
+            let invocation = other
+                .invoke(&target, &request, common::T0, None, None)
+                .unwrap();
+            let bundle = invocation.bundle.unwrap();
+            other
+                .commit(&target, &bundle.evaluated_state, &bundle)
+                .unwrap();
+            drop(other);
+            let mut reopened = Store::open(root.backend()).unwrap();
+            let head = reopened.backend().head().unwrap();
+            let later = reopened.backend().record(parent.position + 2).unwrap();
+            if !check_changed_time {
+                for _ in 0..2 {
+                    let result = reopened.commit_prepared_migration(
+                    &source, &target, &migration, &prepared, None, None,
+                ).unwrap_or_else(|e| panic!("lost migration acceptance not recognized: trusted={trusted}, preceding_migration={preceding_migration}: {e}"));
+                    assert!(result.already);
+                    assert_eq!(result.record_id, accepted.hash().unwrap());
+                    assert_eq!(result.result_state, accepted.result_state);
+                    assert_eq!(result.evidence_trust, None);
+                    assert_eq!(reopened.backend().head().unwrap(), head);
+                    assert_eq!(
+                        reopened.backend().record(parent.position + 1).unwrap(),
+                        Some(accepted.clone())
+                    );
+                    assert_eq!(
+                        reopened.backend().record(parent.position + 2).unwrap(),
+                        later
+                    );
+                    assert!(
+                        reopened
+                            .backend()
+                            .record(parent.position + 3)
+                            .unwrap()
+                            .is_none()
+                    );
+                }
+            } else {
+                let changed_time = reopened
+                    .prepare_migration(
+                        &source,
+                        &target,
+                        &migration,
+                        "2026-10-02T10:00:01Z",
+                        Some(&parent),
+                    )
+                    .unwrap();
+                assert!(
+                    reopened
+                        .commit_prepared_migration(
+                            &source,
+                            &target,
+                            &migration,
+                            &changed_time,
+                            None,
+                            None,
+                        )
+                        .is_err(),
+                    "different original timestamp was treated as the same operation"
+                );
+                assert_eq!(reopened.backend().head().unwrap(), head);
+            }
+            println!(
+                "migration retry: trusted={trusted}, preceding_migration={preceding_migration}, changed-time case={check_changed_time}"
+            );
+        }
     }
 }
 fn migration(
@@ -212,5 +348,102 @@ fn prepared_migration_never_rebases_onto_a_cooperating_writer() {
         println!(
             "migration parent schedules: trusted={trusted}, interrupted={fired_cases}, ordinary={untriggered_cases}"
         );
+    }
+}
+
+#[test]
+fn prepared_migration_recognizes_exact_acceptance_after_lost_ack_and_later_writer() {
+    migration_retry_scenario(false);
+}
+#[test]
+fn prepared_migration_retry_rejects_a_different_original_timestamp() {
+    migration_retry_scenario(true);
+}
+
+#[test]
+fn prepared_migration_retry_rejects_a_valid_but_wrong_physical_result() {
+    for trusted in [false, true] {
+        let source = common::accounts();
+        let mut wire = common::json(&common::fixtures().join("wire/valid/accounts.json"));
+        wire["entities"].as_array_mut().unwrap().push(json!({
+            "name":"NextEmptyType", "fields":[], "loc":{"file":"migration-product.beh", "line":1}
+        }));
+        let target = behavior_core::admit(&wire.to_string()).unwrap();
+        let migration = migration(&source, &target);
+        let root = Root::new();
+        let mut store = Store::create(root.backend(), &source, genesis(&source, trusted)).unwrap();
+        let parent = store.current_history().unwrap();
+        let prepared = store
+            .prepare_migration(&source, &target, &migration, common::T0, None)
+            .unwrap();
+        let mut reference = Store::create(
+            behavior_store::InMemoryBackend::new(),
+            &source,
+            genesis(&source, trusted),
+        )
+        .unwrap();
+        reference
+            .migrate(&migration, &source, &target, common::T0, None)
+            .unwrap();
+        let mut event = reference.backend().record(1).unwrap().unwrap();
+        assert!(event.new_versions.is_empty());
+        let mut head = reference.backend().head().unwrap().unwrap();
+        let parent_head = store.backend().head().unwrap().unwrap();
+        let key = EntityKey {
+            entity: "Account".into(),
+            id: "a1".into(),
+        };
+        let old = store.backend().version_at(&key, 0).unwrap().unwrap();
+        let mut wrong = old.clone();
+        wrong.value["balance"] = json!("1.00");
+        wrong.revision += 1;
+        wrong.created_at = 1;
+        wrong.content_hash = wrong
+            .content(&behavior_core::schema(&target).declarations["Account"])
+            .hash()
+            .unwrap();
+        let mut acc = behavior_store::muhash::Accumulator::from_hex(
+            &parent_head.acc_num,
+            &parent_head.acc_den,
+        )
+        .unwrap();
+        acc.remove(&old.content_hash).unwrap();
+        acc.insert(&wrong.content_hash).unwrap();
+        event.new_versions.push(wrong);
+        event.result_state.state = acc.state_id().unwrap();
+        head.state_ref = event.result_state.clone();
+        (head.acc_num, head.acc_den) = acc.normalize().unwrap().to_hex();
+        head.last_record = event.hash().unwrap();
+        head.schema.as_mut().unwrap().migration_record = head.last_record.clone();
+        // A real physical backend accepts this self-consistent publication. It
+        // does not interpret Core: the extra deposit is valid but was not requested.
+        assert_eq!(
+            store
+                .backend_mut()
+                .commit(
+                    &parent.record,
+                    &event.new_versions,
+                    &[],
+                    &event.ref_changes,
+                    &event,
+                    &head,
+                )
+                .unwrap(),
+            CasOutcome::Applied
+        );
+        drop(store);
+        let mut reopened = Store::open(root.backend()).unwrap();
+        let history = reopened.current_history().unwrap();
+        reopened.export_seed_at(&target, &history).unwrap();
+        let failure = reopened
+            .commit_prepared_migration(&source, &target, &migration, &prepared, None, None)
+            .unwrap_err();
+        assert!(
+            failure.to_string().contains("complete publication differs"),
+            "{failure}"
+        );
+        assert_eq!(reopened.backend().head().unwrap(), Some(head));
+        assert_eq!(reopened.backend().record(1).unwrap(), Some(event));
+        assert!(reopened.backend().record(2).unwrap().is_none());
     }
 }
