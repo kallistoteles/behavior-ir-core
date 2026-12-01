@@ -187,3 +187,11 @@ Full-canonical continuation: attempts019/020 are retained as closed WallLimit fa
 ## Current canonical closure after noncommitting recovery
 
 Canonical021 passes every unchanged scripts/gates.sh stage,1944 Rust pass occurrences,0 failures and34 preexisting ignores; all1621 actual native inputs recheck unchanged and owned child/group close with no killed leftovers.019/020 retain their real WallLimit outcomes. This completes the current native-test portion of T033, while full source/P1-P8/release/performance and the other open task requirements remain. See evidence/current-native-quality-005.json and checkpoint-028.md.
+
+
+## Exact admitted program reuse and raw intents (checkpoint029)
+
+T019/T020/T023/T024/T028 portions: four deep builder profile/outcome cases, altered-source rejection and original/relocated-source controls pass. Raw capability-intent Session preparation now shares original exact-parent/error/status rules;26 fixture/context cases preserve full responses through restart. All44 selected journal/Session tests pass. Public consumer metadata recovery, refreshed controlled inventory and full current-source canonical023 validation pass. Complete raw invocation documents, migration-operation responses, native/P1-P8 and release/performance obligations remain open, so broader task checkboxes stay unchanged.
+
+
+Final current-source validation: [canonical023](evidence/current-native-quality-006.json) passes all13 unchanged stages with1945 Rust pass occurrences,0 failures,34 preexisting ignores,252 result groups and31 Python tests. All1621 exact native source inputs are rechecked after complete tree/group closure; no leftovers are killed. Actual wall time1564.671seconds. Cold rebuild attempt022 remains a separate incomplete WallLimit result; limits were unchanged for the full rerun. The44 scoped tests, Store all-target/all-feature Clippy and refreshed controlled inventory remain separate evidence. See [the complete source/recovery/intent index](evidence/session-source-reuse-intent-001.json). Full native/P1-P8, remaining operation coverage, release reproduction and complete performance requirements stay open; no broad task checkbox is promoted.

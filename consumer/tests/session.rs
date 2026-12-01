@@ -126,17 +126,17 @@ fn public_durable_session_recovers_committed_and_noncommitting_responses() {
     session.deliver(&mut bytes).unwrap();
     assert_eq!(bytes, original.as_bytes());
     assert_eq!(session.status(), SessionStatus::Ready);
-    let (requested, problems) = RequestedInvocation::decode(
-        &json!({"format":"behavior.invocation.v1",
+    let intent = json!({"format":"behavior.capability_intent.v1",
         "capability":"deposit","bindings":{"account":{"entity":"Account","id":"missing"}},
-        "input":{"amount":"1.00"},"context":{}})
-        .to_string(),
-    )
-    .unwrap();
-    assert!(problems.is_empty());
+        "input":{"amount":"1.00"},"metadata":{"message":"original-intent"}})
+    .to_string();
     let record = session
-        .prepare(&requested.unwrap(), "2026-10-02T10:00:00Z", None)
+        .prepare_intent(&intent, &json!({}), "2026-10-02T10:00:00Z")
         .unwrap();
+    assert_eq!(
+        record.as_json()["intent_metadata"]["message"],
+        "original-intent"
+    );
     let original_refusal = record.to_json_string();
     let original_diagnostics = record.diagnostics().clone();
     session.retain_observation("public-refusal").unwrap();

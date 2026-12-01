@@ -1,0 +1,7 @@
+# Exact known-program reuse during response reconstruction
+
+Implemented candidate, with an actual semantic red and passing profile/outcome, altered-source and relocated-source controls. An already admitted Module may be reused when its complete current source encoding is byte-for-byte identical to retained provenance. A matching semantic hash alone is insufficient. Candidate objects come only from the caller's current/origin/explicit historical program inputs, not persisted validity flags. If no exact source witness is available, retain the existing wire-admission reconstruction path and its refusal behavior.
+
+The selected program must still match the required behavior subject, semantic profile and schema. Full Core response/diagnostic reproduction and actual Store historical reproduction remain mandatory. No source match establishes event acceptance, current-head authority or validity of historical inputs. Existing v1/v2/v3 event, authorization, exact-parent, retry and delivery checks remain. Wire parser limits and the trust/finality contract do not change. Support both denied and allowed deep builder programs in Legacy and CommandIntents profiles, fresh reconstruction after restart, relocated-source diagnostics and malformed/tampered provenance rejection.
+
+The complete native source/mathematical/release/performance requirements remain open. This contract does not certify Core's full source implementation.

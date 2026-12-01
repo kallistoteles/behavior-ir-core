@@ -16,6 +16,29 @@ pub(crate) struct RecoveryProvenance {
 }
 
 impl RecoveryProvenance {
+    /// Reuse only a complete source match from explicitly supplied admitted
+    /// programs. A semantic ID or persisted flag alone never takes this branch.
+    /// Callers still bind subject/profile/schema and reproduce the full response
+    /// and actual historical Store evidence after choosing the program.
+    pub(crate) fn restore<'a>(
+        &self,
+        candidates: &[&'a behavior_core::semantic::module::Module],
+    ) -> crate::documents::R<std::borrow::Cow<'a, behavior_core::semantic::module::Module>> {
+        for &module in candidates {
+            if behavior_core::serialize::to_wire_json(module) == self.program {
+                return Ok(std::borrow::Cow::Borrowed(module));
+            }
+        }
+        behavior_core::admit(&self.program)
+            .map(std::borrow::Cow::Owned)
+            .map_err(|_| crate::documents::StoreError::Contract {
+                code: "SESSION_OPERATION_PROVENANCE_INVALID",
+                message:
+                    "retained program cannot be admitted or matched to an exact supplied source"
+                        .into(),
+            })
+    }
+
     pub(crate) fn capture(
         module: &behavior_core::semantic::module::Module,
         observation: &str,
@@ -26,15 +49,10 @@ impl RecoveryProvenance {
             message: "original program/diagnostics cannot be restored exactly".into(),
         };
         let program = behavior_core::serialize::to_wire_json(module);
-        let restored = behavior_core::admit(&program).map_err(|_| invalid())?;
-        if restored.behavior_version() != module.behavior_version()
-            || restored.semantic_profile() != module.semantic_profile()
-            || behavior_core::schema(&restored).hash != behavior_core::schema(module).hash
-        {
-            return Err(invalid());
-        }
+        // The caller already holds an admitted program. Replay against that
+        // actual object; wire-parser limits do not invalidate its semantics.
         let reproduced =
-            behavior_core::invocation::InvocationRecord::from_replay(&restored, observation)
+            behavior_core::invocation::InvocationRecord::from_replay(module, observation)
                 .map_err(|_| invalid())?;
         if reproduced.to_json_string() != observation || reproduced.diagnostics() != diagnostics {
             return Err(invalid());

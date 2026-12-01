@@ -1,0 +1,52 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+error[E0599]: no method named `prepare_intent` found for struct `Session<'s, 'p, B>` in the current scope
+    --> crates/behavior-store/tests/journal_backend.rs:1547:36
+     |
+1547 |             let observed = session.prepare_intent(&text, &context, common::T0).unwrap();
+     |                                    ^^^^^^^^^^^^^^
+     |
+help: there is a method `prepare` with a similar name
+     |
+1547 -             let observed = session.prepare_intent(&text, &context, common::T0).unwrap();
+1547 +             let observed = session.prepare(&text, &context, common::T0).unwrap();
+     |
+
+error[E0599]: no method named `prepare_intent` found for struct `Session<'s, 'p, B>` in the current scope
+    --> crates/behavior-store/tests/journal_backend.rs:1557:33
+     |
+1557 |                 assert!(session.prepare_intent(&text, &context, common::T0).is_err());
+     |                                 ^^^^^^^^^^^^^^
+     |
+help: there is a method `prepare` with a similar name
+     |
+1557 -                 assert!(session.prepare_intent(&text, &context, common::T0).is_err());
+1557 +                 assert!(session.prepare(&text, &context, common::T0).is_err());
+     |
+
+error[E0599]: no method named `prepare_intent` found for struct `Session<'s, 'p, B>` in the current scope
+    --> crates/behavior-store/tests/journal_backend.rs:1562:33
+     |
+1562 |                 assert!(session.prepare_intent(&text, &context, common::T0).is_err());
+     |                                 ^^^^^^^^^^^^^^
+     |
+help: there is a method `prepare` with a similar name
+     |
+1562 -                 assert!(session.prepare_intent(&text, &context, common::T0).is_err());
+1562 +                 assert!(session.prepare(&text, &context, common::T0).is_err());
+     |
+
+error[E0599]: no method named `prepare_intent` found for struct `Session<'s, 'p, B>` in the current scope
+    --> crates/behavior-store/tests/journal_backend.rs:1593:22
+     |
+1592 | /                 recovered
+1593 | |                     .prepare_intent("bad JSON", &context, common::T0)
+     | |_____________________-^^^^^^^^^^^^^^
+     |
+help: there is a method `prepare` with a similar name
+     |
+1593 -                     .prepare_intent("bad JSON", &context, common::T0)
+1593 +                     .prepare("bad JSON", &context, common::T0)
+     |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `behavior-store` (test "journal_backend") due to 4 previous errors

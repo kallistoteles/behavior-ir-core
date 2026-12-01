@@ -158,12 +158,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             }
         }
     }
-    pub fn prepare(
-        &mut self,
-        requested: &RequestedInvocation,
-        commit_time: &str,
-        evidence: Option<Evidence>,
-    ) -> R<&InvocationRecord> {
+    fn begin_prepare(&mut self) -> R<HistoryRef> {
         if self.status != SessionStatus::Ready {
             return Err(contract(
                 "SESSION_NOT_READY",
@@ -171,14 +166,49 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
             ));
         }
         self.require_current()?;
-        let parent = self.history.clone();
-        let invocation = match self.store.invoke(
+        Ok(self.history.clone())
+    }
+    pub fn prepare(
+        &mut self,
+        requested: &RequestedInvocation,
+        commit_time: &str,
+        evidence: Option<Evidence>,
+    ) -> R<&InvocationRecord> {
+        let parent = self.begin_prepare()?;
+        let invocation = self.store.invoke(
             self.program,
             requested,
             commit_time,
             evidence,
             Some(&parent.state_ref()),
-        ) {
+        );
+        self.finish_prepare(parent, invocation)
+    }
+    /// Prepares a raw capability intent using the existing Store semantics.
+    /// Context is supplied by the host; intent metadata remains in the exact
+    /// response. This does not commit or change the authorization policy.
+    pub fn prepare_intent(
+        &mut self,
+        text: &str,
+        context: &serde_json::Value,
+        commit_time: &str,
+    ) -> R<&InvocationRecord> {
+        let parent = self.begin_prepare()?;
+        let invocation = self.store.invoke_intent(
+            self.program,
+            text,
+            context,
+            commit_time,
+            Some(&parent.state_ref()),
+        );
+        self.finish_prepare(parent, invocation)
+    }
+    fn finish_prepare(
+        &mut self,
+        parent: HistoryRef,
+        invocation: R<super::Invocation>,
+    ) -> R<&InvocationRecord> {
+        let invocation = match invocation {
             Ok(value) => value,
             Err(error) => {
                 self.status = SessionStatus::Quarantined;
@@ -578,6 +608,14 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                     )
                 })?
         };
+        let provenance_candidates = [
+            Some(operation_program),
+            expected.historical_modules.get(&bundle.behavior_version),
+            Some(expected.origin_program),
+        ]
+        .into_iter()
+        .flatten()
+        .collect::<Vec<_>>();
         let mut session = Self::open(store, program, expected)?;
         if original.operation_id != operation_id
             || original.parent.store != session.history.store
@@ -605,16 +643,9 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             }
         };
         let retained_program = provenance
-            .map(|provenance| {
-                behavior_core::admit(&provenance.program).map_err(|_| {
-                    contract(
-                        "SESSION_OPERATION_PROVENANCE_INVALID",
-                        "retained program cannot be admitted",
-                    )
-                })
-            })
+            .map(|provenance| provenance.restore(&provenance_candidates))
             .transpose()?;
-        let replay_program = retained_program.as_ref().unwrap_or(operation_program);
+        let replay_program = retained_program.as_deref().unwrap_or(operation_program);
         if replay_program.behavior_version() != operation_program.behavior_version()
             || replay_program.semantic_profile() != operation_program.semantic_profile()
             || behavior_core::schema(replay_program).hash
@@ -759,12 +790,11 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 "noncommitting recovery requires original provenance",
             )
         })?;
-        let retained_program = behavior_core::admit(&provenance.program).map_err(|_| {
-            contract(
-                "SESSION_OPERATION_PROVENANCE_INVALID",
-                "retained program cannot be admitted",
-            )
-        })?;
+        let provenance_candidates = std::iter::once(program)
+            .chain(expected.historical_modules.values())
+            .chain(std::iter::once(expected.origin_program))
+            .collect::<Vec<_>>();
+        let retained_program = provenance.restore(&provenance_candidates)?;
         let operation_program = if program.behavior_version() == retained_program.behavior_version()
         {
             program

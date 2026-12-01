@@ -810,15 +810,17 @@ fn legacy_v1_support_keeps_semantic_recovery_without_claiming_original_diagnosti
     assert!(store.backend().record(2).unwrap().is_none());
 }
 
-#[test]
-fn nonrestorable_builder_provenance_is_refused_before_support_or_event_publication() {
+fn nested_flag_program(
+    file: &str,
+    profile: behavior_core::semantic::types::SemanticProfile,
+) -> behavior_core::semantic::module::Module {
     use behavior_core::builder::{Builder, ScopeSite};
     use behavior_core::wire::{Loc, Role, WField, WParam, WType};
     let loc = Loc {
-        file: "builder.beh".into(),
+        file: file.into(),
         line: 1,
     };
-    let mut builder = Builder::new();
+    let mut builder = Builder::with_semantic_profile(profile);
     builder
         .declare_entity(
             "Flag",
@@ -843,7 +845,6 @@ fn nonrestorable_builder_provenance_is_refused_before_support_or_event_publicati
         condition = builder.op("not", vec![condition], loc.clone()).unwrap();
     }
     let value = builder.field("flag", "enabled", loc.clone()).unwrap();
-    builder.pop_scope();
     builder
         .add_action(
             "retain",
@@ -855,44 +856,169 @@ fn nonrestorable_builder_provenance_is_refused_before_support_or_event_publicati
             loc,
         )
         .unwrap();
-    let module = builder.finish(None).unwrap();
-    // The native construction route permits this tree, while the retained JSON
-    // parser's depth bound cannot admit its serialized representation.
-    assert!(behavior_core::admit(&behavior_core::serialize::to_wire_json(&module)).is_err());
-    let root = Root::new();
-    let mut store = Store::create(
-        root.backend(),
-        &module,
-        behavior_store::store::genesis_for(
-            &module,
-            EvidencePolicy::none(),
-            vec![behavior_store::documents::SeedEntity {
+    builder.pop_scope();
+    builder.finish(None).unwrap()
+}
+
+#[test]
+fn admitted_deep_builder_program_recovery_uses_exact_known_source() {
+    use behavior_core::semantic::types::SemanticProfile;
+    for profile in [SemanticProfile::Legacy, SemanticProfile::CommandIntents] {
+        for enabled in [true, false] {
+            let module = nested_flag_program("original-builder.beh", profile);
+            let wire = behavior_core::serialize::to_wire_json(&module);
+            assert!(behavior_core::admit(&wire).is_err());
+            let root = Root::new();
+            let seed = vec![behavior_store::documents::SeedEntity {
                 entity: "Flag".into(),
-                value: serde_json::json!({"id":"f1","enabled":true}),
-            }],
-        ),
-    )
-    .unwrap();
-    let origin = store.current_history().unwrap();
-    let migrations = BTreeMap::new();
-    let modules = BTreeMap::new();
-    let (request, problems) = RequestedInvocation::decode(&serde_json::json!({"format":"behavior.invocation.v1","capability":"retain","bindings":{"flag":{"entity":"Flag","id":"f1"}},"input":{},"context":{}}).to_string()).unwrap();
-    assert!(problems.is_empty());
-    let mut session = Session::open(
-        &mut store,
-        &module,
-        expected(&origin, &origin, &module, &modules, &migrations),
-    )
-    .unwrap();
-    session
-        .prepare(&request.unwrap(), common::T0, None)
-        .unwrap();
-    assert!(session.commit_with_recovery("deep").is_err());
-    assert_eq!(session.status(), SessionStatus::Prepared);
-    drop(session);
-    assert_eq!(store.current_history().unwrap(), origin);
-    assert!(store.backend().record(1).unwrap().is_none());
-    assert!(!root.0.join("operation-deep.json").exists());
+                value: serde_json::json!({"id":"f1","enabled":enabled}),
+            }];
+            let genesis = match profile {
+                SemanticProfile::Legacy => {
+                    behavior_store::store::genesis_for(&module, EvidencePolicy::none(), seed)
+                }
+                SemanticProfile::CommandIntents => {
+                    let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+                        r#"{"format":"behavior.evidence_policy.v2","require":"none","trusted_authorities":[],"execution_policies":[]}"#).unwrap();
+                    behavior_store::store::genesis_v2_for(&module, policy, seed).unwrap()
+                }
+            };
+            let mut store = Store::create(root.backend(), &module, genesis).unwrap();
+            let origin = store.current_history().unwrap();
+            let empty_modules = BTreeMap::new();
+            let migrations = BTreeMap::new();
+            let requested = RequestedInvocation::decode(
+                &serde_json::json!({"format":"behavior.invocation.v1",
+                "capability":"retain","bindings":{"flag":{"entity":"Flag","id":"f1"}},
+                "input":{},"context":{}})
+                .to_string(),
+            )
+            .unwrap()
+            .0
+            .unwrap();
+            let (original, diagnostics, head) = {
+                let mut session = Session::open(
+                    &mut store,
+                    &module,
+                    expected(&origin, &origin, &module, &empty_modules, &migrations),
+                )
+                .unwrap();
+                let observed = session.prepare(&requested, common::T0, None).unwrap();
+                assert_eq!(
+                    observed.inner_record().unwrap()["result"],
+                    if enabled { "ALLOW" } else { "DENY" }
+                );
+                let text = observed.to_json_string();
+                let diagnostics = observed.diagnostics().clone();
+                let head = if enabled {
+                    session.commit_with_recovery("deep-known").unwrap().history
+                } else {
+                    session.retain_observation("deep-known").unwrap();
+                    assert!(session.confirmed().is_none());
+                    origin.clone()
+                };
+                (text, diagnostics, head)
+            };
+            let event = store.backend().record(1).unwrap();
+            drop(store);
+            // Construct a fresh admitted program rather than relying on a
+            // process-local pointer, cached flag, or successful wire re-admission.
+            let rebuilt = nested_flag_program("original-builder.beh", profile);
+            assert_eq!(behavior_core::serialize::to_wire_json(&rebuilt), wire);
+            let modules = BTreeMap::from([(rebuilt.behavior_version(), rebuilt.clone())]);
+            let mut reopened = Store::open(root.backend()).unwrap();
+            // Identical semantic identity is insufficient: the complete retained
+            // source must match a supplied admitted object or pass admission.
+            let support_path = root.0.join("operation-deep-known.json");
+            let support = std::fs::read(&support_path).unwrap();
+            let mut changed: serde_json::Value = serde_json::from_slice(&support).unwrap();
+            changed["provenance"]["program"] = serde_json::json!(format!("{wire} "));
+            std::fs::write(&support_path, serde_json::to_vec(&changed).unwrap()).unwrap();
+            assert_eq!(
+                Session::recover(
+                    &mut reopened,
+                    &rebuilt,
+                    expected(&origin, &head, &rebuilt, &modules, &migrations),
+                    "deep-known",
+                )
+                .err()
+                .unwrap()
+                .code(),
+                "SESSION_OPERATION_PROVENANCE_INVALID"
+            );
+            assert_eq!(reopened.current_history().unwrap(), head);
+            assert_eq!(reopened.backend().record(1).unwrap(), event);
+            std::fs::write(&support_path, &support).unwrap();
+            if profile == SemanticProfile::CommandIntents {
+                let relocated = nested_flag_program("relocated-builder.beh", profile);
+                assert_eq!(relocated.behavior_version(), rebuilt.behavior_version());
+                assert_ne!(behavior_core::serialize::to_wire_json(&relocated), wire);
+                let relocated_modules =
+                    BTreeMap::from([(relocated.behavior_version(), relocated.clone())]);
+                assert_eq!(
+                    Session::recover(
+                        &mut reopened,
+                        &relocated,
+                        expected(&origin, &head, &relocated, &relocated_modules, &migrations),
+                        "deep-known",
+                    )
+                    .err()
+                    .unwrap()
+                    .code(),
+                    "SESSION_OPERATION_PROVENANCE_INVALID"
+                );
+                // The exact archived source restores original diagnostics even
+                // when the active program has moved to another source location.
+                let mut session = Session::recover(
+                    &mut reopened,
+                    &relocated,
+                    expected(&origin, &head, &relocated, &modules, &migrations),
+                    "deep-known",
+                )
+                .unwrap();
+                assert_eq!(session.observation().unwrap().to_json_string(), original);
+                assert_eq!(session.observation().unwrap().diagnostics(), &diagnostics);
+                let mut bytes = Vec::new();
+                if enabled {
+                    session.deliver(&mut bytes).unwrap();
+                } else {
+                    session.deliver_observation(&mut bytes).unwrap();
+                }
+                assert_eq!(bytes, original.as_bytes());
+                assert_eq!(session.status(), SessionStatus::Ready);
+            }
+            {
+                let mut session = Session::recover(
+                    &mut reopened,
+                    &rebuilt,
+                    expected(&origin, &head, &rebuilt, &modules, &migrations),
+                    "deep-known",
+                )
+                .unwrap();
+                assert_eq!(session.observation().unwrap().to_json_string(), original);
+                assert_eq!(session.observation().unwrap().diagnostics(), &diagnostics);
+                let mut bytes = Vec::new();
+                if enabled {
+                    assert!(session.confirmed().unwrap().publication.already);
+                    session.deliver(&mut bytes).unwrap();
+                } else {
+                    assert!(session.confirmed().is_none());
+                    session.deliver_observation(&mut bytes).unwrap();
+                }
+                assert_eq!(bytes, original.as_bytes());
+                assert_eq!(session.status(), SessionStatus::Ready);
+            }
+            assert_eq!(reopened.current_history().unwrap(), head);
+            assert_eq!(reopened.backend().record(1).unwrap(), event);
+            assert!(
+                reopened
+                    .backend()
+                    .record(head.position + 1)
+                    .unwrap()
+                    .is_none()
+            );
+        }
+    }
 }
 
 #[test]
@@ -1376,4 +1502,117 @@ fn noncommitting_original_survives_real_schema_migration_and_restart() {
             .unwrap(),
         support
     );
+}
+
+#[test]
+fn raw_intent_session_preserves_original_response_across_restart() {
+    let dir = common::fixtures().join("invocation");
+    let module = behavior_core::admit(&common::read(&dir.join("modules/ledger.json"))).unwrap();
+    let snapshot = common::json(&dir.join("snapshots/s1.json"));
+    let mut allowed = 0;
+    let mut noncommitting = 0;
+    for (path, context) in common::files(&dir.join("intents"), ".json")
+        .into_iter()
+        .flat_map(|path| {
+            [
+                serde_json::json!({}),
+                serde_json::json!({"actor":"session-original"}),
+            ]
+            .map(|context| (path.clone(), context))
+        })
+    {
+        let root = Root::new();
+        let seed = snapshot["entities"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|value| behavior_store::documents::SeedEntity {
+                entity: value["entity"].as_str().unwrap().into(),
+                value: value["value"].clone(),
+            })
+            .collect();
+        let mut store = Store::create(
+            root.backend(),
+            &module,
+            behavior_store::store::genesis_for(&module, EvidencePolicy::none(), seed),
+        )
+        .unwrap();
+        let origin = store.current_history().unwrap();
+        let text = common::read(&path);
+        let original = store
+            .invoke_intent(&module, &text, &context, common::T0, None)
+            .unwrap();
+        let is_action = original.bundle.is_some();
+        let modules = BTreeMap::new();
+        let migrations = BTreeMap::new();
+        let head = {
+            let mut session = Session::open(
+                &mut store,
+                &module,
+                expected(&origin, &origin, &module, &modules, &migrations),
+            )
+            .unwrap();
+            let observed = session.prepare_intent(&text, &context, common::T0).unwrap();
+            assert_eq!(
+                observed.to_json_string(),
+                original.record.to_json_string(),
+                "{}",
+                path.display()
+            );
+            assert_eq!(observed.diagnostics(), original.record.diagnostics());
+            if is_action {
+                allowed += 1;
+                assert!(session.prepare_intent(&text, &context, common::T0).is_err());
+                session.commit_with_recovery("raw-intent").unwrap().history
+            } else {
+                noncommitting += 1;
+                session.retain_observation("raw-intent").unwrap();
+                assert!(session.prepare_intent(&text, &context, common::T0).is_err());
+                assert!(session.confirmed().is_none());
+                origin.clone()
+            }
+        };
+        let event = store.backend().record(1).unwrap();
+        drop(store);
+        let modules = BTreeMap::from([(module.behavior_version(), module.clone())]);
+        let mut reopened = Store::open(root.backend()).unwrap();
+        {
+            let mut recovered = Session::recover(
+                &mut reopened,
+                &module,
+                expected(&origin, &head, &module, &modules, &migrations),
+                "raw-intent",
+            )
+            .unwrap();
+            assert_eq!(
+                recovered.observation().unwrap().diagnostics(),
+                original.record.diagnostics()
+            );
+            let mut bytes = Vec::new();
+            if is_action {
+                recovered.deliver(&mut bytes).unwrap();
+            } else {
+                recovered.deliver_observation(&mut bytes).unwrap();
+            }
+            assert_eq!(bytes, original.record.to_json_string().as_bytes());
+            assert_eq!(recovered.status(), SessionStatus::Ready);
+            assert!(
+                recovered
+                    .prepare_intent("bad JSON", &context, common::T0)
+                    .is_err()
+            );
+            assert_eq!(recovered.status(), SessionStatus::Quarantined);
+        }
+        assert_eq!(reopened.current_history().unwrap(), head);
+        assert_eq!(reopened.backend().record(1).unwrap(), event);
+        assert!(
+            reopened
+                .backend()
+                .record(head.position + 1)
+                .unwrap()
+                .is_none()
+        );
+    }
+    assert!(allowed > 0);
+    assert!(noncommitting > 0);
 }

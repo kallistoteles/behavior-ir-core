@@ -12,8 +12,8 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 | enums | 100 |
 | variants | 433 |
 | fields | 1705 |
-| callables | 1765 |
-| uppercase_literal_sites | 741 |
+| callables | 1769 |
+| uppercase_literal_sites | 740 |
 | schema_sites | 4454 |
 | families | 15 |
 

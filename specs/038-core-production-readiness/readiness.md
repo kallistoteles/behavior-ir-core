@@ -7,18 +7,18 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-001/002 complete language and observations | Open | Existing generic production interpreter; no complete actual-source refinement to the new kernel. |
 | FR-003 reuse authority | Open | Existing private Store snapshots/Pending;037 source proof covers normalized finish only. |
 | FR-004 P1–P8 | Open |037 P2/P3 fragment; native generic normalization/session/repository/observations/history/composition remain. |
-| FR-005 session facade | Open | Public borrowed Store Session facade implemented;16 protocol tests and1 external consumer test pass, including trusted-v2 candidate binding, frozen retry, competing writers, duplicate command occurrences and legacy migration support. Action response support now survives restart through checked recovery. K/source integration and full observation support remain open. |
-| FR-006 durability | Open | Linux journal adapter implemented and publicly exported;192 scoped tests pass, including crash/error recovery and shared conformance. Durable action InvocationRecord support is now implemented and checked after restart; full observation/read/refusal/migration support, physical qualification and source P5 remain open. |
+| FR-005 session facade | Open | Borrowed Session supports decoded requests and raw capability intents, frozen exact-parent commit/retry, v1/v2 action and v3 read/refusal response recovery.44 scoped journal/Session tests pass, including deep known-source and relocation/tampering controls. Whole source/observation/migration-operation and release integration remain open. |
+| FR-006 durability | Open | Linux journal adapter implemented and publicly exported;192 scoped tests pass, including crash/error recovery and shared conformance. Durable action InvocationRecord support is now implemented and checked after restart; v3 read/refusal response support is also implemented. Complete raw invocation-document/migration-operation coverage, physical qualification and source P5 remain open. |
 | FR-007 command bags | Native tests rerun; source proof open | Canonical021 includes signed candidate/support/duplicate-occurrence tests. Complete multiset and per-intent multiplicity source correspondence remains required. |
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Canonical current-source pass; release open | Canonical021 passed all13 stages,1944 Rust test pass occurrences and script suites, including exact-record hash reuse and fresh-read integrity/error-order controls. Native correspondence, independent release reproduction and final acceptance remain required. |
+| FR-011 release validation | Current native canonical pass; release open | Canonical023 passed all13 unchanged stages,1945 Rust pass occurrences and script suites, with exact1621-input source recheck and closed descendants. Native/P1-P8 correspondence, independent release reproduction and final acceptance remain required. |
 | FR-012 complete performance | Open — measured miss | Corrected release Session/Journal diagnostic:512 exact measured transitions;256-object p95 425.708/460.446ms, with full native QA pass. The whole-Head cache was rejected on three actual-read regressions. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
 
-Current engineering evidence: [checkpoint-023.md](checkpoint-023.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
+Current engineering evidence: [checkpoint-029.md](checkpoint-029.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
 
 Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
@@ -92,3 +92,14 @@ Full-canonical continuation: attempts019/020 are retained as closed WallLimit fa
 ## Current native quality — canonical021
 
 All13 unchanged stages pass with1944 Rust pass occurrences,0 failures,34 preexisting ignores,252 result groups and the script suites including31 Python tests. Exact1621-input source recheck and complete process closure pass, without killed leftovers. See [current native quality005](evidence/current-native-quality-005.json). Attempts019/020 remain incomplete WallLimit failures. The complete production source/release/performance rows above remain open; a native test pass does not close their mathematical or complete-cost requirements.
+
+
+## Checkpoint029 — admitted source reuse and raw capability intents
+
+Actual deep builder programs now retain/recover original responses with an explicitly supplied exact admitted source; altered bytes and semantic-only relocated sources reject. Raw capability-intent Session preparation uses existing Store semantics and the shared exact-parent/status/error protocol. All44 selected journal/Session tests and all-target/all-feature Store Clippy pass, with genuine semantic red, API red and fixture failures retained. Complete raw invocation documents, migration-operation responses, native/P1-P8, final release reproduction and endpoint latency remain open. Canonical021 is historical for4390e81; the changed source requires a new complete canonical pass. See [checkpoint029](checkpoint-029.md).
+
+
+Canonical022 is a retained incomplete WallLimit attempt:2414.056seconds including closure,1804 reported Rust pass occurrences, no reported test failures; it reached external consumer after native/default/feature/determinism/boundary/public-surface checks. Exact native source remains unchanged; tree/group close. No pass is inferred. A full unchanged rerun with prepared cache uses the same phase11/gates40 conditions.
+
+
+Final current-source validation: [canonical023](evidence/current-native-quality-006.json) passes all13 unchanged stages with1945 Rust pass occurrences,0 failures,34 preexisting ignores,252 result groups and31 Python tests. All1621 exact native source inputs are rechecked after complete tree/group closure; no leftovers are killed. Actual wall time1564.671seconds. Cold rebuild attempt022 remains a separate incomplete WallLimit result; limits were unchanged for the full rerun. The44 scoped tests, Store all-target/all-feature Clippy and refreshed controlled inventory remain separate evidence. See [the complete source/recovery/intent index](evidence/session-source-reuse-intent-001.json). Full native/P1-P8, remaining operation coverage, release reproduction and complete performance requirements stay open; no broad task checkbox is promoted.
