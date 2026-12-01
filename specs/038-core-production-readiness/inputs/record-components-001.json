@@ -1,0 +1,49 @@
+{
+  "format": "core038.record-components.plan.v1",
+  "source_commit": "e38ea0c15b00ecccc7a02442d8713f375a92123e",
+  "fixture": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint-phase-profile-base-n256-h8/journal/journal-00000000000000000010.json",
+    "bytes": 121163,
+    "sha256": "6798e31a47611f2bc949496ac5d08674f55d821c6c6ec35aa37a577a82a90f92",
+    "position": 10,
+    "expected_record_hash": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d"
+  },
+  "root": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint-phase-profile-base-n256-h8/journal",
+  "warmup": 8,
+  "samples": 128,
+  "operations": [
+    "clone_drop",
+    "full_equal",
+    "to_value_drop",
+    "record_hash_drop",
+    "decode_entry_drop",
+    "journal_record_drop",
+    "journal_head_drop"
+  ],
+  "rustc": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+  "engine_rlib": "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libbehavior_engine-c9775a7e20864542.rlib",
+  "serde_rlib": "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+  "library_build_run": "phase-profile-build001",
+  "library_compiled_source_manifest": {
+    "bytes": 252878,
+    "path": "source-inputs-cde7f4d1b29f01bbc5a27e8a53c2e1ef78275368a84bae824e404af20e705fe5.json",
+    "root_id": "work",
+    "sha256": "cde7f4d1b29f01bbc5a27e8a53c2e1ef78275368a84bae824e404af20e705fe5"
+  },
+  "library_build_log": "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/endpoint038profile/release038.stderr.txt",
+  "release_flags": [
+    "--edition=2024",
+    "-C",
+    "opt-level=3",
+    "-C",
+    "debug-assertions=off",
+    "-C",
+    "overflow-checks=on",
+    "-C",
+    "codegen-units=16",
+    "-C",
+    "target-cpu=x86-64"
+  ],
+  "timeout_seconds": 300,
+  "scope": "Auxiliary component observations over one retained real transition, warm fixed operation order and 128 repetitions each, not independent transition cohorts, product percentiles, CPU time, causal savings or release acceptance. Existing libraries were compiled from the retained temporary038 source, not the restored normal source. No native source changes. Journal open is excluded from warmed per-call measurements. Check original root bytes/modes before/after. Full production goal remains open."
+}
