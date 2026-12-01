@@ -33,8 +33,8 @@ Goal and independent acceptance: complete supported semantics and actual-source 
 
 Goal and independent acceptance: actual acceptance, recovery, delivery and prefix establishment (SC-003/004).
 
-- [ ] T017 [US2] Add failing CLI write/final-flush/committed-output failure tests in crates/behavior-cli/src/lib.rs and public consumer tests before modifying delivery code.
-- [ ] T018 [US2] Propagate actual CLI delivery failures without undoing accepted storage in crates/behavior-cli/src/lib.rs; verify exact retry and exit behavior.
+- [x] T017 [US2] Add failing CLI write/final-flush/committed-output failure tests in crates/behavior-cli/src/lib.rs and public consumer tests before modifying delivery code.
+- [x] T018 [US2] Propagate actual CLI delivery failures without undoing accepted storage in crates/behavior-cli/src/lib.rs; verify exact retry and exit behavior.
 - [ ] T019 [US2] Add failing private authority/prepare/accept/conflict/uncertainty/restart tests in crates/behavior-store/tests/ and consumer/tests/.
 - [ ] T020 [US2] Implement source-bound admitted Session ownership and exact-parent promotion/reconciliation in crates/behavior-store/src/ using existing snapshot/Pending/CAS semantics.
 - [x] T021 [US2] Expose compatible admission/session outcomes through crates/behavior-engine/src/lib.rs with deliberate public-surface fixtures.
@@ -225,3 +225,9 @@ Canonical026 is historical for7edf06b7; current whole-native validation is pendi
 ## Checkpoint032 — complete native validation
 
 T033 native portion: entire unchanged canonical027 passes all13 stages,1958 Rust pass occurrences/0 failures/34 existing ignores/253 groups and both Python suites11+31. All1624 exact native inputs recheck after full tree/group closure without killed leftovers; wall1746.934seconds. The full source agrees with the successful public consumer fixture and retained source-version index. Core decoder body remains unchanged; only the shared visibility and Store/Session bridge are added. Refreshed inventory, final29 selected native tests,3 public Session tests and all-target/all-feature Store Clippy pass. Whole native/P1–P8, migration-operation response integration, complete performance/lifecycle and independent release requirements remain open. No broader checkbox changes. See checkpoint-032.md and evidence/session-documents-001.json.
+
+## Checkpoint033 — exact prepared migration parent and physical delivery closure
+
+A real Journal/cooperating-writer red exposes silent legacy prepared-migration rebasing0→2. The targeted existing-constructor/CAS fix passes32 schedules, complete ordinary Committed/event/head comparisons,54 scoped tests and Store Clippy. All17 complete native source versions are retained; two fixture failures and the pre-start growth-limit outcome remain distinct. Full canonical028 passes13 stages,1960 Rust pass occurrences,0 failures,34 preexisting ignores,254 groups and42 Python checks, with1625 exact source inputs rechecked after complete closure. See checkpoint-033.md and evidence/migration-parent-001.json.
+
+T017/T018 complete: original actual CLI write/flush/diagnostic reds precede the delivery repair; final CLI artifact preservation and public consumer immediate/partial-write/flush controls pass. Complete acceptance/history survives failed output; exact resend cannot recommit. The public controls validate existing correct runtime behavior without another repair. See evidence/public-delivery-001.json. This closes physical delivery implementation only, not mathematical P6/all observations. The other27 task checkboxes remain open, including full migration-operation responses, native/P1-P8, complete performance and independent release. No broader promotion or production acceptance occurs.

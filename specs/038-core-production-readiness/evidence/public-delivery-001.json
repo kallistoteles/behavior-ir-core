@@ -1,0 +1,85 @@
+{
+  "source_retention": {
+    "path": "evidence/migration-parent-sources-001/index.json",
+    "sha256": "846836d61e3cd4c9297378643f2a0564c8befb2f262b196351b97ec53d587f28"
+  },
+  "current_native_quality": {
+    "path": "evidence/current-native-quality-010.json",
+    "sha256": "785c9d0f7267bd4e69f630a860932d3c4e80d1928fe612364152915f7cabed40"
+  },
+  "controller_sha256": "e58f702ff7d5add9d6aed4f94da518cf5c7bd5d2fdff2b73a2879f081960eb6e",
+  "whole_product_complete": false,
+  "format": "core038.physical-delivery.v1",
+  "original_tests_first": [
+    {
+      "run": "delivery-red",
+      "receipt_sha256": "37980f126d90ed1687f9779274d24baff61126fe7a71605f19b28c6c94d3130d",
+      "exit_code": 101,
+      "stop_reason": null,
+      "passed": 0,
+      "failed": 3,
+      "ignored": 0,
+      "wall_ns": 84068409809
+    },
+    {
+      "run": "delivery-green002",
+      "receipt_sha256": "7273b4fdce6d6a254f0e992484f070bd881e9636689268baade0faecf6410539",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 3051630497
+    },
+    {
+      "run": "diagnostic-red",
+      "receipt_sha256": "60b3ca64ed6bd3d60460f42e5f508f22631fe7f1a98827d7bde7d173496f5078",
+      "exit_code": 101,
+      "stop_reason": null,
+      "passed": 3,
+      "failed": 1,
+      "ignored": 0,
+      "wall_ns": 2755651250
+    },
+    {
+      "run": "diagnostic-green",
+      "receipt_sha256": "e3d7413b00e1139ffff8295525448bd06d746a85af607d866e59649d7b72ef67",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 4073721223
+    }
+  ],
+  "scoped_checks": [
+    {
+      "run": "public-delivery-cli001",
+      "receipt_sha256": "3d47c963e1a530743442b50f4a1d5984a2c03db9c52b81780094cebf6a4d7dea",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 5,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 12062603350
+    },
+    {
+      "run": "public-delivery-consumer001",
+      "receipt_sha256": "ee4f5af4630cddedb9a809f6152e656eedff1279f09f01f7d68f0545fb27aafd",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 3,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 11858152267
+    }
+  ],
+  "completed_tasks": [
+    "T017",
+    "T018"
+  ],
+  "cli": "Actual /dev/full write, flush, help and diagnostic failures report exit3 without panic. A complete published canonical diagnostic sidecar survives failed response delivery; successful repeat reproduces exact original response/sidecar and leaves no temporary artifact.",
+  "public_session": "Immediate write failure,17-byte partial failure and final flush failure retain complete Confirmed/history/CommittedUndelivered; commit and retry_pending reject. A fresh sink receives exact original bytes with the same receipt and no second event.",
+  "source_note": "The first CLI artifact variant passes; its source is retained. The final variant establishes its root cleanup guard only after exclusive directory creation and passes the complete canonical gate. Consumer fault controls exercise already-correct runtime behavior without a runtime repair.",
+  "scope": "Physical delivery implementation tasks only. P6 mathematical correspondence, all original observations, migration response recovery and whole-product acceptance remain open."
+}

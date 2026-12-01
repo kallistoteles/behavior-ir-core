@@ -55,3 +55,13 @@ Recovery pilot manifest compaction090: recovery-pilots-001/manifest.json is reta
 Recovery pilot manifest compaction091: invocation-pilots-001/manifest.json is retained as standard manifest.json.gz, with exact original identity/mode in cleanup091-manifest.json and a private exact backup. Restore the original raw path/mode before using the original retention controller; inputs.tar.xz and its complete member inventory are unchanged.
 
 Sharing092 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup092-manifest.json; no decoding or semantic status change is involved.
+
+Sharing093 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup093-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup094 losslessly archives the closed historical canonical026 receipt and failed migration source inventories listed in cleanup094-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Cleanup095 losslessly archives the closed historical canonical027 and workspace-preparation receipts listed in cleanup095-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.
+
+Sharing096 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup096-manifest.json; no decoding or semantic status change is involved.
+
+Cleanup097 losslessly archives the closed superseded green native input inventories listed in cleanup097-manifest.json. Exact bytes/modes/statuses and private raw backups are retained. Decode or restore exact original paths and modes before historical readers requiring raw files. Current native inventory and protected anchors remain raw.

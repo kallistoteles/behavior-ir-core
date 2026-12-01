@@ -1,0 +1,186 @@
+#![cfg(target_os = "linux")]
+#![allow(clippy::unwrap_used, clippy::expect_used)]
+//! A cooperating writer runs after a real head read, before that captured head
+//! is returned. The read remains linearizable; no backend answer is fabricated.
+mod common;
+use behavior_core::invocation::RequestedInvocation;
+use behavior_store::documents::*;
+use behavior_store::journal::JournalBackend;
+use behavior_store::{Backend, BackendError, CasOutcome, RefEdge, Store};
+use serde_json::{Value, json};
+use std::cell::{Cell, RefCell};
+use std::os::unix::fs::PermissionsExt;
+use std::rc::Rc;
+use std::sync::atomic::{AtomicU64, Ordering};
+static NEXT: AtomicU64 = AtomicU64::new(0);
+struct Root(std::path::PathBuf);
+impl Root {
+    fn new() -> Self {
+        let p = std::env::temp_dir().join(format!(
+            "core038-migration-parent-{}-{}",
+            std::process::id(),
+            NEXT.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir(&p).unwrap();
+        std::fs::set_permissions(&p, std::fs::Permissions::from_mode(0o700)).unwrap();
+        Self(p)
+    }
+    fn backend(&self) -> JournalBackend {
+        JournalBackend::open(&self.0).unwrap()
+    }
+}
+impl Drop for Root {
+    fn drop(&mut self) {
+        std::fs::remove_dir_all(&self.0).unwrap();
+    }
+}
+#[derive(Default)]
+struct Control {
+    remaining: Cell<Option<usize>>,
+    reads: Cell<usize>,
+    fired: Cell<bool>,
+    publishing: Cell<bool>,
+    writer: RefCell<Option<Box<dyn FnOnce()>>>,
+}
+struct Interleaved {
+    inner: JournalBackend,
+    control: Rc<Control>,
+}
+macro_rules! reads {
+    ($(fn $name:ident(&self $(,$arg:ident:$ty:ty)*) -> $ret:ty;)*) => { $(
+        fn $name(&self $(,$arg:$ty)*) -> $ret { self.inner.$name($($arg),*) }
+    )* };
+}
+impl Backend for Interleaved {
+    reads! {
+        fn genesis(&self)->Result<Option<Genesis>,BackendError>;
+        fn version_at(&self,k:&EntityKey,p:u64)->Result<Option<EntityVersion>,BackendError>;
+        fn version(&self,k:&EntityKey,r:u64)->Result<Option<EntityVersion>,BackendError>;
+        fn record(&self,p:u64)->Result<Option<TransitionRecord>,BackendError>;
+        fn removed_at(&self,k:&EntityKey)->Result<Option<u64>,BackendError>;
+        fn incoming_at(&self,k:&EntityKey,p:u64)->Result<Vec<RefEdge>,BackendError>;
+        fn keys_at(&self,t:&str,p:u64)->Result<Vec<EntityKey>,BackendError>;
+        fn keys_by_field_at(&self,t:&str,f:&str,v:&Value,p:u64)->Result<Option<Vec<EntityKey>>,BackendError>;
+    }
+    fn head(&self) -> Result<Option<Head>, BackendError> {
+        let captured = self.inner.head()?;
+        if !self.control.publishing.get()
+            && let Some(n) = self.control.remaining.get()
+        {
+            self.control.reads.set(self.control.reads.get() + 1);
+            if n == 1 {
+                self.control.remaining.set(None);
+                self.control.fired.set(true);
+                let writer = self.control.writer.borrow_mut().take().unwrap();
+                writer();
+            } else {
+                self.control.remaining.set(Some(n - 1));
+            }
+        }
+        Ok(captured)
+    }
+    fn create(
+        &mut self,
+        g: &Genesis,
+        h: &Head,
+        s: &[EntityVersion],
+        r: &[RefChange],
+    ) -> Result<(), BackendError> {
+        self.inner.create(g, h, s, r)
+    }
+    fn commit(
+        &mut self,
+        e: &str,
+        v: &[EntityVersion],
+        r: &[EntityKey],
+        c: &[RefChange],
+        t: &TransitionRecord,
+        h: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        self.control.publishing.set(true);
+        self.inner.commit(e, v, r, c, t, h)
+    }
+}
+fn no_op(m: &behavior_core::semantic::module::Module) -> behavior_core::migration::Migration {
+    let schema = behavior_core::schema(m).hash;
+    behavior_core::migration::admit_migration(m,m,&json!({"migration_ir":"0.1","name":"same_state_same_schema",
+        "source":schema,"target":schema,"constants":[],"requirements":[],"transforms":[],"retire":[]}).to_string()).unwrap()
+}
+fn genesis(m: &behavior_core::semantic::module::Module, trusted: bool) -> Genesis {
+    if trusted {
+        let p = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(include_str!(
+            "../../../tests/fixtures/governance-v2/evidence-policy-none.json"
+        ))
+        .unwrap();
+        behavior_store::store::genesis_v2_for(m, p, common::accounts_seed()).unwrap()
+    } else {
+        behavior_store::store::genesis_for(m, EvidencePolicy::none(), common::accounts_seed())
+    }
+}
+#[test]
+fn prepared_migration_never_rebases_onto_a_cooperating_writer() {
+    let m = common::accounts();
+    let migration = no_op(&m);
+    for trusted in [false, true] {
+        let mut fired_cases = 0;
+        let mut untriggered_cases = 0;
+        for boundary in 1..=16 {
+            let root = Root::new();
+            let control = Rc::new(Control::default());
+            let mut store = Store::create(
+                Interleaved {
+                    inner: root.backend(),
+                    control: Rc::clone(&control),
+                },
+                &m,
+                genesis(&m, trusted),
+            )
+            .unwrap();
+            let original = store.current_history().unwrap();
+            let prepared = store
+                .prepare_migration(&m, &m, &migration, common::T0, None)
+                .unwrap();
+            let mut other = Store::open(root.backend()).unwrap();
+            let request = RequestedInvocation::decode(&json!({"format":"behavior.invocation.v1","capability":"deposit","bindings":{"account":{"entity":"Account","id":"a1"}},"input":{"amount":"1.00"},"context":{}}).to_string()).unwrap().0.unwrap();
+            let bundle = other
+                .invoke(&m, &request, common::T0, None, None)
+                .unwrap()
+                .bundle
+                .unwrap();
+            let source = m.clone();
+            *control.writer.borrow_mut() = Some(Box::new(move || {
+                other
+                    .commit(&source, &bundle.evaluated_state, &bundle)
+                    .unwrap();
+            }));
+            control.remaining.set(Some(boundary));
+            let result = store.commit_prepared_migration(&m, &m, &migration, &prepared, None, None);
+            control.remaining.set(None);
+            if control.fired.get() {
+                fired_cases += 1;
+                assert!(
+                    result.is_err(),
+                    "prepared migration silently rebased: trusted={trusted}, head boundary={boundary}, reads={}, result={result:?}, original={original:?}",
+                    control.reads.get()
+                );
+                assert_eq!(store.current_history().unwrap().position, 1);
+                assert!(!store.backend().record(1).unwrap().unwrap().is_migration());
+                assert!(store.backend().record(2).unwrap().is_none());
+            } else {
+                untriggered_cases += 1;
+                let publication = result.unwrap();
+                let event = store.backend().record(1).unwrap().unwrap();
+                assert!(event.is_migration());
+                assert_eq!(event.committed_on, original.state_ref());
+                assert_eq!(event.previous_record, original.record);
+                assert_eq!(event.result_state, publication.result_state);
+                assert_eq!(store.current_history().unwrap().position, 1);
+                assert!(store.backend().record(2).unwrap().is_none());
+            }
+        }
+        assert!(
+            fired_cases > 0 && untriggered_cases > 0,
+            "interleaving and ordinary control must both run"
+        );
+    }
+}

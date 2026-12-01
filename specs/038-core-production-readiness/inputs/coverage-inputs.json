@@ -275,11 +275,13 @@
       ],
       "test_candidates": [
         "crates/behavior-core/tests/migration_admission.rs",
-        "crates/behavior-core/tests/migration_apply.rs"
+        "crates/behavior-core/tests/migration_apply.rs",
+        "crates/behavior-store/tests/prepared_migration_parent.rs"
       ],
       "contracts": [
         "specs/009-schema-evolution/contracts/migration-wire.md",
-        "specs/009-schema-evolution/contracts/migration-api.md"
+        "specs/009-schema-evolution/contracts/migration-api.md",
+        "specs/038-core-production-readiness/contracts/prepared-migration-parent.md"
       ],
       "required_correspondence": [
         "P1",
@@ -397,13 +399,17 @@
         "crates/behavior-store/tests/creation_contract.rs",
         "crates/behavior-store/tests/creation_recovery.rs",
         "consumer/tests/session.rs",
-        "crates/behavior-store/tests/session_documents.rs"
+        "crates/behavior-store/tests/session_documents.rs",
+        "crates/behavior-store/tests/prepared_migration_parent.rs",
+        "crates/behavior-cli/tests/cli_delivery.rs"
       ],
       "contracts": [
         "specs/038-core-production-readiness/contracts/session.md",
         "specs/038-core-production-readiness/contracts/journal.md",
         "specs/038-core-production-readiness/contracts/recovery.md",
-        "specs/038-core-production-readiness/contracts/session-documents.md"
+        "specs/038-core-production-readiness/contracts/session-documents.md",
+        "specs/038-core-production-readiness/contracts/prepared-migration-parent.md",
+        "specs/038-core-production-readiness/contracts/delivery.md"
       ],
       "required_correspondence": [
         "P4",

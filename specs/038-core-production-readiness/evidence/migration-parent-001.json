@@ -1,0 +1,108 @@
+{
+  "source_retention": {
+    "path": "evidence/migration-parent-sources-001/index.json",
+    "sha256": "846836d61e3cd4c9297378643f2a0564c8befb2f262b196351b97ec53d587f28"
+  },
+  "current_native_quality": {
+    "path": "evidence/current-native-quality-010.json",
+    "sha256": "785c9d0f7267bd4e69f630a860932d3c4e80d1928fe612364152915f7cabed40"
+  },
+  "controller_sha256": "e58f702ff7d5add9d6aed4f94da518cf5c7bd5d2fdff2b73a2879f081960eb6e",
+  "whole_product_complete": false,
+  "format": "core038.prepared-migration-parent.v1",
+  "checks": [
+    {
+      "run": "migration-parent-red001",
+      "receipt_sha256": "5867861c124718fddf80d50f2c98bc1bdc3f3e8817b85e4ff0a638c22ebfebfb",
+      "exit_code": 101,
+      "stop_reason": null,
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "wall_ns": 19606512333
+    },
+    {
+      "run": "migration-parent-red002",
+      "receipt_sha256": "10cff024409c5120905c4ecb013136808e6464f165b264c53e7c2d27fc45b6ca",
+      "exit_code": 101,
+      "stop_reason": null,
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "wall_ns": 19816102965
+    },
+    {
+      "run": "migration-parent-red003",
+      "receipt_sha256": "5454e844ee6c133c213fe1a2cba9c07afd8d2674d89b425f0189c7cec4faeccd",
+      "exit_code": 101,
+      "stop_reason": null,
+      "passed": 0,
+      "failed": 1,
+      "ignored": 0,
+      "wall_ns": 20249763119
+    },
+    {
+      "run": "migration-parent-green001",
+      "receipt_sha256": "89c26505da7894a172a888a503102dded5db9a47a33b84db3cb286205aa77b72",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 44012711651
+    },
+    {
+      "run": "migration-parent-green002",
+      "receipt_sha256": "0c2a5fa0231fb26d2da3ed04b7a769ab428a673e632bfb7aea69a42318fb3fe9",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 1,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 24462103856
+    },
+    {
+      "run": "migration-parent-scoped001",
+      "receipt_sha256": "298750e3cf03c1d1f389768c1666639922d0e63faade24f821fa9f9bab8a70ce",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 54,
+      "failed": 0,
+      "ignored": 1,
+      "wall_ns": 329094232401
+    },
+    {
+      "run": "migration-parent-clippy001",
+      "receipt_sha256": "c52d54d686e8094cd05b0c009a762278c5be5d2847c364ae72c8dda0245b644f",
+      "exit_code": null,
+      "stop_reason": "ArtifactGrowthLimit",
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 8196656315
+    },
+    {
+      "run": "migration-parent-clippy002",
+      "receipt_sha256": "fb989f689ce0dc3c3a9a414bc5c77f7a5dc759f9936c458ab673a6e5880a3a7c",
+      "exit_code": 0,
+      "stop_reason": null,
+      "passed": 0,
+      "failed": 0,
+      "ignored": 0,
+      "wall_ns": 44500156460
+    }
+  ],
+  "counterexample": "A legacy migration prepared at position0 was accepted at position2 after a genuine second Store deposit committed position1 between the original-parent check and a fresh head recapture. Red003 is the semantic counterexample; red001/002 are distinct rejected fixtures.",
+  "fix": "Carry the checked captured head and original rederived parent versions/outcome into the existing physical constructor and exact-parent CAS. Do not call fresh migrate after checking a prepared parent.",
+  "schedule_count": 32,
+  "per_history_format": {
+    "interrupted_and_rejected": 4,
+    "ordinary_complete_product_matches": 12
+  },
+  "history_formats": [
+    "legacy",
+    "trusted-none"
+  ],
+  "ordinary_comparison": "Every Committed field and complete serialized event/head equal an independent unchanged migrate route from the same genesis.",
+  "scope": "Exact-parent native correctness repair. No event/history/support format, identity, trust or finality change. Migration-operation response retention/recovery, complete native/P1-P8, full performance/lifecycle and independent release remain open."
+}

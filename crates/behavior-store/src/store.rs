@@ -545,13 +545,27 @@ impl<B: Backend> Store<B> {
             if evidence.is_some() {
                 return Err(invalid("trusted evidence cannot be used in legacy history"));
             }
-            if self.current_history()? != prepared.history {
+            let head = self.head()?;
+            if self.history_with_head(head.state_ref.position, &head)? != prepared.history {
                 return Err(StoreError::Contract {
                     code: "HISTORY_CONFLICT",
                     message: "prepared migration parent changed".into(),
                 });
             }
-            return self.migrate(migration, source, target, &prepared.commit_time, None);
+            // Keep the checked parent through publication. Calling migrate here
+            // would capture another head and could silently rebase the operation
+            // after a cooperating writer advanced the journal.
+            return self.commit_migration_outcome(
+                migration,
+                source,
+                target,
+                &head,
+                &again.parent_versions,
+                again.outcome,
+                &prepared.commit_time,
+                None,
+                None,
+            );
         }
         let head = self.head()?;
         if self.history_with_head(head.state_ref.position, &head)? != prepared.history {

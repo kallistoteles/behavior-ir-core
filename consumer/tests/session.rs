@@ -129,13 +129,52 @@ fn exercise<B: Backend>(
     let receipt = commit(&mut session);
     assert_eq!(receipt.history.position, 1);
     if deliver {
+        struct FailingSink {
+            remaining: Option<usize>,
+            bytes: Vec<u8>,
+            flushed: bool,
+        }
+        impl std::io::Write for FailingSink {
+            fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
+                let count = self.remaining.unwrap_or(bytes.len()).min(bytes.len());
+                if count == 0 {
+                    return Err(std::io::Error::other("public consumer write fault"));
+                }
+                self.bytes.extend_from_slice(&bytes[..count]);
+                if let Some(remaining) = &mut self.remaining {
+                    *remaining -= count;
+                }
+                Ok(count)
+            }
+            fn flush(&mut self) -> std::io::Result<()> {
+                self.flushed = true;
+                Err(std::io::Error::other("public consumer flush fault"))
+            }
+        }
+        for remaining in [Some(0), Some(17), None] {
+            let mut sink = FailingSink {
+                remaining,
+                bytes: Vec::new(),
+                flushed: false,
+            };
+            let failure = session.deliver(&mut sink).unwrap_err();
+            assert_eq!(failure.confirmed.as_deref(), Some(&receipt));
+            assert_eq!(session.confirmed(), Some(&receipt));
+            assert_eq!(session.history(), &receipt.history);
+            assert_eq!(session.status(), SessionStatus::CommittedUndelivered);
+            assert_eq!(sink.bytes, expected.as_bytes()[..sink.bytes.len()]);
+            assert_eq!(sink.flushed, remaining.is_none());
+            assert!(session.commit().is_err());
+            assert!(session.retry_pending().is_err());
+        }
         let mut delivered = Vec::new();
-        session.deliver(&mut delivered).unwrap();
+        assert_eq!(session.deliver(&mut delivered).unwrap(), receipt);
         assert_eq!(delivered, expected.as_bytes());
         assert_eq!(session.status(), SessionStatus::Ready);
     }
     drop(session);
     assert_eq!(store.current_history().unwrap(), receipt.history);
+    assert!(store.backend().record(2).unwrap().is_none());
     (m, origin, receipt.history, expected)
 }
 
