@@ -107,3 +107,5 @@ Cleanup117 reclaims only the closed raw endpoint037base and endpoint037memo n256
 Sharing118 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup118-manifest.json; no decoding or semantic status change is involved.
 
 Sharing119 preserves three closed identical reference-checker executables as one inode. Qualification precedes replacement in cleanup119-plan.json; cleanup119-manifest.json records the result. Proof exports, logs, source and the partial quota-failed executable remain intact.
+
+Sharing120 preserves five additional complete closed reference/relational checker copies as hardlinks to the qualified canonical checker. Each cleanup120-CASE-plan.json is written before replacement; its paired manifest records the allocated bytes reclaimed. All logical paths, bytes, modes and ownership remain. The relational-model-pilot-001 standard archive retains full project/source/proof products and their exact path/mode mappings; compiled products remain private and the historical partial quota-failed binary is untouched.

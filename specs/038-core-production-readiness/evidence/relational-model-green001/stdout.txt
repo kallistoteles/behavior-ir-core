@@ -1,0 +1,303 @@
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:27:3: error: unexpected token 'matches'; expected identifier
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:30:10: error: unexpected token 'matches'; expected ')' or term
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:40:10: error: unexpected token 'matches'; expected ')' or term
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:142:21: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 x_1 x_2 x_3 : Type) → Evaluation x_0 x_1 x_2 → (x_2 → Evaluation x_0 x_1 x_3) → Evaluation x_0 x_1 x_3
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:142:27: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.24 → Evaluation ?m.22 ?m.23 ?m.24
+  
+  Pure.pure : ?m.24 → ?m.22 ?m.24
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:141:65: error: unsolved goals
+ε event α : Type
+want : Bool
+body : α → Evaluation ε event Bool
+candidate : α
+rest : List α
+events : List event
+hit : body candidate = { outcome := Except.ok want, events := events }
+⊢ (Sequencing.bind { outcome := Except.ok want, events := events } fun value =>
+      if value = want then Sequencing.pure want else anyAll want body rest) =
+    { outcome := Except.ok want, events := events }
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:147:12: error: unexpected token 'matches'; expected term
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:154:15: error: unexpected token 'matches'; expected term
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:159:51: error: unexpected token 'matches'; expected term
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:172:52: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 x_1 x_2 x_3 : Type) → Evaluation x_0 x_1 x_2 → (x_2 → Evaluation x_0 x_1 x_3) → Evaluation x_0 x_1 x_3
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:172:58: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.60 → Evaluation ?m.58 ?m.59 ?m.60
+  
+  Pure.pure : ?m.60 → ?m.58 ?m.60
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:172:52: error: Ambiguous term
+  bind
+Possible interpretations:
+  Sequencing.bind : Evaluation ?m.59 ?m.60 ?m.61 → (?m.61 → Evaluation ?m.59 ?m.60 ?m.62) → Evaluation ?m.59 ?m.60 ?m.62
+  
+  Bind.bind : ?m.59 ?m.61 → (?m.61 → ?m.59 ?m.62) → ?m.59 ?m.62
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:172:58: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.61 → Evaluation ?m.59 ?m.60 ?m.61
+  
+  Pure.pure : ?m.61 → ?m.59 ?m.61
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:171:27: error: unsolved goals
+case cons.false
+ε event α : Type
+predicate : α → Bool
+candidate : α
+rest : List α
+ih : anyAll true (fun candidate => Sequencing.pure (predicate candidate)) rest = Sequencing.pure (rest.any predicate)
+h : predicate candidate = false
+⊢ (Sequencing.bind (Sequencing.pure false) fun value =>
+      if value = true then Sequencing.pure true else Sequencing.pure (rest.any predicate)) =
+    Sequencing.pure (rest.any predicate)
+
+case cons.true
+ε event α : Type
+predicate : α → Bool
+candidate : α
+rest : List α
+ih : anyAll true (fun candidate => Sequencing.pure (predicate candidate)) rest = Sequencing.pure (rest.any predicate)
+h : predicate candidate = true
+⊢ (Sequencing.bind (Sequencing.pure true) fun value =>
+      if value = true then Sequencing.pure true else Sequencing.pure (rest.any predicate)) =
+    Sequencing.pure true
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:180:52: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 x_1 x_2 x_3 : Type) → Evaluation x_0 x_1 x_2 → (x_2 → Evaluation x_0 x_1 x_3) → Evaluation x_0 x_1 x_3
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:180:58: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.60 → Evaluation ?m.58 ?m.59 ?m.60
+  
+  Pure.pure : ?m.60 → ?m.58 ?m.60
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:180:52: error: Ambiguous term
+  bind
+Possible interpretations:
+  Sequencing.bind : Evaluation ?m.59 ?m.60 ?m.61 → (?m.61 → Evaluation ?m.59 ?m.60 ?m.62) → Evaluation ?m.59 ?m.60 ?m.62
+  
+  Bind.bind : ?m.59 ?m.61 → (?m.61 → ?m.59 ?m.62) → ?m.59 ?m.62
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:180:58: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.61 → Evaluation ?m.59 ?m.60 ?m.61
+  
+  Pure.pure : ?m.61 → ?m.59 ?m.61
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:179:27: error: unsolved goals
+case cons.false
+ε event α : Type
+predicate : α → Bool
+candidate : α
+rest : List α
+ih : anyAll false (fun candidate => Sequencing.pure (predicate candidate)) rest = Sequencing.pure (rest.all predicate)
+h : predicate candidate = false
+⊢ (Sequencing.bind (Sequencing.pure false) fun value =>
+      if value = false then Sequencing.pure false else Sequencing.pure (rest.all predicate)) =
+    Sequencing.pure false
+
+case cons.true
+ε event α : Type
+predicate : α → Bool
+candidate : α
+rest : List α
+ih : anyAll false (fun candidate => Sequencing.pure (predicate candidate)) rest = Sequencing.pure (rest.all predicate)
+h : predicate candidate = true
+⊢ (Sequencing.bind (Sequencing.pure true) fun value =>
+      if value = false then Sequencing.pure false else Sequencing.pure (rest.all predicate)) =
+    Sequencing.pure (rest.all predicate)
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:187:36: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 x_1 x_2 x_3 : Type) → Evaluation x_0 x_1 x_2 → (x_2 → Evaluation x_0 x_1 x_3) → Evaluation x_0 x_1 x_3
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:187:42: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.29 → Evaluation ?m.27 ?m.28 ?m.29
+  
+  Pure.pure : ?m.29 → ?m.27 ?m.29
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:186:70: error: unsolved goals
+ε event α key : Type
+inst✝ : DecidableEq key
+seen : List key
+body : α → Evaluation ε event key
+candidate : α
+rest : List α
+value : key
+events : List event
+hit : body candidate = { outcome := Except.ok value, events := events }
+duplicate : value ∈ seen
+⊢ (Sequencing.bind { outcome := Except.ok value, events := events } fun value =>
+      if value ∈ seen then Sequencing.pure false else uniqueFrom (value :: seen) body rest) =
+    { outcome := Except.ok false, events := events }
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:187:25: error: This simp argument is unused:
+  duplicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [uniqueFrom, hit, bind, pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:193:29: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 x_1 x_2 : Type) → x_2 → Evaluation x_0 x_1 x_2
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:193:8: error: unsolved goals
+case nil
+ε event key : Type
+inst✝ : DecidableEq key
+seen : List key
+⊢ (Sequencing.pure true).outcome = Except.ok true
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:196:24: error: Ambiguous term
+  bind
+Possible interpretations:
+  Sequencing.bind : Evaluation ?m.57 ?m.58 ?m.59 → (?m.59 → Evaluation ?m.57 ?m.58 ?m.60) → Evaluation ?m.57 ?m.58 ?m.60
+  
+  Bind.bind : ?m.57 ?m.59 → (?m.59 → ?m.57 ?m.60) → ?m.57 ?m.60
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:196:30: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.59 → Evaluation ?m.57 ?m.58 ?m.59
+  
+  Pure.pure : ?m.59 → ?m.57 ?m.59
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:196:4: error: unsolved goals
+case pos
+ε event key : Type
+inst✝ : DecidableEq key
+candidate : key
+rest : List key
+ih :
+  ∀ (seen : List key),
+    (uniqueFrom seen (fun value => Sequencing.pure value) rest).outcome = Except.ok true ↔
+      rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen
+seen : List key
+duplicate : candidate ∈ seen
+⊢ ¬(Sequencing.bind (Sequencing.pure candidate) fun value =>
+          if value ∈ seen then Sequencing.pure false
+          else uniqueFrom (value :: seen) (fun value => Sequencing.pure value) rest).outcome =
+      Except.ok true
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:197:29: error: Ambiguous term
+  bind
+Possible interpretations:
+  Sequencing.bind : Evaluation ?m.58 ?m.59 ?m.60 → (?m.60 → Evaluation ?m.58 ?m.59 ?m.61) → Evaluation ?m.58 ?m.59 ?m.61
+  
+  Bind.bind : ?m.58 ?m.60 → (?m.60 → ?m.58 ?m.61) → ?m.58 ?m.61
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:197:35: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.60 → Evaluation ?m.58 ?m.59 ?m.60
+  
+  Pure.pure : ?m.60 → ?m.58 ?m.60
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:197:41: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:198:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (uniqueFrom ?seen (fun value => Sequencing.pure value) rest).outcome = Except.ok true
+in the target expression
+  (Sequencing.bind (Sequencing.pure candidate) fun value =>
+          if value ∈ seen then Sequencing.pure false
+          else uniqueFrom (value :: seen) (fun value => Sequencing.pure value) rest).outcome =
+      Except.ok true ↔
+    (candidate :: rest).Nodup ∧ ∀ (value : key), value ∈ candidate :: rest → ¬value ∈ seen
+
+case neg
+ε event key : Type
+inst✝ : DecidableEq key
+candidate : key
+rest : List key
+ih :
+  ∀ (seen : List key),
+    (uniqueFrom seen (fun value => Sequencing.pure value) rest).outcome = Except.ok true ↔
+      rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen
+seen : List key
+duplicate : ¬candidate ∈ seen
+⊢ (Sequencing.bind (Sequencing.pure candidate) fun value =>
+          if value ∈ seen then Sequencing.pure false
+          else uniqueFrom (value :: seen) (fun value => Sequencing.pure value) rest).outcome =
+      Except.ok true ↔
+    (candidate :: rest).Nodup ∧ ∀ (value : key), value ∈ candidate :: rest → ¬value ∈ seen
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:197:41: error: This simp argument is unused:
+  if_neg duplicate
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [uniqueFrom, bind, pure]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:210:50: error: Invalid simp theorem: Expected a proposition, but found
+  (x_0 x_1 x_2 x_3 : Type) → Evaluation x_0 x_1 x_2 → (x_2 → Evaluation x_0 x_1 x_3) → Evaluation x_0 x_1 x_3
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:210:56: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.59 → Evaluation ?m.57 ?m.58 ?m.59
+  
+  Pure.pure : ?m.59 → ?m.57 ?m.59
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:210:50: error: Ambiguous term
+  bind
+Possible interpretations:
+  Sequencing.bind : Evaluation ?m.58 ?m.59 ?m.60 → (?m.60 → Evaluation ?m.58 ?m.59 ?m.61) → Evaluation ?m.58 ?m.59 ?m.61
+  
+  Bind.bind : ?m.58 ?m.60 → (?m.60 → ?m.58 ?m.61) → ?m.58 ?m.61
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:210:56: error: Ambiguous term
+  pure
+Possible interpretations:
+  Sequencing.pure : ?m.60 → Evaluation ?m.58 ?m.59 ?m.60
+  
+  Pure.pure : ?m.60 → ?m.58 ?m.60
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:209:92: error: unsolved goals
+case false
+ε event α payload : Type
+body : α → Evaluation ε event (payload × Rat)
+candidate : α
+old value : payload
+q : Rat
+events : List event
+evaluated : body candidate = { outcome := Except.ok (value, q), events := events }
+⊢ (Sequencing.bind { outcome := Except.ok (value, q), events := events } fun value =>
+      Sequencing.pure (if q < value.snd then some value else some (old, q))) =
+    { outcome := Except.ok (some (old, q)), events := events }
+
+case true
+ε event α payload : Type
+body : α → Evaluation ε event (payload × Rat)
+candidate : α
+old value : payload
+q : Rat
+events : List event
+evaluated : body candidate = { outcome := Except.ok (value, q), events := events }
+⊢ (Sequencing.bind { outcome := Except.ok (value, q), events := events } fun value =>
+      Sequencing.pure (if value.snd < q then some value else some (old, q))) =
+    { outcome := Except.ok (some (old, q)), events := events }
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:217:48: error: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:218:8: error: Ambiguous term
+  bind
+Possible interpretations:
+  Sequencing.bind : Evaluation ?m.27 ?m.28 ?m.29 → (?m.29 → Evaluation ?m.27 ?m.28 ?m.30) → Evaluation ?m.27 ?m.28 ?m.30
+  
+  Bind.bind : ?m.27 ?m.29 → (?m.29 → ?m.27 ?m.30) → ?m.27 ?m.30
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:216:98: error: unsolved goals
+ε event α : Type
+onNumeric : NumericError → ε
+body : α → Evaluation ε event Int
+acc : Int
+candidate : α
+rest : List α
+value : Int
+events : List event
+evaluated : body candidate = { outcome := Except.ok value, events := events }
+overflow : ¬IntValid (acc + value)
+⊢ (Sequencing.bind { outcome := Except.ok value, events := events } fun value =>
+      Sequencing.bind
+        (match if IntValid (acc + value) then Except.ok (acc + value) else Except.error NumericError.overflow with
+        | Except.ok value => Sequencing.pure value
+        | Except.error error => { outcome := Except.error (onNumeric error), events := [] })
+        fun next => sumIntFrom onNumeric body next rest) =
+    { outcome := Except.error (onNumeric NumericError.overflow), events := events }
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline/project/Core038/Relational.lean:217:48: error: This simp argument is unused:
+  if_neg overflow
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [sumIntFrom, evaluated, checkedInt]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+

@@ -1,0 +1,36 @@
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/eager-fold/project/Core038/Relational.lean:145:65: error: unsolved goals
+ε event α : Type
+want : Bool
+body : α → Evaluation ε event Bool
+candidate : α
+rest : List α
+events : List event
+hit : body candidate = { outcome := Except.ok want, events := events }
+⊢ (match (anyAll want body rest).outcome with
+        | Except.error error => { outcome := Except.error error, events := (anyAll want body rest).events }
+        | Except.ok value => { outcome := Except.ok want, events := (anyAll want body rest).events }).outcome =
+      Except.ok want ∧
+    (match (anyAll want body rest).outcome with
+        | Except.error error => { outcome := Except.error error, events := (anyAll want body rest).events }
+        | Except.ok value => { outcome := Except.ok want, events := (anyAll want body rest).events }).events =
+      []
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/eager-fold/project/Core038/Relational.lean:175:27: error: unsolved goals
+case cons.true
+ε event α : Type
+predicate : α → Bool
+candidate : α
+rest : List α
+ih : anyAll true (fun candidate => Sequencing.pure (predicate candidate)) rest = Sequencing.pure (rest.any predicate)
+h : predicate candidate = true
+⊢ (Sequencing.bind (Sequencing.pure (rest.any predicate)) fun x => Sequencing.pure true) = Sequencing.pure true
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/eager-fold/project/Core038/Relational.lean:184:27: error: unsolved goals
+case cons.false
+ε event α : Type
+predicate : α → Bool
+candidate : α
+rest : List α
+ih : anyAll false (fun candidate => Sequencing.pure (predicate candidate)) rest = Sequencing.pure (rest.all predicate)
+h : predicate candidate = false
+⊢ (Sequencing.bind (Sequencing.pure (rest.all predicate)) fun x => Sequencing.pure false) = Sequencing.pure false
+
+

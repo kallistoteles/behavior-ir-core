@@ -1,0 +1,1313 @@
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline4/project/Core038/RelationalChecks.lean:66:89: error: Tactic `decide` failed to reduce
+  @decide
+    ((match
+          (match do
+              let next ←
+                checkedExact
+                    (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                      (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+              Except.ok next with
+            | Except.ok value => { outcome := Except.ok value, events := [] }
+            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+        | Except.error error =>
+          { outcome := Except.error error,
+            events :=
+              (match do
+                  let next ←
+                    checkedExact
+                        (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                  Except.ok next with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+        | Except.ok value =>
+          {
+            outcome :=
+              (match
+                  (match do
+                      let next ←
+                        checkedExact
+                            (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                              (value.den * (↑(9 * 10 ^ 27)).den))
+                      Except.ok next with
+                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                    | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                | Except.ok value_1 =>
+                  {
+                    outcome :=
+                      (match
+                          (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                      (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                        | Except.ok value =>
+                          {
+                            outcome :=
+                              (match
+                                  if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                  else Except.error NumericError.notRepresentable with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                            events :=
+                              (match do
+                                    let next ←
+                                      checkedExact
+                                          (mkRat
+                                            (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                              (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                            (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                    Except.ok next with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error =>
+                                    { outcome := Except.error (id error), events := [] }).events ++
+                                (match
+                                    if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                    else Except.error NumericError.notRepresentable with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error =>
+                                    { outcome := Except.error (id error), events := [] }).events }).outcome,
+                    events :=
+                      (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                    (value.den * (↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                        ([-↑(9 * 10 ^ 27)] ++
+                          (match
+                              (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error =>
+                                  { outcome := Except.error (id error), events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events }
+                            | Except.ok value =>
+                              {
+                                outcome :=
+                                  (match
+                                      if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                      else Except.error NumericError.notRepresentable with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).outcome,
+                                events :=
+                                  (match do
+                                        let next ←
+                                          checkedExact
+                                              (mkRat
+                                                (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                  (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                        Except.ok next with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events ++
+                                    (match
+                                        if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                        else Except.error NumericError.notRepresentable with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error),
+                                          events := [] }).events }).events) }).outcome,
+            events :=
+              (match do
+                    let next ←
+                      checkedExact
+                          (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                            (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                    Except.ok next with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                ([↑(9 * 10 ^ 27)] ++
+                  (match
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                      (value.den * (↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                    | Except.ok value_1 =>
+                      {
+                        outcome :=
+                          (match
+                              (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error =>
+                                  { outcome := Except.error (id error), events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events }
+                            | Except.ok value =>
+                              {
+                                outcome :=
+                                  (match
+                                      if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                      else Except.error NumericError.notRepresentable with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).outcome,
+                                events :=
+                                  (match do
+                                        let next ←
+                                          checkedExact
+                                              (mkRat
+                                                (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                  (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                        Except.ok next with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events ++
+                                    (match
+                                        if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                        else Except.error NumericError.notRepresentable with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events }).outcome,
+                        events :=
+                          (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                        (value.den * (↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                            ([-↑(9 * 10 ^ 27)] ++
+                              (match
+                                  (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).outcome with
+                                | Except.error error =>
+                                  { outcome := Except.error error,
+                                    events :=
+                                      (match do
+                                          let next ←
+                                            checkedExact
+                                                (mkRat
+                                                  (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                    (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                  (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                          Except.ok next with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error), events := [] }).events }
+                                | Except.ok value =>
+                                  {
+                                    outcome :=
+                                      (match
+                                          if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                          else Except.error NumericError.notRepresentable with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error), events := [] }).outcome,
+                                    events :=
+                                      (match do
+                                            let next ←
+                                              checkedExact
+                                                  (mkRat
+                                                    (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                      (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                    (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                            Except.ok next with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error error =>
+                                            { outcome := Except.error (id error), events := [] }).events ++
+                                        (match
+                                            if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                            else Except.error NumericError.notRepresentable with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error error =>
+                                            { outcome := Except.error (id error),
+                                              events := [] }).events }).events) }).events) }).outcome =
+      Except.ok ↑(9 * 10 ^ 27))
+    (instDecidableEqExcept_core038
+      (match
+          (match do
+              let next ←
+                checkedExact
+                    (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                      (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+              Except.ok next with
+            | Except.ok value => { outcome := Except.ok value, events := [] }
+            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+        | Except.error error =>
+          { outcome := Except.error error,
+            events :=
+              (match do
+                  let next ←
+                    checkedExact
+                        (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                  Except.ok next with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+        | Except.ok value =>
+          {
+            outcome :=
+              (match
+                  (match do
+                      let next ←
+                        checkedExact
+                            (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                              (value.den * (↑(9 * 10 ^ 27)).den))
+                      Except.ok next with
+                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                    | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                | Except.ok value_1 =>
+                  {
+                    outcome :=
+                      (match
+                          (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                      (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                        | Except.error error =>
+                          { outcome := Except.error error,
+                            events :=
+                              (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                        | Except.ok value =>
+                          {
+                            outcome :=
+                              (match
+                                  if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                  else Except.error NumericError.notRepresentable with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                            events :=
+                              (match do
+                                    let next ←
+                                      checkedExact
+                                          (mkRat
+                                            (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                              (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                            (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                    Except.ok next with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error =>
+                                    { outcome := Except.error (id error), events := [] }).events ++
+                                (match
+                                    if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                    else Except.error NumericError.notRepresentable with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error =>
+                                    { outcome := Except.error (id error), events := [] }).events }).outcome,
+                    events :=
+                      (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                    (value.den * (↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                        ([-↑(9 * 10 ^ 27)] ++
+                          (match
+                              (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error =>
+                                  { outcome := Except.error (id error), events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events }
+                            | Except.ok value =>
+                              {
+                                outcome :=
+                                  (match
+                                      if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                      else Except.error NumericError.notRepresentable with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).outcome,
+                                events :=
+                                  (match do
+                                        let next ←
+                                          checkedExact
+                                              (mkRat
+                                                (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                  (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                        Except.ok next with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events ++
+                                    (match
+                                        if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                        else Except.error NumericError.notRepresentable with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error),
+                                          events := [] }).events }).events) }).outcome,
+            events :=
+              (match do
+                    let next ←
+                      checkedExact
+                          (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                            (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                    Except.ok next with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                ([↑(9 * 10 ^ 27)] ++
+                  (match
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                      (value.den * (↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                    | Except.ok value_1 =>
+                      {
+                        outcome :=
+                          (match
+                              (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error =>
+                                  { outcome := Except.error (id error), events := [] }).outcome with
+                            | Except.error error =>
+                              { outcome := Except.error error,
+                                events :=
+                                  (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events }
+                            | Except.ok value =>
+                              {
+                                outcome :=
+                                  (match
+                                      if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                      else Except.error NumericError.notRepresentable with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).outcome,
+                                events :=
+                                  (match do
+                                        let next ←
+                                          checkedExact
+                                              (mkRat
+                                                (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                  (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                        Except.ok next with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events ++
+                                    (match
+                                        if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                        else Except.error NumericError.notRepresentable with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events }).outcome,
+                        events :=
+                          (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                        (value.den * (↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                            ([-↑(9 * 10 ^ 27)] ++
+                              (match
+                                  (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).outcome with
+                                | Except.error error =>
+                                  { outcome := Except.error error,
+                                    events :=
+                                      (match do
+                                          let next ←
+                                            checkedExact
+                                                (mkRat
+                                                  (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                    (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                  (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                          Except.ok next with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error), events := [] }).events }
+                                | Except.ok value =>
+                                  {
+                                    outcome :=
+                                      (match
+                                          if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                          else Except.error NumericError.notRepresentable with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error), events := [] }).outcome,
+                                    events :=
+                                      (match do
+                                            let next ←
+                                              checkedExact
+                                                  (mkRat
+                                                    (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                      (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                    (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                            Except.ok next with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error error =>
+                                            { outcome := Except.error (id error), events := [] }).events ++
+                                        (match
+                                            if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                            else Except.error NumericError.notRepresentable with
+                                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                                          | Except.error error =>
+                                            { outcome := Except.error (id error),
+                                              events := [] }).events }).events) }).events) }).outcome
+      (Except.ok ↑(9 * 10 ^ 27)))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, `instDecidableEqExcept_core038`, `instDecidableExactValid`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match
+    (match
+        (match do
+            let next ←
+              checkedExact
+                  (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                    (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+            Except.ok next with
+          | Except.ok value => { outcome := Except.ok value, events := [] }
+          | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+      | Except.error error =>
+        { outcome := Except.error error,
+          events :=
+            (match do
+                let next ←
+                  checkedExact
+                      (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                        (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                Except.ok next with
+              | Except.ok value => { outcome := Except.ok value, events := [] }
+              | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+      | Except.ok value =>
+        {
+          outcome :=
+            (match
+                (match do
+                    let next ←
+                      checkedExact
+                          (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                            (value.den * (↑(9 * 10 ^ 27)).den))
+                    Except.ok next with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+              | Except.error error =>
+                { outcome := Except.error error,
+                  events :=
+                    (match do
+                        let next ←
+                          checkedExact
+                              (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                (value.den * (↑(9 * 10 ^ 27)).den))
+                        Except.ok next with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+              | Except.ok value_1 =>
+                {
+                  outcome :=
+                    (match
+                        (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                    (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                      | Except.error error =>
+                        { outcome := Except.error error,
+                          events :=
+                            (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat
+                                        (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                        (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                      | Except.ok value =>
+                        {
+                          outcome :=
+                            (match
+                                if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                else Except.error NumericError.notRepresentable with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                          events :=
+                            (match do
+                                  let next ←
+                                    checkedExact
+                                        (mkRat
+                                          (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                          (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                  Except.ok next with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                              (match
+                                  if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                  else Except.error NumericError.notRepresentable with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error =>
+                                  { outcome := Except.error (id error), events := [] }).events }).outcome,
+                  events :=
+                    (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                      ([-↑(9 * 10 ^ 27)] ++
+                        (match
+                            (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat
+                                        (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                        (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (match do
+                                    let next ←
+                                      checkedExact
+                                          (mkRat
+                                            (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                              (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                            (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                    Except.ok next with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                          | Except.ok value =>
+                            {
+                              outcome :=
+                                (match
+                                    if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                    else Except.error NumericError.notRepresentable with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                              events :=
+                                (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events ++
+                                  (match
+                                      if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                      else Except.error NumericError.notRepresentable with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error),
+                                        events := [] }).events }).events) }).outcome,
+          events :=
+            (match do
+                  let next ←
+                    checkedExact
+                        (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                  Except.ok next with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+              ([↑(9 * 10 ^ 27)] ++
+                (match
+                    (match do
+                        let next ←
+                          checkedExact
+                              (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                (value.den * (↑(9 * 10 ^ 27)).den))
+                        Except.ok next with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                  | Except.error error =>
+                    { outcome := Except.error error,
+                      events :=
+                        (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                    (value.den * (↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                  | Except.ok value_1 =>
+                    {
+                      outcome :=
+                        (match
+                            (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat
+                                        (value_1.num * ↑(-↑(9 * 10 ^ 27)).den + (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                        (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (match do
+                                    let next ←
+                                      checkedExact
+                                          (mkRat
+                                            (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                              (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                            (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                    Except.ok next with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                          | Except.ok value =>
+                            {
+                              outcome :=
+                                (match
+                                    if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                    else Except.error NumericError.notRepresentable with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                              events :=
+                                (match do
+                                      let next ←
+                                        checkedExact
+                                            (mkRat
+                                              (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                              (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                      Except.ok next with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events ++
+                                  (match
+                                      if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                      else Except.error NumericError.notRepresentable with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events }).outcome,
+                      events :=
+                        (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                      (value.den * (↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                          ([-↑(9 * 10 ^ 27)] ++
+                            (match
+                                (match do
+                                    let next ←
+                                      checkedExact
+                                          (mkRat
+                                            (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                              (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                            (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                    Except.ok next with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error =>
+                                    { outcome := Except.error (id error), events := [] }).outcome with
+                              | Except.error error =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match do
+                                        let next ←
+                                          checkedExact
+                                              (mkRat
+                                                (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                  (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                        Except.ok next with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events }
+                              | Except.ok value =>
+                                {
+                                  outcome :=
+                                    (match
+                                        if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                        else Except.error NumericError.notRepresentable with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).outcome,
+                                  events :=
+                                    (match do
+                                          let next ←
+                                            checkedExact
+                                                (mkRat
+                                                  (value_1.num * ↑(-↑(9 * 10 ^ 27)).den +
+                                                    (-↑(9 * 10 ^ 27)).num * ↑value_1.den)
+                                                  (value_1.den * (-↑(9 * 10 ^ 27)).den))
+                                          Except.ok next with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error), events := [] }).events ++
+                                      (match
+                                          if (List.range 29).any (decimalAt value) = true then Except.ok value
+                                          else Except.error NumericError.notRepresentable with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error),
+                                            events := [] }).events }).events) }).events) }).outcome,
+    Except.ok ↑(9 * 10 ^ 27) with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline4/project/Core038/RelationalChecks.lean:69:96: error: Tactic `decide` failed to reduce
+  @decide
+    ((match
+          (match do
+              let next ←
+                checkedExact
+                    (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                      (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+              Except.ok next with
+            | Except.ok value => { outcome := Except.ok value, events := [] }
+            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+        | Except.error error =>
+          { outcome := Except.error error,
+            events :=
+              (match do
+                  let next ←
+                    checkedExact
+                        (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                  Except.ok next with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+        | Except.ok value =>
+          {
+            outcome :=
+              (match
+                  (match do
+                      let next ←
+                        checkedExact
+                            (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                              (value.den * (↑(9 * 10 ^ 27)).den))
+                      Except.ok next with
+                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                    | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                | Except.ok value_1 =>
+                  {
+                    outcome :=
+                      (match
+                          if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                          else Except.error NumericError.notRepresentable with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                    events :=
+                      (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                    (value.den * (↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                        (match
+                            if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                            else Except.error NumericError.notRepresentable with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error =>
+                            { outcome := Except.error (id error), events := [] }).events }).outcome,
+            events :=
+              (match do
+                    let next ←
+                      checkedExact
+                          (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                            (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                    Except.ok next with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                ([↑(9 * 10 ^ 27)] ++
+                  (match
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                      (value.den * (↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                    | Except.ok value_1 =>
+                      {
+                        outcome :=
+                          (match
+                              if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                              else Except.error NumericError.notRepresentable with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                        events :=
+                          (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                        (value.den * (↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                            (match
+                                if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                                else Except.error NumericError.notRepresentable with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error =>
+                                { outcome := Except.error (id error), events := [] }).events }).events) }).outcome =
+      Except.error NumericError.notRepresentable)
+    (instDecidableEqExcept_core038
+      (match
+          (match do
+              let next ←
+                checkedExact
+                    (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                      (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+              Except.ok next with
+            | Except.ok value => { outcome := Except.ok value, events := [] }
+            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+        | Except.error error =>
+          { outcome := Except.error error,
+            events :=
+              (match do
+                  let next ←
+                    checkedExact
+                        (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                  Except.ok next with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+        | Except.ok value =>
+          {
+            outcome :=
+              (match
+                  (match do
+                      let next ←
+                        checkedExact
+                            (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                              (value.den * (↑(9 * 10 ^ 27)).den))
+                      Except.ok next with
+                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                    | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                | Except.ok value_1 =>
+                  {
+                    outcome :=
+                      (match
+                          if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                          else Except.error NumericError.notRepresentable with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                    events :=
+                      (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                    (value.den * (↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                        (match
+                            if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                            else Except.error NumericError.notRepresentable with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error =>
+                            { outcome := Except.error (id error), events := [] }).events }).outcome,
+            events :=
+              (match do
+                    let next ←
+                      checkedExact
+                          (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                            (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                    Except.ok next with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                ([↑(9 * 10 ^ 27)] ++
+                  (match
+                      (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                    | Except.error error =>
+                      { outcome := Except.error error,
+                        events :=
+                          (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                      (value.den * (↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                    | Except.ok value_1 =>
+                      {
+                        outcome :=
+                          (match
+                              if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                              else Except.error NumericError.notRepresentable with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                        events :=
+                          (match do
+                                let next ←
+                                  checkedExact
+                                      (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                        (value.den * (↑(9 * 10 ^ 27)).den))
+                                Except.ok next with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                            (match
+                                if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                                else Except.error NumericError.notRepresentable with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error =>
+                                { outcome := Except.error (id error), events := [] }).events }).events) }).outcome
+      (Except.error NumericError.notRepresentable))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, `instDecidableEqExcept_core038`, `instDecidableExactValid`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match
+    (match
+        (match do
+            let next ←
+              checkedExact
+                  (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                    (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+            Except.ok next with
+          | Except.ok value => { outcome := Except.ok value, events := [] }
+          | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+      | Except.error error =>
+        { outcome := Except.error error,
+          events :=
+            (match do
+                let next ←
+                  checkedExact
+                      (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                        (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                Except.ok next with
+              | Except.ok value => { outcome := Except.ok value, events := [] }
+              | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+      | Except.ok value =>
+        {
+          outcome :=
+            (match
+                (match do
+                    let next ←
+                      checkedExact
+                          (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                            (value.den * (↑(9 * 10 ^ 27)).den))
+                    Except.ok next with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+              | Except.error error =>
+                { outcome := Except.error error,
+                  events :=
+                    (match do
+                        let next ←
+                          checkedExact
+                              (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                (value.den * (↑(9 * 10 ^ 27)).den))
+                        Except.ok next with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+              | Except.ok value_1 =>
+                {
+                  outcome :=
+                    (match
+                        if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                        else Except.error NumericError.notRepresentable with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                  events :=
+                    (match do
+                          let next ←
+                            checkedExact
+                                (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                  (value.den * (↑(9 * 10 ^ 27)).den))
+                          Except.ok next with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                      (match
+                          if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                          else Except.error NumericError.notRepresentable with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events }).outcome,
+          events :=
+            (match do
+                  let next ←
+                    checkedExact
+                        (mkRat (Rat.num 0 * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (↑(9 * 10 ^ 27)).den))
+                  Except.ok next with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+              ([↑(9 * 10 ^ 27)] ++
+                (match
+                    (match do
+                        let next ←
+                          checkedExact
+                              (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                (value.den * (↑(9 * 10 ^ 27)).den))
+                        Except.ok next with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                  | Except.error error =>
+                    { outcome := Except.error error,
+                      events :=
+                        (match do
+                            let next ←
+                              checkedExact
+                                  (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                    (value.den * (↑(9 * 10 ^ 27)).den))
+                            Except.ok next with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                  | Except.ok value_1 =>
+                    {
+                      outcome :=
+                        (match
+                            if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                            else Except.error NumericError.notRepresentable with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                      events :=
+                        (match do
+                              let next ←
+                                checkedExact
+                                    (mkRat (value.num * ↑(↑(9 * 10 ^ 27)).den + (↑(9 * 10 ^ 27)).num * ↑value.den)
+                                      (value.den * (↑(9 * 10 ^ 27)).den))
+                              Except.ok next with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                          (match
+                              if (List.range 29).any (decimalAt value_1) = true then Except.ok value_1
+                              else Except.error NumericError.notRepresentable with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error =>
+                              { outcome := Except.error (id error), events := [] }).events }).events) }).outcome,
+    Except.error NumericError.notRepresentable with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline4/project/Core038/RelationalChecks.lean:73:70: error: Tactic `decide` failed to reduce
+  @decide
+    ((if (List.range 29).any (decimalAt (mkRat 1 3)) = true then Except.ok (mkRat 1 3)
+      else Except.error NumericError.notRepresentable) =
+      Except.error NumericError.notRepresentable)
+    (instDecidableEqExcept_core038
+      (if (List.range 29).any (decimalAt (mkRat 1 3)) = true then Except.ok (mkRat 1 3)
+      else Except.error NumericError.notRepresentable)
+      (Except.error NumericError.notRepresentable))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqExcept_core038`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decLe`, `Nat.decLt`, and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match
+    if (List.range 29).any (decimalAt (mkRat 1 3)) = true then Except.ok (mkRat 1 3)
+    else Except.error NumericError.notRepresentable,
+    Except.error NumericError.notRepresentable with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+
+

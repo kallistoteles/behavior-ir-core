@@ -1,0 +1,94 @@
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/forget-seen/project/Core038/Relational.lean:206:6: error: `grind` failed
+case grind.1.1
+ε event key : Type
+inst : DecidableEq key
+candidate : key
+rest : List key
+ih :
+  ∀ (seen : List key),
+    (uniqueFrom seen (fun value => Sequencing.pure value) rest).outcome = Except.ok true ↔
+      rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen
+seen : List key
+duplicate : ¬candidate ∈ seen
+h :
+  (rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen) =
+    (candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen)
+left : rest.Nodup
+left_1 : ∀ (value : key), value ∈ rest → ¬value ∈ seen
+right_1 : candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen
+h_2 : candidate ∈ rest
+⊢ False
+[grind] Goal diagnostics
+  [facts] Asserted facts
+    [prop] ∀ (seen : List key),
+          ((uniqueFrom seen (fun value => Sequencing.pure value) rest).outcome = Except.ok true) =
+            (rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen)
+    [prop] ¬candidate ∈ seen
+    [prop] (rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen) =
+          (candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen)
+    [prop] rest.Nodup = ∀ (a : key), List.count a rest ≤ 1
+    [prop] rest.Nodup = List.Pairwise (fun x1 x2 => ¬x1 = x2) rest
+    [prop] rest.Nodup
+    [prop] ∀ (value : key), value ∈ rest → ¬value ∈ seen
+    [prop] candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen
+    [prop] candidate ∈ rest → ¬candidate ∈ seen
+    [prop] candidate ∈ rest
+  [eqc] True propositions
+    [prop] rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen
+    [prop] rest.Nodup
+    [prop] candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen
+    [prop] (rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen) =
+          (candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen)
+    [prop] candidate ∈ rest
+    [prop] ∀ (value : key), value ∈ rest → ¬value ∈ seen
+    [prop] ∀ (seen : List key),
+          ((uniqueFrom seen (fun value => Sequencing.pure value) rest).outcome = Except.ok true) =
+            (rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen)
+    [prop] ¬candidate ∈ seen
+    [prop] rest.Nodup = List.Pairwise (fun x1 x2 => ¬x1 = x2) rest
+    [prop] rest.Nodup = ∀ (a : key), List.count a rest ≤ 1
+    [prop] List.Pairwise (fun x1 x2 => ¬x1 = x2) rest
+    [prop] ∀ (a : key), List.count a rest ≤ 1
+    [prop] candidate ∈ rest → ¬candidate ∈ seen
+  [eqc] False propositions
+    [prop] ¬rest.Nodup
+    [prop] candidate ∈ seen
+  [eqc] Equivalence classes
+    [eqc] {∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen,
+        ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen}
+    [eqc] {Sequencing.pure, fun value => Sequencing.pure value}
+  [cases] Case analyses
+    [cases] [1/2]: (rest.Nodup ∧ ∀ (value : key), value ∈ rest → ¬value ∈ seen) =
+          (candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen)
+      [cases] source: Initial goal
+    [cases] [1/2]: candidate ∈ rest ∨ ¬rest.Nodup ∨ ∃ value, (value = candidate ∨ value ∈ rest) ∧ value ∈ seen
+      [cases] source: Initial goal
+  [ematch] E-matching patterns
+    [thm] List.nodup_iff_count: [@List.Nodup #3 #0]
+    [thm] List.nodup_iff_pairwise_ne: [@List.Nodup #1 #0]
+    [thm] ih: [@Evaluation.outcome `[ε] `[event] `[Bool] (@uniqueFrom `[ε] `[event] `[key] `[key] `[inst] #0 `[fun
+              value =>
+            Sequencing.pure value] `[rest])]
+    [thm] ih: [@uniqueFrom `[ε] `[event] `[key] `[key] `[inst] #0 `[fun value => Sequencing.pure value] `[rest]]
+    [thm] ih: [@uniqueFrom `[ε] `[event] `[key] `[key] `[inst] #0 `[Sequencing.pure] `[rest]]
+    [thm] List.count_eq_zero: [@Membership.mem #4 (List _) _ #0 #1, @List.count _ #3 #1 #0]
+    [thm] List.Nodup.count: [@List.count #5 #4 #2 #1, @List.Nodup _ #1]
+    [thm] local_0: [@LE.le `[Nat] `[instLENat] (@List.count `[key] `[instBEqOfDecidableEq] #0 `[rest]) `[1]]
+    [thm] local_0: [@List.count `[key] `[instBEqOfDecidableEq] #0 `[rest]]
+    [thm] left_1: [@Membership.mem `[key] `[List key] `[List.instMembership] `[rest] #1]
+    [thm] left_1: [@Membership.mem `[key] `[List key] `[List.instMembership] `[seen] #1]
+[grind] Diagnostics
+  [ematch] E-matching Diagnostics
+    [thm] Theorem Instance Count
+      [thm] left_1 ↦ 1
+      [thm] List.nodup_iff_count ↦ 1
+      [thm] List.nodup_iff_pairwise_ne ↦ 1
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/forget-seen/project/Core038/Relational.lean:205:49: error: This simp argument is unused:
+  not_or
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.nodup_cons, List.mem_cons]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+

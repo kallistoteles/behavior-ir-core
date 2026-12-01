@@ -54,3 +54,9 @@ NI00–NI05 in inputs/native-intrinsic-roots.json check a consistency witness an
 RS01–RS15 in [reference-model-roots.json](../inputs/reference-model-roots.json) are independently specified theorem types over `Core038.References`, not native P2 roots. They cover missing/unknown/first errors, exact positive and negative incoming membership, empty states, first-field lookup, removal absence and preservation of used identities. Ordinary and benign changed model sources pass fresh checks; semantic and expected-type/axiom controls discriminate the named failures. [Checkpoint041](../checkpoint-041.md) records the exact boundary.
 
 Native Facts/Store acquisition, schema/state validity and uniqueness, sorting/deduplication of raw model edges, complete original error construction and the language execution relation remain open. No native helper equivalence is inferred from malformed-input model errors. Neither T007 nor P1–P8 is closed by these fifteen roots.
+
+## Independent relational foundation checkpoint042
+
+RL01–RL14 in [relational-model-roots.json](../inputs/relational-model-roots.json) specify finite query/fold composition laws, pure membership/any/all/uniqueness completeness, error/short-circuit/tie behavior and numeric conversion soundness. Ordinary and benign changed source pass fresh type/axiom/kernel checks; five semantic controls, a weakened theorem and an added axiom reject. These are independent mathematical roots, not native P2 roots.
+
+Expression-body meanings, canonical candidate acquisition/order, uniqueness-key encoding, payload/rational interpretation, error lifting, captures/phases and all original observations still need concrete relations. Pure-body completeness does not establish an observed native-query theorem, and general min/max optimality is not yet proved. [Checkpoint042](../checkpoint-042.md) records exact outcomes and retained development failures. T007 and P1–P8 remain open.

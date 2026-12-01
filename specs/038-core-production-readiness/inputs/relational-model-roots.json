@@ -1,0 +1,72 @@
+[
+  {
+    "id": "RL01",
+    "declaration": "Core038.Relational.anyAll_empty",
+    "expected_type": "∀ (ε event α : Type) (want : Bool) (body : α → Core038.Sequencing.Evaluation ε event Bool), Core038.Relational.anyAll want body [] = Core038.Sequencing.pure (!want)"
+  },
+  {
+    "id": "RL02",
+    "declaration": "Core038.Relational.anyAll_stops",
+    "expected_type": "∀ (ε event α : Type) (want : Bool) (body : α → Core038.Sequencing.Evaluation ε event Bool) (candidate : α) (rest : List α) (events : List event), body candidate = ⟨Except.ok want, events⟩ → Core038.Relational.anyAll want body (candidate :: rest) = ⟨Except.ok want, events⟩"
+  },
+  {
+    "id": "RL03",
+    "declaration": "Core038.Relational.set_right_error",
+    "expected_type": "∀ (ε event α : Type) (op : Core038.Relational.SetOp) (a b : Core038.Relational.Query ε event α) (candidate : α) (left : Bool) (before after : List event) (error : ε), Core038.Relational.accepts a candidate = ⟨Except.ok left, before⟩ → Core038.Relational.accepts b candidate = ⟨Except.error error, after⟩ → Core038.Relational.accepts (Core038.Relational.Query.set op a b) candidate = ⟨Except.error error, before ++ after⟩"
+  },
+  {
+    "id": "RL04",
+    "declaration": "Core038.Relational.where_skips_false",
+    "expected_type": "∀ (ε event α : Type) (base : Core038.Relational.Query ε event α) (predicate : α → Core038.Sequencing.Evaluation ε event Bool) (candidate : α) (events : List event), Core038.Relational.accepts base candidate = ⟨Except.ok false, events⟩ → Core038.Relational.accepts (Core038.Relational.Query.where base predicate) candidate = ⟨Except.ok false, events⟩"
+  },
+  {
+    "id": "RL05",
+    "declaration": "Core038.Relational.members_pure_complete",
+    "expected_type": "∀ (ε event α : Type) (query : Core038.Relational.Query ε event α) (predicate : α → Bool), (∀ candidate, Core038.Relational.accepts query candidate = Core038.Sequencing.pure (predicate candidate)) → ∀ (candidates : List α), Core038.Relational.members query candidates = Core038.Sequencing.pure (candidates.filter predicate)"
+  },
+  {
+    "id": "RL06",
+    "declaration": "Core038.Relational.any_pure_complete",
+    "expected_type": "∀ (ε event α : Type) (predicate : α → Bool) (candidates : List α), Core038.Relational.anyAll true (fun candidate => (Core038.Sequencing.pure (predicate candidate) : Core038.Sequencing.Evaluation ε event Bool)) candidates = Core038.Sequencing.pure (candidates.any predicate)"
+  },
+  {
+    "id": "RL07",
+    "declaration": "Core038.Relational.all_pure_complete",
+    "expected_type": "∀ (ε event α : Type) (predicate : α → Bool) (candidates : List α), Core038.Relational.anyAll false (fun candidate => (Core038.Sequencing.pure (predicate candidate) : Core038.Sequencing.Evaluation ε event Bool)) candidates = Core038.Sequencing.pure (candidates.all predicate)"
+  },
+  {
+    "id": "RL08",
+    "declaration": "Core038.Relational.unique_stops_duplicate",
+    "expected_type": "∀ (ε event α key : Type) [DecidableEq key] (seen : List key) (body : α → Core038.Sequencing.Evaluation ε event key) (candidate : α) (rest : List α) (value : key) (events : List event), body candidate = ⟨Except.ok value, events⟩ → value ∈ seen → Core038.Relational.uniqueFrom seen body (candidate :: rest) = ⟨Except.ok false, events⟩"
+  },
+  {
+    "id": "RL09",
+    "declaration": "Core038.Relational.unique_pure_complete",
+    "expected_type": "∀ (ε event key : Type) [DecidableEq key] (seen candidates : List key), (Core038.Relational.uniqueFrom seen (fun value => (Core038.Sequencing.pure value : Core038.Sequencing.Evaluation ε event key)) candidates).outcome = Except.ok true ↔ candidates.Nodup ∧ ∀ value ∈ candidates, value ∉ seen"
+  },
+  {
+    "id": "RL10",
+    "declaration": "Core038.Relational.extreme_empty",
+    "expected_type": "∀ (ε event α payload : Type) (minimum : Bool) (body : α → Core038.Sequencing.Evaluation ε event (payload × Rat)), Core038.Relational.extreme minimum body [] = Core038.Sequencing.pure none"
+  },
+  {
+    "id": "RL11",
+    "declaration": "Core038.Relational.extreme_equal_keeps_first",
+    "expected_type": "∀ (ε event α payload : Type) (minimum : Bool) (body : α → Core038.Sequencing.Evaluation ε event (payload × Rat)) (candidate : α) (old value : payload) (q : Rat) (events : List event), body candidate = ⟨Except.ok (value, q), events⟩ → Core038.Relational.extremeFrom minimum body (some (old, q)) [candidate] = ⟨Except.ok (some (old, q)), events⟩"
+  },
+  {
+    "id": "RL12",
+    "declaration": "Core038.Relational.sumInt_first_overflow",
+    "expected_type": "∀ (ε event α : Type) (onNumeric : Core038.NumericError → ε) (body : α → Core038.Sequencing.Evaluation ε event Int) (acc : Int) (candidate : α) (rest : List α) (value : Int) (events : List event), body candidate = ⟨Except.ok value, events⟩ → ¬ Core038.IntValid (acc + value) → Core038.Relational.sumIntFrom onNumeric body acc (candidate :: rest) = ⟨Except.error (onNumeric Core038.NumericError.overflow), events⟩"
+  },
+  {
+    "id": "RL13",
+    "declaration": "Core038.Relational.losslessFixed_sound",
+    "expected_type": "∀ (scale : Nat) (q value : Rat), Core038.Relational.losslessFixed scale q = Except.ok value → value = q ∧ Core038.FixedValid scale value"
+  },
+  {
+    "id": "RL14",
+    "declaration": "Core038.Relational.checkedDecimal_sound",
+    "expected_type": "∀ (q value : Rat), Core038.Relational.checkedDecimal q = Except.ok value → value = q ∧ Core038.DecimalValid value"
+  }
+]

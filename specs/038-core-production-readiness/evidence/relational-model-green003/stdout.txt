@@ -1,0 +1,145 @@
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:21:4: error: don't know how to synthesize implicit argument `ε`
+  @Except.ok ?m.46 (List Nat) [3, 1]
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:10: error: don't know how to synthesize implicit argument `α`
+  @Eq (Except ?m.46 (List Nat))
+    (members (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2]).outcome
+    (Except.ok [3, 1])
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:10: error: don't know how to synthesize implicit argument `ε`
+  @Evaluation.outcome ?m.46 Nat (List Nat)
+    (members (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2])
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:11: error: don't know how to synthesize implicit argument `ε`
+  @members ?m.46 Nat Nat (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2]
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:20: error: don't know how to synthesize implicit argument `ε`
+  @Query.where ?m.46 Nat Nat Query.select fun n => { outcome := Except.ok (n != 2), events := [n] }
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:45: error: don't know how to synthesize implicit argument `ε`
+  @Evaluation.mk ?m.46 Nat Bool (Except.ok (n != 2)) [n]
+context:
+n : Nat
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:46: error: don't know how to synthesize implicit argument `ε`
+  @Except.ok ?m.46 Bool (n != 2)
+context:
+n : Nat
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:20:27: error: don't know how to synthesize implicit argument `ε`
+  @Query.select ?m.46 Nat Nat
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:21:21: error: Expected type must not contain metavariables
+  (members (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2]).outcome =
+    Except.ok [3, 1]
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:22:10: error: don't know how to synthesize implicit argument `ε`
+  @Evaluation.events ?m.40 Nat (List Nat)
+    (members (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2])
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:22:11: error: don't know how to synthesize implicit argument `ε`
+  @members ?m.40 Nat Nat (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2]
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:22:20: error: don't know how to synthesize implicit argument `ε`
+  @Query.where ?m.40 Nat Nat Query.select fun n => { outcome := Except.ok (n != 2), events := [n] }
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:22:45: error: don't know how to synthesize implicit argument `ε`
+  @Evaluation.mk ?m.40 Nat Bool (Except.ok (n != 2)) [n]
+context:
+n : Nat
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:22:46: error: don't know how to synthesize implicit argument `ε`
+  @Except.ok ?m.40 Bool (n != 2)
+context:
+n : Nat
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:22:27: error: don't know how to synthesize implicit argument `ε`
+  @Query.select ?m.40 Nat Nat
+context:
+⊢ Type
+
+Note: Because this declaration's type has been explicitly provided, all parameter types and holes (e.g., `_`) in its header are resolved before its body is processed; information from the declaration body cannot be used to infer what these values should be
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:23:20: error: Expected type must not contain metavariables
+  (members (Query.select.where fun n => { outcome := Except.ok (n != 2), events := [n] }) [3, 1, 2]).events = [3, 1, 2]
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:55:89: error: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:55:89: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:56:98: error: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:56:98: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:57:95: error: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:57:95: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:58:96: error: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:58:96: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:60:29: error: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:60:29: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:61:84: error: exponent 511 exceeds the threshold 256, exponentiation operation was not evaluated, use `set_option exponentiation.threshold <num>` to set a new threshold
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:61:84: error: maximum recursion depth has been reached
+use `set_option maxRecDepth <num>` to increase limit
+use `set_option diagnostics true` to get diagnostic information
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:62:70: error: Tactic `decide` failed to reduce
+  @decide (checkedDecimal (mkRat 1 3) = Except.error NumericError.notRepresentable)
+    (instDecidableEqExcept_core038 (checkedDecimal (mkRat 1 3)) (Except.error NumericError.notRepresentable))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `Bool.decEq`, `instDecidableEqExcept_core038`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decLe`, `Nat.decLt`, and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match checkedDecimal (mkRat 1 3), Except.error NumericError.notRepresentable with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+/var/tmp/behavior-ir-core036-v2/w039/relational-model-checks/baseline3/project/Core038/RelationalChecks.lean:63:63: error: Tactic `decide` failed to reduce
+  @decide (losslessFixed 2 (mkRat 1 8) = Except.error NumericError.overflow)
+    (instDecidableEqExcept_core038 (losslessFixed 2 (mkRat 1 8)) (Except.error NumericError.overflow))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqExcept_core038`, `Int.decEq`, `Int.instDecidableEq`, `Nat.decLe`, `Nat.decLt`, and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match losslessFixed 2 (mkRat 1 8), Except.error NumericError.overflow with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+
+
