@@ -195,3 +195,14 @@ T019/T020/T023/T024/T028 portions: four deep builder profile/outcome cases, alte
 
 
 Final current-source validation: [canonical023](evidence/current-native-quality-006.json) passes all13 unchanged stages with1945 Rust pass occurrences,0 failures,34 preexisting ignores,252 result groups and31 Python tests. All1621 exact native source inputs are rechecked after complete tree/group closure; no leftovers are killed. Actual wall time1564.671seconds. Cold rebuild attempt022 remains a separate incomplete WallLimit result; limits were unchanged for the full rerun. The44 scoped tests, Store all-target/all-feature Clippy and refreshed controlled inventory remain separate evidence. See [the complete source/recovery/intent index](evidence/session-source-reuse-intent-001.json). Full native/P1-P8, remaining operation coverage, release reproduction and complete performance requirements stay open; no broad task checkbox is promoted.
+
+
+## Actual invocation reuse candidate (checkpoint030, in progress)
+
+T013/T014/T020/T032 portions: a genuine Session work-counter red, actual fresh invocation integration with existing private PreparedSnapshot/CheckedEvaluation, six complete native observation comparisons and a deep decoded-context boundary control are implemented. Current scoped incremental validation passes52 tests with five existing ignores. Whole Core/default/profile/replay/backend/consumer/canonical validation, actual endpoint costs and all required source relations remain pending. No broader checkbox changes.
+
+## Checkpoint030 validation and diagnostic endpoint result
+
+T013/T014/T020/T032 portions: actual fresh invocation uses the existing private prepared/checked parent; snapshot identity reuses only an equal freshly read record's successful pure hash. The actual work reds/greens and all complete native comparisons pass, including the final paired LD8 seed. Initial pilot030 shows no total gain and remains preserved. Pilot031 observes336.762/370.104ms p50/p95 versus separately timed405.758/425.708ms; both match420 complete non-timing files and exact no-append restart. This one-cell diagnostic misses100ms and excludes full-eight/Safety exactly as before.
+
+T033 native portion: entire unchanged canonical025 passes all13 stages,1949 Rust test pass occurrences/0 failures/34 existing ignores/252 groups and31 Python tests. All1622 actual source inputs recheck after closed tree/group; no leftovers are killed. Cold024 remains a separate WallLimit with1223 reported passes. Store all-target/all-feature Clippy, controlled current inventory and comparison-evidence negatives pass. Phase13 adds7200 seconds on the same original clock with six discriminating controls, preserving all resource/test limits. Source/native/P1–P8, complete operations/performance/lifecycle and independent release requirements remain open. No broader checkbox changes. See checkpoint-030.md and evidence/invocation-reuse-001.json.

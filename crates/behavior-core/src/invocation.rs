@@ -1110,6 +1110,38 @@ pub fn invoke_resolved(
     invoke_resolved_version(module, resolved, facts, None, None)
 }
 
+/// Narrow Store integration for a complete privately prepared parent. Only the
+/// actual resolved action is evaluated; callers cannot supply a decision or a
+/// checked flag. Reads keep the ordinary route. The returned evaluation remains
+/// bound to the exact module, request and private parent epoch. The caller must
+/// bind resolved inputs and facts to this parent; Store uses one validated snapshot.
+#[doc(hidden)]
+pub fn invoke_resolved_prepared(
+    module: &Module,
+    resolved: ResolvedInvocation<'_>,
+    facts: &dyn crate::EvaluationFacts,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+) -> Result<
+    (
+        InvocationRecord,
+        crate::Observed,
+        Option<crate::eval::prepared::CheckedEvaluation>,
+    ),
+    TransportError,
+> {
+    if resolved.kind != "action" {
+        let (record, observed) = invoke_resolved(module, resolved, facts)?;
+        return Ok((record, observed, None));
+    }
+    let mut request = resolved_request(&resolved);
+    request["action"] = json!(resolved.requested.capability);
+    let checked = parent.evaluate_value(module, request, facts);
+    let decision = (checked.record().clone(), checked.observed().clone());
+    let (record, observed) =
+        invoke_resolved_version(module, resolved, facts, None, Some(decision))?;
+    Ok((record, observed, Some(checked)))
+}
+
 /// Narrow internal Store integration. Archived read evidence cannot authorize
 /// an action; fresh public invocation always retains its emission defaults.
 #[doc(hidden)]
@@ -1151,9 +1183,9 @@ fn invoke_resolved_version(
     let (inner, inner_text, identity, record_kind, observed, diagnostics) =
         if resolved.kind == "action" {
             request["action"] = json!(resolved.requested.capability);
-            // The optional decision comes only from replay's evidence-bound
-            // reproduction after resolving this exact outer request. Fresh
-            // public invocation always evaluates the current profile.
+            // The optional decision comes from evidence-bound replay or the
+            // actual prepared evaluation of this exact resolved outer request.
+            // No public entrypoint accepts an arbitrary supplied decision.
             let (record, observed) = reproduced_decision
                 .unwrap_or_else(|| crate::eval::evaluate_with_value(module, request, facts));
             let inner_text = crate::canonical::to_canonical_string(record.as_json())?;

@@ -1287,7 +1287,10 @@ impl<B: Backend> Store<B> {
             if record.position != at.position || record.result_state != *at {
                 return Err(invalid("snapshot history does not match state reference"));
             }
-            record.hash()?
+            // The complete record was freshly read and its position/state were
+            // checked above. Reuse only an equal complete record's successful
+            // pure hash; required reads and their error order remain unchanged.
+            self.retained_record_hash(record)?
         };
         Ok(SnapshotIdentity {
             history: crate::documents::HistoryRef {
@@ -2161,7 +2164,22 @@ impl<B: Backend> Store<B> {
             position: at.position,
         };
         let (record, observed) = match mode {
-            ExecutionMode::Fresh | ExecutionMode::Replay => {
+            ExecutionMode::Fresh => {
+                if let Some((prepared, _)) = self.prepared_for(&snapshot) {
+                    let (record, observed, checked) =
+                        behavior_core::invocation::invoke_resolved_prepared(
+                            module, resolved, &facts, &prepared,
+                        )
+                        .map_err(|e| invalid(e.to_string()))?;
+                    if let Some(checked) = checked {
+                        self.retain_checked(&snapshot, checked);
+                    }
+                    (record, observed)
+                } else {
+                    invoke_resolved(module, resolved, &facts).map_err(|e| invalid(e.to_string()))?
+                }
+            }
+            ExecutionMode::Replay => {
                 invoke_resolved(module, resolved, &facts).map_err(|e| invalid(e.to_string()))?
             }
             ExecutionMode::ArchivedRead(profile) => {

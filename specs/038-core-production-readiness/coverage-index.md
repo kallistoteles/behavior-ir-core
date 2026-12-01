@@ -12,7 +12,7 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 | enums | 100 |
 | variants | 433 |
 | fields | 1705 |
-| callables | 1769 |
+| callables | 1772 |
 | uppercase_literal_sites | 740 |
 | schema_sites | 4454 |
 | families | 15 |
@@ -159,3 +159,5 @@ This is the explicit source syntax union, with cfg attributes retained and inlin
 The complete comparison, generic independent formal semantics, source/library refinements and final native theorem evidence remain open.037 evidence remains valid only for its original normalized fragment.
 
 The full catalog uses standard gzip JSON. `inputs/coverage_inventory.py check` reads it with a32MiB decoded bound and compares the complete current source inventory. The previous exact catalog and refreshed generator/linked-reference provenance are preserved in [the codec mapping](evidence/cleanup-coverage052-manifest.json).
+
+Invocation reuse refresh: the current syntax catalog includes the fresh prepared invocation adapter and complete fresh-record hash reuse. The invocation family links their candidate contract and native LD8 work fixture. This inventory does not discharge any native/P1–P8 correspondence obligation.

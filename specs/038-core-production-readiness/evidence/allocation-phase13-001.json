@@ -1,0 +1,53 @@
+{
+  "format": "core038.allocation-phase13-controls.v1",
+  "allocation": {
+    "path": "inputs/allocation-phase13.json",
+    "bytes": 856,
+    "sha256": "b2ac5f1b7156f97634d917c5b4c3ebd803cc8c3b9e680b0722770fd591fa6ccb"
+  },
+  "controller": {
+    "path": "inputs/run.py",
+    "bytes": 15877,
+    "sha256": "8e6a7ebedd7698759e2646a315d88001c097881cdec7cac0a52b3007f0dab325"
+  },
+  "tests": {
+    "path": "inputs/test_allocation_phase13.py",
+    "bytes": 4819,
+    "sha256": "6507f3ecca6481ec3fa490fa64b5a82bbfd828b883d24fe35fe0639c8e3f4c27"
+  },
+  "runs": [
+    {
+      "run": "allocation-phase13-red",
+      "exit_code": 1,
+      "stop_reason": null,
+      "receipt": {
+        "path": "evidence/allocation-phase13-red/receipt.json",
+        "bytes": 6463,
+        "sha256": "b695c4a66228679bcd6dc458d33a01f8fb4b45b264f06cdca01d6f9c720744a9"
+      },
+      "source_after": {
+        "path": "evidence/allocation-phase13-red-source-after.json",
+        "bytes": 323,
+        "sha256": "9461dad7a94e19b2637e0cf4403dc697a65a39ea6b8d72944de039e452428e5b"
+      }
+    },
+    {
+      "run": "allocation-phase13-green",
+      "exit_code": 0,
+      "stop_reason": null,
+      "receipt": {
+        "path": "evidence/allocation-phase13-green/receipt.json",
+        "bytes": 6473,
+        "sha256": "92b62f761cfdad05e7afa10991e92cade793889c7804a52032542e9be69205e2"
+      },
+      "source_after": {
+        "path": "evidence/allocation-phase13-green-source-after.json",
+        "bytes": 325,
+        "sha256": "932f3d99650e25edcbcef6128abbab0fd2489a954bd3092fbafb7d7ba9769fd9"
+      }
+    }
+  ],
+  "tests_passed": 6,
+  "original_clocks_and_resource_profile_preserved": true,
+  "whole_product_complete": false
+}

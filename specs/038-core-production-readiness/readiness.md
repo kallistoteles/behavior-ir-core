@@ -13,12 +13,12 @@ Source baseline: 95e11e3e9f24d2346c2e468df1e12f7f0b05acb8. This is an implementa
 | FR-008 independent prefix establishment | Open | Explicit origin/current validity and exact endpoint establishment implemented for Session with separate legacy evidence audit; broader controls and formal/native closure remain open. |
 | FR-009 compatibility/trust | Required default | LegacySync retained, CompactNext unactivated. |
 | FR-010 physical delivery | CLI repair tested; composition open | Four actual process delivery controls pass; session/recovery composition remains. |
-| FR-011 release validation | Current native canonical pass; release open | Canonical023 passed all13 unchanged stages,1945 Rust pass occurrences and script suites, with exact1621-input source recheck and closed descendants. Native/P1-P8 correspondence, independent release reproduction and final acceptance remain required. |
+| FR-011 release validation | Current native gate passes; release remains open | Canonical025 passes all13 unchanged stages,1949 Rust pass occurrences and31 Python tests, with exact1622-input recheck and closed descendants. Full native/P1-P8, independent release reproduction and final acceptance remain required. |
 | FR-012 complete performance | Open — measured miss | Corrected release Session/Journal diagnostic:512 exact measured transitions;256-object p95 425.708/460.446ms, with full native QA pass. The whole-Head cache was rejected on three actual-read regressions. Full-eight/Safety and full product acceptance remain; see checkpoint020. |
 | FR-013 resources | Admitted and supervised | Neww039; opt0/QA-opt1 conditions retained; closed compiled target reclaimed with manifest. |
 | FR-014 complete release | Open | Cannot complete until all required rows pass. |
 
-Current engineering evidence: [checkpoint-029.md](checkpoint-029.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
+Current engineering evidence: [checkpoint-030.md](checkpoint-030.md). Source-level whole-Core, session, durable integration, full QA and performance rows remain open.
 
 Baseline evidence: [baseline-quality.json](evidence/baseline-quality.json), [archived complete canonical receipt](evidence/canonical-004/receipt.json.gz). Lossless raw identities/restoration are recorded in evidence/ARCHIVE.md. This closes the baseline infrastructure task only.
 
@@ -103,3 +103,10 @@ Canonical022 is a retained incomplete WallLimit attempt:2414.056seconds includin
 
 
 Final current-source validation: [canonical023](evidence/current-native-quality-006.json) passes all13 unchanged stages with1945 Rust pass occurrences,0 failures,34 preexisting ignores,252 result groups and31 Python tests. All1621 exact native source inputs are rechecked after complete tree/group closure; no leftovers are killed. Actual wall time1564.671seconds. Cold rebuild attempt022 remains a separate incomplete WallLimit result; limits were unchanged for the full rerun. The44 scoped tests, Store all-target/all-feature Clippy and refreshed controlled inventory remain separate evidence. See [the complete source/recovery/intent index](evidence/session-source-reuse-intent-001.json). Full native/P1-P8, remaining operation coverage, release reproduction and complete performance requirements stay open; no broad task checkbox is promoted.
+
+
+Invocation reuse candidate (unpublished runtime): the actual Session/Store::invoke path is now connected to the existing privately prepared evaluator and exact module/request/epoch-bound checked result. An actual work-counter red showed2286 unrelated checks and256 snapshot rows at population128; the first changed-source test passes all six cases with exact observations and no unrelated validation. All broad source/P1-P8/release/performance requirements remain open. Canonical023 predates these runtime changes and is historical evidence only. Scoped validation and complete-operation measurements are in progress.
+
+## Actual fresh invocation reuse and complete endpoint pilot
+
+[Checkpoint030](checkpoint-030.md) and [the source-bound result index](evidence/invocation-reuse-001.json) preserve both the initial no-gain pilot and the subsequent fresh-read-preserving historical hash improvement. At256 objects/history8, the latter observes p50 336.762ms/p95 370.104ms over128 operations versus the separately timed baseline405.758/425.708ms. Both candidates match420 non-timing files and exact no-append restart. The100ms target and complete original-eight/Safety/performance/native release obligations remain unmet. [Canonical025](evidence/current-native-quality-007.json) passes all13 unchanged stages,1949 Rust test occurrences and31 Python tests; cold024 remains incomplete WallLimit. Broader FR/task rows remain open.

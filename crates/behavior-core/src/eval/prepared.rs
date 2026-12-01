@@ -143,6 +143,34 @@ impl PreparedSnapshot {
         } else {
             serde_json::from_str(request)
         };
+        self.evaluate_decoded(
+            module,
+            parsed,
+            request,
+            serde_json::from_str(request).ok(),
+            provider,
+        )
+    }
+    /// A resolved invocation already owns decoded values. Preserve that boundary
+    /// rather than introducing a second wire parse (and its nesting limit).
+    pub(crate) fn evaluate_value(
+        &self,
+        module: &Module,
+        request: Json,
+        provider: &dyn EvaluationFacts,
+    ) -> CheckedEvaluation {
+        let original = request.to_string();
+        let remembered = Some(request.clone());
+        self.evaluate_decoded(module, Ok(request), &original, remembered, provider)
+    }
+    fn evaluate_decoded(
+        &self,
+        module: &Module,
+        parsed: Result<Json, serde_json::Error>,
+        original: &str,
+        remembered: Option<Json>,
+        provider: &dyn EvaluationFacts,
+    ) -> CheckedEvaluation {
         let (prepared, identity) = MatchedParent::new(self, module);
         let mut child = None;
         let (record, observed) = evaluate_decoded_request(
@@ -150,7 +178,7 @@ impl PreparedSnapshot {
             parsed,
             Some(provider),
             ActionExecution::Current,
-            request,
+            original,
             prepared,
             Some(&mut child),
         );
@@ -158,7 +186,7 @@ impl PreparedSnapshot {
             result: Arc::new(CheckedResult {
                 record,
                 observed,
-                request: serde_json::from_str(request).ok(),
+                request: remembered,
                 module: identity,
                 epoch: Arc::clone(&self.epoch),
                 child,

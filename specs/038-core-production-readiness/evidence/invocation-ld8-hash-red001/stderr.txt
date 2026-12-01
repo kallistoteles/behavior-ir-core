@@ -1,0 +1,12 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+    Finished `test` profile [optimized] target(s) in 1m 23s
+     Running unittests src/lib.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/behavior_store-a5ffc1f4082956f6)
+LD8_REUSE_ELIGIBILITY core_supported=true store_supported=true constraints=1 invariants=0 globals=0
+LD8_REUSE_ACTUAL prepared=true checked=true work=Work { document_hash_calls: 4, document_decode_calls: 0, document_decode_json_bytes: 0, record_parse_calls: 2, record_parse_bytes: 186181, decoded_rows: 1, unrelated_row_checks: 0, snapshot_rows: 0, child_rows: 128, predicate_evaluations: 2, query_rows: 0, provider_rows: 0, copied_rows: 0, store_value_rows: 0, hash_document_json_bytes: 410480, backend_enumerations: 0, backend_members: 0, backend_key_candidates: 0, backend_versions: 2, backend_record_reads: 7, backend_commits: 0 }
+
+thread 'store::incremental::workload_tests::actual_ld8_invocation_retains_prepared_basis_and_local_work' (4177850) panicked at crates/behavior-store/src/store/incremental/workload_tests.rs:634:5:
+assertion `left == right` failed: the fresh governance candidate may parse once; an already hashed historical decision must not be reparsed: Work { document_hash_calls: 4, document_decode_calls: 0, document_decode_json_bytes: 0, record_parse_calls: 2, record_parse_bytes: 186181, decoded_rows: 1, unrelated_row_checks: 0, snapshot_rows: 0, child_rows: 128, predicate_evaluations: 2, query_rows: 0, provider_rows: 0, copied_rows: 0, store_value_rows: 0, hash_document_json_bytes: 410480, backend_enumerations: 0, backend_members: 0, backend_key_candidates: 0, backend_versions: 2, backend_record_reads: 7, backend_commits: 0 }
+  left: 2
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p behavior-store --lib`
