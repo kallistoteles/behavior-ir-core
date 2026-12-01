@@ -1,0 +1,27 @@
+{
+  "mode": "run",
+  "argv": [
+    "/nix/store/088p1bsyjryahsfq6rac8cbgpfxn202j-strace-7.2/bin/strace",
+    "-f",
+    "--always-show-pid",
+    "-qq",
+    "-ttt",
+    "-T",
+    "-yy",
+    "-s",
+    "4096",
+    "-e",
+    "trace=fsync,fdatasync,rename,renameat,renameat2",
+    "-o",
+    "/var/tmp/behavior-ir-core036-v2/w039/phase-profile-io001/syscalls.txt",
+    "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/endpoint038profile/endpoint.exe",
+    "run",
+    "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint-phase-profile-io-n256-h8",
+    "256",
+    "8",
+    "0",
+    "2"
+  ],
+  "exit_code": 0,
+  "process_wall_ns": 6876886542
+}

@@ -1,0 +1,20 @@
+....F........
+======================================================================
+FAIL: test_evidence_filename_order_is_deterministic (__main__.ProfileLogic.test_evidence_filename_order_is_deterministic)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_phase_profile_logic.py", line 38, in test_evidence_filename_order_is_deterministic
+    self.assertEqual(ordered_payload_index(a),ordered_payload_index(b))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'path': 'z.txt', 'bytes': 4, 'sha256': '3547cb112a[161 chars]8e'}] != [{'path': 'a.txt', 'bytes': 5, 'sha256': 'a7937b64b8[161 chars]a3'}]
+
+First differing element 0:
+{'path': 'z.txt', 'bytes': 4, 'sha256': '3547cb112a[51 chars]9a3'}
+{'path': 'a.txt', 'bytes': 5, 'sha256': 'a7937b64b8[51 chars]08e'}
+
+Diff is 659 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.020s
+
+FAILED (failures=1)
