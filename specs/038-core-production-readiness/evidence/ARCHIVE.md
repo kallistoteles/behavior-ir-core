@@ -51,3 +51,7 @@ Recorder dedup028 preserves eight further closed snapshot paths/bytes as identic
 Cleanup087 shares further closed identical recorder snapshots and losslessly gzip-archives the historical receipts/failed-version source inventories listed in cleanup089-manifest.json. Every original byte, mode and status is preserved; private raw backups are bound. Restore exact original filenames/bytes (or decode into owned staging) before historical consumers expecting raw paths. Current candidate and protected raw proof/canonical anchors remain unchanged. Never modify hardlink aliases in place.
 
 Recovery pilot manifest compaction090: recovery-pilots-001/manifest.json is retained as standard manifest.json.gz, with exact original identity/mode in cleanup090-manifest.json and a private exact backup. Restore the original raw path/mode before using the original retention controller; inputs.tar.xz and its complete member inventory are unchanged.
+
+Recovery pilot manifest compaction091: invocation-pilots-001/manifest.json is retained as standard manifest.json.gz, with exact original identity/mode in cleanup091-manifest.json and a private exact backup. Restore the original raw path/mode before using the original retention controller; inputs.tar.xz and its complete member inventory are unchanged.
+
+Sharing092 preserves identical monitor bytes, paths, modes and ownership for qualified closed runs as hardlinks. Exact qualifications are in cleanup092-manifest.json; no decoding or semantic status change is involved.

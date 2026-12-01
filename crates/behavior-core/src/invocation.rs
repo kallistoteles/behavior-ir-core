@@ -980,7 +980,10 @@ pub fn prepare_intent(
     }
 }
 
-fn prepare_invocation(
+/// Shared raw invocation boundary for Store integration. Semantic decode
+/// refusals retain original evidence; strict transport errors remain errors.
+#[doc(hidden)]
+pub fn prepare_invocation(
     module: &Module,
     text: &str,
     data_version: &str,

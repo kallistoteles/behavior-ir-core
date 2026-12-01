@@ -1,0 +1,49 @@
+
+running 1 test
+test mixed_invocations_preserve_history_and_replay_from_their_original_positions ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+
+running 3 tests
+test store_and_plain_paths_agree_and_only_head_allowed_actions_get_candidates ... ok
+test store_intents_match_plain_records_and_refusals_never_get_candidates ... ok
+test store_replay_checks_historical_existence_in_addition_to_record_consistency ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+
+running 4 tests
+test documents_cannot_bypass_a_moved_session_parent_or_commit_historical_results ... ok
+test raw_document_sessions_recover_exact_committed_and_noncommitting_originals ... ok
+test raw_documents_preserve_complete_core_results_and_candidate_authority ... ok
+test transport_errors_quarantine_without_a_response_or_publication ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s
+
+
+running 21 tests
+test allowed_actions_and_noncommitting_support_keep_separate_authority_in_one_namespace ... ok
+test borrowed_establishment_rejects_wrong_full_head_without_losing_store ... ok
+test changed_parent_before_first_commit_never_publishes_the_prepared_candidate ... ok
+test delivery_failures_preserve_commit_and_resend_without_recommit ... ok
+test empty_prefix_checks_origin_program_and_current_program_validity ... ok
+test later_writer_does_not_hide_original_acceptance_or_allow_stale_continuation ... ok
+test legacy_authorized_migration_needs_external_support_without_changing_its_identity ... ok
+test live_observation_delivery_never_continues_from_a_parent_advanced_by_another_writer ... ok
+test noncommitting_support_uncertainty_freezes_original_without_acceptance ... ok
+test nonempty_establishment_requires_actual_historical_module ... ok
+test partial_output_can_be_retried_on_a_fresh_sink_without_another_commit ... ok
+test prepare_is_read_only_and_exact_commit_then_delivery_enables_next_step ... ok
+test prewrite_error_and_lost_ack_retry_exact_original_once ... ok
+test refusal_matches_original_and_keeps_established_parent ... ok
+test required_trusted_authority_is_not_bypassed_by_session ... ok
+test signed_candidate_rejects_other_payload_and_preserves_duplicate_occurrences ... ok
+test signed_support_recovers_the_original_context_and_duplicate_commands ... ok
+test trusted_original_is_frozen_across_prewrite_and_lost_ack_recovery ... ok
+test uncertain_support_publication_blocks_all_commits_until_the_same_record_is_durable ... ok
+test unsigned_legacy_migration_under_none_policy_needs_no_invented_evidence ... ok
+test wrong_event_key_or_corrupt_legacy_support_cannot_establish_authority ... ok
+
+test result: ok. 21 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+

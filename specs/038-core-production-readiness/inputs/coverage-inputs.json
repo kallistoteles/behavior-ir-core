@@ -225,11 +225,14 @@
         "crates/behavior-core/tests/invocation_replay.rs",
         "crates/behavior-core/tests/invocation_recovery.rs",
         "crates/behavior-store/src/store/incremental/workload_tests.rs",
-        "crates/behavior-store/tests/support/ld8_fixture.rs"
+        "crates/behavior-store/tests/support/ld8_fixture.rs",
+        "crates/behavior-store/tests/session_documents.rs",
+        "consumer/tests/session.rs"
       ],
       "contracts": [
         "specs/012-unified-invocation-model/contracts/invocation-documents.md",
-        "specs/038-core-production-readiness/contracts/invocation-reuse.md"
+        "specs/038-core-production-readiness/contracts/invocation-reuse.md",
+        "specs/038-core-production-readiness/contracts/session-documents.md"
       ],
       "required_correspondence": [
         "P1",
@@ -393,12 +396,14 @@
         "crates/behavior-store/tests/journal_backend.rs",
         "crates/behavior-store/tests/creation_contract.rs",
         "crates/behavior-store/tests/creation_recovery.rs",
-        "consumer/tests/session.rs"
+        "consumer/tests/session.rs",
+        "crates/behavior-store/tests/session_documents.rs"
       ],
       "contracts": [
         "specs/038-core-production-readiness/contracts/session.md",
         "specs/038-core-production-readiness/contracts/journal.md",
-        "specs/038-core-production-readiness/contracts/recovery.md"
+        "specs/038-core-production-readiness/contracts/recovery.md",
+        "specs/038-core-production-readiness/contracts/session-documents.md"
       ],
       "required_correspondence": [
         "P4",

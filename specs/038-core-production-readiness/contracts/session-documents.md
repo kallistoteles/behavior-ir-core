@@ -1,0 +1,9 @@
+# Raw invocation documents through Session
+
+Add the missing Store/Session entrypoint for raw behavior.invocation.v1 documents by reusing Core's existing prepare_invocation boundary. Preserve its strict transport errors, complete sorted semantic decode/binding problems, original decode_evidence, record identity and detached diagnostics. Do not reproduce the decoder in Store or convert semantic decode refusals into transport errors.
+
+Store binds the requested snapshot/schema and its actual data_version before preparing the document, following the existing raw-intent route. Successfully decoded requests use the existing fresh invocation evaluator and bundle construction. A well-formed semantic refusal has no bundle; malformed JSON/canonical transport errors remain errors. No caller-supplied snapshot establishes Session authority.
+
+Session performs its existing ready/current-parent checks, then uses the shared finish_prepare/status protocol. Allowed actions use existing exact-parent commit/support/delivery; reads, denied actions and decode/resolution refusals use existing noncommitting support/delivery. Restart independently reconstructs the original bytes and diagnostics. Transport errors quarantine the session and establish no observation, acceptance or support. Historical source, authorization, idempotency, writer and recovery rules remain unchanged.
+
+Tests compare the actual Core document boundary with complete native Store/Session results for the existing invocation corpus and malformed semantic/transport cases. Real Journal close/reopen tests cover committed and noncommitting responses, unchanged/no-append histories and exact replay/delivery. Existing decoded requests and raw capability intents retain their behavior. Whole native/P1–P8, migration-operation integration and production performance/release obligations stay open.

@@ -185,6 +185,25 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         );
         self.finish_prepare(parent, invocation)
     }
+    /// Prepares a raw host invocation through the existing Core decoder and
+    /// the same exact-parent/status protocol as decoded requests.
+    pub fn prepare_document(
+        &mut self,
+        text: &str,
+        commit_time: &str,
+        evidence: Option<Evidence>,
+    ) -> R<&InvocationRecord> {
+        let _document_scope = self.store.document_scope();
+        let parent = self.begin_prepare()?;
+        let invocation = self.store.invoke_document(
+            self.program,
+            text,
+            commit_time,
+            evidence,
+            Some(&parent.state_ref()),
+        );
+        self.finish_prepare(parent, invocation)
+    }
     /// Prepares a raw capability intent using the existing Store semantics.
     /// Context is supplied by the host; intent metadata remains in the exact
     /// response. This does not commit or change the authorization policy.

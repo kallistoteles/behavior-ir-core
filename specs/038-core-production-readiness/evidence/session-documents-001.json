@@ -1,0 +1,53 @@
+{
+  "format": "core038.session-document-integration.v1",
+  "source_manifest": {
+    "bytes": 252414,
+    "path": "source-inputs-206b9ae8454de289709056256bebc47b171e6c9172f26b2ed10035dc73ac59f1.json",
+    "sha256": "206b9ae8454de289709056256bebc47b171e6c9172f26b2ed10035dc73ac59f1"
+  },
+  "current_native_quality": {
+    "path": "evidence/current-native-quality-009.json",
+    "bytes": 2802,
+    "sha256": "503682c09b58eb1eac92da2d907fc09fe6cccda1091e9ca5c1fcdcbafe78b0eb"
+  },
+  "source_retention": {
+    "path": "evidence/session-documents-sources-001/index.json",
+    "bytes": 10813,
+    "sha256": "5872fd6feedf58fbde08bb1ae4387d7a3c5c84d843cb55316e29e113ef8efb6f"
+  },
+  "scoped_native_tests": {
+    "runs": [
+      "session-documents-scoped003"
+    ],
+    "passed": 29,
+    "failed": 0,
+    "groups": [
+      1,
+      3,
+      4,
+      21
+    ]
+  },
+  "public_session_tests": {
+    "run": "session-documents-consumer003",
+    "passed": 3,
+    "failed": 0
+  },
+  "clippy": {
+    "run": "session-documents-clippy002",
+    "all_targets": true,
+    "all_features": true,
+    "deny_warnings": true
+  },
+  "inventory_controls": {
+    "run": "coverage-documents-controls002",
+    "source_files": 70,
+    "schemas": 19,
+    "callables": 1793
+  },
+  "behavior": "Core prepare_invocation body is unchanged and shared. Store snapshot/schema/data-version checks precede decoding; semantic decode refusals keep original evidence without a candidate, transport errors remain errors. Session uses existing exact-parent/status/support/recovery/delivery protocol. Full native response/diagnostic/bundle/commit/event/history/version/membership/reference comparisons and independent Journal reopen pass.",
+  "failures": "API red remains missing-method failure; observer serialization compile failure is retained. Consumer001 used incomplete reference snapshot;002 repeated it after an edit failed before writing. Consumer003 uses the existing complete invocation corpus and passes, without a runtime change. All11 source versions are retained with actual outcomes.",
+  "resource_scope": "Phase15 retains original clocks/boot/repair and current limits. Cleanup091 losslessly compacts a closed archive manifest;092 shares30 identical regular closed monitor copies. Restoration/qualification records are retained; no protected artifact is accessed.",
+  "production_scope": "Complete native/P1-P8/source/language relations, migration-operation response integration, complete original-eight/Safety-inclusive performance/lifecycle and independent release requirements remain open. No new trust/finality/format/crypto change, main merge or deployment. No broad task checkbox promotion.",
+  "whole_product_complete": false
+}

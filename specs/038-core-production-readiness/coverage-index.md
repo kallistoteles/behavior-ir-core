@@ -12,7 +12,7 @@ Canonical machine-readable fields, types, locations, attributes, schema pointers
 | enums | 100 |
 | variants | 433 |
 | fields | 1712 |
-| callables | 1791 |
+| callables | 1793 |
 | uppercase_literal_sites | 740 |
 | schema_sites | 4454 |
 | families | 15 |
@@ -116,7 +116,7 @@ Every variant includes its tuple/named fields in the machine catalog. The39 prev
 | `CasOutcome` | [lib.rs:33](../../crates/behavior-store/src/lib.rs#L33) | `Applied`, `HeadMoved` |
 | `ExecutionMode` | [store.rs:43](../../crates/behavior-store/src/store.rs#L43) | `Fresh`, `ArchivedRead`, `Replay` |
 | `DecisionPurpose` | [store.rs:639](../../crates/behavior-store/src/store.rs#L639) | `Current`, `Historical` |
-| `EvidencePurpose` | [store.rs:3629](../../crates/behavior-store/src/store.rs#L3629) | `Current`, `Archived` |
+| `EvidencePurpose` | [store.rs:3668](../../crates/behavior-store/src/store.rs#L3668) | `Current`, `Archived` |
 | `SessionStatus` | [store/session.rs:24](../../crates/behavior-store/src/store/session.rs#L24) | `Ready`, `Prepared`, `Quarantined`, `CommittedUndelivered` |
 | `Outcome` | [checks.rs:21](../../crates/behavior-verify/src/checks.rs#L21) | `Proven`, `Counterexample`, `Inconclusive` |
 | `Search` | [checks.rs:191](../../crates/behavior-verify/src/checks.rs#L191) | `Unsat`, `Unknown`, `Models` |

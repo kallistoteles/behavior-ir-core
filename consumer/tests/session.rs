@@ -14,6 +14,69 @@ fn public_session_establishes_prepares_commits_and_delivers_original_invocation(
         true,
     );
 }
+
+#[test]
+fn public_session_raw_documents_preserve_decode_refusals_and_allowed_actions() {
+    let m = behavior_engine::admit(include_str!(
+        "../../tests/fixtures/invocation/modules/ledger.json"
+    ))
+    .unwrap();
+    let mut snapshot: serde_json::Value = serde_json::from_str(include_str!(
+        "../../tests/fixtures/invocation/snapshots/s1.json"
+    ))
+    .unwrap();
+    let seed = snapshot["entities"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|v| SeedEntity {
+            entity: v["entity"].as_str().unwrap().into(),
+            value: v["value"].clone(),
+        })
+        .collect();
+    let genesis = behavior_engine::store::store::genesis_for(&m, EvidencePolicy::none(), seed);
+    let mut store = Store::create(InMemoryBackend::new(), &m, genesis).unwrap();
+    let origin = store.current_history().unwrap();
+    snapshot["data_version"] = json!(behavior_engine::store::documents::data_version(
+        &store.store_id().unwrap(),
+        &origin.state_ref()
+    ));
+    let snapshot = snapshot.to_string();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let mut session = Session::open(
+        &mut store,
+        &m,
+        Establishment {
+            expected_origin: &origin,
+            expected_head: &origin,
+            origin_program: &m,
+            historical_modules: &modules,
+            migrations: &migrations,
+            legacy_migration_evidence: None,
+        },
+    )
+    .unwrap();
+    for text in [
+        "[]".to_owned(),
+        include_str!("../../tests/fixtures/invocation/invocations/suspend.json").to_owned(),
+    ] {
+        let expected =
+            behavior_engine::invocation::invoke_document(&m, &text, &snapshot, None).unwrap();
+        let record = session
+            .prepare_document(&text, "2026-10-02T10:00:00Z", None)
+            .unwrap();
+        assert_eq!(record.to_json_string(), expected.to_json_string());
+        assert_eq!(record.diagnostics(), expected.diagnostics());
+    }
+    assert_eq!(session.status(), SessionStatus::Prepared);
+    assert_eq!(session.commit().unwrap().history.position, 1);
+    let mut delivered = Vec::new();
+    session.deliver(&mut delivered).unwrap();
+    assert_eq!(session.status(), SessionStatus::Ready);
+    assert!(!delivered.is_empty());
+}
+
 fn exercise<B: Backend>(
     backend: B,
     commit: impl FnOnce(&mut Session<'_, '_, B>) -> behavior_engine::store::session::Confirmed,

@@ -1,0 +1,67 @@
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+error[E0599]: no method named `invoke_document` found for struct `Store<B>` in the current scope
+   --> crates/behavior-store/tests/session_documents.rs:105:14
+    |
+104 |           let actual = store
+    |  ______________________-
+105 | |             .invoke_document(&m, &text, common::T0, None, None)
+    | |_____________-^^^^^^^^^^^^^^^
+    |
+help: there is a method `invoke_intent` with a similar name
+    |
+105 -             .invoke_document(&m, &text, common::T0, None, None)
+105 +             .invoke_intent(&m, &text, common::T0, None, None)
+    |
+
+error[E0599]: no method named `prepare_document` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/session_documents.rs:163:34
+    |
+163 |             let actual = session.prepare_document(&text, common::T0, None).unwrap();
+    |                                  ^^^^^^^^^^^^^^^^
+    |
+help: there is a method `prepare_intent` with a similar name
+    |
+163 -             let actual = session.prepare_document(&text, common::T0, None).unwrap();
+163 +             let actual = session.prepare_intent(&text, common::T0, None).unwrap();
+    |
+
+error[E0599]: no method named `prepare_document` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/session_documents.rs:182:29
+    |
+182 |             assert!(session.prepare_document(&text, common::T0, None).is_err());
+    |                             ^^^^^^^^^^^^^^^^
+    |
+help: there is a method `prepare_intent` with a similar name
+    |
+182 -             assert!(session.prepare_document(&text, common::T0, None).is_err());
+182 +             assert!(session.prepare_intent(&text, common::T0, None).is_err());
+    |
+
+error[E0599]: no method named `invoke_document` found for struct `Store<B>` in the current scope
+   --> crates/behavior-store/tests/session_documents.rs:240:18
+    |
+239 | /             store
+240 | |                 .invoke_document(&m, text, common::T0, None, None)
+    | |_________________-^^^^^^^^^^^^^^^
+    |
+help: there is a method `invoke_intent` with a similar name
+    |
+240 -                 .invoke_document(&m, text, common::T0, None, None)
+240 +                 .invoke_intent(&m, text, common::T0, None, None)
+    |
+
+error[E0599]: no method named `prepare_document` found for struct `Session<'s, 'p, B>` in the current scope
+   --> crates/behavior-store/tests/session_documents.rs:256:22
+    |
+255 | /                 session
+256 | |                     .prepare_document(text, common::T0, None)
+    | |_____________________-^^^^^^^^^^^^^^^^
+    |
+help: there is a method `prepare_intent` with a similar name
+    |
+256 -                     .prepare_document(text, common::T0, None)
+256 +                     .prepare_intent(text, common::T0, None)
+    |
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `behavior-store` (test "session_documents") due to 5 previous errors

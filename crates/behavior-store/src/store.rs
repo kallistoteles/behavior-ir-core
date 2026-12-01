@@ -2060,6 +2060,45 @@ impl<B: Backend> Store<B> {
         Ok(bundle)
     }
 
+    /// Prepare a raw host invocation using Core's existing document decoder.
+    /// Only a successfully decoded, ALLOW action at the current head gets a bundle.
+    pub fn invoke_document(
+        &self,
+        module: &Module,
+        text: &str,
+        commit_time: &str,
+        evidence: Option<Evidence>,
+        at: Option<&StateRef>,
+    ) -> R<Invocation> {
+        let _document_scope = self.document_scope();
+        let head = self.head()?;
+        let at = at.cloned().unwrap_or(head.state_ref);
+        if self.state_at(at.position)? != at {
+            return Err(invalid("invocation position is not a state of this store"));
+        }
+        self.bind_schema(module, at.position)?;
+        match behavior_core::invocation::prepare_invocation(
+            module,
+            text,
+            &data_version(&self.store_id, &at),
+        )
+        .map_err(|e| invalid(e.to_string()))?
+        {
+            Err(record) => Ok(Invocation {
+                record,
+                bundle: None,
+            }),
+            Ok(requested) => self.invoke_mode(
+                module,
+                &requested,
+                commit_time,
+                evidence,
+                Some(&at),
+                ExecutionMode::Fresh,
+            ),
+        }
+    }
+
     pub fn invoke_intent(
         &self,
         module: &Module,
