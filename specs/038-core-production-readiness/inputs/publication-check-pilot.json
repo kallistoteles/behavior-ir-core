@@ -1,0 +1,17 @@
+{
+  "format": "core038.publication-check-pilot.v1",
+  "declared_before_measurement": true,
+  "native_parent": "880695f885db27d525dd9e8ad0be79d11b79011f",
+  "baseline_project": "endpoint036base",
+  "candidate_project": "endpoint036once",
+  "case": "n256-h8",
+  "population": 256,
+  "history": 8,
+  "warmup": 8,
+  "samples": 128,
+  "frozen_method": "inputs/performance-baseline-001.json",
+  "hypothesis": "One journal publication redundantly checks the same immutable complete physical product before and after durable publication under the same cache mutex/flock. Reuse the successful pure guard without weakening full checks, CAS, IO order or exact outputs.",
+  "required_comparison": "Different actual compiled binaries; same frozen hardware/profile/harness/operation sequence; every non-timing original journal/support/response/restore artifact byte-identical; separate actual restart no append.",
+  "acceptance_scope": "One diagnostic cell only; separately timed cohorts, no causal latency claim or complete product p95. Full original-eight/externalSafety/native mathematical/release requirements remain open.",
+  "resources": "Explicit phase19 continuation with original clocks and unchanged evidence128 limits; baseline release build completed under phase18. No compute/memory/storage/per-child limit changes. Declared before first measurement."
+}

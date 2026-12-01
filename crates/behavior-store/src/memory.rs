@@ -7,6 +7,23 @@ use std::collections::BTreeMap;
 use crate::documents::{EntityKey, EntityVersion, Genesis, Head, RefChange, TransitionRecord};
 use crate::{Backend, BackendError, CasOutcome, RefEdge};
 
+#[cfg(test)]
+pub(crate) mod product_work {
+    use std::cell::Cell;
+    thread_local! { static CHECKS: Cell<usize> = const { Cell::new(0) }; }
+    #[cfg(target_os = "linux")]
+    pub fn reset() {
+        CHECKS.with(|value| value.set(0));
+    }
+    #[cfg(target_os = "linux")]
+    pub fn read() -> usize {
+        CHECKS.with(Cell::get)
+    }
+    pub(super) fn note() {
+        CHECKS.with(|value| value.set(value.get() + 1));
+    }
+}
+
 /// One edge event of the derived reverse-reference index (feature 006): `dropped_at` is set at
 /// most once, by the commit that drops the edge.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -65,6 +82,8 @@ impl InMemoryBackend {
         record: &TransitionRecord,
         new_head: &Head,
     ) -> Result<CasOutcome, BackendError> {
+        #[cfg(test)]
+        product_work::note();
         let Some(head) = &self.head else {
             return Err(BackendError("store not created".into()));
         };
@@ -118,6 +137,49 @@ impl InMemoryBackend {
                 "atomic schema head differs from committed event".into(),
             ));
         }
+        Ok(CasOutcome::Applied)
+    }
+
+    /// Checks the complete immutable product, publishes under the caller's
+    /// existing lock, then applies the unchanged infallible cache update. The
+    /// callback receives no cache reference; this exclusive borrow spans all
+    /// three phases. A failed guard or publication cannot apply provisional data.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn commit_with_publication(
+        &mut self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        record: &TransitionRecord,
+        new_head: &Head,
+        publish: impl FnOnce() -> Result<(), BackendError>,
+    ) -> Result<CasOutcome, BackendError> {
+        let outcome = self.check_commit_product(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            record,
+            new_head,
+        )?;
+        if outcome == CasOutcome::HeadMoved {
+            return Ok(outcome);
+        }
+        publish()?;
+        // All-or-nothing: nothing below can fail.
+        let position = new_head.state_ref.position;
+        for v in versions {
+            self.index_version(v, position);
+            self.versions.entry(v.key()).or_default().push(v.clone());
+        }
+        for k in removals {
+            self.index_removal(k, position);
+            self.removed.entry(k.clone()).or_insert(position);
+        }
+        self.apply_refs(ref_changes, position);
+        self.records.push(record.clone());
+        self.head = Some(new_head.clone());
         Ok(CasOutcome::Applied)
     }
 
@@ -423,30 +485,14 @@ impl Backend for InMemoryBackend {
     ) -> Result<CasOutcome, BackendError> {
         #[cfg(feature = "validation-work")]
         behavior_core::eval::work::note(|w| w.backend_commits += 1);
-        let outcome = self.check_commit_product(
+        self.commit_with_publication(
             expected_last_record,
             versions,
             removals,
             ref_changes,
             record,
             new_head,
-        )?;
-        if outcome == CasOutcome::HeadMoved {
-            return Ok(outcome);
-        }
-        // All-or-nothing: nothing below can fail.
-        let position = new_head.state_ref.position;
-        for v in versions {
-            self.index_version(v, position);
-            self.versions.entry(v.key()).or_default().push(v.clone());
-        }
-        for k in removals {
-            self.index_removal(k, position);
-            self.removed.entry(k.clone()).or_insert(position);
-        }
-        self.apply_refs(ref_changes, position);
-        self.records.push(record.clone());
-        self.head = Some(new_head.clone());
-        Ok(CasOutcome::Applied)
+            || Ok(()),
+        )
     }
 }

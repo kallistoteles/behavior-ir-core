@@ -1,0 +1,71 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-031",
+  "source_git_parent": "880695f885db27d525dd9e8ad0be79d11b79011f",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "8fe3d20c89d001ba5c766e55e81bb00b61088271f9e1eec7122240afa1f58647",
+  "subject_sha256": "b1048e1ebb9356eba8127307931cbbff0136eff8b501225d792c199209cf59dc",
+  "source_after_sha256": "ab00199d74c0d4475e1cec2c5cd87fb086cd3666e661006554d969dd51af62c2",
+  "files_manifest": {
+    "bytes": 252878,
+    "path": "source-inputs-f4152671b92c4ad78e67148ca63997fdc1a8223cea46108b3a6dbc1d20f70576.json",
+    "root_id": "work",
+    "sha256": "f4152671b92c4ad78e67148ca63997fdc1a8223cea46108b3a6dbc1d20f70576"
+  },
+  "native_input_files_rechecked": 1627,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1981,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 255,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 24.875
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 9.485
+    }
+  ],
+  "wall_ns": 1610258374171,
+  "profile_sha256": "2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11116952,
+      "sha256": "d5626bf3d998d276d3cdd6db08c176eaa69056204ea30477221ba21158a712fc"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10899936,
+      "sha256": "0639a593402527daae84f9a53b643539494403be2845220ebd87cdd910b44549"
+    }
+  ],
+  "native_input_changes_since_canonical030": [
+    "crates/behavior-store/src/memory.rs",
+    "crates/behavior-store/src/journal.rs"
+  ],
+  "scope": "Complete unchanged thirteen-stage native suite for shared physical-product validation/publication/application. Full original guard and application bodies are preserved; work-count and ordered-error controls, actual process exits, full physical products and public consumer are checked. Separately timed128-sample diagnostic cohorts show NO demonstrated endpoint latency gain despite one guard instead of two. All420 non-timing originals and independent no-append restarts match. QA opt1, assertions/overflow checks. Complete native inputs rechecked after full process closure without killed leftovers. Complete native/P1-P8/Safety, all-language comparisons, full performance/lifecycle and independent release remain open.",
+  "whole_product_complete": false
+}

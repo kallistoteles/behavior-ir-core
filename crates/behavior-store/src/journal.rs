@@ -439,19 +439,18 @@ impl Backend for JournalBackend {
         head: &Head,
     ) -> Result<CasOutcome, BackendError> {
         self.with_cache(|cache| {
-            let outcome =
-                cache.check_commit_product(expected, versions, removals, refs, record, head)?;
-            if outcome == CasOutcome::HeadMoved {
-                return Ok(outcome);
-            }
-            self.publish(
-                record.position,
-                &Entry::Transition {
-                    record: Box::new(record.clone()),
-                    head: head.clone(),
-                },
-            )?;
-            cache.commit(expected, versions, removals, refs, record, head)
+            cache.commit_with_publication(expected, versions, removals, refs, record, head, || {
+                self.publish(
+                    record.position,
+                    &Entry::Transition {
+                        record: Box::new(record.clone()),
+                        head: head.clone(),
+                    },
+                )?;
+                #[cfg(feature = "validation-work")]
+                behavior_core::eval::work::note(|w| w.backend_commits += 1);
+                Ok(())
+            })
         })
     }
 }
@@ -520,6 +519,160 @@ mod tests {
             .bundle
             .unwrap()
     }
+    #[test]
+    fn one_journal_publication_checks_its_complete_product_once() {
+        let m = module();
+        for trusted in [false, true] {
+            let root = Root::new();
+            let seed = ["a1", "a2"]
+                .into_iter()
+                .map(|id| SeedEntity {
+                    entity: "Account".into(),
+                    value: json!({"id":id,"active":true,"balance":"10.00"}),
+                })
+                .collect();
+            let genesis = if trusted {
+                let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+                    include_str!("../../../tests/fixtures/governance-v2/evidence-policy-none.json"),
+                )
+                .unwrap();
+                crate::store::genesis_v2_for(&m, policy, seed).unwrap()
+            } else {
+                crate::store::genesis_for(&m, EvidencePolicy::none(), seed)
+            };
+            let mut reference =
+                Store::create(crate::InMemoryBackend::new(), &m, genesis.clone()).unwrap();
+            let original = reference
+                .evaluate(
+                    &m,
+                    "transfer",
+                    &BTreeMap::from([("from_".into(), "a1".into()), ("to".into(), "a2".into())]),
+                    &json!({"amount":"1.00"}),
+                    &json!({}),
+                    NOW,
+                    None,
+                )
+                .unwrap()
+                .bundle
+                .unwrap();
+            let expected = reference
+                .commit(&m, &original.evaluated_state, &original)
+                .unwrap();
+            let expected_record = reference.backend().record(1).unwrap().unwrap();
+            let expected_head = reference.backend().head().unwrap().unwrap();
+            let mut store = Store::create(root.backend(), &m, genesis).unwrap();
+            let original = candidate(&store, &m);
+            crate::memory::product_work::reset();
+            let actual = store
+                .commit(&m, &original.evaluated_state, &original)
+                .unwrap();
+            let checks = crate::memory::product_work::read();
+            assert_eq!(actual, expected);
+            assert_eq!(store.backend().record(1).unwrap().unwrap(), expected_record);
+            assert_eq!(store.backend().head().unwrap().unwrap(), expected_head);
+            assert!(store.backend().record(2).unwrap().is_none());
+            println!("trusted={trusted}, complete_product_checks={checks}");
+            assert_eq!(
+                checks, 1,
+                "one locked publication must reuse its already checked immutable product"
+            );
+        }
+    }
+
+    #[test]
+    fn checked_publication_orders_guard_callback_and_complete_cache_application() {
+        use std::cell::Cell;
+        let m = module();
+        let seed = ["a1", "a2"]
+            .into_iter()
+            .map(|id| SeedEntity {
+                entity: "Account".into(),
+                value: json!({"id":id,"active":true,"balance":"10.00"}),
+            })
+            .collect();
+        let genesis = crate::store::genesis_for(&m, EvidencePolicy::none(), seed);
+        let mut reference = Store::create(crate::InMemoryBackend::new(), &m, genesis).unwrap();
+        let before = reference.backend().clone();
+        let bundle = reference
+            .evaluate(
+                &m,
+                "transfer",
+                &BTreeMap::from([("from_".into(), "a1".into()), ("to".into(), "a2".into())]),
+                &json!({"amount":"1.00"}),
+                &json!({}),
+                NOW,
+                None,
+            )
+            .unwrap()
+            .bundle
+            .unwrap();
+        reference
+            .commit(&m, &bundle.evaluated_state, &bundle)
+            .unwrap();
+        let record = reference.backend().record(1).unwrap().unwrap();
+        let head = reference.backend().head().unwrap().unwrap();
+        let versions = versions(&record);
+        let removals = removals(&record);
+        let parent = before.head().unwrap().unwrap().last_record;
+        let before_debug = format!("{before:?}");
+        for mode in ["moved", "invalid", "error", "success"] {
+            let mut cache = before.clone();
+            let mut supplied_head = head.clone();
+            if mode == "invalid" {
+                supplied_head.last_record.push('x');
+            }
+            let expected = if mode == "moved" {
+                "not-current"
+            } else {
+                parent.as_str()
+            };
+            let publications = Cell::new(0);
+            let result = cache.commit_with_publication(
+                expected,
+                &versions,
+                &removals,
+                &record.ref_changes,
+                &record,
+                &supplied_head,
+                || {
+                    publications.set(publications.get() + 1);
+                    if mode == "error" {
+                        Err(BackendError("injected publication failure".into()))
+                    } else {
+                        Ok(())
+                    }
+                },
+            );
+            match mode {
+                "moved" => {
+                    assert_eq!(result.unwrap(), CasOutcome::HeadMoved);
+                    assert_eq!(publications.get(), 0);
+                }
+                "invalid" => {
+                    assert!(result.is_err());
+                    assert_eq!(publications.get(), 0);
+                }
+                "error" => {
+                    assert_eq!(result.unwrap_err().0, "injected publication failure");
+                    assert_eq!(publications.get(), 1);
+                }
+                "success" => {
+                    assert_eq!(result.unwrap(), CasOutcome::Applied);
+                    assert_eq!(publications.get(), 1);
+                }
+                _ => unreachable!(),
+            }
+            // Derived Debug includes every private cache/index field. Error
+            // paths must preserve the whole original representation.
+            let expected = if mode == "success" {
+                format!("{:?}", reference.backend())
+            } else {
+                before_debug.clone()
+            };
+            assert_eq!(format!("{cache:?}"), expected, "{mode}");
+        }
+    }
+
     // This runs normally as a no-op in the suite. Only its exact subprocess
     // invocation receives the fault environment; no process-global mutation.
     #[test]
