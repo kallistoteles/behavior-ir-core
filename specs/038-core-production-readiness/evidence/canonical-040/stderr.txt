@@ -1,0 +1,10 @@
+gates: cargo fmt
+gates: clippy
+gates: cargo test
+behavior: canonicalization failed: floating-point number in output at $.nested[0]
+behavior: canonicalization failed: floating-point number in output at $.nested[0]
+behavior: VERIFICATION_INFRASTRUCTURE: solver unavailable
+gates: prepared state work
+gates: incremental validation work
+gates: cargo build
+gates: determinism check

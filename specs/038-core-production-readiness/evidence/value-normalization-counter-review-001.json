@@ -1,0 +1,18 @@
+{
+  "base": "c13201b49508c0f12813e9ad71410374353f066d",
+  "head": "3b04c1d02133cfa01fd925ef9c05828f3342eaa1",
+  "paths": [
+    "crates/behavior-store/src/documents/candidate_memo.rs",
+    "crates/behavior-store/src/store/incremental/workload_tests.rs"
+  ],
+  "standards": {
+    "findings": 0,
+    "report": "No documented-standard violations or material heuristic smells found. Test-only counter separates normalization work from textual parsing; memo isolation/restoration/invalidation/eviction and reference-output comparisons retained."
+  },
+  "spec": {
+    "findings": 0,
+    "report": "Counter increments at real compute entry with test-only thread-local instrumentation. Corrected assertions preserve cache-hit/isolation/nested restoration/invalidation/eviction and complete validation/authority/error/recovery comparisons, meeting FR-002/003/011 for this delta."
+  },
+  "conditions": "Read-only scoped Git inspection; no tests/builds/writes/process/proc/status; protected paths not accessed. Initial requested workload path omitted store/; corrected before completing review.",
+  "not_whole_product_acceptance": true
+}
