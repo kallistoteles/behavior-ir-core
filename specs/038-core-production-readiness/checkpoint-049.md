@@ -1,6 +1,6 @@
 # Checkpoint049 — actual production primitive correspondence
 
-**Nine independent claims pass fresh checking against translations extracted from two actual production methods. Four native primitive cases and131072 permission calls match independent expectations. The complete current-source canonical suite passes all13 stages with1983 Rust occurrences and42 Python checks.** General native correspondence and production readiness remain open; independent review is complete and research publication is being finalized.
+**Nine independent claims pass fresh checking against translations extracted from two actual production methods. Four native primitive cases and131072 permission calls match independent expectations. The complete current-source canonical suite passes all13 stages with1983 Rust occurrences and42 Python checks.** General native correspondence and production readiness remain open; independent review and research publication are complete.
 
 ## Actual production source
 
@@ -38,7 +38,7 @@ Phase28 preserves the original goal/UTC/monotonic/boot/repair identity and exact
 
 Complete byte-identical universal executables and recorder snapshots share storage only after closure/byte/mode/owner qualification. Historical successful receipts and published048 manifest/proof transport use lossless standard gzip/tar restoration mappings. Closed WallLimit receipts020/033 and035/036 retain complete private originals plus standard gzip; every failure/outcome is preserved. Current canonical034/037 remain raw. Restore historical raw paths before their consumers using [the exact ledgers](evidence/ARCHIVE.md). No protected parameter artifact, unique MIR, SDK or native application is touched.
 
-The standard source/proof archive is retained and verified; independent review is complete and research publication is being finalized. T007 and actual-source P1–P8/Safety, complete language/observations/performance/lifecycle and independent release remain open. The ledger remains15/37 and the full production goal stays active. No new endpoint/SLO or production-ready result is claimed.
+The standard source/proof archive is retained and verified; independent review and research publication are complete. T007 and actual-source P1–P8/Safety, complete language/observations/performance/lifecycle and independent release remain open. The ledger remains15/37 and the full production goal stays active. No new endpoint/SLO or production-ready result is claimed.
 
 ## Complete retained source/proof package
 
@@ -51,3 +51,5 @@ Retention001 includes reproducible compiled import caches and fails its ordinary
 Ten obsolete published source-manifest records are preserved as standard gzip with full Git/roundtrip identity, freeing1790718 bytes; all current primitive/canonical015/016 inputs stay raw. One postcheck incorrectly assumes an already archived noncurrent reference is raw; finalization verifies all ten original replacements and preserves the initial controller/plan. Restore exact old raw paths before historical consumers using the recorded ledgers.
 
 [Independent review](evidence/native-primitive-review-001.md): Standards0 hard findings and2 optional duplication heuristics; Spec0 material implementation findings and1 resolved stale-documentation finding. Both reviewers report an initial unscoped Git status that may have queried protected-artifact directory-entry metadata; no artifact contents/hashes/deletes were performed. Subsequent review reads were scoped. This process deviation is retained separately from the proof/native validation outcomes.
+
+[Research publication](evidence/native-primitive-publication-001.json): reviewed source3ed4d133 is published with the readiness/review record at85db98bd on research/038-core-production-readiness-20261129; remote exact revision is verified. The following documentation commit records that publication. Full production acceptance remains open.
