@@ -1,5 +1,7 @@
 # Tasks: Core production readiness
 
+Checkpoint055 (partial T007/T012): nine universal lossless wire/primitive bridge and exact classification laws pass fresh checking against the production-generated classifier and a benign actual Rust source variant. The complete private Rust Boolean-to-Integer mutation fails the unchanged semantic theorem and changes the native public admission outcome. Weakened-type, axiom and generated-source controls reject; all copied source/proof/failed subjects are retained. Complete actual-source admission/evaluation/P1–P8/Safety, observations/performance/lifecycle and independent release remain required. No checkbox changes;15/37 tasks remain closed. See checkpoint-055.md.
+
 **Input**: spec.md, plan.md, research.md, data-model.md, contracts/production.md. Tests-first required by Constitution and FR-011.
 
 ## Setup

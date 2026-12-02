@@ -1,5 +1,7 @@
 # Implementation Plan: Core production readiness
 
+Current continuation055: directly select the existing production wire classifier and connect its complete data carrier to the independent admission model. An actual private Rust body mutation must fail the unchanged semantic equation; a benign actual Rust source change must pass fresh checking. Preserve whole-source trees and failed attempts, then continue complete admission construction/source composition and all existing production requirements. Phase33 extends only cumulative eligibility252000→259200seconds, preserving original clocks/predecessor and all per-run/resource bounds. No new runtime architecture or narrowed completion criterion is selected. See checkpoint-055.md.
+
 **Branch**: `research/038-core-production-readiness-20261129` | **Date**: 2026-11-29 | **Spec**: [spec.md](spec.md)
 
 ## Summary

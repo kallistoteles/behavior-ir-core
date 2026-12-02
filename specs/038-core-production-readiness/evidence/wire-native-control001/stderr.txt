@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/wire_native_control.py", line 26, in <module>
+    assert executable_digest(Path(row['path'])) == row['sha256']
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint_baseline.py", line 11, in executable_digest
+    path=guarded(path)
+  File "/data/repos/behavior-ir-core-033/experiments/kernel037/runner.py", line 18, in guarded
+    _unlinked_parents(path)
+    ~~~~~~~~~~~~~~~~~^^^^^^
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/native_accessor_source_canary_v2.py", line 1234, in _unlinked_parents
+    raise ValueError("NativeAccessorCanarySourceLink")
+ValueError: NativeAccessorCanarySourceLink

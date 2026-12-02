@@ -1,0 +1,219 @@
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:21:13: error: ill-formed syntax
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:34:13: error: ill-formed syntax
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:52:88: error: unsolved goals
+case Bool
+⊢ sorry () = behavior_core.wire.WType.Bool
+
+case Int
+⊢ sorry () = behavior_core.wire.WType.Int
+
+case Decimal
+⊢ sorry () = behavior_core.wire.WType.Decimal
+
+case String
+⊢ sorry () = behavior_core.wire.WType.String
+
+case Option
+a✝ : behavior_core.wire.WType
+a_ih✝ : sorry () = a✝
+⊢ a✝ = a✝.Option
+
+case Enum
+a✝ : String
+⊢ sorry () = behavior_core.wire.WType.Enum a✝
+
+case Nominal
+a✝ : String
+⊢ sorry () = behavior_core.wire.WType.Nominal a✝
+
+case Exact
+a✝ : Option String
+⊢ sorry () = behavior_core.wire.WType.Exact a✝
+
+case Id
+a✝ : String
+⊢ sorry () = behavior_core.wire.WType.Id a✝
+
+case Ref
+a✝ : String
+⊢ sorry () = behavior_core.wire.WType.Ref a✝
+
+case Entity
+a✝ : String
+⊢ sorry () = behavior_core.wire.WType.Entity a✝
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:53:32: error: declaration uses `sorry`
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:53:38: error: declaration uses `sorry`
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:53:32: error: This simp argument is unused:
+  wire
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [nativeWire]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:55:85: error: unsolved goals
+case boolean
+⊢ sorry () = WireType.boolean
+
+case integer
+⊢ sorry () = WireType.integer
+
+case decimal
+⊢ sorry () = WireType.decimal
+
+case text
+⊢ sorry () = WireType.text
+
+case option
+inner✝ : WireType
+inner_ih✝ : sorry () = inner✝
+⊢ inner✝ = inner✝.option
+
+case enumeration
+name✝ : String
+⊢ sorry () = WireType.enumeration name✝
+
+case nominal
+name✝ : String
+⊢ sorry () = WireType.nominal name✝
+
+case exact
+name✝ : Option String
+⊢ sorry () = WireType.exact name✝
+
+case identifier
+entity✝ : String
+⊢ sorry () = WireType.identifier entity✝
+
+case reference
+entity✝ : String
+⊢ sorry () = WireType.reference entity✝
+
+case entity
+name✝ : String
+⊢ sorry () = WireType.entity name✝
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:56:32: error: declaration uses `sorry`
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:56:38: error: declaration uses `sorry`
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:56:38: error: This simp argument is unused:
+  nativeWire
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [wire]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of behavior_core.wire.WType.Bool
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.Bool)))
+
+case Bool
+⊢ behavior_core.admit.resolve.prim_of behavior_core.wire.WType.Bool =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.Bool)))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of behavior_core.wire.WType.Int
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.Int)))
+
+case Int
+⊢ behavior_core.admit.resolve.prim_of behavior_core.wire.WType.Int =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.Int)))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of behavior_core.wire.WType.Decimal
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.Decimal)))
+
+case Decimal
+⊢ behavior_core.admit.resolve.prim_of behavior_core.wire.WType.Decimal =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.Decimal)))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of behavior_core.wire.WType.String
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.String)))
+
+case String
+⊢ behavior_core.admit.resolve.prim_of behavior_core.wire.WType.String =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire behavior_core.wire.WType.String)))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of a✝.Option
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire a✝.Option)))
+
+case Option
+a✝ : behavior_core.wire.WType
+⊢ behavior_core.admit.resolve.prim_of a✝.Option =
+    Aeneas.Std.Result.ok (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire a✝.Option)))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Enum a✝)
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Enum a✝))))
+
+case Enum
+a✝ : String
+⊢ behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Enum a✝) =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Enum a✝))))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Nominal a✝)
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Nominal a✝))))
+
+case Nominal
+a✝ : String
+⊢ behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Nominal a✝) =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Nominal a✝))))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Exact a✝)
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Exact a✝))))
+
+case Exact
+a✝ : Option String
+⊢ behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Exact a✝) =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Exact a✝))))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Id a✝)
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Id a✝))))
+
+case Id
+a✝ : String
+⊢ behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Id a✝) =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Id a✝))))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Ref a✝)
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Ref a✝))))
+
+case Ref
+a✝ : String
+⊢ behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Ref a✝) =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Ref a✝))))
+/var/tmp/behavior-ir-core036-v2/w039/wire-primitive-proofs/wire055smoke002/project/Core038/WirePrimitive.lean:76:18: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Entity a✝)
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok
+    (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Entity a✝))))
+
+case Entity
+a✝ : String
+⊢ behavior_core.admit.resolve.prim_of (behavior_core.wire.WType.Entity a✝) =
+    Aeneas.Std.Result.ok
+      (Option.map nativePrimitive (DeclarationValidation.wirePrimitive (wire (behavior_core.wire.WType.Entity a✝))))
+
+

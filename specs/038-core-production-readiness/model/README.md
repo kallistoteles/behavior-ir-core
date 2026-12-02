@@ -1,5 +1,7 @@
 # Independent semantic foundations
 
+[Checkpoint055](../checkpoint-055.md) adds `Core038.WirePrimitive`: nine universal laws for a complete lossless wire-type bridge and exact classification by the production-generated `prim_of` function. Original and benign actual Rust source subjects pass fresh selected-root/type/axiom checking over731 declarations; an actual private Rust Boolean-to-Integer mutation fails the unchanged semantic equation and makes public native admission incorrectly accept the tested Boolean nominal. Weakened-type, axiom and generated-source controls reject. This connects one actual production helper to the independent admission model; native heap/compiler/cfg, complete admission and P1–P8/Safety remain open.
+
 These Lean modules define mathematical data and operations independently of Rust. The earlier51-root foundation comprises38 universal laws and13 closed regressions, checked over2604 transitive declarations. Later separately checked subjects are described below; their counts must not be conflated. The permitted axioms are Classical.choice, Quot.sound and propext. This is a partial model, not a proof of the running implementation.
 
 `Core038.Numeric` defines checked signed64 arithmetic, reduced511-bit exact bounds, decimal/fixed representability, six rounding modes, typed rescale and intermediate-checked integer sums. `Core038.Sequencing` defines error/event sequencing, lazy Boolean operators, option defaults and guarded payloads. Its events describe logical work rather than complete serialized Core observations.

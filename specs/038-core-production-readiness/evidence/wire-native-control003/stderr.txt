@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/wire_native_control.py", line 78, in <module>
+    assert original == dict(ok=False, errors=[
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dict(code='TYPE_MISMATCH', message='operations on `N` require a numeric underlying type'),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        dict(code='UNKNOWN_TYPE', message='unknown nominal type `N`')], evaluation_order=[], items={}), original
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: {'errors': [{'code': 'DECODE_ERROR', 'message': 'at $.nominals[0]: missing key `loc`'}], 'evaluation_order': [], 'items': {}, 'ok': False}
