@@ -1,0 +1,565 @@
+{
+  "format": "core038.transition-model-result.v1",
+  "source_git_parent": "5dd1fecc74f1a1bff6048579f9994ae055c42a34",
+  "plan": {
+    "path": "inputs/transition-model-001.json",
+    "bytes": 2176,
+    "sha256": "e606f27266515697cb8b70ab780d9afc4c6c44dc2e690a589f90ea491bdf536c"
+  },
+  "expected_roots": {
+    "path": "inputs/transition-model-roots.json",
+    "bytes": 15256,
+    "sha256": "22536e1eb5d2c00d19cfaf8430c021245fabc4da67a7a799fbfe9968a5b1d3f4"
+  },
+  "retention": {
+    "path": "evidence/transition-model-pilot-001/manifest.json",
+    "bytes": 979720,
+    "sha256": "b0611692a185f6581a9c479d850e385bae5ebc508b0a0cf3cfb1c45bcd51e07b"
+  },
+  "native_quality": {
+    "path": "evidence/current-native-quality-015.json",
+    "bytes": 3085,
+    "sha256": "fd66bbc480c9f9df7a4cec864c6ddd897e79586c333fc5053a69582a87653372"
+  },
+  "checks": [
+    {
+      "run": "allocation-phase24-green001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 12889090327,
+      "leftovers_killed": false,
+      "receipt_sha256": "eb84cb43cb9b6cbfff3d2bc46991ec81f3d7baaab3ccaa50afdf5e455131c0aa",
+      "source_after_sha256": "0dd8c285eea5cb7348f9403716a514f24e13c77949b4b312f7a1193da8a87aad"
+    },
+    {
+      "run": "allocation-phase24-red001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 12717070370,
+      "leftovers_killed": false,
+      "receipt_sha256": "49b068c3085f0213ef0da7293281b9008c5de930690ccb9f050c170fa239175e",
+      "source_after_sha256": "88ac14ffc5b539b4208d6f845926f231fa6a6efa1a6710dca330a0b3263743a0"
+    },
+    {
+      "run": "transition-model-audit-diagnose001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 13052630279,
+      "leftovers_killed": false,
+      "receipt_sha256": "cc7db860161a4de2aff171581bb672babaf1656864415eb9ca3d4eca4b1f77ca",
+      "source_after_sha256": "7a1d51518b4e9f56772941f26dd882b6ebba2516c1463620902cb74789d2ec85"
+    },
+    {
+      "run": "transition-model-audit-diagnose002",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 12997842025,
+      "leftovers_killed": false,
+      "receipt_sha256": "1ee9e5010b0c3ba0588388cf9441bcd3705754a43f71925652350dd237c2fe6a",
+      "source_after_sha256": "d47d7bf57ada7d85271a79d72d2c95e04051af93206f6363cbd7fc0262e38a32"
+    },
+    {
+      "run": "transition-model-audit-diagnose003",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 12522888978,
+      "leftovers_killed": false,
+      "receipt_sha256": "81810245c04ee3531147e8238bf9aa312adbbde5ba1bf470076fc03cc0213f1e",
+      "source_after_sha256": "8e086ba62bf93f2659339c098e50f0e332213558d16d4eb536b280fb1da354f3"
+    },
+    {
+      "run": "transition-model-axiom-root001",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "wall_ns": 121021878765,
+      "leftovers_killed": true,
+      "receipt_sha256": "3996fb732c2e53aedcf6e68d873972c5cc0f26bc30a5eb6eb544a02336b753be",
+      "source_after_sha256": "85762b16366558d15b4d1d304cf3c4459b9fd7d1c692826f371c08981f297393"
+    },
+    {
+      "run": "transition-model-axiom-root002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 163451425792,
+      "leftovers_killed": false,
+      "receipt_sha256": "00eaf146e72ac2e8bbd5bd0e6f5fac92870566277bb6758a2d6671edd8d700cf",
+      "source_after_sha256": "50b02d4b2c4e71b99d2b2ae33972ed373ebaafeb0706d1a02d487e3942640022"
+    },
+    {
+      "run": "transition-model-benign001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 221485726851,
+      "leftovers_killed": false,
+      "receipt_sha256": "5de55a06af43bc44641634676b56e76405897e3f465a81642d6f0c2c9bf473cf",
+      "source_after_sha256": "f60b8bf6896f923f050abd2073e330eb21e6d60fc8deebf531eb8dcef675554f"
+    },
+    {
+      "run": "transition-model-cases001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 101700065339,
+      "leftovers_killed": false,
+      "receipt_sha256": "588c339b2334afae3a9e39e2366de9dd6cf477ee8bb294e11585875a93e003fd",
+      "source_after_sha256": "b2130a647416fae1e25c189ed55739b75f7a9753414705d9db93eb720b0cb88d"
+    },
+    {
+      "run": "transition-model-cases002",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 103729539705,
+      "leftovers_killed": false,
+      "receipt_sha256": "a0a69bc027b5d587995d5b15bca4f24206316c68c1aa611781d7c0397087b02b",
+      "source_after_sha256": "04d5a15ae1cdc9e44e6a5ff2042188096b652968c758fc74ed4a995517ceb085"
+    },
+    {
+      "run": "transition-model-deduplicate-commands001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 29355081380,
+      "leftovers_killed": false,
+      "receipt_sha256": "8cf4d5add9ba61db6d7658032a8e0d3c45b45319e5e1da5f33ee42ea48674f68",
+      "source_after_sha256": "858e328acb4fad07a9ca8e743b731207d6348c29f27d906d08cce0d8cdb480f6"
+    },
+    {
+      "run": "transition-model-eager-payload001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 97496241459,
+      "leftovers_killed": false,
+      "receipt_sha256": "b16af61dd081327d3fce9cc6e1ca56c13788d5649e7b6c51eb488c504536638b",
+      "source_after_sha256": "be8d7edccade5707ca303619873955319f770501cb86263384fb353690267535"
+    },
+    {
+      "run": "transition-model-forget-used001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 29568454080,
+      "leftovers_killed": false,
+      "receipt_sha256": "22fa01a5d627276fd82fb1246f222cdae90bae1bc7fa8345bd58f7a9ce600731",
+      "source_after_sha256": "f0768e7b0326ddc0541f47f69c62697551068dd755cee4e3bab2c83f806063af"
+    },
+    {
+      "run": "transition-model-green001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 28753604195,
+      "leftovers_killed": false,
+      "receipt_sha256": "1ce3d81b16d9c769ac26ef43d666f2614f6f602a9702cedca593415f22a8f404",
+      "source_after_sha256": "62d3baaac091c4401334732a52c29dbf98535ac6bc05a7e66b866d3db8392ccb"
+    },
+    {
+      "run": "transition-model-green002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 31188518630,
+      "leftovers_killed": false,
+      "receipt_sha256": "2b853de8888487f62ce634d709851b16ba76ff71b1e0b2105fb6c57ade17b003",
+      "source_after_sha256": "6a997aa99b0f56e79a5b47c59b474eb483f1420c4632716f47d891bf2a8684d3"
+    },
+    {
+      "run": "transition-model-green003",
+      "exit_code": 1,
+      "stop_reason": "ArtifactGrowthLimit",
+      "wall_ns": 86902195564,
+      "leftovers_killed": false,
+      "receipt_sha256": "abc97564938b2758010e36a8fc9f1ea2cd899808b620fb1e26f491f08d271086",
+      "source_after_sha256": "ff89f1ef9f54ba6fe3fb36c08475f11ac8ffc53f74593701eecea2ac2896584c"
+    },
+    {
+      "run": "transition-model-green004",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 81537405837,
+      "leftovers_killed": false,
+      "receipt_sha256": "426cd1b24bb5e0adf4725462d0195cd5de882d60108c3cb8c28ee778f2bb56b2",
+      "source_after_sha256": "ac38ace610a555fb5fe5877469b3e77732912511ee49e84da55552005b086947"
+    },
+    {
+      "run": "transition-model-green005",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 63100288528,
+      "leftovers_killed": false,
+      "receipt_sha256": "cd923058faa379feb8a722a65177122d6b05230cf5623d7ba0ae09a3ab2285b9",
+      "source_after_sha256": "89c4dd7925d758e764267b865a8b825db355e794ea5ceac2dbe73274bb4c4b4b"
+    },
+    {
+      "run": "transition-model-green006",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 67511036699,
+      "leftovers_killed": false,
+      "receipt_sha256": "6c1e5b442906653502a65da7b53902340e2f610855535d0c7d0876253232c0dc",
+      "source_after_sha256": "7d94f2526154a19b882674be4477aa9926a408da1b81ec54914c5fbc6224566d"
+    },
+    {
+      "run": "transition-model-green007",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 68708534987,
+      "leftovers_killed": false,
+      "receipt_sha256": "86fa32f0ee192119382d4945191da714a1f3203c0897d08650a53ccef87c02dc",
+      "source_after_sha256": "4e5395278b3ac9ecc5d88b1eb5e4c85f50e67d72603354ac92d61c66974eba33"
+    },
+    {
+      "run": "transition-model-green008",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 67151392091,
+      "leftovers_killed": false,
+      "receipt_sha256": "5562296a976c6c4e979b6cf59dbaefcc3008e080795692310712bdad5079251b",
+      "source_after_sha256": "15cb29ea981cf7f85b5dddc70b410a33bfc34bf5b02c32189079c9b6edd632eb"
+    },
+    {
+      "run": "transition-model-green009",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 83034435782,
+      "leftovers_killed": false,
+      "receipt_sha256": "8b8fcec9321a3f24cfc12e364399306e778f19f20e9ba92db76196f93e3ef7f8",
+      "source_after_sha256": "1daf2890b4b3ccca3350510286aae97392fde15e50f65406268b1c80331f6641"
+    },
+    {
+      "run": "transition-model-green010",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 329494302260,
+      "leftovers_killed": false,
+      "receipt_sha256": "3ce9ee9c9669496294a75907ee8ec68088d6c0444e781f6d5efb9a239afb49ee",
+      "source_after_sha256": "97ba084ad83cd0f127aa2c73c48f0084aeccc36d9e07e547dfc461460be143ce"
+    },
+    {
+      "run": "transition-model-green011",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 35506237294,
+      "leftovers_killed": false,
+      "receipt_sha256": "17c4195c6da7c03418b973f690d35c84bb91a18f1cecea6f84a162480587382f",
+      "source_after_sha256": "c57198f717e8172d7bd5dd1bbe69f70621f609002d10cfe48343ee71d34dda55"
+    },
+    {
+      "run": "transition-model-green012",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 71103079399,
+      "leftovers_killed": false,
+      "receipt_sha256": "b4e88464b7c06e035b0909ecc0c55a05462e996eaa4f294f1caa5bac822c92b6",
+      "source_after_sha256": "0d780ee7cffc24c3f52aed64adee4fc8ffed9ef8548d55d0aab86a5104112a18"
+    },
+    {
+      "run": "transition-model-laws001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 103001924047,
+      "leftovers_killed": false,
+      "receipt_sha256": "f33b2ff540783a9a64534ea05d1894a857657e5218cf71c37a97b22d58a4bc10",
+      "source_after_sha256": "5222bc047aa5bf056dce1d5cbb6b36e7f21d134cf867c0670b4cf91d624f6756"
+    },
+    {
+      "run": "transition-model-omit-untouched001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 110504956536,
+      "leftovers_killed": false,
+      "receipt_sha256": "068b562b41cfaf65958ba42b0c10be2a2e0c5b1775fb2a9803c944287d618005",
+      "source_after_sha256": "8919eb4c549ac983e036034fa09c4bdea379f1b67e90191b3dd3cb7cd983dbf8"
+    },
+    {
+      "run": "transition-model-proof001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 143806554593,
+      "leftovers_killed": false,
+      "receipt_sha256": "e47a50c4557f3022dac24bc6cf8310f93170c477a2f8e4cdb5236511f31dc390",
+      "source_after_sha256": "3e8bdc75cd5f3479552cff089fa1fcee2f0ceccd683a13b3e512b1ad4184dd31"
+    },
+    {
+      "run": "transition-model-proof002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 259213885083,
+      "leftovers_killed": false,
+      "receipt_sha256": "6c332600a45c717f17244bc37264cdb400f4a00a2b0ec1a9e08be3b217bf0363",
+      "source_after_sha256": "102aea56ada0546267df42f90b081c35a7ed23f6d82f0ab7ac45609de59b0b54"
+    },
+    {
+      "run": "transition-model-proof003",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 197555797752,
+      "leftovers_killed": false,
+      "receipt_sha256": "0db37984259d3f3255ebc14b8044bbc401c8b2b720c0163030fb049eb2179bce",
+      "source_after_sha256": "40323dcb1f84250f01cf7cc8ee319235b242f2cbac88d3dd47fdd339a0674ee0"
+    },
+    {
+      "run": "transition-model-publish-rejected001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 28586400155,
+      "leftovers_killed": false,
+      "receipt_sha256": "87b1e67b10c0c7de530747d9d0cb13b5637c848e01d321dc3f2d530ba5b9a2f7",
+      "source_after_sha256": "af803cb149b5a0afc6fbae1b0233c73862830e5e6f5e6c8ebf533d988740db65"
+    },
+    {
+      "run": "transition-model-red001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 31317004584,
+      "leftovers_killed": false,
+      "receipt_sha256": "05cb0c119fc6500edd84a87545aa9f0ab64744f5e20eab619f0e3458c88fe389",
+      "source_after_sha256": "d61d4b9736fa4e43e760f66548f01c338cb9edbc8af69c14ac6018e1202ce8ed"
+    },
+    {
+      "run": "transition-model-resume-stopped001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 29443728718,
+      "leftovers_killed": false,
+      "receipt_sha256": "f501b0ae0d296f9c11101ef6e8a5ebc7b0b73fd505219eb072b09a2292f67fe7",
+      "source_after_sha256": "f566e2b3f0651b3614708c3e39a1494653288d69876738ab15892658a729811b"
+    },
+    {
+      "run": "transition-model-sequential-writes001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 101173274545,
+      "leftovers_killed": false,
+      "receipt_sha256": "266cc22b32ed72f4a7a67a3990575f7ef0359797a088b0c2b338b64fe6a4b679",
+      "source_after_sha256": "512230e53ce2ad77c52336b4f9248dccb724627976f5ad089a07f47c8e30b426"
+    },
+    {
+      "run": "transition-model-wrong-root001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 141919697544,
+      "leftovers_killed": false,
+      "receipt_sha256": "f84e982b2e01e2f26c6c914a3a6aeceb1e14fbd0e882e6094df6eefe424b8241",
+      "source_after_sha256": "d27a0b678c2ce62850b82e1ad4765cbcf0b0027bc94e04d1f885e4955f8aa874"
+    }
+  ],
+  "positive_checks": [
+    {
+      "work": "proof3",
+      "run": "transition-model-proof003",
+      "root_count": 40,
+      "transitive_declarations": 6139,
+      "result_sha256": "48deeb0a6a87994a8f462fe3423b170fb61f77089fa5ca3095c907e723e4946b",
+      "literal_invalid_proof_rejected": true
+    },
+    {
+      "work": "benign1",
+      "run": "transition-model-benign001",
+      "root_count": 40,
+      "transitive_declarations": 6139,
+      "result_sha256": "74a4fee897ba213c7cd50abb070f9d02101a2028313b82b6dcf2889ca81532dc",
+      "literal_invalid_proof_rejected": true
+    }
+  ],
+  "universal_roots": 8,
+  "closed_roots": 32,
+  "effective_semantic_controls": [
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "forget-used",
+      "run": "transition-model-forget-used001",
+      "work": "forget-used",
+      "module": "Core038.Transitions",
+      "theorem": "proposed_used",
+      "theorem_line_interval": [
+        490,
+        494
+      ],
+      "actual_error_lines": [
+        490,
+        492
+      ],
+      "source_sha256": "d2ae030c75916f729ce02e2b1487fc5bb12421046c10b36653c3f71086ca65af",
+      "stdout_sha256": "158caf29a39f30c162c17c2a7f5faf805277d1257f52abaa55ef1ed77da024a4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "22fa01a5d627276fd82fb1246f222cdae90bae1bc7fa8345bd58f7a9ce600731",
+      "source_after_sha256": "f0768e7b0326ddc0541f47f69c62697551068dd755cee4e3bab2c83f806063af",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "publish-rejected",
+      "run": "transition-model-publish-rejected001",
+      "work": "publish-rejected",
+      "module": "Core038.Transitions",
+      "theorem": "finish_rejected",
+      "theorem_line_interval": [
+        460,
+        467
+      ],
+      "actual_error_lines": [
+        464
+      ],
+      "source_sha256": "9b7f46ff5aceefb3d09a5a68d02d9424dc451fb56643e93e57eb0f0c4b879daa",
+      "stdout_sha256": "ea4aac35630a4777d7f045b06654e5db762803d263f0b5ec087aa701c450a2f7",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "87b1e67b10c0c7de530747d9d0cb13b5637c848e01d321dc3f2d530ba5b9a2f7",
+      "source_after_sha256": "af803cb149b5a0afc6fbae1b0233c73862830e5e6f5e6c8ebf533d988740db65",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "deduplicate-commands",
+      "run": "transition-model-deduplicate-commands001",
+      "work": "deduplicate-commands",
+      "module": "Core038.Transitions",
+      "theorem": "finish_allowed",
+      "theorem_line_interval": [
+        467,
+        474
+      ],
+      "actual_error_lines": [
+        471
+      ],
+      "source_sha256": "efe9593db1cc085bccf99ff1ebeb7f4cdac83d5caf76813a5eb6b9d7728eb48d",
+      "stdout_sha256": "d2316a95c5a7a8b92f8b755f1bc774187122f3a654ca3fbfa53b20f60a5d6cae",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "8cf4d5add9ba61db6d7658032a8e0d3c45b45319e5e1da5f33ee42ea48674f68",
+      "source_after_sha256": "858e328acb4fad07a9ca8e743b731207d6348c29f27d906d08cce0d8cdb480f6",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "resume-stopped",
+      "run": "transition-model-resume-stopped001",
+      "work": "resume-stopped",
+      "module": "Core038.Transitions",
+      "theorem": "stopped_predicate",
+      "theorem_line_interval": [
+        494,
+        518
+      ],
+      "actual_error_lines": [
+        498
+      ],
+      "source_sha256": "105ce60c18d50ff6a29c5332704313a36162ffed680d0442e3872a32dedf837d",
+      "stdout_sha256": "76480b6dd9d0d4cf8af39205bef7fe5da62ad986ef1e71e3e1cead2481268b00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "f501b0ae0d296f9c11101ef6e8a5ebc7b0b73fd505219eb072b09a2292f67fe7",
+      "source_after_sha256": "f566e2b3f0651b3614708c3e39a1494653288d69876738ab15892658a729811b",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "sequential-writes",
+      "run": "transition-model-sequential-writes001",
+      "work": "sequential-writes",
+      "module": "Core038.TransitionChecks",
+      "theorem": "TC003",
+      "theorem_line_interval": [
+        31,
+        32
+      ],
+      "actual_error_lines": [
+        31
+      ],
+      "source_sha256": "fb51662175b10071c63b25fa052b2cc7b2749780ef777d620db241df96170e97",
+      "verifier_sha256": "bd1757ef601c7ee17b6d7b2a539d4f537a3ae9b0a0dde3c05e1b3d13d4deddd6",
+      "stdout_sha256": "a3c3109eb346c64ee794520ad2d3455bf164fe57d13c0e32ede0d47234392e39",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "266cc22b32ed72f4a7a67a3990575f7ef0359797a088b0c2b338b64fe6a4b679",
+      "source_after_sha256": "512230e53ce2ad77c52336b4f9248dccb724627976f5ad089a07f47c8e30b426",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "omit-untouched",
+      "run": "transition-model-omit-untouched001",
+      "work": "omit-untouched",
+      "module": "Core038.TransitionChecks",
+      "theorem": "TC016",
+      "theorem_line_interval": [
+        50,
+        51
+      ],
+      "actual_error_lines": [
+        50,
+        51,
+        68,
+        69
+      ],
+      "source_sha256": "fb51662175b10071c63b25fa052b2cc7b2749780ef777d620db241df96170e97",
+      "verifier_sha256": "bd1757ef601c7ee17b6d7b2a539d4f537a3ae9b0a0dde3c05e1b3d13d4deddd6",
+      "stdout_sha256": "c06e5a364326bdd09e490269d3d28383927b21840f8e718c51b6e4570c36b702",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "068b562b41cfaf65958ba42b0c10be2a2e0c5b1775fb2a9803c944287d618005",
+      "source_after_sha256": "8919eb4c549ac983e036034fa09c4bdea379f1b67e90191b3dd3cb7cd983dbf8",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.transition-semantic-control.v1",
+      "case": "eager-payload",
+      "run": "transition-model-eager-payload001",
+      "work": "eager-payload",
+      "module": "Core038.TransitionChecks",
+      "theorem": "TC013",
+      "theorem_line_interval": [
+        41,
+        42
+      ],
+      "actual_error_lines": [
+        41
+      ],
+      "source_sha256": "fb51662175b10071c63b25fa052b2cc7b2749780ef777d620db241df96170e97",
+      "verifier_sha256": "bd1757ef601c7ee17b6d7b2a539d4f537a3ae9b0a0dde3c05e1b3d13d4deddd6",
+      "stdout_sha256": "8c1271698baf62c5c6dd800dc8027abe5ffd4225c6818d09d2dfdb5dba23f47c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "b16af61dd081327d3fce9cc6e1ca56c13788d5649e7b6c51eb488c504536638b",
+      "source_after_sha256": "be8d7edccade5707ca303619873955319f770501cb86263384fb353690267535",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    }
+  ],
+  "audit_controls": [
+    {
+      "case": "wrong-root",
+      "work": "wrong-root",
+      "run": "transition-model-wrong-root001",
+      "diagnostic": "Wrong expected theorem type",
+      "stdout_sha256": "1286f8b893c5944e8218f0c54dab93668486182fe7c4d5bfbb7e9cfc604b5ee7"
+    },
+    {
+      "case": "axiom-root",
+      "work": "axiom2",
+      "run": "transition-model-axiom-root002",
+      "diagnostic": "Unexpected transitive axiom",
+      "stdout_sha256": "4c53db24678286135e2df4d14ced3b285b58cd74bf6216c6976db68d23b1e9b2"
+    }
+  ],
+  "allocation": {
+    "path": "inputs/allocation-phase24.json",
+    "bytes": 789,
+    "sha256": "9153a6f73572bd989feebec7d260b03dc21c25493e0ebb714b525565fbfe95cb"
+  },
+  "allocation_controls": 6,
+  "allocation_frame": {
+    "path": "evidence/allocation-phase24-source-001/frame.json",
+    "bytes": 702,
+    "sha256": "8bcca95e5bf625653d6c934b2f79c3698746cec0d8851b0760be1b0c46a1341b"
+  },
+  "retention_run": "transition-model-retain001",
+  "native_source_changed": false,
+  "native_correspondence": "unestablished",
+  "whole_product_complete": false,
+  "completed_tasks": 15,
+  "total_tasks": 37,
+  "scope": "Independent decoded action-transition model over supplied typed worlds/resolved declarations. Candidate intent content is not canonical native command order/bytes/hashes. Native admission, payload type roundtrip, facts/acquisition, diagnostics/eight observations, reads/migrations, actual-source P1-P8, latency/lifecycle and release remain required."
+}

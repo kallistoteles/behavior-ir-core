@@ -1,0 +1,31 @@
+/var/tmp/behavior-ir-core036-v2/w039/transition-model-checks/resume-stopped/project/Core038/Transitions.lean:498:59: error: unsolved goals
+out : Progress
+ctx : Expressions.Context
+stage : Stage
+name : String
+info : Info
+subject : Option References.Identity
+falseStatus : Status
+body : Expr
+h : out.status ≠ Status.allow
+⊢ (match (predicate ctx body).outcome with
+    | Except.ok b =>
+      if b = true then
+        addStep out
+          { stage := stage, info := info, name := name, subject := subject, result := StepResult.predicate b,
+            events := (predicate ctx body).events }
+      else
+        failed
+          (addStep out
+            { stage := stage, info := info, name := name, subject := subject, result := StepResult.predicate b,
+              events := (predicate ctx body).events })
+          falseStatus (Issue.rejected stage name info)
+    | Except.error error =>
+      failed
+        (addStep out
+          { stage := stage, info := info, name := name, subject := subject,
+            result := StepResult.failed (Issue.evaluation error), events := (predicate ctx body).events })
+        Status.error (Issue.evaluation error)) =
+    addStep out { stage := stage, info := info, name := name, subject := subject, result := StepResult.skipped }
+
+

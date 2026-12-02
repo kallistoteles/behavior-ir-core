@@ -1,0 +1,16 @@
+{
+  "format": "core038.transition-control-diagnostic-frame.v1",
+  "before_sha256": "85a0c30b4e7e0fe91e83d91c3ae6b6078e3c544f2a4d7d5236bdb39c2097ce0c",
+  "after_sha256": "bd1757ef601c7ee17b6d7b2a539d4f537a3ae9b0a0dde3c05e1b3d13d4deddd6",
+  "reason": "Actual sequential-writes variant fails TC003 with the standard proved-False diagnostic; old verifier rejected that diagnostic wording. Preserve earlier outcomes and the failed verifier attempt.",
+  "preserved_requirements": [
+    "closed exit1/no stop/empty tree and group/unchanged native source",
+    "correct selected case and model source hash",
+    "error line inside intended theorem",
+    "reject setup assertion/anchor/unused-variable errors"
+  ],
+  "added_acceptance": "Tactic decide proved AND is false, with all preserved requirements",
+  "verifier_identity_now_recorded": true,
+  "earlier_control_result_verifier_sha256": "85a0c30b4e7e0fe91e83d91c3ae6b6078e3c544f2a4d7d5236bdb39c2097ce0c",
+  "failed_verifier_command": "verify_transition_control.py sequential-writes transition-model-sequential-writes001"
+}

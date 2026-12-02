@@ -1,0 +1,486 @@
+/var/tmp/behavior-ir-core036-v2/w039/transition-model-checks/cases1/project/Core038/TransitionChecks.lean:57:160: error: failed to synthesize
+  Decidable
+    (∃ a,
+      (if
+                (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands :=
+                            [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.status =
+                  Status.allow then
+              {
+                status :=
+                  (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.status,
+                reasons :=
+                  (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands :=
+                            [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.reasons,
+                trace :=
+                  (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.trace,
+                state :=
+                  (pure
+                      {
+                        progress :=
+                          {
+                            trace :=
+                              [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                  subject := some { entity := "E", id := "a" },
+                                  result := StepResult.value (RawValue.integer 2),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 2))] },
+                                { stage := Stage.effect, info := { ty := Ty.integer },
+                                  subject := some { entity := "E", id := "a" },
+                                  result := StepResult.value (RawValue.integer 1),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 1))] },
+                                { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                  result := StepResult.predicate true,
+                                  events :=
+                                    [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.boolean true))] },
+                                { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                  result := StepResult.value (RawValue.integer 1),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 1))] }] },
+                        state :=
+                          {
+                            rows :=
+                              [{ key := { entity := "E", id := "a" },
+                                  fields :=
+                                    Fields.cons "id" (Value.identifier "E" "a")
+                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                            used := [{ entity := "E", id := "a" }] },
+                        changes :=
+                          [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                              value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                            { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                              value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                        commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).state,
+                changes :=
+                  (pure
+                      {
+                        progress :=
+                          {
+                            trace :=
+                              [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                  subject := some { entity := "E", id := "a" },
+                                  result := StepResult.value (RawValue.integer 2),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 2))] },
+                                { stage := Stage.effect, info := { ty := Ty.integer },
+                                  subject := some { entity := "E", id := "a" },
+                                  result := StepResult.value (RawValue.integer 1),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 1))] },
+                                { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                  result := StepResult.predicate true,
+                                  events :=
+                                    [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.boolean true))] },
+                                { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                  result := StepResult.value (RawValue.integer 1),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 1))] }] },
+                        state :=
+                          {
+                            rows :=
+                              [{ key := { entity := "E", id := "a" },
+                                  fields :=
+                                    Fields.cons "id" (Value.identifier "E" "a")
+                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                            used := [{ entity := "E", id := "a" }] },
+                        changes :=
+                          [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                              value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                            { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                              value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                        commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).changes,
+                commands :=
+                  (pure
+                      {
+                        progress :=
+                          {
+                            trace :=
+                              [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                  subject := some { entity := "E", id := "a" },
+                                  result := StepResult.value (RawValue.integer 2),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 2))] },
+                                { stage := Stage.effect, info := { ty := Ty.integer },
+                                  subject := some { entity := "E", id := "a" },
+                                  result := StepResult.value (RawValue.integer 1),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 1))] },
+                                { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                  result := StepResult.predicate true,
+                                  events :=
+                                    [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.boolean true))] },
+                                { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                  result := StepResult.value (RawValue.integer 1),
+                                  events :=
+                                    [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                      Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                        (resultValue Mode.normal (RawValue.integer 1))] }] },
+                        state :=
+                          {
+                            rows :=
+                              [{ key := { entity := "E", id := "a" },
+                                  fields :=
+                                    Fields.cons "id" (Value.identifier "E" "a")
+                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                            used := [{ entity := "E", id := "a" }] },
+                        changes :=
+                          [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                              value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                            { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                              value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                        commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).commands }
+            else
+              {
+                status :=
+                  (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.status,
+                reasons :=
+                  (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands :=
+                            [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.reasons,
+                trace :=
+                  (pure
+                        {
+                          progress :=
+                            {
+                              trace :=
+                                [{ stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 2),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "y" (RawValue.integer 2),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 2))] },
+                                  { stage := Stage.effect, info := { ty := Ty.integer },
+                                    subject := some { entity := "E", id := "a" },
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] },
+                                  { stage := Stage.commandGuard, info := { ty := Ty.boolean },
+                                    result := StepResult.predicate true,
+                                    events :=
+                                      [Event.computed { ty := Ty.boolean } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.boolean true))] },
+                                  { stage := Stage.commandPayload, info := { ty := Ty.integer }, name := "v",
+                                    result := StepResult.value (RawValue.integer 1),
+                                    events :=
+                                      [Event.fieldRead { ty := Ty.integer } Phase.before "p" "x" (RawValue.integer 1),
+                                        Event.computed { ty := Ty.integer } Phase.before Mode.normal
+                                          (resultValue Mode.normal (RawValue.integer 1))] }] },
+                          state :=
+                            {
+                              rows :=
+                                [{ key := { entity := "E", id := "a" },
+                                    fields :=
+                                      Fields.cons "id" (Value.identifier "E" "a")
+                                        (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                          (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) }],
+                              used := [{ entity := "E", id := "a" }] },
+                          changes :=
+                            [{ param := "p", key := { entity := "E", id := "a" }, field := "x", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 2), raw := RawValue.integer 2 },
+                              { param := "p", key := { entity := "E", id := "a" }, field := "y", ty := Ty.integer,
+                                value := Value.primitive (PrimitiveValue.integer 1), raw := RawValue.integer 1 }],
+                          commands := [{ declaration := [], fields := [("v", RawValue.integer 1)] }] }).progress.trace,
+                state :=
+                  {
+                    rows :=
+                      [{ key := { entity := "E", id := "a" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "a")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil)) }],
+                    used := [{ entity := "E", id := "a" }] },
+                changes := [], commands := [] }).commands =
+          [a] ∧
+        a.fields = [("v", RawValue.integer 1)])
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+
+

@@ -1,0 +1,343 @@
+ACTUAL Lean.Expr.app
+  (Lean.Expr.app
+    (Lean.Expr.app
+      (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])
+      (Lean.Expr.const `Core038.Transitions.Status []))
+    (Lean.Expr.app
+      (Lean.Expr.const `Core038.Transitions.Outcome.status [])
+      (Lean.Expr.app
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.const `Core038.Transitions.execute [])
+                (Lean.Expr.const `Core038.Transitions.Profile.current []))
+              (Lean.Expr.const `Core038.Transitions.Checks.refProgram []))
+            (Lean.Expr.const `Core038.Transitions.Checks.refBefore []))
+          (Lean.Expr.letE
+            (Lean.Name.mkNum (Lean.Name.mkStr (Lean.Name.mkStr (Lean.Name.mkNum `__src.«_@».Core038.TransitionChecks 1246669144) "_hygCtx") "_hyg") 15)
+            (Lean.Expr.const `Core038.Transitions.Action [])
+            (Lean.Expr.const `Core038.Transitions.Checks.removeA [])
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Action.mk [])
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const
+                                        `HAppend.hAppend
+                                        [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const `List [Lean.Level.zero])
+                                        (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `List [Lean.Level.zero])
+                                      (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `List [Lean.Level.zero])
+                                    (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `instHAppendOfAppend [Lean.Level.zero])
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `List [Lean.Level.zero])
+                                      (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `List.instAppend [Lean.Level.zero])
+                                    (Lean.Expr.const `Core038.Transitions.Parameter []))))
+                              (Lean.Expr.const `Core038.Transitions.Checks.params []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `List.cons [Lean.Level.zero])
+                                  (Lean.Expr.const `Core038.Transitions.Parameter []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `Core038.Transitions.Parameter.mk [])
+                                      (Lean.Expr.lit (Lean.Literal.strVal "q")))
+                                    (Lean.Expr.const `Core038.Transitions.Role.state []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `Core038.Values.Ty.entity [])
+                                    (Lean.Expr.lit (Lean.Literal.strVal "R")))))
+                              (Lean.Expr.app
+                                (Lean.Expr.const `List.nil [Lean.Level.zero])
+                                (Lean.Expr.const `Core038.Transitions.Parameter [])))))
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Action.preconditions [])
+                          (Lean.Expr.bvar 0)))
+                      (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.effects []) (Lean.Expr.bvar 0)))
+                    (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.creates []) (Lean.Expr.bvar 0)))
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `List.cons [Lean.Level.zero])
+                        (Lean.Expr.const `Core038.Transitions.Removal []))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Removal.mk [])
+                          (Lean.Expr.lit (Lean.Literal.strVal "p")))
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Checks.i [])
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Core038.Values.Ty.entity [])
+                            (Lean.Expr.lit (Lean.Literal.strVal "E"))))))
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `List.cons [Lean.Level.zero])
+                          (Lean.Expr.const `Core038.Transitions.Removal []))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Core038.Transitions.Removal.mk [])
+                            (Lean.Expr.lit (Lean.Literal.strVal "q")))
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Core038.Transitions.Checks.i [])
+                            (Lean.Expr.app
+                              (Lean.Expr.const `Core038.Values.Ty.entity [])
+                              (Lean.Expr.lit (Lean.Literal.strVal "R"))))))
+                      (Lean.Expr.app
+                        (Lean.Expr.const `List.nil [Lean.Level.zero])
+                        (Lean.Expr.const `Core038.Transitions.Removal [])))))
+                (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.emissions []) (Lean.Expr.bvar 0)))
+              (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.postconditions []) (Lean.Expr.bvar 0)))
+            true))
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `HAppend.hAppend [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                    (Lean.Expr.const `Core038.Expressions.Env []))
+                  (Lean.Expr.app
+                    (Lean.Expr.const `List [Lean.Level.zero])
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.const `String []))
+                      (Lean.Expr.const `Core038.Values.RawValue []))))
+                (Lean.Expr.const `Core038.Expressions.Env []))
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `instHAppendOfAppend [Lean.Level.zero])
+                  (Lean.Expr.const `Core038.Expressions.Env []))
+                (Lean.Expr.app
+                  (Lean.Expr.const `List.instAppend [Lean.Level.zero])
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero])
+                      (Lean.Expr.const `String []))
+                    (Lean.Expr.const `Core038.Values.RawValue [])))))
+            (Lean.Expr.const `Core038.Transitions.Checks.env []))
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.const `List.cons [Lean.Level.zero])
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero])
+                    (Lean.Expr.const `String []))
+                  (Lean.Expr.const `Core038.Values.RawValue [])))
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Prod.mk [Lean.Level.zero, Lean.Level.zero])
+                      (Lean.Expr.const `String []))
+                    (Lean.Expr.const `Core038.Values.RawValue []))
+                  (Lean.Expr.lit (Lean.Literal.strVal "q")))
+                (Lean.Expr.app
+                  (Lean.Expr.const `Core038.Values.RawValue.entity [])
+                  (Lean.Expr.app
+                    (Lean.Expr.const `Core038.Values.eraseFields [])
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Core038.References.Row.fields [])
+                      (Lean.Expr.const `Core038.Transitions.Checks.refRow []))))))
+            (Lean.Expr.app
+              (Lean.Expr.const `List.nil [Lean.Level.zero])
+              (Lean.Expr.app
+                (Lean.Expr.app (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero]) (Lean.Expr.const `String []))
+                (Lean.Expr.const `Core038.Values.RawValue []))))))))
+  (Lean.Expr.const `Core038.Transitions.Status.allow [])
+EXPECTED Lean.Expr.app
+  (Lean.Expr.app
+    (Lean.Expr.app
+      (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])
+      (Lean.Expr.const `Core038.Transitions.Status []))
+    (Lean.Expr.app
+      (Lean.Expr.const `Core038.Transitions.Outcome.status [])
+      (Lean.Expr.app
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.const `Core038.Transitions.execute [])
+                (Lean.Expr.const `Core038.Transitions.Profile.current []))
+              (Lean.Expr.const `Core038.Transitions.Checks.refProgram []))
+            (Lean.Expr.const `Core038.Transitions.Checks.refBefore []))
+          (Lean.Expr.letE
+            (Lean.Name.mkNum (Lean.Name.mkStr (Lean.Name.mkStr (Lean.Name.mkNum `__src.«_@».Inspect 2417206804) "_hygCtx") "_hyg") 16)
+            (Lean.Expr.const `Core038.Transitions.Action [])
+            (Lean.Expr.const `Core038.Transitions.Checks.removeA [])
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Action.mk [])
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const
+                                        `HAppend.hAppend
+                                        [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const `List [Lean.Level.zero])
+                                        (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `List [Lean.Level.zero])
+                                      (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `List [Lean.Level.zero])
+                                    (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `instHAppendOfAppend [Lean.Level.zero])
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `List [Lean.Level.zero])
+                                      (Lean.Expr.const `Core038.Transitions.Parameter [])))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `List.instAppend [Lean.Level.zero])
+                                    (Lean.Expr.const `Core038.Transitions.Parameter []))))
+                              (Lean.Expr.const `Core038.Transitions.Checks.params []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `List.cons [Lean.Level.zero])
+                                  (Lean.Expr.const `Core038.Transitions.Parameter []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `Core038.Transitions.Parameter.mk [])
+                                      (Lean.Expr.lit (Lean.Literal.strVal "q")))
+                                    (Lean.Expr.const `Core038.Transitions.Role.state []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `Core038.Values.Ty.entity [])
+                                    (Lean.Expr.lit (Lean.Literal.strVal "R")))))
+                              (Lean.Expr.app
+                                (Lean.Expr.const `List.nil [Lean.Level.zero])
+                                (Lean.Expr.const `Core038.Transitions.Parameter [])))))
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Action.preconditions [])
+                          (Lean.Expr.bvar 0)))
+                      (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.effects []) (Lean.Expr.bvar 0)))
+                    (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.creates []) (Lean.Expr.bvar 0)))
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `List.cons [Lean.Level.zero])
+                        (Lean.Expr.const `Core038.Transitions.Removal []))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Removal.mk [])
+                          (Lean.Expr.lit (Lean.Literal.strVal "p")))
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Core038.Transitions.Checks.i [])
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Core038.Values.Ty.entity [])
+                            (Lean.Expr.lit (Lean.Literal.strVal "E"))))))
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `List.cons [Lean.Level.zero])
+                          (Lean.Expr.const `Core038.Transitions.Removal []))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Core038.Transitions.Removal.mk [])
+                            (Lean.Expr.lit (Lean.Literal.strVal "q")))
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Core038.Transitions.Checks.i [])
+                            (Lean.Expr.app
+                              (Lean.Expr.const `Core038.Values.Ty.entity [])
+                              (Lean.Expr.lit (Lean.Literal.strVal "R"))))))
+                      (Lean.Expr.app
+                        (Lean.Expr.const `List.nil [Lean.Level.zero])
+                        (Lean.Expr.const `Core038.Transitions.Removal [])))))
+                (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.emissions []) (Lean.Expr.bvar 0)))
+              (Lean.Expr.app (Lean.Expr.const `Core038.Transitions.Action.postconditions []) (Lean.Expr.bvar 0)))
+            false))
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `HAppend.hAppend [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                    (Lean.Expr.const `Core038.Expressions.Env []))
+                  (Lean.Expr.app
+                    (Lean.Expr.const `List [Lean.Level.zero])
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.const `String []))
+                      (Lean.Expr.const `Core038.Values.RawValue []))))
+                (Lean.Expr.const `Core038.Expressions.Env []))
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `instHAppendOfAppend [Lean.Level.zero])
+                  (Lean.Expr.const `Core038.Expressions.Env []))
+                (Lean.Expr.app
+                  (Lean.Expr.const `List.instAppend [Lean.Level.zero])
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero])
+                      (Lean.Expr.const `String []))
+                    (Lean.Expr.const `Core038.Values.RawValue [])))))
+            (Lean.Expr.const `Core038.Transitions.Checks.env []))
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.const `List.cons [Lean.Level.zero])
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero])
+                    (Lean.Expr.const `String []))
+                  (Lean.Expr.const `Core038.Values.RawValue [])))
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Prod.mk [Lean.Level.zero, Lean.Level.zero])
+                      (Lean.Expr.const `String []))
+                    (Lean.Expr.const `Core038.Values.RawValue []))
+                  (Lean.Expr.lit (Lean.Literal.strVal "q")))
+                (Lean.Expr.app
+                  (Lean.Expr.const `Core038.Values.RawValue.entity [])
+                  (Lean.Expr.app
+                    (Lean.Expr.const `Core038.Values.eraseFields [])
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Core038.References.Row.fields [])
+                      (Lean.Expr.const `Core038.Transitions.Checks.refRow []))))))
+            (Lean.Expr.app
+              (Lean.Expr.const `List.nil [Lean.Level.zero])
+              (Lean.Expr.app
+                (Lean.Expr.app (Lean.Expr.const `Prod [Lean.Level.zero, Lean.Level.zero]) (Lean.Expr.const `String []))
+                (Lean.Expr.const `Core038.Values.RawValue []))))))))
+  (Lean.Expr.const `Core038.Transitions.Status.allow [])
+STRUCTURALLY_EQUAL false
+
+
