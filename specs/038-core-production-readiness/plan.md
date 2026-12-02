@@ -130,3 +130,8 @@ Closed canonical035 retains its WallLimit result after1042 reported passing occu
 ## Prospective phase32 and evaluation/admission boundary052
 
 Continue the full unchanged production objective after the six-root independent boundary check and2,560 actual admission cases. Make admitted-program/declaration/context premises explicit before claiming general evaluation type safety. Current native admission already rejects the diagnostic malformed descriptor; no new runtime mechanism is selected. Phase32 preserves the original cumulative clock and extends eligibility by7200seconds to252000, with exact predecessor/identity and real red/six-control green. Amendment007 prospectively changes retained evidence only160→176MiB; all compute/cache/temp/free-floor and per-run limits remain. Full T007/native P1–P8/Safety, original observations,50/100ms complete-operation performance/lifecycle and independent release remain required.
+
+
+## Type-resolution continuation053
+
+The independent declaration premise now has an executable all-form type-resolution stage and a separate exact relational specification. Continue by constructing/binding complete admitted declarations and contexts, preserving schema/reference metadata, namespace/diagnostic ordering and actual hash/source identities before composing evaluation and native P1/P2. Current resolved Id/Ref equality cannot substitute for full module identity. Phase32/evidence176 and all original clocks/other resource bounds remain unchanged. Complete whole-Core P1–P8/Safety, original observations,50/100ms product/lifecycle and independent release remain required; no runtime mechanism or reduced final scope is selected.

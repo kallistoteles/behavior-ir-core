@@ -106,3 +106,8 @@ NP01–NP09 in inputs/native-primitive-roots.json check independent equations ag
 ## Evaluation/admission boundary052
 
 ET01–ET06 establish only necessary nominal shape conditions and a concrete unadmitted-descriptor counterexample to normalized-typing-only evaluation type safety. A valid theorem must carry explicit admitted declaration/program/context premises; do not silently strengthen the existing typing judgment or assume the desired evaluation conclusion. Native declarations already reject the tested descriptor, sometimes retaining a temporary scale-less descriptor to avoid cascading diagnostics before admission fails. The2,560-case actual CLI matrix is finite conformance evidence, not native P1/P2 or accepted declaration/program hash correspondence. All whole-source roots and T007 remain open. See [checkpoint052](../checkpoint-052.md).
+
+
+## Type-resolution stage053
+
+TR01–TR10 specify the complete independent resolver/relation equivalence, functionality, necessary registry/descriptor premises, declared-type well-formedness, malformed-descriptor exclusion, metadata preservation and concrete inner-first errors. The model covers all eleven wire-type forms. It assumes supplied registries rather than proving their native construction or hashes. Finite native comparisons distinguish profile gates and subsequent field checks from standalone resolution; Id/Ref value-type equality must never erase original reference metadata or declaration/program identities. No native P1/P2 or whole admitted-context/evaluation theorem is established. See [checkpoint053](../checkpoint-053.md).

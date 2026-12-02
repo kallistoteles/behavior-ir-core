@@ -175,3 +175,8 @@ Latest runtime result: [checkpoint051](checkpoint-051.md), [complete endpoint co
 ## Checkpoint052 — evaluation/admission boundary
 
 [Six independent roots and2,560 native CLI cases](evidence/evaluation-typing-001.json) establish necessary nominal shape conditions and an unadmitted-descriptor counterexample to typing-only evaluation type safety. Current native admission rejects that descriptor; no runtime defect or mechanism change is claimed. Four effective theorem/axiom/semantic controls reject, including an independently located semantic contradiction alongside linter output. Complete source/proof/CLI payloads and all failed attempts are retained. The unchanged quality017 source/application identities recheck; latest performance remains196.1/236.8ms and misses50/100ms. Full admitted-program/context/evaluation and native P1–P8/Safety, performance/lifecycle and independent release remain open;15/37 tasks stay closed. See [checkpoint052](checkpoint-052.md).
+
+
+## Checkpoint053 — independent type resolution
+
+[Ten universal roots and460 native CLI cases](evidence/type-resolution-001.json) establish exact independent type resolution against explicit registry premises, full descriptor preservation and inner-first diagnostics. Ordinary/benign fresh kernel and six discriminating controls pass their applicable checks. Eight native Id/Ref pairs confirm that equal resolved value types still require distinct reference metadata and declaration/program identities. Registry construction/hashing, full admission/context/evaluation and native P1–P8/Safety remain open. No runtime source change, latency improvement or task promotion follows;15/37 tasks stay closed. See [checkpoint053](checkpoint-053.md).

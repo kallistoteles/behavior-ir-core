@@ -1,0 +1,21 @@
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053wrongref001/project/Core038/TypeResolution.lean:204:11: error: unsolved goals
+case reference.none
+registry : Registry
+location : Expressions.Location
+name : String
+ty : Ty
+h : registry.entities name = none
+result : Ty.identifier name = ty
+⊢ Resolves registry (WireType.reference name) ty
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053wrongref001/project/Core038/TypeResolution.lean:259:0: error: Not a definitional equality: the left-hand side
+  resolve registry location (WireType.reference name)
+is not definitionally equal to the right-hand side
+  resolve registry location (WireType.identifier name)
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053wrongref001/project/Core038/TypeResolution.lean:260:98: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  resolve registry location (WireType.reference name) = resolve registry location (WireType.identifier name)
+
+

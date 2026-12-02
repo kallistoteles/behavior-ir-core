@@ -1,0 +1,194 @@
+{
+  "format": "core038.type-resolution-result.v1",
+  "proofs": [
+    {
+      "run": "type-resolution-proof001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 85294380607,
+      "receipt_sha256": "f766a45d06e0199ca715005e88a9c8e6e5bc5beedec5553fb2f7d97f62e6fbb0",
+      "source_after_sha256": "54f2c67d9907fe30b899af98dcb34177e2f2d0e67458784173321686607435b1",
+      "roots": 10,
+      "declarations": 920,
+      "result_sha256": "dd9df1bbdecfe2677d43600ee08f78805e53a0745919cc6318706cd86863b513"
+    },
+    {
+      "run": "type-resolution-benign001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 81017809497,
+      "receipt_sha256": "2742b6272c00c89d0352559343af349af01d7610f906fe511aee1604aa7a9789",
+      "source_after_sha256": "bb51abd14d909da5c4ac590cbf7728c81acff439bd9089f9c2c8297d836d09ca",
+      "roots": 10,
+      "declarations": 920,
+      "result_sha256": "a0bc8898df3f54590f31a61fa8e8d7914a20b678fbaf28f44ee5dfeb69b938d7"
+    }
+  ],
+  "controls": [
+    {
+      "run": "type-resolution-wrong-reference001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 40537127435,
+      "receipt_sha256": "7b5f9f43db9032a810c05dde646adac1666af55c18cf615ccc1914d1f2a25395",
+      "source_after_sha256": "c02dd12bc32b358c17355b72d6a2beb791ff67984aab7a4e0e448a03340d2838",
+      "rejection": "unsolved semantic theorem",
+      "theorem": "resolution_sound",
+      "additional_linter_errors": false
+    },
+    {
+      "run": "type-resolution-lost-metadata001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 44347722225,
+      "receipt_sha256": "c41a88ed21974872b00db6727d10d7bdf363ef9c12c32f5a62789f78252aa5ce",
+      "source_after_sha256": "2ec2fc6c6fe3f38712dde74a17cbb11df85506fe8c258b726706d4253645c376",
+      "rejection": "unsolved semantic theorem",
+      "theorem": "nominal_metadata",
+      "additional_linter_errors": false
+    },
+    {
+      "run": "type-resolution-wrong-exact001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 40910937036,
+      "receipt_sha256": "24786039f8d1a114c47130f884b7d2e542253c3eb54ad37e2fcd6101c1cfdda4",
+      "source_after_sha256": "61631c3ac0737ac43abfe2fb8c87f15913295d1a30f5ff1c450d55908c51f1c4",
+      "rejection": "unsolved semantic theorem",
+      "theorem": "exact_rejects_nondecimal",
+      "additional_linter_errors": true
+    },
+    {
+      "run": "type-resolution-outer-error001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 42168318905,
+      "receipt_sha256": "edf75638498af7a772cdcd1eddeea7511a7f8e5b660564d23bc663b5c6aca034",
+      "source_after_sha256": "fbdc8842f1e70e248a9b844cf70e518ce0ff7fab37feb6bc153180e3ccc79849",
+      "rejection": "unsolved semantic theorem",
+      "theorem": "nested_unknown_first",
+      "additional_linter_errors": true
+    },
+    {
+      "run": "type-resolution-weak-root001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 50543350041,
+      "receipt_sha256": "45335dfbffc2cb84a8d07ffa63a449dbc54bcf11b9a2f44cd19d59e9576ecf4a",
+      "source_after_sha256": "2c31b2c61167662bde2ea77a5cacd004b0b2b16b3a576fb0b9d47acb95e14c92",
+      "rejection": "Wrong expected theorem type"
+    },
+    {
+      "run": "type-resolution-axiom001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 46697240762,
+      "receipt_sha256": "ee826e8cc3ce5fc17c1c648edb13245ffbfa408583d5ac2571663f189f1ddc85",
+      "source_after_sha256": "615845fbbea2db86b9948a125f6fef5614978ea1a49dc7656aafb07f4f92913c",
+      "rejection": "Unexpected transitive axiom in Core038.TypeResolution.nested_unknown_first: [Core038.TypeResolution.injectedResolution]"
+    }
+  ],
+  "native_matrix": {
+    "run": "type-resolution-native001",
+    "exit_code": 0,
+    "stop_reason": null,
+    "leftovers_killed": false,
+    "wall_ns": 15178602918,
+    "receipt_sha256": "ea3023e680e8938719da8d2b7359bade3b2809e9000e21176f1b80e2029e2160",
+    "source_after_sha256": "9763254ebbae48b799913efb2141a348cc9a912721262123de77395107234b58",
+    "cases": 460,
+    "stages": {
+      "accepted": 113,
+      "resolution": 314,
+      "field-after-resolution": 25,
+      "wire-version-before-resolution": 8
+    },
+    "id_reference_distinctions": 8,
+    "result_sha256": "3b63f09d1d15e33fcb60d0ac441974ac5ef0af508f5e40e6ae2ef9a31bc3871c"
+  },
+  "roots": [
+    {
+      "id": "TR01",
+      "declaration": "Core038.TypeResolution.resolution_exact",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (location : Core038.Expressions.Location) (wire : Core038.TypeResolution.WireType) (ty : Core038.Values.Ty), Core038.TypeResolution.resolve registry location wire = Except.ok ty \u2194 Core038.TypeResolution.Resolves registry wire ty"
+    },
+    {
+      "id": "TR02",
+      "declaration": "Core038.TypeResolution.resolution_declared",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (wire : Core038.TypeResolution.WireType) (ty : Core038.Values.Ty), Core038.TypeResolution.Resolves registry wire ty \u2192 Core038.TypeResolution.DeclaredType registry ty"
+    },
+    {
+      "id": "TR03",
+      "declaration": "Core038.TypeResolution.declared_well_formed",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (ty : Core038.Values.Ty), Core038.TypeResolution.DeclaredType registry ty \u2192 Core038.Values.wellFormed ty = true"
+    },
+    {
+      "id": "TR04",
+      "declaration": "Core038.TypeResolution.resolution_functional",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (wire : Core038.TypeResolution.WireType) (a b : Core038.Values.Ty), Core038.TypeResolution.Resolves registry wire a \u2192 Core038.TypeResolution.Resolves registry wire b \u2192 a = b"
+    },
+    {
+      "id": "TR05",
+      "declaration": "Core038.TypeResolution.malformed_not_declared",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), \u00ac Core038.TypeResolution.DeclaredType registry (Core038.Values.Ty.nominal Core038.EvaluationTyping.malformed)"
+    },
+    {
+      "id": "TR06",
+      "declaration": "Core038.TypeResolution.inner_error_first",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (location : Core038.Expressions.Location) (wire : Core038.TypeResolution.WireType) (err : Core038.TypeResolution.Diagnostic), Core038.TypeResolution.resolve registry location wire = Except.error err \u2192 Core038.TypeResolution.resolve registry location (Core038.TypeResolution.WireType.option wire) = Except.error err"
+    },
+    {
+      "id": "TR07",
+      "declaration": "Core038.TypeResolution.reference_identity",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (location : Core038.Expressions.Location) (name : String), Core038.TypeResolution.resolve registry location (Core038.TypeResolution.WireType.reference name) = Core038.TypeResolution.resolve registry location (Core038.TypeResolution.WireType.identifier name)"
+    },
+    {
+      "id": "TR08",
+      "declaration": "Core038.TypeResolution.exact_rejects_nondecimal",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (location : Core038.Expressions.Location) (name : String) (n : Core038.Values.NominalDecl), registry.nominals name = some n \u2192 n.underlying \u2260 Core038.Values.Primitive.decimal \u2192 Core038.TypeResolution.resolve registry location (Core038.TypeResolution.WireType.exact (some name)) = Except.error (Core038.TypeResolution.invalidExact location name)"
+    },
+    {
+      "id": "TR09",
+      "declaration": "Core038.TypeResolution.nominal_metadata",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (location : Core038.Expressions.Location) (name : String) (n : Core038.Values.NominalDecl), registry.nominals name = some n \u2192 Core038.TypeResolution.resolve registry location (Core038.TypeResolution.WireType.nominal name) = Except.ok (Core038.Values.Ty.nominal n)"
+    },
+    {
+      "id": "TR10",
+      "declaration": "Core038.TypeResolution.nested_unknown_first",
+      "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (location : Core038.Expressions.Location) (name : String), registry.enums name = none \u2192 Core038.TypeResolution.resolve registry location (Core038.TypeResolution.WireType.option (Core038.TypeResolution.WireType.option (Core038.TypeResolution.WireType.enumeration name))) = Except.error (Core038.TypeResolution.unknownEnum location name)"
+    }
+  ],
+  "retained_failures": [
+    {
+      "run": "type-resolution-smoke001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "leftovers_killed": false,
+      "wall_ns": 48771731062,
+      "receipt_sha256": "3c328e12cc8af8bfd0593c189c57135b79c694407e2f7ecf8767f5b67cc3b439",
+      "source_after_sha256": "41d4fb1f56232e11242ecf6282bf2c069537c7cabbc2d7df51595efe29326c45"
+    }
+  ],
+  "elaboration_only": {
+    "run": "type-resolution-smoke002",
+    "exit_code": 0,
+    "stop_reason": null,
+    "leftovers_killed": false,
+    "wall_ns": 46974435372,
+    "receipt_sha256": "a5b7aee7f92d1e4076c95307a0680e33b966cca4293e22e5d91e3488a6d58d57",
+    "source_after_sha256": "05b4edcc4ad1a69fc1a11475d86368b8c4427370186604ac8fccf1fb56348923"
+  },
+  "model_sha256": "df2c3605bd999b235a41c76519b1bdee0f60617278dcb77efa20213a84c3cebd",
+  "controller_sha256": "6890324d1daae1575f3a2639ab3633f9e0380501522c957de9383d429e53e78d",
+  "scope": "Ten universal independent type-resolution laws against a supplied registry, with explicit necessary descriptor/name-binding premises. Exact native rejection/first-error comparisons are finite; wire/profile/use-site restrictions, declaration construction/hash derivation, complete admitted context/evaluation, Rust correspondence, T007 and P1-P8/Safety remain open. Id/Ref semantic type equality does not erase original reference metadata or program identity.",
+  "native_correspondence": "unestablished",
+  "whole_product_complete": false
+}

@@ -1,0 +1,104 @@
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:149:23: error: unsolved goals
+case option
+registry : Registry
+location : Expressions.Location
+wire : WireType
+ty : Ty
+wire✝ : WireType
+ty✝ : Ty
+child✝ : Resolves registry wire✝ ty✝
+formed : wellFormed ty✝.option = true
+ih : resolve registry location wire✝ = Except.ok ty✝
+⊢ (do
+      let ty ← Except.ok ty✝
+      if wellFormed ty.option = true then Except.ok ty.option else Except.error (invalidOption location ty.option)) =
+    Except.ok ty✝.option
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:149:45: error: This simp argument is unused:
+  formed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [resolve, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:165:16: error: unsolved goals
+case option.error
+registry : Registry
+location : Expressions.Location
+child : WireType
+ih : ∀ (ty : Ty), resolve registry location child = Except.ok ty → Resolves registry child ty
+ty : Ty
+err : Diagnostic
+h : resolve registry location child = Except.error err
+result :
+  (do
+      let ty ← Except.error err
+      if wellFormed ty.option = true then Except.ok ty.option else Except.error (invalidOption location ty.option)) =
+    Except.ok ty
+⊢ Resolves registry child.option ty
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:169:8: error: Tactic `subst` failed: did not find equation for eliminating 'ty'
+
+case pos
+registry : Registry
+location : Expressions.Location
+child : WireType
+ih : ∀ (ty : Ty), resolve registry location child = Except.ok ty → Resolves registry child ty
+ty inner : Ty
+h : resolve registry location child = Except.ok inner
+formed : wellFormed inner.option = true
+result :
+  (do
+      let ty ← Except.ok inner
+      if wellFormed ty.option = true then Except.ok ty.option else Except.error (invalidOption location ty.option)) =
+    Except.ok ty
+⊢ Resolves registry child.option ty
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:171:6: error: unsolved goals
+case neg
+registry : Registry
+location : Expressions.Location
+child : WireType
+ih : ∀ (ty : Ty), resolve registry location child = Except.ok ty → Resolves registry child ty
+ty inner : Ty
+h : resolve registry location child = Except.ok inner
+formed : ¬wellFormed inner.option = true
+result :
+  (do
+      let ty ← Except.ok inner
+      if wellFormed ty.option = true then Except.ok ty.option else Except.error (invalidOption location ty.option)) =
+    Except.ok ty
+⊢ Resolves registry child.option ty
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:168:26: error: This simp argument is unused:
+  formed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [resolve, h] at result
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:171:26: error: This simp argument is unused:
+  formed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [resolve, h] at result
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:241:61: error: unsolved goals
+registry : Registry
+location : Expressions.Location
+wire : WireType
+err : Diagnostic
+failed : resolve registry location wire = Except.error err
+⊢ (do
+      let ty ← Except.error err
+      if wellFormed ty.option = true then Except.ok ty.option else Except.error (invalidOption location ty.option)) =
+    Except.error err
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053smoke001/project/Core038/TypeResolution.lean:261:44: error: unsolved goals
+registry : Registry
+location : Expressions.Location
+name : String
+missing : registry.enums name = none
+⊢ (do
+      let x ← Except.error (unknownEnum location name)
+      let ty ← if wellFormed x.option = true then Except.ok x.option else Except.error (invalidOption location x.option)
+      if wellFormed ty.option = true then Except.ok ty.option else Except.error (invalidOption location ty.option)) =
+    Except.error (unknownEnum location name)
+
+

@@ -325,3 +325,8 @@ Two freshly compiled normal transitions reproduce the100ms miss at205.013/197.72
 ## Evaluation/admission boundary052 (T007 remains open)
 
 Six independent model roots and 2,560 actual CLI cases establish necessary nominal shape conditions and an unadmitted-descriptor counterexample to typing-only evaluation type safety. Current native admission rejects that descriptor. Baseline/benign fresh kernel, theorem/axiom and two effective semantic controls pass their checks; failed smoke/cache attempts remain failures. Full admitted-program/context/evaluation and native P1-P8/Safety, original observations, complete performance/lifecycle and independent release remain required. Native source and quality017 remain unchanged. No task checkbox is promoted; see checkpoint-052.md.
+
+
+## Type-resolution stage053 (T007 remains open)
+
+Ten universal independent resolution laws cover all eleven wire-type forms under explicit registry/descriptor premises. Ordinary/benign fresh checking and six effective controls complete;460 native cases compare exact rejection outcomes and eight Id/Ref identity distinctions. Complete declaration construction/hashing, contexts/evaluation safety, native P1–P8/Safety, full observations/performance/lifecycle and independent release remain required. No runtime source change or task checkbox promotion follows; see checkpoint-053.md.

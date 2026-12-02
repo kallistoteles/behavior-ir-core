@@ -1,0 +1,27 @@
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053metadata001/project/Core038/TypeResolution.lean:152:43: error: unsolved goals
+case nominal
+registry : Registry
+location : Expressions.Location
+wire : WireType
+ty : Ty
+name✝ : String
+n✝ : NominalDecl
+found : registry.nominals name✝ = some n✝
+⊢ { name := n✝.name, underlying := n✝.underlying, operations := n✝.operations, scale := none, digest := n✝.digest } = n✝
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053metadata001/project/Core038/TypeResolution.lean:185:6: error: Type mismatch
+  Resolves.nominal name n h
+has type
+  Resolves registry (WireType.nominal name) (Ty.nominal n)
+but is expected to have type
+  Resolves registry (WireType.nominal name)
+    (Ty.nominal
+      { name := n.name, underlying := n.underlying, operations := n.operations, scale := none, digest := n.digest })
+/var/tmp/behavior-ir-core036-v2/w039/type-resolution-checks/eval053metadata001/project/Core038/TypeResolution.lean:269:68: error: unsolved goals
+registry : Registry
+location : Expressions.Location
+name : String
+n : NominalDecl
+found : registry.nominals name = some n
+⊢ { name := n.name, underlying := n.underlying, operations := n.operations, scale := none, digest := n.digest } = n
+
+
