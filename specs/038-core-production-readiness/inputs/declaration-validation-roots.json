@@ -1,0 +1,62 @@
+[
+  {
+    "id": "DV01",
+    "declaration": "Core038.DeclarationValidation.normalized_scale_valid",
+    "expected_type": "\u2200 (underlying : Core038.Values.Primitive) (name : String) (location : Core038.Expressions.Location) (scale : Option Nat), Core038.DeclarationValidation.ScaleValid underlying (Core038.DeclarationValidation.checkScale underlying name location scale).1"
+  },
+  {
+    "id": "DV02",
+    "declaration": "Core038.DeclarationValidation.scale_preserved_without_errors",
+    "expected_type": "\u2200 (underlying : Core038.Values.Primitive) (name : String) (location : Core038.Expressions.Location) (scale : Option Nat), (Core038.DeclarationValidation.checkScale underlying name location scale).2 = [] \u2192 (Core038.DeclarationValidation.checkScale underlying name location scale).1 = scale"
+  },
+  {
+    "id": "DV03",
+    "declaration": "Core038.DeclarationValidation.made_nominal_shape",
+    "expected_type": "\u2200 (source : Core038.DeclarationValidation.RawNominal) (underlying : Core038.Values.Primitive) (permissions : Core038.Values.Permissions), Core038.DeclarationValidation.allowed underlying permissions = true \u2192 \u2200 (digest : List UInt8), Core038.EvaluationTyping.NominalShape ((Core038.DeclarationValidation.makeNominal source underlying permissions).toDecl digest)"
+  },
+  {
+    "id": "DV04",
+    "declaration": "Core038.DeclarationValidation.candidate_nominal_declared",
+    "expected_type": "\u2200 (source : Core038.DeclarationValidation.RawNominal) (draft : Core038.DeclarationValidation.NominalDraft), (Core038.DeclarationValidation.checkNominal source).candidate = some draft \u2192 \u2200 (digest : List UInt8), Core038.Values.DigestValid digest \u2192 Core038.TypeResolution.NominalDeclared (draft.toDecl digest)"
+  },
+  {
+    "id": "DV05",
+    "declaration": "Core038.DeclarationValidation.candidate_source_preserved",
+    "expected_type": "\u2200 (source : Core038.DeclarationValidation.RawNominal) (draft : Core038.DeclarationValidation.NominalDraft), (Core038.DeclarationValidation.checkNominal source).candidate = some draft \u2192 draft.source = source"
+  },
+  {
+    "id": "DV06",
+    "declaration": "Core038.DeclarationValidation.candidate_enum_declared",
+    "expected_type": "\u2200 (source result : Core038.DeclarationValidation.RawEnum), (Core038.DeclarationValidation.checkEnum source).candidate = some result \u2192 \u2200 (digest : List UInt8), Core038.Values.DigestValid digest \u2192 Core038.TypeResolution.EnumDeclared (result.toDecl digest)"
+  },
+  {
+    "id": "DV07",
+    "declaration": "Core038.DeclarationValidation.unknown_operation_retained",
+    "expected_type": "\u2200 (location : Core038.Expressions.Location) (op : String) (rest : List String) (permissions : Core038.Values.Permissions), Core038.DeclarationValidation.addPermission op permissions = none \u2192 (Core038.DeclarationValidation.parseOperations location (op :: rest) permissions).2 = Core038.DeclarationValidation.problem location \"DECODE_ERROR\" (\"unknown operation `\" ++ op ++ \"`\") :: (Core038.DeclarationValidation.parseOperations location rest permissions).2"
+  },
+  {
+    "id": "DV08",
+    "declaration": "Core038.DeclarationValidation.invalid_enum_still_claims",
+    "expected_type": "\u2200 (state : Core038.DeclarationValidation.Partial) (source : Core038.DeclarationValidation.RawEnum), source.name \u2209 state.claimed \u2192 source.name \u2208 (Core038.DeclarationValidation.processEnum state source).claimed"
+  },
+  {
+    "id": "DV09",
+    "declaration": "Core038.DeclarationValidation.claimed_nominal_rejected",
+    "expected_type": "\u2200 (state : Core038.DeclarationValidation.Partial) (source : Core038.DeclarationValidation.RawNominal), source.name \u2208 state.claimed \u2192 (Core038.DeclarationValidation.processNominal state source).nominals = state.nominals \u2227 (Core038.DeclarationValidation.processNominal state source).problems = state.problems ++ [Core038.DeclarationValidation.duplicate source.name source.location]"
+  },
+  {
+    "id": "DV10",
+    "declaration": "Core038.DeclarationValidation.errors_prevent_admission",
+    "expected_type": "\u2200 (state : Core038.DeclarationValidation.Partial), state.problems \u2260 [] \u2192 Core038.DeclarationValidation.continueAdmission state = Except.error state.problems"
+  },
+  {
+    "id": "DV11",
+    "declaration": "Core038.DeclarationValidation.clean_continues",
+    "expected_type": "\u2200 (state : Core038.DeclarationValidation.Partial), state.problems = [] \u2192 Core038.DeclarationValidation.continueAdmission state = Except.ok state"
+  },
+  {
+    "id": "DV12",
+    "declaration": "Core038.DeclarationValidation.invalid_scale_retains_candidate",
+    "expected_type": "\u2200 (name : String) (location : Core038.Expressions.Location) (scale : Nat), let source : Core038.DeclarationValidation.RawNominal := \u27e8name, Core038.TypeResolution.WireType.boolean, [], some scale, location\u27e9; (Core038.DeclarationValidation.checkNominal source).candidate = some (Core038.DeclarationValidation.makeNominal source Core038.Values.Primitive.boolean Core038.DeclarationValidation.emptyPermissions) \u2227 (Core038.DeclarationValidation.checkNominal source).problems = [Core038.DeclarationValidation.problem location \"SCALE_NOT_DECIMAL\" (\"only decimal-based nominals can have a scale (`\" ++ name ++ \"`)\")]"
+  }
+]

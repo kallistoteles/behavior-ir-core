@@ -180,3 +180,8 @@ Latest runtime result: [checkpoint051](checkpoint-051.md), [complete endpoint co
 ## Checkpoint053 — independent type resolution
 
 [Ten universal roots and460 native CLI cases](evidence/type-resolution-001.json) establish exact independent type resolution against explicit registry premises, full descriptor preservation and inner-first diagnostics. Ordinary/benign fresh kernel and six discriminating controls pass their applicable checks. Eight native Id/Ref pairs confirm that equal resolved value types still require distinct reference metadata and declaration/program identities. Registry construction/hashing, full admission/context/evaluation and native P1–P8/Safety remain open. No runtime source change, latency improvement or task promotion follows;15/37 tasks stay closed. See [checkpoint053](checkpoint-053.md).
+
+
+## Checkpoint054 — pre-hash declaration validation
+
+[Twelve universal roots and1,235 native cases](evidence/declaration-validation-001.json) check concrete permission/primitive/scale/enum validation, retained partial candidates, original data, name reservation and the error admission gate. Ordinary/benign fresh checking and seven effective semantic/theorem/axiom controls complete. Full digest/registry/field/behavior construction, contexts/evaluation and native P1–P8/Safety remain open. The completed003 standard archive retains all inputs/proofs/controls; two failed packaging attempts remain failed with complete private restore copies. Amendment008 prospectively changes only the data-free reserve by16MiB; all other resource bounds/original clocks remain. No runtime source, latency or task promotion follows;15/37 stay closed. See [checkpoint054](checkpoint-054.md).

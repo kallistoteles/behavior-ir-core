@@ -1,0 +1,28 @@
+{
+  "format": "core038.resource-amendment.v8",
+  "base_profile": {
+    "path": "inputs/profile-production-evidence176.json",
+    "sha256": "cf69f4a9f88cdc86646a5048b3819e7a1dd4cd13c598ccc0b7f41d9d477fb76a"
+  },
+  "next_profile": {
+    "path": "inputs/profile-data-reserve3824.json",
+    "sha256": "b08b8f3b30101b96f54194bf1f02eab3b139cb068416b62990d987da9c8a012f"
+  },
+  "allocation": {
+    "path": "inputs/allocation-phase32.json",
+    "sha256": "cde453efd67baf73d74e84ce343b68b8cf63ea398ddd5c329369ce0be0a314fd"
+  },
+  "only_resource_changes": [
+    {
+      "field": "limits.data_admission_bytes",
+      "before": 4026531840,
+      "after": 4009754624
+    },
+    {
+      "field": "limits.data_stop_bytes",
+      "before": 4026531840,
+      "after": 4009754624
+    }
+  ],
+  "reason": "The repository retains about3.75GiB physical free space. Retention001 closed at the3840MiB reserve guard, not physical exhaustion; its complete partial package is preserved. New bounded reserve3824MiB frees16MiB eligibility for archive/publication without weakening any semantic or acceptance requirement. No earlier result is promoted."
+}

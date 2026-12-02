@@ -1,0 +1,64 @@
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:132:69: error: unexpected identifier; expected '}'
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:140:75: error: unexpected identifier; expected '}'
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:173:15: error: unsolved goals
+case neg.decimal
+name : String
+location : Location
+value : Nat
+small : 28 < value
+clean :
+  (if value ≤ 28 then (some value, [])
+      else
+        (none,
+          [problem location "SCALE_OUT_OF_RANGE"
+              ("the scale of `" ++ name ++ "` must be 0–28, not " ++ value.repr)])).snd =
+    []
+⊢ (if value ≤ 28 then (some value, [])
+      else
+        (none,
+          [problem location "SCALE_OUT_OF_RANGE"
+              ("the scale of `" ++ name ++ "` must be 0–28, not " ++ value.repr)])).fst =
+    some value
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:201:8: error: Type mismatch: After simplification, term
+  candidate
+ has type
+  ((parseOperations source.location source.operations emptyPermissions).snd = [] ∧
+      allowed underlying (parseOperations source.location source.operations emptyPermissions).fst = true) ∧
+    makeNominal source underlying (parseOperations source.location source.operations emptyPermissions).fst = draft
+but is expected to have type
+  makeNominal source underlying (parseOperations source.location source.operations emptyPermissions).fst = draft
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:203:62: error(lean.unknownIdentifier): Unknown constant `Bool.and_eq_true.mp`
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:204:4: error: unsolved goals
+case neg
+source : RawNominal
+draft : NominalDraft
+digest : List UInt8
+bounded : DigestValid digest
+underlying : Primitive
+primitive : wirePrimitive source.underlying = some underlying
+passed :
+  ¬((parseOperations source.location source.operations emptyPermissions).snd.isEmpty &&
+        decide (allowed underlying (parseOperations source.location source.operations emptyPermissions).fst = true)) =
+      true
+candidate :
+  ((parseOperations source.location source.operations emptyPermissions).snd = [] ∧
+      allowed underlying (parseOperations source.location source.operations emptyPermissions).fst = true) ∧
+    makeNominal source underlying (parseOperations source.location source.operations emptyPermissions).fst = draft
+⊢ NominalDeclared (draft.toDecl digest)
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:204:37: error: This simp argument is unused:
+  passed
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [checkNominal, primitive] at candidate
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:227:8: error: declaration uses `sorry`
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:224:8: error: declaration uses `sorry`
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:232:106: error: unsolved goals
+state : Partial
+source : RawNominal
+used : source.name ∈ state.claimed
+⊢ (sorry ()).nominals = state.nominals ∧ (sorry ()).problems = state.problems ++ [duplicate source.name source.location]
+/var/tmp/behavior-ir-core036-v2/w039/declaration-validation-checks/eval054smoke001/project/Core038/DeclarationValidation.lean:233:8: error: declaration uses `sorry`
+
+

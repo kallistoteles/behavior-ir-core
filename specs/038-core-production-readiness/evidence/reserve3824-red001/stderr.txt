@@ -1,0 +1,55 @@
+EFEF
+======================================================================
+ERROR: test_exact_reserve_change (__main__.Reserve.test_exact_reserve_change)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_data_reserve3824.py", line 33, in test_exact_reserve_change
+    selected, _ = run.select_profile(self.root, 'data-reserve3824')
+                  ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 130, in select_profile
+    if mode!='evidence64':raise ValueError('UnknownEvidenceProfile')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: UnknownEvidenceProfile
+
+======================================================================
+ERROR: test_prior_profiles_default_and_unknown_unchanged (__main__.Reserve.test_prior_profiles_default_and_unknown_unchanged)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_data_reserve3824.py", line 70, in test_prior_profiles_default_and_unknown_unchanged
+    run.select_profile(self.root, 'data-reserve3824')
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/run.py", line 130, in select_profile
+    if mode!='evidence64':raise ValueError('UnknownEvidenceProfile')
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: UnknownEvidenceProfile
+
+======================================================================
+FAIL: test_forged_amendment_rejected (__main__.Reserve.test_forged_amendment_rejected)
+----------------------------------------------------------------------
+ValueError: UnknownEvidenceProfile
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_data_reserve3824.py", line 63, in test_forged_amendment_rejected
+    with self.assertRaisesRegex(ValueError, 'DataReserveAmendmentIdentity'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "DataReserveAmendmentIdentity" does not match "UnknownEvidenceProfile"
+
+======================================================================
+FAIL: test_rebound_other_limits_rejected (__main__.Reserve.test_rebound_other_limits_rejected)
+----------------------------------------------------------------------
+ValueError: UnknownEvidenceProfile
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_data_reserve3824.py", line 52, in test_rebound_other_limits_rejected
+    with self.assertRaisesRegex(ValueError, 'DataReserveProfileIdentity'):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "DataReserveProfileIdentity" does not match "UnknownEvidenceProfile"
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.484s
+
+FAILED (failures=2, errors=2)

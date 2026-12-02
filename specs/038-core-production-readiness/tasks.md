@@ -330,3 +330,8 @@ Six independent model roots and 2,560 actual CLI cases establish necessary nomin
 ## Type-resolution stage053 (T007 remains open)
 
 Ten universal independent resolution laws cover all eleven wire-type forms under explicit registry/descriptor premises. Ordinary/benign fresh checking and six effective controls complete;460 native cases compare exact rejection outcomes and eight Id/Ref identity distinctions. Complete declaration construction/hashing, contexts/evaluation safety, native P1–P8/Safety, full observations/performance/lifecycle and independent release remain required. No runtime source change or task checkbox promotion follows; see checkpoint-053.md.
+
+
+## Pre-hash declaration validation054 (T007 remains open)
+
+Twelve universal independent roots check concrete validation/name reservation, complete original data, retained partial candidates and error admission. Ordinary/benign fresh checking, seven effective controls and1,235 native exact-diagnostic cases complete. Full digest/registry/field/reference/behavior construction, contexts/evaluation, actual-source P1–P8/Safety, original observations/performance/lifecycle and independent release remain required. Two failed retention attempts remain failed; the complete003 archive and prospective bounded reserve amendment008 are retained. No runtime source change or task checkbox promotion follows; see checkpoint-054.md.

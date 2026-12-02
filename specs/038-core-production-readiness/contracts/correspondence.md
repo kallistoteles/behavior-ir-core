@@ -111,3 +111,8 @@ ET01–ET06 establish only necessary nominal shape conditions and a concrete una
 ## Type-resolution stage053
 
 TR01–TR10 specify the complete independent resolver/relation equivalence, functionality, necessary registry/descriptor premises, declared-type well-formedness, malformed-descriptor exclusion, metadata preservation and concrete inner-first errors. The model covers all eleven wire-type forms. It assumes supplied registries rather than proving their native construction or hashes. Finite native comparisons distinguish profile gates and subsequent field checks from standalone resolution; Id/Ref value-type equality must never erase original reference metadata or declaration/program identities. No native P1/P2 or whole admitted-context/evaluation theorem is established. See [checkpoint053](../checkpoint-053.md).
+
+
+## Pre-hash validation stage054
+
+DV01–DV12 establish concrete independent pre-hash validation and necessary descriptor premises, preserving full original source data, error collection, partial candidates and failed-name claims. A temporary candidate after a scale error never bypasses the collected-problem gate. The supplied32-byte digest is a data-level parameter; correct digest computation/materialization remains unresolved, rather than an application-result oracle. Complete fields/reference/behavior construction, decoding/profiles, contexts/evaluation and actual-source P1/P2 still require proof. The1,235-case native matrix is finite exact-diagnostic evidence. See [checkpoint054](../checkpoint-054.md).

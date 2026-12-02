@@ -16,7 +16,26 @@ GATES40_SHA='b27590ee733ffc32242776a6c94941c59ecf30d0a2f3107ce3de99d842f23a7c'
 EVIDENCE160_SHA='cd0e596eeef00ca53643d6fcda4aaec77abe4df7852d64b0c59beae7e7dcf6c1'
 EVIDENCE128_SHA='2320a2cc05e1a47837352cba499742de149e342896bcf9e83fb2eadb2af4a8c1'
 EVIDENCE176_SHA='cf69f4a9f88cdc86646a5048b3819e7a1dd4cd13c598ccc0b7f41d9d477fb76a'
+DATA_RESERVE3824_SHA='b08b8f3b30101b96f54194bf1f02eab3b139cb068416b62990d987da9c8a012f'
 def select_profile(root, mode):
+ if mode=='data-reserve3824':
+  base_path,base_sha=select_profile(root,'production-evidence176');base=json.loads(read(base_path))
+  path=guarded(root/'inputs/profile-data-reserve3824.json');raw=read(path)
+  if hashlib.sha256(raw).hexdigest()!=DATA_RESERVE3824_SHA:raise ValueError('DataReserveProfileIdentity')
+  selected=json.loads(raw);restored=json.loads(raw)
+  for field in ('data_admission_bytes','data_stop_bytes'):
+   if selected['limits'][field]!=4009754624:raise ValueError('DataReserveProfileIdentity')
+   restored['limits'][field]=base['limits'][field]
+  for key in ('record_id','reason'):restored[key]=base[key]
+  if restored!=base:raise ValueError('DataReserveProfileIdentity')
+  allocation=select_allocation(root,'phase32');amendment=json.loads(read(guarded(root/'inputs/resource-amendment-008.json')))
+  if (set(amendment)!={'format','base_profile','next_profile','allocation','only_resource_changes','reason'}
+      or amendment.get('format')!='core038.resource-amendment.v8'
+      or amendment.get('base_profile')!={'path':'inputs/profile-production-evidence176.json','sha256':base_sha}
+      or amendment.get('next_profile')!={'path':'inputs/profile-data-reserve3824.json','sha256':DATA_RESERVE3824_SHA}
+      or amendment.get('allocation')!={'path':'inputs/allocation-phase32.json','sha256':hashlib.sha256(read(allocation)).hexdigest()}
+      or amendment.get('only_resource_changes')!=[{'field':'limits.'+field,'before':4026531840,'after':4009754624} for field in ('data_admission_bytes','data_stop_bytes')]):raise ValueError('DataReserveAmendmentIdentity')
+  return path,DATA_RESERVE3824_SHA
  if mode=='production-evidence176':
   base_path,base_sha=select_profile(root,'production-evidence160');base=json.loads(read(base_path))
   path=guarded(root/'inputs/profile-production-evidence176.json');raw=read(path)
@@ -166,7 +185,9 @@ def main():
   if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20','--phase21','--phase22','--phase23','--phase24','--phase25','--phase26','--phase27','--phase28','--phase29','--phase30','--phase31','--phase32'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
  evidence_mode='standard'
- if len(sys.argv)>1 and sys.argv[1]=='--production-evidence176':
+ if len(sys.argv)>1 and sys.argv[1]=='--data-reserve3824':
+  sys.argv.pop(1);evidence_mode='data-reserve3824'
+ elif len(sys.argv)>1 and sys.argv[1]=='--production-evidence176':
   sys.argv.pop(1);evidence_mode='production-evidence176'
  elif len(sys.argv)>1 and sys.argv[1]=='--evidence64':
   sys.argv.pop(1);evidence_mode='evidence64'
@@ -219,7 +240,7 @@ def main():
  refs=collect(R,sorted(set(paths)))
  manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-007.json' if evidence_mode=='production-evidence176' else 'inputs/resource-amendment-006.json' if evidence_mode=='production-evidence160' else 'inputs/resource-amendment-005.json' if evidence_mode=='production-evidence128' else 'inputs/resource-amendment-004.json' if evidence_mode=='production-gates40' else 'inputs/resource-amendment-003.json' if evidence_mode=='production-evidence96' else 'inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-008.json' if evidence_mode=='data-reserve3824' else 'inputs/resource-amendment-007.json' if evidence_mode=='production-evidence176' else 'inputs/resource-amendment-006.json' if evidence_mode=='production-evidence160' else 'inputs/resource-amendment-005.json' if evidence_mode=='production-evidence128' else 'inputs/resource-amendment-004.json' if evidence_mode=='production-gates40' else 'inputs/resource-amendment-003.json' if evidence_mode=='production-evidence96' else 'inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}
