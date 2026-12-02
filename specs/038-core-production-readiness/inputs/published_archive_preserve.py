@@ -1,0 +1,73 @@
+"""Keep a published historical archive in Git and a verified private mirror."""
+import gzip
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import stat
+import subprocess
+import sys
+
+R = Path(__file__).absolute().parents[3]
+F = R / 'specs/038-core-production-readiness'
+P = Path('/var/tmp/behavior-ir-core036-v2/w039')
+sys.path[:0] = [str(R / 'experiments/kernel037'), str(F / 'inputs')]
+from runner import read, guarded
+from phase_profile_logic import require_closed
+
+BASE = 'f09cd1018a9d7e7c06f5f8f3587fdc67f2590b94'
+sha = lambda raw: hashlib.sha256(raw).hexdigest()
+assert not guarded(P / 'active-tree.json').exists()
+require_closed(json.loads(read(F / 'evidence/command-scalar-final-check001/receipt.json')),
+               json.loads(read(F / 'evidence/command-scalar-final-check001-source-after.json')), {0})
+archive = guarded(F / 'evidence/wire-primitive-pilot-001/inputs.tar.xz')
+metadata = archive.lstat()
+assert stat.S_ISREG(metadata.st_mode) and metadata.st_uid == os.getuid() and metadata.st_nlink == 1
+raw = read(archive)
+relative = str(archive.relative_to(R))
+published = subprocess.check_output(['git', 'show', BASE + ':' + relative], cwd=R)
+assert raw == published
+blob = subprocess.check_output(['git', 'rev-parse', BASE + ':' + relative], cwd=R, text=True).strip()
+with gzip.GzipFile(fileobj=io.BytesIO(read(archive.parent / 'manifest.json.gz'))) as stream:
+    manifest_raw = stream.read(32 * 1024**2 + 1)
+assert len(manifest_raw) <= 32 * 1024**2
+manifest = json.loads(manifest_raw)
+assert (len(raw), sha(raw)) == (manifest['archive']['bytes'], manifest['archive']['sha256'])
+stage = guarded(P / 'published-archive-preservation058001')
+stage.mkdir(mode=0o700, exist_ok=False)
+guarded(stage / 'controller.py').write_bytes(read(Path(__file__)))
+mirror = guarded(stage / 'inputs.tar.xz')
+with mirror.open('xb') as stream:
+    stream.write(raw)
+    stream.flush()
+    os.fsync(stream.fileno())
+mirror.chmod(0o400)
+assert read(mirror) == raw
+reference = dict(format='core038.published-archive-reference.v1', published_commit=BASE,
+    git_path=relative, git_blob=blob, bytes=len(raw), sha256=sha(raw), private_mirror=str(mirror),
+    original_mode=stat.S_IMODE(metadata.st_mode), original_uid=metadata.st_uid, original_gid=metadata.st_gid,
+    original_atime_ns=metadata.st_atime_ns, original_mtime_ns=metadata.st_mtime_ns,
+    restore_argv=['git', 'show', BASE + ':' + relative], restore_destination=relative,
+    restoration='Restore the exact original path from the retained reachable Git blob or complete private mirror; verify bytes/SHA and restore recorded mode/ownership/timestamps before historical raw-only consumers. The archive is unchanged and remains in published Git history. This removes a duplicate worktree body only, not historical evidence.',
+    qualification='Published archive equals the exact Git object and its retained standard manifest; full private mirror fsynced and byte-checked before worktree removal. Latest supervised checks are closed. No old proof acceptance is inherited.',
+    controller_sha256=sha(read(Path(__file__))), validation_acceptance=False)
+encoded = (json.dumps(reference, indent=2) + '\n').encode()
+guarded(stage / 'reference.json').write_bytes(encoded)
+destination = guarded(archive.parent / 'archive-reference.json')
+with destination.open('xb') as stream:
+    stream.write(encoded)
+    stream.flush()
+    os.fsync(stream.fileno())
+assert sha(read(archive)) == sha(read(mirror)) == reference['sha256']
+assert archive.lstat().st_nlink == 1 and archive.lstat().st_ino == metadata.st_ino
+archive.unlink()
+for directory in [stage, archive.parent]:
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY)
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
+assert sha(subprocess.check_output(reference['restore_argv'], cwd=R)) == reference['sha256']
+print(json.dumps(dict(bytes_moved_from_duplicate_worktree_body=len(raw), git_blob=blob,
+                      full_private_mirror=True, historical_archive_bytes_preserved=True)))
