@@ -1,0 +1,49 @@
+{
+  "format": "core038.analysis-only-primitive-selection-frame.v1",
+  "files": [
+    {
+      "path": "Cargo.toml",
+      "before_sha256": "ecf51455e8241e559349d154f8d75d94670735e9ff7a9e7ab5c0238b90978942",
+      "after_sha256": "50aff76d1b4c0c87f643d9c06ebbf18f7cd11a1893089447ec4c68517066e8c6",
+      "before_file": "0-before.txt",
+      "after_file": "0-after.txt",
+      "patches": [
+        {
+          "before": "[workspace.lints.clippy]",
+          "after": "[workspace.lints.rust]\nunexpected_cfgs = { level = \"warn\", check-cfg = ['cfg(core038_analysis)'] }\n\n[workspace.lints.clippy]"
+        }
+      ]
+    },
+    {
+      "path": "crates/behavior-core/src/lib.rs",
+      "before_sha256": "3705b86d86d502e4087e845ad3267f29f9eddbeb86015bd7e4f97885f4fbb2b6",
+      "after_sha256": "ba195bdfe195f7df3c5822bd43d176d2c867e2ab137ea3d8388612f1b4ee0f05",
+      "before_file": "1-before.txt",
+      "after_file": "1-after.txt",
+      "patches": [
+        {
+          "before": "#![forbid(unsafe_code)]",
+          "after": "#![forbid(unsafe_code)]\n#![cfg_attr(core038_analysis, feature(register_tool))]\n#![cfg_attr(core038_analysis, register_tool(verify))]"
+        }
+      ]
+    },
+    {
+      "path": "crates/behavior-core/src/semantic/types.rs",
+      "before_sha256": "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd",
+      "after_sha256": "98cbff91130b7cf3198a89b352a05b0082cdac81cd919febe4c2fc861664996c",
+      "before_file": "2-before.txt",
+      "after_file": "2-after.txt",
+      "patches": [
+        {
+          "before": "impl Prim {\n    pub fn is_numeric(self) -> bool {",
+          "after": "impl Prim {\n    #[cfg_attr(core038_analysis, verify::start_from)]\n    pub fn is_numeric(self) -> bool {"
+        },
+        {
+          "before": "impl NominalInfo {\n    pub fn has(&self, op: u8) -> bool {",
+          "after": "impl NominalInfo {\n    #[cfg_attr(core038_analysis, verify::start_from)]\n    pub fn has(&self, op: u8) -> bool {"
+        }
+      ]
+    }
+  ],
+  "scope": "Only source-root selection attributes, conditional tool registration and explicit cfg lint declaration. Exact inverse reproduces every original byte. No computation/signature/field/public API change; native quality and actual-source correspondence must be revalidated."
+}

@@ -20,7 +20,8 @@ def main():
     source_root = R
     source_mode = "production"
     projection = None
-    if len(sys.argv) > 2:
+    production_plan = len(sys.argv) == 4 and sys.argv[2] == "--production-plan"
+    if len(sys.argv) > 2 and not production_plan:
         source_root = guarded(Path(sys.argv[2])).resolve()
         source_root.relative_to(P)
         source_mode = "isolated_candidate_not_production"
@@ -93,6 +94,33 @@ def main():
         "environment_scope":"Explicit analysis/tool/build flags and paths only; inherited host environment is not serialized.",
         "source_root":str(source_root), "source_mode":source_mode,"source_bindings":source_bindings,"projection":projection, "host_linker":{"native_cc":tools["native"]["cc"], "wrapper_source":wrapper_source,"smoke_argv":smoke_argv,"smoke_exit_code":smoke.returncode}, "native_correspondence":"unestablished"}
     guarded(work / "subject.json").write_text(json.dumps(subject, sort_keys=True)+"\n")
+    probe_manifest = None
+    if "dependency_probe" in config:
+        if source_mode != "production": raise ValueError("DependencyProbeSourceMode")
+        import tomllib
+        probe = guarded(work / "dependency-probe"); probe.mkdir(); guarded(probe / "src").mkdir()
+        selected = config["dependency_probe"]
+        probe_source = read(guarded(F / selected["source"]))
+        if hashlib.sha256(probe_source).hexdigest() != selected["sha256"]: raise ValueError("DependencyProbeSourceIdentity")
+        guarded(probe / "src/lib.rs").write_bytes(probe_source)
+        manifest = '[package]\nname="native-primitive-bridge"\nversion="0.0.0"\nedition="2024"\n[workspace]\nresolver="3"\n[dependencies]\nbehavior-core={path=' + json.dumps(str(R / "crates/behavior-core")) + '}\n'
+        probe_manifest = guarded(probe / "Cargo.toml"); probe_manifest.write_text(manifest)
+        lock = read(guarded(R / "Cargo.lock")); guarded(probe / "Cargo.lock").write_bytes(lock)
+        metadata_argv = [tools["analysis"]["cargo"]["path"], "metadata", "--manifest-path", str(probe_manifest), "--offline", "--format-version", "1"]
+        metadata = subprocess.run(metadata_argv, cwd=R, env=env, capture_output=True, timeout=60, check=False)
+        guarded(work / "dependency-metadata.stdout.txt").write_bytes(metadata.stdout)
+        guarded(work / "dependency-metadata.stderr.txt").write_bytes(metadata.stderr)
+        guarded(work / "dependency-metadata.command.json").write_text(json.dumps({"argv":metadata_argv,"exit_code":metadata.returncode})+"\n")
+        if metadata.returncode: raise ValueError("DependencyProbeMetadata")
+        def identity(row): return tuple(row.get(k) for k in ["name","version","source","checksum"])
+        expected = {identity(row) for row in tomllib.loads(lock.decode())["package"]}
+        actual = {identity(row) for row in tomllib.loads(read(guarded(probe / "Cargo.lock")).decode())["package"] if row["name"] != "native-primitive-bridge"}
+        if not actual <= expected: raise ValueError("DependencyProbeDependencyIdentity")
+        argv.extend(["--manifest-path", str(probe_manifest)])
+        source_mode = "production_dependency_probe"
+        subject["source_mode"] = source_mode
+        subject["dependency_probe"] = {"root":str(probe),"source_sha256":selected["sha256"],"source_owner":owner,"scope":"Wrapper entrypoints only. Actual selected dependency method bodies, source closure, native relation and proof acceptance require separate validation."}
+        guarded(work / "subject.json").write_text(json.dumps(subject, sort_keys=True)+"\n")
     results = []
     def run(label, command, limit):
         timeout = False
@@ -124,6 +152,26 @@ def main():
     aeneas_ok = False
     if charon_ok:
         if not llbc.exists(): raise ValueError("TypingTranslationMissing")
+        if config.get("required_bodies"):
+            raw_ir = read(llbc); ir = json.loads(raw_ir)
+            if ir["has_errors"]: raise ValueError("RequiredBodyExtractionErrors")
+            owner_source = read(guarded(R / owner["path"])).decode()
+            rows = []
+            for required in config["required_bodies"]:
+                matches = []
+                for function in ir["translated"]["fun_decls"]:
+                    if not function: continue
+                    meta = function["item_meta"]; name = meta["name"]
+                    final = name[-1].get("Ident", [None])[0]
+                    source_text = meta.get("source_text")
+                    if (final == required["name"] and meta.get("is_local") is True
+                        and isinstance(source_text,str) and required["source_marker"] in source_text):
+                        matches.append(function)
+                valid = len(matches)==1 and isinstance(matches[0]["body"],dict) and "Structured" in matches[0]["body"] and matches[0]["item_meta"]["source_text"] in owner_source
+                rows.append({"name":required["name"],"matching_local_functions":len(matches),"complete_actual_body":valid,"functions":matches})
+            closure = {"format":"core038.actual-primitive-body-closure.v1","llbc_sha256":hashlib.sha256(raw_ir).hexdigest(),"owner_sha256":hashlib.sha256(owner_source.encode()).hexdigest(),"methods":rows,"complete":all(row["complete_actual_body"] for row in rows),"proof_status":"not_checked"}
+            guarded(work / "body-closure.json").write_text(json.dumps(closure,sort_keys=True)+"\n")
+            if not closure["complete"]: raise ValueError("MissingActualPrimitiveBodies")
         generated = guarded(work / "generated"); generated.mkdir()
         aeneas_ok = run("aeneas", [tools["analysis"]["aeneas"]["path"],
             *config["aeneas_options"], "-dest", str(generated), str(llbc)], config["aeneas_timeout_seconds"])

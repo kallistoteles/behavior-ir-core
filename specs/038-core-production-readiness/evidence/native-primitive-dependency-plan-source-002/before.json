@@ -1,0 +1,55 @@
+{
+  "format": "core038.native-primitive-dependency-plan.v1",
+  "owner": {
+    "path": "crates/behavior-core/src/semantic/types.rs",
+    "bytes": 22395,
+    "sha256": "70158ea665cddff0775201f9a0bebef647f757e83d8cda6ca2080603e3edb0bd"
+  },
+  "roots": [
+    "crate::numeric",
+    "crate::permission"
+  ],
+  "package": "native-primitive-bridge",
+  "subject": "Validation entrypoints call unchanged production dependency methods. Extract and inspect the actual behavior_core bodies transitively with explicit transparency; no stand-in computation or production-code refactor. Producer success alone is not native correspondence.",
+  "charon_options": [
+    "--preset",
+    "aeneas",
+    "--sysroot",
+    "default",
+    "--error-on-warnings",
+    "--mir",
+    "promoted",
+    "--monomorphize-mut=except-types",
+    "--include",
+    "behavior_core::semantic::types::{behavior_core::semantic::types::Prim}::is_numeric",
+    "--include",
+    "behavior_core::semantic::types::{behavior_core::semantic::types::NominalInfo}::has",
+    "--include",
+    "behavior_core::semantic::types::Prim",
+    "--include",
+    "behavior_core::semantic::types::NominalInfo",
+    "--extract-opaque-bodies"
+  ],
+  "aeneas_options": [
+    "-backend",
+    "lean",
+    "-warnings-as-errors",
+    "-emit-json",
+    "-strict-joins",
+    "-split-files",
+    "-gen-lib-entry"
+  ],
+  "native_compiler": "1.98.1",
+  "analysis_compiler": "1.100.0-nightly 923c95cdf 2026-09-16",
+  "compiler_cfg_correspondence": "unestablished",
+  "charon_timeout_seconds": 600,
+  "aeneas_timeout_seconds": 180,
+  "acceptance": "Diagnostic extraction only. Tool success, generated Lean, unsupported/opaque dependencies and kernel/native correspondence are separate states. No P1/P2 completion without source closure, independent type/axiom checks, actual refinement and discriminating controls.",
+  "host_linker_adapter": "A work-local cc wrapper delegates to the exact pinned native GCC wrapper and appends -fuse-ld=bfd. Initial diagnostic failed before source extraction because the nightly default bundled ld.lld has a generic Linux interpreter unavailable on this NixOS host. No old tool/library patched.",
+  "translation_followup": "Required low-level dependencies of complete typing/source correspondence. Producer success alone does not close native function refinements, compiler/cfg relation or whole P1/P2.",
+  "aeneas_address_space_bytes": 4294967296,
+  "dependency_probe": {
+    "source": "inputs/native_primitive_bridge.rs",
+    "sha256": "0deadb8e21ec21c3df8d81979d4d9afba5d78345b98d55188a7ee7b081172b27"
+  }
+}
