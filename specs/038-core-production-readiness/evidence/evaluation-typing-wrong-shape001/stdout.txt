@@ -1,0 +1,28 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-typing-checks/eval052wrongshape001/project/Core038/EvaluationTyping.lean:40:48: error: unsolved goals
+case mk.boolean.some
+name : String
+permissions : Permissions
+digest : List UInt8
+val✝ : Nat
+⊢ permissions.order = false →
+    permissions.add = false → permissions.scale = false → permissions.ratio = false → 28 < val✝
+
+case mk.integer.some
+name : String
+permissions : Permissions
+digest : List UInt8
+val✝ : Nat
+⊢ 28 < val✝
+
+case mk.text.some
+name : String
+permissions : Permissions
+digest : List UInt8
+val✝ : Nat
+⊢ permissions.order = false →
+    permissions.add = false → permissions.scale = false → permissions.ratio = false → 28 < val✝
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-typing-checks/eval052wrongshape001/project/Core038/EvaluationTyping.lean:44:77: error: Tactic `decide` proved that the proposition
+  checkNominalShape malformed = false
+is false
+
+

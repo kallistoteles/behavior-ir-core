@@ -1,0 +1,7 @@
+# Prospective retained-evidence amendment007
+
+`profile-production-evidence176.json` changes only retained evidence167772160→184549376bytes. Exact comparison restores that field plus record/reason bookkeeping and requires equality with the160MiB predecessor. CPU, memory, address space,8GiB cache,1GiB temporary space, free-volume floors and all per-run/original cumulative clocks are unchanged. The amendment binds the exact phase31 allocation. Later valid continuations retain that declaration and continue the same accounting.
+
+The old160MiB budget had less than0.5MiB headroom after051. A read-only qualified inventory found only250665bytes of further eligible failed transports; no deletion was performed. Preserving complete standard proof/source/control archives under an explicit bounded retention increase avoids a custom cross-generation codec. At declaration, data free space4051464192bytes exceeded the unchanged4026531840-byte floor by enough for the16MiB increment and262144-byte reserve.
+
+`evidence176-red001` really rejects the unknown selector before adapter admission. `evidence176-green001` closes0 with four tests covering only-evidence change, rebound-pin modifications to other limits, forged amendment/allocation/hidden fields, previous profiles and unknown modes. The source frame and preparation-failure record preserve the initial syntactically rejected preparation before the corrected adapter was written. Failed outcomes are unchanged. No product acceptance, format, trust, finality or performance claim follows.

@@ -125,3 +125,8 @@ Complete and review the full independent operator/normalized typing candidate, t
 ## Prospective phase28 after canonical035
 
 Closed canonical035 retains its WallLimit result after1042 reported passing occurrences and no reported test failures; it is incomplete. Allocation-phase28 prospectively extends cumulative eligibility216000→223200 seconds, retaining the original goal/UTC/monotonic/boot/repair identity and exact phase27 predecessor. All previous outcomes and all per-run/resource limits remain. A real missing-selector red precedes the three-edit adapter; six green clock/forgery/expiry/default controls are required before new heavy jobs. Run the unchanged full native suite warm, finish actual-source correspondence and continue all complete language/P1–P8/Safety/performance/lifecycle/release obligations. No partial result closes the full goal.
+
+
+## Prospective phase32 and evaluation/admission boundary052
+
+Continue the full unchanged production objective after the six-root independent boundary check and2,560 actual admission cases. Make admitted-program/declaration/context premises explicit before claiming general evaluation type safety. Current native admission already rejects the diagnostic malformed descriptor; no new runtime mechanism is selected. Phase32 preserves the original cumulative clock and extends eligibility by7200seconds to252000, with exact predecessor/identity and real red/six-control green. Amendment007 prospectively changes retained evidence only160→176MiB; all compute/cache/temp/free-floor and per-run limits remain. Full T007/native P1–P8/Safety, original observations,50/100ms complete-operation performance/lifecycle and independent release remain required.

@@ -320,3 +320,8 @@ Nine independent roots over actual extracted production is_numeric/has pass type
 ## Current-source endpoint diagnosis050 (partial T030–T032)
 
 Two freshly compiled normal transitions reproduce the100ms miss at205.013/197.722ms. A separate actual-source timing variant has zero versions_for/full snapshot validation/key enumeration calls inside the measured Session contexts. Bundle construction, original recovery reconstruction, full event copies and physical publication remain measured costs; refresh/head copying is small. Every18 non-timing original matches and both actual cold restarts return the exact response without append. All11 source files restore exactly; the1627-input/current application fence and13 common helper tests pass. Complete source/build/output/control payloads are retained in a verified213-path/147-payload archive. This is diagnosis, not a runtime optimization or new latency distribution. Complete T030–T032, formal/native/Safety/language/lifecycle/release work remain open;15/37 tasks stay closed. See checkpoint-050.md.
+
+
+## Evaluation/admission boundary052 (T007 remains open)
+
+Six independent model roots and 2,560 actual CLI cases establish necessary nominal shape conditions and an unadmitted-descriptor counterexample to typing-only evaluation type safety. Current native admission rejects that descriptor. Baseline/benign fresh kernel, theorem/axiom and two effective semantic controls pass their checks; failed smoke/cache attempts remain failures. Full admitted-program/context/evaluation and native P1-P8/Safety, original observations, complete performance/lifecycle and independent release remain required. Native source and quality017 remain unchanged. No task checkbox is promoted; see checkpoint-052.md.
