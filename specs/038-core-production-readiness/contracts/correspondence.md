@@ -123,3 +123,10 @@ DV01–DV12 establish concrete independent pre-hash validation and necessary des
 RC01–RC20 in [registry-construction-roots.json](../inputs/registry-construction-roots.json) compose declaration validation into name-bound registries, sound resolution and built entity/schema identity fields. Ordinary/benign fresh selected-root/type/axiom checks pass; six semantic and two audit controls discriminate errors. Exact digest-input equations are parametric over an explicit32-byte byte hasher, not a proof of native SHA256. The140 finite native comparisons derive hashes from actual Lean encodings and compare complete original admission bytes.
 
 Complete command/behavior admission, context/evaluation safety and the Rust/library/compiler relation remain required. These are independent model roots, not completed native P1/P2 or whole P1–P8/Safety. No task checkbox closes. See [checkpoint057](../checkpoint-057.md) and [result](../evidence/registry-construction-001.json).
+
+
+## Actual command scalar classifier checkpoint058
+
+CS01–CS04 in [command-scalar-roots.json](../inputs/command-scalar-roots.json) check the unmodified production-generated scalar classifier against independent logical type classification. The full data-level relation retains every nominal/enum field, including ordered members and all digest bytes. Original and benign actual Rust source subjects pass exact-type/axiom/fresh selected-root replay; the actual Rust Entity/Exact mutation fails the unchanged native-classification theorem, while its ordinary compiled native library incorrectly admits the command fixture. Weakened-type and injected-axiom audits reject.
+
+This is not complete command construction or a native memory/compiler/library/cfg theorem. Logical Arc/value representations remain explicit boundaries. Wire/type resolution, source-field reservation, accumulated diagnostics, sorted/checked payload encoding, complete program/context/evaluation and P1–P8/Safety composition still require closure. No task checkbox closes. See [checkpoint058](../checkpoint-058.md) and [result](../evidence/command-scalar-001.json).

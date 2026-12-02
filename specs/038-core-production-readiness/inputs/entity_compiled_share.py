@@ -30,7 +30,7 @@ assert not guarded(P / 'active-tree.json').exists()
 policy = load(F / 'inputs' / ('compiled-share-' + label + '.json'))
 assert set(policy) in [{'label', 'subjects'}, {'label', 'subjects', 'work_group'}] and policy['label'] == label
 work_group = policy.get('work_group', 'entity-construction-checks')
-assert work_group in ['entity-construction-checks', 'registry-construction-checks']
+assert work_group in ['entity-construction-checks', 'registry-construction-checks', 'command-scalar-proofs']
 require_closed(load(F / 'evidence/declaration-validation-proof001/receipt.json'),
                load(F / 'evidence/declaration-validation-proof001-source-after.json'), {0})
 common = guarded(P / 'declaration-validation-checks/eval054proof001/compiled')
@@ -47,6 +47,7 @@ for run, name in policy['subjects']:
     after = load(F / 'evidence' / (run + '-source-after.json'))
     assert receipt['tree_empty'] and receipt['group_empty'] and after['source_unchanged']
     if name not in receipt['argv']:
+        assert work_group != 'command-scalar-proofs'
         registry_group = work_group == 'registry-construction-checks'
         controller = str(F / ('inputs/registry_construction_controls.py' if registry_group else 'inputs/entity_construction_controls.py'))
         assert controller in receipt['argv'] and run.startswith('registry-construction-controls' if registry_group else 'entity-construction-controls')
