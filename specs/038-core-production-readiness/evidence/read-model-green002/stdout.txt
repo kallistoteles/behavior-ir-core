@@ -1,0 +1,20 @@
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/baseline2/project/Core038/Reads.lean:163:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+profile : Profile
+p : Program
+world : References.State
+d : Definition
+env : Env
+⊢ (have ctx := context profile p world world env Phase.before;
+      have arguments := checkArguments profile p d ctx;
+      match arguments.failure with
+      | some refusal =>
+        { result := Except.error (Error.argument refusal), arguments := arguments, events := [], world := world }
+      | none =>
+        have answer := evaluateBody ctx d;
+        { result := answer.outcome, arguments := arguments, events := answer.events, world := world }).world =
+    world
+
+

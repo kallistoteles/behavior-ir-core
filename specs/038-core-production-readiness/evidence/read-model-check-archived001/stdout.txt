@@ -1,0 +1,19 @@
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/check-archived/project/Core038/Reads.lean:166:59: error: unsolved goals
+p : Program
+d : Definition
+ctx : Expressions.Context
+⊢ List.foldl
+      (fun out param =>
+        if param.role = Role.state then out
+        else
+          match param.ty, lookupEnv ctx.env param.name with
+          | Ty.entity name, Except.ok raw =>
+            match entity p name with
+            | some declaration =>
+              List.foldl (checkArgument ctx param raw) out (declaration.constraints.mergeSort ruleLe)
+            | none => out
+          | x, x_1 => out)
+      { } d.params =
+    { }
+
+

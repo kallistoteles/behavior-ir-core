@@ -1,0 +1,17 @@
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/baseline1/project/Core038/Reads.lean:90:22: error: ambiguous pattern, use fully qualified name, possible interpretations [@Expressions.failure, @Alternative.failure]
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/baseline1/project/Core038/Reads.lean:155:9: error: ambiguous pattern, use fully qualified name, possible interpretations [@Expressions.failure, @Alternative.failure]
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/baseline1/project/Core038/Reads.lean:163:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the goal
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+profile : Profile
+p : Program
+world : References.State
+d : Definition
+env : Env
+⊢ (have ctx := context profile p world world env Phase.before;
+      have arguments := checkArguments profile p d ctx;
+      sorry).world =
+    world
+
+

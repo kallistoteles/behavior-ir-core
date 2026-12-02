@@ -1,0 +1,20 @@
+{
+  "format": "core038.allocation-selector-frame.v1",
+  "before_sha256": "beb9ad3b675dc1237d4c3e3f1342828fdd6ac3be4f6eea0de8452b808e4669e1",
+  "after_sha256": "d75a07db3118ebf43ad6ac6f40ffc8857959726e9511aeecd0ef5215802f7019",
+  "patches": [
+    {
+      "before": "'phase23','phase24')",
+      "after": "'phase23','phase24','phase25')"
+    },
+    {
+      "before": "'phase24':'phase23'}",
+      "after": "'phase24':'phase23','phase25':'phase24'}"
+    },
+    {
+      "before": "'--phase23','--phase24')",
+      "after": "'--phase23','--phase24','--phase25')"
+    }
+  ],
+  "only_change": "Allow phase25 and exact phase24 predecessor/CLI chain. Original clocks and all resource caps unchanged."
+}

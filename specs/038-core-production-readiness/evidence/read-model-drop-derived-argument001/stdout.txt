@@ -1,0 +1,319 @@
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/drop-derived-argument/project/Core038/ReadChecks.lean:35:154: error: Tactic `decide` proved that the proposition
+  (match
+        (match
+            match
+              (match
+                  (match
+                      (Expressions.failure
+                          {
+                            before :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) }],
+                                used := [{ entity := "E", id := "a" }] },
+                            after :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) }],
+                                used := [{ entity := "E", id := "a" }] },
+                            schema :=
+                              referenceSchema
+                                {
+                                  entities :=
+                                    [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                        references := [], constraints := [], invariants := [] }],
+                                  globals := [] },
+                            env :=
+                              [("p",
+                                  RawValue.entity
+                                    (RawFields.cons "id" (RawValue.text "a")
+                                      (RawFields.cons "x" (RawValue.integer 1) RawFields.nil)))] }
+                          { ty := Ty.integer } Cause.illTyped).outcome with
+                    | ⋯ =>
+                      { outcome := Except.error error,
+                        events :=
+                          (Expressions.failure
+                              {
+                                before :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                Fields.nil) }],
+                                    used := [{ entity := "E", id := "a" }] },
+                                after :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                Fields.nil) }],
+                                    used := [{ entity := "E", id := "a" }] },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] },
+                                env :=
+                                  [("p",
+                                      RawValue.entity
+                                        (RawFields.cons "id" (RawValue.text "a")
+                                          (RawFields.cons "x" (RawValue.integer 1) RawFields.nil)))] }
+                              { ty := Ty.integer } Cause.illTyped).events }
+                    | ⋯ =>
+                      {
+                        outcome :=
+                          (match
+                              (match
+                                  (match
+                                      (match
+                                          match
+                                            match List.find? (fun pair => pair.fst == "it") value with
+                                            | some (fst, value) => Except.ok value
+                                            | none => Except.error (Cause.missingParameter "it") with
+                                          | Except.error err => Except.error err
+                                          | Except.ok v =>
+                                            match v with
+                                            | RawValue.entity fields =>
+                                              match lookupRawField fields "x" with
+                                              | some value => Except.ok value
+                                              | none => Except.error (Cause.missingField "it" "x")
+                                            | x => Except.error Cause.illTyped with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error cause =>
+                                          Expressions.failure
+                                            {
+                                              before :=
+                                                {
+                                                  rows :=
+                                                    [{ key := { entity := "E", id := "a" },
+                                                        fields :=
+                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                            (Fields.cons "x"
+                                                              (Value.primitive (PrimitiveValue.integer 1))
+                                                              Fields.nil) }],
+                                                  used := [{ entity := "E", id := "a" }] },
+                                              after :=
+                                                {
+                                                  rows :=
+                                                    [{ key := { entity := "E", id := "a" },
+                                                        fields :=
+                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                            (Fields.cons "x"
+                                                              (Value.primitive (PrimitiveValue.integer 1))
+                                                              Fields.nil) }],
+                                                  used := [{ entity := "E", id := "a" }] },
+                                              schema :=
+                                                referenceSchema
+                                                  {
+                                                    entities :=
+                                                      [{ name := "E",
+                                                          fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                          references := [], constraints := [], invariants := [] }],
+                                                    globals := [] },
+                                              env := value }
+                                            { ty := Ty.integer } cause).outcome with
+                                    | Except.error error =>
+                                      { outcome := Except.error error,
+                                        events :=
+                                          (match
+                                              match
+                                                match List.find? (fun pair => pair.fst == "it") value with
+                                                | some (fst, value) => Except.ok value
+                                                | none => Except.error (Cause.missingParameter "it") with
+                                              | Except.error err => Except.error err
+                                              | Except.ok v =>
+                                                match v with
+                                                | RawValue.entity fields =>
+                                                  match lookupRawField fields "x" with
+                                                  | some value => Except.ok value
+                                                  | none => Except.error (Cause.missingField "it" "x")
+                                                | x => Except.error Cause.illTyped with
+                                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                                            | Except.error cause =>
+                                              Expressions.failure
+                                                {
+                                                  before :=
+                                                    {
+                                                      rows :=
+                                                        [{ key := { entity := "E", id := "a" },
+                                                            fields :=
+                                                              Fields.cons "id" (Value.identifier "E" "a")
+                                                                (Fields.cons "x"
+                                                                  (Value.primitive (PrimitiveValue.integer 1))
+                                                                  Fields.nil) }],
+                                                      used := [{ entity := "E", id := "a" }] },
+                                                  after :=
+                                                    {
+                                                      rows :=
+                                                        [{ key := { entity := "E", id := "a" },
+                                                            fields :=
+                                                              Fields.cons "id" (Value.identifier "E" "a")
+                                                                (Fields.cons "x"
+                                                                  (Value.primitive (PrimitiveValue.integer 1))
+                                                                  Fields.nil) }],
+                                                      used := [{ entity := "E", id := "a" }] },
+                                                  schema :=
+                                                    referenceSchema
+                                                      {
+                                                        entities :=
+                                                          [{ name := "E",
+                                                              fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                              references := [], constraints := [], invariants := [] }],
+                                                        globals := [] },
+                                                  env := value }
+                                                { ty := Ty.integer } cause).events }
+                                    | Except.ok value_1 =>
+                                      { outcome := Except.ok value_1,
+                                        events :=
+                                          (match
+                                                match
+                                                  match List.find? (fun pair => pair.fst == "it") value with
+                                                  | some (fst, value) => Except.ok value
+                                                  | none => Except.error (Cause.missingParameter "it") with
+                                                | Except.error err => Except.error err
+                                                | Except.ok v =>
+                                                  match v with
+                                                  | RawValue.entity fields =>
+                                                    match lookupRawField fields "x" with
+                                                    | some value => Except.ok value
+                                                    | none => Except.error (Cause.missingField "it" "x")
+                                                  | x => Except.error Cause.illTyped with
+                                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                                              | Except.error cause =>
+                                                Expressions.failure
+                                                  {
+                                                    before :=
+                                                      {
+                                                        rows :=
+                                                          [{ key := { entity := "E", id := "a" },
+                                                              fields :=
+                                                                Fields.cons "id" (Value.identifier "E" "a")
+                                                                  (Fields.cons "x"
+                                                                    (Value.primitive (PrimitiveValue.integer 1))
+                                                                    Fields.nil) }],
+                                                        used := [{ entity := "E", id := "a" }] },
+                                                    after :=
+                                                      {
+                                                        rows :=
+                                                          [{ key := { entity := "E", id := "a" },
+                                                              fields :=
+                                                                Fields.cons "id" (Value.identifier "E" "a")
+                                                                  (Fields.cons "x"
+                                                                    (Value.primitive (PrimitiveValue.integer 1))
+                                                                    Fields.nil) }],
+                                                        used := [{ entity := "E", id := "a" }] },
+                                                    schema :=
+                                                      referenceSchema
+                                                        {
+                                                          entities :=
+                                                            [{ name := "E",
+                                                                fields :=
+                                                                  [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                                references := [], constraints := [],
+                                                                invariants := [] }],
+                                                          globals := [] },
+                                                    env := value }
+                                                  { ty := Ty.integer } cause).events ++
+                                            [Event.fieldRead { ty := Ty.integer } Phase.before "it" "x"
+                                                value_1] }).outcome with
+                                | ⋯ =>
+                                  { outcome := Except.ok value_1,
+                                    events :=
+                                      (match
+                                            (match
+                                                match
+                                                  match List.find? (fun pair => pair.fst == "it") value with
+                                                  | some (fst, value) => Except.ok value
+                                                  | none => Except.error (Cause.missingParameter "it") with
+                                                | Except.error err => Except.error err
+                                                | Except.ok v =>
+                                                  match v with
+                                                  | RawValue.entity fields =>
+                                                    match lookupRawField fields "x" with
+                                                    | some value => Except.ok value
+                                                    | none => Except.error (Cause.missingField "it" "x")
+                                                  | x => Except.error Cause.illTyped with
+                                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                                              | Except.error cause =>
+                                                Expressions.failure
+                                                  {
+                                                    before :=
+                                                      {
+                                                        rows :=
+                                                          [{ key := { entity := "E", id := "a" },
+                                                              fields :=
+                                                                Fields.cons "id" (Value.identifier "E" "a")
+                                                                  (Fields.cons "x"
+                                                                    (Value.primitive (PrimitiveValue.integer 1))
+                                                                    Fields.nil) }],
+                                                        used := [{ entity := "E", id := "a" }] },
+                                                    after :=
+                                                      {
+                                                        rows :=
+                                                          [{ key := { entity := "E", id := "a" },
+                                                              fields :=
+                                                                Fields.cons "id" (Value.identifier "E" "a")
+                                                                  (Fields.cons "x"
+                                                                    (Value.primitive (PrimitiveValue.integer 1))
+                                                                    Fields.nil) }],
+                                                        used := [{ entity := "E", id := "a" }] },
+                                                    schema :=
+                                                      referenceSchema
+                                                        {
+                                                          entities :=
+                                                            [{ name := "E",
+                                                                fields :=
+                                                                  [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                                references := [], constraints := [],
+                                                                invariants := [] }],
+                                                          globals := [] },
+                                                    env := value }
+                                                  { ty := Ty.integer } cause).outcome with
+                                          | ⋯ =>
+                                            { outcome := Except.error error,
+                                              events :=
+                                                (match
+                                                    match
+                                                      match List.find? (fun pair => pair.fst == "it") value with
+                                                      | some (fst, value) => Except.ok value
+                                                      | none => Except.error (Cause.missingParameter "it") with
+                                                    | ⋯ => Except.error err
+                                                    | ⋯ =>
+                                                      match v with
+                                                      | ⋯ =>
+                                                        match lookupRawField fields "x" with
+                                                        | some value => Except.ok value
+                                                        | none => Except.error (Cause.missingField "it" "x")
+                                                      | ⋯ => Except.error ⋯ with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).events }
+                                          | ⋯ => ⋯).events ++
+                                        ⋯ }
+                                | ⋯ => ⋯).outcome with
+                            | ⋯ => ⋯
+                            | ⋯ => ⋯).outcome,
+                        events := ⋯ }).outcome with
+                | ⋯ => ⋯
+                | ⋯ => ⋯).outcome with
+            | ⋯ => ⋯
+            | ⋯ => ⋯ with
+          | ⋯ => ⋯
+          | ⋯ => ⋯).outcome with
+      | ⋯ => ⋯
+      | ⋯ => ⋯).outcome =
+    ⋯
+is false
+
+

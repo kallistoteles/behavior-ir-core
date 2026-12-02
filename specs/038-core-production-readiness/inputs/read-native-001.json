@@ -1,0 +1,1067 @@
+{
+  "format": "core038.read-native-comparison-plan.v1",
+  "source_parent": "8b398c30b1eec0bcb63f12cd9873267b2b927719",
+  "binary": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+  "binary_sha256": "d5626bf3d998d276d3cdd6db08c176eaa69056204ea30477221ba21158a712fc",
+  "cases": [
+    {
+      "name": "scalar",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {},
+        "input": {},
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": []
+            }
+          ]
+        }
+      },
+      "status": "VALUE",
+      "value": 7,
+      "claims": [
+        "RC001"
+      ]
+    },
+    {
+      "name": "bound-projection",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "state",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "project": {
+                "over": {
+                  "op": "param",
+                  "param": "p",
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                },
+                "param": "m",
+                "items": [
+                  {
+                    "field": "x"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {
+          "p": {
+            "id": "a",
+            "x": 1
+          }
+        },
+        "input": {},
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": [
+                {
+                  "id": "a",
+                  "x": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "VALUE",
+      "value": {
+        "id": "a",
+        "x": 1
+      },
+      "claims": [
+        "RC003"
+      ]
+    },
+    {
+      "name": "query-projection",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [],
+            "body": {
+              "project": {
+                "over": {
+                  "op": "select",
+                  "entity": "E",
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                },
+                "param": "m",
+                "items": [
+                  {
+                    "field": "x"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {},
+        "input": {},
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": [
+                {
+                  "id": "b",
+                  "x": 2
+                },
+                {
+                  "id": "a",
+                  "x": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "VALUE",
+      "value": [
+        {
+          "id": "a",
+          "x": 1
+        },
+        {
+          "id": "b",
+          "x": 2
+        }
+      ],
+      "claims": [
+        "RC004"
+      ]
+    },
+    {
+      "name": "false-input",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "name": "c",
+            "entity": "E",
+            "param": "it",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "body": {
+              "op": "lit",
+              "type": {
+                "t": "bool"
+              },
+              "value": false,
+              "loc": {
+                "file": "read046.beh",
+                "line": 1
+              }
+            }
+          }
+        ],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "input",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {},
+        "input": {
+          "p": {
+            "id": "a",
+            "x": 1
+          }
+        },
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": []
+            }
+          ]
+        }
+      },
+      "status": "INVALID_INPUT",
+      "claims": [
+        "RC009"
+      ],
+      "emptyObservations": true
+    },
+    {
+      "name": "overflow-input",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "name": "c",
+            "entity": "E",
+            "param": "it",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "body": {
+              "op": "gt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "field",
+                      "param": "it",
+                      "field": "x",
+                      "loc": {
+                        "file": "read046.beh",
+                        "line": 1
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "type": {
+                        "t": "int"
+                      },
+                      "value": 1,
+                      "loc": {
+                        "file": "read046.beh",
+                        "line": 1
+                      }
+                    }
+                  ],
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                },
+                {
+                  "op": "lit",
+                  "type": {
+                    "t": "int"
+                  },
+                  "value": 0,
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                }
+              ],
+              "loc": {
+                "file": "read046.beh",
+                "line": 1
+              }
+            }
+          }
+        ],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "input",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {},
+        "input": {
+          "p": {
+            "id": "a",
+            "x": "INT_MAX"
+          }
+        },
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": []
+            }
+          ]
+        }
+      },
+      "status": "INVALID_INPUT",
+      "claims": [
+        "RC012"
+      ],
+      "emptyObservations": true
+    },
+    {
+      "name": "false-context",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "name": "c",
+            "entity": "E",
+            "param": "it",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "body": {
+              "op": "lit",
+              "type": {
+                "t": "bool"
+              },
+              "value": false,
+              "loc": {
+                "file": "read046.beh",
+                "line": 1
+              }
+            }
+          }
+        ],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "context",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {},
+        "input": {},
+        "context": {
+          "p": {
+            "id": "a",
+            "x": 1
+          }
+        },
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": []
+            }
+          ]
+        }
+      },
+      "status": "INVALID_CONTEXT",
+      "claims": [
+        "RC010"
+      ],
+      "emptyObservations": true
+    },
+    {
+      "name": "overflow-context",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "name": "c",
+            "entity": "E",
+            "param": "it",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "body": {
+              "op": "gt",
+              "args": [
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "op": "field",
+                      "param": "it",
+                      "field": "x",
+                      "loc": {
+                        "file": "read046.beh",
+                        "line": 1
+                      }
+                    },
+                    {
+                      "op": "lit",
+                      "type": {
+                        "t": "int"
+                      },
+                      "value": 1,
+                      "loc": {
+                        "file": "read046.beh",
+                        "line": 1
+                      }
+                    }
+                  ],
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                },
+                {
+                  "op": "lit",
+                  "type": {
+                    "t": "int"
+                  },
+                  "value": 0,
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                }
+              ],
+              "loc": {
+                "file": "read046.beh",
+                "line": 1
+              }
+            }
+          }
+        ],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "context",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {},
+        "input": {},
+        "context": {
+          "p": {
+            "id": "a",
+            "x": "INT_MAX"
+          }
+        },
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": []
+            }
+          ]
+        }
+      },
+      "status": "INVALID_CONTEXT",
+      "claims": [
+        "RC011"
+      ],
+      "emptyObservations": true
+    },
+    {
+      "name": "state-positive",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "name": "c",
+            "entity": "E",
+            "param": "it",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "body": {
+              "op": "gt",
+              "args": [
+                {
+                  "op": "field",
+                  "param": "it",
+                  "field": "x",
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                },
+                {
+                  "op": "lit",
+                  "type": {
+                    "t": "int"
+                  },
+                  "value": 0,
+                  "loc": {
+                    "file": "read046.beh",
+                    "line": 1
+                  }
+                }
+              ],
+              "loc": {
+                "file": "read046.beh",
+                "line": 1
+              }
+            }
+          }
+        ],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "state",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {
+          "p": {
+            "id": "a",
+            "x": 1
+          }
+        },
+        "input": {},
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": [
+                {
+                  "id": "a",
+                  "x": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "VALUE",
+      "value": 7,
+      "claims": [
+        "RC014",
+        "RC018"
+      ]
+    },
+    {
+      "name": "invalid-state-boundary",
+      "module": {
+        "ir_version": "0.8",
+        "enums": [],
+        "nominals": [],
+        "derived": [],
+        "commands": [],
+        "entities": [
+          {
+            "name": "E",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "fields": [
+              {
+                "name": "x",
+                "type": {
+                  "t": "int"
+                },
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            ]
+          }
+        ],
+        "constraints": [
+          {
+            "name": "c",
+            "entity": "E",
+            "param": "it",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "body": {
+              "op": "lit",
+              "type": {
+                "t": "bool"
+              },
+              "value": false,
+              "loc": {
+                "file": "read046.beh",
+                "line": 1
+              }
+            }
+          }
+        ],
+        "invariants": [],
+        "actions": [],
+        "reads": [
+          {
+            "name": "read",
+            "loc": {
+              "file": "read046.beh",
+              "line": 1
+            },
+            "params": [
+              {
+                "name": "p",
+                "role": "state",
+                "type": {
+                  "t": "entity",
+                  "name": "E"
+                }
+              }
+            ],
+            "body": {
+              "value": {
+                "op": "lit",
+                "type": {
+                  "t": "int"
+                },
+                "value": 7,
+                "loc": {
+                  "file": "read046.beh",
+                  "line": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "request": {
+        "read": "read",
+        "data_version": "read046:1",
+        "state": {
+          "p": {
+            "id": "a",
+            "x": 1
+          }
+        },
+        "input": {},
+        "context": {},
+        "facts": {
+          "universe": [
+            {
+              "entity": "E",
+              "members": [
+                {
+                  "id": "a",
+                  "x": 1
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "status": "INVALID_STATE",
+      "claims": [],
+      "boundaryOnly": true
+    }
+  ],
+  "symbolic_integer_rule": "Only overflow-input/context request p.x INT_MAX descriptors are materialized as exact Python integer2^63-1 before writing native requests.",
+  "comparison": "Concrete status/value assertions and full original native record replay. Boundary-only INVALID_STATE is outside post-acquisition model scope. No generic Rust/Lean, observation equality or performance claim.",
+  "resources": "Existing phase24/evidence160 and all existing limits; unchanged existing normal application, serial9 read/replay pairs;30s per subprocess."
+}

@@ -1,0 +1,395 @@
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/wrong-order/project/Core038/ReadChecks.lean:32:155: error: Tactic `decide` proved that the proposition
+  False
+is false
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/wrong-order/project/Core038/ReadChecks.lean:38:240: error: Tactic `decide` proved that the proposition
+  (match
+      (match
+          (match
+              (match
+                  match
+                    (match
+                        (match
+                            (Expressions.failure
+                                {
+                                  before :=
+                                    {
+                                      rows :=
+                                        [{ key := { entity := "E", id := "b" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "E" "b")
+                                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil) },
+                                          { key := { entity := "E", id := "a" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "E" "a")
+                                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil) }],
+                                      used := [] },
+                                  after :=
+                                    {
+                                      rows :=
+                                        [{ key := { entity := "E", id := "b" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "E" "b")
+                                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil) },
+                                          { key := { entity := "E", id := "a" },
+                                            fields :=
+                                              Fields.cons "id" (Value.identifier "E" "a")
+                                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil) }],
+                                      used := [] },
+                                  schema :=
+                                    referenceSchema
+                                      {
+                                        entities :=
+                                          [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                              references := [], constraints := [], invariants := [] }],
+                                        globals := [] },
+                                  env :=
+                                    [("$c",
+                                        RawValue.entity
+                                          (RawFields.cons "id" (RawValue.text "b")
+                                            (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                { ty := Ty.integer } (Cause.missingField "$c" "missing")).outcome with
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (Expressions.failure
+                                    {
+                                      before :=
+                                        {
+                                          rows :=
+                                            [{ key := { entity := "E", id := "b" },
+                                                fields :=
+                                                  Fields.cons "id" (Value.identifier "E" "b")
+                                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                      Fields.nil) },
+                                              { key := { entity := "E", id := "a" },
+                                                fields :=
+                                                  Fields.cons "id" (Value.identifier "E" "a")
+                                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                      Fields.nil) }],
+                                          used := [] },
+                                      after :=
+                                        {
+                                          rows :=
+                                            [{ key := { entity := "E", id := "b" },
+                                                fields :=
+                                                  Fields.cons "id" (Value.identifier "E" "b")
+                                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                      Fields.nil) },
+                                              { key := { entity := "E", id := "a" },
+                                                fields :=
+                                                  Fields.cons "id" (Value.identifier "E" "a")
+                                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                      Fields.nil) }],
+                                          used := [] },
+                                      schema :=
+                                        referenceSchema
+                                          {
+                                            entities :=
+                                              [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                  references := [], constraints := [], invariants := [] }],
+                                            globals := [] },
+                                      env :=
+                                        [("$c",
+                                            RawValue.entity
+                                              (RawFields.cons "id" (RawValue.text "b")
+                                                (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                    { ty := Ty.integer } (Cause.missingField "$c" "missing")).events }
+                          | Except.ok value =>
+                            { outcome := Except.ok value,
+                              events :=
+                                (Expressions.failure
+                                      {
+                                        before :=
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "E", id := "b" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "b")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                        Fields.nil) },
+                                                { key := { entity := "E", id := "a" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "a")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                        Fields.nil) }],
+                                            used := [] },
+                                        after :=
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "E", id := "b" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "b")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                        Fields.nil) },
+                                                { key := { entity := "E", id := "a" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "a")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                        Fields.nil) }],
+                                            used := [] },
+                                        schema :=
+                                          referenceSchema
+                                            {
+                                              entities :=
+                                                [{ name := "E",
+                                                    fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                    references := [], constraints := [], invariants := [] }],
+                                              globals := [] },
+                                        env :=
+                                          [("$c",
+                                              RawValue.entity
+                                                (RawFields.cons "id" (RawValue.text "b")
+                                                  (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                      { ty := Ty.integer } (Cause.missingField "$c" "missing")).events ++
+                                  [Event.fieldRead { ty := Ty.integer } Phase.before "$c" "missing"
+                                      value] }).outcome with
+                      | ⋯ =>
+                        { outcome := Except.ok value,
+                          events :=
+                            (match
+                                  (Expressions.failure
+                                      {
+                                        before :=
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "E", id := "b" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "b")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                        Fields.nil) },
+                                                { key := { entity := "E", id := "a" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "a")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                        Fields.nil) }],
+                                            used := [] },
+                                        after :=
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "E", id := "b" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "b")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                        Fields.nil) },
+                                                { key := { entity := "E", id := "a" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "a")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                        Fields.nil) }],
+                                            used := [] },
+                                        schema :=
+                                          referenceSchema
+                                            {
+                                              entities :=
+                                                [{ name := "E",
+                                                    fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                    references := [], constraints := [], invariants := [] }],
+                                              globals := [] },
+                                        env :=
+                                          [("$c",
+                                              RawValue.entity
+                                                (RawFields.cons "id" (RawValue.text "b")
+                                                  (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                      { ty := Ty.integer } (Cause.missingField "$c" "missing")).outcome with
+                                | Except.error error =>
+                                  { outcome := Except.error error,
+                                    events :=
+                                      (Expressions.failure
+                                          {
+                                            before :=
+                                              {
+                                                rows :=
+                                                  [{ key := { entity := "E", id := "b" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "b")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                            Fields.nil) },
+                                                    { key := { entity := "E", id := "a" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "a")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                            Fields.nil) }],
+                                                used := [] },
+                                            after :=
+                                              {
+                                                rows :=
+                                                  [{ key := { entity := "E", id := "b" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "b")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                            Fields.nil) },
+                                                    { key := { entity := "E", id := "a" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "a")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                            Fields.nil) }],
+                                                used := [] },
+                                            schema :=
+                                              referenceSchema
+                                                {
+                                                  entities :=
+                                                    [{ name := "E",
+                                                        fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                        references := [], constraints := [], invariants := [] }],
+                                                  globals := [] },
+                                            env :=
+                                              [("$c",
+                                                  RawValue.entity
+                                                    (RawFields.cons "id" (RawValue.text "b")
+                                                      (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                          { ty := Ty.integer } (Cause.missingField "$c" "missing")).events }
+                                | Except.ok value =>
+                                  { outcome := Except.ok value,
+                                    events :=
+                                      (Expressions.failure
+                                            {
+                                              before :=
+                                                {
+                                                  rows :=
+                                                    [{ key := { entity := "E", id := "b" },
+                                                        fields :=
+                                                          Fields.cons "id" (Value.identifier "E" "b")
+                                                            (Fields.cons "x"
+                                                              (Value.primitive (PrimitiveValue.integer 2))
+                                                              Fields.nil) },
+                                                      { key := { entity := "E", id := "a" },
+                                                        fields :=
+                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                            (Fields.cons "x"
+                                                              (Value.primitive (PrimitiveValue.integer 1))
+                                                              Fields.nil) }],
+                                                  used := [] },
+                                              after :=
+                                                {
+                                                  rows :=
+                                                    [{ key := { entity := "E", id := "b" },
+                                                        fields :=
+                                                          Fields.cons "id" (Value.identifier "E" "b")
+                                                            (Fields.cons "x"
+                                                              (Value.primitive (PrimitiveValue.integer 2))
+                                                              Fields.nil) },
+                                                      { key := { entity := "E", id := "a" },
+                                                        fields :=
+                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                            (Fields.cons "x"
+                                                              (Value.primitive (PrimitiveValue.integer 1))
+                                                              Fields.nil) }],
+                                                  used := [] },
+                                              schema :=
+                                                referenceSchema
+                                                  {
+                                                    entities :=
+                                                      [{ name := "E",
+                                                          fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                          references := [], constraints := [], invariants := [] }],
+                                                    globals := [] },
+                                              env :=
+                                                [("$c",
+                                                    RawValue.entity
+                                                      (RawFields.cons "id" (RawValue.text "b")
+                                                        (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                            { ty := Ty.integer } (Cause.missingField "$c" "missing")).events ++
+                                        [Event.fieldRead { ty := Ty.integer } Phase.before "$c" "missing"
+                                            value] }).events ++
+                              [Event.computed { ty := Ty.integer } Phase.before Mode.normal value] }
+                      | ⋯ =>
+                        { outcome := Except.error error,
+                          events :=
+                            (match
+                                  (Expressions.failure
+                                      {
+                                        before :=
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "E", id := "b" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "b")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                        Fields.nil) },
+                                                { key := { entity := "E", id := "a" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "a")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                        Fields.nil) }],
+                                            used := [] },
+                                        after :=
+                                          {
+                                            rows :=
+                                              [{ key := { entity := "E", id := "b" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "b")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                        Fields.nil) },
+                                                { key := { entity := "E", id := "a" },
+                                                  fields :=
+                                                    Fields.cons "id" (Value.identifier "E" "a")
+                                                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                        Fields.nil) }],
+                                            used := [] },
+                                        schema :=
+                                          referenceSchema
+                                            {
+                                              entities :=
+                                                [{ name := "E",
+                                                    fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                                    references := [], constraints := [], invariants := [] }],
+                                              globals := [] },
+                                        env :=
+                                          [("$c",
+                                              RawValue.entity
+                                                (RawFields.cons "id" (RawValue.text "b")
+                                                  (RawFields.cons "x" (RawValue.integer 2) RawFields.nil)))] }
+                                      { ty := Ty.integer } (Cause.missingField "$c" "missing")).outcome with
+                                | ⋯ =>
+                                  { outcome := Except.error error,
+                                    events :=
+                                      (Expressions.failure
+                                          {
+                                            before :=
+                                              {
+                                                rows :=
+                                                  [{ key := { entity := "E", id := "b" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "b")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                            Fields.nil) },
+                                                    { key := { entity := "E", id := "a" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "a")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1))
+                                                            Fields.nil) }],
+                                                used := [] },
+                                            after :=
+                                              {
+                                                rows :=
+                                                  [{ key := { entity := "E", id := "b" },
+                                                      fields :=
+                                                        Fields.cons "id" (Value.identifier "E" "b")
+                                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2))
+                                                            Fields.nil) },
+                                                    { key := { entity := "E", id := "a" },
+                                                      fields := Fields.cons "id" (Value.identifier "E" "a") ⋯ },
+                                                    ⋯],
+                                                used := ⋯ },
+                                            schema := ⋯, env := ⋯ }
+                                          ⋯ ⋯).events }
+                                | ⋯ => ⋯).events ++
+                              ⋯ }).outcome with
+                  | ⋯ => ⋯
+                  | ⋯ => ⋯ with
+                | ⋯ => ⋯
+                | ⋯ => ⋯).outcome with
+            | ⋯ => ⋯
+            | ⋯ => ⋯).outcome with
+        | ⋯ => ⋯
+        | ⋯ => ⋯).outcome with
+    | ⋯ => ⋯
+    | ⋯ => ⋯) =
+    ⋯
+is false
+
+

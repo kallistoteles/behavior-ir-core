@@ -117,3 +117,11 @@ Cleanup132 verifies the complete published041/042/043 archives before reclaiming
 Cleanup133 verifies the complete published019 archive before reclaiming four closed raw proof-cache paths. Restore every exact member/path/mode/owner from cleanup133-plan.json before a historical raw-path consumer. Full valid and deliberately invalid proof terms, source identities and original outcomes remain unchanged in the standard archives.
 
 Cleanup135 verifies the complete published016–018 archives before reclaiming selected closed raw proof-cache paths. Restore every exact member/path/mode/owner from cleanup135-plan.json before a historical raw-path consumer. Full valid and deliberately invalid proof terms, source identities and original outcomes remain unchanged in the standard archives.
+
+Cleanup143 verifies the original published044/043 manifests and every complete archive payload before lossless manifest gzip. Restore exact raw manifest paths from cleanup143-manifest-restoration.json before any historical raw-path consumer. The original JSON bytes, archive payloads, identities and outcomes remain unchanged and accessible in their original Git commits and standard gzip.
+
+## Read checkpoint restoration (cleanup149)
+
+`cleanup149-plan.json` records eight exact published index paths now stored as standard lossless gzip. Restore the complete original bytes, SHA, mode and current owner before any historical raw-index consumer. This includes the transition/reference/relational, constructed-history and publication-check manifests and the three historical native source inventories for quality012–014. Archive payloads, current quality015 inputs and original outcomes are unchanged.
+
+The first read retention run crossed the artifact cap after writing complete output. It remains failed. Its full archive, draft manifest and result index are preserved under the exact private paths in the ledger. Proof001 remains a failed cache-limited attempt; its complete original raw proof export has been restored from the existing lossless gzip and shares equal checked transport bytes. Future retention keeps those original raw bytes and excludes only their derived gzip wrapper, which remains private.

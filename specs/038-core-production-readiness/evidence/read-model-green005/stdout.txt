@@ -1,0 +1,523 @@
+/var/tmp/behavior-ir-core036-v2/w039/read-model-checks/baseline5/project/Core038/ReadChecks.lean:56:153: error: Tactic `decide` failed to reduce
+  @decide
+    ((match
+        (match
+            (projectRows
+                {
+                  before :=
+                    {
+                      rows :=
+                        [{ key := { entity := "E", id := "a" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "a")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                          { key := { entity := "E", id := "b" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "b")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                      used := [] },
+                  after :=
+                    {
+                      rows :=
+                        [{ key := { entity := "E", id := "a" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "a")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                          { key := { entity := "E", id := "b" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "b")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                      used := [] },
+                  schema :=
+                    referenceSchema
+                      {
+                        entities :=
+                          [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)], references := [],
+                              constraints := [], invariants := [] }],
+                        globals := [] } }
+                { entity := "E",
+                  over :=
+                    Over.query
+                      (Query.node { entity := "E" }
+                        (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                          (Expr.node { ty := Ty.boolean }
+                            (ExprKind.comparison CompareOp.gt (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                              (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                  items := [Item.field "x" { ty := Ty.integer }] }
+                ((if 1 < 2 then
+                      [{ key := { entity := "E", id := "b" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "b")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                    else []).mergeSort
+                  rowIdLe)
+                []).outcome with
+          | Except.error error =>
+            { outcome := Except.error error,
+              events :=
+                (projectRows
+                    {
+                      before :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      after :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      schema :=
+                        referenceSchema
+                          {
+                            entities :=
+                              [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                  references := [], constraints := [], invariants := [] }],
+                            globals := [] } }
+                    { entity := "E",
+                      over :=
+                        Over.query
+                          (Query.node { entity := "E" }
+                            (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                              (Expr.node { ty := Ty.boolean }
+                                (ExprKind.comparison CompareOp.gt
+                                  (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                                  (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                      items := [Item.field "x" { ty := Ty.integer }] }
+                    ((if 1 < 2 then
+                          [{ key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                        else []).mergeSort
+                      rowIdLe)
+                    []).events }
+          | Except.ok value =>
+            { outcome := Except.ok (Product.table value),
+              events :=
+                (projectRows
+                    {
+                      before :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      after :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      schema :=
+                        referenceSchema
+                          {
+                            entities :=
+                              [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                  references := [], constraints := [], invariants := [] }],
+                            globals := [] } }
+                    { entity := "E",
+                      over :=
+                        Over.query
+                          (Query.node { entity := "E" }
+                            (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                              (Expr.node { ty := Ty.boolean }
+                                (ExprKind.comparison CompareOp.gt
+                                  (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                                  (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                      items := [Item.field "x" { ty := Ty.integer }] }
+                    ((if 1 < 2 then
+                          [{ key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                        else []).mergeSort
+                      rowIdLe)
+                    []).events }).outcome with
+      | Except.ok (Product.table rows) =>
+        List.filterMap
+          (fun fields =>
+            match lookupRawField fields "id" with
+            | some (RawValue.text id) => some id
+            | x => none)
+          rows
+      | x => []) =
+      ["b"])
+    (instDecidableEqList
+      (match
+        (match
+            (projectRows
+                {
+                  before :=
+                    {
+                      rows :=
+                        [{ key := { entity := "E", id := "a" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "a")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                          { key := { entity := "E", id := "b" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "b")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                      used := [] },
+                  after :=
+                    {
+                      rows :=
+                        [{ key := { entity := "E", id := "a" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "a")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                          { key := { entity := "E", id := "b" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "b")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                      used := [] },
+                  schema :=
+                    referenceSchema
+                      {
+                        entities :=
+                          [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)], references := [],
+                              constraints := [], invariants := [] }],
+                        globals := [] } }
+                { entity := "E",
+                  over :=
+                    Over.query
+                      (Query.node { entity := "E" }
+                        (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                          (Expr.node { ty := Ty.boolean }
+                            (ExprKind.comparison CompareOp.gt (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                              (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                  items := [Item.field "x" { ty := Ty.integer }] }
+                ((if 1 < 2 then
+                      [{ key := { entity := "E", id := "b" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "b")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                    else []).mergeSort
+                  rowIdLe)
+                []).outcome with
+          | ⋯ =>
+            { outcome := Except.error error,
+              events :=
+                (projectRows
+                    {
+                      before :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      after :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      schema :=
+                        referenceSchema
+                          {
+                            entities :=
+                              [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                  references := [], constraints := [], invariants := [] }],
+                            globals := [] } }
+                    { entity := "E",
+                      over :=
+                        Over.query
+                          (Query.node { entity := "E" }
+                            (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                              (Expr.node { ty := Ty.boolean }
+                                (ExprKind.comparison CompareOp.gt
+                                  (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                                  (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                      items := [Item.field "x" { ty := Ty.integer }] }
+                    ((if 1 < 2 then
+                          [{ key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                        else []).mergeSort
+                      rowIdLe)
+                    []).events }
+          | ⋯ =>
+            { outcome := Except.ok (Product.table value),
+              events :=
+                (projectRows
+                    {
+                      before :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      after :=
+                        {
+                          rows :=
+                            [{ key := { entity := "E", id := "a" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "a")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                              { key := { entity := "E", id := "b" },
+                                fields :=
+                                  Fields.cons "id" (Value.identifier "E" "b")
+                                    (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                          used := [] },
+                      schema :=
+                        referenceSchema
+                          {
+                            entities :=
+                              [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)],
+                                  references := [], constraints := [], invariants := [] }],
+                            globals := [] } }
+                    { entity := "E",
+                      over :=
+                        Over.query
+                          (Query.node { entity := "E" }
+                            (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                              (Expr.node { ty := Ty.boolean }
+                                (ExprKind.comparison CompareOp.gt
+                                  (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                                  (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                      items := [Item.field "x" { ty := Ty.integer }] }
+                    ((if 1 < 2 then
+                          [{ key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                        else ⋯).mergeSort
+                      ⋯)
+                    ⋯).events }).outcome with
+      | ⋯ => ⋯
+      | ⋯ => ⋯)
+      ⋯)
+to `true` or `false`.
+
+After unfolding the instance `instDecidableEqList`, reduction got stuck at
+  match
+    match
+      (match
+          (projectRows
+              {
+                before :=
+                  {
+                    rows :=
+                      [{ key := { entity := "E", id := "a" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "a")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                        { key := { entity := "E", id := "b" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "b")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                    used := [] },
+                after :=
+                  {
+                    rows :=
+                      [{ key := { entity := "E", id := "a" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "a")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                        { key := { entity := "E", id := "b" },
+                          fields :=
+                            Fields.cons "id" (Value.identifier "E" "b")
+                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                    used := [] },
+                schema :=
+                  referenceSchema
+                    {
+                      entities :=
+                        [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)], references := [],
+                            constraints := [], invariants := [] }],
+                      globals := [] } }
+              { entity := "E",
+                over :=
+                  Over.query
+                    (Query.node { entity := "E" }
+                      (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                        (Expr.node { ty := Ty.boolean }
+                          (ExprKind.comparison CompareOp.gt (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                            (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                items := [Item.field "x" { ty := Ty.integer }] }
+              ((if 1 < 2 then
+                    [{ key := { entity := "E", id := "b" },
+                        fields :=
+                          Fields.cons "id" (Value.identifier "E" "b")
+                            (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                  else []).mergeSort
+                rowIdLe)
+              []).outcome with
+        | Except.error error =>
+          { outcome := Except.error error,
+            events :=
+              (projectRows
+                  {
+                    before :=
+                      {
+                        rows :=
+                          [{ key := { entity := "E", id := "a" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "a")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                            { key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                        used := [] },
+                    after :=
+                      {
+                        rows :=
+                          [{ key := { entity := "E", id := "a" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "a")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                            { key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                        used := [] },
+                    schema :=
+                      referenceSchema
+                        {
+                          entities :=
+                            [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)], references := [],
+                                constraints := [], invariants := [] }],
+                          globals := [] } }
+                  { entity := "E",
+                    over :=
+                      Over.query
+                        (Query.node { entity := "E" }
+                          (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                            (Expr.node { ty := Ty.boolean }
+                              (ExprKind.comparison CompareOp.gt
+                                (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                                (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                    items := [Item.field "x" { ty := Ty.integer }] }
+                  ((if 1 < 2 then
+                        [{ key := { entity := "E", id := "b" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "b")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                      else []).mergeSort
+                    rowIdLe)
+                  []).events }
+        | Except.ok value =>
+          { outcome := Except.ok (Product.table value),
+            events :=
+              (projectRows
+                  {
+                    before :=
+                      {
+                        rows :=
+                          [{ key := { entity := "E", id := "a" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "a")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                            { key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                        used := [] },
+                    after :=
+                      {
+                        rows :=
+                          [{ key := { entity := "E", id := "a" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "a")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil) },
+                            { key := { entity := "E", id := "b" },
+                              fields :=
+                                Fields.cons "id" (Value.identifier "E" "b")
+                                  (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }],
+                        used := [] },
+                    schema :=
+                      referenceSchema
+                        {
+                          entities :=
+                            [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer)], references := [],
+                                constraints := [], invariants := [] }],
+                          globals := [] } }
+                  { entity := "E",
+                    over :=
+                      Over.query
+                        (Query.node { entity := "E" }
+                          (QueryKind.where (Query.node { entity := "E" } QueryKind.select) "$c"
+                            (Expr.node { ty := Ty.boolean }
+                              (ExprKind.comparison CompareOp.gt
+                                (Expr.node { ty := Ty.integer } (ExprKind.field "$c" "x"))
+                                (Expr.node { ty := Ty.integer } (ExprKind.literal (RawValue.integer 1))))))),
+                    items := [Item.field "x" { ty := Ty.integer }] }
+                  ((if 1 < 2 then
+                        [{ key := { entity := "E", id := "b" },
+                            fields :=
+                              Fields.cons "id" (Value.identifier "E" "b")
+                                (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 2)) Fields.nil) }]
+                      else []).mergeSort
+                    rowIdLe)
+                  []).events }).outcome with
+    | Except.ok (Product.table rows) =>
+      List.filterMap
+        (fun fields =>
+          match lookupRawField fields "id" with
+          | some (RawValue.text id) => some id
+          | x => none)
+        rows
+    | x => [] with
+  | [] =>
+    match ["b"] with
+    | [] => isTrue ⋯
+    | head :: tail => isFalse ⋯
+  | a :: as =>
+    match ["b"] with
+    | [] => isFalse ⋯
+    | b :: bs =>
+      match decEq a b with
+      | { decide := true, reflects_decide := hab } =>
+        match as.hasDecEq bs with
+        | { decide := true, reflects_decide := habs } => isTrue ⋯
+        | { decide := false, reflects_decide := nabs } => isFalse ⋯
+      | { decide := false, reflects_decide := nab } => isFalse ⋯
+
+
