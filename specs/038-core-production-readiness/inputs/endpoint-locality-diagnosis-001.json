@@ -1,0 +1,20 @@
+{
+  "format": "core038.endpoint-locality-diagnosis.v1",
+  "declared_before_measurement": true,
+  "native_parent": "1cd11e79b2a8d6cbbd7ddbc79b6e09b775b92b95",
+  "quality": "evidence/current-native-quality-016.json",
+  "baseline_project": "endpoint050base",
+  "profile_project": "endpoint050profile",
+  "case": {"population": 256, "history": 8, "warmup": 0, "samples": 2},
+  "feedback": "Run the actual unchanged endpoint harness against a newly compiled current-source executable. Preserve both full operations and exact reference comparisons; fail the diagnostic budget check if either complete operation exceeds100ms. Two operations reproduce a symptom, not a latency quantile or complete product acceptance.",
+  "hypotheses": [
+    "Full versions_for reconstruction dominates prepare or provenance replay; inclusive timing will approach the enclosing stage and the population visit count will be256 per call.",
+    "Journal cache refresh or cloned record/head/version materialization dominates; their inclusive time will be large even when accumulator work is small.",
+    "Per-member MuHash insertion dominates versions_for; its cumulative inclusive time will account for much of versions_for.",
+    "Recovery replay and physical publication dominate independently of versions_for; their separately labeled inclusive durations will remain substantial."
+  ],
+  "method": "First measure a new current-source normal build. Then use reversible timing-only insertions into actual native source, the existing reviewed collector, identical harness and release flags. Bind full before/after source frames and compiled source manifests. Restore exact native bytes after closed build before running the instrumented cohort. Compare every non-timing original file and actual cold recovery. Nested durations overlap; never add them as disjoint costs. Instrumentation has overhead and proves no causal speedup.",
+  "resources": "Phase29, original cumulative clocks and unchanged production-evidence160 resource bounds, oneCPU, serial heavy work, no installs. Preserve every failure and restore original source only after authoritative process closure.",
+  "scope": "Diagnosis only; full eight observations, external Safety, actual-source P1-P8, full performance/lifecycle and independent release remain required.",
+  "whole_product_complete": false
+}
