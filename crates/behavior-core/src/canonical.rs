@@ -18,9 +18,45 @@ pub enum CanonicalError {
 /// Insignificant whitespace is allowed; floats (including -0), exponents and
 /// integers outside the i64/u64 JSON domains are not canonical values.
 pub fn decode_strict(text: &str) -> Result<Value, CanonicalError> {
+    #[cfg(feature = "validation-work")]
+    crate::eval::work::note(|work| work.strict_decode_calls += 1);
     serde_json::from_str::<StrictValue>(text)
         .map(|v| v.0)
         .map_err(|e| CanonicalError::Serialize(e.to_string()))
+}
+
+/// Equivalent to `decode_strict(&value.to_string())` for an existing JSON value.
+/// Shallow canonical values already have unique keys and valid strings. Other
+/// values use the text codec, preserving its numeric/depth rejection and errors.
+pub fn strict_value(value: Value) -> Result<Value, CanonicalError> {
+    if reusable_strict_value(&value, 64) {
+        Ok(value)
+    } else {
+        decode_strict(&value.to_string())
+    }
+}
+
+fn reusable_strict_value(value: &Value, remaining: usize) -> bool {
+    match value {
+        Value::Number(number) => {
+            // Equality with an integer constructor also excludes noncanonical
+            // spellings if a consumer enables serde_json arbitrary_precision.
+            number
+                .as_u64()
+                .is_some_and(|n| *number == serde_json::Number::from(n))
+                || number
+                    .as_i64()
+                    .is_some_and(|n| *number == serde_json::Number::from(n))
+        }
+        Value::Array(values) if remaining > 0 => values
+            .iter()
+            .all(|child| reusable_strict_value(child, remaining - 1)),
+        Value::Object(values) if remaining > 0 => values
+            .values()
+            .all(|child| reusable_strict_value(child, remaining - 1)),
+        Value::Array(_) | Value::Object(_) => false,
+        _ => true,
+    }
 }
 
 /// Decode a typed closed document after strict lexical/value validation.

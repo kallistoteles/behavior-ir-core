@@ -41,6 +41,21 @@ pub struct GovernanceCandidate {
 impl GovernanceCandidate {
     pub fn from_json(text: &str) -> R<Self> {
         let claim = legacy_reduction(text)?;
+        Self::from_decoded(claim)
+    }
+
+    /// Validate a materialized claim with the same results and errors as its
+    /// serialized form. Live authority and commitment remain separate checks.
+    pub fn from_value(value: Json) -> R<Self> {
+        let claim =
+            behavior_core::canonical::strict_value(value).map_err(|error| TrustedError {
+                code: "INVALID_GOVERNANCE_DOCUMENT",
+                message: error.to_string(),
+            })?;
+        Self::from_decoded(claim)
+    }
+
+    fn from_decoded(claim: Json) -> R<Self> {
         let body: CandidateBody = typed(&claim)?;
         if body.format != "behavior.governance_candidate.v2" {
             return fail("INVALID_CANDIDATE", "unsupported candidate format");
@@ -170,7 +185,7 @@ impl GovernanceCandidate {
                 Some("0.7" | "0.8") => {
                     // Version selects the closed codec, including non-command
                     // current records. A command marker is not a codec gate.
-                    behavior_core::DecisionRecord::from_json(&record.to_string()).map_err(|e| {
+                    behavior_core::DecisionRecord::from_value(record.clone()).map_err(|e| {
                         TrustedError {
                             code: "INVALID_CANDIDATE",
                             message: e.to_string(),

@@ -4,6 +4,7 @@ use std::collections::BTreeSet;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, serde::Serialize)]
 pub struct Work {
+    pub strict_decode_calls: usize,
     pub document_hash_calls: usize,
     pub document_decode_calls: usize,
     pub document_decode_json_bytes: usize,

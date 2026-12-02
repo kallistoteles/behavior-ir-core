@@ -66,10 +66,9 @@ fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
         behavior_verify::hashing::TAG_CANDIDATE_TRANSITION_V2,
         content,
     )?;
-    GovernanceCandidate::from_json(
-        &serde_json::json!({"format":"behavior.governance_candidate.v2",
-        "content":content,"transition_hash":transition})
-        .to_string(),
+    GovernanceCandidate::from_value(
+        serde_json::json!({"format":"behavior.governance_candidate.v2",
+        "content":content,"transition_hash":transition}),
     )
     .map(Arc::new)
     .map_err(|e| StoreError::BundleInvalid(e.to_string()))

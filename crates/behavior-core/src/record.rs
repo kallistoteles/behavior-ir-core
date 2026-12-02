@@ -30,6 +30,18 @@ impl DecisionRecord {
         });
         let json =
             crate::canonical::decode_strict(text).map_err(|e| record_error(e.to_string()))?;
+        Self::from_decoded(json)
+    }
+
+    /// Validate an existing value with the same result and errors as serializing
+    /// it and calling `from_json`. This establishes a claim, not live execution.
+    pub fn from_value(value: Json) -> Result<Self, RecordError> {
+        let json = crate::canonical::strict_value(value)
+            .map_err(|error| record_error(error.to_string()))?;
+        Self::from_decoded(json)
+    }
+
+    fn from_decoded(json: Json) -> Result<Self, RecordError> {
         let commands = match json.get("record_version").and_then(Json::as_str) {
             Some(RECORD_VERSION_COMMANDS) => validate_record07(&json)?,
             Some(RECORD_VERSION_CURRENT) => validate_record08(&json)?,
