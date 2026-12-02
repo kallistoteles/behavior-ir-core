@@ -1,0 +1,22 @@
+{
+  "format": "core038.closed-partial-checker-preservation.v1",
+  "controller_sha256": "746d4e235ef8a2c927806adc96d4bfb82e7cc2f959cabf03ac8a830c5c54b1bb",
+  "row": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/wrong-root/compiled/kernel-literal-replay",
+    "gzip_path": "/var/tmp/behavior-ir-core036-v2/w039/cleanup155-preserved/partial-kernel-literal-replay.gz",
+    "bytes": 82989429,
+    "sha256": "f6134e7979bb81045d6d4b2d6b314f9472600e44be3797ac283d742b18b9858e",
+    "inode": 1470266,
+    "device": 64770,
+    "mode": 420,
+    "uid": 1000,
+    "gid": 100,
+    "allocated_bytes": 75976704
+  },
+  "receipt_sha256": "e4917b034e19d0fd283a1eb1a368ae07624d4afab1457f02bf9d1a2fba50ad84",
+  "source_after_sha256": "af009a4049241cacf447e6fa7a52ed5001277a430f22a3cf1a7422f433b5a319",
+  "binary_stream_limit_bytes": 134217728,
+  "compressed_file_limit_bytes": 33554432,
+  "scope": "One exact known closed partial compiler output, using existing executable hashing/streaming rather than ordinary source reads. Source/proof I/O and all job resource caps are unchanged. Complete partial bytes remain at the recorded gzip path; original CacheGrowthLimit remains failure, and sharing rejection by cleanup154 is correct. Compiled products are not proof acceptance.",
+  "restoration": "Before a historical raw-path consumer, stream standard gzip to the original path, bounded by recorded binary bytes, preserve mode/current owner, verify complete bytes/SHA. This is a partial non-executable build product and must never be treated as a completed checker."
+}

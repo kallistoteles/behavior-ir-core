@@ -1,0 +1,9 @@
+{
+  "format": "core038.migration-audit-parser-correction.v1",
+  "before_sha256": "2715444ee41cde42eb6acfef9917b41f41beab4ba382a5e44c3af44ac5455bc3",
+  "after_sha256": "8d5c5a11ac15ade3c05902cd6b488a74cb30165ba5fa9ea41c85152bc0f68d87",
+  "replace_before": "rows=[json.loads(line)for line in child.stdout.decode().splitlines()if line.strip()]",
+  "replace_after": "rows=[json.loads(line.removeprefix('CORE036_PROOF_AUDIT '))for line in child.stdout.decode().splitlines()if line.startswith('CORE036_PROOF_AUDIT ')]",
+  "original_failed_run": "migration-model-audit-diagnose002",
+  "scope": "Diagnostic parser only. No model, root catalog, original outcome, source checker or native change."
+}

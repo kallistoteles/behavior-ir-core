@@ -1,0 +1,804 @@
+{
+  "format": "core038.migration-model-result.v1",
+  "source_git_parent": "44f6bb3a3b62c5e1774a083283ddfdf45c070e81",
+  "plan": {
+    "path": "inputs/migration-model-001.json",
+    "bytes": 2028,
+    "sha256": "e1dc58270d1fe133c995fbc313ad117b64c9620985cde6dce7854326f30e8a70"
+  },
+  "expected_roots": {
+    "path": "inputs/migration-model-roots.json",
+    "bytes": 14656,
+    "sha256": "d5fa8a3914860a456393c0a2c2d670922987f2ca4a04a1abbdff07e084c873ef"
+  },
+  "retention": {
+    "path": "evidence/migration-model-pilot-001/manifest.json",
+    "bytes": 1072240,
+    "sha256": "30491bfb65fa66b6d935f5086e66d7544eb2028b5647c47d7eaabe4272b866aa"
+  },
+  "native_quality": {
+    "path": "evidence/current-native-quality-015.json",
+    "bytes": 3085,
+    "sha256": "fd66bbc480c9f9df7a4cec864c6ddd897e79586c333fc5053a69582a87653372"
+  },
+  "checks": [
+    {
+      "run": "allocation-phase26-green001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 13396035785,
+      "leftovers_killed": false,
+      "receipt_sha256": "d1bda7f642fc7228cf10bbbc769f6e0069242c84aa7d5cd64a322a65a8d0d930",
+      "source_after_sha256": "e7eefb855cbde9c47534918d0b7666fa83f84cc635d7cadfb5e0bd63b9416303"
+    },
+    {
+      "run": "allocation-phase26-red001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 13695398934,
+      "leftovers_killed": false,
+      "receipt_sha256": "7c8dc4f651c9854eb1bfefc7641abbffdd7daa75db0dd5dc0f5d28be11ed19fd",
+      "source_after_sha256": "2421c82d10c42940cdd49599895ddb916d6cf59708e468cb64b03e6348f35ceb"
+    },
+    {
+      "run": "migration-model-audit-diagnose001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 29472739778,
+      "leftovers_killed": false,
+      "receipt_sha256": "1dd2153c1b4836a226e0ff335aced0c895f16e5025c963f5727c9f759f9f5577",
+      "source_after_sha256": "d547cf398ee8c212e70110fe2c9cee74c8042ef89e4cbdd583faf23e9ed6bcc5"
+    },
+    {
+      "run": "migration-model-audit-diagnose002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 39381715460,
+      "leftovers_killed": false,
+      "receipt_sha256": "96b85571d73f3b125cc8413e072f88084d1f712fa332b3bba1a81707366a9d59",
+      "source_after_sha256": "e5bb8631fe455f4460f52c7c43ffa63693342e1edae7a300df65a19d97678063"
+    },
+    {
+      "run": "migration-model-axiom-root001",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "wall_ns": 47535428547,
+      "leftovers_killed": true,
+      "receipt_sha256": "1fbb5bc4ecaa08ce5a2c56df874bc07684cdb4f193bc09d024057428873c005c",
+      "source_after_sha256": "899cfc0e165c2b1961e500c7c05255299b629cc84678592df7eb0db9819db0c9"
+    },
+    {
+      "run": "migration-model-axiom-root002",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "wall_ns": 48089234921,
+      "leftovers_killed": false,
+      "receipt_sha256": "b837d8d698ff5ccc6d50ca3da0372f2dde2af03e579a87e86629665d0d2ce8bf",
+      "source_after_sha256": "61528c8dec4069d37d5854f18afbac4f01298e6025b7054b321986f46c232ac9"
+    },
+    {
+      "run": "migration-model-axiom-root003",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 91844527068,
+      "leftovers_killed": false,
+      "receipt_sha256": "a81ad8b89af3f784e7e560a4323f577de293e3ebcf3ecf55e6242c72a1a88da3",
+      "source_after_sha256": "cc5e469484cfd8875d706ac8719ff6bf517147cbd2885e1e5cf2d97f39c5c51d"
+    },
+    {
+      "run": "migration-model-benign001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 119012005848,
+      "leftovers_killed": false,
+      "receipt_sha256": "f78366d931aa0ce67c7d7b5a90d8e6b0c2837a9870077fc19a0e57dca1aca8f5",
+      "source_after_sha256": "d1791ef28763244ad4a127864fd6152d1c692d606ec3a4f28b427f908dd48bf2"
+    },
+    {
+      "run": "migration-model-count-first001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 59882622319,
+      "leftovers_killed": false,
+      "receipt_sha256": "7c4a83b7c71f4674edce09ac0cd0356b0aa2dc2159f1fe0b171544d954ee5875",
+      "source_after_sha256": "fdb1c3f1ed2f53dc0bdf507dbc7d24bbe4c9d1ce2430564a973e973d1fd02e16"
+    },
+    {
+      "run": "migration-model-diagnose001",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 17147672084,
+      "leftovers_killed": false,
+      "receipt_sha256": "8b8cddce66c916fdd3447a20b43ebce858310e065a69bd8fe5b0ebba3ced4083",
+      "source_after_sha256": "3999e807feeb786feddd691f09b957938eac4068829ef1b0959f342658fa0915"
+    },
+    {
+      "run": "migration-model-drop-used001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 33309890480,
+      "leftovers_killed": false,
+      "receipt_sha256": "fa35adea3c9cefe877dd69efd34f4fbbb323813da83f8187193557412aeb584c",
+      "source_after_sha256": "501684cc413500009644509cf24be563d5b83953691765198f051970babe1dcf"
+    },
+    {
+      "run": "migration-model-green001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 32756204559,
+      "leftovers_killed": false,
+      "receipt_sha256": "abe48dc4c0bcb8aca32f0c8f3ce1027a32e542c55e60d9a4e2c41ff2751161b1",
+      "source_after_sha256": "5f98fdad31f947e0efde6f7ac332986b49163a4029fd896539476b0f57fd5f16"
+    },
+    {
+      "run": "migration-model-green002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 332208182634,
+      "leftovers_killed": false,
+      "receipt_sha256": "ffa237daa84e658afc17cfbce1c75e8641d04165b4ffcbd8932f55b1c479af4a",
+      "source_after_sha256": "a00e0bca9ea5da4fe9eaba2b4aa8ca155c846b026e6417609c7133cb838263a8"
+    },
+    {
+      "run": "migration-model-green003",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 36337162488,
+      "leftovers_killed": false,
+      "receipt_sha256": "6090c11a4533426db9f3607102258a1cb420577d1751ead75d8a2eeaca5e5c87",
+      "source_after_sha256": "5ed1dff3394d6b4cbaf47417b8ac7b970286c5941daa2fe73d2d610c7fae0441"
+    },
+    {
+      "run": "migration-model-green004",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 57475220211,
+      "leftovers_killed": false,
+      "receipt_sha256": "e6ceeb97079c5591d2beefa95fb935f6afb30e7276dc9af8c27df4b29d1b4edf",
+      "source_after_sha256": "0a9aacd9e27d1bece8c4fda0fac50d7fac32cd82d413db7d2f89ee1f78a365f8"
+    },
+    {
+      "run": "migration-model-green005",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 332355946520,
+      "leftovers_killed": false,
+      "receipt_sha256": "a566d421bae78e694a79abf1fa1426f5c9b275e5b6d3fc41051782c2f71f079e",
+      "source_after_sha256": "8fe168193253e1fe5fa39dee2d2a01241dc832aa93318b38590d0382ed52dbfd"
+    },
+    {
+      "run": "migration-model-green006",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 63893071355,
+      "leftovers_killed": false,
+      "receipt_sha256": "4a844a3b5154e1927a8e783c05d66354690e735054637b11efeab318384cfb14",
+      "source_after_sha256": "0a13485c94e61c30638c7d3581b1a976988656541be5126da6c961c1385ebb2a"
+    },
+    {
+      "run": "migration-model-green007",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 57741610889,
+      "leftovers_killed": false,
+      "receipt_sha256": "b41f90c2cb8b9d6c70852687bab5636137579f49bf1103321b3f1ce4b42987cd",
+      "source_after_sha256": "40f1052135fa24095c0976c9ba9bb0e3291ff7604d4e566e9ebc0994a39e5d9f"
+    },
+    {
+      "run": "migration-model-ignore-requirements001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 58333428734,
+      "leftovers_killed": false,
+      "receipt_sha256": "d614a4fa3839f08204618bfcf9068c5a19958d864a0687659307a1d3c854fdb0",
+      "source_after_sha256": "3f92fde67299efd6dcd564fc0f70f5b852f0f22a632ee2d3b8075e5282c5be46"
+    },
+    {
+      "run": "migration-model-omit-unchanged001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 55245358053,
+      "leftovers_killed": false,
+      "receipt_sha256": "91ebabde8cdf8e299bef723fd017bf1b0484ce905609201dfddf84cc4a6b7ba2",
+      "source_after_sha256": "81217e1259b2a6a625668918ef98349d73296d723c660e886176436ef370051b"
+    },
+    {
+      "run": "migration-model-proof001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 97333947328,
+      "leftovers_killed": false,
+      "receipt_sha256": "9304f564d41ebb338760a0f08ccd9c1f69230d44e5e5db8c1b0d04d321d27222",
+      "source_after_sha256": "600232a8e837ae90f024e2358cc04cab6ad18ac7fb4357ae947c54d93f429833"
+    },
+    {
+      "run": "migration-model-proof002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 91615339879,
+      "leftovers_killed": false,
+      "receipt_sha256": "429e2d8c10700bcdb7fe949e341f1ddd97b17c4083d4312dd5d3f6174b273346",
+      "source_after_sha256": "1dbd2ac5ccf81501acd19ad2a1fedbe7889068e3510036c8cd117219389d7bfc"
+    },
+    {
+      "run": "migration-model-proof003",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 122357096604,
+      "leftovers_killed": false,
+      "receipt_sha256": "10ef406fdfd4e502009e5d54fb38df27a8e4f8ec3bd3d98e7f097762868211a1",
+      "source_after_sha256": "0c24dd9aabf9e1588d8696be96968203365b6d3cd52c96a7a86ea115a363f23e"
+    },
+    {
+      "run": "migration-model-quantifier-red001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 58967056786,
+      "leftovers_killed": false,
+      "receipt_sha256": "8de89f37e6ba29e83ff93faf1eb42c2acc027184d9d0b1a5cc9a39c9d8f2122d",
+      "source_after_sha256": "e881fa4ad28e1f971f0ab793e18e30af37ad4378004784ca8f3c903883e6234f"
+    },
+    {
+      "run": "migration-model-quantifier-red002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 62078713802,
+      "leftovers_killed": false,
+      "receipt_sha256": "8e94f7182893ab5a657cbbbaf10630e664ff9b4a3aaa423c0b51a3db9d6b3384",
+      "source_after_sha256": "b59032c8f5a7891a9113b8e10e51255b69cd3c7cff80aa66fa4061bcb08e2b65"
+    },
+    {
+      "run": "migration-model-red001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 29919310715,
+      "leftovers_killed": false,
+      "receipt_sha256": "f69f774ed369f82e5ccb6dd08c3e4a59c80b5d14cccc4e72fa11ef936e8cc672",
+      "source_after_sha256": "1d822a749c5ca8b243bae55099035d46acac5c99ea0af4900dbf8e0d3e9b1e73"
+    },
+    {
+      "run": "migration-model-schema-order001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 34051480608,
+      "leftovers_killed": false,
+      "receipt_sha256": "b4152768e0b25c709e1c4e50e1dd834b40b9731af1bce3ec60567fa303509476",
+      "source_after_sha256": "999c0904502e7a7804a86e74e416d049d77d0032c737ff3a013f7126195e1c22"
+    },
+    {
+      "run": "migration-model-schema-order002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 33600580594,
+      "leftovers_killed": false,
+      "receipt_sha256": "bde55a48aa31d5288c7c70d2a129bfdb82c1ced9b872da4d6984bb1c35677c15",
+      "source_after_sha256": "f47c746069021405ad9a0cf691dbb749fa687858eabec5a77faa290ef6c461c2"
+    },
+    {
+      "run": "migration-model-sequential-fields001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 58680415480,
+      "leftovers_killed": false,
+      "receipt_sha256": "21aaec2611d1294971960550fd237a4bb5d6cb6d0739ff9bf47e9636c16337fd",
+      "source_after_sha256": "82e353776bc35a192744ffa703eedb25997acfbe945be433f232f660d4eb0a54"
+    },
+    {
+      "run": "migration-model-skip-globals001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 56130624638,
+      "leftovers_killed": false,
+      "receipt_sha256": "e75187467238ce2b43c83202ed730af78cdba5551a5abd761c0b061ec15f95f4",
+      "source_after_sha256": "f5f6de2b5f622967ff08f0dd72a3a879c4c60732382db955da6133e7903c95bc"
+    },
+    {
+      "run": "migration-model-skip-retire001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 56274037888,
+      "leftovers_killed": false,
+      "receipt_sha256": "a71adc855209980dacba7df541fabeb7cb5144b46b992f764d9cab53c6e6be4a",
+      "source_after_sha256": "a45c3a6bbda71847ab52ad4a45ebe355f0567a752fadebe7d822af6434541bb4"
+    },
+    {
+      "run": "migration-model-skip-source-checks001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 50731026681,
+      "leftovers_killed": false,
+      "receipt_sha256": "6112cc344564960391e774887e1362cb53af3a91b79fec9dfff13db1d43ec009",
+      "source_after_sha256": "1262b27597d645c78f43b5b0b839420f1f726ab6b0896ecd6a0b523466d0fe74"
+    },
+    {
+      "run": "migration-model-wrong-root001",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "wall_ns": 26405000990,
+      "leftovers_killed": false,
+      "receipt_sha256": "e4917b034e19d0fd283a1eb1a368ae07624d4afab1457f02bf9d1a2fba50ad84",
+      "source_after_sha256": "af009a4049241cacf447e6fa7a52ed5001277a430f22a3cf1a7422f433b5a319"
+    },
+    {
+      "run": "migration-model-wrong-root002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 92775791174,
+      "leftovers_killed": false,
+      "receipt_sha256": "db3b929b85b1750a214be31f51d2f4ce50f3853a9cadafe95990252f4074d33d",
+      "source_after_sha256": "8ad587603d4b2bcc5088dbf847ce3670f6ed217cb033b6f620b06ea865468457"
+    },
+    {
+      "run": "migration-native-compare001",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 13037554358,
+      "leftovers_killed": false,
+      "receipt_sha256": "2b75727e88099bb2589b7f349016d140dfb88769e656eb73033a650bd44376e2",
+      "source_after_sha256": "fe4fb929da9b6efbf494b70d2c493e4f4912525155b45ef2bbe2eab06b640420"
+    },
+    {
+      "run": "migration-native-compare002",
+      "exit_code": 1,
+      "stop_reason": null,
+      "wall_ns": 13001466529,
+      "leftovers_killed": false,
+      "receipt_sha256": "529ca95360fa348e93a9d100bffc4b5db51db5fd2b5ef9e2301b54761a4da811",
+      "source_after_sha256": "3fe0644e76d15281023cbc09d2605058b70294ea180489597c92559b5dce168f"
+    },
+    {
+      "run": "migration-native-compare003",
+      "exit_code": 0,
+      "stop_reason": null,
+      "wall_ns": 12975534168,
+      "leftovers_killed": false,
+      "receipt_sha256": "4b6976cc1980176595981e5bdc51191ace684e5e1b7993f1068744718de52a8b",
+      "source_after_sha256": "3f631564f9b703d3f3836015cfb65ce8e72e8b664efe77663b34a55ba737d1bd"
+    }
+  ],
+  "positive_checks": [
+    {
+      "work": "proof3",
+      "run": "migration-model-proof003",
+      "root_count": 40,
+      "transitive_declarations": 4489,
+      "result_sha256": "80bd8c9aa0fe3d70ea85ddd2d51298a0ac1faf1bd6bb39154bed59ea9418ec68",
+      "literal_invalid_proof_rejected": true
+    },
+    {
+      "work": "benign1",
+      "run": "migration-model-benign001",
+      "root_count": 40,
+      "transitive_declarations": 4489,
+      "result_sha256": "14d52c17705b60b425f1c6e24371fcf6ee02065d8e25e8e78ac6f132e6865e8a",
+      "literal_invalid_proof_rejected": true
+    }
+  ],
+  "universal_roots": 7,
+  "closed_roots": 33,
+  "native_cases": [
+    {
+      "case": "unchanged",
+      "result": "MIGRATED",
+      "claims": [
+        "MC001",
+        "MC030"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "f59269bdd98ba4b1b0c7cc7f0c2ef99507a2262a8e9ec82697a27c31e00a943d",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "swap",
+      "result": "MIGRATED",
+      "claims": [
+        "MC011",
+        "MC012",
+        "MC029"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "52d5fadfadbd897835a67734c16f6a51ed87446bff8d1843c9b2d0a1b0373fe5",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:387e73de7e238a1eb4cfe2cfa8f60a0edf4dc9262827bb4f600cc8b26e1fb451"
+    },
+    {
+      "case": "old-state-fields",
+      "result": "MIGRATED",
+      "claims": [
+        "MC013"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "b7b86c6cda0c8cb207ce57f19f0d5c9cb8157ea050d0b784819308e6aedda391",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:387e73de7e238a1eb4cfe2cfa8f60a0edf4dc9262827bb4f600cc8b26e1fb451"
+    },
+    {
+      "case": "source-invalid",
+      "result": "MIGRATION_SOURCE_INVALID",
+      "claims": [
+        "MC007"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "598a45e483c6ea315a0e0ce8c57fe4103ca7509821150a553ce097be552699b8",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "target-invalid",
+      "result": "MIGRATION_INVALID_RESULT",
+      "claims": [
+        "MC016"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "e8240d54d45af1f2db06f785dd0799c1354e56de8ddeb361d18f11a2ea99ee17",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "false-requirement",
+      "result": "MIGRATION_REQUIREMENT_FAILED",
+      "claims": [
+        "MC008"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "28f71693e4c32d7138116cdbc18bea4a7d80868a543e5190ab9ff8d22352ec34",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "target-rule-order",
+      "result": "MIGRATION_INVALID_RESULT",
+      "claims": [
+        "MC019"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "c9b1ae4d5f3d1f03c7b85f8c0739549e4b33f16b7fc2885bd43a951500c0ca2d",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "all-entity-count",
+      "result": "MIGRATION_INVALID_RESULT",
+      "claims": [
+        "MC020"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "326fda038dbffdbd69793933c98bbc833512aded97cd4908ab02a357951d2a24",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "source-global",
+      "result": "MIGRATION_SOURCE_INVALID",
+      "claims": [
+        "MC025"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "875f01c00b11e0c6e42e5145f08760c0d30f45e650674e41fbd01c58a1081757",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "target-global",
+      "result": "MIGRATION_INVALID_RESULT",
+      "claims": [
+        "MC026"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "aa4493d7877988f23f07d5abc1f5a0b8af9f3e2669b4896c612bbcae43967014",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "quantifier-count-limit",
+      "result": "MIGRATION_REQUIREMENT_FAILED",
+      "claims": [
+        "MC032",
+        "MC033"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "a8a87064c6dfdc11b20eb506fa6920f845a5cf50e87cac353e49ef85ba7e7d7b",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "duplicate-source",
+      "result": "MIGRATION_SOURCE_INVALID",
+      "claims": [
+        "MC005"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "eecd59abd597bca5cfae9395a2a415d081cd6cd6d20fe398bf05ada02f9dae49",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:5fcd597610420beeb34be599272b891e3bc4a1c99069730642e8d577933b24af"
+    },
+    {
+      "case": "transform-overflow",
+      "result": "MIGRATION_TRANSFORM_ERROR",
+      "claims": [
+        "MC024"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "1abc6195ae695b49a0ce1d858ce6c6606494b73dd3a909f05e339cf768f372fc",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:387e73de7e238a1eb4cfe2cfa8f60a0edf4dc9262827bb4f600cc8b26e1fb451"
+    },
+    {
+      "case": "retired-not-empty",
+      "result": "RETIRED_TYPE_NOT_EMPTY",
+      "claims": [
+        "MC006"
+      ],
+      "complete_native_output_permutation_equal": true,
+      "output_sha256": "c00502016b097e1d488cacdef577c12c94a92f08d43ec12a95bd705283758887",
+      "source_schema": "sha256:c1cf2fd64589a458de701ceaa6e4479b97a2f71acc3684606621cebc98ddde78",
+      "target_schema": "sha256:c0e4bc2c289aac47604a338d6ede6245f5277de8b73a3224886eaa60a8d9f764"
+    }
+  ],
+  "effective_semantic_controls": [
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "schema-order",
+      "run": "migration-model-schema-order002",
+      "work": "schema-order2",
+      "module": "Core038.Migrations",
+      "theorem": "schema_mismatch",
+      "theorem_line_interval": [
+        231,
+        234
+      ],
+      "actual_error_lines": [
+        233
+      ],
+      "source_sha256": "eef084b00c18c14ca73bb4863a7d1afb1b57a930a81a10a5d76e6c06854b68ac",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "536e385d6703120ed6488f6895b8d957003d9e52acb111a695a5cab8607f1b59",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "bde55a48aa31d5288c7c70d2a129bfdb82c1ced9b872da4d6984bb1c35677c15",
+      "source_after_sha256": "f47c746069021405ad9a0cf691dbb749fa687858eabec5a77faa290ef6c461c2",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "skip-retire",
+      "run": "migration-model-skip-retire001",
+      "work": "skip-retire",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC006",
+      "theorem_line_interval": [
+        48,
+        49
+      ],
+      "actual_error_lines": [
+        48
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "29693bb12f821e018664b68f4158131c6d351df6363ab8ca323e119d0d4bcc7b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "a71adc855209980dacba7df541fabeb7cb5144b46b992f764d9cab53c6e6be4a",
+      "source_after_sha256": "a45c3a6bbda71847ab52ad4a45ebe355f0567a752fadebe7d822af6434541bb4",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "skip-source-checks",
+      "run": "migration-model-skip-source-checks001",
+      "work": "skip-source-checks",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC007",
+      "theorem_line_interval": [
+        49,
+        50
+      ],
+      "actual_error_lines": [
+        49,
+        67
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "a5390be5ab829cfe563b245b2604cd96781b4a0b70a3accd56878b0ced33b707",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "6112cc344564960391e774887e1362cb53af3a91b79fec9dfff13db1d43ec009",
+      "source_after_sha256": "1262b27597d645c78f43b5b0b839420f1f726ab6b0896ecd6a0b523466d0fe74",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "ignore-requirements",
+      "run": "migration-model-ignore-requirements001",
+      "work": "ignore-requirements",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC008",
+      "theorem_line_interval": [
+        50,
+        51
+      ],
+      "actual_error_lines": [
+        50,
+        51,
+        52,
+        78,
+        79,
+        80
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "2df54cbead501b1859d85092e367c3389b809f1ad461e5fef4c4f44db25873e2",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "d614a4fa3839f08204618bfcf9068c5a19958d864a0687659307a1d3c854fdb0",
+      "source_after_sha256": "3f92fde67299efd6dcd564fc0f70f5b852f0f22a632ee2d3b8075e5282c5be46",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "sequential-fields",
+      "run": "migration-model-sequential-fields001",
+      "work": "sequential-fields",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC012",
+      "theorem_line_interval": [
+        54,
+        55
+      ],
+      "actual_error_lines": [
+        54,
+        55
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "66ec9ed69298e8ef2a8327ddd1acc24dc576ca4d1a93c349ad4b4aed0d192f29",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "21aaec2611d1294971960550fd237a4bb5d6cb6d0739ff9bf47e9636c16337fd",
+      "source_after_sha256": "82e353776bc35a192744ffa703eedb25997acfbe945be433f232f660d4eb0a54",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "omit-unchanged",
+      "run": "migration-model-omit-unchanged001",
+      "work": "omit-unchanged",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC016",
+      "theorem_line_interval": [
+        58,
+        59
+      ],
+      "actual_error_lines": [
+        58,
+        61,
+        62,
+        69
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "3086f16f3dfc0a1f73df501ae2ad3521bde8b0324265dbfae6d88ce9d08962f9",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "91ebabde8cdf8e299bef723fd017bf1b0484ce905609201dfddf84cc4a6b7ba2",
+      "source_after_sha256": "81217e1259b2a6a625668918ef98349d73296d723c660e886176436ef370051b",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "count-first",
+      "run": "migration-model-count-first001",
+      "work": "count-first",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC020",
+      "theorem_line_interval": [
+        62,
+        63
+      ],
+      "actual_error_lines": [
+        62,
+        78,
+        79
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "21d0124645fa0f36bfbc550c17d54e4766d01f726ae1cfe0f29f045b29be7275",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "7c4a83b7c71f4674edce09ac0cd0356b0aa2dc2159f1fe0b171544d954ee5875",
+      "source_after_sha256": "fdb1c3f1ed2f53dc0bdf507dbc7d24bbe4c9d1ce2430564a973e973d1fd02e16",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "skip-globals",
+      "run": "migration-model-skip-globals001",
+      "work": "skip-globals",
+      "module": "Core038.MigrationChecks",
+      "theorem": "MC025",
+      "theorem_line_interval": [
+        67,
+        68
+      ],
+      "actual_error_lines": [
+        67,
+        68
+      ],
+      "source_sha256": "503536951fd8414e1de56c5f3c2a1287202bf1ab9329463d65ddfc51b424c15b",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "c84bb095693e036d3ddcd52818a3293c6ae23fbf53d3d08187f1093417d4c89b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "e75187467238ce2b43c83202ed730af78cdba5551a5abd761c0b061ec15f95f4",
+      "source_after_sha256": "f5f6de2b5f622967ff08f0dd72a3a879c4c60732382db955da6133e7903c95bc",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    },
+    {
+      "format": "core038.migration-semantic-control.v1",
+      "case": "drop-used",
+      "run": "migration-model-drop-used001",
+      "work": "drop-used",
+      "module": "Core038.Migrations",
+      "theorem": "finish_used",
+      "theorem_line_interval": [
+        227,
+        229
+      ],
+      "actual_error_lines": [
+        228
+      ],
+      "source_sha256": "7e9f18a56090e6a4d1744efaac9cad060ea2e35cb806a2ab691e1ccfb1e7c5ea",
+      "verifier_sha256": "45c01eb3fa3275d37842e53bddcd8212c43d56ebb16dd00d9e19eabb368a4411",
+      "stdout_sha256": "05e75b3fa875180c66b77668efc61223f404e283a8975c0106da8cf1822679b5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "receipt_sha256": "fa35adea3c9cefe877dd69efd34f4fbbb323813da83f8187193557412aeb584c",
+      "source_after_sha256": "501684cc413500009644509cf24be563d5b83953691765198f051970babe1dcf",
+      "rejected_at_actual_selected_theorem": true,
+      "native_source_changed": false,
+      "scope": "Changed independent mathematical model, not an observed native runtime defect."
+    }
+  ],
+  "audit_controls": [
+    {
+      "case": "wrong-root",
+      "work": "wrong-root2",
+      "run": "migration-model-wrong-root002",
+      "diagnostic": "Wrong expected theorem type",
+      "stdout_sha256": "94c988675f15914d2f88ad13bd0ea27020eae9ee80c9686a586a5bdae2a77b64"
+    },
+    {
+      "case": "axiom-root",
+      "work": "axiom3",
+      "run": "migration-model-axiom-root003",
+      "diagnostic": "Unexpected transitive axiom",
+      "stdout_sha256": "060d40bf5de2cc4d6cf06dddae0e03af4b36aede8986933f5f64ca1887164f19"
+    }
+  ],
+  "allocation": {
+    "path": "inputs/allocation-phase26.json",
+    "bytes": 789,
+    "sha256": "93611bd7c6725f2e5ae1f658e4ad3a8a2fc30282ec84d7d0277aeba3f0ee045f"
+  },
+  "allocation_controls": 6,
+  "allocation_frame": {
+    "path": "evidence/allocation-phase26-source-001/frame.json",
+    "bytes": 1372,
+    "sha256": "035827ea34562de09f296334a74153ee56bbd1cae7d06726cdb53581a6a93adb"
+  },
+  "retention_run": "migration-model-retain001",
+  "native_source_changed": false,
+  "native_correspondence": "unestablished",
+  "whole_product_complete": false,
+  "completed_tasks": 15,
+  "total_tasks": 37,
+  "scope": "Independent pure applyMigration candidate over supplied normalized programs and decoded complete rows. Does not implement transform_one, native admission/normalization, exact errors/report encoding or native-source correspondence. Fourteen finite native cases do not establish whole-program/observation equivalence. Actual-source P1-P8, full language, latency/lifecycle and release remain required."
+}

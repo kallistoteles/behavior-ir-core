@@ -1,0 +1,29 @@
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/schema-order/project/Core038/Migrations.lean:231:79: error: unsolved goals
+m : Migration
+source target : Versioned
+before : References.State
+h : source.schema ≠ m.sourceSchema ∨ target.schema ≠ m.targetSchema
+⊢ ¬source.behavior = m.sourceBehavior ∨ ¬target.behavior = m.targetBehavior →
+    refuse Code.behaviorMismatch = refuse Code.schemaMismatch
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/schema-order/project/Core038/Migrations.lean:233:5: error: Variable name `hs` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hs
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/schema-order/project/Core038/Migrations.lean:235:105: error: This simp argument is unused:
+  hs.1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [applyMigration, hs.2, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/schema-order/project/Core038/Migrations.lean:235:110: error: This simp argument is unused:
+  hs.2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [applyMigration, hs.1, hb]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+

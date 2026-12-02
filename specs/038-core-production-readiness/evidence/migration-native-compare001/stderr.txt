@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/migration_native_compare.py", line 29, in <module>
+    assert out.get('result')==case['result'],(case['name'],out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('unchanged', {'errors': [{'code': 'MIGRATION_SCHEMA_MISMATCH', 'message': 'the source and target schemas are the same: there is nothing to migrate (behavior-only changes need no migration)'}], 'evaluation_order': [], 'items': {}, 'ok': False})

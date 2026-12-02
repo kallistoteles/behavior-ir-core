@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/migration_native_compare.py", line 29, in <module>
+    assert out.get('result')==case['result'],(case['name'],out)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('old-state-fields', {'errors': [{'code': 'INVALID_TRANSFORM', 'message': '`E.y` cannot be dropped: only source fields the target no longer declares are dropped'}], 'evaluation_order': [], 'items': {}, 'ok': False})

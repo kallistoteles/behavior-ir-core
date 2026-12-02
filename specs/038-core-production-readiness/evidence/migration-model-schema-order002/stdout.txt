@@ -1,0 +1,9 @@
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/schema-order2/project/Core038/Migrations.lean:233:79: error: unsolved goals
+m : Migration
+source target : Versioned
+before : References.State
+h : source.schema ≠ m.sourceSchema ∨ target.schema ≠ m.targetSchema
+⊢ ¬source.behavior = m.sourceBehavior ∨ ¬target.behavior = m.targetBehavior →
+    refuse Code.behaviorMismatch = refuse Code.schemaMismatch
+
+

@@ -1,0 +1,30 @@
+{
+  "format": "core038.migration-binding-correction.v1",
+  "path": "model/Core038/Migrations.lean",
+  "before": {
+    "bytes": 15155,
+    "sha256": "a78936d2fffb962c2ec3219394f40e641edfde9c102288bbe39fdfbfeda50c97"
+  },
+  "after": {
+    "bytes": 15089,
+    "sha256": "4cb7f8ed0c4d16d3a5c7313773d65ce008763c7e856704f9493210eaf1707bc8"
+  },
+  "replace_before": "(predicate {(candidateContext ctx row) with env := (param,.entity (eraseFields row.fields)) :: ctx.env} body)",
+  "replace_after": "(predicate (candidateContext ctx row) body)",
+  "red_run": "migration-model-quantifier-red002",
+  "red_work": "quantifier-red2",
+  "red_stdout_sha256": "c6a5df309bccd689124c1f614a6fe9d79270fdd5d46ae7fe82a4aedc522b18c5",
+  "actual_selected_error_lines": [
+    78,
+    79,
+    80
+  ],
+  "claims": [
+    "MC031",
+    "MC032",
+    "MC033"
+  ],
+  "diagnosis": "The candidate binding must equal Expressions.evaluate fold candidateContext. Parameter metadata remains retained but does not replace normalized $c. Concrete native eval/violators use the same normalized candidate convention; this correction is a model defect, not a native runtime defect.",
+  "native_source_changed": false,
+  "whole_product_complete": false
+}

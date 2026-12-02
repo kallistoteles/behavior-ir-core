@@ -1,0 +1,24 @@
+{
+  "format": "core038.allocation-phase26-source-frame.v1",
+  "before_sha256": "d75a07db3118ebf43ad6ac6f40ffc8857959726e9511aeecd0ef5215802f7019",
+  "after_sha256": "4f18ec022c1108dc47a0c3693bf4013e04375ab9d72e65990676ec738210d484",
+  "patches": [
+    {
+      "before": "'phase24','phase25'):raise ValueError('UnknownAllocationPhase')",
+      "after": "'phase24','phase25','phase26'):raise ValueError('UnknownAllocationPhase')"
+    },
+    {
+      "before": "'phase25':'phase24'}[phase]",
+      "after": "'phase25':'phase24','phase26':'phase25'}[phase]"
+    },
+    {
+      "before": "'--phase24','--phase25'):raise ValueError('UnknownAllocationPhase')",
+      "after": "'--phase24','--phase25','--phase26'):raise ValueError('UnknownAllocationPhase')"
+    }
+  ],
+  "bootstrap_sha256": "a0c97936fc9c4dd776c7afd40f94ea80299a892aa438188c6e704e6c99c1cf2e",
+  "bootstrap_path": "/var/tmp/behavior-ir-core036-v2/w039/phase26-bootstrap/run.py",
+  "bootstrap_only_changes": "Same proposed three-edit adapter, explicit repository root and input-helper search path for private location. Red child imports original F/inputs/run.py. The phase26 allocation is prospectively declared and allocation_check succeeds; phase25 is expired. Primitive supervisor, profile, clocks/boot/repair and all caps remain unchanged.",
+  "native_source_changed": false,
+  "whole_product_complete": false
+}

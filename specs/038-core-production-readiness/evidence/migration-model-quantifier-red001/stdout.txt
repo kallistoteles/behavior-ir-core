@@ -1,0 +1,2063 @@
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/quantifier-red1/project/Core038/MigrationChecks.lean:78:153: error: Tactic `decide` failed to reduce
+  @decide
+    ((match
+        match
+          match
+            (match
+                (match
+                    (Relational.members
+                        (compileQuery
+                          {
+                            before :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            after :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            schema :=
+                              referenceSchema
+                                {
+                                  entities :=
+                                    [{ name := "E",
+                                        fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                        references := [], constraints := [], invariants := [] }],
+                                  globals := [] } }
+                          (Query.node { entity := "E" } QueryKind.select))
+                        (candidates
+                          {
+                            before :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            after :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            schema :=
+                              referenceSchema
+                                {
+                                  entities :=
+                                    [{ name := "E",
+                                        fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                        references := [], constraints := [], invariants := [] }],
+                                  globals := [] } }
+                          (Query.node { entity := "E" } QueryKind.select))).outcome with
+                  | ⋯ =>
+                    { outcome := Except.error error,
+                      events :=
+                        (Relational.members
+                            (compileQuery
+                              {
+                                before :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                after :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))
+                            (candidates
+                              {
+                                before :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                after :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))).events }
+                  | ⋯ =>
+                    {
+                      outcome :=
+                        (match
+                            (Relational.anyAll false
+                                (fun row =>
+                                  match
+                                    (match
+                                        (match
+                                            (match
+                                                (match
+                                                    (match
+                                                        match
+                                                          match
+                                                            List.find? (fun pair => pair.fst == "$c")
+                                                              (candidateContext
+                                                                  {
+                                                                    before :=
+                                                                      {
+                                                                        rows :=
+                                                                          [{ key := { entity := "E", id := "a" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "a")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 1))
+                                                                                      Fields.nil)) },
+                                                                            { key := { entity := "E", id := "b" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "b")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 2))
+                                                                                      Fields.nil)) }],
+                                                                        used :=
+                                                                          [{ entity := "E", id := "a" },
+                                                                            { entity := "E", id := "b" }] },
+                                                                    after :=
+                                                                      {
+                                                                        rows :=
+                                                                          [{ key := { entity := "E", id := "a" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "a")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 1))
+                                                                                      Fields.nil)) },
+                                                                            { key := { entity := "E", id := "b" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "b")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 2))
+                                                                                      Fields.nil)) }],
+                                                                        used :=
+                                                                          [{ entity := "E", id := "a" },
+                                                                            { entity := "E", id := "b" }] },
+                                                                    schema :=
+                                                                      referenceSchema
+                                                                        {
+                                                                          entities :=
+                                                                            [{ name := "E",
+                                                                                fields :=
+                                                                                  [("id", Ty.identifier "E"),
+                                                                                    ("x", Ty.integer),
+                                                                                    ("y", Ty.integer)],
+                                                                                references := [], constraints := [],
+                                                                                invariants := [] }],
+                                                                          globals := [] } }
+                                                                  row).env with
+                                                          | some (fst, value) => Except.ok value
+                                                          | none => Except.error (Cause.missingParameter "$c") with
+                                                        | Except.error err => Except.error err
+                                                        | Except.ok v =>
+                                                          match v with
+                                                          | RawValue.entity fields =>
+                                                            match lookupRawField fields "x" with
+                                                            | some value => Except.ok value
+                                                            | none => Except.error (Cause.missingField "$c" "x")
+                                                          | x => Except.error Cause.illTyped with
+                                                      | ⋯ => { outcome := Except.ok value, events := [] }
+                                                      | ⋯ =>
+                                                        Expressions.failure
+                                                          (candidateContext
+                                                            {
+                                                              before :=
+                                                                {
+                                                                  rows :=
+                                                                    [{ key := { entity := "E", id := "a" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 1))
+                                                                                Fields.nil)) },
+                                                                      { key := { entity := "E", id := "b" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "b")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 2))
+                                                                                Fields.nil)) }],
+                                                                  used :=
+                                                                    [{ entity := "E", id := "a" },
+                                                                      { entity := "E", id := "b" }] },
+                                                              after :=
+                                                                {
+                                                                  rows :=
+                                                                    [{ key := { entity := "E", id := "a" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 1))
+                                                                                Fields.nil)) },
+                                                                      { key := { entity := "E", id := "b" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "b")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 2))
+                                                                                Fields.nil)) }],
+                                                                  used :=
+                                                                    [{ entity := "E", id := "a" },
+                                                                      { entity := "E", id := "b" }] },
+                                                              schema :=
+                                                                referenceSchema
+                                                                  {
+                                                                    entities :=
+                                                                      [{ name := "E", fields := ⋯, references := ⋯,
+                                                                          constraints := ⋯, invariants := ⋯ },
+                                                                        ⋯],
+                                                                    globals := ⋯ } }
+                                                            ⋯)
+                                                          ⋯ ⋯).outcome with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).outcome with
+                                              | ⋯ => ⋯
+                                              | ⋯ => ⋯).outcome with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯).outcome with
+                                      | ⋯ => ⋯
+                                      | ⋯ => ⋯).outcome with
+                                  | ⋯ => ⋯
+                                  | ⋯ => ⋯)
+                                ⋯).outcome with
+                          | ⋯ => ⋯
+                          | ⋯ => ⋯).outcome,
+                      events := ⋯ }).outcome with
+              | ⋯ => ⋯
+              | ⋯ => ⋯).outcome with
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯ with
+        | ⋯ => ⋯
+        | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯) =
+      ⋯)
+    ⋯
+to `true` or `false`.
+
+After unfolding the instances `decEq`, `instDecidableEqBitVec`, `instDecidableEqFin`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqString`, `instDecidableEqUInt8`, `instDecidableOr`, `BitVec.decEq`, `isTrue`, `List.hasDecEq`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `String.decEq`, and `UInt8.decEq`, reduction got stuck at
+  (match
+        match
+          match
+            (match
+                (match
+                    (Relational.members
+                        (compileQuery
+                          {
+                            before :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            after :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            schema :=
+                              referenceSchema
+                                {
+                                  entities :=
+                                    [{ name := "E",
+                                        fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                        references := [], constraints := [], invariants := [] }],
+                                  globals := [] } }
+                          (Query.node { entity := "E" } QueryKind.select))
+                        (candidates
+                          {
+                            before :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            after :=
+                              {
+                                rows :=
+                                  [{ key := { entity := "E", id := "a" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "a")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                              Fields.nil)) },
+                                    { key := { entity := "E", id := "b" },
+                                      fields :=
+                                        Fields.cons "id" (Value.identifier "E" "b")
+                                          (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                            (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                              Fields.nil)) }],
+                                used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                            schema :=
+                              referenceSchema
+                                {
+                                  entities :=
+                                    [{ name := "E",
+                                        fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                        references := [], constraints := [], invariants := [] }],
+                                  globals := [] } }
+                          (Query.node { entity := "E" } QueryKind.select))).outcome with
+                  | ⋯ =>
+                    { outcome := Except.error error,
+                      events :=
+                        (Relational.members
+                            (compileQuery
+                              {
+                                before :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                after :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))
+                            (candidates
+                              {
+                                before :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                after :=
+                                  {
+                                    rows :=
+                                      [{ key := { entity := "E", id := "a" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "a")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1))
+                                                  Fields.nil)) },
+                                        { key := { entity := "E", id := "b" },
+                                          fields :=
+                                            Fields.cons "id" (Value.identifier "E" "b")
+                                              (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                                                (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 2))
+                                                  Fields.nil)) }],
+                                    used := [{ entity := "E", id := "a" }, { entity := "E", id := "b" }] },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))).events }
+                  | ⋯ =>
+                    {
+                      outcome :=
+                        (match
+                            (Relational.anyAll false
+                                (fun row =>
+                                  match
+                                    (match
+                                        (match
+                                            (match
+                                                (match
+                                                    (match
+                                                        match
+                                                          match
+                                                            List.find? (fun pair => pair.fst == "$c")
+                                                              (candidateContext
+                                                                  {
+                                                                    before :=
+                                                                      {
+                                                                        rows :=
+                                                                          [{ key := { entity := "E", id := "a" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "a")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 1))
+                                                                                      Fields.nil)) },
+                                                                            { key := { entity := "E", id := "b" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "b")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 2))
+                                                                                      Fields.nil)) }],
+                                                                        used :=
+                                                                          [{ entity := "E", id := "a" },
+                                                                            { entity := "E", id := "b" }] },
+                                                                    after :=
+                                                                      {
+                                                                        rows :=
+                                                                          [{ key := { entity := "E", id := "a" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "a")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 1))
+                                                                                      Fields.nil)) },
+                                                                            { key := { entity := "E", id := "b" },
+                                                                              fields :=
+                                                                                Fields.cons "id"
+                                                                                  (Value.identifier "E" "b")
+                                                                                  (Fields.cons "x"
+                                                                                    (Value.primitive
+                                                                                      (PrimitiveValue.integer 0))
+                                                                                    (Fields.cons "y"
+                                                                                      (Value.primitive
+                                                                                        (PrimitiveValue.integer 2))
+                                                                                      Fields.nil)) }],
+                                                                        used :=
+                                                                          [{ entity := "E", id := "a" },
+                                                                            { entity := "E", id := "b" }] },
+                                                                    schema :=
+                                                                      referenceSchema
+                                                                        {
+                                                                          entities :=
+                                                                            [{ name := "E",
+                                                                                fields :=
+                                                                                  [("id", Ty.identifier "E"),
+                                                                                    ("x", Ty.integer),
+                                                                                    ("y", Ty.integer)],
+                                                                                references := [], constraints := [],
+                                                                                invariants := [] }],
+                                                                          globals := [] } }
+                                                                  row).env with
+                                                          | some (fst, value) => Except.ok value
+                                                          | none => Except.error (Cause.missingParameter "$c") with
+                                                        | Except.error err => Except.error err
+                                                        | Except.ok v =>
+                                                          match v with
+                                                          | RawValue.entity fields =>
+                                                            match lookupRawField fields "x" with
+                                                            | some value => Except.ok value
+                                                            | none => Except.error (Cause.missingField "$c" "x")
+                                                          | x => Except.error Cause.illTyped with
+                                                      | ⋯ => { outcome := Except.ok value, events := [] }
+                                                      | ⋯ =>
+                                                        Expressions.failure
+                                                          (candidateContext
+                                                            {
+                                                              before :=
+                                                                {
+                                                                  rows :=
+                                                                    [{ key := { entity := "E", id := "a" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 1))
+                                                                                Fields.nil)) },
+                                                                      { key := { entity := "E", id := "b" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "b")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 2))
+                                                                                Fields.nil)) }],
+                                                                  used :=
+                                                                    [{ entity := "E", id := "a" },
+                                                                      { entity := "E", id := "b" }] },
+                                                              after :=
+                                                                {
+                                                                  rows :=
+                                                                    [{ key := { entity := "E", id := "a" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "a")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 1))
+                                                                                Fields.nil)) },
+                                                                      { key := { entity := "E", id := "b" },
+                                                                        fields :=
+                                                                          Fields.cons "id" (Value.identifier "E" "b")
+                                                                            (Fields.cons "x"
+                                                                              (Value.primitive
+                                                                                (PrimitiveValue.integer 0))
+                                                                              (Fields.cons "y"
+                                                                                (Value.primitive
+                                                                                  (PrimitiveValue.integer 2))
+                                                                                Fields.nil)) }],
+                                                                  used :=
+                                                                    [{ entity := "E", id := "a" },
+                                                                      { entity := "E", id := "b" }] },
+                                                              schema :=
+                                                                referenceSchema
+                                                                  {
+                                                                    entities :=
+                                                                      [{ name := "E", fields := [(⋯, ⋯), ⋯],
+                                                                          references := ⋯, constraints := ⋯,
+                                                                          invariants := ⋯ },
+                                                                        ⋯],
+                                                                    globals := ⋯ } }
+                                                            ⋯)
+                                                          ⋯ ⋯).outcome with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).outcome with
+                                              | ⋯ => ⋯
+                                              | ⋯ => ⋯).outcome with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯).outcome with
+                                      | ⋯ => ⋯
+                                      | ⋯ => ⋯).outcome with
+                                  | ⋯ => ⋯
+                                  | ⋯ => ⋯)
+                                ⋯).outcome with
+                          | ⋯ => ⋯
+                          | ⋯ => ⋯).outcome,
+                      events := ⋯ }).outcome with
+              | ⋯ => ⋯
+              | ⋯ => ⋯).outcome with
+          | ⋯ => ⋯
+          | ⋯ => ⋯
+          | ⋯ => ⋯ with
+        | ⋯ => ⋯
+        | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯).beq
+    ⋯
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/quantifier-red1/project/Core038/MigrationChecks.lean:79:130: error: Tactic `decide` failed to reduce
+  @decide
+    ((match
+        match
+          decodeSource
+            {
+              entities :=
+                [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                    references := [], constraints := [], invariants := [] }],
+              globals := [] }
+            (List.map
+              (fun n =>
+                { key := { entity := "E", id := n.repr },
+                  fields :=
+                    Fields.cons "id" (Value.identifier "E" n.repr)
+                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) })
+              (List.range 12))
+            [] with
+        | ⋯ => Except.error err
+        | ⋯ =>
+          match
+            match
+              rowFailures
+                {
+                  entities :=
+                    [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                        references := [], constraints := [], invariants := [] }],
+                  globals := [] }
+                { rows := v, used := List.map (fun x => x.key) v } v with
+            | Except.error key => some { name := "the schema", keys := [key], cause := none, info := none }
+            | Except.ok failures =>
+              match (failures.mergeSort failureLe).head? with
+              | some first =>
+                some
+                  { name := first.name,
+                    keys := List.filterMap (fun x => x.subject) (List.filter (fun x => x.name == first.name) failures),
+                    cause := first.cause, info := some first.info }
+              | none => none with
+          | ⋯ =>
+            Except.error
+              { code := Code.sourceInvalid, rule := some bad.name, entities := List.take 10 bad.keys,
+                count := bad.keys.length, cause := bad.cause, info := bad.info }
+          | ⋯ =>
+            match
+              match
+                (match
+                    (match
+                        (Relational.members
+                            (compileQuery
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))
+                            (candidates
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))).outcome with
+                      | ⋯ =>
+                        { outcome := Except.error error,
+                          events :=
+                            (Relational.members
+                                (compileQuery
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))
+                                (candidates
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))).events }
+                      | ⋯ =>
+                        {
+                          outcome :=
+                            (match
+                                (Relational.anyAll false
+                                    (fun row =>
+                                      match
+                                        (match
+                                            (match
+                                                (match
+                                                    (match
+                                                        (match
+                                                            match
+                                                              match
+                                                                List.find? (fun pair => pair.fst == "$c")
+                                                                  (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row).env with
+                                                              | some (fst, value) => Except.ok value
+                                                              | none => Except.error (Cause.missingParameter "$c") with
+                                                            | Except.error err => Except.error err
+                                                            | Except.ok v =>
+                                                              match v with
+                                                              | RawValue.entity fields =>
+                                                                match lookupRawField fields "x" with
+                                                                | some value => Except.ok value
+                                                                | none => Except.error (Cause.missingField "$c" "x")
+                                                              | x => Except.error Cause.illTyped with
+                                                          | Except.ok value =>
+                                                            { outcome := Except.ok value, events := [] }
+                                                          | Except.error cause =>
+                                                            Expressions.failure
+                                                              (candidateContext
+                                                                {
+                                                                  before :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  after :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  schema :=
+                                                                    referenceSchema
+                                                                      {
+                                                                        entities :=
+                                                                          [{ name := "E",
+                                                                              fields :=
+                                                                                [("id", Ty.identifier "E"),
+                                                                                  ("x", Ty.integer), ("y", Ty.integer)],
+                                                                              references := [], constraints := [],
+                                                                              invariants := [] }],
+                                                                        globals := [] } }
+                                                                row)
+                                                              { ty := Ty.integer } cause).outcome with
+                                                      | ⋯ =>
+                                                        { outcome := Except.error error,
+                                                          events :=
+                                                            (match
+                                                                match
+                                                                  match
+                                                                    List.find? (fun pair => pair.fst == "$c")
+                                                                      (candidateContext
+                                                                          {
+                                                                            before :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            after :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            schema :=
+                                                                              referenceSchema
+                                                                                {
+                                                                                  entities :=
+                                                                                    [{ name := "E",
+                                                                                        fields :=
+                                                                                          [("id", Ty.identifier "E"),
+                                                                                            ("x", Ty.integer),
+                                                                                            ("y", Ty.integer)],
+                                                                                        references := [],
+                                                                                        constraints := [],
+                                                                                        invariants := [] }],
+                                                                                  globals := [] } }
+                                                                          row).env with
+                                                                  | some (fst, value) => Except.ok value
+                                                                  | none =>
+                                                                    Except.error (Cause.missingParameter "$c") with
+                                                                | Except.error err => Except.error err
+                                                                | Except.ok v =>
+                                                                  match v with
+                                                                  | RawValue.entity fields =>
+                                                                    match lookupRawField fields "x" with
+                                                                    | some value => Except.ok value
+                                                                    | none => Except.error (Cause.missingField "$c" "x")
+                                                                  | x => Except.error Cause.illTyped with
+                                                              | Except.ok value =>
+                                                                { outcome := Except.ok value, events := [] }
+                                                              | Except.error cause =>
+                                                                Expressions.failure
+                                                                  (candidateContext
+                                                                    {
+                                                                      before :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      after :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      schema :=
+                                                                        referenceSchema
+                                                                          {
+                                                                            entities :=
+                                                                              [{ name := "E",
+                                                                                  fields :=
+                                                                                    [("id", Ty.identifier "E"),
+                                                                                      ("x", Ty.integer),
+                                                                                      ("y", Ty.integer)],
+                                                                                  references := [], constraints := [],
+                                                                                  invariants := [] }],
+                                                                            globals := [] } }
+                                                                    row)
+                                                                  { ty := Ty.integer } cause).events }
+                                                      | ⋯ =>
+                                                        { outcome := Except.ok value,
+                                                          events :=
+                                                            (match
+                                                                  match
+                                                                    match
+                                                                      List.find? (fun pair => pair.fst == "$c")
+                                                                        (candidateContext
+                                                                            {
+                                                                              before :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              after :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              schema :=
+                                                                                referenceSchema
+                                                                                  {
+                                                                                    entities :=
+                                                                                      [{ name := "E",
+                                                                                          fields :=
+                                                                                            [("id", Ty.identifier "E"),
+                                                                                              ("x", Ty.integer),
+                                                                                              ("y", Ty.integer)],
+                                                                                          references := [],
+                                                                                          constraints := [],
+                                                                                          invariants := [] }],
+                                                                                    globals := [] } }
+                                                                            row).env with
+                                                                    | some (fst, value) => Except.ok value
+                                                                    | none =>
+                                                                      Except.error (Cause.missingParameter "$c") with
+                                                                  | Except.error err => Except.error err
+                                                                  | Except.ok v =>
+                                                                    match v with
+                                                                    | RawValue.entity fields =>
+                                                                      match lookupRawField fields "x" with
+                                                                      | some value => Except.ok value
+                                                                      | none =>
+                                                                        Except.error (Cause.missingField "$c" "x")
+                                                                    | x => Except.error Cause.illTyped with
+                                                                | Except.ok value =>
+                                                                  { outcome := Except.ok value, events := [] }
+                                                                | Except.error ⋯ =>
+                                                                  Expressions.failure
+                                                                    (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row)
+                                                                    { ty := Ty.integer } cause).events ++
+                                                              ⋯ }).outcome with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).outcome with
+                                              | ⋯ => ⋯
+                                              | ⋯ => ⋯).outcome with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯).outcome with
+                                      | ⋯ => ⋯
+                                      | ⋯ => ⋯)
+                                    ⋯).outcome with
+                              | ⋯ => ⋯
+                              | ⋯ => ⋯).outcome,
+                          events := ⋯ }).outcome with
+                  | ⋯ => ⋯
+                  | ⋯ => ⋯).outcome with
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯) =
+      ⋯)
+    ⋯
+to `true` or `false`.
+
+After unfolding the instances `decEq`, `instDecidableEqBitVec`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqString`, `instDecidableEqUInt8`, `instDecidableNot`, `instDecidableOr`, `BitVec.decEq`, `Bool.decEq`, `instDecidableIntValid`, `isFalse`, `isTrue`, `Int.decLe`, `Int.decNonneg`, `List.decidableBAll`, `List.hasDecEq`, `List.instDecidablePairwise`, `List.nodupDecidable`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `String.decEq`, `UInt8.decEq`, `References.instDecidableEqIdentity`, and `References.instDecidableEqIdentity.decEq`, reduction got stuck at
+  (match
+        match
+          decodeSource
+            {
+              entities :=
+                [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                    references := [], constraints := [], invariants := [] }],
+              globals := [] }
+            (List.map
+              (fun n =>
+                { key := { entity := "E", id := n.repr },
+                  fields :=
+                    Fields.cons "id" (Value.identifier "E" n.repr)
+                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) })
+              (List.range 12))
+            [] with
+        | ⋯ => Except.error err
+        | ⋯ =>
+          match
+            match
+              rowFailures
+                {
+                  entities :=
+                    [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                        references := [], constraints := [], invariants := [] }],
+                  globals := [] }
+                { rows := v, used := List.map (fun x => x.key) v } v with
+            | Except.error key => some { name := "the schema", keys := [key], cause := none, info := none }
+            | Except.ok failures =>
+              match (failures.mergeSort failureLe).head? with
+              | some first =>
+                some
+                  { name := first.name,
+                    keys := List.filterMap (fun x => x.subject) (List.filter (fun x => x.name == first.name) failures),
+                    cause := first.cause, info := some first.info }
+              | none => none with
+          | ⋯ =>
+            Except.error
+              { code := Code.sourceInvalid, rule := some bad.name, entities := List.take 10 bad.keys,
+                count := bad.keys.length, cause := bad.cause, info := bad.info }
+          | ⋯ =>
+            match
+              match
+                (match
+                    (match
+                        (Relational.members
+                            (compileQuery
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))
+                            (candidates
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))).outcome with
+                      | ⋯ =>
+                        { outcome := Except.error error,
+                          events :=
+                            (Relational.members
+                                (compileQuery
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))
+                                (candidates
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))).events }
+                      | ⋯ =>
+                        {
+                          outcome :=
+                            (match
+                                (Relational.anyAll false
+                                    (fun row =>
+                                      match
+                                        (match
+                                            (match
+                                                (match
+                                                    (match
+                                                        (match
+                                                            match
+                                                              match
+                                                                List.find? (fun pair => pair.fst == "$c")
+                                                                  (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row).env with
+                                                              | some (fst, value) => Except.ok value
+                                                              | none => Except.error (Cause.missingParameter "$c") with
+                                                            | Except.error err => Except.error err
+                                                            | Except.ok v =>
+                                                              match v with
+                                                              | RawValue.entity fields =>
+                                                                match lookupRawField fields "x" with
+                                                                | some value => Except.ok value
+                                                                | none => Except.error (Cause.missingField "$c" "x")
+                                                              | x => Except.error Cause.illTyped with
+                                                          | Except.ok value =>
+                                                            { outcome := Except.ok value, events := [] }
+                                                          | Except.error cause =>
+                                                            Expressions.failure
+                                                              (candidateContext
+                                                                {
+                                                                  before :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  after :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  schema :=
+                                                                    referenceSchema
+                                                                      {
+                                                                        entities :=
+                                                                          [{ name := "E",
+                                                                              fields :=
+                                                                                [("id", Ty.identifier "E"),
+                                                                                  ("x", Ty.integer), ("y", Ty.integer)],
+                                                                              references := [], constraints := [],
+                                                                              invariants := [] }],
+                                                                        globals := [] } }
+                                                                row)
+                                                              { ty := Ty.integer } cause).outcome with
+                                                      | ⋯ =>
+                                                        { outcome := Except.error error,
+                                                          events :=
+                                                            (match
+                                                                match
+                                                                  match
+                                                                    List.find? (fun pair => pair.fst == "$c")
+                                                                      (candidateContext
+                                                                          {
+                                                                            before :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            after :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            schema :=
+                                                                              referenceSchema
+                                                                                {
+                                                                                  entities :=
+                                                                                    [{ name := "E",
+                                                                                        fields :=
+                                                                                          [("id", Ty.identifier "E"),
+                                                                                            ("x", Ty.integer),
+                                                                                            ("y", Ty.integer)],
+                                                                                        references := [],
+                                                                                        constraints := [],
+                                                                                        invariants := [] }],
+                                                                                  globals := [] } }
+                                                                          row).env with
+                                                                  | some (fst, value) => Except.ok value
+                                                                  | none =>
+                                                                    Except.error (Cause.missingParameter "$c") with
+                                                                | Except.error err => Except.error err
+                                                                | Except.ok v =>
+                                                                  match v with
+                                                                  | RawValue.entity fields =>
+                                                                    match lookupRawField fields "x" with
+                                                                    | some value => Except.ok value
+                                                                    | none => Except.error (Cause.missingField "$c" "x")
+                                                                  | x => Except.error Cause.illTyped with
+                                                              | Except.ok value =>
+                                                                { outcome := Except.ok value, events := [] }
+                                                              | Except.error cause =>
+                                                                Expressions.failure
+                                                                  (candidateContext
+                                                                    {
+                                                                      before :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      after :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      schema :=
+                                                                        referenceSchema
+                                                                          {
+                                                                            entities :=
+                                                                              [{ name := "E",
+                                                                                  fields :=
+                                                                                    [("id", Ty.identifier "E"),
+                                                                                      ("x", Ty.integer),
+                                                                                      ("y", Ty.integer)],
+                                                                                  references := [], constraints := [],
+                                                                                  invariants := [] }],
+                                                                            globals := [] } }
+                                                                    row)
+                                                                  { ty := Ty.integer } cause).events }
+                                                      | ⋯ =>
+                                                        { outcome := Except.ok value,
+                                                          events :=
+                                                            (match
+                                                                  match
+                                                                    match
+                                                                      List.find? (fun pair => pair.fst == "$c")
+                                                                        (candidateContext
+                                                                            {
+                                                                              before :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              after :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              schema :=
+                                                                                referenceSchema
+                                                                                  {
+                                                                                    entities :=
+                                                                                      [{ name := "E",
+                                                                                          fields :=
+                                                                                            [("id", Ty.identifier "E"),
+                                                                                              ("x", Ty.integer),
+                                                                                              ("y", Ty.integer)],
+                                                                                          references := [],
+                                                                                          constraints := [],
+                                                                                          invariants := [] }],
+                                                                                    globals := [] } }
+                                                                            row).env with
+                                                                    | some (fst, value) => Except.ok value
+                                                                    | none =>
+                                                                      Except.error (Cause.missingParameter "$c") with
+                                                                  | Except.error err => Except.error err
+                                                                  | Except.ok v =>
+                                                                    match v with
+                                                                    | RawValue.entity fields =>
+                                                                      match lookupRawField fields "x" with
+                                                                      | some value => Except.ok value
+                                                                      | none =>
+                                                                        Except.error (Cause.missingField "$c" "x")
+                                                                    | x => Except.error Cause.illTyped with
+                                                                | Except.ok value =>
+                                                                  { outcome := Except.ok value, events := [] }
+                                                                | Except.error cause =>
+                                                                  Expressions.failure
+                                                                    (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row)
+                                                                    { ty := Ty.integer } cause).events ++
+                                                              [⋯, ⋯] }).outcome with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).outcome with
+                                              | ⋯ => ⋯
+                                              | ⋯ => ⋯).outcome with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯).outcome with
+                                      | ⋯ => ⋯
+                                      | ⋯ => ⋯)
+                                    ⋯).outcome with
+                              | ⋯ => ⋯
+                              | ⋯ => ⋯).outcome,
+                          events := ⋯ }).outcome with
+                  | ⋯ => ⋯
+                  | ⋯ => ⋯).outcome with
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯).beq
+    ⋯
+/var/tmp/behavior-ir-core036-v2/w039/migration-model-checks/quantifier-red1/project/Core038/MigrationChecks.lean:80:137: error: Tactic `decide` failed to reduce
+  @decide
+    ((match
+        match
+          decodeSource
+            {
+              entities :=
+                [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                    references := [], constraints := [], invariants := [] }],
+              globals := [] }
+            (List.map
+              (fun n =>
+                { key := { entity := "E", id := n.repr },
+                  fields :=
+                    Fields.cons "id" (Value.identifier "E" n.repr)
+                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) })
+              (List.range 12))
+            [] with
+        | ⋯ => Except.error err
+        | ⋯ =>
+          match
+            match
+              rowFailures
+                {
+                  entities :=
+                    [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                        references := [], constraints := [], invariants := [] }],
+                  globals := [] }
+                { rows := v, used := List.map (fun x => x.key) v } v with
+            | Except.error key => some { name := "the schema", keys := [key], cause := none, info := none }
+            | Except.ok failures =>
+              match (failures.mergeSort failureLe).head? with
+              | some first =>
+                some
+                  { name := first.name,
+                    keys := List.filterMap (fun x => x.subject) (List.filter (fun x => x.name == first.name) failures),
+                    cause := first.cause, info := some first.info }
+              | none => none with
+          | ⋯ =>
+            Except.error
+              { code := Code.sourceInvalid, rule := some bad.name, entities := List.take 10 bad.keys,
+                count := bad.keys.length, cause := bad.cause, info := bad.info }
+          | ⋯ =>
+            match
+              match
+                (match
+                    (match
+                        (Relational.members
+                            (compileQuery
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))
+                            (candidates
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))).outcome with
+                      | ⋯ =>
+                        { outcome := Except.error error,
+                          events :=
+                            (Relational.members
+                                (compileQuery
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))
+                                (candidates
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))).events }
+                      | ⋯ =>
+                        {
+                          outcome :=
+                            (match
+                                (Relational.anyAll false
+                                    (fun row =>
+                                      match
+                                        (match
+                                            (match
+                                                (match
+                                                    (match
+                                                        (match
+                                                            match
+                                                              match
+                                                                List.find? (fun pair => pair.fst == "$c")
+                                                                  (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row).env with
+                                                              | some (fst, value) => Except.ok value
+                                                              | none => Except.error (Cause.missingParameter "$c") with
+                                                            | Except.error err => Except.error err
+                                                            | Except.ok v =>
+                                                              match v with
+                                                              | RawValue.entity fields =>
+                                                                match lookupRawField fields "x" with
+                                                                | some value => Except.ok value
+                                                                | none => Except.error (Cause.missingField "$c" "x")
+                                                              | x => Except.error Cause.illTyped with
+                                                          | Except.ok value =>
+                                                            { outcome := Except.ok value, events := [] }
+                                                          | Except.error cause =>
+                                                            Expressions.failure
+                                                              (candidateContext
+                                                                {
+                                                                  before :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  after :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  schema :=
+                                                                    referenceSchema
+                                                                      {
+                                                                        entities :=
+                                                                          [{ name := "E",
+                                                                              fields :=
+                                                                                [("id", Ty.identifier "E"),
+                                                                                  ("x", Ty.integer), ("y", Ty.integer)],
+                                                                              references := [], constraints := [],
+                                                                              invariants := [] }],
+                                                                        globals := [] } }
+                                                                row)
+                                                              { ty := Ty.integer } cause).outcome with
+                                                      | ⋯ =>
+                                                        { outcome := Except.error error,
+                                                          events :=
+                                                            (match
+                                                                match
+                                                                  match
+                                                                    List.find? (fun pair => pair.fst == "$c")
+                                                                      (candidateContext
+                                                                          {
+                                                                            before :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            after :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            schema :=
+                                                                              referenceSchema
+                                                                                {
+                                                                                  entities :=
+                                                                                    [{ name := "E",
+                                                                                        fields :=
+                                                                                          [("id", Ty.identifier "E"),
+                                                                                            ("x", Ty.integer),
+                                                                                            ("y", Ty.integer)],
+                                                                                        references := [],
+                                                                                        constraints := [],
+                                                                                        invariants := [] }],
+                                                                                  globals := [] } }
+                                                                          row).env with
+                                                                  | some (fst, value) => Except.ok value
+                                                                  | none =>
+                                                                    Except.error (Cause.missingParameter "$c") with
+                                                                | Except.error err => Except.error err
+                                                                | Except.ok v =>
+                                                                  match v with
+                                                                  | RawValue.entity fields =>
+                                                                    match lookupRawField fields "x" with
+                                                                    | some value => Except.ok value
+                                                                    | none => Except.error (Cause.missingField "$c" "x")
+                                                                  | x => Except.error Cause.illTyped with
+                                                              | Except.ok value =>
+                                                                { outcome := Except.ok value, events := [] }
+                                                              | Except.error cause =>
+                                                                Expressions.failure
+                                                                  (candidateContext
+                                                                    {
+                                                                      before :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      after :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      schema :=
+                                                                        referenceSchema
+                                                                          {
+                                                                            entities :=
+                                                                              [{ name := "E",
+                                                                                  fields :=
+                                                                                    [("id", Ty.identifier "E"),
+                                                                                      ("x", Ty.integer),
+                                                                                      ("y", Ty.integer)],
+                                                                                  references := [], constraints := [],
+                                                                                  invariants := [] }],
+                                                                            globals := [] } }
+                                                                    row)
+                                                                  { ty := Ty.integer } cause).events }
+                                                      | ⋯ =>
+                                                        { outcome := Except.ok value,
+                                                          events :=
+                                                            (match
+                                                                  match
+                                                                    match
+                                                                      List.find? (fun pair => pair.fst == "$c")
+                                                                        (candidateContext
+                                                                            {
+                                                                              before :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              after :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              schema :=
+                                                                                referenceSchema
+                                                                                  {
+                                                                                    entities :=
+                                                                                      [{ name := "E",
+                                                                                          fields :=
+                                                                                            [("id", Ty.identifier "E"),
+                                                                                              ("x", Ty.integer),
+                                                                                              ("y", Ty.integer)],
+                                                                                          references := [],
+                                                                                          constraints := [],
+                                                                                          invariants := [] }],
+                                                                                    globals := [] } }
+                                                                            row).env with
+                                                                    | some (fst, value) => Except.ok value
+                                                                    | none =>
+                                                                      Except.error (Cause.missingParameter "$c") with
+                                                                  | Except.error err => Except.error err
+                                                                  | Except.ok v =>
+                                                                    match v with
+                                                                    | RawValue.entity fields =>
+                                                                      match lookupRawField fields "x" with
+                                                                      | some value => Except.ok value
+                                                                      | none =>
+                                                                        Except.error (Cause.missingField "$c" "x")
+                                                                    | x => Except.error Cause.illTyped with
+                                                                | Except.ok value =>
+                                                                  { outcome := Except.ok value, events := [] }
+                                                                | Except.error ⋯ =>
+                                                                  Expressions.failure
+                                                                    (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row)
+                                                                    { ty := Ty.integer } cause).events ++
+                                                              ⋯ }).outcome with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).outcome with
+                                              | ⋯ => ⋯
+                                              | ⋯ => ⋯).outcome with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯).outcome with
+                                      | ⋯ => ⋯
+                                      | ⋯ => ⋯)
+                                    ⋯).outcome with
+                              | ⋯ => ⋯
+                              | ⋯ => ⋯).outcome,
+                          events := ⋯ }).outcome with
+                  | ⋯ => ⋯
+                  | ⋯ => ⋯).outcome with
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯) =
+      ⋯)
+    ⋯
+to `true` or `false`.
+
+After unfolding the instances `decEq`, `instDecidableEqBitVec`, `instDecidableEqBool`, `instDecidableEqFin`, `instDecidableEqList`, `instDecidableEqNat`, `instDecidableEqString`, `instDecidableEqUInt8`, `instDecidableNot`, `instDecidableOr`, `BitVec.decEq`, `Bool.decEq`, `instDecidableIntValid`, `isFalse`, `isTrue`, `Int.decLe`, `Int.decNonneg`, `List.decidableBAll`, `List.hasDecEq`, `List.instDecidablePairwise`, `List.nodupDecidable`, `Nat.decEq`, `Nat.decLe`, `Nat.decLt`, `String.decEq`, `UInt8.decEq`, `References.instDecidableEqIdentity`, and `References.instDecidableEqIdentity.decEq`, reduction got stuck at
+  (match
+        match
+          decodeSource
+            {
+              entities :=
+                [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                    references := [], constraints := [], invariants := [] }],
+              globals := [] }
+            (List.map
+              (fun n =>
+                { key := { entity := "E", id := n.repr },
+                  fields :=
+                    Fields.cons "id" (Value.identifier "E" n.repr)
+                      (Fields.cons "x" (Value.primitive (PrimitiveValue.integer 0))
+                        (Fields.cons "y" (Value.primitive (PrimitiveValue.integer 1)) Fields.nil)) })
+              (List.range 12))
+            [] with
+        | ⋯ => Except.error err
+        | ⋯ =>
+          match
+            match
+              rowFailures
+                {
+                  entities :=
+                    [{ name := "E", fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                        references := [], constraints := [], invariants := [] }],
+                  globals := [] }
+                { rows := v, used := List.map (fun x => x.key) v } v with
+            | Except.error key => some { name := "the schema", keys := [key], cause := none, info := none }
+            | Except.ok failures =>
+              match (failures.mergeSort failureLe).head? with
+              | some first =>
+                some
+                  { name := first.name,
+                    keys := List.filterMap (fun x => x.subject) (List.filter (fun x => x.name == first.name) failures),
+                    cause := first.cause, info := some first.info }
+              | none => none with
+          | ⋯ =>
+            Except.error
+              { code := Code.sourceInvalid, rule := some bad.name, entities := List.take 10 bad.keys,
+                count := bad.keys.length, cause := bad.cause, info := bad.info }
+          | ⋯ =>
+            match
+              match
+                (match
+                    (match
+                        (Relational.members
+                            (compileQuery
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))
+                            (candidates
+                              { before := { rows := v, used := List.map (fun x => x.key) v },
+                                after := { rows := v, used := List.map (fun x => x.key) v },
+                                schema :=
+                                  referenceSchema
+                                    {
+                                      entities :=
+                                        [{ name := "E",
+                                            fields := [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                            references := [], constraints := [], invariants := [] }],
+                                      globals := [] } }
+                              (Query.node { entity := "E" } QueryKind.select))).outcome with
+                      | ⋯ =>
+                        { outcome := Except.error error,
+                          events :=
+                            (Relational.members
+                                (compileQuery
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))
+                                (candidates
+                                  { before := { rows := v, used := List.map (fun x => x.key) v },
+                                    after := { rows := v, used := List.map (fun x => x.key) v },
+                                    schema :=
+                                      referenceSchema
+                                        {
+                                          entities :=
+                                            [{ name := "E",
+                                                fields :=
+                                                  [("id", Ty.identifier "E"), ("x", Ty.integer), ("y", Ty.integer)],
+                                                references := [], constraints := [], invariants := [] }],
+                                          globals := [] } }
+                                  (Query.node { entity := "E" } QueryKind.select))).events }
+                      | ⋯ =>
+                        {
+                          outcome :=
+                            (match
+                                (Relational.anyAll false
+                                    (fun row =>
+                                      match
+                                        (match
+                                            (match
+                                                (match
+                                                    (match
+                                                        (match
+                                                            match
+                                                              match
+                                                                List.find? (fun pair => pair.fst == "$c")
+                                                                  (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row).env with
+                                                              | some (fst, value) => Except.ok value
+                                                              | none => Except.error (Cause.missingParameter "$c") with
+                                                            | Except.error err => Except.error err
+                                                            | Except.ok v =>
+                                                              match v with
+                                                              | RawValue.entity fields =>
+                                                                match lookupRawField fields "x" with
+                                                                | some value => Except.ok value
+                                                                | none => Except.error (Cause.missingField "$c" "x")
+                                                              | x => Except.error Cause.illTyped with
+                                                          | Except.ok value =>
+                                                            { outcome := Except.ok value, events := [] }
+                                                          | Except.error cause =>
+                                                            Expressions.failure
+                                                              (candidateContext
+                                                                {
+                                                                  before :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  after :=
+                                                                    { rows := v, used := List.map (fun x => x.key) v },
+                                                                  schema :=
+                                                                    referenceSchema
+                                                                      {
+                                                                        entities :=
+                                                                          [{ name := "E",
+                                                                              fields :=
+                                                                                [("id", Ty.identifier "E"),
+                                                                                  ("x", Ty.integer), ("y", Ty.integer)],
+                                                                              references := [], constraints := [],
+                                                                              invariants := [] }],
+                                                                        globals := [] } }
+                                                                row)
+                                                              { ty := Ty.integer } cause).outcome with
+                                                      | ⋯ =>
+                                                        { outcome := Except.error error,
+                                                          events :=
+                                                            (match
+                                                                match
+                                                                  match
+                                                                    List.find? (fun pair => pair.fst == "$c")
+                                                                      (candidateContext
+                                                                          {
+                                                                            before :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            after :=
+                                                                              { rows := v,
+                                                                                used := List.map (fun x => x.key) v },
+                                                                            schema :=
+                                                                              referenceSchema
+                                                                                {
+                                                                                  entities :=
+                                                                                    [{ name := "E",
+                                                                                        fields :=
+                                                                                          [("id", Ty.identifier "E"),
+                                                                                            ("x", Ty.integer),
+                                                                                            ("y", Ty.integer)],
+                                                                                        references := [],
+                                                                                        constraints := [],
+                                                                                        invariants := [] }],
+                                                                                  globals := [] } }
+                                                                          row).env with
+                                                                  | some (fst, value) => Except.ok value
+                                                                  | none =>
+                                                                    Except.error (Cause.missingParameter "$c") with
+                                                                | Except.error err => Except.error err
+                                                                | Except.ok v =>
+                                                                  match v with
+                                                                  | RawValue.entity fields =>
+                                                                    match lookupRawField fields "x" with
+                                                                    | some value => Except.ok value
+                                                                    | none => Except.error (Cause.missingField "$c" "x")
+                                                                  | x => Except.error Cause.illTyped with
+                                                              | Except.ok value =>
+                                                                { outcome := Except.ok value, events := [] }
+                                                              | Except.error cause =>
+                                                                Expressions.failure
+                                                                  (candidateContext
+                                                                    {
+                                                                      before :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      after :=
+                                                                        { rows := v,
+                                                                          used := List.map (fun x => x.key) v },
+                                                                      schema :=
+                                                                        referenceSchema
+                                                                          {
+                                                                            entities :=
+                                                                              [{ name := "E",
+                                                                                  fields :=
+                                                                                    [("id", Ty.identifier "E"),
+                                                                                      ("x", Ty.integer),
+                                                                                      ("y", Ty.integer)],
+                                                                                  references := [], constraints := [],
+                                                                                  invariants := [] }],
+                                                                            globals := [] } }
+                                                                    row)
+                                                                  { ty := Ty.integer } cause).events }
+                                                      | ⋯ =>
+                                                        { outcome := Except.ok value,
+                                                          events :=
+                                                            (match
+                                                                  match
+                                                                    match
+                                                                      List.find? (fun pair => pair.fst == "$c")
+                                                                        (candidateContext
+                                                                            {
+                                                                              before :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              after :=
+                                                                                { rows := v,
+                                                                                  used := List.map (fun x => x.key) v },
+                                                                              schema :=
+                                                                                referenceSchema
+                                                                                  {
+                                                                                    entities :=
+                                                                                      [{ name := "E",
+                                                                                          fields :=
+                                                                                            [("id", Ty.identifier "E"),
+                                                                                              ("x", Ty.integer),
+                                                                                              ("y", Ty.integer)],
+                                                                                          references := [],
+                                                                                          constraints := [],
+                                                                                          invariants := [] }],
+                                                                                    globals := [] } }
+                                                                            row).env with
+                                                                    | some (fst, value) => Except.ok value
+                                                                    | none =>
+                                                                      Except.error (Cause.missingParameter "$c") with
+                                                                  | Except.error err => Except.error err
+                                                                  | Except.ok v =>
+                                                                    match v with
+                                                                    | RawValue.entity fields =>
+                                                                      match lookupRawField fields "x" with
+                                                                      | some value => Except.ok value
+                                                                      | none =>
+                                                                        Except.error (Cause.missingField "$c" "x")
+                                                                    | x => Except.error Cause.illTyped with
+                                                                | Except.ok value =>
+                                                                  { outcome := Except.ok value, events := [] }
+                                                                | Except.error cause =>
+                                                                  Expressions.failure
+                                                                    (candidateContext
+                                                                      {
+                                                                        before :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        after :=
+                                                                          { rows := v,
+                                                                            used := List.map (fun x => x.key) v },
+                                                                        schema :=
+                                                                          referenceSchema
+                                                                            {
+                                                                              entities :=
+                                                                                [{ name := "E",
+                                                                                    fields :=
+                                                                                      [("id", Ty.identifier "E"),
+                                                                                        ("x", Ty.integer),
+                                                                                        ("y", Ty.integer)],
+                                                                                    references := [], constraints := [],
+                                                                                    invariants := [] }],
+                                                                              globals := [] } }
+                                                                      row)
+                                                                    { ty := Ty.integer } cause).events ++
+                                                              [⋯, ⋯] }).outcome with
+                                                  | ⋯ => ⋯
+                                                  | ⋯ => ⋯).outcome with
+                                              | ⋯ => ⋯
+                                              | ⋯ => ⋯).outcome with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯).outcome with
+                                      | ⋯ => ⋯
+                                      | ⋯ => ⋯)
+                                    ⋯).outcome with
+                              | ⋯ => ⋯
+                              | ⋯ => ⋯).outcome,
+                          events := ⋯ }).outcome with
+                  | ⋯ => ⋯
+                  | ⋯ => ⋯).outcome with
+              | ⋯ => ⋯
+              | ⋯ => ⋯
+              | ⋯ => ⋯ with
+            | ⋯ => ⋯
+            | ⋯ => ⋯ with
+      | ⋯ => ⋯
+      | ⋯ => ⋯).beq
+    ⋯
+
+
