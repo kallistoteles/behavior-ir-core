@@ -28,6 +28,8 @@ Qualified identical modules, checkers, recorder snapshots and proof transports s
 
 Phase25 extends cumulative admission eligibility194400→201600 seconds from the same original goal/UTC/monotonic samples, boot and repair allowance, binding the exact predecessor. Six controls check the selector/predecessor/expiry chain. All per-job compute, memory, storage, free-floor and wall limits remain unchanged; eligibility is checked before admission.
 
+The frozen read plan's resource prose still names phase24. Actual supervised receipts bind phase25 and are the admission authority. The historical plan, subject hashes and checked archive remain unchanged; this note resolves that metadata discrepancy.
+
 ## Production status
 
 Quality015 remains applicable:13 unchanged stages,1,983 Rust pass occurrences and42 Python checks. The publication fence rehashes1,627 native inputs and181 catalog references, and confirms unchanged normal applications/benchmark. No runtime API, trust, finality or identity contract changes.
