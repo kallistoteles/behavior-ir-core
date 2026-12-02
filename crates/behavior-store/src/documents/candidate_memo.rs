@@ -10,6 +10,19 @@ use std::{
     sync::{Arc, Mutex},
 };
 
+#[cfg(all(test, feature = "validation-work"))]
+thread_local! {
+    static NORMALIZATION_WORK: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+#[cfg(all(test, feature = "validation-work"))]
+pub(crate) fn reset_normalization_work() {
+    NORMALIZATION_WORK.with(|count| count.set(0));
+}
+#[cfg(all(test, feature = "validation-work"))]
+pub(crate) fn normalization_work() -> usize {
+    NORMALIZATION_WORK.with(std::cell::Cell::get)
+}
+
 const MAX_ENTRIES: usize = 2;
 const MAX_ENCODED_BYTES: usize = 1024 * 1024;
 struct Entry {
@@ -62,6 +75,8 @@ fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {
         && serde_json::to_writer(&mut budget, &candidate.as_json()).is_ok()
 }
 fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
+    #[cfg(all(test, feature = "validation-work"))]
+    NORMALIZATION_WORK.with(|count| count.set(count.get().saturating_add(1)));
     let transition = hash_of(
         behavior_verify::hashing::TAG_CANDIDATE_TRANSITION_V2,
         content,

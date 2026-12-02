@@ -1,0 +1,20 @@
+{
+  "format": "core038.value-normalization-counter-frame.v1",
+  "files": [
+    {
+      "path": "crates/behavior-store/src/documents/candidate_memo.rs",
+      "before_sha256": "b5e810549f58708d4d3a17d8ab24fb0302019b103f62eef8517a83d7322a3be9",
+      "after_sha256": "61d4056a49a2e2a58ab03b89442597e2ff6b614428fb1d8e55c2569ebe6e3d9c",
+      "before_file": "0-before.rs",
+      "after_file": "0-after.rs"
+    },
+    {
+      "path": "crates/behavior-store/src/store/incremental/workload_tests.rs",
+      "before_sha256": "f623c2ea287fe2b891a7e36505e226c8241d487d14e672d91f2ecedd7c513b73",
+      "after_sha256": "71ecb0e1a95f5b5b19e948b65d1f07c0f9d7c001542be344c138e0c18ec6a905",
+      "before_file": "1-before.rs",
+      "after_file": "1-after.rs"
+    }
+  ],
+  "scope": "New counter exists only with cfg(test,validation-work); product normalization logic is unchanged. Existing cache-isolation/invalidation/eviction and recovery work assertions retain normalization-count meaning instead of requiring a text parser."
+}

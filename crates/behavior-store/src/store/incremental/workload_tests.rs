@@ -617,6 +617,7 @@ fn actual_ld8_invocation_retains_prepared_basis_and_local_work() {
             },
         )
         .unwrap();
+        crate::documents::candidate_memo::reset_normalization_work();
         behavior_core::eval::work::reset();
         behavior_core::eval::work::allowed_rows([("Child".into(), "c0000".into())]);
         let observed = session
@@ -624,6 +625,7 @@ fn actual_ld8_invocation_retains_prepared_basis_and_local_work() {
             .unwrap();
         assert_eq!(observed.inner_record().unwrap()["result"], "ALLOW");
     }
+    let normalizations = crate::documents::candidate_memo::normalization_work();
     let work = behavior_core::eval::work::read();
     behavior_core::eval::work::reset();
     let cache = store.validation_cache().unwrap();
@@ -635,8 +637,16 @@ fn actual_ld8_invocation_retains_prepared_basis_and_local_work() {
         "actual LD8 invocation has no usable prepared basis"
     );
     assert_eq!(
-        work.record_parse_calls, 1,
-        "the fresh governance candidate may parse once; an already hashed historical decision must not be reparsed: {work:?}"
+        normalizations, 1,
+        "fresh candidate must normalize exactly once"
+    );
+    assert_eq!(
+        work.record_parse_calls, 0,
+        "existing decision was textually reparsed: {work:?}"
+    );
+    assert_eq!(
+        work.strict_decode_calls, 1,
+        "only the newly supplied host request should decode text: {work:?}"
     );
     assert_eq!(
         work.unrelated_row_checks, 0,
@@ -753,7 +763,14 @@ fn recovery_publication_reuses_exact_checked_invocation() {
                         ("Child".into(), "c0000".into()),
                         ("Parent".into(), "p0000".into()),
                     ]);
+                    crate::documents::candidate_memo::reset_normalization_work();
                     let confirmed = session.commit_with_recovery(id).unwrap();
+                    if !reference {
+                        assert!(
+                            crate::documents::candidate_memo::normalization_work() <= 2,
+                            "resident commit repeatedly normalizes the same candidate"
+                        );
+                    }
                     works.push(behavior_core::eval::work::read());
                     behavior_core::eval::work::reset();
                     let mut delivered = Vec::new();
@@ -831,25 +848,29 @@ fn candidate_normalization_scopes_preserve_validation_and_isolate_stores() {
     {
         let _a = candidate_memo::scope(Some(&a));
         behavior_core::eval::work::reset();
+        candidate_memo::reset_normalization_work();
         assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
-        assert_eq!(behavior_core::eval::work::read().record_parse_calls, 1);
+        assert_eq!(candidate_memo::normalization_work(), 1);
         behavior_core::eval::work::reset();
+        candidate_memo::reset_normalization_work();
         assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
-        assert_eq!(behavior_core::eval::work::read().record_parse_calls, 0);
+        assert_eq!(candidate_memo::normalization_work(), 0);
         {
             let _b = candidate_memo::scope(Some(&b));
             behavior_core::eval::work::reset();
+            candidate_memo::reset_normalization_work();
             assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
             assert_eq!(
-                behavior_core::eval::work::read().record_parse_calls,
+                candidate_memo::normalization_work(),
                 1,
                 "another Store warmed this Store's memo"
             );
         }
         behavior_core::eval::work::reset();
+        candidate_memo::reset_normalization_work();
         assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
         assert_eq!(
-            behavior_core::eval::work::read().record_parse_calls,
+            candidate_memo::normalization_work(),
             0,
             "nested scope did not restore its predecessor"
         );
@@ -884,9 +905,10 @@ fn candidate_normalization_scopes_preserve_validation_and_isolate_stores() {
             changed.evaluated_history.as_mut().unwrap().record =
                 format!("sha256:{}", byte.repeat(64));
             behavior_core::eval::work::reset();
+            candidate_memo::reset_normalization_work();
             let actual = changed.governance_candidate().unwrap().as_json();
             assert_eq!(
-                behavior_core::eval::work::read().record_parse_calls,
+                candidate_memo::normalization_work(),
                 1,
                 "changed complete content used a cached claim"
             );
@@ -894,19 +916,22 @@ fn candidate_normalization_scopes_preserve_validation_and_isolate_stores() {
             assert_eq!(actual, changed.governance_candidate().unwrap().as_json());
         }
         behavior_core::eval::work::reset();
+        candidate_memo::reset_normalization_work();
         assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
         assert_eq!(
-            behavior_core::eval::work::read().record_parse_calls,
+            candidate_memo::normalization_work(),
             1,
             "entry budget did not evict old content"
         );
     }
     behavior_core::eval::work::reset();
+    candidate_memo::reset_normalization_work();
     assert_eq!(bundle.governance_candidate().unwrap().as_json(), expected);
     assert_eq!(
-        behavior_core::eval::work::read().record_parse_calls,
+        candidate_memo::normalization_work(),
         1,
         "standalone validation inherited a Store scope"
     );
     behavior_core::eval::work::reset();
+    candidate_memo::reset_normalization_work();
 }

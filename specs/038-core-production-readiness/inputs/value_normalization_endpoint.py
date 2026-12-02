@@ -39,7 +39,7 @@ mode = sys.argv[1]
 if mode in ['run', 'restart']:
     label = sys.argv[2]
     assert label in ['baseline', 'candidate']
-    closed('canonical-038')
+    closed('canonical-040')
     project, subject = checked(plan[label + '_project'])
     build = load(project / 'build-result.json')
     binary = guarded(project / 'endpoint.exe')
