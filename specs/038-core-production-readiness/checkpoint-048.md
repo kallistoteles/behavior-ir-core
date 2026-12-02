@@ -37,3 +37,5 @@ The existing closed-cache qualifiers are extended to the named single-migration 
 Current quality015 remains applicable:13 unchanged stages,1,983 Rust pass occurrences and42 Python checks. The publication fence rechecks1,627 native source inputs/HEAD blobs,181 catalog references and unchanged normal applications/benchmark. No product API, identity, trust, finality or durability contract changes.
 
 T007 and whole-native P1–P8/Safety remain open. Complete independent admission/errors, general actual-source correspondence, full language/observations/compatibility, latency/locality/lifecycle and independent release still require completion. The ledger remains15/37 complete; the full production goal stays active.
+
+[Independent review](evidence/single-migration-review-001.md): Standards0 hard findings/0 actionable smells; Spec0 actionable findings. Reviewed source, proof archive and executed controls remain unchanged.
