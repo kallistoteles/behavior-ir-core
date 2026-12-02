@@ -1,0 +1,30 @@
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/normalized-baseline3/project/Core038/NormalizedTypingChecks.lean:24:142: error: Tactic `decide` failed to reduce
+  @decide
+    (footprint
+        (Expr.node { ty := Ty.boolean }
+          (ExprKind.existsValue (Expr.node { ty := Ty.identifier "E" } (ExprKind.parameter "x")))) =
+      (false, true))
+    (instDecidableEqProd
+      (footprint
+        (Expr.node { ty := Ty.boolean }
+          (ExprKind.existsValue (Expr.node { ty := Ty.identifier "E" } (ExprKind.parameter "x")))))
+      (false, true))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool`, `instDecidableEqProd`, and `Bool.decEq`, reduction got stuck at
+  (footprint
+      (Expr.node { ty := Ty.boolean }
+        (ExprKind.existsValue (Expr.node { ty := Ty.identifier "E" } (ExprKind.parameter "x"))))).1
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/normalized-baseline3/project/Core038/NormalizedTypingChecks.lean:25:112: error: Tactic `decide` failed to reduce
+  @decide
+    (footprint (Expr.node { ty := Ty.integer } (ExprKind.count (Query.node { entity := "E" } QueryKind.select))) =
+      (true, false))
+    (instDecidableEqProd
+      (footprint (Expr.node { ty := Ty.integer } (ExprKind.count (Query.node { entity := "E" } QueryKind.select))))
+      (true, false))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool`, `instDecidableEqProd`, and `Bool.decEq`, reduction got stuck at
+  (footprint (Expr.node { ty := Ty.integer } (ExprKind.count (Query.node { entity := "E" } QueryKind.select)))).1
+
+

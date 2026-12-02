@@ -19,7 +19,7 @@ for path,name,codes in [(canonical,'reference-model-proof002',{0}),(candidate,ru
  if path==candidate:
   assert case in receipt['argv']
   assert json.loads(read(guarded(P/'operation-typing-checks'/case/'subject.json')))['mode']=='proof'
- st=path.lstat();assert stat.S_ISREG(st.st_mode)
+ st=path.lstat();assert stat.S_ISREG(st.st_mode) and st.st_uid==os.getuid()
  assert st.st_size==119778536 and executable_digest(path)=='67cc9935885df98a1da699db3fa39f6a136c3e50289560e5f37d40b4e0bff733'
  rows.append({'path':str(path),'inode':st.st_ino,'device':st.st_dev,'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid,'nlink':st.st_nlink,'bytes':st.st_size,'allocated_bytes':st.st_blocks*512,'receipt_sha256':sha(rr),'source_after_sha256':sha(aa),'native_source_manifest':after['manifest']})
 base,copy=rows;assert base['nlink']>=3 and copy['nlink']==1

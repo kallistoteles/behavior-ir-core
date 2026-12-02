@@ -1,0 +1,20 @@
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/ignore-permission-corrected/project/Core038/OperationTypingChecks.lean:26:164: error: Tactic `decide` proved that the proposition
+  infer (Op.arithmetic Arithmetic.add)
+      [Ty.nominal
+          (let __src := money;
+          { name := __src.name, underlying := __src.underlying,
+            operations :=
+              let __src := __src.operations;
+              { order := __src.order, add := false, scale := __src.scale, ratio := __src.ratio },
+            scale := __src.scale, digest := __src.digest }),
+        Ty.nominal
+          (let __src := money;
+          { name := __src.name, underlying := __src.underlying,
+            operations :=
+              let __src := __src.operations;
+              { order := __src.order, add := false, scale := __src.scale, ratio := __src.ratio },
+            scale := __src.scale, digest := __src.digest })] =
+    Except.error Code.opNotAllowed
+is false
+
+

@@ -1,0 +1,24 @@
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/untyped-members/project/Core038/NormalizedTyping.lean:337:20: error: unsolved goals
+case node.operation
+program : Program
+scope : Scope
+flags : Flags
+info : Info
+arg : Expr
+values : List RawValue
+formed✝ : wellFormed info.ty = true
+op✝ : OperationTyping.Op
+args✝ : List Expr
+children✝ : ∀ (child : Expr), child ∈ args✝ → Typed program scope flags child
+operation✝ : NormalizedOperation op✝ (List.map (fun child => child.info.ty) args✝) info.ty
+shaped✝ : OperationTyping.Op.memberOf values.length = op✝ ∧ [arg] = args✝
+⊢ ∀ (raw : RawValue), raw ∈ values → (∃ x, Represents program.entities arg.info.ty raw x) ∧ gridValid arg.info.ty raw
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/untyped-members/project/Core038/NormalizedTyping.lean:337:55: error: This simp argument is unused:
+  MemberValues
+
+Hint: Omit it from the simp argument list.
+  [apply] simp_all [shape]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+

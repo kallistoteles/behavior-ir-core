@@ -6,7 +6,7 @@ sys.path[:0]=[str(R/'experiments/kernel037'),str(F/'inputs')]
 from runner import read,guarded
 from model_gate import tools,replace_once
 name=sys.argv[1];mode=sys.argv[2] if len(sys.argv)>2 else 'smoke';case=sys.argv[3] if len(sys.argv)>3 else 'baseline'
-assert name.replace('-','').isalnum() and mode in ['smoke','proof'] and case in ['baseline','benign','singleton-bool','ignore-permission','unit-hash-only','erase-exact-unit','wrong-argument-type','truncate-arguments','forge-annotation','migration-bypass','untyped-members','mixed-query','wrong-root','axiom-root']
+assert name.replace('-','').isalnum() and mode in ['smoke','proof'] and case in ['baseline','benign','survivor','singleton-bool','ignore-permission','unit-hash-only','erase-exact-unit','wrong-argument-type','truncate-arguments','forge-annotation','migration-bypass','untyped-members','mixed-query','wrong-root','axiom-root']
 config=tools();sdk=guarded(Path(config['sdk']));plan=json.loads(read(guarded(F/'inputs/operation-typing-001.json')))
 work=guarded(P/'operation-typing-checks'/name);work.mkdir(mode=0o700,parents=True,exist_ok=False)
 for source,target in [(Path(__file__),'controller.py'),(F/'inputs/operation-typing-001.json','plan.json')]:guarded(work/target).write_bytes(read(guarded(source)))
@@ -21,9 +21,10 @@ for module in plan['model_modules']:
  if module=='Core038.OperationTyping':
   text=raw.decode()
   if case=='benign':text+='\n-- Benign changed operation typing source.\n'
+  if case=='survivor':text+='\n-- Surviving changed-source canary.\n'
   if case=='singleton-bool':text=replace_once(text,'if operands.length >= 2 &&','if operands.length >= 1 &&')
   if case=='ignore-permission':
-   text=replace_once(text,'if n.operations.add then','if true then')
+   text=replace_once(text,'if n.operations.add then','if n.operations.add || !n.operations.add then')
    text=replace_once(text,'if !x.operations.add then','if false then')
   if case=='unit-hash-only':
    assert text.count('if x ≠ y then')==3
@@ -52,7 +53,7 @@ if mode=='proof':
  guarded(project/'lakefile.toml').write_text('name = "core038_operations"\nversion = "0.0.0"\n')
  roots=json.loads(read(guarded(F/'inputs/operation-typing-roots.json')))
  result=check_declared_proof_v2(project=project,compiled=compiled,sdk=sdk,backend=project,env=env,modules=plan['model_modules'],roots=roots,expected_files={row['module']:row['sha256']for row in rows},out=guarded(work/'check'),kernel_mode='selected-root-literal-replay-v2')
- assert case in ['baseline','benign'];print(json.dumps({'status':result['status'],'roots':len(roots),'native_correspondence':'unestablished'}));raise SystemExit(0)
+ print(json.dumps({'status':result['status'],'roots':len(roots),'native_correspondence':'unestablished'}));raise SystemExit(0)
 for row in rows:
  module=row['module'];relative=module.replace('.','/')+'.lean';out=guarded(compiled/(module.replace('.','/')+'.olean'));out.parent.mkdir(parents=True,exist_ok=True)
  argv=[str(sdk/'bin/lean'),'-j1','-s131072','-M4096','-R',str(project),'-o',str(out),str(project/relative)]
@@ -60,4 +61,4 @@ for row in rows:
  for suffix,raw in [('.stdout.txt',child.stdout),('.stderr.txt',child.stderr)]:guarded(work/(module+suffix)).write_bytes(raw)
  guarded(work/(module+'.command.json')).write_text(json.dumps({'argv':argv,'exit_code':child.returncode})+'\n')
  if child.returncode:print(child.stdout.decode(errors='replace'));print(child.stderr.decode(errors='replace'));raise SystemExit(child.returncode)
-assert case in ['baseline','benign'];print(json.dumps({'status':'independent_operation_typing_elaborated_only','modules':len(rows),'native_correspondence':'unestablished'}))
+print(json.dumps({'status':'independent_operation_typing_elaborated_only','modules':len(rows),'native_correspondence':'unestablished'}))

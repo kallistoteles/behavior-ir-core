@@ -1,0 +1,50 @@
+{
+  "format": "core038.closed-current-proof-export-sharing.v1",
+  "controller_sha256": "2dc2e03ce724e17e94728ad1ab8cd34fd4fedab9d71c018d9554bc38d7c64660",
+  "rows": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/proof5/check/export-roots/stdout.txt",
+      "canonical": "/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/proof6/check/export-roots/stdout.txt",
+      "inode_before": 1464714,
+      "canonical_inode": 1464804,
+      "device": 64770,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 100,
+      "bytes": 13995336,
+      "sha256": "8614bd06ed21eaea9fe0e0b62c852af79ec07b204fac9218f756ea308d4713e9",
+      "allocated_bytes": 13996032
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/proof5/check/wrong-root-proof.jsonl",
+      "canonical": "/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/proof6/check/wrong-root-proof.jsonl",
+      "inode_before": 1464721,
+      "canonical_inode": 1464812,
+      "device": 64770,
+      "mode": 420,
+      "uid": 1000,
+      "gid": 100,
+      "bytes": 13995336,
+      "sha256": "5e92b092cebcff3a4cd683e9648825d45cfff99a318972a0651e20c53ed40403",
+      "allocated_bytes": 13996032
+    }
+  ],
+  "closures": [
+    {
+      "run": "operation-typing-proof005",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "receipt_sha256": "8f4bc792b68c263d5d1612d913213bfe1e01b409ac416507baac1d96aa27bf06",
+      "source_after_sha256": "8426652f7c18c4a787689e082fccfde97ccd4dd96bf45a65c448ab16f70a5273"
+    },
+    {
+      "run": "operation-typing-proof006",
+      "exit_code": 0,
+      "stop_reason": null,
+      "receipt_sha256": "470d30249e41237a16c1e938b05b60a2d4311024665294e98a67dd96faa2e967",
+      "source_after_sha256": "fc21d639dabdb698e7ac100fe0b6242080737490875da3a47a22fa39884bfdf2"
+    }
+  ],
+  "canonical_result_sha256": "43b586cec55b95e7a9adf4279b5c416e185ecfd18e82185d3d336b9c7c88343b",
+  "scope": "Complete exact duplicate exports from explicitly named closed owned subjects, matched to a successful fresh kernel/invalid-proof check with identical roots. Preserve every path, byte and mode/owner. The first quota failure remains a quota failure; nonidentical or partial files are untouched."
+}

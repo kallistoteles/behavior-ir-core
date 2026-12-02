@@ -1,0 +1,43 @@
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/truncate-arguments/project/Core038/NormalizedTyping.lean:257:8: error: unsolved goals
+case nil.cons
+scope : Scope
+head✝ : String
+tail✝ : List String
+⊢ False
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/truncate-arguments/project/Core038/NormalizedTyping.lean:261:12: error: unsolved goals
+case cons.mk.nil
+scope : Scope
+rest : List (String × Ty)
+ih : ∀ (actuals : List String), argumentsMatch scope rest actuals = true → rest.length = actuals.length
+name : String
+ty : Ty
+matched : True
+⊢ ((name, ty) :: rest).length = [].length
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/truncate-arguments/project/Core038/NormalizedTyping.lean:317:11: error: unsolved goals
+case nil.cons
+schema : Values.Context
+scope : Scope
+env : Env
+models : EnvironmentModels schema scope env
+head✝ : String
+tail✝ : List String
+matched : True
+⊢ ∃ inner, argumentEnv env [] (head✝ :: tail✝) = Except.ok inner ∧ BoundValues schema [] inner
+/var/tmp/behavior-ir-core036-v2/w039/operation-typing-checks/truncate-arguments/project/Core038/NormalizedTyping.lean:321:12: error: unsolved goals
+case cons.mk.nil
+schema : Values.Context
+scope : Scope
+env : Env
+models : EnvironmentModels schema scope env
+formals : List (String × Ty)
+ih :
+  ∀ (actuals : List String),
+    argumentsMatch scope formals actuals = true →
+      ∃ inner, argumentEnv env formals actuals = Except.ok inner ∧ BoundValues schema formals inner
+name : String
+ty : Ty
+matched : True
+⊢ ∃ inner,
+    argumentEnv env ((name, ty) :: formals) [] = Except.ok inner ∧ BoundValues schema ((name, ty) :: formals) inner
+
+
