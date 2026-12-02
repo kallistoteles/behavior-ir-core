@@ -1,5 +1,7 @@
 # Tasks: Core production readiness
 
+Checkpoint056 (partial T007): eighteen universal entity-field/source/reference/error construction laws pass fresh ordinary/benign checking. Eight semantic and two audit controls reject in three closed groups; the cache-limited combined batch remains failed. All78 native IR0.7/0.8 cases match complete admission bytes, including46 independently derived accepted item/module identity sets. Full registry/digest/command/behavior construction, actual-source P1–P8/Safety, original observations, performance/lifecycle and independent release remain open. No checkbox changes;15/37 tasks stay closed. See checkpoint-056.md.
+
 Checkpoint055 (partial T007/T012): nine universal lossless wire/primitive bridge and exact classification laws pass fresh checking against the production-generated classifier and a benign actual Rust source variant. The complete private Rust Boolean-to-Integer mutation fails the unchanged semantic theorem and changes the native public admission outcome. Weakened-type, axiom and generated-source controls reject; all copied source/proof/failed subjects are retained. Complete actual-source admission/evaluation/P1–P8/Safety, observations/performance/lifecycle and independent release remain required. No checkbox changes;15/37 tasks remain closed. See checkpoint-055.md.
 
 **Input**: spec.md, plan.md, research.md, data-model.md, contracts/production.md. Tests-first required by Constitution and FR-011.

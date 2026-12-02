@@ -1,0 +1,344 @@
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:65:62: error: unexpected identifier; expected '}'
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:108:2: error: Too many variable names provided at alternative `reserved`: 3 provided, but 1 expected
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:108:49: error(lean.unknownIdentifier): Unknown identifier `identity`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:108:26: error: unsolved goals
+case reserved
+registry : Registry
+before : FieldState
+source : RawField
+identity✝ : source.name = "id"
+⊢ ¬source.name = "id" →
+    (if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+      else
+        match resolve registry source.location source.wire with
+        | Except.error problem => rejectField before problem
+        | Except.ok ty =>
+          if directEntity ty = true then rejectField before (entityField source)
+          else
+            if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty) =
+      rejectField before (reserved source)
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:109:2: error: Too many variable names provided at alternative `repeated`: 4 provided, but 2 expected
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:109:59: error(lean.unknownIdentifier): Unknown identifier `identity`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:109:69: error(lean.unknownIdentifier): Unknown identifier `duplicate`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:109:36: error: unsolved goals
+case repeated
+registry : Registry
+before : FieldState
+source : RawField
+identity✝ : source.name ≠ "id"
+duplicate✝ : source.name ∈ List.map Prod.fst before.fields
+⊢ (if source.name = "id" then rejectField before (reserved source)
+    else
+      if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+      else
+        match resolve registry source.location source.wire with
+        | Except.error problem => rejectField before problem
+        | Except.ok ty =>
+          if directEntity ty = true then rejectField before (entityField source)
+          else
+            if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty) =
+    rejectField before (repeated source)
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:110:2: error: Too many variable names provided at alternative `unresolved`: 6 provided, but 4 expected
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:110:76: error(lean.unknownIdentifier): Unknown identifier `fresh`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:110:83: error(lean.unknownIdentifier): Unknown identifier `failed`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:110:43: error: unsolved goals
+case unresolved
+registry : Registry
+before : FieldState
+source : RawField
+problem✝ : Diagnostic
+identity✝ : source.name ≠ "id"
+fresh✝ : ¬source.name ∈ List.map Prod.fst before.fields
+identity : resolve registry source.location source.wire = Except.error problem✝
+⊢ (if source.name = "id" then rejectField before (reserved source)
+    else
+      if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+      else rejectField before problem✝) =
+    rejectField before problem✝
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:111:2: error: Too many variable names provided at alternative `entity`: 7 provided, but 5 expected
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:112:98: error: Application type mismatch: The argument
+  ty
+has type
+  ¬source.name ∈ List.map Prod.fst before.fields
+of sort `Prop` but is expected to have type
+  Ty
+of sort `Type` in the application
+  resolution_complete registry source.location source.wire ty
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:112:101: error(lean.unknownIdentifier): Unknown identifier `resolved`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:112:111: error(lean.unknownIdentifier): Unknown identifier `entity`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:111:49: error: unsolved goals
+case entity
+registry : Registry
+before : FieldState
+source : RawField
+ty✝ : Ty
+identity✝ : source.name ≠ "id"
+ty : ¬source.name ∈ List.map Prod.fst before.fields
+identity : Resolves registry source.wire ty✝
+fresh : directEntity ty✝ = true
+⊢ (if source.name = "id" then rejectField before (reserved source)
+    else
+      if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+      else
+        match resolve registry source.location source.wire with
+        | Except.error problem => rejectField before problem
+        | Except.ok ty =>
+          if directEntity ty = true then rejectField before (entityField source)
+          else
+            if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty) =
+    rejectField before (entityField source)
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:113:2: error: Too many variable names provided at alternative `exact`: 8 provided, but 6 expected
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:114:98: error: Application type mismatch: The argument
+  ty
+has type
+  ¬source.name ∈ List.map Prod.fst before.fields
+of sort `Prop` but is expected to have type
+  Ty
+of sort `Type` in the application
+  resolution_complete registry source.location source.wire ty
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:114:111: error(lean.unknownIdentifier): Unknown identifier `entity`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:114:119: error(lean.unknownIdentifier): Unknown identifier `exact`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:113:54: error: unsolved goals
+case exact
+registry : Registry
+before : FieldState
+source : RawField
+ty✝ : Ty
+identity✝ : source.name ≠ "id"
+ty : ¬source.name ∈ List.map Prod.fst before.fields
+identity : Resolves registry source.wire ty✝
+fresh : directEntity ty✝ = false
+resolved : containsExact ty✝ = true
+⊢ (if source.name = "id" then rejectField before (reserved source)
+    else
+      if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+      else
+        match resolve registry source.location source.wire with
+        | Except.error problem => rejectField before problem
+        | Except.ok ty =>
+          if directEntity ty = true then rejectField before (entityField source)
+          else
+            if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty) =
+    rejectField before (exactField source)
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:115:2: error: Too many variable names provided at alternative `accepted`: 8 provided, but 6 expected
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:116:98: error: Application type mismatch: The argument
+  ty
+has type
+  ¬source.name ∈ List.map Prod.fst before.fields
+of sort `Prop` but is expected to have type
+  Ty
+of sort `Type` in the application
+  resolution_complete registry source.location source.wire ty
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:116:111: error(lean.unknownIdentifier): Unknown identifier `entity`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:116:119: error(lean.unknownIdentifier): Unknown identifier `exact`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:115:57: error: unsolved goals
+case accepted
+registry : Registry
+before : FieldState
+source : RawField
+ty✝ : Ty
+identity✝ : source.name ≠ "id"
+ty : ¬source.name ∈ List.map Prod.fst before.fields
+identity : Resolves registry source.wire ty✝
+fresh : directEntity ty✝ = false
+resolved : containsExact ty✝ = false
+⊢ (if source.name = "id" then rejectField before (reserved source)
+    else
+      if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+      else
+        match resolve registry source.location source.wire with
+        | Except.error problem => rejectField before problem
+        | Except.ok ty =>
+          if directEntity ty = true then rejectField before (entityField source)
+          else
+            if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty) =
+    acceptField before source ty✝
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:112:24: error: This simp argument is unused:
+  identity
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [processField, fresh, resolution_complete registry source.location source.wire ty resolved, entity]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:112:34: error: This simp argument is unused:
+  fresh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [processField, identity, resolution_complete registry source.location source.wire ty resolved, entity]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:114:24: error: This simp argument is unused:
+  identity
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [processField, fresh, resolution_complete registry source.location source.wire ty resolved, entity,
+    exact]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:114:34: error: This simp argument is unused:
+  fresh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [processField, identity, resolution_complete registry source.location source.wire ty resolved, entity,
+    exact]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:116:24: error: This simp argument is unused:
+  identity
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [processField, fresh, resolution_complete registry source.location source.wire ty resolved, entity,
+    exact]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:116:34: error: This simp argument is unused:
+  fresh
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [processField, identity, resolution_complete registry source.location source.wire ty resolved, entity,
+    exact]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:135:65: error: Application type mismatch: The argument
+  entity
+has type
+  Except.ok ty = Except.error problem✝
+but is expected to have type
+  directEntity ty = true
+in the application
+  FieldStep.entity before source ty identity fresh resolved entity
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:137:76: error: Application type mismatch: The argument
+  entity
+has type
+  Except.ok ty = Except.ok ty✝
+but is expected to have type
+  directEntity ty ≠ true
+in the application
+  Bool.eq_false_iff.mpr entity
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:140:76: error: Application type mismatch: The argument
+  exact
+has type
+  directEntity ty✝ = true
+but is expected to have type
+  containsExact ty = true
+in the application
+  FieldStep.exact before source ty identity fresh resolved notEntity exact
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:142:102: error: Application type mismatch: The argument
+  exact
+has type
+  ¬directEntity ty✝ = true
+but is expected to have type
+  containsExact ty ≠ true
+in the application
+  Bool.eq_false_iff.mpr exact
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:155:2: error: Dependent elimination failed: Failed to solve equation
+  Bool.rec (motive := fun x => x.Reflects (source.name = "id") → FieldState)
+      (fun x =>
+        if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+        else
+          match resolve registry source.location source.wire with
+          | Except.error problem => rejectField before problem
+          | Except.ok ty =>
+            if directEntity ty = true then rejectField before (entityField source)
+            else
+              if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty)
+      (fun x => rejectField before (reserved source)) (decide (source.name = "id")) ⋯ =
+    { fields := before.fields, references := before.references, clean := false,
+      problems := before.problems ++ [reserved source] }
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:159:2: error: Dependent elimination failed: Failed to solve equation
+  Bool.rec (motive := fun x => x.Reflects (source.name = "id") → FieldState)
+      (fun x =>
+        if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+        else
+          match resolve registry source.location source.wire with
+          | Except.error problem => rejectField before problem
+          | Except.ok ty =>
+            if directEntity ty = true then rejectField before (entityField source)
+            else
+              if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty)
+      (fun x => rejectField before (reserved source)) (decide (source.name = "id")) ⋯ =
+    { fields := before.fields, references := before.references, clean := false,
+      problems := before.problems ++ [reserved source] }
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:163:2: error: Dependent elimination failed: Failed to solve equation
+  Bool.rec (motive := fun x => x.Reflects (source.name = "id") → FieldState)
+      (fun x =>
+        if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+        else
+          match resolve registry source.location source.wire with
+          | Except.error problem => rejectField before problem
+          | Except.ok ty =>
+            if directEntity ty = true then rejectField before (entityField source)
+            else
+              if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty)
+      (fun x => rejectField before (reserved source)) (decide (source.name = "id")) ⋯ =
+    { fields := before.fields, references := before.references, clean := false,
+      problems := before.problems ++ [reserved source] }
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:169:2: error: Dependent elimination failed: Failed to solve equation
+  Bool.rec (motive := fun x => x.Reflects (source.name = "id") → FieldState)
+      (fun x =>
+        if source.name ∈ List.map Prod.fst before.fields then rejectField before (repeated source)
+        else
+          match resolve registry source.location source.wire with
+          | Except.error problem => rejectField before problem
+          | Except.ok ty =>
+            if directEntity ty = true then rejectField before (entityField source)
+            else
+              if containsExact ty = true then rejectField before (exactField source) else acceptField before source ty)
+      (fun x => rejectField before (reserved source)) (decide (source.name = "id")) ⋯ =
+    { fields := before.fields, references := before.references, clean := false,
+      problems := before.problems ++ [reserved source] }
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:196:2: error: Tactic `split` failed: Could not split an `if` or `match` expression in the type
+  (have state := runFields registry (initial source.name) source.fields;
+      {
+        candidate :=
+          if state.clean = true then some { source := source, fields := state.fields, references := state.references }
+          else none,
+        problems := state.problems }).candidate =
+    some draft
+of `candidate`
+
+Hint: Use `set_option trace.split.failure true` to display additional diagnostic information
+
+registry : Registry
+source : RawEntity
+draft : EntityDraft
+candidate :
+  (have state := runFields registry (initial source.name) source.fields;
+      {
+        candidate :=
+          if state.clean = true then some { source := source, fields := state.fields, references := state.references }
+          else none,
+        problems := state.problems }).candidate =
+    some draft
+⊢ draft.source = source
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:210:7: error: unexpected token 'prefix'; expected '(', ':=', '|' or term
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:210:7: error: Missing cases:
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:209:70: error: unsolved goals
+registry : Registry
+source : RawEntity
+draft : EntityDraft
+candidate : (checkEntity registry source).candidate = some draft
+⊢ ∃ tail, draft.fields = ("id", Ty.identifier source.name) :: tail
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:210:13: error: unexpected token ':='; expected ':'
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:215:56: error: unexpected token '·'; expected ':'
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:229:91: error: unsolved goals
+registry : Registry
+state : FieldState
+source : RawField
+ty : Ty
+identity : source.name ≠ "id"
+fresh : ¬source.name ∈ List.map Prod.fst state.fields
+resolved : Resolves registry source.wire ty
+entity : directEntity ty = false
+exact : containsExact ty = false
+reference : referenceWire source.wire = true
+⊢ False
+/var/tmp/behavior-ir-core036-v2/w039/entity-construction-checks/entity056smoke001/project/Core038/EntityConstruction.lean:231:21: error: This simp argument is unused:
+  reference
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [acceptField]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+
+

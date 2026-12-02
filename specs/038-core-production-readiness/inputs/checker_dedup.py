@@ -35,7 +35,7 @@ def main():
         assert 2 <= len(subjects) <= 10
         for run, relative in subjects:
             assert re.fullmatch('[a-z0-9-]+', run)
-            assert re.fullmatch('((evaluation-typing|type-resolution|declaration-validation)-checks|wire-primitive-proofs)/[A-Za-z0-9-]+', relative)
+            assert re.fullmatch('((evaluation-typing|type-resolution|declaration-validation|entity-construction)-checks|wire-primitive-proofs)/[A-Za-z0-9-]+', relative)
     stage = guard_owned_path(P / ('checker-dedup-' + label))
     stage.mkdir(mode=0o700, exist_ok=False)
     (stage / 'controller.py').write_bytes(read(Path(__file__)))

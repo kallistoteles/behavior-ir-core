@@ -1,0 +1,92 @@
+[
+  {
+    "id": "EC01",
+    "declaration": "Core038.EntityConstruction.process_complete",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField) (after : Core038.EntityConstruction.FieldState), Core038.EntityConstruction.FieldStep registry before source after → Core038.EntityConstruction.processField registry before source = after"
+  },
+  {
+    "id": "EC02",
+    "declaration": "Core038.EntityConstruction.process_sound",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField), Core038.EntityConstruction.FieldStep registry before source (Core038.EntityConstruction.processField registry before source)"
+  },
+  {
+    "id": "EC03",
+    "declaration": "Core038.EntityConstruction.process_exact",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField) (after : Core038.EntityConstruction.FieldState), Core038.EntityConstruction.processField registry before source = after ↔ Core038.EntityConstruction.FieldStep registry before source after"
+  },
+  {
+    "id": "EC04",
+    "declaration": "Core038.EntityConstruction.failure_sticky",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField), before.clean = false → (Core038.EntityConstruction.processField registry before source).clean = false"
+  },
+  {
+    "id": "EC05",
+    "declaration": "Core038.EntityConstruction.fields_prefix",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField), before.fields.IsPrefix (Core038.EntityConstruction.processField registry before source).fields"
+  },
+  {
+    "id": "EC06",
+    "declaration": "Core038.EntityConstruction.problems_prefix",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField), before.problems.IsPrefix (Core038.EntityConstruction.processField registry before source).problems"
+  },
+  {
+    "id": "EC07",
+    "declaration": "Core038.EntityConstruction.clean_preserved",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (before : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField), Core038.EntityConstruction.Clean before → Core038.EntityConstruction.Clean (Core038.EntityConstruction.processField registry before source)"
+  },
+  {
+    "id": "EC08",
+    "declaration": "Core038.EntityConstruction.run_fields_prefix",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.FieldState) (sources : List Core038.EntityConstruction.RawField), state.fields.IsPrefix (Core038.EntityConstruction.runFields registry state sources).fields"
+  },
+  {
+    "id": "EC09",
+    "declaration": "Core038.EntityConstruction.run_clean",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.FieldState) (sources : List Core038.EntityConstruction.RawField), Core038.EntityConstruction.Clean state → Core038.EntityConstruction.Clean (Core038.EntityConstruction.runFields registry state sources)"
+  },
+  {
+    "id": "EC10",
+    "declaration": "Core038.EntityConstruction.candidate_source_preserved",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (source : Core038.EntityConstruction.RawEntity) (draft : Core038.EntityConstruction.EntityDraft), (Core038.EntityConstruction.checkEntity registry source).candidate = some draft → draft.source = source"
+  },
+  {
+    "id": "EC11",
+    "declaration": "Core038.EntityConstruction.candidate_iff_no_errors",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (source : Core038.EntityConstruction.RawEntity), (Core038.EntityConstruction.checkEntity registry source).candidate.isSome = true ↔ (Core038.EntityConstruction.checkEntity registry source).problems = []"
+  },
+  {
+    "id": "EC12",
+    "declaration": "Core038.EntityConstruction.candidate_id_first",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (source : Core038.EntityConstruction.RawEntity) (draft : Core038.EntityConstruction.EntityDraft), (Core038.EntityConstruction.checkEntity registry source).candidate = some draft → ∃ tail, draft.fields = (\"id\", Core038.Values.Ty.identifier source.name) :: tail"
+  },
+  {
+    "id": "EC13",
+    "declaration": "Core038.EntityConstruction.reserved_priority",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField), source.name = \"id\" → (Core038.EntityConstruction.processField registry state source).fields = state.fields ∧ (Core038.EntityConstruction.processField registry state source).problems = state.problems ++ [Core038.EntityConstruction.reserved source]"
+  },
+  {
+    "id": "EC14",
+    "declaration": "Core038.EntityConstruction.accepted_reference",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField) (ty : Core038.Values.Ty), source.name ≠ \"id\" → source.name ∉ state.fields.map Prod.fst → Core038.TypeResolution.Resolves registry source.wire ty → Core038.EntityConstruction.directEntity ty = false → Core038.EntityConstruction.containsExact ty = false → Core038.EntityConstruction.referenceWire source.wire = true → (Core038.EntityConstruction.processField registry state source).fields = state.fields ++ [(source.name, ty)] ∧ (Core038.EntityConstruction.processField registry state source).references = state.references ++ [source.name]"
+  },
+  {
+    "id": "EC15",
+    "declaration": "Core038.EntityConstruction.rejected_does_not_reserve",
+    "expected_type": "∀ (state : Core038.EntityConstruction.FieldState) (problem : Core038.TypeResolution.Diagnostic), (Core038.EntityConstruction.rejectField state problem).fields = state.fields ∧ (Core038.EntityConstruction.rejectField state problem).references = state.references"
+  },
+  {
+    "id": "EC16",
+    "declaration": "Core038.EntityConstruction.exact_field_rejected",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField) (unit : Core038.Values.QuantityUnit), source.name ≠ \"id\" → source.name ∉ state.fields.map Prod.fst → Core038.TypeResolution.Resolves registry source.wire (Core038.Values.Ty.exact unit) → (Core038.EntityConstruction.processField registry state source).fields = state.fields ∧ (Core038.EntityConstruction.processField registry state source).problems = state.problems ++ [Core038.EntityConstruction.exactField source]"
+  },
+  {
+    "id": "EC17",
+    "declaration": "Core038.EntityConstruction.option_entity_allowed",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.FieldState) (source : Core038.EntityConstruction.RawField) (target : String) (fields : List (String × Core038.Values.Ty)), source.name ≠ \"id\" → source.name ∉ state.fields.map Prod.fst → source.wire = Core038.TypeResolution.WireType.option (.entity target) → registry.entities target = some fields → (Core038.EntityConstruction.processField registry state source).fields = state.fields ++ [(source.name, Core038.Values.Ty.option (.entity target))]"
+  },
+  {
+    "id": "EC18",
+    "declaration": "Core038.EntityConstruction.built_entity_skips_fields",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.EntityState) (source : Core038.EntityConstruction.RawEntity), source.name ∈ state.items.map (fun (draft : Core038.EntityConstruction.EntityDraft) => Core038.EntityConstruction.RawEntity.name (Core038.EntityConstruction.EntityDraft.source draft)) → Core038.EntityConstruction.processEntity registry state source = state"
+  }
+]

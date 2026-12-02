@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/entity_construction_native.py", line 217, in <module>
+    main()
+    ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/entity_construction_native.py", line 201, in main
+    assert child.stdout == canonical, (row, child.stdout, canonical)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ({'version': '0.7', 'label': 'empty', 'exit_code': 0, 'stdout_sha256': '1588f3e3b08c94d5cb0f054b9c82165aa46a7af5a8a09b7dfaac13229e7f6645', 'expected_sha256': 'baa6cdf21cc788ded4a730039d144f3a6d3205bb1025d3e13198d5866f90f2d1', 'accepted': True}, b'{"behavior_version":"sha256:48446c479941533c856b7199513aaaa37a9cf4325234e0924860b1d2711994b4","errors":[],"evaluation_order":[],"items":{"entity:Holder":"sha256:b4aaf036bef8074645375e63db338f7834722910bba16863dfeb2e48d0c454d7","entity:Target":"sha256:0bb4cfdb3481f71185fa6378b29a5b6ad386da3a0b98209fc092c28f5a9ce13d","enum:E":"sha256:13d5eb0f91d8649e1fa0d0b80aa73fb201ef49ec9865b859e707861abe92045f","nominal:N":"sha256:003c71da0ff7e2a4c68e2b7c3fc115c8cbe405d320246cdec6a6c9eda97ff1ec"},"ok":true}', b'{"behavior_version":"sha256:48446c479941533c856b7199513aaaa37a9cf4325234e0924860b1d2711994b4","errors":[],"evaluation_order":[],"items":{"entity:Holder":"sha256:b4aaf036bef8074645375e63db338f7834722910bba16863dfeb2e48d0c454d7","entity:Target":"sha256:0bb4cfdb3481f71185fa6378b29a5b6ad386da3a0b98209fc092c28f5a9ce13d","enum:E":"sha256:13d5eb0f91d8649e1fa0d0b80aa73fb201ef49ec9865b859e707861abe92045f","nominal:N":"sha256:003c71da0ff7e2a4c68e2b7c3fc115c8cbe405d320246cdec6a6c9eda97ff1ec"},"ok":true}\n')

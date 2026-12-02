@@ -1,0 +1,204 @@
+{
+  "format": "core038.entity-construction-result.v1",
+  "proofs": [
+    {
+      "run": "entity-construction-proof003",
+      "work": "entity056proof003",
+      "roots": 18,
+      "selected_declarations": 2922,
+      "result_sha256": "d37306a420313a85e60f35a2c563baf685fd1e95dc2b93283a4531548fb8c41b",
+      "invalid_proof_rejected": true
+    },
+    {
+      "run": "entity-construction-benign001",
+      "work": "entity056benign001",
+      "roots": 18,
+      "selected_declarations": 2922,
+      "result_sha256": "83b8a74bc5bffb379d7d2d76326aec158b6f8693661a221e8088143172495f5a",
+      "invalid_proof_rejected": true
+    }
+  ],
+  "controls": [
+    {
+      "case": "lose-reference",
+      "work": "entity056loseref002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "accepted_reference",
+      "completed_group_run": "entity-construction-controls002g1"
+    },
+    {
+      "case": "skip-identity",
+      "work": "entity056skipid002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "candidate_id_first",
+      "completed_group_run": "entity-construction-controls002g1"
+    },
+    {
+      "case": "ignore-errors",
+      "work": "entity056ignore002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "candidate_iff_no_errors",
+      "completed_group_run": "entity-construction-controls002g1"
+    },
+    {
+      "case": "reserve-invalid",
+      "work": "entity056reserve002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "rejected_does_not_reserve",
+      "completed_group_run": "entity-construction-controls002g1"
+    },
+    {
+      "case": "reject-option-entity",
+      "work": "entity056option002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "option_entity_allowed",
+      "completed_group_run": "entity-construction-controls002g2"
+    },
+    {
+      "case": "forget-problem",
+      "work": "entity056forget002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "clean_preserved",
+      "completed_group_run": "entity-construction-controls002g2"
+    },
+    {
+      "case": "overwrite-entity",
+      "work": "entity056overwrite002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "built_entity_skips_fields",
+      "completed_group_run": "entity-construction-controls002g2"
+    },
+    {
+      "case": "allow-exact",
+      "work": "entity056exact002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "exact_field_rejected",
+      "completed_group_run": "entity-construction-controls002g2"
+    },
+    {
+      "case": "weak-root",
+      "work": "entity056weak002",
+      "rejection": "independent theorem-type/axiom audit",
+      "required": "Wrong expected theorem type: EC18",
+      "completed_group_run": "entity-construction-controls002g3"
+    },
+    {
+      "case": "axiom-root",
+      "work": "entity056axiom002",
+      "rejection": "independent theorem-type/axiom audit",
+      "required": "Unexpected transitive axiom",
+      "completed_group_run": "entity-construction-controls002g3"
+    }
+  ],
+  "closed_runs": [
+    {
+      "run": "entity-construction-smoke001",
+      "exit_code": 1,
+      "receipt_sha256": "d7060403172f5294673af0c922f34c771b9b22fc949f959933ee6b74ff445300",
+      "source_after_sha256": "597a1494fc5515215be062013406cacb5b11c5fa132b2be44a1d6bb4e633b2c3"
+    },
+    {
+      "run": "entity-construction-smoke002",
+      "exit_code": 1,
+      "receipt_sha256": "b399b6187731d58d25a2031851ea15e59ce79ee70e658cc47498e3dbfd7dbbbb",
+      "source_after_sha256": "01fe5d24745ac5e0630de49938b452eda613610d51e506daf0c14e0cadc910a6"
+    },
+    {
+      "run": "entity-construction-proof001",
+      "exit_code": 1,
+      "receipt_sha256": "b2e1b2d3e5d413bce77fe759c8d4b79beee8a0ab0bb488d002bb1512b51da4b5",
+      "source_after_sha256": "d84c402e0e2f7b1826ab0e4c263e78b6a4877b8ec5ebc0252c16298dea2557da"
+    },
+    {
+      "run": "entity-construction-audit001",
+      "exit_code": 1,
+      "receipt_sha256": "18673ddffdfd9c0b1ddf679af02f48590fa558f5cefa2585663e9bf5b957c582",
+      "source_after_sha256": "e3054b8168fe87f185e532ba02bbc837194447cd886ab6f2657fd19bcb6641d0"
+    },
+    {
+      "run": "entity-type-diagnostic001",
+      "exit_code": 1,
+      "receipt_sha256": "9d3da4f246cceb3f09adbc6a46c3a79b928ec16ceacb162dfad8a0c5a43ac673",
+      "source_after_sha256": "74c246b6270320d9feced3523987cebe97004a2a1d79b2a72816d4b0e85ec053"
+    },
+    {
+      "run": "entity-construction-proof003",
+      "exit_code": 0,
+      "receipt_sha256": "8d48c0bdf81615158138783c9075bd5d788cc0159e012c7a41db2a9519b47e0e",
+      "source_after_sha256": "2eb8b9e89e3a01a038acb6e0c904b1911a26d55d458d8eec5c629c18ffe20b7c"
+    },
+    {
+      "run": "entity-construction-native001",
+      "exit_code": 1,
+      "receipt_sha256": "020f645e9761888fc94b708f161050ae133b9a2224c5e39882a73907ad574c37",
+      "source_after_sha256": "6c9a9578b4bee46a0be3b6125731727859cc7084f489ad87f3d3ff8191470ba7"
+    },
+    {
+      "run": "entity-construction-native002",
+      "exit_code": 0,
+      "receipt_sha256": "c0e3e5c7de351daa27554f9aec7a8de0548e28d3ec3530275a26277fd3270a93",
+      "source_after_sha256": "c73eb74b442eddfde71421a1ea20b6082d2f32a3b49d18e51688f71c50b9a695"
+    },
+    {
+      "run": "entity-construction-benign001",
+      "exit_code": 0,
+      "receipt_sha256": "eb553f2f33a9717eed13225fb6882279bb8b874ac0eeba53975fc89fde4cffb0",
+      "source_after_sha256": "991e0e829d079188494eccec82cac2b82946cb5eead4b527c3b67a44bcf12fb7"
+    },
+    {
+      "run": "entity-construction-controls002g1",
+      "exit_code": 0,
+      "receipt_sha256": "fec52a596b07601120418b974bc2f576ac5ab2d13bff50123c9c80ca450fd3a3",
+      "source_after_sha256": "52119b39cd533670e3218e415b9d3ee9a2f16dfbd8ae454f0d6d9fc757b0cf9e"
+    },
+    {
+      "run": "entity-construction-controls002g2",
+      "exit_code": 0,
+      "receipt_sha256": "a15820c0c0fcf77945d3a1b98a64aba3e39b493cea41cb35c9ba6bc1d96d3aa1",
+      "source_after_sha256": "72385dcd761b984c621362fdd0e051c7961207396a2b0142405fb5ab89c6fc41"
+    },
+    {
+      "run": "entity-construction-controls002g3",
+      "exit_code": 0,
+      "receipt_sha256": "126ec8c4ac2429a45e8f66d3381001e217515817b3f40ceb5d1a3d58563b8ddb",
+      "source_after_sha256": "e8e5fe9f433883c64974a301dde1a45aa7900907b0317371e09a7e0786b19973"
+    }
+  ],
+  "native": {
+    "run": "entity-construction-native002",
+    "cases": 78,
+    "accepted": 46,
+    "rejected": 32,
+    "complete_admission_bytes": true,
+    "accepted_item_and_module_hashes_independently_derived": true,
+    "result_sha256": "57b593071e59e0dea6d1298ab4b5fb4d6598f34b98a91b377be5495784aa2bf5"
+  },
+  "retained_limit_failures": [
+    {
+      "run": "entity-construction-proof002",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "proof_or_control_acceptance": false,
+      "leftovers_killed": true
+    },
+    {
+      "run": "entity-construction-controls001",
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "proof_or_control_acceptance": false,
+      "leftovers_killed": true
+    }
+  ],
+  "retained_setup_failures": {
+    "smoke001": "Record syntax and dependent proof elaboration errors.",
+    "smoke002": "Four deprecated tactic-lemma names rejected as errors; semantic module was not accepted.",
+    "proof001_audit001": "Independent expected type EC18 retained an unresolved projection metavariable; fixed with explicit typed projections, without changing the claim.",
+    "diagnostic001": "Reused closed compiled inputs only to print rejected types; no proof acceptance.",
+    "native001": "All first-case hashes matched but expected output wrongly added a newline; complete output comparison failed.",
+    "cache_share_prepare": "Negative axiom audit anchor was incorrectly required to exit0; failed before cache mutation."
+  },
+  "model_sha256": "ef4d6885e3f27fc645a5cbf45f55de525447067f7fe9a4cd283a3c1f08015e00",
+  "scope": "Eighteen universal independent entity-field construction laws against a supplied declaration registry; exact source/error/reference/implicit-identity behaviour and successful-entity duplicate handling. Finite native comparisons include full accepted/rejected AdmissionResult bytes and independent item/module hash derivation under IR0.7/0.8. Complete registry/digest/command/behaviour construction, evaluation safety, actual-source P1-P8/Safety, original observations, full performance/lifecycle and independent release remain open. No task checkbox closed.",
+  "native_source_changed": false,
+  "whole_product_complete": false
+}
