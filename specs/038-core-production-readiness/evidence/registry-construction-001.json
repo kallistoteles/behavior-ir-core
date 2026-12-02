@@ -1,0 +1,178 @@
+{
+  "format": "core038.registry-construction-result.v1",
+  "proofs": [
+    {
+      "run": "registry-construction-proof001",
+      "work": "registry057proof001",
+      "roots": 20,
+      "selected_declarations": 3157,
+      "result_sha256": "96e4d4ee5ae0075ae3b1136b87ecb0ef3e2fc76369098ce5f0908bbbf3478e09",
+      "invalid_proof_rejected": true
+    },
+    {
+      "run": "registry-construction-benign002",
+      "work": "registry057benign002",
+      "roots": 20,
+      "selected_declarations": 3157,
+      "result_sha256": "8363fe1ef313d2b5dd46a492e41d7a77fd75d2c98da2d7051d28727ec7f7951b",
+      "invalid_proof_rejected": true
+    }
+  ],
+  "controls": [
+    {
+      "case": "drop-enum-validation",
+      "work": "registry057enum001",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "registry_sound",
+      "completed_group_run": "registry-construction-controls001g1"
+    },
+    {
+      "case": "drop-nominal-validation",
+      "work": "registry057nominal001",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "registry_sound",
+      "completed_group_run": "registry-construction-controls001g1"
+    },
+    {
+      "case": "wrong-name",
+      "work": "registry057name001",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "registry_sound",
+      "completed_group_run": "registry-construction-controls001g1"
+    },
+    {
+      "case": "ignore-errors",
+      "work": "registry057ignore002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "errors_prevent_acceptance",
+      "completed_group_run": "registry-construction-controls002g2"
+    },
+    {
+      "case": "wrong-hash-domain",
+      "work": "registry057domain002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "enum_hash_binding",
+      "completed_group_run": "registry-construction-controls002g2"
+    },
+    {
+      "case": "wrong-permission-bit",
+      "work": "registry057bit002",
+      "rejection": "failed semantic theorem at its declared source range",
+      "required": "permission_byte_exact",
+      "completed_group_run": "registry-construction-controls002g2"
+    },
+    {
+      "case": "weak-root",
+      "work": "registry057weak002",
+      "rejection": "independent theorem-type/axiom audit",
+      "required": "Wrong expected theorem type: RC20",
+      "completed_group_run": "registry-construction-controls002g3"
+    },
+    {
+      "case": "axiom-root",
+      "work": "registry057axiom002",
+      "rejection": "independent theorem-type/axiom audit",
+      "required": "Unexpected transitive axiom",
+      "completed_group_run": "registry-construction-controls002g3"
+    }
+  ],
+  "closed_runs": [
+    {
+      "run": "registry-construction-smoke001",
+      "exit_code": 1,
+      "receipt_sha256": "d94fdb2c0ec3e5acd4ab7d745cd8dc3efef6faf40d9d4b1ba4c4bd41fef0d8ea",
+      "source_after_sha256": "047aa7b20a4bf49e2ad606a5ef4b1e103721271636b10b1ec0b952def894cb86"
+    },
+    {
+      "run": "registry-construction-smoke002",
+      "exit_code": 1,
+      "receipt_sha256": "1507e1ede96d9809a2e5f16b0f4107d9995edb08e1610dbd28e0ca9d9b30c509",
+      "source_after_sha256": "faed89c361b43c29af749e2b435878c763b6d4cbf9d5eac70b0ca22758e6d514"
+    },
+    {
+      "run": "registry-construction-smoke003",
+      "exit_code": 1,
+      "receipt_sha256": "987fc385e9b15c93cb1789192a6897fa6b5c26e67c714bd17c0ac64d0439c9f9",
+      "source_after_sha256": "c3722e3cbf7413a5094f69bd8c146df228fe8c0bb764f100959bc1c9668ba1ff"
+    },
+    {
+      "run": "registry-construction-smoke004",
+      "exit_code": 1,
+      "receipt_sha256": "fc23a364af49b5e0de9c371304a09627354620daf40fd6673ea27e95fd5c1cb0",
+      "source_after_sha256": "e9e83053c81642c6fdf9cfbe7d84c343affc8be24d38cbc784dc4e8c4d32773f"
+    },
+    {
+      "run": "registry-construction-smoke005",
+      "exit_code": 0,
+      "receipt_sha256": "b7574cf57b2b733615a4089c510d81f1f0d85066fc52f72dbf335b48a6b3a477",
+      "source_after_sha256": "e94d002dbeb83afbd5e6171dd5ca229106130c5af632d1ec46098a757ebf0818"
+    },
+    {
+      "run": "registry-construction-proof001",
+      "exit_code": 0,
+      "receipt_sha256": "9ce8acbce2a620fcaffcb632385046fa5fb7df33699715fd217f3d524df4eefe",
+      "source_after_sha256": "1466f4bb1f22f9866740d2c1c9e88b96951ca4cea2f0311e5cc14b54f96423a3"
+    },
+    {
+      "run": "registry-construction-benign002",
+      "exit_code": 0,
+      "receipt_sha256": "088d8227da72d4522a9f1d4f075694204298273bfb8fc523bd9f97e59a56b73f",
+      "source_after_sha256": "28f039050bf660e683dd71ef22735f459b90bb3c793711609d91a58fb40f2a01"
+    },
+    {
+      "run": "registry-construction-native001",
+      "exit_code": 0,
+      "receipt_sha256": "a9c4446d4dbe74b84ed038415d3af441c30df6c44bd04e36ce3692b9d85e6ada",
+      "source_after_sha256": "530ac44fe7fef9aef7c58e692156fbfe63c4ea35b75fcad5a53d8436e7d3461f"
+    },
+    {
+      "run": "registry-construction-controls001g1",
+      "exit_code": 0,
+      "receipt_sha256": "c449c10c775838e36e397b73f2f5e5618c48fa555645c0e0d0ca579203669994",
+      "source_after_sha256": "ca0ac24114edd488f0ec011a81becb3f38307ce9ffbf2fe0e1ede5ea1686b87b"
+    },
+    {
+      "run": "registry-construction-controls001g2",
+      "exit_code": 1,
+      "receipt_sha256": "0a51972ac367e1e586645b20e0e3245e9c95cf576bb0cc31b3918a172e4000a8",
+      "source_after_sha256": "76ae8f1e5e8c2f4482067df7bfbadfc295ee7ba641c4d7f62d28424fadf9b91d"
+    },
+    {
+      "run": "registry-construction-controls002g2",
+      "exit_code": 0,
+      "receipt_sha256": "4f6fc96f15530aeb548e99037f13744c895babd9af352124058eb03b254dc39f",
+      "source_after_sha256": "c5bf1835d8a7f7eb663eb8e76e3b313da1cc8da7b3a0fde1551602599552a64e"
+    },
+    {
+      "run": "registry-construction-controls002g3",
+      "exit_code": 0,
+      "receipt_sha256": "0e6462664dda87b72a46cca3cc9d486e66100a359bb2ca739de8d4efd7fad53b",
+      "source_after_sha256": "64f2817a46fbe955e2880f3094c613b8520f905e1feefa17dd281281f885fbf8"
+    }
+  ],
+  "native": {
+    "run": "registry-construction-native001",
+    "declaration_messages": 70,
+    "cases": 140,
+    "complete_admission_bytes_match": true,
+    "hashes_from_actual_model_messages": true,
+    "result_sha256": "545569ee5ebaefd15a7037c12eba9e505b102c5f4d1d9d62cabf55eee20de438"
+  },
+  "retained_failures": {
+    "smoke001": "Shadowed membership names rejected.",
+    "smoke002": "Untyped fold binder and schema wrapper heartbeat exhaustion.",
+    "smoke003_smoke004": "Schema wrapper heartbeat exhaustion; explicit projection equation fixes elaboration without raised limits.",
+    "benign001": {
+      "exit_code": -9,
+      "stop_reason": "CacheGrowthLimit",
+      "leftovers_killed": false,
+      "acceptance": false
+    },
+    "controls001g2": "Actual permission-bit theorem rejected by decide; initial diagnostic whitelist did not recognize the false-proposition message. Entire group rerun.",
+    "cache_preservation002_prepare": "No eligible single-link release libraries; failed before mutation. Corrected explicit owned metadata/library policy retained."
+  },
+  "model_sha256": "e02d55c75e4732ab232d2978e6a73c37fa48a647da40275001b37b059e2ae5a3",
+  "scope": "Twenty universal laws compose declaration validation into name-bound registries, resolution and concrete entity/schema construction. The byte hasher is an explicit 32-byte-output parameter: correct native SHA256 instantiation is not proved. Actual Lean byte encodings plus standard Python SHA256 match 140 complete native admission outputs. Full command/behavior admission, evaluation safety, Rust/library/compiler correspondence, P1-P8/Safety, original observations, performance/lifecycle and independent release remain open.",
+  "native_source_changed": false,
+  "whole_product_complete": false
+}

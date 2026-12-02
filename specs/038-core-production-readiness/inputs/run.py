@@ -165,8 +165,8 @@ def select_profile(root, mode):
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
- if phase not in ('phase2','phase3','phase4','phase5','phase6','phase7','phase8','phase9','phase10','phase11','phase12','phase13','phase14','phase15','phase16','phase17','phase18','phase19','phase20','phase21','phase22','phase23','phase24','phase25','phase26','phase27','phase28','phase29','phase30','phase31','phase32','phase33'):raise ValueError('UnknownAllocationPhase')
- predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5','phase7':'phase6','phase8':'phase7','phase9':'phase8','phase10':'phase9','phase11':'phase10','phase12':'phase11','phase13':'phase12','phase14':'phase13','phase15':'phase14','phase16':'phase15','phase17':'phase16','phase18':'phase17','phase19':'phase18','phase20':'phase19','phase21':'phase20','phase22':'phase21','phase23':'phase22','phase24':'phase23','phase25':'phase24','phase26':'phase25','phase27':'phase26','phase28':'phase27','phase29':'phase28','phase30':'phase29','phase31':'phase30','phase32':'phase31','phase33':'phase32'}[phase])
+ if phase not in ('phase2','phase3','phase4','phase5','phase6','phase7','phase8','phase9','phase10','phase11','phase12','phase13','phase14','phase15','phase16','phase17','phase18','phase19','phase20','phase21','phase22','phase23','phase24','phase25','phase26','phase27','phase28','phase29','phase30','phase31','phase32','phase33','phase34'):raise ValueError('UnknownAllocationPhase')
+ predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5','phase7':'phase6','phase8':'phase7','phase9':'phase8','phase10':'phase9','phase11':'phase10','phase12':'phase11','phase13':'phase12','phase14':'phase13','phase15':'phase14','phase16':'phase15','phase17':'phase16','phase18':'phase17','phase19':'phase18','phase20':'phase19','phase21':'phase20','phase22':'phase21','phase23':'phase22','phase24':'phase23','phase25':'phase24','phase26':'phase25','phase27':'phase26','phase28':'phase27','phase29':'phase28','phase30':'phase29','phase31':'phase30','phase32':'phase31','phase33':'phase32','phase34':'phase33'}[phase])
  previous=read(predecessor);base=json.loads(previous)
  selected=guarded(root/'inputs'/('allocation-'+phase+'.json'));next_allocation=json.loads(read(selected))
  clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
@@ -182,7 +182,7 @@ def select_allocation(root, phase):
 def main():
  phase='phase1'
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
-  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20','--phase21','--phase22','--phase23','--phase24','--phase25','--phase26','--phase27','--phase28','--phase29','--phase30','--phase31','--phase32','--phase33'):raise ValueError('UnknownAllocationPhase')
+  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20','--phase21','--phase22','--phase23','--phase24','--phase25','--phase26','--phase27','--phase28','--phase29','--phase30','--phase31','--phase32','--phase33','--phase34'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
  evidence_mode='standard'
  if len(sys.argv)>1 and sys.argv[1]=='--data-reserve3824':

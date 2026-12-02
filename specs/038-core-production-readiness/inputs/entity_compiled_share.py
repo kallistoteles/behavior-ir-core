@@ -28,10 +28,15 @@ label = sys.argv[1]
 assert len(sys.argv) == 2 and re.fullmatch('[a-z0-9-]+', label)
 assert not guarded(P / 'active-tree.json').exists()
 policy = load(F / 'inputs' / ('compiled-share-' + label + '.json'))
-assert set(policy) == {'label', 'subjects'} and policy['label'] == label
+assert set(policy) in [{'label', 'subjects'}, {'label', 'subjects', 'work_group'}] and policy['label'] == label
+work_group = policy.get('work_group', 'entity-construction-checks')
+assert work_group in ['entity-construction-checks', 'registry-construction-checks']
 require_closed(load(F / 'evidence/declaration-validation-proof001/receipt.json'),
                load(F / 'evidence/declaration-validation-proof001-source-after.json'), {0})
 common = guarded(P / 'declaration-validation-checks/eval054proof001/compiled')
+require_closed(load(F / 'evidence/entity-construction-proof003/receipt.json'),
+               load(F / 'evidence/entity-construction-proof003-source-after.json'), {0})
+entity_common = guarded(P / 'entity-construction-checks/entity056proof003/compiled')
 checker = guarded(P / 'evaluation-typing-checks/eval052axiom002/compiled/kernel-literal-replay')
 require_closed(load(F / 'evidence/evaluation-typing-axiom002/receipt.json'),
                load(F / 'evidence/evaluation-typing-axiom002-source-after.json'), {1})
@@ -42,20 +47,24 @@ for run, name in policy['subjects']:
     after = load(F / 'evidence' / (run + '-source-after.json'))
     assert receipt['tree_empty'] and receipt['group_empty'] and after['source_unchanged']
     if name not in receipt['argv']:
-        controller = str(F / 'inputs/entity_construction_controls.py')
-        assert controller in receipt['argv'] and run.startswith('entity-construction-controls')
+        registry_group = work_group == 'registry-construction-checks'
+        controller = str(F / ('inputs/registry_construction_controls.py' if registry_group else 'inputs/entity_construction_controls.py'))
+        assert controller in receipt['argv'] and run.startswith('registry-construction-controls' if registry_group else 'entity-construction-controls')
         position = receipt['argv'].index(controller)
         stage_name = receipt['argv'][position + 1] if len(receipt['argv']) > position + 1 else 'entity-construction-controls001'
         assert stage_name.replace('-', '').isalnum()
         assert read(P / stage_name / 'controller.py') == read(Path(controller))
-        from entity_construction_controls import CASES
+        if registry_group:
+            from registry_construction_controls import CASES
+        else:
+            from entity_construction_controls import CASES
         matching = [(case, base) for case, base, _ in CASES if name[:-3] == base[:-3] and name[-3:].isdigit()]
         assert len(matching) == 1
-        assert load(P / 'entity-construction-checks' / name / 'subject.json')['case'] == matching[0][0]
+        assert load(P / work_group / name / 'subject.json')['case'] == matching[0][0]
     assert receipt['exit_code'] in [0, 1, -9] and receipt['stop_reason'] in [None, 'CacheGrowthLimit']
     assert not receipt['leftovers_killed'] or (receipt['exit_code'] == -9 and receipt['stop_reason'] == 'CacheGrowthLimit')
     statuses.append(dict(run=run, **{key: receipt[key] for key in ['exit_code', 'stop_reason', 'leftovers_killed']}))
-    compiled = guarded(P / 'entity-construction-checks' / name / 'compiled')
+    compiled = guarded(P / work_group / name / 'compiled')
     for directory, dirs, names in os.walk(compiled, followlinks=False):
         dirs[:] = sorted(n for n in dirs if n not in ['parameters.bin', 'compression_prover_key.bin'])
         for filename in sorted(names):
@@ -67,6 +76,8 @@ for run, name in policy['subjects']:
             if before.st_nlink != 1:
                 continue
             candidate = checker if filename == 'kernel-literal-replay' else guarded(common / path.relative_to(compiled))
+            if not candidate.exists() and filename != 'kernel-literal-replay':
+                candidate = guarded(entity_common / path.relative_to(compiled))
             if not candidate.exists():
                 continue
             retained = candidate.lstat()

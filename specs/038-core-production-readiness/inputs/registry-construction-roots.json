@@ -1,0 +1,102 @@
+[
+  {
+    "id": "RC01",
+    "declaration": "Core038.RegistryConstruction.enum_hash_binding",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (source : Core038.DeclarationValidation.RawEnum), (Core038.RegistryConstruction.enumDescriptor hasher source).digest = (hasher (Core038.RegistryConstruction.taggedMessage \"behavior.enum.v1\" (Core038.RegistryConstruction.enumBody source))).val"
+  },
+  {
+    "id": "RC02",
+    "declaration": "Core038.RegistryConstruction.nominal_hash_binding",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (draft : Core038.DeclarationValidation.NominalDraft), (Core038.RegistryConstruction.nominalDescriptor hasher draft).digest = (hasher (Core038.RegistryConstruction.taggedMessage (if draft.scale.isSome then \"behavior.nominal.fixed.v1\" else \"behavior.nominal.v1\") (Core038.RegistryConstruction.nominalBody draft))).val"
+  },
+  {
+    "id": "RC03",
+    "declaration": "Core038.RegistryConstruction.permission_byte_exact",
+    "expected_type": "∀ (permissions : Core038.Values.Permissions), (Core038.RegistryConstruction.permissionByte permissions).toNat = (if permissions.order then 1 else 0) + (if permissions.add then 2 else 0) + (if permissions.scale then 4 else 0) + (if permissions.ratio then 8 else 0)"
+  },
+  {
+    "id": "RC04",
+    "declaration": "Core038.RegistryConstruction.empty_valid",
+    "expected_type": "Core038.RegistryConstruction.ValidPartial ({} : Core038.DeclarationValidation.Partial)"
+  },
+  {
+    "id": "RC05",
+    "declaration": "Core038.RegistryConstruction.enum_step_valid",
+    "expected_type": "∀ (state : Core038.DeclarationValidation.Partial) (source : Core038.DeclarationValidation.RawEnum), Core038.RegistryConstruction.ValidPartial state → Core038.RegistryConstruction.ValidPartial (Core038.DeclarationValidation.processEnum state source)"
+  },
+  {
+    "id": "RC06",
+    "declaration": "Core038.RegistryConstruction.nominal_step_valid",
+    "expected_type": "∀ (state : Core038.DeclarationValidation.Partial) (source : Core038.DeclarationValidation.RawNominal), Core038.RegistryConstruction.ValidPartial state → Core038.RegistryConstruction.ValidPartial (Core038.DeclarationValidation.processNominal state source)"
+  },
+  {
+    "id": "RC07",
+    "declaration": "Core038.RegistryConstruction.entity_name_step_valid",
+    "expected_type": "∀ (state : Core038.DeclarationValidation.Partial) (source : String × Core038.Expressions.Location), Core038.RegistryConstruction.ValidPartial state → Core038.RegistryConstruction.ValidPartial (Core038.DeclarationValidation.processEntityName state source)"
+  },
+  {
+    "id": "RC08",
+    "declaration": "Core038.RegistryConstruction.predeclare_valid",
+    "expected_type": "∀ (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List (String × Core038.Expressions.Location)), Core038.RegistryConstruction.ValidPartial (Core038.DeclarationValidation.predeclare enums nominals entities)"
+  },
+  {
+    "id": "RC09",
+    "declaration": "Core038.RegistryConstruction.registry_sound",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (state : Core038.DeclarationValidation.Partial), Core038.RegistryConstruction.ValidPartial state → Core038.TypeResolution.RegistrySound (Core038.RegistryConstruction.registry hasher state)"
+  },
+  {
+    "id": "RC10",
+    "declaration": "Core038.RegistryConstruction.predeclared_registry_sound",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List (String × Core038.Expressions.Location)), Core038.TypeResolution.RegistrySound (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals entities)"
+  },
+  {
+    "id": "RC11",
+    "declaration": "Core038.RegistryConstruction.predeclared_resolution_declared",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List (String × Core038.Expressions.Location)) (wire : Core038.TypeResolution.WireType) (ty : Core038.Values.Ty), Core038.TypeResolution.Resolves (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals entities) wire ty → Core038.TypeResolution.DeclaredType (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals entities) ty"
+  },
+  {
+    "id": "RC12",
+    "declaration": "Core038.RegistryConstruction.schema_lookup_source",
+    "expected_type": "∀ (state : Core038.EntityConstruction.EntityState) (name : String) (fields : List (String × Core038.Values.Ty)), Core038.RegistryConstruction.schemaContext state name = some fields → ∃ draft, draft ∈ state.items ∧ draft.source.name = name ∧ draft.fields = fields"
+  },
+  {
+    "id": "RC13",
+    "declaration": "Core038.RegistryConstruction.checked_identity",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (source : Core038.EntityConstruction.RawEntity) (draft : Core038.EntityConstruction.EntityDraft), (Core038.EntityConstruction.checkEntity registry source).candidate = some draft → Core038.RegistryConstruction.DraftIdentity draft"
+  },
+  {
+    "id": "RC14",
+    "declaration": "Core038.RegistryConstruction.entity_step_sound",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (state : Core038.EntityConstruction.EntityState) (source : Core038.EntityConstruction.RawEntity), Core038.RegistryConstruction.EntityStateSound state → Core038.RegistryConstruction.EntityStateSound (Core038.EntityConstruction.processEntity registry state source)"
+  },
+  {
+    "id": "RC15",
+    "declaration": "Core038.RegistryConstruction.build_entities_sound",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (sources : List Core038.EntityConstruction.RawEntity), Core038.RegistryConstruction.EntityStateSound (Core038.RegistryConstruction.buildEntities registry sources)"
+  },
+  {
+    "id": "RC16",
+    "declaration": "Core038.RegistryConstruction.built_schema_identity",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (sources : List Core038.EntityConstruction.RawEntity) (name : String) (fields : List (String × Core038.Values.Ty)), Core038.RegistryConstruction.schemaContext (Core038.RegistryConstruction.buildEntities registry sources) name = some fields → ∃ tail, fields = (\"id\", Core038.Values.Ty.identifier name) :: tail"
+  },
+  {
+    "id": "RC17",
+    "declaration": "Core038.RegistryConstruction.construct_entities",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), (Core038.RegistryConstruction.construct hasher enums nominals entities).entities = Core038.RegistryConstruction.buildEntities (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals (Core038.RegistryConstruction.entityNames entities)) entities"
+  },
+  {
+    "id": "RC18",
+    "declaration": "Core038.RegistryConstruction.errors_prevent_acceptance",
+    "expected_type": "∀ (draft : Core038.RegistryConstruction.InformationDraft), Core038.RegistryConstruction.problems draft ≠ [] → Core038.RegistryConstruction.accept draft = Except.error (Core038.RegistryConstruction.problems draft)"
+  },
+  {
+    "id": "RC19",
+    "declaration": "Core038.RegistryConstruction.constructed_schema_identity",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity) (name : String) (fields : List (String × Core038.Values.Ty)), Core038.RegistryConstruction.schemaContext (Core038.RegistryConstruction.construct hasher enums nominals entities).entities name = some fields → ∃ tail, fields = (\"id\", Core038.Values.Ty.identifier name) :: tail"
+  },
+  {
+    "id": "RC20",
+    "declaration": "Core038.RegistryConstruction.construction_registry_sound",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), Core038.TypeResolution.RegistrySound (Core038.RegistryConstruction.registry hasher (Core038.RegistryConstruction.construct hasher enums nominals entities).declarations)"
+  }
+]

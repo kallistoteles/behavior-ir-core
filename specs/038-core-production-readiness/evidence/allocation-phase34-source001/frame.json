@@ -1,0 +1,20 @@
+{
+  "path": "inputs/run.py",
+  "before_sha256": "8cd5c0b8f8be04eed51a120307109cfeb9d77ff52cace5c1d45dcd43b9519c85",
+  "after_sha256": "1d538f3b9da6679c09e67641137ea01e48e8a7bf5c457c8820bcc6096b8ebeaf",
+  "changes": [
+    {
+      "before": "'phase32','phase33'):raise ValueError('UnknownAllocationPhase')",
+      "after": "'phase32','phase33','phase34'):raise ValueError('UnknownAllocationPhase')"
+    },
+    {
+      "before": "'phase33':'phase32'}[phase])",
+      "after": "'phase33':'phase32','phase34':'phase33'}[phase])"
+    },
+    {
+      "before": "'--phase32','--phase33'):raise ValueError('UnknownAllocationPhase')",
+      "after": "'--phase32','--phase33','--phase34'):raise ValueError('UnknownAllocationPhase')"
+    }
+  ],
+  "inverse_exact": true
+}

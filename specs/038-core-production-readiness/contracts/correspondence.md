@@ -116,3 +116,10 @@ TR01–TR10 specify the complete independent resolver/relation equivalence, func
 ## Pre-hash validation stage054
 
 DV01–DV12 establish concrete independent pre-hash validation and necessary descriptor premises, preserving full original source data, error collection, partial candidates and failed-name claims. A temporary candidate after a scale error never bypasses the collected-problem gate. The supplied32-byte digest is a data-level parameter; correct digest computation/materialization remains unresolved, rather than an application-result oracle. Complete fields/reference/behavior construction, decoding/profiles, contexts/evaluation and actual-source P1/P2 still require proof. The1,235-case native matrix is finite exact-diagnostic evidence. See [checkpoint054](../checkpoint-054.md).
+
+
+## Independent registry composition checkpoint057
+
+RC01–RC20 in [registry-construction-roots.json](../inputs/registry-construction-roots.json) compose declaration validation into name-bound registries, sound resolution and built entity/schema identity fields. Ordinary/benign fresh selected-root/type/axiom checks pass; six semantic and two audit controls discriminate errors. Exact digest-input equations are parametric over an explicit32-byte byte hasher, not a proof of native SHA256. The140 finite native comparisons derive hashes from actual Lean encodings and compare complete original admission bytes.
+
+Complete command/behavior admission, context/evaluation safety and the Rust/library/compiler relation remain required. These are independent model roots, not completed native P1/P2 or whole P1–P8/Safety. No task checkbox closes. See [checkpoint057](../checkpoint-057.md) and [result](../evidence/registry-construction-001.json).
