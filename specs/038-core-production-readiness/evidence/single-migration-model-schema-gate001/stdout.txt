@@ -1,0 +1,36 @@
+/var/tmp/behavior-ir-core036-v2/w039/single-migration-model-checks/schema-gate/project/Core038/MigrationSingle.lean:54:76: error: unsolved goals
+m : Migration
+source target : Versioned
+row : References.Row
+h : source.behavior ≠ m.sourceBehavior ∨ target.behavior ≠ m.targetBehavior
+⊢ ¬source.schema = m.sourceSchema ∨ ¬target.schema = m.targetSchema →
+    refuse Code.schemaMismatch = refuse Code.behaviorMismatch
+/var/tmp/behavior-ir-core036-v2/w039/single-migration-model-checks/schema-gate/project/Core038/MigrationSingle.lean:59:73: error: unsolved goals
+m : Migration
+source target : Versioned
+row : References.Row
+pair : source.behavior = m.sourceBehavior ∧ target.behavior = m.targetBehavior
+shape : validRow source.program row = false
+⊢ ¬source.schema = m.sourceSchema ∨ ¬target.schema = m.targetSchema →
+    refuse Code.schemaMismatch = refuse Code.sourceInvalid
+/var/tmp/behavior-ir-core036-v2/w039/single-migration-model-checks/schema-gate/project/Core038/MigrationSingle.lean:69:0: error: Not a definitional equality: the left-hand side
+  transformOne
+    { sourceSchema := sourceSchema, targetSchema := targetSchema, sourceBehavior := m.sourceBehavior,
+      targetBehavior := m.targetBehavior, constants := m.constants, requirements := m.requirements,
+      transforms := m.transforms, retired := m.retired, digest := m.digest, summary := m.summary }
+    source target row
+is not definitionally equal to the right-hand side
+  transformOne m source target row
+/var/tmp/behavior-ir-core036-v2/w039/single-migration-model-checks/schema-gate/project/Core038/MigrationSingle.lean:72:42: error: Type mismatch
+  rfl
+has type
+  ?m.3 = ?m.3
+but is expected to have type
+  transformOne
+      { sourceSchema := sourceSchema, targetSchema := targetSchema, sourceBehavior := m.sourceBehavior,
+        targetBehavior := m.targetBehavior, constants := m.constants, requirements := m.requirements,
+        transforms := m.transforms, retired := m.retired, digest := m.digest, summary := m.summary }
+      source target row =
+    transformOne m source target row
+
+

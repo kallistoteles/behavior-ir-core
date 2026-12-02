@@ -6,7 +6,7 @@ sys.path[:0]=[str(R/'experiments/kernel037'),str(F/'inputs')]
 from runner import read,guarded
 sha=lambda raw:hashlib.sha256(raw).hexdigest()
 label=sys.argv[1];assert re.fullmatch('[a-z0-9-]+',label)
-controllers={'model_gate.py':('model-checks',2),'reference_model_gate.py':('reference-model-checks',1),'relational_model_gate.py':('relational-model-checks',1),'expression_model_gate.py':('expression-model-checks',1),'operation_typing_gate.py':('operation-typing-checks',1),'transition_model_gate.py':('transition-model-checks',1),'read_model_gate.py':('read-model-checks',1),'migration_model_gate.py':('migration-model-checks',1)}
+controllers={'model_gate.py':('model-checks',2),'reference_model_gate.py':('reference-model-checks',1),'relational_model_gate.py':('relational-model-checks',1),'expression_model_gate.py':('expression-model-checks',1),'operation_typing_gate.py':('operation-typing-checks',1),'transition_model_gate.py':('transition-model-checks',1),'read_model_gate.py':('read-model-checks',1),'migration_model_gate.py':('migration-model-checks',1),'single_migration_gate.py':('single-migration-model-checks',1)}
 subjects=[]
 for entry in sorted(guarded(E).iterdir()):
  if not re.fullmatch('[a-zA-Z0-9-]+',entry.name):continue

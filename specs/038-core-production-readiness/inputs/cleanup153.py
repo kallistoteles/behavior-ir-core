@@ -7,10 +7,12 @@ from runner import read,guarded
 from endpoint_baseline import executable_digest
 from phase_profile_logic import require_closed
 group,case,run=sys.argv[1:4]
-assert group == 'migration' and case.replace('-','').isalnum() and run.startswith('migration-model-') and run.replace('-','').isalnum()
+groups={'migration':('migration-model-checks','migration-model-'),'single-migration':('single-migration-model-checks','single-migration-model-')}
+assert group in groups and case.replace('-','').isalnum() and run.startswith(groups[group][1]) and run.replace('-','').isalnum()
+root_group=groups[group][0]
 sha=lambda raw:hashlib.sha256(raw).hexdigest()
 canonical=guarded(P/'reference-model-checks/proof2/compiled/kernel-literal-replay')
-candidate=guarded(P/'migration-model-checks'/case/'compiled/kernel-literal-replay')
+candidate=guarded(P/root_group/case/'compiled/kernel-literal-replay')
 assert candidate!=canonical
 rows=[]
 for path,name,codes in [(canonical,'reference-model-proof002',{0}),(candidate,run,{0,1})]:
@@ -18,7 +20,7 @@ for path,name,codes in [(canonical,'reference-model-proof002',{0}),(candidate,ru
  receipt,after=json.loads(rr),json.loads(aa);require_closed(receipt,after,codes)
  if path==candidate:
   assert case in receipt['argv']
-  assert json.loads(read(guarded(P/'migration-model-checks'/case/'subject.json')))['mode']=='proof'
+  assert json.loads(read(guarded(P/root_group/case/'subject.json')))['mode']=='proof'
  st=path.lstat();assert stat.S_ISREG(st.st_mode) and st.st_uid==os.getuid()
  assert st.st_size==119778536 and executable_digest(path)=='67cc9935885df98a1da699db3fa39f6a136c3e50289560e5f37d40b4e0bff733'
  rows.append({'path':str(path),'inode':st.st_ino,'device':st.st_dev,'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid,'nlink':st.st_nlink,'bytes':st.st_size,'allocated_bytes':st.st_blocks*512,'receipt_sha256':sha(rr),'source_after_sha256':sha(aa),'native_source_manifest':after['manifest']})
