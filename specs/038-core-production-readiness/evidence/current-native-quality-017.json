@@ -1,0 +1,93 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-041",
+  "source_git_parent": "84d1176a7d85b41f6259d189d10f9a0300a6e249",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "711c16067e3cff60e705dae56ed6c1ac668256b5709572dcef6bae8d09351ada",
+  "subject_sha256": "e09a7e3290acbb8f8dc424c1ca7248877a35456085773b9a63a64663a6f6aab6",
+  "source_after_sha256": "e77b943cb46448934688f6b83773dc962ac68b6a4b0edbaa7bef8e215f5b413e",
+  "files_manifest": {
+    "bytes": 253336,
+    "path": "source-inputs-50a999adf14bd18b9b6e2f466f60b02c753a95d7aa1c7bc0bb29ee44be6fcbd9.json",
+    "root_id": "work",
+    "sha256": "50a999adf14bd18b9b6e2f466f60b02c753a95d7aa1c7bc0bb29ee44be6fcbd9"
+  },
+  "native_input_files_rechecked": 1630,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1987,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 258,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 23.657
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 9.802
+    }
+  ],
+  "wall_ns": 1998190612881,
+  "profile_sha256": "cd0e596eeef00ca53643d6fcda4aaec77abe4df7852d64b0c59beae7e7dcf6c1",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11120912,
+      "sha256": "160860f3618667f7ce2013e17ba48fb2b16ca1d32645c3a622c055eedd97ee46"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10908416,
+      "sha256": "44edf9903ce8a17673c394e974dc450c5e0f24bfb8d3b55dd075cf07931fa261"
+    }
+  ],
+  "public_surface_items": 150,
+  "previous_native_quality": "evidence/current-native-quality-016.json",
+  "native_input_changes_since_canonical037": [
+    "crates/behavior-core/src/canonical.rs",
+    "crates/behavior-core/src/eval/work.rs",
+    "crates/behavior-core/src/record.rs",
+    "crates/behavior-store/src/documents/candidate_memo.rs",
+    "crates/behavior-store/src/store/incremental/workload_tests.rs",
+    "crates/behavior-verify/src/governance/trusted.rs"
+  ],
+  "native_inputs_added_since_canonical037": [
+    "crates/behavior-core/tests/value_normalization.rs",
+    "crates/behavior-store/tests/value_normalization_work.rs",
+    "crates/behavior-verify/tests/value_normalization.rs"
+  ],
+  "source_frames": [
+    {
+      "path": "specs/038-core-production-readiness/evidence/value-normalization-source-001.json",
+      "sha256": "fe2b43776d065f18582521b7e50262721a951527df37a58024a06197357c8efe"
+    },
+    {
+      "path": "specs/038-core-production-readiness/evidence/value-normalization-counter-source-001.json",
+      "sha256": "c10372ccba486896668e25d236735692e07c5ef877c3bd86d312eb4b74c517bd"
+    }
+  ],
+  "derivation_controller_sha256": "fa6a991ae67ed2a468f5989599fb2446df6e234ce6e4bd0290a599258987a713",
+  "scope": "Full current-source thirteen-stage canonical native suite after materialized-value normalization and test-only work-counter corrections. Exact actual input manifest, output digests, source-frame composition, compiled application identities and complete process closure checked. All other prior native input bytes unchanged. Counts are pass occurrences across repeated feature/default suites, not unique cases. Earlier canonical038/canonical040 WallLimit and canonical039 two failed work-counter assertions remain failures. Historical native primitive probe library identities are not reused as current-library attestations. Complete native/compiler/serde/carrier correspondence, P1-P8/Safety, all-language comparisons, complete performance/lifecycle and independent release remain required.",
+  "whole_product_complete": false
+}
