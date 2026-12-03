@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_extract073.py", line 215, in <module>
+    if __name__ == "__main__": main()
+                               ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_extract073.py", line 180, in main
+    raw_ir = read(llbc); ir = json.loads(raw_ir)
+  File "/data/repos/behavior-ir-core-033/experiments/kernel037/runner.py", line 22, in read
+    if path.stat().st_size > 32 * 1024**2: raise ValueError("ReceiptLimit")
+                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: ReceiptLimit

@@ -168,3 +168,8 @@ The unmodified production-generated eval::is_integer body agrees with independen
 ## Complete native admission acquisition072
 
 No new Core theorem is established. Complete actual admit_wire and build_module acquisition fail under frozen8GiB limits; the old small source control succeeds and reproduces all five generated Lean files. This localizes an analysis acquisition limitation without proving which pass causes it or a universal lower bound. Full P1/native release-program ownership and all P2–P8 obligations remain open. [Source/ownership map](admission-072.md), [checkpoint](../checkpoint-072.md) and [derived result](../evidence/admission-feasibility-072.json) retain the exact failures and controls.
+
+
+## Whole actual admission acquisition073
+
+The full configured root now has678 local structured bodies,18 exact native source-file bindings and all declaration counts retained. No added opacity/exclusion or edited generated body is used. This is acquisition/typecheck evidence, not P1: foreign primitive refinement and complete decoding/metadata/error/hash/read/migration/caller semantics remain. Aeneas rejects the forward-break representation and requires its named preset for the ordinary representation. Failed parent/resource outcomes are not promoted. Complete private gzip transports preserve both original IRs; restore raw paths before historical raw-only consumers. [Result](../evidence/admission-acquisition-073.json), [checkpoint](../checkpoint-073.md).

@@ -231,3 +231,8 @@ The actual analyzed integer dispatch body passes nine source-linked obligations 
 ## Checkpoint072 current-source note
 
 Native source is still exactly quality019 (1,631 inputs); no runtime or latency change. Complete actual admission/Module-constructor acquisition fails, while the existing small source control succeeds. Six forward capture/core-limit controls and complete compiler-library restoration with three rejecting controls pass. These are analysis readiness results, not P1–P8 or product readiness. All required open release/language/Safety/performance/lifecycle rows remain open; mixed historical rows above must not be interpreted as a complete current-source release matrix. See checkpoint-072.md.
+
+
+## Checkpoint073 current-source note
+
+Quality019 still binds all1,631 unchanged native inputs. Full configured admission acquisition succeeds (678 local bodies); Aeneas translation/source correspondence remains open. The ordinary producer cache overflow remains failed. Performance workload contract now exists; complete harness/full-eight comparisons and measurements are still missing. No new runtime improvement, Core proof, latency or release acceptance follows. See checkpoint-073.md.

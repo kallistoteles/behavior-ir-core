@@ -1,0 +1,21 @@
+{
+  "format": "core038.allocation-selector-frame046.v1",
+  "before_sha256": "9ab1d7ebbe2d3328af82f1bffd744edc4c972c64313812a91a6b96cee7712b38",
+  "after_sha256": "0b7c63d7b5f32bfb51176f491949dc6bf0b234139df759c31594bc7c80d98867",
+  "patches": [
+    {
+      "before": "'phase44','phase45'):",
+      "after": "'phase44','phase45','phase46'):"
+    },
+    {
+      "before": "'phase45':'phase44'}[phase])",
+      "after": "'phase45':'phase44','phase46':'phase45'}[phase])"
+    },
+    {
+      "before": "'--phase44','--phase45'):",
+      "after": "'--phase44','--phase45','--phase46'):"
+    }
+  ],
+  "exact_inverse_verified": true,
+  "bootstrap_scope": "Direct lightweight unknown-selector control before any profile selection or native tool invocation. Preceding phase45 expired after publication; this is not described as an admitted phase45 run. No repair/clock/resource reset."
+}

@@ -391,3 +391,8 @@ Assessment covers FR-001–FR-014, SC-001–SC-006, all nine user-story acceptan
 ## Checkpoint072 — complete admission acquisition and forward capture
 
 Whole native admit_wire and complete Module constructor fail acquisition at the frozen8GiB boundary; the small071 control still succeeds and regenerates five identical Lean files. The first RootFreeFloor/killed-leftover attempt remains a failure. Three genuine capture/core-limit/self-capture red/green loops finish with six passing controls; complete3,600-file library restoration and three rejection controls pass under actual exclusive role observations. Native quality019 inputs remain unchanged. Complete P1/release ownership, P2–P8, latency/lifecycle and independent release remain open; T039/T040/T052 and all previous task checkboxes retain their status. See checkpoint-072.md and evidence/admission-feasibility-072.json.
+
+
+## Checkpoint073 — whole actual admission graph acquired
+
+Complete configured admit_wire acquisition now includes678 local structured bodies and18 exact native source files. Aeneas rejects outer-loop breaks or the absent named preset; no native proof/root closes. Keep every wrapper/CacheGrowth failure and all raw IR bytes in bounded verified private transports. The required performance.json now exists as an actual-source/hardware-bound four-cell128-sample/full-eight/lifecycle contract, but the complete harness and measurements remain open. T030/T038–T040/T048/T049 and every previous checkbox remain unchecked. See checkpoint-073.md and evidence/admission-acquisition-073.json.
