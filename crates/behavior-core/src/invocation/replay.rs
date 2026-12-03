@@ -60,7 +60,6 @@ impl ModuleBinding {
 #[derive(Debug, Clone)]
 pub struct PreparedInvocationReplay {
     stored: Json,
-    original_text: String,
     module: ModuleBinding,
 }
 
@@ -74,7 +73,6 @@ pub fn prepare_invocation_replay(
     let stored = decode_replay_record(module, text)?;
     Ok(PreparedInvocationReplay {
         stored,
-        original_text: text.into(),
         module: ModuleBinding::new(module),
     })
 }
@@ -330,12 +328,9 @@ fn reproduce_invocation_replay_with(
     )>,
 ) -> Result<ReproducedInvocationReplay, ReplayError> {
     prepared.module.check(module)?;
-    let reproduced = match retained {
-        None => reproduce_record(module, &prepared.original_text)?,
-        Some(retained) => {
-            reproduce_record_with_retained(module, &prepared.original_text, Some(retained))?
-        }
-    };
+    // Preparation owns this exact decoded value; its fields have no public
+    // mutation/deserialization path. Full module binding is checked above.
+    let reproduced = reproduce_record_with_retained(module, &prepared.stored, retained)?;
     let comparison = crate::record::compare(&prepared.stored, reproduced.as_json());
     if !comparison.matches {
         // compare constructs every mismatch with its nonempty first difference.
@@ -616,6 +611,88 @@ mod tests {
                 .unwrap();
         let record = std::fs::read_to_string(root.join("records/M08-H-D.invocation.json")).unwrap();
         (module, record)
+    }
+
+    #[cfg(feature = "validation-work")]
+    #[test]
+    fn prepared_replay_reuses_decoded_refusal() {
+        struct MissingResolver;
+        impl Resolver for MissingResolver {
+            fn exists(&self, _: &EntityKey) -> bool {
+                false
+            }
+            fn value(&self, _: &EntityKey) -> Option<Json> {
+                None
+            }
+            fn data_version(&self) -> String {
+                "prepared-replay067".into()
+            }
+        }
+        let (module, _) = original();
+        let requested = RequestedInvocation {
+            capability: "missing_capability_067".into(),
+            bindings: BTreeMap::new(),
+            input: json!({}),
+            context: json!({}),
+        };
+        let refusal = resolve(&module, &requested, &MissingResolver)
+            .err()
+            .unwrap();
+        let record =
+            refusal_record(&module, &requested.as_json(), "prepared-replay067", refusal).unwrap();
+        assert_eq!(record.outcome_kind(), "pre_evaluation_refusal");
+        assert!(record.as_json()["outcome"].get("decode_evidence").is_none());
+        crate::eval::work::reset();
+        let prepared = prepare_invocation_replay(&module, &record.to_json_string()).unwrap();
+        assert_eq!(crate::eval::work::read().strict_decode_calls, 1);
+        crate::eval::work::reset();
+        let reproduced = reproduce_invocation_replay(&module, &prepared).unwrap();
+        let work = crate::eval::work::read();
+        assert!(reproduced.replay_result().matches);
+        assert_eq!(reproduced.stored(), record.as_json());
+        assert_eq!(
+            work.strict_decode_calls, 0,
+            "preparation already decoded the exact immutable replay input"
+        );
+    }
+
+    #[test]
+    fn prepared_replay_keeps_full_record_comparison() {
+        let (module, text) = original();
+        let mut prepared = prepare_invocation_replay(&module, &text).unwrap();
+        prepared.stored["record_id"] = json!("invocation:wrong");
+        assert!(matches!(
+            reproduce_invocation_replay(&module, &prepared),
+            Err(ReplayError::InvalidRecord(_))
+        ));
+    }
+
+    #[test]
+    fn prepared_replay_keeps_header_and_subject_checks() {
+        let (module, text) = original();
+        for (field, expected) in [
+            ("format", "format: expected behavior.invocation_record.v1"),
+            ("behavior_version", "behavior_version: different module"),
+            ("schema", "schema: different schema"),
+        ] {
+            let mut prepared = prepare_invocation_replay(&module, &text).unwrap();
+            // Deliberate internal invariant violation; safe external callers
+            // cannot mutate the decoded owner or bypass its constructor.
+            prepared.stored[field] = json!("wrong");
+            assert_eq!(
+                reproduce_invocation_replay(&module, &prepared)
+                    .unwrap_err()
+                    .to_string(),
+                expected
+            );
+        }
+        let mut prepared = prepare_invocation_replay(&module, &text).unwrap();
+        prepared.module.representation.push(' ');
+        prepared.stored["format"] = json!("wrong");
+        assert!(matches!(
+            reproduce_invocation_replay(&module, &prepared),
+            Err(ReplayError::ModuleRepresentationMismatch { .. })
+        ));
     }
 
     #[test]

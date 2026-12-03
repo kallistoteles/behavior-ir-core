@@ -1,0 +1,17 @@
+{
+  "format": "core038.commit-cost-trace-plan.v1",
+  "declared_before_trace": true,
+  "tracer": "/nix/store/088p1bsyjryahsfq6rac8cbgpfxn202j-strace-7.2/bin/strace",
+  "tracer_sha256": "7c733d7de800c1896ab01f968084bf022c759f9b7e78857df78aa1b67a6cc2c2",
+  "binary_sha256": "0402b4a061cfdf5cc2050a383c0b97dbfc72b6a6e3ddae0a6ab8c3c637710ff6",
+  "compiled_build": "commit-cost-build001",
+  "case": {
+    "population": 256,
+    "history": 8,
+    "warmup": 0,
+    "samples": 2
+  },
+  "method": "Launch a new owned frozen diagnostic executable under the already installed pinned strace; no attach or unrelated process access. Capture only sync/rename syscalls. Distinguish measured support/event publications from later audit reads by positive staging-file-sync\u2192rename\u2192immediate-directory-sync pairs, rather than adding every sync of a named file. Compare all17 originals against both untraced repetitions.",
+  "interpretation": "All role groups include additional reads/audits and are not commit-only. Only the four positively identified support/event publication pairs refer to measured commits. Reported syscall wall times include tracing/scheduling and microsecond reporting precision; they do not prove CPU time, intrinsic device latency, a lower bound or an architecture change. Pair costs and Native spans are observations from this same traced run; instrumentation/tracing timings are not product latency. Preserve every barrier.",
+  "resources": "Eligible phase40, unchanged original clocks and all existing resource caps. Actual production source already restored and rechecked; frozen executable retains distinct compiled variant identity. No installs, source mutation, changed semantics or trust/finality/identity."
+}

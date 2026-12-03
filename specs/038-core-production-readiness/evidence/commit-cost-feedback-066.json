@@ -1,0 +1,434 @@
+{
+  "format": "core038.commit-cost-feedback-batch.v1",
+  "results": {
+    "baseline1": {
+      "format": "core038.commit-cost-feedback.v1",
+      "label": "baseline1",
+      "case": {
+        "population": 256,
+        "history": 8,
+        "warmup": 0,
+        "samples": 2
+      },
+      "native_result": {
+        "amortization": [
+          {
+            "establishment_plus_native_operations_ns": 2237412245,
+            "operations": 1
+          }
+        ],
+        "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+        "debug_assertions": false,
+        "establishment_ns": 2101927273,
+        "final_audit_ns": 40842497,
+        "final_history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "format": "core038.native-endpoint-baseline.v1",
+        "full_original_eight_observations": false,
+        "history_acquisition_ns": 1298399275,
+        "initial_history": 8,
+        "journal_creation_ns": 132534748,
+        "p50_ns": 135484972,
+        "p95_ns": 148003742,
+        "population": 256,
+        "program_ns": 1203684,
+        "sample_count": 2,
+        "samples": [
+          {
+            "action": "finish",
+            "affected_entities": 1,
+            "audit_ns": 9460370,
+            "commit_with_recovery_ns": 105823161,
+            "complete_ns": 135484972,
+            "decode_ns": 22435,
+            "delivery_ns": 5663323,
+            "directory_syncs": 1,
+            "exact_reply_history_record_support": true,
+            "file_syncs": 1,
+            "history": {
+              "format": "behavior.history_ref.v1",
+              "position": 9,
+              "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+              "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+              "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+            },
+            "index": 0,
+            "position": 9,
+            "prepare_ns": 23974813,
+            "reference_ns": 62110352,
+            "response_bytes": 104332,
+            "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497"
+          },
+          {
+            "action": "activate",
+            "affected_entities": 1,
+            "audit_ns": 9806892,
+            "commit_with_recovery_ns": 101082307,
+            "complete_ns": 148003742,
+            "decode_ns": 31032,
+            "delivery_ns": 18376018,
+            "directory_syncs": 1,
+            "exact_reply_history_record_support": true,
+            "file_syncs": 1,
+            "history": {
+              "format": "behavior.history_ref.v1",
+              "position": 10,
+              "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+              "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+              "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+            },
+            "index": 1,
+            "position": 10,
+            "prepare_ns": 28513167,
+            "reference_ns": 67482179,
+            "response_bytes": 104770,
+            "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+          }
+        ],
+        "scope": "Current Session/Journal endpoint diagnostic; external Safety certification and full-eight materialization excluded; reference/audit charged separately.",
+        "warmup": 0,
+        "whole_product_complete": false
+      },
+      "binary_sha256": "2bd4951150b82a5c0e667fe440569cf7cc06ba0298d441a10fe6786d81b6f716",
+      "compiled_source_manifest": {
+        "bytes": 253482,
+        "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+        "root_id": "work",
+        "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+      },
+      "runtime_source_manifest": {
+        "bytes": 253482,
+        "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+        "root_id": "work",
+        "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+      },
+      "native_process_wall_ns": 4325156638,
+      "diagnostic_subset_within_budget": false,
+      "controller_sha256": "16327dfc03d06feff70fbe4089636706c83c7e719ffa4ef9ddd1e8d64191b96d",
+      "plan_sha256": "5508f567112a06f3f098670fbb6231e5aa1180631d7257c4d1c8411f466e37a6",
+      "scope": "Red-capable real Session/Journal operation diagnostic. Two observations are a short feedback signal, not product latency quantiles or full original-eight/Safety/lifecycle/release qualification. Preserve frozen256-object/history8 operation and exact17 original-file repetition; minimise measured sample count and use2-object control. Do not remove mandatory checks/durability to obtain a smaller repro. The original128-observation case and full production goals remain required.",
+      "whole_product_complete": false
+    },
+    "baseline2": {
+      "format": "core038.commit-cost-feedback.v1",
+      "label": "baseline2",
+      "case": {
+        "population": 256,
+        "history": 8,
+        "warmup": 0,
+        "samples": 2
+      },
+      "native_result": {
+        "amortization": [
+          {
+            "establishment_plus_native_operations_ns": 2528862549,
+            "operations": 1
+          }
+        ],
+        "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+        "debug_assertions": false,
+        "establishment_ns": 2370668359,
+        "final_audit_ns": 39542731,
+        "final_history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "format": "core038.native-endpoint-baseline.v1",
+        "full_original_eight_observations": false,
+        "history_acquisition_ns": 1286243727,
+        "initial_history": 8,
+        "journal_creation_ns": 127346209,
+        "p50_ns": 158194190,
+        "p95_ns": 161338403,
+        "population": 256,
+        "program_ns": 1235308,
+        "sample_count": 2,
+        "samples": [
+          {
+            "action": "finish",
+            "affected_entities": 1,
+            "audit_ns": 9590431,
+            "commit_with_recovery_ns": 112438766,
+            "complete_ns": 158194190,
+            "decode_ns": 19262,
+            "delivery_ns": 20610136,
+            "directory_syncs": 1,
+            "exact_reply_history_record_support": true,
+            "file_syncs": 1,
+            "history": {
+              "format": "behavior.history_ref.v1",
+              "position": 9,
+              "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+              "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+              "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+            },
+            "index": 0,
+            "position": 9,
+            "prepare_ns": 25124774,
+            "reference_ns": 62380764,
+            "response_bytes": 104332,
+            "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497"
+          },
+          {
+            "action": "activate",
+            "affected_entities": 1,
+            "audit_ns": 9450259,
+            "commit_with_recovery_ns": 110196614,
+            "complete_ns": 161338403,
+            "decode_ns": 50865,
+            "delivery_ns": 20896753,
+            "directory_syncs": 1,
+            "exact_reply_history_record_support": true,
+            "file_syncs": 1,
+            "history": {
+              "format": "behavior.history_ref.v1",
+              "position": 10,
+              "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+              "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+              "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+            },
+            "index": 1,
+            "position": 10,
+            "prepare_ns": 30192593,
+            "reference_ns": 67375185,
+            "response_bytes": 104770,
+            "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+          }
+        ],
+        "scope": "Current Session/Journal endpoint diagnostic; external Safety certification and full-eight materialization excluded; reference/audit charged separately.",
+        "warmup": 0,
+        "whole_product_complete": false
+      },
+      "binary_sha256": "2bd4951150b82a5c0e667fe440569cf7cc06ba0298d441a10fe6786d81b6f716",
+      "compiled_source_manifest": {
+        "bytes": 253482,
+        "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+        "root_id": "work",
+        "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+      },
+      "runtime_source_manifest": {
+        "bytes": 253482,
+        "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+        "root_id": "work",
+        "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+      },
+      "native_process_wall_ns": 4459596886,
+      "diagnostic_subset_within_budget": false,
+      "controller_sha256": "16327dfc03d06feff70fbe4089636706c83c7e719ffa4ef9ddd1e8d64191b96d",
+      "plan_sha256": "5508f567112a06f3f098670fbb6231e5aa1180631d7257c4d1c8411f466e37a6",
+      "scope": "Red-capable real Session/Journal operation diagnostic. Two observations are a short feedback signal, not product latency quantiles or full original-eight/Safety/lifecycle/release qualification. Preserve frozen256-object/history8 operation and exact17 original-file repetition; minimise measured sample count and use2-object control. Do not remove mandatory checks/durability to obtain a smaller repro. The original128-observation case and full production goals remain required.",
+      "whole_product_complete": false
+    },
+    "small": {
+      "format": "core038.commit-cost-feedback.v1",
+      "label": "small",
+      "case": {
+        "population": 2,
+        "history": 8,
+        "warmup": 0,
+        "samples": 2
+      },
+      "native_result": {
+        "amortization": [
+          {
+            "establishment_plus_native_operations_ns": 101578722,
+            "operations": 1
+          }
+        ],
+        "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+        "debug_assertions": false,
+        "establishment_ns": 73976964,
+        "final_audit_ns": 1295724,
+        "final_history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:ac2de9f7e10aed44f2d581d1e1578635fc0ea40641446f8e8c7aa19c15ce87bf",
+          "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+          "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+        },
+        "format": "core038.native-endpoint-baseline.v1",
+        "full_original_eight_observations": false,
+        "history_acquisition_ns": 200010330,
+        "initial_history": 8,
+        "journal_creation_ns": 6625429,
+        "p50_ns": 27544057,
+        "p95_ns": 27601758,
+        "population": 2,
+        "program_ns": 1317838,
+        "sample_count": 2,
+        "samples": [
+          {
+            "action": "finish",
+            "affected_entities": 1,
+            "audit_ns": 433571,
+            "commit_with_recovery_ns": 22275033,
+            "complete_ns": 27601758,
+            "decode_ns": 11399,
+            "delivery_ns": 3413119,
+            "directory_syncs": 1,
+            "exact_reply_history_record_support": true,
+            "file_syncs": 1,
+            "history": {
+              "format": "behavior.history_ref.v1",
+              "position": 9,
+              "record": "sha256:41e427ac23537b0596de297950aa3ebbb829c85f84ffefb8e54952aef187fddc",
+              "state": "sha256:1efe48bc38f3e99b4f364fdb4e8ebd7155c2c421eba4e85db587ddf98803d7ea",
+              "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+            },
+            "index": 0,
+            "position": 9,
+            "prepare_ns": 1901432,
+            "reference_ns": 7646251,
+            "response_bytes": 2732,
+            "response_sha256": "0e41d313b33731ce4ed805ad5bd6eea14a4aec65319c6333b00f394c16ecdd6e"
+          },
+          {
+            "action": "activate",
+            "affected_entities": 1,
+            "audit_ns": 430075,
+            "commit_with_recovery_ns": 21799495,
+            "complete_ns": 27544057,
+            "decode_ns": 20871,
+            "delivery_ns": 3483334,
+            "directory_syncs": 1,
+            "exact_reply_history_record_support": true,
+            "file_syncs": 1,
+            "history": {
+              "format": "behavior.history_ref.v1",
+              "position": 10,
+              "record": "sha256:ac2de9f7e10aed44f2d581d1e1578635fc0ea40641446f8e8c7aa19c15ce87bf",
+              "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+              "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+            },
+            "index": 1,
+            "position": 10,
+            "prepare_ns": 2239728,
+            "reference_ns": 8011105,
+            "response_bytes": 3156,
+            "response_sha256": "6f8fe6638020e038d282abcca3d155322377be6635a7b8c41cfc9f010d672b44"
+          }
+        ],
+        "scope": "Current Session/Journal endpoint diagnostic; external Safety certification and full-eight materialization excluded; reference/audit charged separately.",
+        "warmup": 0,
+        "whole_product_complete": false
+      },
+      "binary_sha256": "2bd4951150b82a5c0e667fe440569cf7cc06ba0298d441a10fe6786d81b6f716",
+      "compiled_source_manifest": {
+        "bytes": 253482,
+        "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+        "root_id": "work",
+        "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+      },
+      "runtime_source_manifest": {
+        "bytes": 253482,
+        "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+        "root_id": "work",
+        "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+      },
+      "native_process_wall_ns": 382999997,
+      "diagnostic_subset_within_budget": true,
+      "controller_sha256": "16327dfc03d06feff70fbe4089636706c83c7e719ffa4ef9ddd1e8d64191b96d",
+      "plan_sha256": "5508f567112a06f3f098670fbb6231e5aa1180631d7257c4d1c8411f466e37a6",
+      "scope": "Red-capable real Session/Journal operation diagnostic. Two observations are a short feedback signal, not product latency quantiles or full original-eight/Safety/lifecycle/release qualification. Preserve frozen256-object/history8 operation and exact17 original-file repetition; minimise measured sample count and use2-object control. Do not remove mandatory checks/durability to obtain a smaller repro. The original128-observation case and full production goals remain required.",
+      "whole_product_complete": false
+    }
+  },
+  "identical_repeated_original_files": [
+    {
+      "path": "journal/journal-00000000000000000000.json",
+      "bytes": 83096,
+      "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+    },
+    {
+      "path": "journal/journal-00000000000000000001.json",
+      "bytes": 120750,
+      "sha256": "333f1c846221d6bc37b987d4069cf5283136a78c9dbb7dfb9597b9385cadb4c3"
+    },
+    {
+      "path": "journal/journal-00000000000000000002.json",
+      "bytes": 121157,
+      "sha256": "62960a11d4b0dad94c117807ecd9e61105dcda01cc4c06ff10e5d2c68249aded"
+    },
+    {
+      "path": "journal/journal-00000000000000000003.json",
+      "bytes": 120750,
+      "sha256": "2abc10df9df6688c64ffba0887f156b239e9ea1e40f7c71a34f2fe2443dfb3ef"
+    },
+    {
+      "path": "journal/journal-00000000000000000004.json",
+      "bytes": 121157,
+      "sha256": "8f833226b1dad89a808ce9a1e8ef8d62386664417e1dcb1ce38cb13b5663db01"
+    },
+    {
+      "path": "journal/journal-00000000000000000005.json",
+      "bytes": 120750,
+      "sha256": "11facc09f90897f6f129c6aca6093661a3544b658782da72e0d0573dca7393f5"
+    },
+    {
+      "path": "journal/journal-00000000000000000006.json",
+      "bytes": 121157,
+      "sha256": "edf1c2825fabac092763fb64dc86419a59678c8948d04a229ed6ef44efa2625d"
+    },
+    {
+      "path": "journal/journal-00000000000000000007.json",
+      "bytes": 120750,
+      "sha256": "e3026a215765aed0b4efd464d7edd495dc6c1adb08d3c9cbcc59838d4dda32a1"
+    },
+    {
+      "path": "journal/journal-00000000000000000008.json",
+      "bytes": 121157,
+      "sha256": "3fc1363b07e44c19f5217b1ccd94afea3287db90384b4c8a31070ae54dd4ee24"
+    },
+    {
+      "path": "journal/journal-00000000000000000009.json",
+      "bytes": 120751,
+      "sha256": "2064bb95c950b0c3d229bd134c4946751e2964d540ecf06cc7f5345f30c7d8f6"
+    },
+    {
+      "path": "journal/journal-00000000000000000010.json",
+      "bytes": 121163,
+      "sha256": "6798e31a47611f2bc949496ac5d08674f55d821c6c6ec35aa37a577a82a90f92"
+    },
+    {
+      "path": "journal/operation-operation-0000.json",
+      "bytes": 330938,
+      "sha256": "e63752171783d89bc47142c0d02d700ca9755ef97c6112a94008c6907c1971f3"
+    },
+    {
+      "path": "journal/operation-operation-0001.json",
+      "bytes": 332369,
+      "sha256": "4dafe05216b7e08e7433dc7d5ff92d4bcbdffd29d0c7af538133ab1da443375f"
+    },
+    {
+      "path": "journal/writer.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "responses/response-0000.json",
+      "bytes": 104332,
+      "sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497"
+    },
+    {
+      "path": "responses/response-0001.json",
+      "bytes": 104770,
+      "sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+    },
+    {
+      "path": "restart-contract.json",
+      "bytes": 822,
+      "sha256": "68b3776aa62282fd6294747c2c75305476fdbfe498fbc1b78b300b3f4c06e71b"
+    }
+  ],
+  "repeated_latency_miss": true,
+  "small_population_control_within_budget": true,
+  "whole_product_complete": false
+}

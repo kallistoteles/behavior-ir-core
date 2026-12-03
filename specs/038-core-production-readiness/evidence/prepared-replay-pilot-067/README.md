@@ -1,0 +1,9 @@
+# Complete066/067 evidence package
+
+[inputs.tar.xz](inputs.tar.xz) is a complete standard tar/xz archive:8,321,696bytes, SHA256 `9db85cbe5c988b292141e5102fcfbfe5775f37ab95e09c473728b7959b3b5c8d`. [manifest.json](manifest.json) maps830 original files to670 complete content-addressed payloads, with original paths, modes, owners and timestamps and owned-directory modes. Three complete frozen binaries, source/control frames, commands, good/failed runs and every measured original are retained. The nested baseline archive retains all422 baseline files, including its timing/restart results, with original directory/file modes.
+
+Read the manifest before restoring. Recreate indexed paths in a staging root or their explicitly owned original roots; restore every full payload and metadata and verify all identities before historical raw-only consumers. Other unchanged Native/tool/dependency inputs remain bound to the exact external Git parent `cd356a8d48f6bb13e1f8ef345956ea1cc818020b`. Prior065 evidence remains a separate complete published dependency, with its own restoration pointer. No proof export or historical cleanup plan is truncated.
+
+The retention helper's actual missing-module red precedes implementation. Six omission/container/digest/duplicate/protected-path/historical-source controls pass; the additional rehashed-container payload control passes as well. The complete archive is roundtrip checked privately and after publication-copy, with fsynced complete bodies and directories. Post-package publication capacity adjustments and their failed preflight/source frame are recorded separately in the owning Git commit; they do not alter archive members or Native acceptance.
+
+This package preserves an accepted native research increment. Whole-Core Rust/Lean P1–P8, full original-eight/Safety,50/100ms product/lifecycle and independent release remain open. See [checkpoint067](../../checkpoint-067.md).

@@ -293,3 +293,8 @@ The fresh065 baseline endpoint root is retained by shared-record-baseline-preser
 
 
 Nine further duplicate worktree tar bodies retain complete reachable Git objects, original standard manifests and fsynced byte-checked private mirrors: constructed-history, publication-check, transition-model, read-model, migration-model, single-migration-model, relational-model, value-normalization and acceptance-products064. Each archive-reference.json and README records its original path and exact restoration procedure. Total duplicate worktree bytes reclaimed:28,833,348. This supplies publication/Git reserve without changing caps, unique evidence or historical outcomes.
+
+
+## Prepared replay067 / commit diagnosis066
+
+[Complete package](prepared-replay-pilot-067/README.md): standard8,321,696-byte tar/xz, SHA256 `9db85cbe5c988b292141e5102fcfbfe5775f37ab95e09c473728b7959b3b5c8d`,830 original-file mappings/670 full payloads. Complete source/control/binary/output/failure evidence is retained. Restore original indexed paths and metadata before raw-only consumers; current Native quality019 is separate from historical archive integrity and still does not establish whole production readiness. Three old duplicate public bodies are qualified against exact published Git objects and existing fsynced full private mirrors; their archive-reference.json/RESTORE-067.md files preserve full identities and restoration. The first capacity preflight failed on an already absent body before any write/unlink; its complete before/after source is retained separately.

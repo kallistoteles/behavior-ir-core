@@ -1,0 +1,20 @@
+
+running 1 test
+invocation::replay::tests::prepared_replay_reuses_decoded_refusal --- FAILED
+
+failures:
+
+---- invocation::replay::tests::prepared_replay_reuses_decoded_refusal stdout ----
+
+thread 'invocation::replay::tests::prepared_replay_reuses_decoded_refusal' (847089) panicked at crates/behavior-core/src/invocation/replay.rs:658:9:
+assertion `left == right` failed: preparation already decoded the exact immutable replay input
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    invocation::replay::tests::prepared_replay_reuses_decoded_refusal
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 42 filtered out; finished in 0.00s
+

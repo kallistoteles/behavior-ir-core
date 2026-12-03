@@ -1325,6 +1325,11 @@ fn decode_replay_record(module: &Module, text: &str) -> Result<Json, ReplayError
         } else {
             parse(text)?
         };
+    check_replay_record_header(module, &stored)?;
+    Ok(stored)
+}
+
+fn check_replay_record_header(module: &Module, stored: &Json) -> Result<(), ReplayError> {
     if stored["format"] != "behavior.invocation_record.v1" {
         return Err("format: expected behavior.invocation_record.v1".into());
     }
@@ -1334,22 +1339,18 @@ fn decode_replay_record(module: &Module, text: &str) -> Result<Json, ReplayError
     if stored["schema"] != json!(crate::schema(module).hash) {
         return Err("schema: different schema".into());
     }
-    Ok(stored)
-}
-
-fn reproduce_record(module: &Module, text: &str) -> Result<InvocationRecord, ReplayError> {
-    reproduce_record_with_retained(module, text, None)
+    Ok(())
 }
 
 fn reproduce_record_with_retained(
     module: &Module,
-    text: &str,
+    stored: &Json,
     retained: Option<(
         &crate::eval::prepared::PreparedSnapshot,
         &crate::eval::prepared::CheckedEvaluation,
     )>,
 ) -> Result<InvocationRecord, ReplayError> {
-    let stored = decode_replay_record(module, text)?;
+    check_replay_record_header(module, stored)?;
     if let Some(evidence) = stored["outcome"].get("decode_evidence") {
         let dv = stored["data_version"].as_str().unwrap_or_default();
         let expected = match evidence["source_kind"].as_str() {

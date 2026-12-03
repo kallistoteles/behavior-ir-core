@@ -1,0 +1,199 @@
+{
+  "format": "core038.commit-cost-instrument-source.v1",
+  "native_files": [
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/0-before.rs",
+        "bytes": 46887,
+        "sha256": "ca163c690dd30430179d65d4f818033f4f7bb576066b6dddd1256d7cdc201ad9"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/0-after.rs",
+        "bytes": 47143,
+        "sha256": "02c71513e8ca17112e3ebcd78f74dbf98d4efd3920a8e7faf3f725b91855ae2c"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/lib.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/1-before.rs",
+        "bytes": 6365,
+        "sha256": "c5f4dedebd0173794c4160cf6766dae8789b6860a1dcafaf96e172364591da22"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/1-after.rs",
+        "bytes": 7967,
+        "sha256": "b9e972e80f6cbc73ee3f5109f3b6469b555c938534a9a165a1b62b9ddeb86670"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/recovery.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/2-before.rs",
+        "bytes": 8416,
+        "sha256": "2f336645dadeb6bc2108349e0f554f12d2c78faacc7a010ec8142c607f333df3"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/2-after.rs",
+        "bytes": 8506,
+        "sha256": "0cb1e08a21cc2e7fa6198da8438784788fa20567ddd3b711edb916d6a4a66a7c"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/3-before.rs",
+        "bytes": 153981,
+        "sha256": "998914269ab204610d7ed8f6361f25bc16596fe5a4ed710c25abc9d58771d6cc"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/3-after.rs",
+        "bytes": 154671,
+        "sha256": "11fef79edb597cc35a3d76b741b7d1b8c0ca668ab41c147211ff0357b7abb55e"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/4-before.rs",
+        "bytes": 39257,
+        "sha256": "0c768d302e2d81a47c7cb56ba422591334f8dd5b57d27df459a83adb691a3dc9"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/commit-cost066-probe001/native-frames/4-after.rs",
+        "bytes": 39739,
+        "sha256": "17e51964df1b2c4bd3f13262b3631e1186b09c893a3397b69bceacb0d924a322"
+      }
+    }
+  ],
+  "patches": [
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "    pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {",
+      "after": "    pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {\n        let _core066_total = crate::core066_cost::span(0);"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "        let original_text = observation.to_json_string();",
+      "after": "        let core066_encode = crate::core066_cost::span(1);\n        let original_text = observation.to_json_string();\n        drop(core066_encode);\n        let core066_provenance = crate::core066_cost::span(2);"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "            observation.diagnostics(),\n        )?;\n        pending.recovery_id",
+      "after": "            observation.diagnostics(),\n        )?;\n        drop(core066_provenance);\n        pending.recovery_id"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "        self.status = SessionStatus::Quarantined;\n        let record = crate::recovery::RecoveryRecord {\n            format: crate::recovery::FORMAT.into(),",
+      "after": "        self.status = SessionStatus::Quarantined;\n        let core066_record = crate::core066_cost::span(3);\n        let record = crate::recovery::RecoveryRecord {\n            format: crate::recovery::FORMAT.into(),"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "            provenance: Some(provenance),\n        };\n        self.store\n            .backend()\n            .save_operation",
+      "after": "            provenance: Some(provenance),\n        };\n        drop(core066_record);\n        let core066_save = crate::core066_cost::span(4);\n        self.store\n            .backend()\n            .save_operation"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "        self.status = SessionStatus::Prepared;\n        self.commit()\n",
+      "after": "        drop(core066_save);\n        self.status = SessionStatus::Prepared;\n        self.commit()\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "    fn accepted(&mut self, parent: &HistoryRef, publication: Committed) -> Confirmed {",
+      "after": "    fn accepted(&mut self, parent: &HistoryRef, publication: Committed) -> Confirmed {\n        let _core066_accepted = crate::core066_cost::span(11);"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "        context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,\n    ) -> R<Committed> {\n        let _document_scope = self.document_scope();",
+      "after": "        context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,\n    ) -> R<Committed> {\n        let _core066_store = crate::core066_cost::span(5);\n        let _document_scope = self.document_scope();"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "        let (parent_versions, derived_reads, derived_writes, derived_facts) =\n            self.rederive(module, &at_schema, parent, &bundle.record)?;",
+      "after": "        let core066_rederive = crate::core066_cost::span(6);\n        let (parent_versions, derived_reads, derived_writes, derived_facts) =\n            self.rederive(module, &at_schema, parent, &bundle.record)?;\n        drop(core066_rederive);"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "        let record = TransitionRecord {\n            format: if v2 {",
+      "after": "        let core066_product = crate::core066_cost::span(7);\n        let record = TransitionRecord {\n            format: if v2 {"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "        let carry = self.validate_incremental_child_at(\n            module,\n            parent,",
+      "after": "        drop(core066_product);\n        let core066_child = crate::core066_cost::span(8);\n        let carry = self.validate_incremental_child_at(\n            module,\n            parent,"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "        // 5. The atomic compare-and-set.\n",
+      "after": "        drop(core066_child);\n        // 5. The atomic compare-and-set.\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "        match self\n            .backend\n            .commit(\n                &head.last_record,\n                &versions,\n                &removals,\n                &ref_changes,\n                &record,\n                &new_head,\n            )\n            .map_err(backend_err)?\n        {",
+      "after": "        let core066_backend = crate::core066_cost::span(9);\n        let core066_outcome = self\n            .backend\n            .commit(\n                &head.last_record,\n                &versions,\n                &removals,\n                &ref_changes,\n                &record,\n                &new_head,\n            )\n            .map_err(backend_err)?;\n        drop(core066_backend);\n        match core066_outcome {"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "                self.carry_incremental_child(carry, &new_head, &versions, &removals, &ref_changes);",
+      "after": "                let core066_carry = crate::core066_cost::span(10);\n                self.carry_incremental_child(carry, &new_head, &versions, &removals, &ref_changes);\n                drop(core066_carry);"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "    fn validate_snapshot_full(&self, module: &Module, position: u64) -> R<SeedFacts> {",
+      "after": "    fn validate_snapshot_full(&self, module: &Module, position: u64) -> R<SeedFacts> {\n        let _core066_full = crate::core066_cost::span(16);"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "            behavior_core::record::reproduce_observed_with(module, &record.to_string(), &facts)\n                .map(|(_, observed)| observed)",
+      "after": "            let _core066_fallback = crate::core066_cost::span(17);\n            behavior_core::record::reproduce_observed_with(module, &record.to_string(), &facts)\n                .map(|(_, observed)| observed)"
+    },
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "before": "        let value = serde_json::to_value(entry).map_err(error)?;\n        let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;",
+      "after": "        let core066_slot = if filename.starts_with(\"operation-\") { 12 } else { 14 };\n        let core066_encode = crate::core066_cost::span(core066_slot);\n        let value = serde_json::to_value(entry).map_err(error)?;\n        let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;\n        drop(core066_encode);\n        let _core066_io = crate::core066_cost::span(core066_slot + 1);"
+    },
+    {
+      "path": "crates/behavior-store/src/recovery.rs",
+      "before": "        let reproduced = match retained {",
+      "after": "        let core066_replay = crate::core066_cost::span(18);\n        let reproduced = match retained {"
+    },
+    {
+      "path": "crates/behavior-store/src/recovery.rs",
+      "before": "        if reproduced.to_json_string() != observation || reproduced.diagnostics() != diagnostics {",
+      "after": "        drop(core066_replay);\n        if reproduced.to_json_string() != observation || reproduced.diagnostics() != diagnostics {"
+    }
+  ],
+  "appended_module": "\n// CORE066: bounded synchronous diagnostic only; not a production API.\n#[doc(hidden)]\npub mod core066_cost {\n    use std::cell::Cell;\n    use std::time::Instant;\n    thread_local! {\n        static ACTIVE: Cell<bool> = const { Cell::new(false) };\n        static NS: Cell<[u64; 20]> = const { Cell::new([0; 20]) };\n        static HITS: Cell<[u64; 20]> = const { Cell::new([0; 20]) };\n    }\n    pub struct Span { slot: usize, start: Option<Instant> }\n    pub fn span(slot: usize) -> Span {\n        let start = if ACTIVE.try_with(Cell::get).unwrap_or(false) { Some(Instant::now()) } else { None };\n        Span { slot, start }\n    }\n    impl Drop for Span {\n        fn drop(&mut self) {\n            let Some(start) = self.start else { return };\n            let ns = u64::try_from(start.elapsed().as_nanos()).unwrap_or(u64::MAX);\n            let _ = NS.try_with(|cell| {\n                let mut values = cell.get();\n                if let Some(value) = values.get_mut(self.slot) { *value = value.saturating_add(ns); }\n                cell.set(values);\n            });\n            let _ = HITS.try_with(|cell| {\n                let mut values = cell.get();\n                if let Some(value) = values.get_mut(self.slot) { *value = value.saturating_add(1); }\n                cell.set(values);\n            });\n        }\n    }\n    pub fn reset() { NS.with(|v| v.set([0; 20])); HITS.with(|v| v.set([0; 20])); ACTIVE.with(|v| v.set(true)); }\n    pub fn take() -> ([u64; 20], [u64; 20]) {\n        ACTIVE.with(|v| v.set(false));\n        (NS.with(|v| v.replace([0; 20])), HITS.with(|v| v.replace([0; 20])))\n    }\n}\n",
+  "native_inverse_frame_exact": true,
+  "caller_patches": [
+    [
+      "let t=Instant::now();let confirmed=session.commit_with_recovery(&id)?;let commit_ns=ns(t);",
+      "behavior_store::core066_cost::reset();let t=Instant::now();let confirmed=session.commit_with_recovery(&id)?;let commit_ns=ns(t);let core066=behavior_store::core066_cost::take();"
+    ],
+    [
+      "\"affected_entities\":1,\"file_syncs\":1,\"directory_syncs\":1",
+      "\"affected_entities\":1,\"file_syncs\":1,\"directory_syncs\":1,\"core066_commit_phases\":core066"
+    ],
+    [
+      "fn main(){let args:",
+      "fn main(){behavior_store::core066_cost::reset();{let _canary=behavior_store::core066_cost::span(19);std::thread::sleep(std::time::Duration::from_millis(1));}let(ns,hits)=behavior_store::core066_cost::take();assert!(ns[19]>0&&hits[19]==1);let args:"
+    ]
+  ],
+  "caller_inverse_frame_exact": true,
+  "baseline_native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+    "root_id": "work",
+    "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+  },
+  "controller_sha256": "11bc6b23c7b70ac3850d731009d8b858a68e6779a134241f4f322faeb395a997",
+  "source_git_parent": "cd356a8d48f6bb13e1f8ef345956ea1cc818020b",
+  "scope": "Temporary five-file actual-source timing variant and caller-only observer. All original validation/control/order/publication logic remains. No production API/assurance change; exact source restoration is mandatory after closed runs. Inclusive nested phase times are not additive.",
+  "variant_native_source_manifest": {
+    "root_id": "work",
+    "path": "source-inputs-e6b47663e63d1cb31f8e38247990869bb26cb76ed9b37e4155304660f18b62c3.json",
+    "bytes": 253482,
+    "sha256": "e6b47663e63d1cb31f8e38247990869bb26cb76ed9b37e4155304660f18b62c3"
+  }
+}

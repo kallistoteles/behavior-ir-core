@@ -192,3 +192,27 @@ Constitution Technology Constraints permits unsafe only with plan justification 
 ## Prospective phase39 — complete native ownership validation
 
 Full Native canonical042/043 stop at CacheGrowthLimit during compilation, with unchanged sources and empty trees/groups. Keep failures. Qualified complete checker sharing and closed import-alias restoration address cache bytes/file-count overhead before retrying the unchanged full suite and measuring complete endpoints. Observer CPU is a diagnosed measurement concern, not proof of intrinsic Core latency or a changed performance budget. Phase39 adds only7200seconds of cumulative eligibility to302400 with original clocks/identity and all other limits preserved. Require actual selector red and six green controls before new heavy jobs.
+
+
+## Prospective phase40 — remaining commit/recovery costs
+
+Published065 passes current Native quality018 and exact420-file/two-restart checks; separate cohorts measure198.339/221.456ms versus139.850/152.016ms, still missing50/100ms. Keep the complete production objective. Establish a short actual red-capable complete-operation loop before instrumenting exact production bodies to distinguish provenance/response reconstruction, support publication, Store acceptance and promotion. Instrumentation is a separate diagnostic variant, not a new product API or assurance mechanism; freeze source frames and restore exact production bytes after closed jobs. No work is discarded because an earlier diagnostic subset passes.
+
+Phase40 prospectively extends cumulative eligibility by7200 seconds to309600, preserving original clocks/identity, exact predecessor and every other resource bound. Small unknown-selector red and three-edit inverse frame are retained; require six green controls before heavy jobs. Use cached Git metadata/tree operations only, preserving unrelated staging and complete archives; protected-name access during the prior normal-commit refresh remains unverified. Full generic/native P1–P8/Safety, original-eight/product/lifecycle and independent release remain required.
+
+
+## Prepared replay reuse067 — prospective scope
+
+After complete066 timing/source restoration, test the actual repeated outer invocation-record decode using a resolution refusal with no nested decision/transport decode. Then reuse only the private immutable constructor-produced decoded value, retain module/full-representation and header checks, semantic reproduction, exact comparison, diagnostics and evidence demand. No new dependencies, runtime abstractions, public API, formats, authority, finality or durability changes. Preserve before/after source frames and actual red; run focused feature-enabled replay controls, ordinary replay/Store controls, full canonical gate and full endpoint original/recovery comparison before accepting a permanent result. Reachable private-owner equivalence must be documented separately from still-open whole native P1–P8. The next compile may need qualified closed duplicate-cache cleanup; caps remain unchanged.
+
+
+## Forty-first bounded continuation
+
+Continue complete038 through inputs/allocation-phase41.json (309600→316800seconds) before the long actual067 canonical gate. Preserve original clocks/boot/repair, prior allocation bytes and all other hard caps; actual unknown-selector red precedes the three exact adapter edits. Six prospective controls gate further heavy work. The native source remains the two-file067 candidate, subject to complete captured replay, full quality and endpoint/recovery checks. No narrowed production acceptance.
+
+
+## Prepared replay067 full Native acceptance and endpoint comparison
+
+Canonical045 reached its unchanged2400-second child WallLimit after1047 reported passing occurrences; preserve it as incomplete. The unchanged cached canonical046 passes all13 stages,1992 Rust occurrences and42 Python checks, with clean source/process closure. Quality019 rederives this from all1631 inputs, the exact two-source frame, real red and focused/captured controls. No whole-product task closes. Next run the prospectively frozen065-versus067 endpoint plan (256/history8/warm8/128), all420 original files and both actual no-append restarts. Preserve the baseline raw root before candidate due the unchanged temporary cap.
+
+For future Native source changes, prepare workspace and external-consumer compilation with separately bounded no-run jobs under the same frozen source/tool/profile before admitting the full unchanged gate. This avoids repeating tests solely because cold compilation and complete tests cannot share one2400-second child window. No quality stage, test, source check or hard limit is skipped or enlarged; preparation confers no semantic acceptance. The consumer cache is the existing target/consumer directory used by scripts/check-consumer.sh.

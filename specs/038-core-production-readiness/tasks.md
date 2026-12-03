@@ -351,3 +351,13 @@ Ten universal independent resolution laws cover all eleven wire-type forms under
 ## Pre-hash declaration validation054 (T007 remains open)
 
 Twelve universal independent roots check concrete validation/name reservation, complete original data, retained partial candidates and error admission. Ordinary/benign fresh checking, seven effective controls and1,235 native exact-diagnostic cases complete. Full digest/registry/field/reference/behavior construction, contexts/evaluation, actual-source P1–P8/Safety, original observations/performance/lifecycle and independent release remain required. Two failed retention attempts remain failed; the complete003 archive and prospective bounded reserve amendment008 are retained. No runtime source change or task checkbox promotion follows; see checkpoint-054.md.
+
+
+## Commit/recovery diagnosis066 and prepared replay067 in progress
+
+066 completes the real latency red/control loop, exact-output Native phase isolation and positive sync/rename/directory pairing. Production was exactly restored before067. See checkpoint-066.md. The067 actual resolution-refusal work test fails at one repeated decode before the two-source change and passes afterward; full result/identity/header/module controls remain. Complete captured replay/evidence, canonical, endpoint and source argument assessment are pending. No new checkbox closed;15/37 remain complete.
+
+
+## Prepared replay067 completed native increment
+
+Quality019 binds the two-source private decoded-owner change to complete canonical046 (13 stages,1992 Rust pass occurrences,42 Python checks,150 public items,1631 inputs), genuine work red and six focused/32 captured controls. Canonical045 remains an incomplete WallLimit attempt. Fresh065/067 endpoint cohorts show159.351/175.422→129.586/146.086ms p50/p95, all420 original files exact and both actual no-append restarts exact. Separate-cohort diagnostic quantiles do not establish causal/product SLO acceptance. Full original-eight/Safety/lifecycle, generic native P1–P8 and independent release remain open;15/37 tasks stay complete. See checkpoint-067.md; package/publication remains separate.
