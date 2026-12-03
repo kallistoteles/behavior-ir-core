@@ -28,7 +28,8 @@ if label is not None:
         'evidence/evaluation-typing-pilot-001/inputs.tar.xz', 'evidence/expression-model-pilot-001/inputs.tar.xz',
         'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/command-scalar-pilot-001/inputs.tar.xz',
         'evidence/command-construction-pilot-001/inputs.tar.xz', 'evidence/declaration-validation-pilot-003/inputs.tar.xz',
-        'evidence/type-resolution-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz']
+        'evidence/type-resolution-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz',
+        'evidence/admitted-schema-pilot-001/inputs.tar.xz', 'evidence/declared-expression-pilot-001/inputs.tar.xz']
     BASE = policy['published_commit']
     assert re.fullmatch('[a-f0-9]{40}', BASE)
 closed_run = policy['closed_run'] if policy else 'command-scalar-final-check001'

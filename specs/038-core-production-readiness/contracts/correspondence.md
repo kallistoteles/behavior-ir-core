@@ -133,3 +133,6 @@ This is not complete command construction or a native memory/compiler/library/cf
 
 
 Checkpoint061 adds independent declaration obligations across the complete normalized expression/query syntax, with child/descendant coverage and derived formal types. Final constructed registry soundness discharges the checker's declaration premise. This does not establish generic evaluation safety, operator/literal validity or native normalization/refinement, and closes none of P1–P8. See [checkpoint061](../checkpoint-061.md).
+
+
+Checkpoint062 establishes input preservation for derived argument environments, erased entity field projections and candidate-row bindings. It also proves represented results for the independent normal-mode literal, parameter and field evaluator from explicit input/typing premises. These are not a desired-output oracle, a full evaluation theorem, native acquisition/refinement, complete State/Safety/history validity or P1–P8 closure. See [checkpoint062](../checkpoint-062.md).

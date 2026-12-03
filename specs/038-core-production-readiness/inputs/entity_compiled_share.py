@@ -43,6 +43,12 @@ registry_common = guarded(P / 'registry-construction-checks/registry057proof001/
 require_closed(load(F / 'evidence/command-scalar-proof002/receipt.json'),
                load(F / 'evidence/command-scalar-proof002-source-after.json'), {0})
 scalar_common = guarded(P / 'command-scalar-proofs/command058proof002/compiled')
+require_closed(load(F / 'evidence/admitted-schema-proof003/receipt.json'),
+               load(F / 'evidence/admitted-schema-proof003-source-after.json'), {0})
+schema_common = guarded(P / 'registry-construction-checks/schema060proof003/compiled')
+require_closed(load(F / 'evidence/declared-expression-proof001/receipt.json'),
+               load(F / 'evidence/declared-expression-proof001-source-after.json'), {0})
+expression_common = guarded(P / 'registry-construction-checks/decl061proof001/compiled')
 checker = guarded(P / 'evaluation-typing-checks/eval052axiom002/compiled/kernel-literal-replay')
 require_closed(load(F / 'evidence/evaluation-typing-axiom002/receipt.json'),
                load(F / 'evidence/evaluation-typing-axiom002-source-after.json'), {1})
@@ -102,7 +108,11 @@ for run, name in policy['subjects']:
                 candidate = guarded(registry_common / path.relative_to(compiled))
             if not candidate.exists() and filename != 'kernel-literal-replay':
                 candidate = guarded(scalar_common / path.relative_to(compiled))
-            if not candidate.exists():
+            if not candidate.exists() and filename != 'kernel-literal-replay':
+                candidate = guarded(schema_common / path.relative_to(compiled))
+            if not candidate.exists() and filename != 'kernel-literal-replay':
+                candidate = guarded(expression_common / path.relative_to(compiled))
+            if not candidate.exists() or candidate == path:
                 continue
             retained = candidate.lstat()
             if (retained.st_size, stat.S_IMODE(retained.st_mode), retained.st_uid, retained.st_gid, retained.st_dev) != (before.st_size, stat.S_IMODE(before.st_mode), before.st_uid, before.st_gid, before.st_dev):

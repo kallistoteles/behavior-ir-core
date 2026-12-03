@@ -1,0 +1,117 @@
+[
+  {
+    "id": "EI01",
+    "declaration": "Core038.EvaluationInputs.bound_values_models",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (formals : Core038.NormalizedTyping.Scope) (env : Core038.Expressions.Env), Core038.NormalizedTyping.BoundValues schema formals env \u2192 Core038.NormalizedTyping.EnvironmentModels schema formals env"
+  },
+  {
+    "id": "EI02",
+    "declaration": "Core038.EvaluationInputs.argument_environment_models",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (scope formals : Core038.NormalizedTyping.Scope) (actuals : List String) (env : Core038.Expressions.Env), Core038.NormalizedTyping.EnvironmentModels schema scope env \u2192 Core038.NormalizedTyping.argumentsMatch scope formals actuals = true \u2192 \u2203 inner, Core038.Expressions.argumentEnv env formals actuals = .ok inner \u2227 Core038.NormalizedTyping.EnvironmentModels schema formals inner"
+  },
+  {
+    "id": "EI03",
+    "declaration": "Core038.EvaluationInputs.fields_lookup_represents",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (fields : Core038.Values.Fields) (declarations : Core038.NormalizedTyping.Scope), Core038.Values.FieldsTyped schema fields declarations \u2192 \u2200 (name : String) (ty : Core038.Values.Ty), Core038.NormalizedTyping.lookup declarations name = some ty \u2192 \u2203 raw value, Core038.Expressions.lookupRawField (Core038.Values.eraseFields fields) name = some raw \u2227 Core038.Values.Represents schema ty raw value"
+  },
+  {
+    "id": "EI04",
+    "declaration": "Core038.EvaluationInputs.entity_field_represents",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (entity : String) (raw : Core038.Values.RawValue), Core038.EvaluationInputs.RawRepresents schema (.entity entity) raw \u2192 \u2200 (declarations : Core038.NormalizedTyping.Scope), schema entity = some declarations \u2192 \u2200 (name : String) (ty : Core038.Values.Ty), Core038.NormalizedTyping.lookup declarations name = some ty \u2192 \u2203 fields result value, raw = .entity fields \u2227 Core038.Expressions.lookupRawField fields name = some result \u2227 Core038.Values.Represents schema ty result value"
+  },
+  {
+    "id": "EI05",
+    "declaration": "Core038.EvaluationInputs.field_input_represents",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (scope : Core038.NormalizedTyping.Scope) (env : Core038.Expressions.Env), Core038.NormalizedTyping.EnvironmentModels schema scope env \u2192 \u2200 (param entity name : String) (declarations : Core038.NormalizedTyping.Scope) (ty : Core038.Values.Ty), Core038.NormalizedTyping.lookup scope param = some (.entity entity) \u2192 schema entity = some declarations \u2192 Core038.NormalizedTyping.lookup declarations name = some ty \u2192 \u2203 raw value, Core038.Expressions.field env param name = .ok raw \u2227 Core038.Values.Represents schema ty raw value"
+  },
+  {
+    "id": "EI06",
+    "declaration": "Core038.EvaluationInputs.candidates_models",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (query : Core038.Expressions.Query), Core038.EvaluationInputs.StateModels schema (Core038.Expressions.state context) \u2192 \u2200 (row : Core038.References.Row), row \u2208 Core038.Expressions.candidates context query \u2192 Core038.EvaluationInputs.RowModels schema row \u2227 row.key.entity = query.info.entity"
+  },
+  {
+    "id": "EI07",
+    "declaration": "Core038.EvaluationInputs.candidate_environment_models",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (scope : Core038.NormalizedTyping.Scope) (context : Core038.Expressions.Context) (param : String) (row : Core038.References.Row), Core038.NormalizedTyping.EnvironmentModels schema scope context.env \u2192 Core038.EvaluationInputs.RowModels schema row \u2192 Core038.NormalizedTyping.EnvironmentModels schema (Core038.NormalizedTyping.candidateScope scope param row.key.entity) (Core038.Expressions.candidateContext context row).env"
+  },
+  {
+    "id": "EI08",
+    "declaration": "Core038.EvaluationInputs.query_candidate_environment_models",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (scope : Core038.NormalizedTyping.Scope) (context : Core038.Expressions.Context) (param : String) (query : Core038.Expressions.Query) (row : Core038.References.Row), Core038.NormalizedTyping.EnvironmentModels schema scope context.env \u2192 Core038.EvaluationInputs.StateModels schema (Core038.Expressions.state context) \u2192 row \u2208 Core038.Expressions.candidates context query \u2192 Core038.NormalizedTyping.EnvironmentModels schema (Core038.NormalizedTyping.candidateScope scope param query.info.entity) (Core038.Expressions.candidateContext context row).env"
+  },
+  {
+    "id": "EI09",
+    "declaration": "Core038.EvaluationInputs.parameter_evaluation_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (name : String), Core038.NormalizedTyping.EnvironmentModels program.entities scope context.env \u2192 Core038.NormalizedTyping.Typed program scope flags (.node info (.parameter name)) \u2192 \u2203 raw value, (Core038.Expressions.evaluate context .normal (.node info (.parameter name))).outcome = .ok raw \u2227 Core038.Values.Represents program.entities info.ty raw value"
+  },
+  {
+    "id": "EI10",
+    "declaration": "Core038.EvaluationInputs.field_evaluation_represents",
+    "expected_type": "\u2200 (schema : Core038.Values.Context) (scope : Core038.NormalizedTyping.Scope) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (param entity name : String) (declarations : Core038.NormalizedTyping.Scope), Core038.NormalizedTyping.EnvironmentModels schema scope context.env \u2192 Core038.NormalizedTyping.lookup scope param = some (.entity entity) \u2192 schema entity = some declarations \u2192 Core038.NormalizedTyping.lookup declarations name = some info.ty \u2192 \u2203 raw value, (Core038.Expressions.evaluate context .normal (.node info (.field param name))).outcome = .ok raw \u2227 Core038.Values.Represents schema info.ty raw value"
+  },
+  {
+    "id": "EI11",
+    "declaration": "Core038.EvaluationInputs.literal_evaluation_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (raw : Core038.Values.RawValue), Core038.NormalizedTyping.Typed program scope flags (.node info (.literal raw)) \u2192 \u2203 value, (Core038.Expressions.evaluate context .normal (.node info (.literal raw))).outcome = .ok raw \u2227 Core038.Values.Represents program.entities info.ty raw value"
+  },
+  {
+    "id": "EI12",
+    "declaration": "Core038.EvaluationInputs.Checks.row_models",
+    "expected_type": "\u2200 (n : Int), Core038.IntValid n \u2192 Core038.EvaluationInputs.RowModels Core038.EvaluationInputs.Checks.schema (Core038.EvaluationInputs.Checks.row n)"
+  },
+  {
+    "id": "EI13",
+    "declaration": "Core038.EvaluationInputs.Checks.environment_models",
+    "expected_type": "Core038.NormalizedTyping.EnvironmentModels Core038.EvaluationInputs.Checks.schema Core038.EvaluationInputs.Checks.scope Core038.EvaluationInputs.Checks.env"
+  },
+  {
+    "id": "EI14",
+    "declaration": "Core038.EvaluationInputs.Checks.repeated_actuals_bound",
+    "expected_type": "Core038.Expressions.argumentEnv Core038.EvaluationInputs.Checks.env [(\"first\", .integer), (\"second\", .integer)] [\"outside\", \"outside\"] = .ok [(\"first\", .integer 9), (\"second\", .integer 9)]"
+  },
+  {
+    "id": "EI15",
+    "declaration": "Core038.EvaluationInputs.Checks.missing_actual_rejected",
+    "expected_type": "Core038.Expressions.argumentEnv Core038.EvaluationInputs.Checks.env [(\"first\", .integer), (\"second\", .integer)] [\"outside\"] = .error .illTyped"
+  },
+  {
+    "id": "EI16",
+    "declaration": "Core038.EvaluationInputs.Checks.wrong_actual_type_rejected",
+    "expected_type": "Core038.NormalizedTyping.argumentsMatch Core038.EvaluationInputs.Checks.scope [(\"first\", .boolean)] [\"outside\"] = false"
+  },
+  {
+    "id": "EI17",
+    "declaration": "Core038.EvaluationInputs.Checks.candidate_models",
+    "expected_type": "Core038.NormalizedTyping.EnvironmentModels Core038.EvaluationInputs.Checks.schema (Core038.NormalizedTyping.candidateScope Core038.EvaluationInputs.Checks.scope \"x\" \"Box\") (Core038.Expressions.candidateContext Core038.EvaluationInputs.Checks.context (Core038.EvaluationInputs.Checks.row 7)).env"
+  },
+  {
+    "id": "EI18",
+    "declaration": "Core038.EvaluationInputs.Checks.candidate_scope_hides_parameter",
+    "expected_type": "Core038.NormalizedTyping.lookup (Core038.NormalizedTyping.candidateScope Core038.EvaluationInputs.Checks.scope \"x\" \"Box\") \"x\" = none"
+  },
+  {
+    "id": "EI19",
+    "declaration": "Core038.EvaluationInputs.Checks.unrelated_parameter_retained",
+    "expected_type": "Core038.Expressions.lookupEnv (Core038.Expressions.candidateContext Core038.EvaluationInputs.Checks.context (Core038.EvaluationInputs.Checks.row 7)).env \"outside\" = .ok (.integer 9)"
+  },
+  {
+    "id": "EI20",
+    "declaration": "Core038.EvaluationInputs.Checks.current_field_exact",
+    "expected_type": "Core038.Expressions.field (Core038.Expressions.candidateContext Core038.EvaluationInputs.Checks.context (Core038.EvaluationInputs.Checks.row 7)).env \"$c\" \"n\" = .ok (.integer 7)"
+  },
+  {
+    "id": "EI21",
+    "declaration": "Core038.EvaluationInputs.Checks.stale_field_distinct",
+    "expected_type": "Core038.Expressions.field Core038.EvaluationInputs.Checks.env \"$c\" \"n\" = .ok (.integer 1) \u2227 Core038.Expressions.field (Core038.Expressions.candidateContext Core038.EvaluationInputs.Checks.context (Core038.EvaluationInputs.Checks.row 7)).env \"$c\" \"n\" \u2260 .ok (.integer 1)"
+  },
+  {
+    "id": "EI22",
+    "declaration": "Core038.EvaluationInputs.Checks.candidate_field_evaluation_exact",
+    "expected_type": "(Core038.Expressions.evaluate (Core038.Expressions.candidateContext Core038.EvaluationInputs.Checks.context (Core038.EvaluationInputs.Checks.row 7)) .normal (.node Core038.EvaluationInputs.Checks.info (.field \"$c\" \"n\"))).outcome = .ok (.integer 7)"
+  },
+  {
+    "id": "EI23",
+    "declaration": "Core038.EvaluationInputs.Checks.malformed_environment_rejected",
+    "expected_type": "\u00ac Core038.NormalizedTyping.EnvironmentModels Core038.EvaluationInputs.Checks.schema [(\"x\", .entity \"Box\")] [(\"x\", .integer 3)]"
+  }
+]
