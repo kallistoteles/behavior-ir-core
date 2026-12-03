@@ -4,6 +4,7 @@ from pathlib import Path
 R=Path(__file__).absolute().parents[3];F=R/'specs/038-core-production-readiness';E=F/'evidence';P=Path('/var/tmp/behavior-ir-core036-v2/w039')
 sys.path[:0]=[str(R/'experiments/kernel037'),str(F/'inputs')]
 from runner import read,guarded
+from retention_io068 import sync_retained
 sha=lambda x:hashlib.sha256(x).hexdigest()
 name=sys.argv[1];assert re.fullmatch('[a-z0-9-]+',name)
 policy_path=guarded(F/'inputs'/('failure-receipt-preservation-'+name+'.json'));policy=json.loads(read(policy_path))
@@ -38,7 +39,9 @@ for row in rows:
  with gzip.GzipFile(fileobj=io.BytesIO(read(target)))as stream:decoded=stream.read(32*1024**2+1)
  assert (len(decoded),sha(decoded))==(row['bytes'],row['sha256'])
  assert json.loads(decoded)['stop_reason']==row['original_stop_reason']
+ sync_retained([target,pp,Path(row['backup']),Path(row['prepared'])],[stage,stage.parent,stage.parent.parent,target.parent])
  path.unlink()
+ sync_retained([],[path.parent])
 guarded(E/('failure-receipt-preservation-'+name+'-plan.json')).write_bytes(read(pp))
 result={'format':'core038.closed-failure-receipt-preservation-result.v1','plan_sha256':sha(read(pp)),'receipts_gzipped':len(rows),'bytes_reclaimed':sum(row['bytes']-row['gzip_bytes']for row in rows),'all_original_bytes_and_outcomes_preserved':True,'gate_acceptance':False}
 guarded(E/('failure-receipt-preservation-'+name+'-manifest.json')).write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))

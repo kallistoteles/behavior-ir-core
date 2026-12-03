@@ -1,0 +1,29 @@
+{
+  "format": "core038.closed-failure-receipt-preservation.v1",
+  "controller_sha256": "7ab6a63684119540b136becb47620d1415340d37cd5d886632e98e976448e7cb",
+  "policy_sha256": "b5c905487885a0c5889b44b1456c106f564030479cddced58481edba941b7b1f",
+  "rows": [
+    {
+      "path": "specs/038-core-production-readiness/evidence/canonical-045/receipt.json",
+      "gzip_path": "specs/038-core-production-readiness/evidence/canonical-045/receipt.json.gz",
+      "backup": "/var/tmp/behavior-ir-core036-v2/w039/closed-failure-receipt-preservation/operator068001/canonical-045-before.json",
+      "prepared": "/var/tmp/behavior-ir-core036-v2/w039/closed-failure-receipt-preservation/operator068001/canonical-045.json.gz",
+      "bytes": 588395,
+      "sha256": "1f3f39598e65228a4cbe5d01034ad1aaaa14873ad3e221fb829567cee94d6ce9",
+      "gzip_bytes": 35148,
+      "gzip_sha256": "647e1e070186d3029ecabd004d1ed3a71e0e7f78bbabf7c25d297198b78bc4c4",
+      "mode": 420,
+      "uid": 1000,
+      "gid": 100,
+      "git_commit": "216ee6461aa10639e45cb07bb6547855fe33b1f4",
+      "source_after_sha256": "05954afad45001bc52fbb2eb377d141e94d6bbb4972a9c559be1e6ce75228436",
+      "original_exit_code": -9,
+      "original_stop_reason": "WallLimit",
+      "original_leftovers_killed": false
+    }
+  ],
+  "keep_raw": [
+    "canonical-046"
+  ],
+  "scope": "Only explicit closed source-unchanged WallLimit receipts. Complete private original copies and prepared standard gzip precede replacements. Restore each exact raw path/bytes/SHA/mode/current owner before its consumer. Every failure/outcome is preserved; no gate or proof acceptance follows. No source, native binary, SDK, MIR or protected parameter artifact is touched."
+}
