@@ -1,0 +1,59 @@
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:283:27: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.QueryInfo.mk` has 3 explicit field, but only 1 was provided
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:284:34: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.QueryInfo.mk` has 3 explicit field, but only 1 was provided
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:285:34: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.Info.mk` has 4 explicit field, but only 1 was provided
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:301:45: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.QueryInfo.mk` has 3 explicit field, but only 1 was provided
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:302:8: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.QueryInfo.mk` has 3 explicit field, but only 1 was provided
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:305:64: error: Tactic `decide` failed to reduce
+  @decide (expressionCases.length = 24 ∧ expressionCases.all (checkExpression registry) = true) instDecidableAnd
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, and `Nat.decEq`, reduction got stuck at
+  (requirements leaf).all (checkRequirement registry)
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:308:54: error: Tactic `decide` failed to reduce
+  @decide (queryCases.length = 3 ∧ queryCases.all (checkQuery registry) = true) instDecidableAnd
+to `true` or `false`.
+
+After unfolding the instances `instDecidableAnd`, `instDecidableEqBool`, `instDecidableEqNat`, `Bool.decEq`, and `Nat.decEq`, reduction got stuck at
+  (queryRequirements query).all (checkRequirement registry)
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:311:94: error: Tactic `decide` failed to reduce
+  @decide (checkExpression registry (Expr.node info (ExprKind.arithmetic ArithmeticOp.add leaf malformedLeaf)) = false)
+    (instDecidableEqBool
+      (checkExpression registry (Expr.node info (ExprKind.arithmetic ArithmeticOp.add leaf malformedLeaf))) false)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at
+  (requirements (Expr.node info (ExprKind.arithmetic ArithmeticOp.add leaf malformedLeaf))).all
+    (checkRequirement registry)
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:314:87: error: Tactic `decide` failed to reduce
+  @decide (checkExpression registry (Expr.node info (ExprKind.allOf [leaf, malformedLeaf])) = false)
+    (instDecidableEqBool (checkExpression registry (Expr.node info (ExprKind.allOf [leaf, malformedLeaf]))) false)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at
+  (requirements (Expr.node info (ExprKind.allOf [leaf, malformedLeaf]))).all (checkRequirement registry)
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:318:82: error: Tactic `decide` failed to reduce
+  @decide
+    (checkExpression registry
+        (Expr.node info (ExprKind.derived ("d", "d") [] [] [("x", Ty.nominal EvaluationTyping.malformed)] 0 leaf)) =
+      false)
+    (instDecidableEqBool
+      (checkExpression registry
+        (Expr.node info (ExprKind.derived ("d", "d") [] [] [("x", Ty.nominal EvaluationTyping.malformed)] 0 leaf)))
+      false)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at
+  (requirements
+        (Expr.node info (ExprKind.derived ("d", "d") [] [] [("x", Ty.nominal EvaluationTyping.malformed)] 0 leaf))).all
+    (checkRequirement registry)
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:321:91: error: Tactic `decide` failed to reduce
+  @decide (checkExpression registry (Expr.node info (ExprKind.fold FoldOp.sum missingQuery "x" leaf)) = false)
+    (instDecidableEqBool (checkExpression registry (Expr.node info (ExprKind.fold FoldOp.sum missingQuery "x" leaf)))
+      false)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at
+  (requirements (Expr.node info (ExprKind.fold FoldOp.sum missingQuery "x" leaf))).all (checkRequirement registry)
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:324:31: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.QueryInfo.mk` has 3 explicit field, but only 1 was provided
+/var/tmp/behavior-ir-core036-v2/w039/declared-expression-development/decl061005/project/Core038/DeclaredExpressions.lean:327:31: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Core038.Expressions.QueryInfo.mk` has 3 explicit field, but only 1 was provided
+{"exit_code": 1, "development_elaboration_only": true, "fresh_kernel_acceptance": false, "whole_product_complete": false}

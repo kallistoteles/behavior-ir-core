@@ -1,0 +1,112 @@
+[
+  {
+    "id": "DE01",
+    "declaration": "Core038.DeclaredExpressions.check_type_exact",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (ty : Core038.Values.Ty), Core038.DeclaredExpressions.checkType registry ty = true \u2194 Core038.TypeResolution.DeclaredType registry ty"
+  },
+  {
+    "id": "DE02",
+    "declaration": "Core038.DeclaredExpressions.constructed_check_type_exact",
+    "expected_type": "\u2200 (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity) (ty : Core038.Values.Ty), Core038.DeclaredExpressions.checkType (Core038.AdmittedSchema.finalRegistry hasher enums nominals entities) ty = true \u2194 Core038.TypeResolution.DeclaredType (Core038.AdmittedSchema.finalRegistry hasher enums nominals entities) ty"
+  },
+  {
+    "id": "DE03",
+    "declaration": "Core038.DeclaredExpressions.expression_requirements_exact",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (value : Core038.Expressions.Expr), Core038.DeclaredExpressions.checkExpression registry value = true \u2194 Core038.DeclaredExpressions.RequirementsDeclared registry (Core038.DeclaredExpressions.requirements value)"
+  },
+  {
+    "id": "DE04",
+    "declaration": "Core038.DeclaredExpressions.query_requirements_exact",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (value : Core038.Expressions.Query), Core038.DeclaredExpressions.checkQuery registry value = true \u2194 Core038.DeclaredExpressions.RequirementsDeclared registry (Core038.DeclaredExpressions.queryRequirements value)"
+  },
+  {
+    "id": "DE05",
+    "declaration": "Core038.DeclaredExpressions.child_requirement_member",
+    "expected_type": "\u2200 (child parent : Core038.DeclaredExpressions.Vertex), Core038.DeclaredExpressions.Child child parent \u2192 \u2200 (requirement : Core038.DeclaredExpressions.Requirement), requirement \u2208 Core038.DeclaredExpressions.vertexRequirements child \u2192 requirement \u2208 Core038.DeclaredExpressions.vertexRequirements parent"
+  },
+  {
+    "id": "DE06",
+    "declaration": "Core038.DeclaredExpressions.contained_requirement_member",
+    "expected_type": "\u2200 (child parent : Core038.DeclaredExpressions.Vertex), Core038.DeclaredExpressions.Contained child parent \u2192 \u2200 (requirement : Core038.DeclaredExpressions.Requirement), requirement \u2208 Core038.DeclaredExpressions.vertexRequirements child \u2192 requirement \u2208 Core038.DeclaredExpressions.vertexRequirements parent"
+  },
+  {
+    "id": "DE07",
+    "declaration": "Core038.DeclaredExpressions.contained_checked",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry) (child parent : Core038.DeclaredExpressions.Vertex), Core038.DeclaredExpressions.Contained child parent \u2192 Core038.DeclaredExpressions.checkVertex registry parent = true \u2192 Core038.DeclaredExpressions.checkVertex registry child = true"
+  },
+  {
+    "id": "DE08",
+    "declaration": "Core038.DeclaredExpressions.contained_type_declared",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (expression : Core038.Expressions.Expr) (parent : Core038.DeclaredExpressions.Vertex), Core038.DeclaredExpressions.Contained (Core038.DeclaredExpressions.Vertex.expression expression) parent \u2192 Core038.DeclaredExpressions.checkVertex registry parent = true \u2192 Core038.TypeResolution.DeclaredType registry expression.info.ty"
+  },
+  {
+    "id": "DE09",
+    "declaration": "Core038.DeclaredExpressions.contained_entity_declared",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (query : Core038.Expressions.Query) (parent : Core038.DeclaredExpressions.Vertex), Core038.DeclaredExpressions.Contained (Core038.DeclaredExpressions.Vertex.query query) parent \u2192 Core038.DeclaredExpressions.checkVertex registry parent = true \u2192 \u2203 fields, registry.entities query.info.entity = some fields"
+  },
+  {
+    "id": "DE10",
+    "declaration": "Core038.DeclaredExpressions.derived_formal_declared",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 \u2200 (info : Core038.Expressions.Info) (names : String \u00d7 String) (target : List UInt8) (args : List String) (formals : List (String \u00d7 Core038.Values.Ty)) (order : Nat) (body : Core038.Expressions.Expr) (formal : String \u00d7 Core038.Values.Ty), formal \u2208 formals \u2192 Core038.DeclaredExpressions.checkExpression registry (Core038.Expressions.Expr.node info (Core038.Expressions.ExprKind.derived names target args formals order body)) = true \u2192 Core038.TypeResolution.DeclaredType registry formal.2"
+  },
+  {
+    "id": "DE11",
+    "declaration": "Core038.DeclaredExpressions.malformed_expression_rejected",
+    "expected_type": "\u2200 (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry \u2192 Core038.DeclaredExpressions.checkExpression registry Core038.EvaluationTyping.expression = false"
+  },
+  {
+    "id": "DE12",
+    "declaration": "Core038.DeclaredExpressions.Checks.every_expression_form_checked",
+    "expected_type": "Core038.DeclaredExpressions.Checks.expressionCases.length = 24 \u2227 Core038.DeclaredExpressions.Checks.expressionCases.all (Core038.DeclaredExpressions.checkExpression Core038.DeclaredExpressions.Checks.registry) = true"
+  },
+  {
+    "id": "DE13",
+    "declaration": "Core038.DeclaredExpressions.Checks.every_query_form_checked",
+    "expected_type": "Core038.DeclaredExpressions.Checks.queryCases.length = 3 \u2227 Core038.DeclaredExpressions.Checks.queryCases.all (Core038.DeclaredExpressions.checkQuery Core038.DeclaredExpressions.Checks.registry) = true"
+  },
+  {
+    "id": "DE14",
+    "declaration": "Core038.DeclaredExpressions.Checks.malformed_nested_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkExpression Core038.DeclaredExpressions.Checks.registry (.node Core038.DeclaredExpressions.Checks.info (.arithmetic .add Core038.DeclaredExpressions.Checks.leaf Core038.DeclaredExpressions.Checks.malformedLeaf)) = false"
+  },
+  {
+    "id": "DE15",
+    "declaration": "Core038.DeclaredExpressions.Checks.malformed_list_operand_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkExpression Core038.DeclaredExpressions.Checks.registry (.node Core038.DeclaredExpressions.Checks.info (.allOf [Core038.DeclaredExpressions.Checks.leaf, Core038.DeclaredExpressions.Checks.malformedLeaf])) = false"
+  },
+  {
+    "id": "DE16",
+    "declaration": "Core038.DeclaredExpressions.Checks.malformed_formal_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkExpression Core038.DeclaredExpressions.Checks.registry (.node Core038.DeclaredExpressions.Checks.info (.derived (\"d\", \"d\") [] [] [(\"x\", .nominal Core038.EvaluationTyping.malformed)] 0 Core038.DeclaredExpressions.Checks.leaf)) = false"
+  },
+  {
+    "id": "DE17",
+    "declaration": "Core038.DeclaredExpressions.Checks.missing_fold_query_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkExpression Core038.DeclaredExpressions.Checks.registry (.node Core038.DeclaredExpressions.Checks.info (.fold .sum Core038.DeclaredExpressions.Checks.missingQuery \"x\" Core038.DeclaredExpressions.Checks.leaf)) = false"
+  },
+  {
+    "id": "DE18",
+    "declaration": "Core038.DeclaredExpressions.Checks.malformed_where_body_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkQuery Core038.DeclaredExpressions.Checks.registry (.node { entity := \"Target\" } (.where Core038.DeclaredExpressions.Checks.query \"x\" Core038.DeclaredExpressions.Checks.malformedLeaf)) = false"
+  },
+  {
+    "id": "DE19",
+    "declaration": "Core038.DeclaredExpressions.Checks.missing_set_branch_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkQuery Core038.DeclaredExpressions.Checks.registry (.node { entity := \"Target\" } (.set .union Core038.DeclaredExpressions.Checks.query Core038.DeclaredExpressions.Checks.missingQuery)) = false"
+  },
+  {
+    "id": "DE20",
+    "declaration": "Core038.DeclaredExpressions.Checks.nested_option_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkType Core038.DeclaredExpressions.Checks.registry (.option (.option .boolean)) = false"
+  },
+  {
+    "id": "DE21",
+    "declaration": "Core038.DeclaredExpressions.Checks.forged_nominal_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkType Core038.DeclaredExpressions.Checks.registry (.nominal \u27e8\"N\", .decimal, \u27e8false, true, false, false\u27e9, some 2, Core038.AdmittedSchema.Checks.zeros\u27e9) = false"
+  },
+  {
+    "id": "DE22",
+    "declaration": "Core038.DeclaredExpressions.Checks.forged_enum_rejected",
+    "expected_type": "Core038.DeclaredExpressions.checkType Core038.DeclaredExpressions.Checks.registry (.enumeration \u27e8\"E\", [\"red\"], Core038.AdmittedSchema.Checks.zeros\u27e9) = false"
+  }
+]
