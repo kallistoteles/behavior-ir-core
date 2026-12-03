@@ -1,0 +1,38 @@
+{
+  "format": "core038.acceptance-allocation-retry.v1",
+  "original_controller_sha256": "9e8739a3113c659d845e7adf1c3040b908c5928e97f9e9bcf2806171565ccb1e",
+  "retry_controller_sha256": "39fb81933f920fc432e8502f6f025cab0737bf0688f305b8c831def94659dcfd",
+  "patches": [
+    [
+      "W = P / 'acceptance-allocation064001'",
+      "W = P / 'acceptance-allocation064002'",
+      1
+    ],
+    [
+      "acceptance-allocation-prepare001",
+      "acceptance-allocation-prepare002",
+      1
+    ],
+    [
+      "acceptance-allocation-build001",
+      "acceptance-allocation-build002",
+      1
+    ],
+    [
+      "acceptance-allocation-run001",
+      "acceptance-allocation-run002",
+      1
+    ],
+    [
+      "P / 'tmp/acceptance-allocation064'",
+      "P / 'tmp/acceptance-allocation064002'",
+      2
+    ]
+  ],
+  "exact_inverse_frame_checked": true,
+  "original_failed_build": "acceptance-allocation-build001",
+  "original_outcome": "-9/CacheGrowthLimit; no allocation measurement or semantic acceptance",
+  "resource_profile": "phase38",
+  "unchanged_workload_and_limits": true,
+  "reason": "Retry only after strict closure and qualified complete export/archive preservation; no resource-cap increase or prior acceptance inherited."
+}

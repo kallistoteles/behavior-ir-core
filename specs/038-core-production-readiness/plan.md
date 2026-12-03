@@ -177,3 +177,8 @@ Concrete validation/name reservation now preserves original data, every applicab
 ## Query evaluation continuation063
 
 Checkpoint063 connects independently specified query decisions/member traces and source compilation, row input preservation, count and Boolean folds. Continue generic operator/derived/numeric-fold evaluation and actual native source acquisition/execution/refinement; the body evaluator and candidate completeness still require their own proofs. Resume the050/051 runtime ownership/reconstruction/publication investigation with complete observations, error ordering, history/authority and persistence barriers preserved. No new runtime architecture or trust/finality/identity contract is selected. Phase37 preserves the original cumulative clock and every existing per-run/resource bound. Complete P1–P8/Safety,50/100ms full product/lifecycle and independent release remain required;15/37 tasks stay closed.
+
+
+## Prospective phase38 — acceptance-product diagnosis
+
+Retain published063 and continue the complete production contract. Fresh unchanged051 endpoint repetitions miss100ms; diagnose original-response reconstruction, immutable document allocation/serialization and physical publication independently before choosing a runtime change. The allocation probe is caller-only diagnostic instrumentation with full original-product comparison, not a latency improvement or native mathematical theorem. Phase38 extends cumulative eligibility288000→295200seconds with exact phase37 predecessor, preserved original goal/clocks/boot/repair and all other limits. Require real selector red and six green controls before new heavy work.
