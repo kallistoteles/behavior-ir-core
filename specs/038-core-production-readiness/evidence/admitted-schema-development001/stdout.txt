@@ -1,0 +1,12 @@
+/var/tmp/behavior-ir-core036-v2/w039/schema-context-development/schema060001/project/Core038/AdmittedSchema.lean:77:8: error: `simp` made no progress
+/var/tmp/behavior-ir-core036-v2/w039/schema-context-development/schema060001/project/Core038/AdmittedSchema.lean:83:8: error: Type mismatch
+  valid
+has type
+  CommandFieldsDeclared registry before.fields
+but is expected to have type
+  CommandFieldsDeclared registry
+    (if CommandConstruction.payloadScalar ty✝ = true then
+        { claimed := before.claimed, fields := before.fields ++ [{ source := source, ty := ty✝ }],
+          problems := before.problems }
+      else CommandConstruction.reject before (CommandConstruction.scalarProblem source)).fields
+{"exit_code": 1, "development_elaboration_only": true, "fresh_kernel_acceptance": false, "whole_product_complete": false}

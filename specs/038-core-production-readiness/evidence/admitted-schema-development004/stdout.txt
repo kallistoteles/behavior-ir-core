@@ -1,0 +1,30 @@
+/var/tmp/behavior-ir-core036-v2/w039/schema-context-development/schema060004/project/Core038/AdmittedSchema.lean:162:13: error(lean.unknownIdentifier): Unknown constant `List.append_eq_nil.mp`
+/var/tmp/behavior-ir-core036-v2/w039/schema-context-development/schema060004/project/Core038/AdmittedSchema.lean:167:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  (List.foldl processEntityName (processEntityName state first) rest).entities
+in the target expression
+  first.fst ∈ (List.foldl processEntityName state (first :: rest)).entities
+
+case cons.inl
+first : String × Expressions.Location
+rest : List (String × Expressions.Location)
+state : Partial
+clean : (List.foldl processEntityName state (first :: rest)).problems = []
+retained :
+  (processEntityName state first).entities <+:
+      (List.foldl processEntityName (processEntityName state first) rest).entities ∧
+    (processEntityName state first).problems <+:
+      (List.foldl processEntityName (processEntityName state first) rest).problems
+firstClean : (processEntityName state first).problems = []
+ih :
+  ∀ (state : Partial),
+    (List.foldl processEntityName state rest).problems = [] →
+      first ∈ rest → first.fst ∈ (List.foldl processEntityName state rest).entities
+member : first ∈ first :: rest
+present : first.fst ∈ (processEntityName state first).entities
+suffix : List String
+same :
+  (processEntityName state first).entities ++ suffix =
+    (List.foldl processEntityName (processEntityName state first) rest).entities
+⊢ first.fst ∈ (List.foldl processEntityName state (first :: rest)).entities
+/var/tmp/behavior-ir-core036-v2/w039/schema-context-development/schema060004/project/Core038/AdmittedSchema.lean:231:5: error(lean.unknownIdentifier): Unknown constant `List.append_eq_nil.mp`
+{"exit_code": 1, "development_elaboration_only": true, "fresh_kernel_acceptance": false, "whole_product_complete": false}

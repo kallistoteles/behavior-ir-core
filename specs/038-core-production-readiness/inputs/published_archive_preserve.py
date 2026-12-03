@@ -26,7 +26,8 @@ if label is not None:
     assert set(policy) == {'published_commit', 'archive', 'closed_run'}
     assert policy['archive'] in ['evidence/entity-construction-pilot-001/inputs.tar.xz', 'evidence/registry-construction-pilot-001/inputs.tar.xz',
         'evidence/evaluation-typing-pilot-001/inputs.tar.xz', 'evidence/expression-model-pilot-001/inputs.tar.xz',
-        'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/command-scalar-pilot-001/inputs.tar.xz']
+        'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/command-scalar-pilot-001/inputs.tar.xz',
+        'evidence/command-construction-pilot-001/inputs.tar.xz']
     BASE = policy['published_commit']
     assert re.fullmatch('[a-f0-9]{40}', BASE)
 closed_run = policy['closed_run'] if policy else 'command-scalar-final-check001'
