@@ -1,0 +1,52 @@
+{
+  "format": "core038.immutable-owner-publication.v1",
+  "branch": "research/038-core-production-readiness-20261129",
+  "published_result_commit": "73999ad1bd0b9e7449cf9c3961338b24e950401f",
+  "remote_result_verified": true,
+  "result_url": "https://github.com/kallistoteles/behavior-ir-core/blob/73999ad1bd0b9e7449cf9c3961338b24e950401f/specs/038-core-production-readiness/checkpoint-065.md",
+  "native_quality": "evidence/current-native-quality-018.json",
+  "final_check": "shared-record-final001",
+  "package": "evidence/shared-record-pilot-065/manifest.json.gz",
+  "performance": {
+    "baseline_p50_ns": 198338518,
+    "baseline_p95_ns": 221456451,
+    "candidate_p50_ns": 139850419,
+    "candidate_p95_ns": 152015570,
+    "diagnostic_target_met": false
+  },
+  "original_files_identical": 420,
+  "both_restarts_exact": true,
+  "production_ready": false,
+  "tasks_closed": 15,
+  "tasks_total": 37,
+  "publication_index": {
+    "original_metadata_unchanged_after_result_commit": true,
+    "private_index_plan": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-publication-index065001/plan.json",
+    "original_index_backup": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-publication-index065001/original-index-before-publication.bin",
+    "backup_bytes": 34647229,
+    "backup_sha256": "450c7fd33099031c5108177bd148174a7528890ee71c454d14b455a204a070bd",
+    "remaining_operations": "Hash only explicit new owned files; cached index-info updates for exact owned paths in private and real indexes; write-tree/commit-tree and compare-and-swap update-ref. No normal commit, worktree refresh or unscoped status."
+  },
+  "scope_deviation": {
+    "normal_commit_worktree_refresh_untraced": true,
+    "tracked_index_names_excluded_from_metadata_inventory": 47,
+    "description": "The normal result commit used a fresh alternate index and ran a long index refresh. A later Git-index-name-only inventory found47 entries containing protected component names; those names were excluded before any explicit worktree metadata/content operation. No syscall trace proves which paths the earlier Git commit accessed. Do not claim that protected non-access was demonstrated. Later publication uses cached index/tree plumbing without worktree refresh. The earlier independent-review unscoped-status deviation remains separately recorded."
+  },
+  "additional_duplicate_archive_bytes_reclaimed": 40204416,
+  "additional_archive_references": [
+    "specs/038-core-production-readiness/evidence/phase-profile-pilot-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/record-components-pilot-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/endpoint-locality-pilot-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/typing-operands-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/endpoint-history-hash-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/endpoint-head-cache-rejected-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/endpoint-baseline-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/typing-representation-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/typing-dispatch-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/heap-equality-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/typing-identity-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/typing-comparisons-001/archive-reference.json",
+    "specs/038-core-production-readiness/evidence/byte-equality-001/archive-reference.json"
+  ],
+  "scope": "Research publication and storage/index preservation only. Native P1-P8/Safety, original-eight/product/lifecycle and independent release remain open; the production goal stays active."
+}
