@@ -12,6 +12,7 @@ P = Path('/var/tmp/behavior-ir-core036-v2/w039')
 sys.path[:0] = [str(R / 'experiments/kernel037'), str(F / 'inputs')]
 from runner import read, guarded
 from wire_primitive_result import RUNS, closure, sha
+from retention_io068 import sync_retained
 
 assert not guarded(P / 'active-tree.json').exists()
 label, subjects = 'wire-recorder-share-001', list(RUNS.items())
@@ -42,6 +43,7 @@ assert all(row['links'] == 1 for row in rows[1:])
 plan = guarded(F / 'evidence' / (label + '-plan.json'))
 assert not plan.exists()
 plan.write_text(json.dumps(dict(rows=rows, scope='Closed immutable identical recorder bytes only. All raw paths, bytes, modes and ownership remain. Restore independent copies and recorded per-path times before a historical consumer needing mutation or original timestamps.'), indent=2) + '\n')
+sync_retained([plan, anchor], [plan.parent, anchor.parent])
 for row in rows[1:]:
     path = guarded(Path(row['path']))
     assert read(path) == read(anchor) and path.lstat().st_nlink == 1

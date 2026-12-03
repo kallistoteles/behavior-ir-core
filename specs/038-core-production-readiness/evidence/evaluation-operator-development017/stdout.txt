@@ -1,0 +1,83 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev017/project/Core038/EvaluationOperatorChecks.lean:41:67: error: Tactic `rfl` failed: The left-hand side
+  evaluate context Mode.normal
+    (Expr.node boolInfo (ExprKind.negate (Expr.node boolInfo (ExprKind.literal (RawValue.boolean false)))))
+is not definitionally equal to the right-hand side
+  { outcome := Except.ok (RawValue.boolean true),
+    events :=
+      [Event.computed boolInfo Phase.before Mode.normal (RawValue.boolean false),
+        Event.computed boolInfo Phase.before Mode.normal (RawValue.boolean true)] }
+
+⊢ evaluate context Mode.normal
+      (Expr.node boolInfo (ExprKind.negate (Expr.node boolInfo (ExprKind.literal (RawValue.boolean false))))) =
+    { outcome := Except.ok (RawValue.boolean true),
+      events :=
+        [Event.computed boolInfo Phase.before Mode.normal (RawValue.boolean false),
+          Event.computed boolInfo Phase.before Mode.normal (RawValue.boolean true)] }
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev017/project/Core038/EvaluationOperatorChecks.lean:47:63: error: Tactic `rfl` failed: The left-hand side
+  evaluate context Mode.normal (Expr.node intInfo (ExprKind.valueOr presentOne missingInteger))
+is not definitionally equal to the right-hand side
+  { outcome := Except.ok (RawValue.integer 1),
+    events :=
+      [Event.computed intInfo Phase.before Mode.normal (RawValue.integer 1),
+        Event.computed optionInfo Phase.before Mode.normal (RawValue.integer 1),
+        Event.computed intInfo Phase.before Mode.normal (RawValue.integer 1)] }
+
+⊢ evaluate context Mode.normal (Expr.node intInfo (ExprKind.valueOr presentOne missingInteger)) =
+    { outcome := Except.ok (RawValue.integer 1),
+      events :=
+        [Event.computed intInfo Phase.before Mode.normal (RawValue.integer 1),
+          Event.computed optionInfo Phase.before Mode.normal (RawValue.integer 1),
+          Event.computed intInfo Phase.before Mode.normal (RawValue.integer 1)] }
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev017/project/Core038/EvaluationOperatorChecks.lean:52:67: error: Tactic `rfl` failed: The left-hand side
+  (evaluate context Mode.normal
+      (Expr.node intInfo
+        (ExprKind.valueOr (Expr.node optionInfo (ExprKind.literal RawValue.absent)) missingInteger))).outcome
+is not definitionally equal to the right-hand side
+  Except.error { cause := Cause.missingParameter "missing", info := intInfo, phase := Phase.before }
+
+⊢ (evaluate context Mode.normal
+        (Expr.node intInfo
+          (ExprKind.valueOr (Expr.node optionInfo (ExprKind.literal RawValue.absent)) missingInteger))).outcome =
+    Except.error { cause := Cause.missingParameter "missing", info := intInfo, phase := Phase.before }
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev017/project/Core038/EvaluationOperatorChecks.lean:57:64: error: Tactic `rfl` failed: The left-hand side
+  (evaluate context Mode.normal
+      (Expr.node intInfo (ExprKind.strictUnwrap (Expr.node optionInfo (ExprKind.literal RawValue.absent))))).outcome
+is not definitionally equal to the right-hand side
+  Except.error { cause := Cause.absentStrict "optional", info := intInfo, phase := Phase.before }
+
+⊢ (evaluate context Mode.normal
+        (Expr.node intInfo (ExprKind.strictUnwrap (Expr.node optionInfo (ExprKind.literal RawValue.absent))))).outcome =
+    Except.error { cause := Cause.absentStrict "optional", info := intInfo, phase := Phase.before }
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev017/project/Core038/EvaluationOperatorChecks.lean:66:63: error: Tactic `rfl` failed: The left-hand side
+  evaluate
+    (let __src := context;
+    { before := __src.before, after := __src.after, schema := __src.schema, env := [("actual", RawValue.integer 7)],
+      phase := __src.phase, current := __src.current })
+    Mode.normal
+    (Expr.node intInfo
+      (ExprKind.derived ("alias", "definition") [9] ["actual"] [("formal", Ty.integer)] 3
+        (Expr.node intInfo (ExprKind.parameter "formal"))))
+is not definitionally equal to the right-hand side
+  { outcome := Except.ok (RawValue.integer 7),
+    events :=
+      [Event.parameterRead intInfo Phase.before "formal" (RawValue.integer 7),
+        Event.computed intInfo Phase.before Mode.normal (RawValue.integer 7),
+        Event.derived intInfo Phase.before ("alias", "definition") [9] [("formal", RawValue.integer 7)] 3
+          (RawValue.integer 7),
+        Event.computed intInfo Phase.before Mode.normal (RawValue.integer 7)] }
+
+⊢ evaluate
+      (let __src := context;
+      { before := __src.before, after := __src.after, schema := __src.schema, env := [("actual", RawValue.integer 7)],
+        phase := __src.phase, current := __src.current })
+      Mode.normal
+      (Expr.node intInfo
+        (ExprKind.derived ("alias", "definition") [9] ["actual"] [("formal", Ty.integer)] 3
+          (Expr.node intInfo (ExprKind.parameter "formal")))) =
+    { outcome := Except.ok (RawValue.integer 7),
+      events :=
+        [Event.parameterRead intInfo Phase.before "formal" (RawValue.integer 7),
+          Event.computed intInfo Phase.before Mode.normal (RawValue.integer 7),
+          Event.derived intInfo Phase.before ("alias", "definition") [9] [("formal", RawValue.integer 7)] 3
+            (RawValue.integer 7),
+          Event.computed intInfo Phase.before Mode.normal (RawValue.integer 7)] }

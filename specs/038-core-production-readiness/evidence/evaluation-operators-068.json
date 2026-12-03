@@ -1,0 +1,376 @@
+{
+  "format": "core038.evaluation-operators-result068.v1",
+  "proofs": [
+    {
+      "run": "evaluation-operator-proof001",
+      "work": "operator068proof001",
+      "roots": 30,
+      "selected_declarations": 4409,
+      "result_sha256": "039dc628c03bba34aa98af4d495a2ef6e210b40ba0c94b5c36d82c1686bec4ff",
+      "invalid_proof_rejected": true
+    },
+    {
+      "run": "evaluation-operator-benign001",
+      "work": "operator068benign001",
+      "roots": 30,
+      "selected_declarations": 4409,
+      "result_sha256": "6fbf2fc8b4025a7fa82acd974ec54b687bf71dff831a2d76bde3072c95fcd51b",
+      "invalid_proof_rejected": true
+    }
+  ],
+  "universal_expected_roots": 20,
+  "concrete_exact_roots": 10,
+  "controls": [
+    {
+      "case": "negate",
+      "run": "evaluation-operator-control-negate001",
+      "work": "operator068negate001",
+      "module": "Core038.EvaluationOperatorChecks",
+      "required_rejection": "negate_exact",
+      "exit_code": 1,
+      "stop_reason": null
+    },
+    {
+      "case": "tie-last",
+      "run": "evaluation-operator-control-tie-last001",
+      "work": "operator068tielast001",
+      "module": "Core038.Relational",
+      "required_rejection": "extreme_equal_keeps_first",
+      "exit_code": 1,
+      "stop_reason": null
+    },
+    {
+      "case": "derived-order",
+      "run": "evaluation-operator-control-derived-order001",
+      "work": "operator068derivedorder001",
+      "module": "Core038.EvaluationOperatorChecks",
+      "required_rejection": "derived_exact_binding_and_events",
+      "exit_code": 1,
+      "stop_reason": null
+    },
+    {
+      "case": "reverse-sum",
+      "run": "evaluation-operator-control-reverse-sum001",
+      "work": "operator068reversesum001",
+      "module": "Core038.EvaluationOperatorChecks",
+      "required_rejection": "integer_sum_keeps_intermediate_overflow",
+      "exit_code": 1,
+      "stop_reason": null
+    },
+    {
+      "case": "enum-target",
+      "run": "evaluation-operator-control-enum-target001",
+      "work": "operator068enumtarget001",
+      "module": "Core038.EvaluationOperators",
+      "required_rejection": "enum_mapping_represents",
+      "exit_code": 1,
+      "stop_reason": null
+    },
+    {
+      "case": "weak-root",
+      "run": "evaluation-operator-control-weak-root001",
+      "work": "operator068weakroot001",
+      "module": "Audit",
+      "required_rejection": "Wrong expected theorem type",
+      "exit_code": 1,
+      "stop_reason": null
+    },
+    {
+      "case": "axiom-root",
+      "run": "evaluation-operator-control-axiom-root001",
+      "work": "operator068axiomroot001",
+      "module": "Audit",
+      "required_rejection": "Unexpected transitive axiom",
+      "exit_code": 1,
+      "stop_reason": null
+    }
+  ],
+  "closed_runs": [
+    {
+      "run": "evaluation-operator-proof001",
+      "exit_code": 0,
+      "receipt_sha256": "108cac724e08d15faf6f2b95b6a7416ec196f3de141404c523520b26025cfea3",
+      "source_after_sha256": "5f44e60e0355c22c09f7f27e291119570b979a557f80d24a30b30f01f69be880"
+    },
+    {
+      "run": "evaluation-operator-benign001",
+      "exit_code": 0,
+      "receipt_sha256": "85da57add4c0be2797455de83bdbca45b5a89b832f531640b08597d1eaf0cf09",
+      "source_after_sha256": "40eacd80d83b85e95aaeb84019426987f12cb97c9f45378de948d51faf55ef60"
+    },
+    {
+      "run": "evaluation-operator-control-negate001",
+      "exit_code": 1,
+      "receipt_sha256": "f3700c56088e83a088da398890db823f02829e87233b43a42ebebae50b9e4c09",
+      "source_after_sha256": "0b7e83b422a8161eeb7fc7f9caf18a82888be1fcef4908ad2b2445356a3780aa"
+    },
+    {
+      "run": "evaluation-operator-control-tie-last001",
+      "exit_code": 1,
+      "receipt_sha256": "0545855c9614f89b198dc650c80dfce7197ea18e9b77a3901d111b93afdb7da8",
+      "source_after_sha256": "ff6422c33fedf3c9f900fc013362f6f307f076704ec69314e54f2208d5f562d1"
+    },
+    {
+      "run": "evaluation-operator-control-derived-order001",
+      "exit_code": 1,
+      "receipt_sha256": "d2823be35cab9860880c8981c2dff18d39cb2885ca6b629f90148d5b8ccc770b",
+      "source_after_sha256": "8eccdd3c0c4b73f359752ab9cc5b394fbd1001cbfa8bb88b3dafdca82699eb32"
+    },
+    {
+      "run": "evaluation-operator-control-reverse-sum001",
+      "exit_code": 1,
+      "receipt_sha256": "de0885efbd39f684b9dfc63b35e711e33008c492afa4128af3404b81ea2472c4",
+      "source_after_sha256": "691dfcd92775d13eef3af8ecace6578510f7747d95cd8273f983f598c439eba7"
+    },
+    {
+      "run": "evaluation-operator-control-enum-target001",
+      "exit_code": 1,
+      "receipt_sha256": "d463bc0487d0475e0534b8bb2e33b95d153441f38d14f120006f8d9c0231fce8",
+      "source_after_sha256": "11132dcef065f78664b425e02ee0ba9038784fedfc6e3a216affa558ddbd624b"
+    },
+    {
+      "run": "evaluation-operator-control-weak-root001",
+      "exit_code": 1,
+      "receipt_sha256": "060a0b05856e360769da55082cefe09211aa92898f29a2c42c27bc279de59a1f",
+      "source_after_sha256": "772af9a16b03d8c6a040799f7086468299624189cff4915dd776430c2c2c5192"
+    },
+    {
+      "run": "evaluation-operator-control-axiom-root001",
+      "exit_code": 1,
+      "receipt_sha256": "b746181c9dfb58781ca9e4b116a69c30b51c37ee18f9e4f0db566cbbc1a25f93",
+      "source_after_sha256": "7ff665979219eef8f4a85c5a3b1ed91c3e34187032b28fcd4f26f47106e69eb4"
+    },
+    {
+      "run": "evaluation-operator-development001",
+      "exit_code": 1,
+      "receipt_sha256": "8e6cf80fd82315f4191bbf1dbe79ed7a26530cbc36109d6f55fd579e89c44b65",
+      "source_after_sha256": "030f32f4913e0bcb75bcba743481d118a62471c19ca95d0df021c71363e5efec"
+    },
+    {
+      "run": "evaluation-operator-development002",
+      "exit_code": 1,
+      "receipt_sha256": "0e4fabed7ec5d4466c86d37c1bc075eb3de0c742fd5bcdd47c72c188c624b0b1",
+      "source_after_sha256": "8b24096a56d2262877a091e26a118fd651b4ad836e0f122248f11e1512db52b2"
+    },
+    {
+      "run": "evaluation-operator-development003",
+      "exit_code": 1,
+      "receipt_sha256": "3636224bd3e082d032940c6ee45ef1c39484bdd1eed0a3368359e403ecdf79e8",
+      "source_after_sha256": "aa20fbe6804cae5fdee8aa35adeb728a5726df56f78cc471174a230366d2bd2e"
+    },
+    {
+      "run": "evaluation-operator-development004",
+      "exit_code": 1,
+      "receipt_sha256": "0a4bbae4869633a79a2efcabe490b15a1a86012850ca802e29744c13f36c08e7",
+      "source_after_sha256": "be4b1aa98ea92ec899b051ff907afe46fdcb8ece5eb254a9426195b343244408"
+    },
+    {
+      "run": "evaluation-operator-development005",
+      "exit_code": 1,
+      "receipt_sha256": "904f50dffc9b72c026699a0480f07b26822b7af2bdcfaf5716cc99be5cb91815",
+      "source_after_sha256": "70644edc0379726399d314a81aedb23125bec5ce36d2b48c7e89e38a64e8ea3e"
+    },
+    {
+      "run": "evaluation-operator-development006",
+      "exit_code": 0,
+      "receipt_sha256": "66680fbd506dc04498433ca6d96bed3f1e159198af72c5fab41a335c267fc518",
+      "source_after_sha256": "c6ee44f1fea24dc293ee7b6aeb415674cf29b5f6e9a47bb0b46fbaa34f562b09"
+    },
+    {
+      "run": "evaluation-operator-development007",
+      "exit_code": 1,
+      "receipt_sha256": "18f153c656bbd1583991877111870c2c78d3168e2a731b8721335a075a91fc1f",
+      "source_after_sha256": "38653c6c7f5df6885fa755a80e4ffdc28efc74626d30b32f85bd87a4f8d744f6"
+    },
+    {
+      "run": "evaluation-operator-development008",
+      "exit_code": 1,
+      "receipt_sha256": "a586bfb9700d0a7110d20dce2fddc8ef28f7139004c18e09a3db16c0ba975fa4",
+      "source_after_sha256": "d7ec997d20e8b2321653654f364a32069c19083f8a519c3d035cf8732083d371"
+    },
+    {
+      "run": "evaluation-operator-development009",
+      "exit_code": 1,
+      "receipt_sha256": "188fb9ee1e5d678de296399b4607537715b935f9dbf2191d43eb9eec5b40f310",
+      "source_after_sha256": "54ca7d4cf96c7ba92d76efddab61f2bf325902e6e956a41bc9158196ae8f2dd6"
+    },
+    {
+      "run": "evaluation-operator-development010",
+      "exit_code": 1,
+      "receipt_sha256": "8d3111968871d95b01a48afe14ca2ada650286d4c634f686d6487ec446f7b362",
+      "source_after_sha256": "638ceaade42416c10197bcaf0c080a771f8f15c70b49920b7c3d4b2d3934bc57"
+    },
+    {
+      "run": "evaluation-operator-development011",
+      "exit_code": 0,
+      "receipt_sha256": "9e64508d56ba9a33c1a1c8634ad60c2249f30e1b0d1239d91a20884b95fb37bd",
+      "source_after_sha256": "d0c66d8453962804377eb77817f2d1358f05037d16d362764cd077032dd21fab"
+    },
+    {
+      "run": "evaluation-operator-development012",
+      "exit_code": 1,
+      "receipt_sha256": "31f55919aba11ecc48c6981668d70f40a9843160faf12fa41278afa02a2b80a5",
+      "source_after_sha256": "c7277ce101556c4b55d056235fcadeb9d710e45c28e0c1fd838f94bd873a8299"
+    },
+    {
+      "run": "evaluation-operator-development013",
+      "exit_code": 0,
+      "receipt_sha256": "73ebf094e66d1e5e4fd23895023bd556465a811e66807c1f5b57e33815b01e6d",
+      "source_after_sha256": "d232ea3145f406d21d85133f47e6c3f8699f1bf97394e354778c98417674e774"
+    },
+    {
+      "run": "evaluation-operator-development014",
+      "exit_code": 1,
+      "receipt_sha256": "e5634d9634d8ac465b8d888fbffd9364de50f74cfb18daaa3b841171c138009a",
+      "source_after_sha256": "14cfe30495877ddd474ac01e3987328bed781a4cdfd57c266826aaa383619469"
+    },
+    {
+      "run": "evaluation-operator-development015",
+      "exit_code": 1,
+      "receipt_sha256": "c9352cc855ec811135a3234b6c077f1dfe6cad731242c2a2a1ef51b8c7ed91eb",
+      "source_after_sha256": "6c0e8cc1fc63ce4d05c8e9e18f34159b8ea4cad933ea2a29be72c3208a21cefd"
+    },
+    {
+      "run": "evaluation-operator-development016",
+      "exit_code": 0,
+      "receipt_sha256": "4e7c6ddc08d431f7be8bcdde468ff7b4fa4c73053c4ca375e4cdcdf34de634fe",
+      "source_after_sha256": "688c3921e7cabbfe2cfe119a71a39c84bbf7287154dea4b1ab1a5275cf75e902"
+    },
+    {
+      "run": "evaluation-operator-development017",
+      "exit_code": 1,
+      "receipt_sha256": "00391adeec78c14ee3a09d04b1ab1c99a4add95d9842e63d72fda5f8fdfc83d5",
+      "source_after_sha256": "2dc4381256483ffee74a0650eaa7762439458c8cd643f5c07b989497deb7e527"
+    },
+    {
+      "run": "evaluation-operator-development018",
+      "exit_code": 1,
+      "receipt_sha256": "dfe13410eb0c894b94f59bae9e39834720009facb6c1841b06e5f6aa764b0ab2",
+      "source_after_sha256": "b521f227509b3d7dd0129c2e45c29019d87f8042ddc999fb404a5a8b67c20768"
+    },
+    {
+      "run": "evaluation-operator-development019",
+      "exit_code": 0,
+      "receipt_sha256": "15a657a6bdf219a6996ffc60bb3ed2fccb3ddd6f7dc91ad0428dc78526695d39",
+      "source_after_sha256": "144e08dbb119c7397b291af472085ff105466a7a0ce33205e334df5aad7362f5"
+    },
+    {
+      "run": "retention-io068-red001",
+      "exit_code": 1,
+      "receipt_sha256": "2e83cf16edcba7ea288c43d9cc95b95d56ad9ca9bd93eb52e012860084338967",
+      "source_after_sha256": "e2a805c830fd87f6b1d95d046e9bb8e64fdc8a7f23fc480fc9fc70b91cd500ec"
+    },
+    {
+      "run": "retention-io068-green001",
+      "exit_code": 0,
+      "receipt_sha256": "cac5cde45e370169a531660690a9016f5cd1093e318447ac01115df7d78a880e",
+      "source_after_sha256": "bee1b31756d8239a4208033b42dae7262930de153dafbf879ec1eaa08aaf1603"
+    },
+    {
+      "run": "evaluation-capacity068001",
+      "exit_code": 0,
+      "receipt_sha256": "ab5699ccc8a60d4d5e187e3883376f11f0c244a709701090f1f488615c740d3d",
+      "source_after_sha256": "e6e9f83860a71018a7a744c87f6cddcc66572a62198a2e80a7d19ab24ae47f62"
+    }
+  ],
+  "retention": [
+    {
+      "work": "operator068proof001",
+      "compiled_files": 24,
+      "exports": 2,
+      "plan_sha256": "f1db7c9b1e1f56d24bab0003f19ee08d31eb13b4e656a1747b25640e98bc7fb7",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068benign001",
+      "compiled_files": 24,
+      "exports": 2,
+      "plan_sha256": "c8930c8226e5f093f4311ce60f7ddebc942deab092147abc456a8d3284599276",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068negate001",
+      "compiled_files": 22,
+      "exports": 0,
+      "plan_sha256": "3f0b5f08f0f25dcd0c5e87f102d801c053c15bf4ec166bf025bcabd5b19fe730",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068tielast001",
+      "compiled_files": 7,
+      "exports": 0,
+      "plan_sha256": "7f7abdbfd9f43b72a4fe80fc1cf3ab9aab16e58a79f22f4a391a3d83593f7dd1",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068derivedorder001",
+      "compiled_files": 22,
+      "exports": 0,
+      "plan_sha256": "6bfedbbae5a2f47f499e5f67bc95bc3978b390a5f09e2576c93673cf58dd7d2f",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068reversesum001",
+      "compiled_files": 22,
+      "exports": 0,
+      "plan_sha256": "ca743fe3113c7b4f3c620fab5da822afb6ded21eee12ffa94f37ca1fa4721a22",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068enumtarget001",
+      "compiled_files": 21,
+      "exports": 0,
+      "plan_sha256": "65d65f877e100b7b67fb51b193574960dbf030e5875f7e9b35c720e2fdf12d5e",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068weakroot001",
+      "compiled_files": 23,
+      "exports": 0,
+      "plan_sha256": "3d4f7b99dab846b0e274ba9e3650f91d8a7f0092f60f6380053e30bbc6a99a03",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    },
+    {
+      "work": "operator068axiomroot001",
+      "compiled_files": 23,
+      "exports": 0,
+      "plan_sha256": "7f92b76760235c97407b0d51a15b12476203fc83061918eab452ec133856804b",
+      "all_payloads_verified": true,
+      "names_synced_now": true
+    }
+  ],
+  "earlier_retention_revalidated_and_synced": [
+    {
+      "kind": "development-compiled",
+      "files": 6,
+      "complete": true
+    },
+    {
+      "kind": "candidate067-raw",
+      "files": 422,
+      "complete_copies": 2,
+      "complete": true
+    },
+    {
+      "kind": "baseline065-executable",
+      "bytes": 11105264,
+      "complete_copies": 2,
+      "restoration_required_before_publication": true,
+      "complete": true
+    }
+  ],
+  "native_quality": "evidence/current-native-quality-019.json",
+  "current_native_inputs": 1631,
+  "scope": "Independent successful results for Boolean operators, checked integer/exact arithmetic, optional operations, derived environment/body composition, nominal wrap/unwrap/rescale, decimal conversion, enum migration and integer/exact sums/extrema. Annotation, representation/declaration-shape and child-preservation obligations remain explicit. Ten exact fixtures discriminate values, lazy fallback, errors, performed events, binding metadata, intermediate overflow and first-on-tie payload. This is not a complete normalized-typing/structural induction, decimal/fixed sum theorem, actual Rust relation, full observation encoding, P1-P8/Safety or production performance/lifecycle/release result.",
+  "native_runtime_source_changed": false,
+  "t007_complete": false,
+  "whole_product_complete": false
+}

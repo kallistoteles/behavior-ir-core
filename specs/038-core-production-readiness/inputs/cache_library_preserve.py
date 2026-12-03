@@ -16,6 +16,7 @@ P = Path('/var/tmp/behavior-ir-core036-v2/w039')
 sys.path[:0] = [str(R / 'experiments/kernel037'), str(F / 'inputs')]
 from runner import read, guarded
 from phase_profile_logic import require_closed
+from retention_io068 import sync_retained
 
 sha = lambda raw: hashlib.sha256(raw).hexdigest()
 label = sys.argv[1]
@@ -67,6 +68,7 @@ for row in rows:
     assert decoded == raw
     st = path.lstat()
     assert (st.st_ino, st.st_dev, st.st_nlink) == (row['inode'], row['device'], 1)
+    sync_retained([target, plan_path], [stage, stage.parent])
     path.unlink()
     results.append({'path': row['path'], 'gzip_bytes': len(encoded), 'gzip_sha256': sha(encoded)})
 guarded(E / ('cache-library-preservation-' + label + '-plan.json')).write_bytes(read(plan_path))

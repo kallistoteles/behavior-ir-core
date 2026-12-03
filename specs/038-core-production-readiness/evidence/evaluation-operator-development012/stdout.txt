@@ -1,0 +1,60 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev012/project/Core038/EvaluationOperators.lean:392:8: error: unsolved goals
+case boolean
+schema : Values.Context
+declaration : NominalDecl
+raw : RawValue
+value✝ : Bool
+erased : erase (Value.nominal declaration (PrimitiveValue.boolean value✝)) = raw
+valid : PrimitiveWellTyped (PrimitiveValue.boolean value✝)
+primitive : Primitive.boolean = declaration.underlying
+⊢ Ty.boolean =
+    match declaration.underlying with
+    | Primitive.boolean => Ty.boolean
+    | Primitive.integer => Ty.integer
+    | Primitive.decimal => Ty.decimal
+    | Primitive.text => Ty.text
+
+case integer
+schema : Values.Context
+declaration : NominalDecl
+raw : RawValue
+value✝ : Int
+erased : erase (Value.nominal declaration (PrimitiveValue.integer value✝)) = raw
+valid : PrimitiveWellTyped (PrimitiveValue.integer value✝)
+primitive : Primitive.integer = declaration.underlying
+⊢ Ty.integer =
+    match declaration.underlying with
+    | Primitive.boolean => Ty.boolean
+    | Primitive.integer => Ty.integer
+    | Primitive.decimal => Ty.decimal
+    | Primitive.text => Ty.text
+
+case decimal
+schema : Values.Context
+declaration : NominalDecl
+raw : RawValue
+value✝ : Rat
+erased : erase (Value.nominal declaration (PrimitiveValue.decimal value✝)) = raw
+valid : PrimitiveWellTyped (PrimitiveValue.decimal value✝)
+primitive : Primitive.decimal = declaration.underlying
+⊢ Ty.decimal =
+    match declaration.underlying with
+    | Primitive.boolean => Ty.boolean
+    | Primitive.integer => Ty.integer
+    | Primitive.decimal => Ty.decimal
+    | Primitive.text => Ty.text
+
+case text
+schema : Values.Context
+declaration : NominalDecl
+raw : RawValue
+value✝ : String
+erased : erase (Value.nominal declaration (PrimitiveValue.text value✝)) = raw
+valid : PrimitiveWellTyped (PrimitiveValue.text value✝)
+primitive : Primitive.text = declaration.underlying
+⊢ Ty.text =
+    match declaration.underlying with
+    | Primitive.boolean => Ty.boolean
+    | Primitive.integer => Ty.integer
+    | Primitive.decimal => Ty.decimal
+    | Primitive.text => Ty.text

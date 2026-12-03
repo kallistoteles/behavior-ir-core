@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/evaluation_operator_retain068.py", line 152, in <module>
+    main()
+    ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/evaluation_operator_retain068.py", line 116, in main
+    info = guarded(path).stat()
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/pathlib/_local.py", line 515, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/var/tmp/behavior-ir-core036-v2/w039/cache-library-preservation-operator068001/result.json'

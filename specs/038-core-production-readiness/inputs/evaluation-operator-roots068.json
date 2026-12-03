@@ -1,0 +1,152 @@
+[
+  {
+    "id": "OE01",
+    "declaration": "Core038.EvaluationOperators.boolean_operator_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context)\n (info : Core038.Expressions.Info) (kind : Core038.Expressions.ExprKind) (raw : Core038.Values.RawValue), Core038.EvaluationOperators.BooleanForm kind → info.ty = .boolean →\n (Core038.Expressions.evaluate context .normal (.node info kind)).outcome = .ok raw → Core038.EvaluationInputs.RawRepresents schema info.ty raw"
+  },
+  {
+    "id": "OE02",
+    "declaration": "Core038.EvaluationOperators.integer_arithmetic_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (op : Core038.Expressions.ArithmeticOp) (a b raw : Core038.Values.RawValue),\n Core038.Expressions.integerArithmetic op a b = .ok raw → Core038.EvaluationInputs.RawRepresents schema .integer raw"
+  },
+  {
+    "id": "OE03",
+    "declaration": "Core038.EvaluationOperators.some_value_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr),\n info.ty = .option arg.info.ty → Core038.Values.wellFormed info.ty = true →\n Core038.EvaluationOperators.SuccessRepresents schema arg.info.ty (Core038.Expressions.evaluate context .normal arg) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.someValue arg)))"
+  },
+  {
+    "id": "OE04",
+    "declaration": "Core038.EvaluationOperators.value_or_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (arg fallback : Core038.Expressions.Expr),\n arg.info.ty = .option info.ty → Core038.EvaluationOperators.SuccessRepresents schema arg.info.ty (Core038.Expressions.evaluate context .normal arg) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal fallback) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.valueOr arg fallback)))"
+  },
+  {
+    "id": "OE05",
+    "declaration": "Core038.EvaluationOperators.strict_unwrap_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr),\n arg.info.ty = .option info.ty → Core038.EvaluationOperators.SuccessRepresents schema arg.info.ty (Core038.Expressions.evaluate context .normal arg) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.strictUnwrap arg)))"
+  },
+  {
+    "id": "OE06",
+    "declaration": "Core038.EvaluationOperators.derived_represents",
+    "expected_type": "∀ (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (names : String × String) (target : List UInt8) (actuals : List String) (formals : Core038.NormalizedTyping.Scope) (order : Nat) (body : Core038.Expressions.Expr),\n Core038.NormalizedTyping.EnvironmentModels program.entities scope context.env → Core038.NormalizedTyping.argumentsMatch scope formals actuals = true →\n info.ty = body.info.ty → (∀ inner, Core038.NormalizedTyping.EnvironmentModels program.entities formals inner →\n Core038.EvaluationOperators.SuccessRepresents program.entities body.info.ty (Core038.Expressions.evaluate {context with env := inner} .normal body)) →\n Core038.EvaluationOperators.SuccessRepresents program.entities info.ty (Core038.Expressions.evaluate context .normal\n (.node info (.derived names target actuals formals order body)))"
+  },
+  {
+    "id": "OE07",
+    "declaration": "Core038.EvaluationOperators.integer_sum_from_valid",
+    "expected_type": "∀ {α : Type} (onNumeric : Core038.NumericError → Core038.Expressions.Error) (body : α → Core038.Expressions.E Int)\n (rows : List α) (acc result : Int), Core038.IntValid acc →\n (Core038.Relational.sumIntFrom onNumeric body acc rows).outcome = .ok result → Core038.IntValid result"
+  },
+  {
+    "id": "OE08",
+    "declaration": "Core038.EvaluationOperators.exact_sum_from_valid",
+    "expected_type": "∀ {α : Type} (onNumeric : Core038.NumericError → Core038.Expressions.Error) (body : α → Core038.Expressions.E Rat)\n (rows : List α) (acc result : Rat), Core038.ExactValid acc →\n (Core038.Relational.sumRatFrom .exact onNumeric body acc rows).outcome = .ok result → Core038.ExactValid result"
+  },
+  {
+    "id": "OE09",
+    "declaration": "Core038.EvaluationOperators.integer_arithmetic_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (op : Core038.Expressions.ArithmeticOp) (a b : Core038.Expressions.Expr), info.ty = .integer →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.arithmetic op a b)))"
+  },
+  {
+    "id": "OE10",
+    "declaration": "Core038.EvaluationOperators.integer_sum_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (query : Core038.Expressions.Query) (param : String) (body : Core038.Expressions.Expr), info.ty = .integer →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.fold .sum query param body)))"
+  },
+  {
+    "id": "OE11",
+    "declaration": "Core038.EvaluationOperators.exact_sum_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (query : Core038.Expressions.Query) (param : String) (body : Core038.Expressions.Expr) (unit : Core038.Values.QuantityUnit), info.ty = .exact unit →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.fold .sum query param body)))"
+  },
+  {
+    "id": "OE12",
+    "declaration": "Core038.EvaluationOperators.rescale_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (arg : Core038.Expressions.Expr) (rounding : Core038.Rounding) (declaration : Core038.Values.NominalDecl) (scale : Nat),\n info.ty = .nominal declaration → declaration.underlying = .decimal → declaration.scale = some scale →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.rescale arg rounding)))"
+  },
+  {
+    "id": "OE13",
+    "declaration": "Core038.EvaluationOperators.nominal_wrap_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (declaration : Core038.Values.NominalDecl) (raw : Core038.Values.RawValue),\n Core038.EvaluationInputs.RawRepresents schema (Core038.TypingOperators.primitiveType declaration.underlying) raw →\n Core038.EvaluationInputs.RawRepresents schema (.nominal declaration) raw"
+  },
+  {
+    "id": "OE14",
+    "declaration": "Core038.EvaluationOperators.nominal_unwrap_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (declaration : Core038.Values.NominalDecl) (raw : Core038.Values.RawValue),\n Core038.EvaluationInputs.RawRepresents schema (.nominal declaration) raw →\n Core038.EvaluationInputs.RawRepresents schema (Core038.TypingOperators.primitiveType declaration.underlying) raw"
+  },
+  {
+    "id": "OE15",
+    "declaration": "Core038.EvaluationOperators.unwrap_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (arg : Core038.Expressions.Expr) (declaration : Core038.Values.NominalDecl), arg.info.ty = .nominal declaration →\n info.ty = Core038.TypingOperators.primitiveType declaration.underlying →\n Core038.EvaluationOperators.SuccessRepresents schema arg.info.ty (Core038.Expressions.evaluate context .normal arg) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.unwrap arg)))"
+  },
+  {
+    "id": "OE16",
+    "declaration": "Core038.EvaluationOperators.wrap_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (arg : Core038.Expressions.Expr) (declaration : Core038.Values.NominalDecl), info.ty = .nominal declaration →\n arg.info.ty = Core038.TypingOperators.primitiveType declaration.underlying →\n Core038.EvaluationOperators.SuccessRepresents schema arg.info.ty (Core038.Expressions.evaluate context .normal arg) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.wrap arg)))"
+  },
+  {
+    "id": "OE17",
+    "declaration": "Core038.EvaluationOperators.to_decimal_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr),\n info.ty = .decimal → Core038.EvaluationOperators.SuccessRepresents schema info.ty\n (Core038.Expressions.evaluate context .normal (.node info (.toDecimal arg)))"
+  },
+  {
+    "id": "OE18",
+    "declaration": "Core038.EvaluationOperators.enum_map_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (arg : Core038.Expressions.Expr) (mapping : List (String × String)) (strict optional : Bool) (source target : Core038.Values.EnumDecl),\n info.ty = Core038.EvaluationOperators.EnumType optional target → arg.info.ty = Core038.EvaluationOperators.EnumType optional source →\n (∀ pair ∈ mapping, pair.2 ∈ target.members) →\n Core038.EvaluationOperators.SuccessRepresents schema arg.info.ty (Core038.Expressions.evaluate context .normal arg) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.enumMap arg mapping strict)))"
+  },
+  {
+    "id": "OE19",
+    "declaration": "Core038.EvaluationOperators.exact_arithmetic_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (op : Core038.Expressions.ArithmeticOp) (a b : Core038.Expressions.Expr) (unit : Core038.Values.QuantityUnit), info.ty = .exact unit →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.arithmetic op a b)))"
+  },
+  {
+    "id": "OE20",
+    "declaration": "Core038.EvaluationOperators.extreme_evaluation_represents",
+    "expected_type": "∀ (schema : Core038.Values.Context) (context : Core038.Expressions.Context) (info : Core038.Expressions.Info)\n (op : Core038.Expressions.FoldOp) (query : Core038.Expressions.Query) (param : String) (body : Core038.Expressions.Expr),\n (op = .minimum ∨ op = .maximum) → info.ty = .option body.info.ty → Core038.Values.wellFormed info.ty = true →\n (∀ row ∈ Core038.Expressions.candidates context query,\n Core038.EvaluationOperators.SuccessRepresents schema body.info.ty (Core038.Expressions.evaluate (Core038.Expressions.candidateContext context row) .normal body)) →\n Core038.EvaluationOperators.SuccessRepresents schema info.ty (Core038.Expressions.evaluate context .normal (.node info (.fold op query param body)))"
+  },
+  {
+    "id": "OE21",
+    "declaration": "Core038.EvaluationOperators.Checks.negate_exact",
+    "expected_type": "Core038.Expressions.evaluate Core038.EvaluationOperators.Checks.context .normal\n (.node Core038.EvaluationOperators.Checks.boolInfo (.negate (.node Core038.EvaluationOperators.Checks.boolInfo (.literal (.boolean false))))) =\n ⟨.ok (.boolean true), [.computed Core038.EvaluationOperators.Checks.boolInfo .before .normal (.boolean false),\n .computed Core038.EvaluationOperators.Checks.boolInfo .before .normal (.boolean true)]⟩"
+  },
+  {
+    "id": "OE22",
+    "declaration": "Core038.EvaluationOperators.Checks.present_skips_failing_fallback",
+    "expected_type": "Core038.Expressions.evaluate Core038.EvaluationOperators.Checks.context .normal\n (.node Core038.EvaluationOperators.Checks.intInfo (.valueOr Core038.EvaluationOperators.Checks.presentOne Core038.EvaluationOperators.Checks.missingInteger)) =\n ⟨.ok (.integer 1), [.computed Core038.EvaluationOperators.Checks.intInfo .before .normal (.integer 1),\n .computed Core038.EvaluationOperators.Checks.optionInfo .before .normal (.integer 1), .computed Core038.EvaluationOperators.Checks.intInfo .before .normal (.integer 1)]⟩"
+  },
+  {
+    "id": "OE23",
+    "declaration": "Core038.EvaluationOperators.Checks.absent_performs_fallback",
+    "expected_type": "(Core038.Expressions.evaluate Core038.EvaluationOperators.Checks.context .normal (.node Core038.EvaluationOperators.Checks.intInfo\n (.valueOr (.node Core038.EvaluationOperators.Checks.optionInfo (.literal .absent)) Core038.EvaluationOperators.Checks.missingInteger))).outcome =\n .error ⟨.missingParameter \"missing\", Core038.EvaluationOperators.Checks.intInfo, .before⟩"
+  },
+  {
+    "id": "OE24",
+    "declaration": "Core038.EvaluationOperators.Checks.strict_absence_error",
+    "expected_type": "(Core038.Expressions.evaluate Core038.EvaluationOperators.Checks.context .normal (.node Core038.EvaluationOperators.Checks.intInfo\n (.strictUnwrap (.node Core038.EvaluationOperators.Checks.optionInfo (.literal .absent))))).outcome =\n .error ⟨.absentStrict \"optional\", Core038.EvaluationOperators.Checks.intInfo, .before⟩"
+  },
+  {
+    "id": "OE25",
+    "declaration": "Core038.EvaluationOperators.Checks.derived_exact_binding_and_events",
+    "expected_type": "Core038.Expressions.evaluate {Core038.EvaluationOperators.Checks.context with env := [(\"actual\", .integer 7)]} .normal\n (.node Core038.EvaluationOperators.Checks.intInfo (.derived (\"alias\", \"definition\") [9] [\"actual\"] [(\"formal\", .integer)] 3\n (.node Core038.EvaluationOperators.Checks.intInfo (.parameter \"formal\")))) = ⟨.ok (.integer 7),\n [.parameterRead Core038.EvaluationOperators.Checks.intInfo .before \"formal\" (.integer 7),\n .computed Core038.EvaluationOperators.Checks.intInfo .before .normal (.integer 7),\n .derived Core038.EvaluationOperators.Checks.intInfo .before (\"alias\", \"definition\") [9] [(\"formal\", .integer 7)] 3 (.integer 7),\n .computed Core038.EvaluationOperators.Checks.intInfo .before .normal (.integer 7)]⟩"
+  },
+  {
+    "id": "OE26",
+    "declaration": "Core038.EvaluationOperators.Checks.enum_mapping_uses_target_member",
+    "expected_type": "Core038.Expressions.enumMap (.text \"old\") \"member\" [(\"old\", \"new\")] = .ok (.text \"new\")"
+  },
+  {
+    "id": "OE27",
+    "declaration": "Core038.EvaluationOperators.Checks.enum_mapping_missing_is_error",
+    "expected_type": "Core038.Expressions.enumMap (.text \"missing\") \"member\" [(\"old\", \"new\")] =\n .error (.unmappedEnum \"member\" \"missing\")"
+  },
+  {
+    "id": "OE28",
+    "declaration": "Core038.EvaluationOperators.Checks.integer_sum_keeps_intermediate_overflow",
+    "expected_type": "(Core038.Relational.sumInt (fun e => (⟨.numeric e, Core038.EvaluationOperators.Checks.intInfo, .before⟩ : Core038.Expressions.Error))\n (fun n : Int => (Core038.Sequencing.pure n : Core038.Expressions.E Int)) [Core038.intMax, 1, -1]).outcome =\n .error ⟨.numeric .overflow, Core038.EvaluationOperators.Checks.intInfo, .before⟩"
+  },
+  {
+    "id": "OE29",
+    "declaration": "Core038.EvaluationOperators.Checks.minimum_tie_keeps_original_payload",
+    "expected_type": "Core038.Relational.extreme true\n (fun item : String × Rat => (Core038.Sequencing.pure item : Core038.Expressions.E (String × Rat)))\n [(\"first\", 2), (\"second\", 2)] = Core038.Sequencing.pure (some (\"first\", 2))"
+  },
+  {
+    "id": "OE30",
+    "declaration": "Core038.EvaluationOperators.Checks.empty_integer_sum_is_zero",
+    "expected_type": "(Core038.Relational.sumInt (fun e => (⟨.numeric e, Core038.EvaluationOperators.Checks.intInfo, .before⟩ : Core038.Expressions.Error))\n (fun n : Int => (Core038.Sequencing.pure n : Core038.Expressions.E Int)) []).outcome = .ok 0"
+  }
+]

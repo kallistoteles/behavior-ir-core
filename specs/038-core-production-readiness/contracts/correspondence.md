@@ -141,3 +141,10 @@ Checkpoint062 establishes input preservation for derived argument environments, 
 ## Exact independent query evaluation063
 
 Checkpoint063 proves source query compilation and exact independent member/decision equivalence, including ordered multiplicities, positive/negative membership, performed events and first errors; typed candidates/count and exact Boolean folds compose with062. Fourteen universal and nine closed expected roots pass fresh original/benign application/kernel checking. The reused compiled replay tool is independently identity-checked, with no inherited application validity. These roots do not establish native candidate completeness, body/operator/derived type safety, Rust evaluator refinement or P1–P8/Safety. All whole-source roots and T007 remain open. See [checkpoint063](../checkpoint-063.md).
+
+
+## Independent operator and fold preservation068
+
+[Thirty executor-frozen expected roots](../inputs/evaluation-operator-roots068.json),20 universal and10 exact closed cases, pass fresh original/benign selected-root checking over4,409 declarations. The independent Boolean, integer/exact arithmetic, optional, derived, nominal/rescale/decimal/enum and integer/exact sum/extrema laws preserve successful result representations under explicit annotation, declaration-shape, input and proper-child obligations. Exact cases separately constrain selected errors, binding metadata and performed events. Five semantic and two audit mutations reject.
+
+These premises still need derivation from normalized typing and structural composition. Complete declaration/grid validity, fixed/decimal sums and normal/exact-mode preservation remain open. No Rust heap/library/context/evaluator relation, full original observation encoding, P1–P8/Safety or release status is established by these model laws. T007 and all whole-source roots remain open. See [checkpoint068](../checkpoint-068.md), [source-bound result](../evidence/evaluation-operators-068.json) and [independent review](../evidence/operator068-review.md).

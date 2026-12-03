@@ -1,0 +1,54 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev005/project/Core038/EvaluationOperators.lean:185:19: error: `simp` made no progress
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-operator-development/operator068dev005/project/Core038/EvaluationOperators.lean:187:34: error: Type mismatch: After simplification, term
+  evaluated
+ has type
+  (match (Sequencing.pure inner).outcome with
+      | Except.error error => { outcome := Except.error error, events := (Sequencing.pure inner).events }
+      | Except.ok value =>
+        {
+          outcome :=
+            (match
+                (evaluate
+                    { before := context.before, after := context.after, schema := context.schema, env := value,
+                      phase := context.phase, current := context.current }
+                    Mode.normal body).outcome with
+              | Except.error error =>
+                { outcome := Except.error error,
+                  events :=
+                    (evaluate
+                        { before := context.before, after := context.after, schema := context.schema, env := value,
+                          phase := context.phase, current := context.current }
+                        Mode.normal body).events }
+              | Except.ok value_1 =>
+                { outcome := Except.ok value_1,
+                  events :=
+                    (evaluate
+                          { before := context.before, after := context.after, schema := context.schema, env := value,
+                            phase := context.phase, current := context.current }
+                          Mode.normal body).events ++
+                      [Event.derived info context.phase names target value order value_1] }).outcome,
+          events :=
+            (Sequencing.pure inner).events ++
+              (match
+                  (evaluate
+                      { before := context.before, after := context.after, schema := context.schema, env := value,
+                        phase := context.phase, current := context.current }
+                      Mode.normal body).outcome with
+                | Except.error error =>
+                  { outcome := Except.error error,
+                    events :=
+                      (evaluate
+                          { before := context.before, after := context.after, schema := context.schema, env := value,
+                            phase := context.phase, current := context.current }
+                          Mode.normal body).events }
+                | Except.ok value_1 =>
+                  { outcome := Except.ok value_1,
+                    events :=
+                      (evaluate
+                            { before := context.before, after := context.after, schema := context.schema, env := value,
+                              phase := context.phase, current := context.current }
+                            Mode.normal body).events ++
+                        [Event.derived info context.phase names target value order value_1] }).events }).outcome =
+    Except.ok raw
+but is expected to have type
+  value = raw
