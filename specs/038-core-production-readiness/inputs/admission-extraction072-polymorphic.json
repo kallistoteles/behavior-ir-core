@@ -1,0 +1,53 @@
+{
+  "format": "core038.complete-admission-polymorphic-extraction072.v1",
+  "owner": {
+    "path": "crates/behavior-core/src/admit/mod.rs",
+    "bytes": 7540,
+    "sha256": "4573b1951654a7c48f7584fea2cd0e1354f7b546980578096df4f8209a3bbb64"
+  },
+  "roots": [
+    "crate::admit::admit_wire"
+  ],
+  "package": "behavior-core",
+  "subject": "Same full actual admit_wire root and full preset closure, no additional opacity/exclusions. Remove only explicit mutable-reference monomorphization to diagnose acquisition cost. This is a different analysis representation, not an accepted source proof or an assertion of Aeneas compatibility.",
+  "charon_options": [
+    "--preset",
+    "aeneas",
+    "--sysroot",
+    "default",
+    "--error-on-warnings",
+    "--mir",
+    "promoted"
+  ],
+  "aeneas_options": [
+    "-backend",
+    "lean",
+    "-warnings-as-errors",
+    "-emit-json",
+    "-strict-joins",
+    "-split-files",
+    "-gen-lib-entry"
+  ],
+  "native_compiler": "1.98.1",
+  "analysis_compiler": "1.100.0-nightly 923c95cdf 2026-09-16",
+  "compiler_cfg_correspondence": "unestablished",
+  "charon_timeout_seconds": 600,
+  "aeneas_timeout_seconds": 180,
+  "acceptance": "Diagnostic extraction only. Tool success, generated Lean, unsupported/opaque dependencies and kernel/native correspondence are separate states. No P1/P2 completion without source closure, independent type/axiom checks, actual refinement and discriminating controls.",
+  "host_linker_adapter": "A work-local cc wrapper delegates to the exact pinned native GCC wrapper and appends -fuse-ld=bfd. Initial diagnostic failed before source extraction because the nightly default bundled ld.lld has a generic Linux interpreter unavailable on this NixOS host. No old tool/library patched.",
+  "translation_followup": "Whole-entry explicit mutable specialization exhausted8GiB virtual address space. This candidate keeps generic functions instead; record every actual body/dependency and any resulting unsupported Aeneas operation. No semantic obligation is removed.",
+  "aeneas_address_space_bytes": 4294967296,
+  "required_bodies": [
+    {
+      "name": "admit_wire",
+      "source_marker": "pub fn admit_wire(w: &wire::WModule)"
+    }
+  ],
+  "analysis_rustflags": [
+    "--cfg",
+    "core038_analysis",
+    "--check-cfg=cfg(core038_analysis)"
+  ],
+  "resource_projection": "Actual exclusive baseline cache8553865787 and temporary991087028 bytes, followed by qualified40-test executable preservation reclaim179110383 cache bytes. Project <=128MiB additional cache and <=32MiB temporary; limits and32MiB generic read bound unchanged. Charon600s/Aeneas180s; failed or resource-stopped extraction remains failed.",
+  "core_dump_policy": "Process-local RLIMIT_CORE soft/hard0, inherited by children and checked under actual setup failure. Host uses pinned systemd-coredump with %c. This adds a lower bound only; no global policy change and no claim that arbitrary piped handlers obey it."
+}

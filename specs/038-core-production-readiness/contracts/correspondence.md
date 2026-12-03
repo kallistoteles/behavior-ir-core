@@ -163,3 +163,8 @@ The independently audited `normal_evaluation_represents` explicitly quantifies e
 ## Actual analyzed dispatch071
 
 The unmodified production-generated eval::is_integer body agrees with independent integerType under the complete existing data-level Type/Nominal metadata relation. Original and actual benign Rust subjects pass nine frozen expected types, generated-source reproduction and fresh selected-root checking over3533 declarations. Actual wrong-Rust, weakened-type and injected-axiom controls reject. The immutable logical Arc read remains an explicit native heap/allocation/lifetime/compiler boundary; no whole P2/P1–P8 or product acceptance follows. See checkpoint-071.md and evidence/evaluation-dispatch-071.json.
+
+
+## Complete native admission acquisition072
+
+No new Core theorem is established. Complete actual admit_wire and build_module acquisition fail under frozen8GiB limits; the old small source control succeeds and reproduces all five generated Lean files. This localizes an analysis acquisition limitation without proving which pass causes it or a universal lower bound. Full P1/native release-program ownership and all P2–P8 obligations remain open. [Source/ownership map](admission-072.md), [checkpoint](../checkpoint-072.md) and [derived result](../evidence/admission-feasibility-072.json) retain the exact failures and controls.

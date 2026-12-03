@@ -226,3 +226,8 @@ Independent recursive successful normal-result preservation now passes57 frozen 
 ## Checkpoint071 and convergence
 
 The actual analyzed integer dispatch body passes nine source-linked obligations and three discriminating source/audit controls, with complete original/benign source reproduction and fresh kernel checks. Native runtime and all1631 quality019 inputs remain unchanged. Full heap/compiler/P1–P8, complete coverage/lifecycle/performance and release remain open. The current-state convergence audit appends15 work items under existing requirements; original task position stays15 complete/22 open. Current coverage contains two stale invocation-source hashes, inputs/performance.json is absent, and the requirement table above needs current-source reconciliation; T047/T048/T051 now name those exact gaps. See checkpoint-071.md.
+
+
+## Checkpoint072 current-source note
+
+Native source is still exactly quality019 (1,631 inputs); no runtime or latency change. Complete actual admission/Module-constructor acquisition fails, while the existing small source control succeeds. Six forward capture/core-limit controls and complete compiler-library restoration with three rejecting controls pass. These are analysis readiness results, not P1–P8 or product readiness. All required open release/language/Safety/performance/lifecycle rows remain open; mixed historical rows above must not be interpreted as a complete current-source release matrix. See checkpoint-072.md.

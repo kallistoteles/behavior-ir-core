@@ -1,0 +1,8 @@
+{
+  "format": "core038.admission-corelimit-frame072.v1",
+  "path": "inputs/admission_extract072.py",
+  "before_sha256": "953e8d4278bce8727822ce668d16dd205a9d457fb8576031a427a29083dd8d34",
+  "after_sha256": "81d094cb604284d8352e9e4f15f5f1514a70268ca7a9c5fc2848cb9eaae13746",
+  "only_inserted": "    # The pinned host delegates abort dumps to systemd-coredump (%c carries\n    # RLIMIT_CORE). Bound descendant crash artifacts before invoking tools.\n    # This lowers a process-local limit; global host policy is unchanged.\n    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))\n    with guarded(work / \"resource-limits.json\").open(\"x\") as output:\n        json.dump({\"core_bytes\": list(resource.getrlimit(resource.RLIMIT_CORE)),\n                   \"scope\": \"Inherited child-process core limit, not a universal piped-handler policy\"}, output)\n        output.write(\"\\n\"); output.flush(); os.fsync(output.fileno())\n",
+  "scope": "Lower inherited per-process core bytes to0 before all analysis subprocesses. Existing CPU/address/cache/tmp/evidence/free/per-run limits and historical outcomes remain unchanged. Global dump policy is read-only. Piped handler behavior remains an explicit host premise."
+}
