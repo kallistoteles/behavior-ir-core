@@ -17,11 +17,25 @@ from runner import read, guarded
 from phase_profile_logic import require_closed
 
 BASE = 'f09cd1018a9d7e7c06f5f8f3587fdc67f2590b94'
+label = sys.argv[1] if len(sys.argv) > 1 else None
+policy = None
+if label is not None:
+    import re
+    assert len(sys.argv) == 2 and re.fullmatch('[a-z0-9-]+', label)
+    policy = json.loads(read(F / 'inputs' / ('published-archive-preserve-' + label + '.json')))
+    assert set(policy) == {'published_commit', 'archive', 'closed_run'}
+    assert policy['archive'] in ['evidence/entity-construction-pilot-001/inputs.tar.xz', 'evidence/registry-construction-pilot-001/inputs.tar.xz',
+        'evidence/evaluation-typing-pilot-001/inputs.tar.xz', 'evidence/expression-model-pilot-001/inputs.tar.xz',
+        'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/command-scalar-pilot-001/inputs.tar.xz']
+    BASE = policy['published_commit']
+    assert re.fullmatch('[a-f0-9]{40}', BASE)
+closed_run = policy['closed_run'] if policy else 'command-scalar-final-check001'
+assert closed_run.replace('-', '').isalnum()
 sha = lambda raw: hashlib.sha256(raw).hexdigest()
 assert not guarded(P / 'active-tree.json').exists()
-require_closed(json.loads(read(F / 'evidence/command-scalar-final-check001/receipt.json')),
-               json.loads(read(F / 'evidence/command-scalar-final-check001-source-after.json')), {0})
-archive = guarded(F / 'evidence/wire-primitive-pilot-001/inputs.tar.xz')
+require_closed(json.loads(read(F / 'evidence' / closed_run / 'receipt.json')),
+               json.loads(read(F / 'evidence' / (closed_run + '-source-after.json'))), {0})
+archive = guarded(F / (policy['archive'] if policy else 'evidence/wire-primitive-pilot-001/inputs.tar.xz'))
 metadata = archive.lstat()
 assert stat.S_ISREG(metadata.st_mode) and metadata.st_uid == os.getuid() and metadata.st_nlink == 1
 raw = read(archive)
@@ -33,8 +47,13 @@ with gzip.GzipFile(fileobj=io.BytesIO(read(archive.parent / 'manifest.json.gz'))
     manifest_raw = stream.read(32 * 1024**2 + 1)
 assert len(manifest_raw) <= 32 * 1024**2
 manifest = json.loads(manifest_raw)
-assert (len(raw), sha(raw)) == (manifest['archive']['bytes'], manifest['archive']['sha256'])
-stage = guarded(P / 'published-archive-preservation058001')
+if 'archive' in manifest:
+    expected_archive = manifest['archive']
+else:
+    assert policy and policy['archive'] in ['evidence/expression-model-pilot-001/inputs.tar.xz', 'evidence/operation-typing-pilot-001/inputs.tar.xz']
+    expected_archive = dict(bytes=manifest['archive_bytes'], sha256=manifest['archive_sha256'])
+assert (len(raw), sha(raw)) == (expected_archive['bytes'], expected_archive['sha256'])
+stage = guarded(P / ('published-archive-preservation-' + label if label else 'published-archive-preservation058001'))
 stage.mkdir(mode=0o700, exist_ok=False)
 guarded(stage / 'controller.py').write_bytes(read(Path(__file__)))
 mirror = guarded(stage / 'inputs.tar.xz')
