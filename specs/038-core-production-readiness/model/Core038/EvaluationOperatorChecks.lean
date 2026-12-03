@@ -97,4 +97,20 @@ theorem empty_integer_sum_is_zero :
     (Core038.Relational.sumInt (fun e => (⟨.numeric e, intInfo, .before⟩ : Error))
       (fun n : Int => (Core038.Sequencing.pure n : E Int)) []).outcome = .ok 0 := by rfl
 
+example {α : Type} (onNumeric : NumericError → Error) (body : α → E Rat)
+    (rows : List α) (acc result : Rat)
+    (evaluated : (Core038.Relational.sumRatFrom .decimal onNumeric body acc rows).outcome = .ok result) :
+    DecimalValid result := decimal_sum_from_valid onNumeric body rows acc result evaluated
+
+example {α : Type} (onNumeric : NumericError → Error) (body : α → E Rat)
+    (rows : List α) (scale : Nat) (acc result : Rat)
+    (evaluated : (Core038.Relational.sumRatFrom (.fixed scale) onNumeric body acc rows).outcome = .ok result) :
+    FixedValid scale result := fixed_sum_from_valid onNumeric body rows scale acc result evaluated
+
+example (schema : Values.Context) (context : Expressions.Context) (info : Info)
+    (op : ArithmeticOp) (a b : Expr) (declaration : NominalDecl)
+    (annotation : info.ty = .nominal declaration) (underlying : declaration.underlying = .integer) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.arithmetic op a b))) :=
+    nominal_integer_arithmetic_evaluation_represents schema context info op a b declaration annotation underlying
+
 end Core038.EvaluationOperators.Checks

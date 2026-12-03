@@ -1,0 +1,236 @@
+{
+  "format": "core038.evaluation-completion070.v1",
+  "model_modules": [
+    "Core038.Numeric",
+    "Core038.Sequencing",
+    "Core038.ValueDomain",
+    "Core038.ValueRepresentation",
+    "Core038.TypingRules",
+    "Core038.TypingOperators",
+    "Core038.References",
+    "Core038.Relational",
+    "Core038.Expressions",
+    "Core038.OperationTyping",
+    "Core038.NormalizedTyping",
+    "Core038.EvaluationTyping",
+    "Core038.TypeResolution",
+    "Core038.DeclarationValidation",
+    "Core038.EntityConstruction",
+    "Core038.RegistryConstruction",
+    "Core038.CommandConstruction",
+    "Core038.AdmittedSchema",
+    "Core038.DeclaredExpressions",
+    "Core038.EvaluationInputs",
+    "Core038.QueryEvaluation",
+    "Core038.EvaluationOperators",
+    "Core038.EvaluationOperatorChecks",
+    "Core038.NormalizationConsequences",
+    "Core038.NormalizationConsequencesChecks",
+    "Core038.EvaluationCompletionChecks"
+  ],
+  "scope": "Complete24-form successful normal-output representation under explicit typing/registry/environment/state premises; recursive query predicate preservation and Boolean conversion; checked fixed/decimal bounds; exact valid-input fixtures. Full admission, grid/exact-mode/progress/errors and actual Rust P1-P8/product remain open.",
+  "resources": "Phase44; CPU1, cache8GiB, tmp1GiB, evidence176MiB, address8GiB, Lean4GiB, child2400s unchanged. Full raw exports each <=32MiB. Preserve qualified closed compiler outputs after each job. Reserve >=100MiB temporary and >=180MiB cache before first fresh proof; no resource-cap increase.",
+  "foundations": [
+    {
+      "module": "Core038.Numeric",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/Numeric.lean",
+      "mode": "exact",
+      "prefix_bytes": 7266,
+      "prefix_sha256": "bc47a07522cc754a381becfe30f77a39fda015949192ebeed6a9764378fbc8eb"
+    },
+    {
+      "module": "Core038.Sequencing",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/Sequencing.lean",
+      "mode": "exact",
+      "prefix_bytes": 3504,
+      "prefix_sha256": "601897ad16cb6006b6510689da9bbc7b11ca7c8bbd54ca8e14fa4a5905fc7673"
+    },
+    {
+      "module": "Core038.ValueDomain",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/ValueDomain.lean",
+      "mode": "exact",
+      "prefix_bytes": 10906,
+      "prefix_sha256": "31b279b0e8885eac3e48ffc29c8d613a868e4f1dbc77570d31282b9c5f51cf13"
+    },
+    {
+      "module": "Core038.ValueRepresentation",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/ValueRepresentation.lean",
+      "mode": "exact",
+      "prefix_bytes": 8851,
+      "prefix_sha256": "d8ff506283e6d6e23ed57d5e2d157d622ad913b15de402a5d7cfd95572d58bff"
+    },
+    {
+      "module": "Core038.TypingRules",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/TypingRules.lean",
+      "mode": "exact",
+      "prefix_bytes": 680,
+      "prefix_sha256": "1c98d11aa76c715514546b0392064b041fee7d3a0fcc8d91a836a31cc8d95620"
+    },
+    {
+      "module": "Core038.TypingOperators",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/TypingOperators.lean",
+      "mode": "exact",
+      "prefix_bytes": 933,
+      "prefix_sha256": "174f2ca97bd3c6b1f6aa3ebc3ef2d3258988990c09185fcd1f91bb4be6fd2804"
+    },
+    {
+      "module": "Core038.References",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/References.lean",
+      "mode": "exact",
+      "prefix_bytes": 7589,
+      "prefix_sha256": "1f69727685bdc677d2bd0dcaa6e79991793a61c5beecec77205b8832e5eeb201"
+    },
+    {
+      "module": "Core038.Relational",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/Relational.lean",
+      "mode": "exact",
+      "prefix_bytes": 12322,
+      "prefix_sha256": "a1e3c793a87b91ce4384c219ce9cfe7d3e2f1587b45482baec1200464d20c8fe"
+    },
+    {
+      "module": "Core038.Expressions",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/Expressions.lean",
+      "mode": "exact",
+      "prefix_bytes": 20501,
+      "prefix_sha256": "52f33b248433fa4f9e7677260cc1b8afa7629749b15ffc8d1b2e3ce88748afd7"
+    },
+    {
+      "module": "Core038.OperationTyping",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/OperationTyping.lean",
+      "mode": "exact",
+      "prefix_bytes": 10718,
+      "prefix_sha256": "92d73a8d7b2330f71877dc22c58514eccb31228ab400723a8e0c87f22a35b9f7"
+    },
+    {
+      "module": "Core038.NormalizedTyping",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/NormalizedTyping.lean",
+      "mode": "exact",
+      "prefix_bytes": 19031,
+      "prefix_sha256": "65c973fcf0c7edb14feeb5102fa354e3bd7186603737bd4258d5c13c2e0c0053"
+    },
+    {
+      "module": "Core038.EvaluationTyping",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/EvaluationTyping.lean",
+      "mode": "exact",
+      "prefix_bytes": 4209,
+      "prefix_sha256": "f1d4fa65f1fd1ae8baf770fbec7418cd5e6c90f3631e8d2834d8e31c9f80eac1"
+    },
+    {
+      "module": "Core038.TypeResolution",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/TypeResolution.lean",
+      "mode": "exact",
+      "prefix_bytes": 12531,
+      "prefix_sha256": "df2c3605bd999b235a41c76519b1bdee0f60617278dcb77efa20213a84c3cebd"
+    },
+    {
+      "module": "Core038.DeclarationValidation",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/DeclarationValidation.lean",
+      "mode": "exact",
+      "prefix_bytes": 11908,
+      "prefix_sha256": "683047ad46d3dd73532f18ed9295fb994bdffedde7b8d9b7fadad638547fc0a4"
+    },
+    {
+      "module": "Core038.EntityConstruction",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/EntityConstruction.lean",
+      "mode": "exact",
+      "prefix_bytes": 15055,
+      "prefix_sha256": "ef4d6885e3f27fc645a5cbf45f55de525447067f7fe9a4cd283a3c1f08015e00"
+    },
+    {
+      "module": "Core038.RegistryConstruction",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/RegistryConstruction.lean",
+      "mode": "exact",
+      "prefix_bytes": 15257,
+      "prefix_sha256": "e02d55c75e4732ab232d2978e6a73c37fa48a647da40275001b37b059e2ae5a3"
+    },
+    {
+      "module": "Core038.CommandConstruction",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/CommandConstruction.lean",
+      "mode": "exact",
+      "prefix_bytes": 19142,
+      "prefix_sha256": "393211c4c6bed891aa69f7c68ac7730d22f1d1155d50a9384ecb4b846b4e3bfb"
+    },
+    {
+      "module": "Core038.AdmittedSchema",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/AdmittedSchema.lean",
+      "mode": "exact",
+      "prefix_bytes": 30650,
+      "prefix_sha256": "fd57e67c018aa5bcc418447c7b0c05632a5bed5c0459ddd0b7cc7b5ec35e46fe"
+    },
+    {
+      "module": "Core038.DeclaredExpressions",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/DeclaredExpressions.lean",
+      "mode": "exact",
+      "prefix_bytes": 19834,
+      "prefix_sha256": "431b38b1d90c1fca5e33cde1bcc0beb4590369cefacbb8c07a6cc7edc442c0e0"
+    },
+    {
+      "module": "Core038.EvaluationInputs",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/EvaluationInputs.lean",
+      "mode": "exact",
+      "prefix_bytes": 15456,
+      "prefix_sha256": "52050a5e77c773a34edeb599c9ed348ff0dcaf8f899638bda543e6f60f95d228"
+    },
+    {
+      "module": "Core038.QueryEvaluation",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/QueryEvaluation.lean",
+      "mode": "exact",
+      "prefix_bytes": 29480,
+      "prefix_sha256": "3f19488a2abe93f9f8c140519061222c499f79542414baeebbe0bec8f60bb6ec"
+    },
+    {
+      "module": "Core038.EvaluationOperators",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/EvaluationOperators.lean",
+      "mode": "append-only",
+      "prefix_bytes": 33086,
+      "prefix_sha256": "b3777671c58dfccee6c2ef7d1ba8caf7e254f56dbff7aa58badb994a1e5cfd05"
+    },
+    {
+      "module": "Core038.EvaluationOperatorChecks",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/EvaluationOperatorChecks.lean",
+      "mode": "append-only",
+      "prefix_bytes": 5097,
+      "prefix_sha256": "fcd0faf7b3b223dea847a447968dca20b6c43d877c963d76ff0a8b32720e3f38"
+    },
+    {
+      "module": "Core038.NormalizationConsequences",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/NormalizationConsequences.lean",
+      "mode": "append-only",
+      "prefix_bytes": 17533,
+      "prefix_sha256": "872402d5d1991dc5430c474dee230e3f5aa5aa2f0b0c81cec41650bcccffe9c9"
+    },
+    {
+      "module": "Core038.NormalizationConsequencesChecks",
+      "base": "8928d80d7e87e7d9b86ed82e12fa2deff09294b4",
+      "path": "specs/038-core-production-readiness/model/Core038/NormalizationConsequencesChecks.lean",
+      "mode": "append-only",
+      "prefix_bytes": 4463,
+      "prefix_sha256": "df7a348e6c4be4e62fafacc3eb42e4d33061cefbc3fc1f1ad039d61220353f1f"
+    }
+  ],
+  "aggregation_sha256": "6da864414eaf576d3163a29273540c57a8d4ed8293d896ad2055fc860b182239"
+}

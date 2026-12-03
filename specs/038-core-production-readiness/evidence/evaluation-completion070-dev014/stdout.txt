@@ -1,0 +1,95 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:119:29: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  child = integerLiteral b ∨ child ∈ []
+
+case refine_1.inr
+a b : Int
+left : IntValid a
+right : IntValid b
+child : Expr
+h✝ : child = integerLiteral b ∨ child ∈ []
+⊢ Typed emptyProgram [] { } child
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:122:49: error: unsolved goals
+a b : Int
+left : IntValid a
+right : IntValid b
+⊢ Ty.integer = (Expr.node { ty := Ty.integer, display := "Int" } (ExprKind.literal (RawValue.integer a))).info.ty ∧
+    Ty.integer = (Expr.node { ty := Ty.integer, display := "Int" } (ExprKind.literal (RawValue.integer b))).info.ty
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:118:30: error: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons] at member
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:131:34: error: unsolved goals
+⊢ Ty.integer = (Expr.node { ty := Ty.integer, display := "Int" } (ExprKind.literal (RawValue.integer 1))).info.ty
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:138:29: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)
+  child = overflowingFallback ∨ child ∈ []
+
+case refine_1.inr
+child : Expr
+h✝ : child = overflowingFallback ∨ child ∈ []
+⊢ Typed emptyProgram [] { } child
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:142:6: error: unsolved goals
+⊢ Ty.integer.option =
+      (Expr.node { ty := Ty.integer.option, display := "Option<Int>" }
+            (ExprKind.someValue (integerLiteral 1))).info.ty ∧
+    Ty.integer =
+      (Expr.node { ty := Ty.integer, display := "Int" }
+            (ExprKind.arithmetic ArithmeticOp.add (integerLiteral intMax) (integerLiteral 1))).info.ty
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:137:30: error: This simp argument is unused:
+  List.mem_singleton
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [List.mem_cons] at member
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:144:120: error: Tactic `decide` failed to reduce
+  @decide (DeclaredExpressions.checkExpression emptyRegistry lazyExpression = true)
+    (instDecidableEqBool (DeclaredExpressions.checkExpression emptyRegistry lazyExpression) true)
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqBool` and `Bool.decEq`, reduction got stuck at
+  (DeclaredExpressions.requirements lazyExpression).all (DeclaredExpressions.checkRequirement emptyRegistry)
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:159:113: error: Tactic `decide` failed to reduce
+  @decide ((evaluate emptyContext Mode.normal (addExpression 2 3)).outcome = Except.ok (RawValue.integer 5))
+    (instDecidableEqExcept_core038 (evaluate emptyContext Mode.normal (addExpression 2 3)).outcome
+      (Except.ok (RawValue.integer 5)))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqExcept_core038` and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match (evaluate emptyContext Mode.normal (addExpression 2 3)).outcome, Except.ok (RawValue.integer 5) with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:163:62: error: Tactic `decide` failed to reduce
+  @decide
+    ((evaluate emptyContext Mode.normal overflowingFallback).outcome =
+      Except.error { cause := Cause.numeric NumericError.overflow, info := integerInfo, phase := Phase.before })
+    (instDecidableEqExcept_core038 (evaluate emptyContext Mode.normal overflowingFallback).outcome
+      (Except.error { cause := Cause.numeric NumericError.overflow, info := integerInfo, phase := Phase.before }))
+to `true` or `false`.
+
+After unfolding the instances `instDecidableEqExcept_core038` and `instDecidableEqExcept_core038.decEq`, reduction got stuck at
+  match (evaluate emptyContext Mode.normal overflowingFallback).outcome,
+    Except.error { cause := Cause.numeric NumericError.overflow, info := integerInfo, phase := Phase.before } with
+  | Except.error a, Except.error b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+  | Except.error a, Except.ok a_1 => isFalse ⋯
+  | Except.ok a, Except.error a_1 => isFalse ⋯
+  | Except.ok a, Except.ok b => if h : a = b then h ▸ isTrue ⋯ else isFalse ⋯
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev014/project/Core038/NormalizationConsequencesChecks.lean:167:118: error: Tactic `rfl` failed: The left-hand side
+  evaluate emptyContext Mode.normal lazyExpression
+is not definitionally equal to the right-hand side
+  { outcome := Except.ok (RawValue.integer 1),
+    events :=
+      [Event.computed integerInfo Phase.before Mode.normal (RawValue.integer 1),
+        Event.computed optionalInfo Phase.before Mode.normal (RawValue.integer 1),
+        Event.computed integerInfo Phase.before Mode.normal (RawValue.integer 1)] }
+
+⊢ evaluate emptyContext Mode.normal lazyExpression =
+    { outcome := Except.ok (RawValue.integer 1),
+      events :=
+        [Event.computed integerInfo Phase.before Mode.normal (RawValue.integer 1),
+          Event.computed optionalInfo Phase.before Mode.normal (RawValue.integer 1),
+          Event.computed integerInfo Phase.before Mode.normal (RawValue.integer 1)] }

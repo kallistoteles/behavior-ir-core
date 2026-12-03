@@ -1,0 +1,809 @@
+/var/tmp/behavior-ir-core036-v2/w039/registry-construction-checks/completion070skipfixedstep001/project/Core038/NormalizationConsequencesChecks.lean:188:2: error: Tactic `decide` proved that the proposition
+  (match
+        (match
+            match
+              if
+                  ExactValid
+                    (mkRat (Rat.num 0 * ↑(mkRat (10 ^ 28 - 1) 1).den + (mkRat (10 ^ 28 - 1) 1).num * ↑(Rat.den 0))
+                      (Rat.den 0 * (mkRat (10 ^ 28 - 1) 1).den)) then
+                Except.ok
+                  (mkRat (Rat.num 0 * ↑(mkRat (10 ^ 28 - 1) 1).den + (mkRat (10 ^ 28 - 1) 1).num * ↑(Rat.den 0))
+                    (Rat.den 0 * (mkRat (10 ^ 28 - 1) 1).den))
+              else Except.error NumericError.exactBound with
+            | Except.error err => Except.error err
+            | Except.ok v => Except.ok v with
+          | Except.ok value => { outcome := Except.ok value, events := [] }
+          | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+      | ⋯ =>
+        { outcome := Except.error error,
+          events :=
+            (match
+                match
+                  if
+                      ExactValid
+                        (mkRat (Rat.num 0 * ↑(mkRat (10 ^ 28 - 1) 1).den + (mkRat (10 ^ 28 - 1) 1).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (mkRat (10 ^ 28 - 1) 1).den)) then
+                    Except.ok
+                      (mkRat (Rat.num 0 * ↑(mkRat (10 ^ 28 - 1) 1).den + (mkRat (10 ^ 28 - 1) 1).num * ↑(Rat.den 0))
+                        (Rat.den 0 * (mkRat (10 ^ 28 - 1) 1).den))
+                  else Except.error NumericError.exactBound with
+                | Except.error err => Except.error err
+                | Except.ok v => Except.ok v with
+              | Except.ok value => { outcome := Except.ok value, events := [] }
+              | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+      | ⋯ =>
+        {
+          outcome :=
+            (match
+                (match
+                    match
+                      if
+                          ExactValid
+                            (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1)) then
+                        Except.ok (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1))
+                      else Except.error NumericError.exactBound with
+                    | Except.error err => Except.error err
+                    | Except.ok v => Except.ok v with
+                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+              | Except.error error =>
+                { outcome := Except.error error,
+                  events :=
+                    (match
+                        match
+                          if
+                              ExactValid
+                                (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1)) then
+                            Except.ok
+                              (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1))
+                          else Except.error NumericError.exactBound with
+                        | Except.error err => Except.error err
+                        | Except.ok v => Except.ok v with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+              | Except.ok value_1 =>
+                {
+                  outcome :=
+                    (match
+                        (match
+                            match
+                              if
+                                  ExactValid
+                                    (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                      (value_1.den * (-1).den)) then
+                                Except.ok
+                                  (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den) (value_1.den * (-1).den))
+                              else Except.error NumericError.exactBound with
+                            | Except.error err => Except.error err
+                            | Except.ok v => Except.ok v with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                      | Except.error error =>
+                        { outcome := Except.error error,
+                          events :=
+                            (match
+                                match
+                                  if
+                                      ExactValid
+                                        (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                          (value_1.den * (-1).den)) then
+                                    Except.ok
+                                      (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                        (value_1.den * (-1).den))
+                                  else Except.error NumericError.exactBound with
+                                | Except.error err => Except.error err
+                                | Except.ok v => Except.ok v with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                      | Except.ok value =>
+                        {
+                          outcome :=
+                            (match
+                                match
+                                  if
+                                      0 ≤ 28 ∧
+                                        (if
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num %
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den =
+                                                  0 then
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                                ↑(mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).den
+                                            else
+                                              if
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num <
+                                                    0 then
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den +
+                                                  1
+                                              else
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                          10 ^ 28 then
+                                    Except.ok
+                                      (mkRat
+                                        (if
+                                            (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num %
+                                                ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).den =
+                                              0 then
+                                          (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                            ↑(mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).den
+                                        else
+                                          if
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num <
+                                                0 then
+                                            (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                                ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).den +
+                                              1
+                                          else
+                                            (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                              ↑(mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).den)
+                                        (10 ^ 0))
+                                  else Except.error NumericError.overflow with
+                                | Except.error err => Except.error err
+                                | Except.ok v =>
+                                  if v = value then Except.ok value else Except.error NumericError.overflow with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                          events :=
+                            (match
+                                  match
+                                    if
+                                        ExactValid
+                                          (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                            (value_1.den * (-1).den)) then
+                                      Except.ok
+                                        (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                          (value_1.den * (-1).den))
+                                    else Except.error NumericError.exactBound with
+                                  | Except.error err => Except.error err
+                                  | Except.ok v => Except.ok v with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                              (match
+                                  match
+                                    if
+                                        0 ≤ 28 ∧
+                                          (if
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num %
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den =
+                                                    0 then
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den
+                                              else
+                                                if
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num <
+                                                      0 then
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den +
+                                                    1
+                                                else
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                            10 ^ 28 then
+                                      Except.ok
+                                        (mkRat
+                                          (if
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num %
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den =
+                                                0 then
+                                            (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                              ↑(mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).den
+                                          else
+                                            if
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num <
+                                                  0 then
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den +
+                                                1
+                                            else
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                                ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).den)
+                                          (10 ^ 0))
+                                    else Except.error NumericError.overflow with
+                                  | Except.error err => Except.error err
+                                  | Except.ok v =>
+                                    if v = value then Except.ok value else Except.error NumericError.overflow with
+                                | Except.ok value => { outcome := Except.ok value, events := [] }
+                                | Except.error error =>
+                                  { outcome := Except.error (id error), events := [] }).events }).outcome,
+                  events :=
+                    (match
+                          match
+                            if
+                                ExactValid
+                                  (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den)
+                                    (value.den * Rat.den 1)) then
+                              Except.ok
+                                (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1))
+                            else Except.error NumericError.exactBound with
+                          | Except.error err => Except.error err
+                          | Except.ok v => Except.ok v with
+                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                        | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                      ([] ++
+                        (match
+                            (match
+                                match
+                                  if
+                                      ExactValid
+                                        (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                          (value_1.den * (-1).den)) then
+                                    Except.ok
+                                      (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                        (value_1.den * (-1).den))
+                                  else Except.error NumericError.exactBound with
+                                | Except.error err => Except.error err
+                                | Except.ok v => Except.ok v with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (match
+                                    match
+                                      if
+                                          ExactValid
+                                            (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                              (value_1.den * (-1).den)) then
+                                        Except.ok
+                                          (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                            (value_1.den * (-1).den))
+                                      else Except.error NumericError.exactBound with
+                                    | Except.error err => Except.error err
+                                    | Except.ok v => Except.ok v with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                          | Except.ok value =>
+                            {
+                              outcome :=
+                                (match
+                                    match
+                                      if
+                                          0 ≤ 28 ∧
+                                            (if
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num %
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den =
+                                                      0 then
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den
+                                                else
+                                                  if
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num <
+                                                        0 then
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num /
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den +
+                                                      1
+                                                  else
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                              10 ^ 28 then
+                                        Except.ok
+                                          (mkRat
+                                            (if
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num %
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den =
+                                                  0 then
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                                ↑(mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).den
+                                            else
+                                              if
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num <
+                                                    0 then
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den +
+                                                  1
+                                              else
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den)
+                                            (10 ^ 0))
+                                      else Except.error NumericError.overflow with
+                                    | Except.error err => Except.error err
+                                    | Except.ok v =>
+                                      if v = value then Except.ok value else Except.error NumericError.overflow with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                              events :=
+                                (match
+                                      match
+                                        if
+                                            ExactValid
+                                              (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                                (value_1.den * (-1).den)) then
+                                          Except.ok
+                                            (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                              (value_1.den * (-1).den))
+                                        else Except.error NumericError.exactBound with
+                                      | Except.error err => Except.error err
+                                      | Except.ok v => Except.ok v with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events ++
+                                  (match
+                                      match
+                                        if
+                                            0 ≤ 28 ∧
+                                              (if
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num %
+                                                          ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).den =
+                                                        0 then
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den
+                                                  else
+                                                    if
+                                                        (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num <
+                                                          0 then
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num /
+                                                          ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).den +
+                                                        1
+                                                    else
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num /
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                                10 ^ 28 then
+                                          Except.ok
+                                            (mkRat
+                                              (if
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num %
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den =
+                                                    0 then
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den
+                                              else
+                                                if
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num <
+                                                      0 then
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den +
+                                                    1
+                                                else
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den)
+                                              (10 ^ 0))
+                                        else Except.error NumericError.overflow with
+                                      | Except.error err => Except.error err
+                                      | Except.ok v =>
+                                        if v = value then Except.ok value else Except.error NumericError.overflow with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error),
+                                        events := [] }).events }).events) }).outcome,
+          events :=
+            (match
+                  match
+                    if
+                        ExactValid
+                          (mkRat (Rat.num 0 * ↑(mkRat (10 ^ 28 - 1) 1).den + (mkRat (10 ^ 28 - 1) 1).num * ↑(Rat.den 0))
+                            (Rat.den 0 * (mkRat (10 ^ 28 - 1) 1).den)) then
+                      Except.ok
+                        (mkRat (Rat.num 0 * ↑(mkRat (10 ^ 28 - 1) 1).den + (mkRat (10 ^ 28 - 1) 1).num * ↑(Rat.den 0))
+                          (Rat.den 0 * (mkRat (10 ^ 28 - 1) 1).den))
+                    else Except.error NumericError.exactBound with
+                  | Except.error err => Except.error err
+                  | Except.ok v => Except.ok v with
+                | Except.ok value => { outcome := Except.ok value, events := [] }
+                | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+              ([] ++
+                (match
+                    (match
+                        match
+                          if
+                              ExactValid
+                                (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1)) then
+                            Except.ok
+                              (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1))
+                          else Except.error NumericError.exactBound with
+                        | Except.error err => Except.error err
+                        | Except.ok v => Except.ok v with
+                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                      | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                  | ⋯ =>
+                    { outcome := Except.error error,
+                      events :=
+                        (match
+                            match
+                              if
+                                  ExactValid
+                                    (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den)
+                                      (value.den * Rat.den 1)) then
+                                Except.ok
+                                  (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1))
+                              else Except.error NumericError.exactBound with
+                            | Except.error err => Except.error err
+                            | Except.ok v => Except.ok v with
+                          | Except.ok value => { outcome := Except.ok value, events := [] }
+                          | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                  | ⋯ =>
+                    {
+                      outcome :=
+                        (match
+                            (match
+                                match
+                                  if
+                                      ExactValid
+                                        (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                          (value_1.den * (-1).den)) then
+                                    Except.ok
+                                      (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                        (value_1.den * (-1).den))
+                                  else Except.error NumericError.exactBound with
+                                | Except.error err => Except.error err
+                                | Except.ok v => Except.ok v with
+                              | Except.ok value => { outcome := Except.ok value, events := [] }
+                              | Except.error error => { outcome := Except.error (id error), events := [] }).outcome with
+                          | Except.error error =>
+                            { outcome := Except.error error,
+                              events :=
+                                (match
+                                    match
+                                      if
+                                          ExactValid
+                                            (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                              (value_1.den * (-1).den)) then
+                                        Except.ok
+                                          (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                            (value_1.den * (-1).den))
+                                      else Except.error NumericError.exactBound with
+                                    | Except.error err => Except.error err
+                                    | Except.ok v => Except.ok v with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).events }
+                          | Except.ok value =>
+                            {
+                              outcome :=
+                                (match
+                                    match
+                                      if
+                                          0 ≤ 28 ∧
+                                            (if
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num %
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den =
+                                                      0 then
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den
+                                                else
+                                                  if
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num <
+                                                        0 then
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num /
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den +
+                                                      1
+                                                  else
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                              10 ^ 28 then
+                                        Except.ok
+                                          (mkRat
+                                            (if
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num %
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den =
+                                                  0 then
+                                              (mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).num /
+                                                ↑(mkRat (value.num * (↑(10 ^ 0)).num) (value.den * (↑(10 ^ 0)).den)).den
+                                            else
+                                              if
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num <
+                                                    0 then
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den +
+                                                  1
+                                              else
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den)
+                                            (10 ^ 0))
+                                      else Except.error NumericError.overflow with
+                                    | Except.error err => Except.error err
+                                    | Except.ok v =>
+                                      if v = value then Except.ok value else Except.error NumericError.overflow with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error => { outcome := Except.error (id error), events := [] }).outcome,
+                              events :=
+                                (match
+                                      match
+                                        if
+                                            ExactValid
+                                              (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                                (value_1.den * (-1).den)) then
+                                          Except.ok
+                                            (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                              (value_1.den * (-1).den))
+                                        else Except.error NumericError.exactBound with
+                                      | Except.error err => Except.error err
+                                      | Except.ok v => Except.ok v with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events ++
+                                  (match
+                                      match
+                                        if
+                                            0 ≤ 28 ∧
+                                              (if
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num %
+                                                          ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).den =
+                                                        0 then
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den
+                                                  else
+                                                    if
+                                                        (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num <
+                                                          0 then
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num /
+                                                          ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).den +
+                                                        1
+                                                    else
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num /
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                                10 ^ 28 then
+                                          Except.ok
+                                            (mkRat
+                                              (if
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num %
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den =
+                                                    0 then
+                                                (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                      (value.den * (↑(10 ^ 0)).den)).num /
+                                                  ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).den
+                                              else
+                                                if
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num <
+                                                      0 then
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den +
+                                                    1
+                                                else
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den)
+                                              (10 ^ 0))
+                                        else Except.error NumericError.overflow with
+                                      | Except.error err => Except.error err
+                                      | Except.ok v =>
+                                        if v = value then Except.ok value else Except.error NumericError.overflow with
+                                    | Except.ok value => { outcome := Except.ok value, events := [] }
+                                    | Except.error error =>
+                                      { outcome := Except.error (id error), events := [] }).events }).outcome,
+                      events :=
+                        (match
+                              match
+                                if
+                                    ExactValid
+                                      (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den)
+                                        (value.den * Rat.den 1)) then
+                                  Except.ok
+                                    (mkRat (value.num * ↑(Rat.den 1) + Rat.num 1 * ↑value.den) (value.den * Rat.den 1))
+                                else Except.error NumericError.exactBound with
+                              | Except.error err => Except.error err
+                              | Except.ok v => Except.ok v with
+                            | Except.ok value => { outcome := Except.ok value, events := [] }
+                            | Except.error error => { outcome := Except.error (id error), events := [] }).events ++
+                          ([] ++
+                            (match
+                                (match
+                                    match
+                                      if
+                                          ExactValid
+                                            (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                              (value_1.den * (-1).den)) then
+                                        Except.ok
+                                          (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                            (value_1.den * (-1).den))
+                                      else Except.error NumericError.exactBound with
+                                    | Except.error err => Except.error err
+                                    | Except.ok v => Except.ok v with
+                                  | Except.ok value => { outcome := Except.ok value, events := [] }
+                                  | Except.error error =>
+                                    { outcome := Except.error (id error), events := [] }).outcome with
+                              | ⋯ =>
+                                { outcome := Except.error error,
+                                  events :=
+                                    (match
+                                        match
+                                          if
+                                              ExactValid
+                                                (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                                  (value_1.den * (-1).den)) then
+                                            Except.ok
+                                              (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                                (value_1.den * (-1).den))
+                                          else Except.error NumericError.exactBound with
+                                        | Except.error err => Except.error err
+                                        | Except.ok v => Except.ok v with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).events }
+                              | ⋯ =>
+                                {
+                                  outcome :=
+                                    (match
+                                        match
+                                          if
+                                              0 ≤ 28 ∧
+                                                (if
+                                                        (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).num %
+                                                            ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                  (value.den * (↑(10 ^ 0)).den)).den =
+                                                          0 then
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num /
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den
+                                                    else
+                                                      if
+                                                          (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).num <
+                                                            0 then
+                                                        (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).num /
+                                                            ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                  (value.den * (↑(10 ^ 0)).den)).den +
+                                                          1
+                                                      else
+                                                        (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num /
+                                                          ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).den).natAbs <
+                                                  10 ^ 28 then
+                                            Except.ok
+                                              (mkRat
+                                                (if
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num %
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den =
+                                                      0 then
+                                                  (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                        (value.den * (↑(10 ^ 0)).den)).num /
+                                                    ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).den
+                                                else
+                                                  if
+                                                      (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num <
+                                                        0 then
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).num /
+                                                        ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).den +
+                                                      1
+                                                  else
+                                                    (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                          (value.den * (↑(10 ^ 0)).den)).num /
+                                                      ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                            (value.den * (↑(10 ^ 0)).den)).den)
+                                                (10 ^ 0))
+                                          else Except.error NumericError.overflow with
+                                        | Except.error err => Except.error err
+                                        | Except.ok v =>
+                                          if v = value then Except.ok value else Except.error NumericError.overflow with
+                                      | Except.ok value => { outcome := Except.ok value, events := [] }
+                                      | Except.error error =>
+                                        { outcome := Except.error (id error), events := [] }).outcome,
+                                  events :=
+                                    (match
+                                          match
+                                            if
+                                                ExactValid
+                                                  (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                                    (value_1.den * (-1).den)) then
+                                              Except.ok
+                                                (mkRat (value_1.num * ↑(-1).den + (-1).num * ↑value_1.den)
+                                                  (value_1.den * (-1).den))
+                                            else Except.error NumericError.exactBound with
+                                          | Except.error err => Except.error err
+                                          | Except.ok v => Except.ok v with
+                                        | Except.ok value => { outcome := Except.ok value, events := [] }
+                                        | Except.error error =>
+                                          { outcome := Except.error (id error), events := [] }).events ++
+                                      (match
+                                          match
+                                            if
+                                                0 ≤ 28 ∧
+                                                  (if
+                                                          (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                  (value.den * (↑(10 ^ 0)).den)).num %
+                                                              ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                    (value.den * (↑(10 ^ 0)).den)).den =
+                                                            0 then
+                                                        (mkRat (value.num * (↑(10 ^ 0)).num)
+                                                              (value.den * (↑(10 ^ 0)).den)).num /
+                                                          ↑(mkRat (value.num * (↑(10 ^ 0)).num)
+                                                                (value.den * (↑(10 ^ 0)).den)).den
+                                                      else
+                                                        if (mkRat (value.num * (↑(10 ^ 0)).num) ⋯).num < ⋯ then ⋯
+                                                        else ⋯).natAbs <
+                                                    ⋯ then
+                                              ⋯
+                                            else ⋯ with
+                                          | ⋯ => ⋯
+                                          | ⋯ => ⋯ with
+                                        | ⋯ => ⋯
+                                        | ⋯ => ⋯).events }).events) }).events) }).outcome =
+    ⋯
+is false

@@ -1,0 +1,154 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev006/project/Core038/NormalizationConsequences.lean:371:36: error: unsolved goals
+case h_1
+a b result : Ty
+cs : List Conversion
+x✝² x✝¹ : OperationTyping.QuantityKind
+x✝ : NominalDecl
+exact✝¹ : Bool
+y✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit x✝ exact✝¹
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.unit y✝ exact✝
+inferred :
+  (if x✝ ≠ y✝ then Except.error OperationTyping.Code.typeMismatch
+    else
+      if (!x✝.operations.add) = true then Except.error OperationTyping.Code.opNotAllowed
+      else
+        if (!exact✝¹ && !exact✝ && x✝.scale.isSome) = true then Except.ok (Ty.nominal x✝, OperationTyping.keep2)
+        else Except.ok (OperationTyping.quantity x✝, OperationTyping.keep2)) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_1
+a b result : Ty
+cs : List Conversion
+x✝² x✝¹ : OperationTyping.QuantityKind
+x✝ : NominalDecl
+exact✝¹ : Bool
+y✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit x✝ exact✝¹
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.unit y✝ exact✝
+inferred :
+  (if x✝ ≠ y✝ then Except.error OperationTyping.Code.typeMismatch
+    else
+      if (!x✝.operations.add) = true then Except.error OperationTyping.Code.opNotAllowed
+      else
+        if (!exact✝¹ && !exact✝ && x✝.scale.isSome) = true then Except.ok (Ty.nominal x✝, OperationTyping.keep2)
+        else Except.ok (OperationTyping.quantity x✝, OperationTyping.keep2)) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_1
+a b result : Ty
+cs : List Conversion
+x✝¹ x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+ex✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit n✝ ex✝
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.number
+inferred :
+  (if (!n✝.operations.scale) = true then Except.error OperationTyping.Code.opNotAllowed
+    else
+      if
+          (!ex✝ && (if OperationTyping.kind a = OperationTyping.QuantityKind.number then a else b) == Ty.integer &&
+              n✝.scale.isSome) =
+            true then
+        Except.ok (Ty.nominal n✝, OperationTyping.keep2)
+      else Except.ok (OperationTyping.quantity n✝, OperationTyping.keep2)) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_2
+a b result : Ty
+cs : List Conversion
+x✝¹ x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+ex✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.number
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.unit n✝ ex✝
+inferred :
+  (if (!n✝.operations.scale) = true then Except.error OperationTyping.Code.opNotAllowed
+    else
+      if
+          (!ex✝ && (if OperationTyping.kind a = OperationTyping.QuantityKind.number then a else b) == Ty.integer &&
+              n✝.scale.isSome) =
+            true then
+        Except.ok (Ty.nominal n✝, OperationTyping.keep2)
+      else Except.ok (OperationTyping.quantity n✝, OperationTyping.keep2)) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_3
+a b result : Ty
+cs : List Conversion
+x✝¹ x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit n✝ exact✝
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.ratio
+inferred :
+  (if n✝.operations.scale = true then Except.ok (OperationTyping.quantity n✝, OperationTyping.keep2)
+    else Except.error OperationTyping.Code.opNotAllowed) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_4
+a b result : Ty
+cs : List Conversion
+x✝¹ x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.ratio
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.unit n✝ exact✝
+inferred :
+  (if n✝.operations.scale = true then Except.ok (OperationTyping.quantity n✝, OperationTyping.keep2)
+    else Except.error OperationTyping.Code.opNotAllowed) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_1
+a b result : Ty
+cs : List Conversion
+x✝² x✝¹ : OperationTyping.QuantityKind
+x✝ : NominalDecl
+exact✝¹ : Bool
+y✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit x✝ exact✝¹
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.unit y✝ exact✝
+inferred :
+  (if x✝ ≠ y✝ then Except.error OperationTyping.Code.typeMismatch
+    else
+      if x✝.operations.ratio = true then Except.ok (OperationTyping.ratio, OperationTyping.keep2)
+      else Except.error OperationTyping.Code.opNotAllowed) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_2
+a b result : Ty
+cs : List Conversion
+x✝¹ x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit n✝ exact✝
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.number
+inferred :
+  (if n✝.operations.scale = true then Except.ok (OperationTyping.quantity n✝, OperationTyping.keep2)
+    else Except.error OperationTyping.Code.opNotAllowed) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result
+
+case h_3
+a b result : Ty
+cs : List Conversion
+x✝¹ x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝¹ : OperationTyping.kind a = OperationTyping.QuantityKind.unit n✝ exact✝
+heq✝ : OperationTyping.kind b = OperationTyping.QuantityKind.ratio
+inferred :
+  (if n✝.operations.scale = true then Except.ok (OperationTyping.quantity n✝, OperationTyping.keep2)
+    else Except.error OperationTyping.Code.opNotAllowed) =
+    Except.ok (result, cs)
+⊢ ExactArithmeticOutput result

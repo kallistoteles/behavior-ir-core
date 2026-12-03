@@ -1,0 +1,25 @@
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev010/project/Core038/NormalizationConsequences.lean:766:78: error: Type mismatch: After simplification, term
+  operation
+ has type
+  NormalizedOperation (OperationTyping.Op.wrap n) (List.map (fun child => child.info.ty) [arg]) (Ty.nominal n)
+but is expected to have type
+  NormalizedOperation (OperationTyping.Op.wrap n) [arg.info.ty] (Ty.nominal n)
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev010/project/Core038/NormalizationConsequences.lean:777:69: error: Type mismatch: After simplification, term
+  operation
+ has type
+  NormalizedOperation (OperationTyping.Op.wrap n) (List.map (fun child => child.info.ty) [arg])
+    (Ty.exact (QuantityUnit.nominal n))
+but is expected to have type
+  NormalizedOperation (OperationTyping.Op.wrap n) [arg.info.ty] (Ty.exact (QuantityUnit.nominal n))
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev010/project/Core038/NormalizationConsequences.lean:841:82: error: Type mismatch: After simplification, term
+  shaped
+ has type
+  some (OperationTyping.Op.wrap n, [arg]) = some (op, args)
+but is expected to have type
+  OperationTyping.Op.wrap n = op ∧ [arg] = args
+/var/tmp/behavior-ir-core036-v2/w039/evaluation-completion070/completion070dev010/project/Core038/NormalizationConsequences.lean:847:84: error: Type mismatch: After simplification, term
+  shaped
+ has type
+  some (OperationTyping.Op.wrap n, [arg]) = some (op, args)
+but is expected to have type
+  OperationTyping.Op.wrap n = op ∧ [arg] = args

@@ -587,4 +587,204 @@ theorem extreme_evaluation_represents (schema : Values.Context) (context : Expre
       subst raw
       exact present_represents schema body.info.ty value.1 (by simpa [annotation] using formed) valid
 
+-- Decimal/fixed sums always perform their terminal conversion check. Unlike
+-- the exact-domain theorem, these bounds need no assumption on the initial
+-- accumulator or a desired successful parent value.
+theorem decimal_sum_from_valid {α : Type} (onNumeric : NumericError → Error)
+    (body : α → E Rat) (rows : List α) (acc result : Rat)
+    (evaluated : (Core038.Relational.sumRatFrom .decimal onNumeric body acc rows).outcome = .ok result) :
+    DecimalValid result := by
+  induction rows generalizing acc with
+  | nil =>
+    exact (Core038.Relational.checkedDecimal_sound acc result
+      (checked_success onNumeric (Core038.Relational.checkedDecimal acc) result evaluated)).2
+  | cons row rest ih =>
+    simp only [Core038.Relational.sumRatFrom] at evaluated
+    obtain ⟨value, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+    obtain ⟨next, _, later⟩ := evaluation_bind_success _ _ _ later
+    exact ih next later
+
+theorem fixed_sum_from_valid {α : Type} (onNumeric : NumericError → Error)
+    (body : α → E Rat) (rows : List α) (scale : Nat) (acc result : Rat)
+    (evaluated : (Core038.Relational.sumRatFrom (.fixed scale) onNumeric body acc rows).outcome = .ok result) :
+    FixedValid scale result := by
+  induction rows generalizing acc with
+  | nil =>
+    exact (Core038.Relational.losslessFixed_sound scale acc result
+      (checked_success onNumeric (Core038.Relational.losslessFixed scale acc) result evaluated)).2
+  | cons row rest ih =>
+    simp only [Core038.Relational.sumRatFrom] at evaluated
+    obtain ⟨value, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+    obtain ⟨next, _, later⟩ := evaluation_bind_success _ _ _ later
+    exact ih next later
+
+theorem nominal_integer_arithmetic_evaluation_represents (schema : Values.Context)
+    (context : Expressions.Context) (info : Info) (op : ArithmeticOp) (a b : Expr)
+    (declaration : NominalDecl) (annotation : info.ty = .nominal declaration)
+    (underlying : declaration.underlying = .integer) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.arithmetic op a b))) := by
+  intro raw evaluated
+  simp only [evaluate, integerType, annotation, underlying, BEq.rfl, Bool.true_or, ite_true, finish,
+    Core038.QueryEvaluation.capture_outcome] at evaluated
+  obtain ⟨x, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  obtain ⟨y, _, checked⟩ := evaluation_bind_success _ _ _ later
+  cases calculated : integerArithmetic op x y with
+  | error error => simp [calculated, causeChecked, Expressions.failure] at checked
+  | ok value =>
+    have same : value = raw := by simpa [calculated, causeChecked, Sequencing.pure] using checked
+    subst raw
+    rw [annotation]
+    exact nominal_wrap_represents schema declaration value
+      (by simpa only [Core038.TypingOperators.primitiveType, underlying] using
+        integer_arithmetic_represents schema op x y value calculated)
+
+theorem decimal_represents (schema : Values.Context) (q : Rat) (valid : DecimalValid q) :
+    RawRepresents schema .decimal (.decimal q) := by
+  obtain ⟨coefficient, scale, bound, _, same⟩ := valid
+  exact ⟨.primitive (.decimal q), WellTyped.primitive _ ⟨coefficient, scale, bound, same⟩, rfl, rfl⟩
+
+theorem nominal_integer_sum_evaluation_represents (schema : Values.Context)
+    (context : Expressions.Context) (info : Info) (query : Query) (param : String) (body : Expr)
+    (declaration : NominalDecl) (annotation : info.ty = .nominal declaration)
+    (underlying : declaration.underlying = .integer) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.fold .sum query param body))) := by
+  intro raw evaluated
+  simp [evaluate, finish, Core038.QueryEvaluation.capture_outcome, annotation, integerType, underlying] at evaluated
+  obtain ⟨rows, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  obtain ⟨value, bounded, returned⟩ := evaluation_bind_success _ _ _ later
+  have same : RawValue.integer value = raw := Except.ok.inj returned
+  subst raw
+  rw [annotation]
+  exact nominal_wrap_represents schema declaration (.integer value)
+    (by simpa only [Core038.TypingOperators.primitiveType, underlying] using
+      (show RawRepresents schema .integer (.integer value) from
+        ⟨.primitive (.integer value), WellTyped.primitive _ (integer_sum_valid _ _ rows value bounded), rfl, rfl⟩))
+
+theorem decimal_sum_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (query : Query) (param : String) (body : Expr) (annotation : info.ty = .decimal) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.fold .sum query param body))) := by
+  intro raw evaluated
+  simp [evaluate, finish, Core038.QueryEvaluation.capture_outcome, annotation, integerType,
+    fixedScale, exactType] at evaluated
+  obtain ⟨rows, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  obtain ⟨value, bounded, returned⟩ := evaluation_bind_success _ _ _ later
+  have same : RawValue.decimal value = raw := Except.ok.inj returned
+  subst raw
+  rw [annotation]
+  exact decimal_represents schema value (decimal_sum_from_valid _ _ rows 0 value bounded)
+
+theorem fixed_sum_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (query : Query) (param : String) (body : Expr)
+    (declaration : NominalDecl) (scale : Nat) (annotation : info.ty = .nominal declaration)
+    (underlying : declaration.underlying = .decimal) (scaled : declaration.scale = some scale) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.fold .sum query param body))) := by
+  intro raw evaluated
+  simp [evaluate, finish, Core038.QueryEvaluation.capture_outcome, annotation, integerType,
+    fixedScale, exactType, underlying, scaled] at evaluated
+  obtain ⟨rows, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  obtain ⟨value, bounded, returned⟩ := evaluation_bind_success _ _ _ later
+  have same : RawValue.decimal value = raw := Except.ok.inj returned
+  subst raw
+  rw [annotation]
+  exact fixed_decimal_represents schema declaration scale value underlying
+    (fixed_sum_from_valid _ _ rows scale 0 value bounded)
+
+theorem fixed_arithmetic_valid (declaration : NominalDecl) (scale : Nat) (op : ArithmeticOp)
+    (a b result : Rat) (underlying : declaration.underlying = .decimal)
+    (scaled : declaration.scale = some scale)
+    (calculated : exactArithmetic (.nominal declaration) op a b = .ok result) : FixedValid scale result := by
+  cases op <;> simp only [exactArithmetic] at calculated
+  all_goals obtain ⟨next, _, later⟩ := except_bind_success _ _ result calculated
+  all_goals exact (Core038.Relational.losslessFixed_sound scale next result
+    (by simpa only [fixedScale, underlying, ite_true, scaled] using later)).2
+
+theorem fixed_arithmetic_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (op : ArithmeticOp) (a b : Expr) (declaration : NominalDecl) (scale : Nat)
+    (annotation : info.ty = .nominal declaration) (underlying : declaration.underlying = .decimal)
+    (scaled : declaration.scale = some scale) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.arithmetic op a b))) := by
+  intro raw evaluated
+  simp [evaluate, Core038.QueryEvaluation.capture_outcome, annotation, integerType,
+    fixedScale, exactType, underlying, scaled] at evaluated
+  obtain ⟨x, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  obtain ⟨y, _, later⟩ := evaluation_bind_success _ _ _ later
+  obtain ⟨value, bounded, returned⟩ := evaluation_bind_success _ _ _ later
+  have same : RawValue.decimal value = raw := by
+    simpa [numericResult, exactValue, annotation, fixedScale, underlying, scaled, causeChecked, Sequencing.pure] using returned
+  subst raw
+  rw [annotation]
+  exact fixed_decimal_represents schema declaration scale value underlying
+    (fixed_arithmetic_valid declaration scale op x y value underlying scaled
+      (numeric_checked_success context info _ value bounded))
+
+theorem count_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (query : Query) (annotation : info.ty = .integer) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.count query))) := by
+  intro raw evaluated
+  simp only [evaluate, finish, Core038.QueryEvaluation.capture_outcome] at evaluated
+  obtain ⟨rows, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  by_cases valid : IntValid (rows.length : Int)
+  · have same : RawValue.integer (rows.length : Int) = raw := by
+      simpa [valid, Sequencing.pure] using later
+    subst raw
+    rw [annotation]
+    exact ⟨.primitive (.integer (rows.length : Int)), WellTyped.primitive _ valid, rfl, rfl⟩
+  · simp [valid, Expressions.failure] at later
+
+theorem boolean_fold_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (op : FoldOp) (query : Query) (param : String) (body : Expr)
+    (form : op = .any ∨ op = .all ∨ op = .unique) (annotation : info.ty = .boolean) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.fold op query param body))) := by
+  rcases form with rfl | rfl | rfl
+  all_goals intro raw evaluated
+  all_goals simp only [evaluate, finish, Core038.QueryEvaluation.capture_outcome] at evaluated
+  all_goals obtain ⟨rows, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  all_goals obtain ⟨value, _, returned⟩ := evaluation_bind_success _ _ _ later
+  all_goals have same : RawValue.boolean value = raw := Except.ok.inj returned
+  all_goals subst raw
+  all_goals rw [annotation]
+  all_goals exact ⟨.primitive (.boolean value), WellTyped.primitive _ trivial, rfl, rfl⟩
+
+theorem fixed_wrap_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (arg : Expr) (declaration : NominalDecl) (scale : Nat)
+    (annotation : info.ty = .nominal declaration) (underlying : declaration.underlying = .decimal)
+    (scaled : declaration.scale = some scale) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.wrap arg))) := by
+  intro raw evaluated
+  simp [evaluate, finish, Core038.QueryEvaluation.capture_outcome, annotation, fixedScale, underlying, scaled] at evaluated
+  obtain ⟨value, _, later⟩ := evaluation_bind_success _ _ _ evaluated
+  obtain ⟨q, _, later⟩ := evaluation_bind_success _ _ _ later
+  obtain ⟨fixed, bounded, returned⟩ := evaluation_bind_success _ _ _ later
+  have same : RawValue.decimal fixed = raw := Except.ok.inj returned
+  subst raw
+  rw [annotation]
+  exact fixed_decimal_represents schema declaration scale fixed underlying
+    (Core038.Relational.losslessFixed_sound scale q fixed
+      (numeric_checked_success context info _ fixed bounded)).2
+
+theorem exact_retag_represents (schema : Values.Context) (source target : QuantityUnit)
+    (raw : RawValue) (represented : RawRepresents schema (.exact source) raw) :
+    RawRepresents schema (.exact target) raw := by
+  obtain ⟨value, typed, kind, erased⟩ := represented
+  cases value with
+  | exact actual q =>
+    cases typed with
+    | exact _ _ valid => exact ⟨.exact target q, WellTyped.exact target q valid, rfl, erased⟩
+  | primitive p => cases p <;> simp [typeOf, primitiveType] at kind
+  | _ => simp [typeOf] at kind
+
+theorem exact_wrap_evaluation_represents (schema : Values.Context) (context : Expressions.Context)
+    (info : Info) (arg : Expr) (declaration : NominalDecl)
+    (annotation : info.ty = .exact (.nominal declaration)) (argument : arg.info.ty = .exact .dimensionless)
+    (child : SuccessRepresents schema arg.info.ty (evaluate context .normal arg)) :
+    SuccessRepresents schema info.ty (evaluate context .normal (.node info (.wrap arg))) := by
+  intro raw evaluated
+  simp [evaluate, finish, Core038.QueryEvaluation.capture_outcome, annotation, fixedScale] at evaluated
+  obtain ⟨value, first, later⟩ := evaluation_bind_success _ _ _ evaluated
+  have same : value = raw := Except.ok.inj later
+  subst raw
+  rw [annotation]
+  exact exact_retag_represents schema .dimensionless (.nominal declaration) value
+    (by simpa only [argument] using child value first)
+
 end Core038.EvaluationOperators
