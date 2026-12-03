@@ -1,0 +1,100 @@
+{
+  "format": "core038.actual-dispatch-result071.v1",
+  "proofs": [
+    {
+      "run": "evaluation-dispatch071-proof001",
+      "work": "dispatch071proof001",
+      "roots": 9,
+      "selected_declarations": 3533,
+      "export_bytes": 12391785,
+      "export_sha256": "b23fce342f8ea029d1f2baef2dc20ac5e85572bf482a154e585b40e13344017e",
+      "invalid_proof_rejected": true,
+      "generated_sources_reproduced": 5,
+      "prospective_role_margins_met": true
+    },
+    {
+      "run": "evaluation-dispatch071-benign-proof001",
+      "work": "dispatch071benignproof001",
+      "roots": 9,
+      "selected_declarations": 3533,
+      "export_bytes": 12391785,
+      "export_sha256": "b23fce342f8ea029d1f2baef2dc20ac5e85572bf482a154e585b40e13344017e",
+      "invalid_proof_rejected": true,
+      "generated_sources_reproduced": 5,
+      "prospective_role_margins_met": true
+    }
+  ],
+  "controls": [
+    {
+      "case": "actual-rust-mutant",
+      "run": "evaluation-dispatch071-mutant001",
+      "work": "dispatch071mutant001",
+      "required_rejection": "integer_is_integer",
+      "generated_actual_body_compiled": true,
+      "semantic_acceptance": false
+    },
+    {
+      "case": "weak-root",
+      "run": "evaluation-dispatch071-weak-root001",
+      "work": "dispatch071weakroot001",
+      "required_rejection": "Wrong expected theorem type",
+      "all_application_modules_compiled": true,
+      "semantic_acceptance": false
+    },
+    {
+      "case": "axiom-root",
+      "run": "evaluation-dispatch071-axiom-root001",
+      "work": "dispatch071axiomroot001",
+      "required_rejection": "Unexpected transitive axiom",
+      "all_application_modules_compiled": true,
+      "semantic_acceptance": false
+    }
+  ],
+  "failed_attempts": [
+    {
+      "run": "evaluation-dispatch071-red001",
+      "semantic_acceptance": false,
+      "scope": "setup_or_development_failure"
+    },
+    {
+      "run": "evaluation-dispatch071-red002",
+      "semantic_acceptance": false,
+      "scope": "setup_or_development_failure"
+    },
+    {
+      "run": "evaluation-dispatch071-red003",
+      "semantic_acceptance": false,
+      "scope": "setup_or_development_failure"
+    },
+    {
+      "run": "evaluation-dispatch071-red004",
+      "semantic_acceptance": false,
+      "scope": "intended_missing-law_red"
+    },
+    {
+      "run": "evaluation-dispatch071-dev001",
+      "semantic_acceptance": false,
+      "scope": "setup_or_development_failure"
+    },
+    {
+      "run": "evaluation-dispatch071-dev002",
+      "semantic_acceptance": false,
+      "scope": "setup_or_development_failure"
+    },
+    {
+      "run": "evaluation-dispatch071-dev003",
+      "semantic_acceptance": false,
+      "scope": "setup_or_development_failure"
+    }
+  ],
+  "current_native_inputs": 1631,
+  "native_runtime_changed": false,
+  "original_tasks_complete": 15,
+  "original_tasks_open": 22,
+  "convergence_tasks_added": 15,
+  "total_tasks": 52,
+  "whole_product_complete": false,
+  "established": "Actual analyzed Rust is_integer source body agrees with independent integerType across the complete existing data-level Type and nominal metadata relation; no desired dispatch outcome premise. All generated source bodies remain untouched.",
+  "remaining": "The explicit immutable logical Arc primitive does not establish native allocation/lifetime/heap or compiler/cfg adequacy. Complete admission/evaluation/P1-P8, coverage comparisons,50/100ms lifecycle and independent release remain required.",
+  "preservation_note": "Early setup controllers red001/red002 have honestly labelled post-termination reconstruction, not an independently captured at-run source hash. The existing failure records remain unchanged; T052 tracks forward source-capture and restoration work."
+}

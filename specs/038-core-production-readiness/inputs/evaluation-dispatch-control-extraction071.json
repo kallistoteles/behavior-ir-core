@@ -1,0 +1,53 @@
+{
+  "format": "core038.actual-evaluation-dispatch-extraction071.v1",
+  "owner": {
+    "path": "crates/behavior-core/src/eval.rs",
+    "bytes": 170716,
+    "sha256": "32fb860ca10bd48bc605f49e3a99cdc9e40adbdf80b34602205b884a1491b82c"
+  },
+  "roots": [
+    "crate::eval::is_integer",
+    "crate::commands::supported_scalar"
+  ],
+  "package": "behavior-core",
+  "subject": "Private actual-source controls; identical extraction roots/options and no added opacity/exclusion. Complete body/source closure is checked against the exact private owner after extraction.",
+  "charon_options": [
+    "--preset",
+    "aeneas",
+    "--sysroot",
+    "default",
+    "--error-on-warnings",
+    "--mir",
+    "promoted",
+    "--monomorphize-mut=except-types"
+  ],
+  "aeneas_options": [
+    "-backend",
+    "lean",
+    "-warnings-as-errors",
+    "-emit-json",
+    "-strict-joins",
+    "-split-files",
+    "-gen-lib-entry"
+  ],
+  "native_compiler": "1.98.1",
+  "analysis_compiler": "1.100.0-nightly 923c95cdf 2026-09-16",
+  "compiler_cfg_correspondence": "unestablished",
+  "charon_timeout_seconds": 600,
+  "aeneas_timeout_seconds": 180,
+  "acceptance": "Diagnostic extraction only. Tool success, generated Lean, unsupported/opaque dependencies and kernel/native correspondence are separate states. No P1/P2 completion without source closure, independent type/axiom checks, actual refinement and discriminating controls.",
+  "host_linker_adapter": "A work-local cc wrapper delegates to the exact pinned native GCC wrapper and appends -fuse-ld=bfd. Initial diagnostic failed before source extraction because the nightly default bundled ld.lld has a generic Linux interpreter unavailable on this NixOS host. No old tool/library patched.",
+  "translation_followup": "Required low-level dependencies of complete typing/source correspondence. Producer success alone does not close native function refinements, compiler/cfg relation or whole P1/P2.",
+  "aeneas_address_space_bytes": 4294967296,
+  "analysis_rustflags": [
+    "--cfg",
+    "core038_analysis",
+    "--check-cfg=cfg(core038_analysis)"
+  ],
+  "additional_source_owner": {
+    "path": "crates/behavior-core/src/commands.rs",
+    "bytes": 23689,
+    "sha256": "020496ea5abd6cc86d938998393ea47e5d0c8ce616b14e1970d740a60e36ab61"
+  },
+  "resource_projection": "Use existing locked typing target and Charon caches. At admission, last strict final070 receipt shows >180MiB cache headroom and >85MiB temporary headroom. Projected <=120MiB cache and <=32MiB temporary additions. Child600s Charon/180s Aeneas; actual unchanged outer hard caps apply. Failed extraction is not correspondence acceptance."
+}

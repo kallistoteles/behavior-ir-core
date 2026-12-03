@@ -221,3 +221,8 @@ Latest runtime result: [checkpoint051](checkpoint-051.md), [complete endpoint co
 ## Checkpoint070
 
 Independent recursive successful normal-result preservation now passes57 frozen obligations, with fresh original/benign kernel checks and four discriminating controls. All1,631 Native quality019 inputs remain unchanged. This establishes no production-source P1–P8 or release acceptance. The planned cache margin was missed while hard limits held; the exclusive-role accounting correction and additional qualified cache preservation are recorded explicitly.15/37 tasks remain complete. See [checkpoint070](checkpoint-070.md).
+
+
+## Checkpoint071 and convergence
+
+The actual analyzed integer dispatch body passes nine source-linked obligations and three discriminating source/audit controls, with complete original/benign source reproduction and fresh kernel checks. Native runtime and all1631 quality019 inputs remain unchanged. Full heap/compiler/P1–P8, complete coverage/lifecycle/performance and release remain open. The current-state convergence audit appends15 work items under existing requirements; original task position stays15 complete/22 open. Current coverage contains two stale invocation-source hashes, inputs/performance.json is absent, and the requirement table above needs current-source reconciliation; T047/T048/T051 now name those exact gaps. See checkpoint-071.md.

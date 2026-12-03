@@ -158,3 +158,8 @@ These premises still need derivation from normalized typing and structural compo
 ## Recursive successful normal-result070
 
 The independently audited `normal_evaluation_represents` explicitly quantifies every successful raw output and proves existence of a represented declared-type value across all24 forms. Structural recursion discharges child/query/derived-environment obligations; typed predicate conversion and checked fixed/decimal bounds compose.57 frozen roots and5,529 selected dependencies pass original/benign fresh kernel checks. Safe-but-wrong arithmetic and missing intermediate checks still preserve result types but fail separate exact fixtures. This remains an independent model result: complete admission/grid/exact/progress/error correspondence, Rust P1–P8 and production/release stay open. The resource reserve planning deviation is explicit in checkpoint-070.md.
+
+
+## Actual analyzed dispatch071
+
+The unmodified production-generated eval::is_integer body agrees with independent integerType under the complete existing data-level Type/Nominal metadata relation. Original and actual benign Rust subjects pass nine frozen expected types, generated-source reproduction and fresh selected-root checking over3533 declarations. Actual wrong-Rust, weakened-type and injected-axiom controls reject. The immutable logical Arc read remains an explicit native heap/allocation/lifetime/compiler boundary; no whole P2/P1–P8 or product acceptance follows. See checkpoint-071.md and evidence/evaluation-dispatch-071.json.

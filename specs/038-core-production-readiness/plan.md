@@ -256,3 +256,8 @@ Phase44 prospectively extends cumulative eligibility331200→338400seconds with 
 ## Recursive normal-result070 result
 
 The full successful normal-output theorem and query recursion now discharge proper-child obligations in the independent model. Two fresh57-root subjects and four controls pass their stated checks. All1,631 Native inputs remain unchanged. The proposed180MiB cache margin was missed despite hard-cap compliance; completion-resource-accounting070001.json preserves and corrects the exclusive-role planning error.56 fully preserved closed test executables reclaim408,159,051bytes net. Continue actual-source and complete admission/grid/exact/outcome/P1-P8 obligations; no production task closes. See checkpoint-070.md.
+
+
+## Actual evaluation dispatch071 — prospective source link
+
+Continue complete038 through actual production numeric dispatch. Extract unmodified eval::is_integer with the existing supported_scalar dependency, relate it to the independent integerType classifier over the complete data-level type relation, and keep metadata, compiler/cfg/library/heap and whole P1–P8 boundaries explicit. Do not select only integer examples or assume the desired dispatch result. Require real wrong production dispatch, expected-type/axiom and invalid-proof controls before accepting the source link. Original070 sources/results remain frozen. Use current phase44 only while eligible; CPU1, cache8GiB, tmp1GiB, evidence176MiB, address8GiB, child2400s remain unchanged. Actual exclusive-role measurements, not union relocation counts, gate further heavy work.

@@ -1,0 +1,18 @@
+/var/tmp/behavior-ir-core036-v2/w039/registry-construction-checks/dispatch071mutant001/project/Core038/EvaluationDispatch.lean:29:9: error: Tactic `rfl` failed: The left-hand side
+  behavior_core.eval.is_integer behavior_core.semantic.types.Type.Int
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok (nativeInteger behavior_core.semantic.types.Type.Int)
+
+case Int
+⊢ behavior_core.eval.is_integer behavior_core.semantic.types.Type.Int =
+    Aeneas.Std.Result.ok (nativeInteger behavior_core.semantic.types.Type.Int)
+/var/tmp/behavior-ir-core036-v2/w039/registry-construction-checks/dispatch071mutant001/project/Core038/EvaluationDispatch.lean:56:0: error: Not a definitional equality: the left-hand side
+  behavior_core.eval.is_integer behavior_core.semantic.types.Type.Int
+is not definitionally equal to the right-hand side
+  Aeneas.Std.Result.ok true
+/var/tmp/behavior-ir-core036-v2/w039/registry-construction-checks/dispatch071mutant001/project/Core038/EvaluationDispatch.lean:56:95: error: Type mismatch
+  rfl
+has type
+  ?m.4 = ?m.4
+but is expected to have type
+  behavior_core.eval.is_integer behavior_core.semantic.types.Type.Int = Aeneas.Std.Result.ok true
