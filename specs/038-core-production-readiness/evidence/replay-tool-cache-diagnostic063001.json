@@ -1,0 +1,10 @@
+{
+  "before_sha256": "c0b9c1dc6466b4aa4905dcfaa4f1ba59a979348e3496e43cbdd8fb243e6a9a41",
+  "after_sha256": "1549f3f8019a53838a562e72c8b4406f0b1edddcf46f4c9e8a931279aecaf282",
+  "original_helper": "replay-cache-diagnostic063001/helper-original.py",
+  "change": {
+    "before": "    if compiler != pinned or executable_digest(Path(compiler['path'])) != compiler['sha256']:\n        raise ValueError('ReplayToolCompilerIdentity')",
+    "after": "    if compiler != pinned:\n        raise ValueError('ReplayToolCompilerIdentity')\n    compiler_path = Path(compiler['path'])\n    if not compiler_path.is_absolute() or compiler_path.parts[:3] != ('/', 'nix', 'store') or set(compiler_path.parts) & {'parameters.bin', 'compression_prover_key.bin'}:\n        raise ValueError('ReplayToolCompilerIdentity')\n    # The pinned immutable Nix package exposes cc through a normal symlink.\n    # Resolve only this already-pinned system input, then use the owned-path\n    # guard and bounded digest on the concrete regular file inside /nix/store.\n    resolved_compiler = compiler_path.resolve(strict=True)\n    resolved_compiler.relative_to('/nix/store')\n    if set(resolved_compiler.parts) & {'parameters.bin', 'compression_prover_key.bin'} or executable_digest(resolved_compiler) != compiler['sha256']:\n        raise ValueError('ReplayToolCompilerIdentity')"
+  },
+  "reason": "Failed first integrity control reached the pinned Nix cc symlink guard before checking the corrupt candidate. No acceptance. Resolve only the pinned immutable system compiler input and repeat all controls with a fresh subject."
+}

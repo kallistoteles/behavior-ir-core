@@ -1,0 +1,24 @@
+{
+  "run": "replay-tool-cache-controls003",
+  "receipt_sha256": "0f2b3780d5d70abaa53cc2070d4576e812bc639156a08d672028c16d6ed5dbb3",
+  "source_after_sha256": "70842a5df11bea76d3cf65655d8014f9316f80552a9298cec23a888f26492fd3",
+  "patch": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/registry-construction-checks/replaycache063control003/compiled/corrupt-replay",
+    "base_path": "/var/tmp/behavior-ir-core036-v2/w039/registry-construction-checks/input062proof003/compiled/kernel-literal-replay",
+    "base_sha256": "67cc9935885df98a1da699db3fa39f6a136c3e50289560e5f37d40b4e0bff733",
+    "bytes": 119778536,
+    "offset": 123,
+    "before": "00",
+    "after": "01",
+    "sha256": "dc9433d071c098461b78a8db19947a0c499352f5e5879f9dc4286684ff2bbb59",
+    "mode": 448,
+    "reconstruction": "Copy the exact retained base executable to a new independent inode, set mode0700 and apply this one-byte patch. This is a reproducible controlled executable cache, never an accepted checker or unique proof source."
+  },
+  "mode": 448,
+  "uid": 1000,
+  "gid": 100,
+  "atime_ns": 1796271381531294079,
+  "mtime_ns": 1796271380959290558,
+  "qualification": "Closed successful tool-integrity test. Complete retained base plus exact verified one-byte reconstruction. Only the reproducible corrupt executable body is removed; all controls, sources and metadata remain. This grants no application proof acceptance.",
+  "application_proof_acceptance": false
+}

@@ -1,0 +1,25 @@
+{
+  "original_path": "experiments/transition-study036/check_proofs.py",
+  "owned_copy": "inputs/proof_check_cached_tool.py",
+  "original_sha256": "0bab1087eab4accc0329115d604d1d1986267d99ff5514f0f1213ab514428189",
+  "owned_sha256": "54a0dec94e0ca7cf4815600717903ca6c8ed87f76a0fa89a33ee8c1383d4f973",
+  "patches": [
+    {
+      "before": "    imported_context=None,\n):\n    \"\"\"Compile exact selected sources",
+      "after": "    imported_context=None,\n    replay_cache=None,\n):\n    \"\"\"Compile exact selected sources"
+    },
+    {
+      "before": "Path(__file__).parent / \"native-environment-inputs-v2.json\"",
+      "after": "Path(__file__).absolute().parents[3] / \"experiments/transition-study036/native-environment-inputs-v2.json\""
+    },
+    {
+      "before": "        run(\"link-kernel-replay\", [str(sdk / \"bin/leanc\"), str(c_source), \"-o\", str(binary), \"-L\" + str(sdk / \"lib\"), \"-lLeanExport\"], command_env={**env, \"LEAN_CC\": cc[\"path\"]})",
+      "after": "        if replay_cache is None:\n            run(\"link-kernel-replay\", [str(sdk / \"bin/leanc\"), str(c_source), \"-o\", str(binary), \"-L\" + str(sdk / \"lib\"), \"-lLeanExport\"], command_env={**env, \"LEAN_CC\": cc[\"path\"]})\n        else:\n            if set(replay_cache) != {\"python\", \"helper\", \"policy\"}:\n                raise ValueError(\"LiteralReplayToolCacheConfiguration\")\n            run(\"reuse-kernel-replay\", [replay_cache[\"python\"], \"-B\", replay_cache[\"helper\"], \"install\",\n                replay_cache[\"policy\"], str(replay), str(c_source), str(binary)])"
+    },
+    {
+      "before": "                compiler=cc,\n                wrong_proof_sha256=",
+      "after": "                compiler=cc,\n                tool_cache=(dict(policy_sha256=digest(replay_cache[\"policy\"]), helper_sha256=digest(replay_cache[\"helper\"]),\n                    evidence=json.loads((out / \"reuse-kernel-replay/stdout.txt\").read_text())) if replay_cache is not None else None),\n                wrong_proof_sha256="
+    }
+  ],
+  "scope": "Only optional checked compiler-artifact reuse. Fresh C generation, every application module, exact audit, export, fresh default kernel process and invalid-proof rejection remain. No prior application proof acceptance is inherited."
+}

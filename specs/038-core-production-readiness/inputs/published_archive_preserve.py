@@ -29,7 +29,8 @@ if label is not None:
         'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/command-scalar-pilot-001/inputs.tar.xz',
         'evidence/command-construction-pilot-001/inputs.tar.xz', 'evidence/declaration-validation-pilot-003/inputs.tar.xz',
         'evidence/type-resolution-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz',
-        'evidence/admitted-schema-pilot-001/inputs.tar.xz', 'evidence/declared-expression-pilot-001/inputs.tar.xz']
+        'evidence/admitted-schema-pilot-001/inputs.tar.xz', 'evidence/declared-expression-pilot-001/inputs.tar.xz', 'evidence/evaluation-input-pilot-001/inputs.tar.xz',
+        'evidence/recovery-pilots-001/inputs.tar.xz', 'evidence/invocation-pilots-001/inputs.tar.xz']
     BASE = policy['published_commit']
     assert re.fullmatch('[a-f0-9]{40}', BASE)
 closed_run = policy['closed_run'] if policy else 'command-scalar-final-check001'
@@ -53,7 +54,8 @@ manifest = json.loads(manifest_raw)
 if 'archive' in manifest:
     expected_archive = manifest['archive']
 else:
-    assert policy and policy['archive'] in ['evidence/expression-model-pilot-001/inputs.tar.xz', 'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz']
+    assert policy and policy['archive'] in ['evidence/expression-model-pilot-001/inputs.tar.xz', 'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz',
+        'evidence/recovery-pilots-001/inputs.tar.xz', 'evidence/invocation-pilots-001/inputs.tar.xz']
     expected_archive = dict(bytes=manifest['archive_bytes'], sha256=manifest['archive_sha256'])
 assert (len(raw), sha(raw)) == (expected_archive['bytes'], expected_archive['sha256'])
 stage = guarded(P / ('published-archive-preservation-' + label if label else 'published-archive-preservation058001'))

@@ -136,3 +136,8 @@ Checkpoint061 adds independent declaration obligations across the complete norma
 
 
 Checkpoint062 establishes input preservation for derived argument environments, erased entity field projections and candidate-row bindings. It also proves represented results for the independent normal-mode literal, parameter and field evaluator from explicit input/typing premises. These are not a desired-output oracle, a full evaluation theorem, native acquisition/refinement, complete State/Safety/history validity or P1–P8 closure. See [checkpoint062](../checkpoint-062.md).
+
+
+## Exact independent query evaluation063
+
+Checkpoint063 proves source query compilation and exact independent member/decision equivalence, including ordered multiplicities, positive/negative membership, performed events and first errors; typed candidates/count and exact Boolean folds compose with062. Fourteen universal and nine closed expected roots pass fresh original/benign application/kernel checking. The reused compiled replay tool is independently identity-checked, with no inherited application validity. These roots do not establish native candidate completeness, body/operator/derived type safety, Rust evaluator refinement or P1–P8/Safety. All whole-source roots and T007 remain open. See [checkpoint063](../checkpoint-063.md).
