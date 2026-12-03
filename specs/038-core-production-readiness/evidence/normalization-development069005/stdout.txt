@@ -1,0 +1,400 @@
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:57:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (1000000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:71:8: error: (kernel) unknown constant 'Core038.NormalizationConsequences.boolean_infer_result'
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:77:30: error: unsolved goals
+child result : Ty
+original : List Ty
+conversions : List Conversion
+converted : conversionTypes conversions original = some [child]
+ordinary :
+  (match OperationTyping.Op.someValue, original with
+    | OperationTyping.Op.comparison cmp, [a, b] => OperationTyping.ordinaryComparison cmp a b
+    | OperationTyping.Op.arithmetic arith, [a, b] => OperationTyping.ordinaryArithmetic arith a b
+    | OperationTyping.Op.allOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.anyOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.negate, [Ty.boolean] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.memberOf count, [a] =>
+      if count = 0 then Except.error OperationTyping.Code.emptyIn
+      else
+        match a with
+        | inner.option => Except.error OperationTyping.Code.typeMismatch
+        | Ty.entity name => Except.error OperationTyping.Code.typeMismatch
+        | x => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isNone, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isSome, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.valueOr, [inner.option, fallback] =>
+      match coerce inner fallback with
+      | some Conversion.keep => Except.ok (inner, [Conversion.keep, Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (inner, [Conversion.keep, Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [inner.option] => Except.error OperationTyping.Code.nestedOption
+    | OperationTyping.Op.someValue, [Ty.entity name] => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [a] => Except.ok (a.option, [Conversion.keep])
+    | OperationTyping.Op.toDecimal, [Ty.integer] => Except.ok (Ty.decimal, [Conversion.keep])
+    | OperationTyping.Op.wrap n, [a] =>
+      match coerce (TypingOperators.primitiveType n.underlying) a with
+      | some Conversion.keep => Except.ok (Ty.nominal n, [Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (Ty.nominal n, [Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.unwrap, [Ty.nominal n] =>
+      Except.ok (TypingOperators.primitiveType n.underlying, [Conversion.keep])
+    | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ result = child.option
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:85:12: error: unexpected token 'at'; expected command
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:89:50: error: unsolved goals
+child fallback result : Ty
+original : List Ty
+conversions : List Conversion
+converted : conversionTypes conversions original = some [child, fallback]
+ordinary :
+  (match OperationTyping.Op.valueOr, original with
+    | OperationTyping.Op.comparison cmp, [a, b] => OperationTyping.ordinaryComparison cmp a b
+    | OperationTyping.Op.arithmetic arith, [a, b] => OperationTyping.ordinaryArithmetic arith a b
+    | OperationTyping.Op.allOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.anyOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.negate, [Ty.boolean] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.memberOf count, [a] =>
+      if count = 0 then Except.error OperationTyping.Code.emptyIn
+      else
+        match a with
+        | inner.option => Except.error OperationTyping.Code.typeMismatch
+        | Ty.entity name => Except.error OperationTyping.Code.typeMismatch
+        | x => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isNone, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isSome, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.valueOr, [inner.option, fallback] =>
+      match
+        if inner = fallback then some Conversion.keep
+        else
+          match inner, fallback with
+          | Ty.decimal, Ty.integer => some Conversion.toDecimal
+          | inner.option, value => if inner = value then some Conversion.present else none
+          | x, x_1 => none with
+      | some Conversion.keep => Except.ok (inner, [Conversion.keep, Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (inner, [Conversion.keep, Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [inner.option] => Except.error OperationTyping.Code.nestedOption
+    | OperationTyping.Op.someValue, [Ty.entity name] => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [a] => Except.ok (a.option, [Conversion.keep])
+    | OperationTyping.Op.toDecimal, [Ty.integer] => Except.ok (Ty.decimal, [Conversion.keep])
+    | OperationTyping.Op.wrap n, [a] =>
+      match
+        if TypingOperators.primitiveType n.underlying = a then some Conversion.keep
+        else
+          match TypingOperators.primitiveType n.underlying, a with
+          | Ty.decimal, Ty.integer => some Conversion.toDecimal
+          | inner.option, value => if inner = value then some Conversion.present else none
+          | x, x_1 => none with
+      | some Conversion.keep => Except.ok (Ty.nominal n, [Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (Ty.nominal n, [Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.unwrap, [Ty.nominal n] =>
+      Except.ok (TypingOperators.primitiveType n.underlying, [Conversion.keep])
+    | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:97:12: error: unexpected token 'at'; expected command
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:100:88: error: unsolved goals
+child result : Ty
+original : List Ty
+conversions : List Conversion
+converted : conversionTypes conversions original = some [child]
+ordinary :
+  (match OperationTyping.Op.toDecimal, original with
+    | OperationTyping.Op.comparison cmp, [a, b] => OperationTyping.ordinaryComparison cmp a b
+    | OperationTyping.Op.arithmetic arith, [a, b] => OperationTyping.ordinaryArithmetic arith a b
+    | OperationTyping.Op.allOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.anyOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.negate, [Ty.boolean] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.memberOf count, [a] =>
+      if count = 0 then Except.error OperationTyping.Code.emptyIn
+      else
+        match a with
+        | inner.option => Except.error OperationTyping.Code.typeMismatch
+        | Ty.entity name => Except.error OperationTyping.Code.typeMismatch
+        | x => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isNone, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isSome, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.valueOr, [inner.option, fallback] =>
+      match coerce inner fallback with
+      | some Conversion.keep => Except.ok (inner, [Conversion.keep, Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (inner, [Conversion.keep, Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [inner.option] => Except.error OperationTyping.Code.nestedOption
+    | OperationTyping.Op.someValue, [Ty.entity name] => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [a] => Except.ok (a.option, [Conversion.keep])
+    | OperationTyping.Op.toDecimal, [Ty.integer] => Except.ok (Ty.decimal, [Conversion.keep])
+    | OperationTyping.Op.wrap n, [a] =>
+      match coerce (TypingOperators.primitiveType n.underlying) a with
+      | some Conversion.keep => Except.ok (Ty.nominal n, [Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (Ty.nominal n, [Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.unwrap, [Ty.nominal n] =>
+      Except.ok (TypingOperators.primitiveType n.underlying, [Conversion.keep])
+    | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ result = Ty.decimal
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:108:12: error: unexpected token 'at'; expected command
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:113:79: error: unsolved goals
+child result : Ty
+original : List Ty
+conversions : List Conversion
+converted : conversionTypes conversions original = some [child]
+ordinary :
+  (match OperationTyping.Op.unwrap, original with
+    | OperationTyping.Op.comparison cmp, [a, b] => OperationTyping.ordinaryComparison cmp a b
+    | OperationTyping.Op.arithmetic arith, [a, b] => OperationTyping.ordinaryArithmetic arith a b
+    | OperationTyping.Op.allOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.anyOf, x =>
+      if (decide (original.length ≥ 2) && original.all fun x => x == Ty.boolean) = true then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.negate, [Ty.boolean] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.memberOf count, [a] =>
+      if count = 0 then Except.error OperationTyping.Code.emptyIn
+      else
+        match a with
+        | inner.option => Except.error OperationTyping.Code.typeMismatch
+        | Ty.entity name => Except.error OperationTyping.Code.typeMismatch
+        | x => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isNone, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isSome, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.valueOr, [inner.option, fallback] =>
+      match coerce inner fallback with
+      | some Conversion.keep => Except.ok (inner, [Conversion.keep, Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (inner, [Conversion.keep, Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [inner.option] => Except.error OperationTyping.Code.nestedOption
+    | OperationTyping.Op.someValue, [Ty.entity name] => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [a] => Except.ok (a.option, [Conversion.keep])
+    | OperationTyping.Op.toDecimal, [Ty.integer] => Except.ok (Ty.decimal, [Conversion.keep])
+    | OperationTyping.Op.wrap n, [a] =>
+      match coerce (TypingOperators.primitiveType n.underlying) a with
+      | some Conversion.keep => Except.ok (Ty.nominal n, [Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (Ty.nominal n, [Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.unwrap, [Ty.nominal n] =>
+      Except.ok (TypingOperators.primitiveType n.underlying, [Conversion.keep])
+    | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ ∃ declaration, child = Ty.nominal declaration ∧ result = TypingOperators.primitiveType declaration.underlying
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:121:12: error: unexpected token 'at'; expected command
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:148:20: error: unsolved goals
+case comparison
+info : Info
+op : OperationTyping.Op
+args : List Expr
+op✝ : CompareOp
+a✝ b✝ : Expr
+shaped :
+  OperationTyping.Op.comparison
+        (match op✝ with
+        | CompareOp.eq => OperationTyping.Comparison.eq
+        | CompareOp.ne => OperationTyping.Comparison.ne
+        | CompareOp.lt => OperationTyping.Comparison.lt
+        | CompareOp.le => OperationTyping.Comparison.le
+        | CompareOp.gt => OperationTyping.Comparison.gt
+        | CompareOp.ge => OperationTyping.Comparison.ge) =
+      op ∧
+    [a✝, b✝] = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+
+case allOf
+info : Info
+op : OperationTyping.Op
+args operands✝ : List Expr
+shaped : OperationTyping.Op.allOf = op ∧ operands✝ = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+
+case anyOf
+info : Info
+op : OperationTyping.Op
+args operands✝ : List Expr
+shaped : OperationTyping.Op.anyOf = op ∧ operands✝ = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+
+case negate
+info : Info
+op : OperationTyping.Op
+args : List Expr
+arg✝ : Expr
+shaped : OperationTyping.Op.negate = op ∧ [arg✝] = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+
+case memberOf
+info : Info
+op : OperationTyping.Op
+args : List Expr
+arg✝ : Expr
+values✝ : List RawValue
+shaped : OperationTyping.Op.memberOf values✝.length = op ∧ [arg✝] = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+
+case isNone
+info : Info
+op : OperationTyping.Op
+args : List Expr
+arg✝ : Expr
+shaped : OperationTyping.Op.isNone = op ∧ [arg✝] = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+
+case isSome
+info : Info
+op : OperationTyping.Op
+args : List Expr
+arg✝ : Expr
+shaped : OperationTyping.Op.isSome = op ∧ [arg✝] = args
+⊢ match op with
+  | OperationTyping.Op.comparison op => True
+  | OperationTyping.Op.allOf => True
+  | OperationTyping.Op.anyOf => True
+  | OperationTyping.Op.negate => True
+  | OperationTyping.Op.memberOf count => True
+  | OperationTyping.Op.isNone => True
+  | OperationTyping.Op.isSome => True
+  | x => False
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.880
+in the application
+  boolean_shape info ?m.880 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.1406
+in the application
+  boolean_shape info ?m.1406 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.1932
+in the application
+  boolean_shape info ?m.1932 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.2458
+in the application
+  boolean_shape info ?m.2458 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.2984
+in the application
+  boolean_shape info ?m.2984 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.3510
+in the application
+  boolean_shape info ?m.3510 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.4036
+in the application
+  boolean_shape info ?m.4036 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.4585
+in the application
+  boolean_shape info ?m.4585 op args form
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev005/project/Core038/NormalizationConsequences.lean:160:74: error: Application type mismatch: The argument
+  form
+has type
+  True
+but is expected to have type
+  EvaluationOperators.BooleanForm ?m.5134
+in the application
+  boolean_shape info ?m.5134 op args form

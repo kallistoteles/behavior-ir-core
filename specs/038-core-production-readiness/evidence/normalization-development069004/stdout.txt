@@ -1,0 +1,862 @@
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:57:25: error: unsolved goals
+case h_1.isTrue.isTrue.isTrue.isTrue
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝³ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝² : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝¹ : OperationTyping.QuantityKind
+n✝¹ : NominalDecl
+exact✝¹ : Bool
+x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝³ : OperationTyping.kind Ty.integer = OperationTyping.QuantityKind.unit n✝ exact✝
+h✝⁴ : OperationTyping.fixedContext Ty.integer = false
+heq✝² : exact✝¹ = exact✝
+h✝³ : a✝ = Ty.integer
+h✝² : n✝¹ = n✝
+h✝¹ : b✝ = Ty.integer
+heq✝¹ : v✝.fst = result ∧ [Conversion.toDecimal, Conversion.toDecimal] = conversions
+h✝ : OperationTyping.equality op✝ = true ∨ n✝.operations.order = true
+heq✝ : (OperationTyping.isExact Ty.integer = false → n✝.scale.isSome = true) ∧ (Ty.boolean, OperationTyping.keep2) = v✝
+⊢ result = Ty.boolean
+
+case h_1.isTrue.isTrue.isTrue.isFalse
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝³ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝² : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝¹ : OperationTyping.QuantityKind
+n✝¹ : NominalDecl
+exact✝¹ : Bool
+x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝³ : OperationTyping.kind Ty.integer = OperationTyping.QuantityKind.unit n✝ exact✝
+h✝⁴ : OperationTyping.fixedContext Ty.integer = false
+heq✝² : exact✝¹ = exact✝
+h✝³ : a✝ = Ty.integer
+h✝² : n✝¹ = n✝
+h✝¹ : b✝ = Ty.integer
+heq✝¹ : v✝.fst = result ∧ [Conversion.toDecimal, Conversion.toDecimal] = conversions
+h✝ : ¬(OperationTyping.equality op✝ = true ∨ n✝.operations.order = true)
+heq✝ :
+  (OperationTyping.isExact Ty.integer = false → n✝.scale.isSome = true) ∧
+    Except.error OperationTyping.Code.opNotAllowed = Except.ok v✝
+⊢ result = Ty.boolean
+
+case h_1.isTrue.isTrue.isFalse
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝³ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝² : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝¹ : OperationTyping.QuantityKind
+n✝¹ : NominalDecl
+exact✝¹ : Bool
+x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝³ : OperationTyping.kind Ty.integer = OperationTyping.QuantityKind.unit n✝ exact✝¹
+h✝³ : OperationTyping.fixedContext Ty.integer = false ∧ OperationTyping.fixedContext b✝ = false
+heq✝² : OperationTyping.kind b✝ = OperationTyping.QuantityKind.unit n✝ exact✝
+h✝² : a✝ = Ty.integer
+h✝¹ : n✝¹ = n✝
+heq✝¹ :
+  (OperationTyping.isExact Ty.integer = false → OperationTyping.isExact b✝ = false → n✝.scale.isSome = true) ∧
+    (if OperationTyping.equality op✝ = true ∨ n✝.operations.order = true then
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      else Except.error OperationTyping.Code.opNotAllowed) =
+      Except.ok v✝
+h✝ : ¬b✝ = Ty.integer
+heq✝ : v✝.fst = result ∧ [Conversion.toDecimal, Conversion.keep] = conversions
+⊢ result = Ty.boolean
+
+case h_1.isTrue.isFalse
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝³ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝² : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝¹ : OperationTyping.QuantityKind
+n✝¹ : NominalDecl
+exact✝¹ : Bool
+x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝³ : OperationTyping.kind Ty.integer = OperationTyping.QuantityKind.unit n✝¹ exact✝¹
+h✝² : OperationTyping.fixedContext Ty.integer = false ∧ OperationTyping.fixedContext b✝ = false
+heq✝² : OperationTyping.kind b✝ = OperationTyping.QuantityKind.unit n✝ exact✝
+h✝¹ : a✝ = Ty.integer
+heq✝¹ :
+  v✝.fst = result ∧
+    [Conversion.toDecimal, if b✝ = Ty.integer then Conversion.toDecimal else Conversion.keep] = conversions
+h✝ : ¬n✝¹ = n✝
+heq✝ :
+  (OperationTyping.isExact Ty.integer = false →
+      OperationTyping.isExact b✝ = false → n✝¹.scale.isSome = true ∨ n✝.scale.isSome = true) ∧
+    Except.error OperationTyping.Code.typeMismatch = Except.ok v✝
+⊢ result = Ty.boolean
+
+case h_1.isFalse
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝³ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝² : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝¹ : OperationTyping.QuantityKind
+n✝¹ : NominalDecl
+exact✝¹ : Bool
+heq✝³ : OperationTyping.kind a✝ = OperationTyping.QuantityKind.unit n✝¹ exact✝¹
+h✝¹ : OperationTyping.fixedContext a✝ = false ∧ OperationTyping.fixedContext b✝ = false
+x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝² : OperationTyping.kind b✝ = OperationTyping.QuantityKind.unit n✝ exact✝
+heq✝¹ :
+  (OperationTyping.isExact a✝ = false →
+      OperationTyping.isExact b✝ = false → n✝¹.scale.isSome = true ∨ n✝.scale.isSome = true) ∧
+    (if n✝¹ = n✝ then
+        if OperationTyping.equality op✝ = true ∨ n✝.operations.order = true then
+          Except.ok (Ty.boolean, OperationTyping.keep2)
+        else Except.error OperationTyping.Code.opNotAllowed
+      else Except.error OperationTyping.Code.typeMismatch) =
+      Except.ok v✝
+h✝ : ¬a✝ = Ty.integer
+heq✝ :
+  v✝.fst = result ∧ [Conversion.keep, if b✝ = Ty.integer then Conversion.toDecimal else Conversion.keep] = conversions
+⊢ result = Ty.boolean
+
+case h_2
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝⁴ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝³ : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝² : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝² : OperationTyping.kind a✝ = OperationTyping.QuantityKind.unit n✝ exact✝
+h✝ : OperationTyping.fixedContext a✝ = false ∧ OperationTyping.fixedContext b✝ = false
+heq✝¹ :
+  v✝.fst = result ∧
+    [if a✝ = Ty.integer then Conversion.toDecimal else Conversion.keep,
+        if b✝ = Ty.integer then Conversion.toDecimal else Conversion.keep] =
+      conversions
+x✝¹ : OperationTyping.QuantityKind
+x✝ : ∀ (n : NominalDecl) (exact : Bool), OperationTyping.kind b✝ = OperationTyping.QuantityKind.unit n exact → False
+heq✝ :
+  (OperationTyping.isExact a✝ = false → OperationTyping.isExact b✝ = false → n✝.scale.isSome = true ∨ false = true) ∧
+    (match OperationTyping.QuantityKind.unit n✝ exact✝, OperationTyping.kind b✝ with
+      | OperationTyping.QuantityKind.unit x exact, OperationTyping.QuantityKind.unit y exact_1 =>
+        if x = y then
+          if OperationTyping.equality op✝ = true ∨ y.operations.order = true then
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          else Except.error OperationTyping.Code.opNotAllowed
+        else Except.error OperationTyping.Code.typeMismatch
+      | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.number =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.ratio =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.number =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.ratio =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+      Except.ok v✝
+⊢ result = Ty.boolean
+
+case h_1.isFalse
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝² : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝¹ : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+x✝ : OperationTyping.QuantityKind
+n✝ : NominalDecl
+exact✝ : Bool
+heq✝² : OperationTyping.kind a✝ = OperationTyping.QuantityKind.unit n✝ exact✝
+heq✝¹ :
+  (OperationTyping.isExact a✝ = false →
+      OperationTyping.isExact b✝ = false →
+        n✝.scale.isSome = true ∨
+          (match OperationTyping.kind b✝ with
+            | OperationTyping.QuantityKind.unit n exact => n.scale.isSome
+            | x => false) =
+            true) ∧
+    (match OperationTyping.QuantityKind.unit n✝ exact✝, OperationTyping.kind b✝ with
+      | OperationTyping.QuantityKind.unit x exact, OperationTyping.QuantityKind.unit y exact_1 =>
+        if x = y then
+          if OperationTyping.equality op✝ = true ∨ y.operations.order = true then
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          else Except.error OperationTyping.Code.opNotAllowed
+        else Except.error OperationTyping.Code.typeMismatch
+      | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.number =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.ratio =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.number =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.ratio =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+      Except.ok v✝
+h✝ : ¬(OperationTyping.fixedContext a✝ = false ∧ OperationTyping.fixedContext b✝ = false)
+heq✝ : (v✝.fst, v✝.snd) = (result, conversions)
+⊢ result = Ty.boolean
+
+case h_2
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝³ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+operands✝ : List Ty
+a✝ b✝ : Ty
+x✝² : Except OperationTyping.Code (Ty × List Conversion)
+v✝ : Ty × List Conversion
+heq✝¹ :
+  (if OperationTyping.fixedContext a✝ = false ∧ OperationTyping.fixedContext b✝ = false then
+      (v✝.fst,
+        [if a✝ = Ty.integer then Conversion.toDecimal else Conversion.keep,
+          if b✝ = Ty.integer then Conversion.toDecimal else Conversion.keep])
+    else (v✝.fst, v✝.snd)) =
+    (result, conversions)
+x✝¹ : OperationTyping.QuantityKind
+x✝ : ∀ (n : NominalDecl) (exact : Bool), OperationTyping.kind a✝ = OperationTyping.QuantityKind.unit n exact → False
+heq✝ :
+  (OperationTyping.isExact a✝ = false →
+      OperationTyping.isExact b✝ = false →
+        false = true ∨
+          (match OperationTyping.kind b✝ with
+            | OperationTyping.QuantityKind.unit n exact => n.scale.isSome
+            | x => false) =
+            true) ∧
+    (match OperationTyping.kind a✝, OperationTyping.kind b✝ with
+      | OperationTyping.QuantityKind.unit x exact, OperationTyping.QuantityKind.unit y exact_1 =>
+        if x = y then
+          if OperationTyping.equality op✝ = true ∨ y.operations.order = true then
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          else Except.error OperationTyping.Code.opNotAllowed
+        else Except.error OperationTyping.Code.typeMismatch
+      | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.number =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.ratio =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.number =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.ratio =>
+        Except.ok (Ty.boolean, OperationTyping.keep2)
+      | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+      Except.ok v✝
+⊢ result = Ty.boolean
+
+case h_2
+original : List Ty
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝² : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+x✝¹ : Except OperationTyping.Code (Ty × List Conversion)
+heq✝¹ :
+  (match x✝¹ with
+    | Except.error err => Except.error err
+    | Except.ok v =>
+      Except.ok
+        (if ∀ (x : Ty), x ∈ original → OperationTyping.fixedContext x = false then
+          (v.fst, List.map (fun t => if t = Ty.integer then Conversion.toDecimal else Conversion.keep) original)
+        else (v.fst, v.snd))) =
+    Except.ok (result, conversions)
+operands✝ : List Ty
+x✝ : ∀ (a b : Ty), original = [a, b] → False
+heq✝ :
+  ((∀ (x : Ty), x ∈ original → OperationTyping.isExact x = false) →
+      ∃ x,
+        x ∈ original ∧
+          (match OperationTyping.kind x with
+            | OperationTyping.QuantityKind.unit n exact => n.scale.isSome
+            | x => false) =
+            true) ∧
+    Except.error OperationTyping.Code.typeMismatch = x✝¹
+⊢ result = Ty.boolean
+
+case h_2
+original : List Ty
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝ : Option OperationTyping.Typed
+result✝ : OperationTyping.Typed
+inferred : result✝ = Except.ok (result, conversions)
+opt✝ : Option (Except OperationTyping.Code (Ty × List Conversion))
+heq✝¹ :
+  (if
+        (∀ (x : Ty), x ∈ original → OperationTyping.isExact x = false) ∧
+          ∀ (x : Ty),
+            x ∈ original →
+              (match OperationTyping.kind x with
+                | OperationTyping.QuantityKind.unit n exact => n.scale.isSome
+                | x => false) =
+                false then
+      none
+    else
+      some
+        (match original with
+        | [a, b] =>
+          match OperationTyping.kind a, OperationTyping.kind b with
+          | OperationTyping.QuantityKind.unit x exact, OperationTyping.QuantityKind.unit y exact_1 =>
+            if x = y then
+              if OperationTyping.equality op✝ = true ∨ y.operations.order = true then
+                Except.ok (Ty.boolean, OperationTyping.keep2)
+              else Except.error OperationTyping.Code.opNotAllowed
+            else Except.error OperationTyping.Code.typeMismatch
+          | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.number =>
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.ratio =>
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.number =>
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.ratio =>
+            Except.ok (Ty.boolean, OperationTyping.keep2)
+          | x, x_1 => Except.error OperationTyping.Code.typeMismatch
+        | x => Except.error OperationTyping.Code.typeMismatch)) =
+    none
+heq✝ : none = some (Except.ok (result, conversions))
+⊢ result = Ty.boolean
+
+case h_2
+original : List Ty
+result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Comparison
+x✝ : Option OperationTyping.Typed
+heq✝ :
+  (match
+      if
+          (∀ (x : Ty), x ∈ original → OperationTyping.isExact x = false) ∧
+            ∀ (x : Ty),
+              x ∈ original →
+                (match OperationTyping.kind x with
+                  | OperationTyping.QuantityKind.unit n exact => n.scale.isSome
+                  | x => false) =
+                  false then
+        none
+      else
+        some
+          (match original with
+          | [a, b] =>
+            match OperationTyping.kind a, OperationTyping.kind b with
+            | OperationTyping.QuantityKind.unit x exact, OperationTyping.QuantityKind.unit y exact_1 =>
+              if x = y then
+                if OperationTyping.equality op✝ = true ∨ y.operations.order = true then
+                  Except.ok (Ty.boolean, OperationTyping.keep2)
+                else Except.error OperationTyping.Code.opNotAllowed
+              else Except.error OperationTyping.Code.typeMismatch
+            | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.number =>
+              Except.ok (Ty.boolean, OperationTyping.keep2)
+            | OperationTyping.QuantityKind.number, OperationTyping.QuantityKind.ratio =>
+              Except.ok (Ty.boolean, OperationTyping.keep2)
+            | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.number =>
+              Except.ok (Ty.boolean, OperationTyping.keep2)
+            | OperationTyping.QuantityKind.ratio, OperationTyping.QuantityKind.ratio =>
+              Except.ok (Ty.boolean, OperationTyping.keep2)
+            | x, x_1 => Except.error OperationTyping.Code.typeMismatch
+          | x => Except.error OperationTyping.Code.typeMismatch) with
+    | some x =>
+      some
+        (match x with
+        | Except.error err => Except.error err
+        | Except.ok v =>
+          Except.ok
+            (if ∀ (x : Ty), x ∈ original → OperationTyping.fixedContext x = false then
+              (v.fst, List.map (fun t => if t = Ty.integer then Conversion.toDecimal else Conversion.keep) original)
+            else (v.fst, v.snd)))
+    | none => none) =
+    none
+inferred :
+  (match OperationTyping.Op.comparison op✝, original with
+    | OperationTyping.Op.comparison cmp, [a, b] =>
+      if OperationTyping.equality cmp = true then
+        if OperationTyping.isEntity a = true ∨ OperationTyping.isEntity b = true then
+          Except.error OperationTyping.Code.typeMismatch
+        else
+          if a = b then Except.ok (Ty.boolean, OperationTyping.keep2)
+          else
+            if OperationTyping.numeric a = true ∧ OperationTyping.numeric b = true then
+              Except.ok (Ty.boolean, TypingOperators.promotion a b)
+            else
+              match a, b with
+              | inner.option, other =>
+                if inner = other then Except.ok (Ty.boolean, [Conversion.keep, Conversion.present])
+                else Except.error OperationTyping.Code.typeMismatch
+              | other, inner.option =>
+                if inner = other then Except.ok (Ty.boolean, [Conversion.present, Conversion.keep])
+                else Except.error OperationTyping.Code.typeMismatch
+              | x, x_1 => Except.error OperationTyping.Code.typeMismatch
+      else
+        if OperationTyping.numeric a = true ∧ OperationTyping.numeric b = true then
+          Except.ok (Ty.boolean, TypingOperators.promotion a b)
+        else
+          match OperationTyping.sameUnit a b with
+          | some n =>
+            if n.operations.order = true then Except.ok (Ty.boolean, OperationTyping.keep2)
+            else Except.error OperationTyping.Code.opNotAllowed
+          | none => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.arithmetic arith, [a, b] => OperationTyping.ordinaryArithmetic arith a b
+    | OperationTyping.Op.allOf, x =>
+      if 2 ≤ original.length ∧ ∀ (x : Ty), x ∈ original → x = Ty.boolean then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.anyOf, x =>
+      if 2 ≤ original.length ∧ ∀ (x : Ty), x ∈ original → x = Ty.boolean then
+        Except.ok (Ty.boolean, List.map (fun x => Conversion.keep) original)
+      else Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.negate, [Ty.boolean] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.memberOf count, [a] =>
+      if count = 0 then Except.error OperationTyping.Code.emptyIn
+      else
+        match a with
+        | inner.option => Except.error OperationTyping.Code.typeMismatch
+        | Ty.entity name => Except.error OperationTyping.Code.typeMismatch
+        | x => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isNone, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.isSome, [x.option] => Except.ok (Ty.boolean, [Conversion.keep])
+    | OperationTyping.Op.valueOr, [inner.option, fallback] =>
+      match
+        if inner = fallback then some Conversion.keep
+        else
+          match inner, fallback with
+          | Ty.decimal, Ty.integer => some Conversion.toDecimal
+          | inner.option, value => if inner = value then some Conversion.present else none
+          | x, x_1 => none with
+      | some Conversion.keep => Except.ok (inner, [Conversion.keep, Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (inner, [Conversion.keep, Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [inner.option] => Except.error OperationTyping.Code.nestedOption
+    | OperationTyping.Op.someValue, [Ty.entity name] => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.someValue, [a] => Except.ok (a.option, [Conversion.keep])
+    | OperationTyping.Op.toDecimal, [Ty.integer] => Except.ok (Ty.decimal, [Conversion.keep])
+    | OperationTyping.Op.wrap n, [a] =>
+      match
+        if TypingOperators.primitiveType n.underlying = a then some Conversion.keep
+        else
+          match TypingOperators.primitiveType n.underlying, a with
+          | Ty.decimal, Ty.integer => some Conversion.toDecimal
+          | inner.option, value => if inner = value then some Conversion.present else none
+          | x, x_1 => none with
+      | some Conversion.keep => Except.ok (Ty.nominal n, [Conversion.keep])
+      | some Conversion.toDecimal => Except.ok (Ty.nominal n, [Conversion.toDecimal])
+      | x => Except.error OperationTyping.Code.typeMismatch
+    | OperationTyping.Op.unwrap, [Ty.nominal n] =>
+      Except.ok (TypingOperators.primitiveType n.underlying, [Conversion.keep])
+    | x, x_1 => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ result = Ty.boolean
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:73:30: error: unsolved goals
+case h_12
+child result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+a✝ : Ty
+x✝¹ : ∀ (inner : Ty), ¬a✝ = inner.option
+x✝ : ∀ (name : String), ¬a✝ = Ty.entity name
+converted : conversionTypes conversions [a✝] = some [child]
+ordinary : a✝.option = result ∧ [Conversion.keep] = conversions
+⊢ result = child.option
+
+case h_13
+child result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+heq✝ : OperationTyping.Op.someValue = OperationTyping.Op.toDecimal
+converted : conversionTypes conversions [Ty.integer] = some [child]
+ordinary : Except.ok (Ty.decimal, [Conversion.keep]) = Except.ok (result, conversions)
+⊢ result = child.option
+
+case h_14
+child result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+n✝ : NominalDecl
+a✝ : Ty
+heq✝ : OperationTyping.Op.someValue = OperationTyping.Op.wrap n✝
+converted : conversionTypes conversions [a✝] = some [child]
+ordinary :
+  (match
+      if TypingOperators.primitiveType n✝.underlying = a✝ then some Conversion.keep
+      else
+        match TypingOperators.primitiveType n✝.underlying, a✝ with
+        | Ty.decimal, Ty.integer => some Conversion.toDecimal
+        | inner.option, value => if inner = value then some Conversion.present else none
+        | x, x_1 => none with
+    | some Conversion.keep => Except.ok (Ty.nominal n✝, [Conversion.keep])
+    | some Conversion.toDecimal => Except.ok (Ty.nominal n✝, [Conversion.toDecimal])
+    | x => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ result = child.option
+
+case h_15
+child result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+n✝ : NominalDecl
+heq✝ : OperationTyping.Op.someValue = OperationTyping.Op.unwrap
+converted : conversionTypes conversions [Ty.nominal n✝] = some [child]
+ordinary : Except.ok (TypingOperators.primitiveType n✝.underlying, [Conversion.keep]) = Except.ok (result, conversions)
+⊢ result = child.option
+
+case h_16
+child result : Ty
+conversions : List Conversion
+operands✝¹ : List Ty
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+x✝¹⁴ : OperationTyping.Op.someValue = OperationTyping.Op.allOf → False
+x✝¹³ : OperationTyping.Op.someValue = OperationTyping.Op.anyOf → False
+x✝¹² :
+  ∀ (cmp : OperationTyping.Comparison) (a b : Ty),
+    OperationTyping.Op.someValue = OperationTyping.Op.comparison cmp → operands✝¹ = [a, b] → False
+x✝¹¹ :
+  ∀ (arith : OperationTyping.Arithmetic) (a b : Ty),
+    OperationTyping.Op.someValue = OperationTyping.Op.arithmetic arith → operands✝¹ = [a, b] → False
+x✝¹⁰ : OperationTyping.Op.someValue = OperationTyping.Op.negate → operands✝¹ = [Ty.boolean] → False
+x✝⁹ :
+  ∀ (count : Nat) (a : Ty), OperationTyping.Op.someValue = OperationTyping.Op.memberOf count → operands✝¹ = [a] → False
+x✝⁸ : ∀ (inner : Ty), OperationTyping.Op.someValue = OperationTyping.Op.isNone → operands✝¹ = [inner.option] → False
+x✝⁷ : ∀ (inner : Ty), OperationTyping.Op.someValue = OperationTyping.Op.isSome → operands✝¹ = [inner.option] → False
+x✝⁶ :
+  ∀ (inner fallback : Ty),
+    OperationTyping.Op.someValue = OperationTyping.Op.valueOr → operands✝¹ = [inner.option, fallback] → False
+x✝⁵ : ∀ (inner : Ty), OperationTyping.Op.someValue = OperationTyping.Op.someValue → operands✝¹ = [inner.option] → False
+x✝⁴ :
+  ∀ (name : String), OperationTyping.Op.someValue = OperationTyping.Op.someValue → operands✝¹ = [Ty.entity name] → False
+x✝³ : ∀ (a : Ty), OperationTyping.Op.someValue = OperationTyping.Op.someValue → operands✝¹ = [a] → False
+x✝² : OperationTyping.Op.someValue = OperationTyping.Op.toDecimal → operands✝¹ = [Ty.integer] → False
+x✝¹ : ∀ (n : NominalDecl) (a : Ty), OperationTyping.Op.someValue = OperationTyping.Op.wrap n → operands✝¹ = [a] → False
+x✝ : ∀ (n : NominalDecl), OperationTyping.Op.someValue = OperationTyping.Op.unwrap → operands✝¹ = [Ty.nominal n] → False
+converted : conversionTypes conversions operands✝¹ = some [child]
+ordinary : Except.error OperationTyping.Code.typeMismatch = Except.ok (result, conversions)
+⊢ result = child.option
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:84:50: error: unsolved goals
+case h_2
+child fallback : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+inner✝¹ fallback✝ : Ty
+x✝ : Option Conversion
+expected✝ actual✝ inner✝ : Ty
+converted : conversionTypes conversions [fallback✝.option, fallback✝] = some [child, fallback]
+ordinary : inner✝¹ = fallback✝ ∧ [Conversion.keep, Conversion.keep] = conversions
+heq✝ : inner✝.option = fallback✝
+⊢ child = fallback✝.option ∧ fallback = fallback✝
+
+case h_3
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+inner✝ fallback✝ : Ty
+x✝² : Option Conversion
+converted : conversionTypes conversions [result.option, fallback✝] = some [child, fallback]
+ordinary : inner✝ = result ∧ [Conversion.keep, Conversion.keep] = conversions
+expected✝ actual✝ : Ty
+x✝¹ : ∀ (inner : Ty), result = inner.option → False
+x✝ : result = Ty.decimal → fallback✝ = Ty.integer → False
+heq✝ : ¬result = fallback✝ → none = some Conversion.keep
+⊢ child = result.option ∧ fallback = result
+
+case h_2
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+inner✝ fallback✝ : Ty
+converted : conversionTypes conversions [inner✝.option, fallback✝] = some [child, fallback]
+x✝ : Option Conversion
+heq✝ :
+  (if inner✝ = fallback✝ then some Conversion.keep
+    else
+      match inner✝, fallback✝ with
+      | Ty.decimal, Ty.integer => some Conversion.toDecimal
+      | inner.option, value => if inner = value then some Conversion.present else none
+      | x, x_1 => none) =
+    some Conversion.toDecimal
+ordinary : Except.ok (inner✝, [Conversion.keep, Conversion.toDecimal]) = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_3
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+inner✝ fallback✝ : Ty
+converted : conversionTypes conversions [inner✝.option, fallback✝] = some [child, fallback]
+x✝² : Option Conversion
+x✝¹ :
+  (if inner✝ = fallback✝ then some Conversion.keep
+      else
+        match inner✝, fallback✝ with
+        | Ty.decimal, Ty.integer => some Conversion.toDecimal
+        | inner.option, value => if inner = value then some Conversion.present else none
+        | x, x_1 => none) =
+      some Conversion.keep →
+    False
+x✝ :
+  (if inner✝ = fallback✝ then some Conversion.keep
+      else
+        match inner✝, fallback✝ with
+        | Ty.decimal, Ty.integer => some Conversion.toDecimal
+        | inner.option, value => if inner = value then some Conversion.present else none
+        | x, x_1 => none) =
+      some Conversion.toDecimal →
+    False
+ordinary : Except.error OperationTyping.Code.typeMismatch = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_10
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+inner✝ : Ty
+heq✝ : OperationTyping.Op.valueOr = OperationTyping.Op.someValue
+converted : conversionTypes conversions [inner✝.option] = some [child, fallback]
+ordinary : Except.error OperationTyping.Code.nestedOption = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_11
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+name✝ : String
+heq✝ : OperationTyping.Op.valueOr = OperationTyping.Op.someValue
+converted : conversionTypes conversions [Ty.entity name✝] = some [child, fallback]
+ordinary : Except.error OperationTyping.Code.typeMismatch = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_12
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+a✝ : Ty
+x✝¹ : ∀ (inner : Ty), a✝ = inner.option → False
+x✝ : ∀ (name : String), a✝ = Ty.entity name → False
+heq✝ : OperationTyping.Op.valueOr = OperationTyping.Op.someValue
+converted : conversionTypes conversions [a✝] = some [child, fallback]
+ordinary : Except.ok (a✝.option, [Conversion.keep]) = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_13
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+heq✝ : OperationTyping.Op.valueOr = OperationTyping.Op.toDecimal
+converted : conversionTypes conversions [Ty.integer] = some [child, fallback]
+ordinary : Except.ok (Ty.decimal, [Conversion.keep]) = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_14
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+n✝ : NominalDecl
+a✝ : Ty
+heq✝ : OperationTyping.Op.valueOr = OperationTyping.Op.wrap n✝
+converted : conversionTypes conversions [a✝] = some [child, fallback]
+ordinary :
+  (match
+      if TypingOperators.primitiveType n✝.underlying = a✝ then some Conversion.keep
+      else
+        match TypingOperators.primitiveType n✝.underlying, a✝ with
+        | Ty.decimal, Ty.integer => some Conversion.toDecimal
+        | inner.option, value => if inner = value then some Conversion.present else none
+        | x, x_1 => none with
+    | some Conversion.keep => Except.ok (Ty.nominal n✝, [Conversion.keep])
+    | some Conversion.toDecimal => Except.ok (Ty.nominal n✝, [Conversion.toDecimal])
+    | x => Except.error OperationTyping.Code.typeMismatch) =
+    Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_15
+child fallback result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+n✝ : NominalDecl
+heq✝ : OperationTyping.Op.valueOr = OperationTyping.Op.unwrap
+converted : conversionTypes conversions [Ty.nominal n✝] = some [child, fallback]
+ordinary : Except.ok (TypingOperators.primitiveType n✝.underlying, [Conversion.keep]) = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+
+case h_16
+child fallback result : Ty
+conversions : List Conversion
+operands✝¹ : List Ty
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+x✝¹⁴ : OperationTyping.Op.valueOr = OperationTyping.Op.allOf → False
+x✝¹³ : OperationTyping.Op.valueOr = OperationTyping.Op.anyOf → False
+x✝¹² :
+  ∀ (cmp : OperationTyping.Comparison) (a b : Ty),
+    OperationTyping.Op.valueOr = OperationTyping.Op.comparison cmp → operands✝¹ = [a, b] → False
+x✝¹¹ :
+  ∀ (arith : OperationTyping.Arithmetic) (a b : Ty),
+    OperationTyping.Op.valueOr = OperationTyping.Op.arithmetic arith → operands✝¹ = [a, b] → False
+x✝¹⁰ : OperationTyping.Op.valueOr = OperationTyping.Op.negate → operands✝¹ = [Ty.boolean] → False
+x✝⁹ :
+  ∀ (count : Nat) (a : Ty), OperationTyping.Op.valueOr = OperationTyping.Op.memberOf count → operands✝¹ = [a] → False
+x✝⁸ : ∀ (inner : Ty), OperationTyping.Op.valueOr = OperationTyping.Op.isNone → operands✝¹ = [inner.option] → False
+x✝⁷ : ∀ (inner : Ty), OperationTyping.Op.valueOr = OperationTyping.Op.isSome → operands✝¹ = [inner.option] → False
+x✝⁶ :
+  ∀ (inner fallback : Ty),
+    OperationTyping.Op.valueOr = OperationTyping.Op.valueOr → operands✝¹ = [inner.option, fallback] → False
+x✝⁵ : ∀ (inner : Ty), OperationTyping.Op.valueOr = OperationTyping.Op.someValue → operands✝¹ = [inner.option] → False
+x✝⁴ :
+  ∀ (name : String), OperationTyping.Op.valueOr = OperationTyping.Op.someValue → operands✝¹ = [Ty.entity name] → False
+x✝³ : ∀ (a : Ty), OperationTyping.Op.valueOr = OperationTyping.Op.someValue → operands✝¹ = [a] → False
+x✝² : OperationTyping.Op.valueOr = OperationTyping.Op.toDecimal → operands✝¹ = [Ty.integer] → False
+x✝¹ : ∀ (n : NominalDecl) (a : Ty), OperationTyping.Op.valueOr = OperationTyping.Op.wrap n → operands✝¹ = [a] → False
+x✝ : ∀ (n : NominalDecl), OperationTyping.Op.valueOr = OperationTyping.Op.unwrap → operands✝¹ = [Ty.nominal n] → False
+converted : conversionTypes conversions operands✝¹ = some [child, fallback]
+ordinary : Except.error OperationTyping.Code.typeMismatch = Except.ok (result, conversions)
+⊢ child = result.option ∧ fallback = result
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:106:79: error: unsolved goals
+case h_15
+child result : Ty
+conversions : List Conversion
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+n✝ : NominalDecl
+converted : conversionTypes conversions [Ty.nominal n✝] = some [child]
+ordinary : TypingOperators.primitiveType n✝.underlying = result ∧ [Conversion.keep] = conversions
+⊢ ∃ declaration, child = Ty.nominal declaration ∧ result = TypingOperators.primitiveType declaration.underlying
+
+case h_16
+child result : Ty
+conversions : List Conversion
+operands✝¹ : List Ty
+op✝ : OperationTyping.Op
+operands✝ : List Ty
+x✝¹⁴ : OperationTyping.Op.unwrap = OperationTyping.Op.allOf → False
+x✝¹³ : OperationTyping.Op.unwrap = OperationTyping.Op.anyOf → False
+x✝¹² :
+  ∀ (cmp : OperationTyping.Comparison) (a b : Ty),
+    OperationTyping.Op.unwrap = OperationTyping.Op.comparison cmp → operands✝¹ = [a, b] → False
+x✝¹¹ :
+  ∀ (arith : OperationTyping.Arithmetic) (a b : Ty),
+    OperationTyping.Op.unwrap = OperationTyping.Op.arithmetic arith → operands✝¹ = [a, b] → False
+x✝¹⁰ : OperationTyping.Op.unwrap = OperationTyping.Op.negate → operands✝¹ = [Ty.boolean] → False
+x✝⁹ : ∀ (count : Nat) (a : Ty), OperationTyping.Op.unwrap = OperationTyping.Op.memberOf count → operands✝¹ = [a] → False
+x✝⁸ : ∀ (inner : Ty), OperationTyping.Op.unwrap = OperationTyping.Op.isNone → operands✝¹ = [inner.option] → False
+x✝⁷ : ∀ (inner : Ty), OperationTyping.Op.unwrap = OperationTyping.Op.isSome → operands✝¹ = [inner.option] → False
+x✝⁶ :
+  ∀ (inner fallback : Ty),
+    OperationTyping.Op.unwrap = OperationTyping.Op.valueOr → operands✝¹ = [inner.option, fallback] → False
+x✝⁵ : ∀ (inner : Ty), OperationTyping.Op.unwrap = OperationTyping.Op.someValue → operands✝¹ = [inner.option] → False
+x✝⁴ :
+  ∀ (name : String), OperationTyping.Op.unwrap = OperationTyping.Op.someValue → operands✝¹ = [Ty.entity name] → False
+x✝³ : ∀ (a : Ty), OperationTyping.Op.unwrap = OperationTyping.Op.someValue → operands✝¹ = [a] → False
+x✝² : OperationTyping.Op.unwrap = OperationTyping.Op.toDecimal → operands✝¹ = [Ty.integer] → False
+x✝¹ : ∀ (n : NominalDecl) (a : Ty), OperationTyping.Op.unwrap = OperationTyping.Op.wrap n → operands✝¹ = [a] → False
+x✝ : ∀ (n : NominalDecl), OperationTyping.Op.unwrap = OperationTyping.Op.unwrap → operands✝¹ = [Ty.nominal n] → False
+converted : conversionTypes conversions operands✝¹ = some [child]
+ordinary : Except.error OperationTyping.Code.typeMismatch = Except.ok (result, conversions)
+⊢ ∃ declaration, child = Ty.nominal declaration ∧ result = TypingOperators.primitiveType declaration.underlying
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:148:14: error: unexpected token ':'; expected '=>'
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:144:21: error: unsolved goals
+case existsValue.node.existsValue
+program : Program
+scope : Scope
+flags : Flags
+info : Info
+arg✝ : Expr
+form : True
+formed✝ : wellFormed info.ty = true
+entity✝ : String
+locality✝ : flags.lambda = false
+result✝ : info.ty = Ty.boolean
+argument✝ : arg✝.info.ty = Ty.identifier entity✝ ∨ arg✝.info.ty = (Ty.identifier entity✝).option
+typed✝ : Typed program scope flags arg✝
+⊢ info.ty = Ty.boolean
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:147:12: error(lean.unknownIdentifier): Unknown identifier `goal`
+/var/tmp/behavior-ir-core036-v2/w039/normalization-development069/normalization069dev004/project/Core038/NormalizationConsequences.lean:144:21: error: unsolved goals
+case referenced.node.referenced
+program : Program
+scope : Scope
+flags : Flags
+info : Info
+arg✝ : Expr
+form : True
+formed✝ : wellFormed info.ty = true
+entity✝ : String
+locality✝ : flags.lambda = false
+result✝ : info.ty = Ty.boolean
+argument✝ : arg✝.info.ty = Ty.identifier entity✝
+typed✝ : Typed program scope flags arg✝
+⊢ info.ty = Ty.boolean

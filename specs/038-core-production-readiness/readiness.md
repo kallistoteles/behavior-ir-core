@@ -211,3 +211,8 @@ Latest runtime result: [checkpoint051](checkpoint-051.md), [complete endpoint co
 ## Checkpoint054 — pre-hash declaration validation
 
 [Twelve universal roots and1,235 native cases](evidence/declaration-validation-001.json) check concrete permission/primitive/scale/enum validation, retained partial candidates, original data, name reservation and the error admission gate. Ordinary/benign fresh checking and seven effective semantic/theorem/axiom controls complete. Full digest/registry/field/behavior construction, contexts/evaluation and native P1–P8/Safety remain open. The completed003 standard archive retains all inputs/proofs/controls; two failed packaging attempts remain failed with complete private restore copies. Amendment008 prospectively changes only the data-free reserve by16MiB; all other resource bounds/original clocks remain. No runtime source, latency or task promotion follows;15/37 stay closed. See [checkpoint054](checkpoint-054.md).
+
+
+## Checkpoint069: normalized-typing consequences
+
+[Checkpoint069](checkpoint-069.md) derives five annotation laws and five typed normal-evaluation composition laws, with11 frozen roots, two fresh kernel-checked subjects and five qualified mutation/audit controls. All1,631 quality019 Native inputs are unchanged. Proper-child hypotheses and complete syntax/numeric/fixed/grid induction, actual Rust P1–P8 and production/performance/lifecycle/release obligations remain open. No task closes;15/37 complete,22 open. Original quota failures and preempted controls remain unsuccessful evidence.

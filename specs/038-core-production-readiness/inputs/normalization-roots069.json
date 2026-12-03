@@ -1,0 +1,57 @@
+[
+  {
+    "id": "NC01",
+    "declaration": "Core038.NormalizationConsequences.boolean_annotation",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (info : Core038.Expressions.Info)\n (kind : Core038.Expressions.ExprKind), Core038.NormalizedTyping.Typed program scope flags (.node info kind) \u2192 Core038.EvaluationOperators.BooleanForm kind \u2192 info.ty = .boolean"
+  },
+  {
+    "id": "NC02",
+    "declaration": "Core038.NormalizationConsequences.some_annotation",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr),\n Core038.NormalizedTyping.Typed program scope flags (.node info (.someValue arg)) \u2192 info.ty = .option arg.info.ty"
+  },
+  {
+    "id": "NC03",
+    "declaration": "Core038.NormalizationConsequences.value_or_annotations",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (info : Core038.Expressions.Info) (arg fallback : Core038.Expressions.Expr),\n Core038.NormalizedTyping.Typed program scope flags (.node info (.valueOr arg fallback)) \u2192\n arg.info.ty = .option info.ty \u2227 fallback.info.ty = info.ty"
+  },
+  {
+    "id": "NC04",
+    "declaration": "Core038.NormalizationConsequences.to_decimal_annotation",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr),\n Core038.NormalizedTyping.Typed program scope flags (.node info (.toDecimal arg)) \u2192 info.ty = .decimal"
+  },
+  {
+    "id": "NC05",
+    "declaration": "Core038.NormalizationConsequences.unwrap_annotations",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr),\n Core038.NormalizedTyping.Typed program scope flags (.node info (.unwrap arg)) \u2192 \u2203 declaration,\n arg.info.ty = .nominal declaration \u2227 info.ty = Core038.TypingOperators.primitiveType declaration.underlying"
+  },
+  {
+    "id": "NC06",
+    "declaration": "Core038.NormalizationConsequences.typed_boolean_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context)\n (info : Core038.Expressions.Info) (kind : Core038.Expressions.ExprKind), Core038.NormalizedTyping.Typed program scope flags (.node info kind) \u2192 Core038.EvaluationOperators.BooleanForm kind \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities info.ty (Core038.Expressions.evaluate context .normal (.node info kind))"
+  },
+  {
+    "id": "NC07",
+    "declaration": "Core038.NormalizationConsequences.typed_some_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context)\n (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr), Core038.NormalizedTyping.Typed program scope flags (.node info (.someValue arg)) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities arg.info.ty (Core038.Expressions.evaluate context .normal arg) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities info.ty (Core038.Expressions.evaluate context .normal (.node info (.someValue arg)))"
+  },
+  {
+    "id": "NC08",
+    "declaration": "Core038.NormalizationConsequences.typed_value_or_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context)\n (info : Core038.Expressions.Info) (arg fallback : Core038.Expressions.Expr), Core038.NormalizedTyping.Typed program scope flags (.node info (.valueOr arg fallback)) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities arg.info.ty (Core038.Expressions.evaluate context .normal arg) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities fallback.info.ty (Core038.Expressions.evaluate context .normal fallback) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities info.ty (Core038.Expressions.evaluate context .normal (.node info (.valueOr arg fallback)))"
+  },
+  {
+    "id": "NC09",
+    "declaration": "Core038.NormalizationConsequences.typed_to_decimal_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context)\n (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr), Core038.NormalizedTyping.Typed program scope flags (.node info (.toDecimal arg)) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities info.ty (Core038.Expressions.evaluate context .normal (.node info (.toDecimal arg)))"
+  },
+  {
+    "id": "NC10",
+    "declaration": "Core038.NormalizationConsequences.typed_unwrap_represents",
+    "expected_type": "\u2200 (program : Core038.NormalizedTyping.Program) (scope : Core038.NormalizedTyping.Scope) (flags : Core038.NormalizedTyping.Flags) (context : Core038.Expressions.Context)\n (info : Core038.Expressions.Info) (arg : Core038.Expressions.Expr), Core038.NormalizedTyping.Typed program scope flags (.node info (.unwrap arg)) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities arg.info.ty (Core038.Expressions.evaluate context .normal arg) \u2192\n Core038.EvaluationOperators.SuccessRepresents program.entities info.ty (Core038.Expressions.evaluate context .normal (.node info (.unwrap arg)))"
+  },
+  {
+    "id": "NC11",
+    "declaration": "Core038.NormalizationConsequences.Checks.integer_conversion_preimage",
+    "expected_type": "Core038.NormalizedTyping.NormalizedOperation .toDecimal [.integer] .decimal"
+  }
+]
