@@ -236,3 +236,6 @@ Native source is still exactly quality019 (1,631 inputs); no runtime or latency 
 ## Checkpoint073 current-source note
 
 Quality019 still binds all1,631 unchanged native inputs. Full configured admission acquisition succeeds (678 local bodies); Aeneas translation/source correspondence remains open. The ordinary producer cache overflow remains failed. Performance workload contract now exists; complete harness/full-eight comparisons and measurements are still missing. No new runtime improvement, Core proof, latency or release acceptance follows. See checkpoint-073.md.
+
+
+Checkpoint074 (partial T030/T031/T048): all four frozen resident cells complete512 measured operations plus32 warmups and two smoke operations, with546 exact full-original pairs and five exact new-process recoveries without append. Independent public-only reconstruction/quantile checks close0. Product p50/p95 meet50/100ms only at two objects;256-object cells fail. Timed audits include retention and do not cover the full per-operation preamble/ledger; complete fault/invalidation/all-work/lifecycle, P1–P8 and independent production release remain open. No checkbox changes. See checkpoint-074.md.

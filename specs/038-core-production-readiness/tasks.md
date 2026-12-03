@@ -396,3 +396,6 @@ Whole native admit_wire and complete Module constructor fail acquisition at the 
 ## Checkpoint073 — whole actual admission graph acquired
 
 Complete configured admit_wire acquisition now includes678 local structured bodies and18 exact native source files. Aeneas rejects outer-loop breaks or the absent named preset; no native proof/root closes. Keep every wrapper/CacheGrowth failure and all raw IR bytes in bounded verified private transports. The required performance.json now exists as an actual-source/hardware-bound four-cell128-sample/full-eight/lifecycle contract, but the complete harness and measurements remain open. T030/T038–T040/T048/T049 and every previous checkbox remain unchecked. See checkpoint-073.md and evidence/admission-acquisition-073.json.
+
+
+Checkpoint074 (partial T030/T031/T048): all four frozen resident cells complete512 measured operations plus32 warmups and two smoke operations, with546 exact full-original pairs and five exact new-process recoveries without append. Independent public-only reconstruction/quantile checks close0. Product p50/p95 meet50/100ms only at two objects;256-object cells fail. Timed audits include retention and do not cover the full per-operation preamble/ledger; complete fault/invalidation/all-work/lifecycle, P1–P8 and independent production release remain open. No checkbox changes. See checkpoint-074.md.
