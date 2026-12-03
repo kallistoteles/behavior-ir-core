@@ -1,0 +1,107 @@
+[
+  {
+    "id": "AS01",
+    "declaration": "Core038.AdmittedSchema.entity_candidate_declared",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry → ∀ (source : Core038.EntityConstruction.RawEntity) (draft : Core038.EntityConstruction.EntityDraft), (∃ fields, registry.entities source.name = some fields) → (Core038.EntityConstruction.checkEntity registry source).candidate = some draft → Core038.AdmittedSchema.FieldsDeclared registry draft.fields"
+  },
+  {
+    "id": "AS02",
+    "declaration": "Core038.AdmittedSchema.command_candidate_declared",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (registry : Core038.TypeResolution.Registry), Core038.TypeResolution.RegistrySound registry → ∀ (source : Core038.CommandConstruction.RawCommand) (draft : Core038.CommandConstruction.Draft), (Core038.CommandConstruction.checkCommand hasher registry source).candidate = some draft → Core038.AdmittedSchema.CommandFieldsDeclared registry draft.fields"
+  },
+  {
+    "id": "AS03",
+    "declaration": "Core038.AdmittedSchema.clean_predeclared_entity_bound",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), (Core038.DeclarationValidation.predeclare enums nominals (Core038.RegistryConstruction.entityNames entities)).problems = [] → ∀ (source : Core038.EntityConstruction.RawEntity), source ∈ entities → (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals (Core038.RegistryConstruction.entityNames entities)).entities source.name = some []"
+  },
+  {
+    "id": "AS04",
+    "declaration": "Core038.AdmittedSchema.constructed_fields_declared",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), Core038.RegistryConstruction.problems (Core038.RegistryConstruction.construct hasher enums nominals entities) = [] → ∀ (name : String) (fields : List (String × Core038.Values.Ty)), Core038.RegistryConstruction.schemaContext (Core038.RegistryConstruction.construct hasher enums nominals entities).entities name = some fields → Core038.AdmittedSchema.FieldsDeclared (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals (Core038.RegistryConstruction.entityNames entities)) fields"
+  },
+  {
+    "id": "AS05",
+    "declaration": "Core038.AdmittedSchema.declared_type_entity_transfer",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (entities : Core038.Values.Context), (∀ name fields, registry.entities name = some fields → ∃ actual, entities name = some actual) → ∀ (ty : Core038.Values.Ty), Core038.TypeResolution.DeclaredType registry ty → Core038.TypeResolution.DeclaredType (Core038.AdmittedSchema.withEntities registry entities) ty"
+  },
+  {
+    "id": "AS06",
+    "declaration": "Core038.AdmittedSchema.clean_built_schema_covers",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (sources : List Core038.EntityConstruction.RawEntity), (Core038.RegistryConstruction.buildEntities registry sources).problems = [] → ∀ (source : Core038.EntityConstruction.RawEntity), source ∈ sources → ∃ fields, Core038.RegistryConstruction.schemaContext (Core038.RegistryConstruction.buildEntities registry sources) source.name = some fields"
+  },
+  {
+    "id": "AS07",
+    "declaration": "Core038.AdmittedSchema.predeclared_entity_origin",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity) (name : String) (fields : List (String × Core038.Values.Ty)), (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals (Core038.RegistryConstruction.entityNames entities)).entities name = some fields → ∃ source ∈ entities, source.name = name"
+  },
+  {
+    "id": "AS08",
+    "declaration": "Core038.AdmittedSchema.constructed_entity_coverage",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), Core038.RegistryConstruction.problems (Core038.RegistryConstruction.construct hasher enums nominals entities) = [] → ∀ (name : String) (fields : List (String × Core038.Values.Ty)), (Core038.RegistryConstruction.predeclaredRegistry hasher enums nominals (Core038.RegistryConstruction.entityNames entities)).entities name = some fields → ∃ actual, Core038.RegistryConstruction.schemaContext (Core038.RegistryConstruction.construct hasher enums nominals entities).entities name = some actual"
+  },
+  {
+    "id": "AS09",
+    "declaration": "Core038.AdmittedSchema.final_registry_sound",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), Core038.TypeResolution.RegistrySound (Core038.AdmittedSchema.finalRegistry hasher enums nominals entities)"
+  },
+  {
+    "id": "AS10",
+    "declaration": "Core038.AdmittedSchema.final_schema_fields_declared",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), Core038.RegistryConstruction.problems (Core038.RegistryConstruction.construct hasher enums nominals entities) = [] → ∀ (name : String) (fields : List (String × Core038.Values.Ty)), (Core038.AdmittedSchema.finalRegistry hasher enums nominals entities).entities name = some fields → Core038.AdmittedSchema.FieldsDeclared (Core038.AdmittedSchema.finalRegistry hasher enums nominals entities) fields"
+  },
+  {
+    "id": "AS11",
+    "declaration": "Core038.AdmittedSchema.malformed_field_excluded",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (fields : List (String × Core038.Values.Ty)), Core038.AdmittedSchema.FieldsDeclared registry fields → ∀ (name : String), (name, Core038.Values.Ty.nominal Core038.EvaluationTyping.malformed) ∉ fields"
+  },
+  {
+    "id": "AS12",
+    "declaration": "Core038.AdmittedSchema.field_well_formed",
+    "expected_type": "∀ (registry : Core038.TypeResolution.Registry) (fields : List (String × Core038.Values.Ty)), Core038.AdmittedSchema.FieldsDeclared registry fields → ∀ (field : String × Core038.Values.Ty), field ∈ fields → Core038.Values.wellFormed field.2 = true"
+  },
+  {
+    "id": "AS13",
+    "declaration": "Core038.AdmittedSchema.final_entity_context",
+    "expected_type": "∀ (hasher : Core038.RegistryConstruction.ByteHasher) (enums : List Core038.DeclarationValidation.RawEnum) (nominals : List Core038.DeclarationValidation.RawNominal) (entities : List Core038.EntityConstruction.RawEntity), (Core038.AdmittedSchema.finalRegistry hasher enums nominals entities).entities = Core038.RegistryConstruction.schemaContext (Core038.RegistryConstruction.construct hasher enums nominals entities).entities"
+  },
+  {
+    "id": "AS14",
+    "declaration": "Core038.AdmittedSchema.Checks.clean",
+    "expected_type": "Core038.RegistryConstruction.problems (Core038.RegistryConstruction.construct Core038.AdmittedSchema.Checks.hasher Core038.AdmittedSchema.Checks.enums Core038.AdmittedSchema.Checks.nominals Core038.AdmittedSchema.Checks.entities) = []"
+  },
+  {
+    "id": "AS15",
+    "declaration": "Core038.AdmittedSchema.Checks.box_fields",
+    "expected_type": "(Core038.AdmittedSchema.finalRegistry Core038.AdmittedSchema.Checks.hasher Core038.AdmittedSchema.Checks.enums Core038.AdmittedSchema.Checks.nominals Core038.AdmittedSchema.Checks.entities).entities \"Box\" = some [(\"id\", Core038.Values.Ty.identifier \"Box\"), (\"value\", Core038.Values.Ty.nominal ⟨\"N\", .decimal, ⟨true, true, false, false⟩, some 2, List.replicate 32 0⟩), (\"link\", Core038.Values.Ty.identifier \"Target\"), (\"maybe\", Core038.Values.Ty.option (Core038.Values.Ty.identifier \"Target\")), (\"kind\", Core038.Values.Ty.enumeration ⟨\"E\", [\"red\", \"blue\"], List.replicate 32 0⟩)]"
+  },
+  {
+    "id": "AS16",
+    "declaration": "Core038.AdmittedSchema.Checks.fields_declared",
+    "expected_type": "Core038.AdmittedSchema.FieldsDeclared (Core038.AdmittedSchema.finalRegistry Core038.AdmittedSchema.Checks.hasher Core038.AdmittedSchema.Checks.enums Core038.AdmittedSchema.Checks.nominals Core038.AdmittedSchema.Checks.entities) Core038.AdmittedSchema.Checks.fields"
+  },
+  {
+    "id": "AS17",
+    "declaration": "Core038.AdmittedSchema.Checks.target_fields",
+    "expected_type": "(Core038.AdmittedSchema.finalRegistry Core038.AdmittedSchema.Checks.hasher Core038.AdmittedSchema.Checks.enums Core038.AdmittedSchema.Checks.nominals Core038.AdmittedSchema.Checks.entities).entities \"Target\" = some [(\"id\", Core038.Values.Ty.identifier \"Target\")]"
+  },
+  {
+    "id": "AS18",
+    "declaration": "Core038.AdmittedSchema.Checks.missing_reference_not_installed",
+    "expected_type": "(Core038.AdmittedSchema.finalRegistry Core038.AdmittedSchema.Checks.hasher [] [] Core038.AdmittedSchema.Checks.missingReference).entities \"Box\" = none"
+  },
+  {
+    "id": "AS19",
+    "declaration": "Core038.AdmittedSchema.Checks.invalid_enum_not_clean",
+    "expected_type": "Core038.RegistryConstruction.problems (Core038.RegistryConstruction.construct Core038.AdmittedSchema.Checks.hasher [⟨\"E\", [], Core038.AdmittedSchema.Checks.location⟩] Core038.AdmittedSchema.Checks.nominals Core038.AdmittedSchema.Checks.entities) ≠ []"
+  },
+  {
+    "id": "AS20",
+    "declaration": "Core038.AdmittedSchema.Checks.duplicate_source_not_clean",
+    "expected_type": "Core038.RegistryConstruction.problems (Core038.RegistryConstruction.construct Core038.AdmittedSchema.Checks.hasher Core038.AdmittedSchema.Checks.enums Core038.AdmittedSchema.Checks.nominals (Core038.AdmittedSchema.Checks.entities ++ [⟨\"Target\", [], Core038.AdmittedSchema.Checks.location⟩])) ≠ []"
+  },
+  {
+    "id": "AS21",
+    "declaration": "Core038.AdmittedSchema.Checks.empty_context_loses_identifier",
+    "expected_type": "¬ Core038.TypeResolution.DeclaredType (Core038.AdmittedSchema.withEntities (Core038.AdmittedSchema.finalRegistry Core038.AdmittedSchema.Checks.hasher Core038.AdmittedSchema.Checks.enums Core038.AdmittedSchema.Checks.nominals Core038.AdmittedSchema.Checks.entities) (fun _ => none)) (Core038.Values.Ty.identifier \"Target\")"
+  }
+]
