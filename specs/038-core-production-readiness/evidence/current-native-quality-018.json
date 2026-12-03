@@ -1,0 +1,82 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-044",
+  "source_git_parent": "b955dfa5965df05564ac590c200963b10935d341",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "c433b484afbaaca162ed210804915fc1aa28c1bd63d3d961112f774bbb5ed994",
+  "subject_sha256": "f8bcdddbd08ea3b8539f06197632fe77393705a60572dc967fbc5fc97959dcea",
+  "source_after_sha256": "042e6f6f2173db5da300dc5b3803a728efcbada07513a3ef3dd600d66b147fcb",
+  "files_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb.json",
+    "root_id": "work",
+    "sha256": "6c654dde1f5306dadda7ef3fc46e4772ec9551509eef6d9372d22b13c8c660bb"
+  },
+  "native_input_files_rechecked": 1631,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1990,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 259,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 23.863
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 24.152
+    }
+  ],
+  "wall_ns": 2274994830879,
+  "profile_sha256": "b08b8f3b30101b96f54194bf1f02eab3b139cb068416b62990d987da9c8a012f",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11119216,
+      "sha256": "da41dafdfa1daff5474183d487109270f699f85ff6567e2de174e9b72b0a1672"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10921704,
+      "sha256": "006ce6c45b3797d2af587c07e1033496706986f8c773f83f214e361d787eafa8"
+    }
+  ],
+  "public_surface_items": 150,
+  "previous_native_quality": "evidence/current-native-quality-017.json",
+  "native_input_changes_since_previous": [
+    "crates/behavior-store/src/journal.rs",
+    "crates/behavior-store/src/lib.rs",
+    "crates/behavior-store/src/memory.rs",
+    "crates/behavior-store/src/store.rs",
+    "crates/behavior-store/src/store/session.rs",
+    "crates/behavior-store/src/store/session/migration.rs"
+  ],
+  "native_inputs_added_since_previous": [
+    "crates/behavior-store/tests/shared_records.rs"
+  ],
+  "source_frame_sha256": "ef78d9056d22c439d50c29f793976cfd071d5969d8e24ab7cbb31704c8c51e6c",
+  "derivation_controller_sha256": "75fdda5cef8508a9174284e70ce85a5326a02984916eb81feae1ef26f061c490",
+  "scope": "Complete current-source canonical suite for immutable record ownership, exact six-source/one-test delta and focused actual work/integrity controls. Failed canonical042/043 remain resource failures. This is native quality, not full source/stdlib/compiler/heap refinement, P1-P8/Safety, product latency/lifecycle or independent release acceptance.",
+  "whole_product_complete": false
+}

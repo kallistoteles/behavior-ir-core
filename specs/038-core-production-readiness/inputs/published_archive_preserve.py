@@ -17,6 +17,7 @@ from runner import read, guarded
 from phase_profile_logic import require_closed
 
 BASE = 'f09cd1018a9d7e7c06f5f8f3587fdc67f2590b94'
+OWNER065_ARCHIVES = ['evidence/constructed-history-pilot-001/inputs.tar.xz', 'evidence/publication-check-pilot-001/inputs.tar.xz', 'evidence/transition-model-pilot-001/inputs.tar.xz', 'evidence/read-model-pilot-001/inputs.tar.xz', 'evidence/migration-model-pilot-001/inputs.tar.xz', 'evidence/single-migration-model-pilot-001/inputs.tar.xz', 'evidence/relational-model-pilot-001/inputs.tar.xz', 'evidence/value-normalization-pilot-001/inputs.tar.xz', 'evidence/acceptance-products-pilot-064/inputs.tar.xz']
 label = sys.argv[1] if len(sys.argv) > 1 else None
 policy = None
 if label is not None:
@@ -30,7 +31,8 @@ if label is not None:
         'evidence/command-construction-pilot-001/inputs.tar.xz', 'evidence/declaration-validation-pilot-003/inputs.tar.xz',
         'evidence/type-resolution-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz',
         'evidence/admitted-schema-pilot-001/inputs.tar.xz', 'evidence/declared-expression-pilot-001/inputs.tar.xz', 'evidence/evaluation-input-pilot-001/inputs.tar.xz',
-        'evidence/recovery-pilots-001/inputs.tar.xz', 'evidence/invocation-pilots-001/inputs.tar.xz']
+        'evidence/recovery-pilots-001/inputs.tar.xz', 'evidence/invocation-pilots-001/inputs.tar.xz',
+        'evidence/query-evaluation-pilot-001/inputs.tar.xz'] + OWNER065_ARCHIVES
     BASE = policy['published_commit']
     assert re.fullmatch('[a-f0-9]{40}', BASE)
 closed_run = policy['closed_run'] if policy else 'command-scalar-final-check001'
@@ -55,7 +57,7 @@ if 'archive' in manifest:
     expected_archive = manifest['archive']
 else:
     assert policy and policy['archive'] in ['evidence/expression-model-pilot-001/inputs.tar.xz', 'evidence/operation-typing-pilot-001/inputs.tar.xz', 'evidence/typing-support-001/inputs.tar.xz',
-        'evidence/recovery-pilots-001/inputs.tar.xz', 'evidence/invocation-pilots-001/inputs.tar.xz']
+        'evidence/recovery-pilots-001/inputs.tar.xz', 'evidence/invocation-pilots-001/inputs.tar.xz'] + OWNER065_ARCHIVES
     expected_archive = dict(bytes=manifest['archive_bytes'], sha256=manifest['archive_sha256'])
 assert (len(raw), sha(raw)) == (expected_archive['bytes'], expected_archive['sha256'])
 stage = guarded(P / ('published-archive-preservation-' + label if label else 'published-archive-preservation058001'))

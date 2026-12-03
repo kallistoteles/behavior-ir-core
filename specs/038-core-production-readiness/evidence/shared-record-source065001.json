@@ -1,0 +1,109 @@
+{
+  "format": "core038.shared-record-source-frame.v1",
+  "files": [
+    {
+      "path": "crates/behavior-store/src/lib.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/0-before.rs",
+        "bytes": 6365,
+        "sha256": "c5f4dedebd0173794c4160cf6766dae8789b6860a1dcafaf96e172364591da22"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/0-after.rs",
+        "bytes": 6365,
+        "sha256": "c5f4dedebd0173794c4160cf6766dae8789b6860a1dcafaf96e172364591da22"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/memory.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/1-before.rs",
+        "bytes": 18224,
+        "sha256": "b2b4b6d2c56ae9a3c0ee920d194e46d561ef572342bf8d5aa69b82ec93df2101"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/1-after.rs",
+        "bytes": 18475,
+        "sha256": "1c3716c8f7675e66335db320b9fc40cabec675bed98a1b9fd6f45947e42a7f16"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/2-before.rs",
+        "bytes": 46785,
+        "sha256": "4e7f943bc2f0dc63eef20f213dd93c5f0bf1769bf36d55908198404a9793359e"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/2-after.rs",
+        "bytes": 46887,
+        "sha256": "ca163c690dd30430179d65d4f818033f4f7bb576066b6dddd1256d7cdc201ad9"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/3-before.rs",
+        "bytes": 153323,
+        "sha256": "682ba981c5431214a950676e307ab516e7bc722cecd3f80b4057e9362fc8e95d"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/3-after.rs",
+        "bytes": 153981,
+        "sha256": "998914269ab204610d7ed8f6361f25bc16596fe5a4ed710c25abc9d58771d6cc"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/4-before.rs",
+        "bytes": 39250,
+        "sha256": "98e3ec0bd153c9c1bb0f244aaad37797aa9b697bffaed1e8a3746298ef29ae8f"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/4-after.rs",
+        "bytes": 39257,
+        "sha256": "0c768d302e2d81a47c7cb56ba422591334f8dd5b57d27df459a83adb691a3dc9"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store/session/migration.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/5-before.rs",
+        "bytes": 21301,
+        "sha256": "8ea16001f4b5c568a2538997638dc88bcbea651592cd8a69fe6561e06d424e98"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/5-after.rs",
+        "bytes": 21308,
+        "sha256": "5673a5e9fae68604a359e6ea240b0c4c539393604cfc2a493c40da0a4b53d177"
+      }
+    },
+    {
+      "path": "crates/behavior-store/tests/shared_records.rs",
+      "mode": 420,
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/6-before.rs",
+        "bytes": 4353,
+        "sha256": "8da11f0652020c3b7fe72691fc4e63c4e61ba252063a839c76e59f7009174d6d"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/shared-record-source065001/6-after.rs",
+        "bytes": 4341,
+        "sha256": "42cb49d22f952a9460b562e3a99c114899621da5b83a1d3ddc05f9f4aeee5c27"
+      }
+    }
+  ],
+  "red_run": "shared-record-work-red001",
+  "failed_compilation": "shared-record-work-green001",
+  "green_run": "shared-record-work-green002",
+  "scope": "Same backend read sites and order via default-compatible record_shared; immutable Arc record storage and bounded pure-hash cache owner retention. Source-associated evidence, not full native P1-P8/Safety proof.",
+  "native_changes_ready_for_full_validation": true,
+  "whole_product_complete": false
+}

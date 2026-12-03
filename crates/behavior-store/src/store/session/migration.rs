@@ -498,7 +498,7 @@ impl<'s, 'p, B: MigrationRecoveryBackend> MigrationSession<'s, 'p, B> {
             .inner
             .store
             .backend()
-            .record(next)
+            .record_shared(next)
             .map_err(super::super::backend_err)?
         {
             let bundle = event.migration.as_ref().ok_or_else(|| {

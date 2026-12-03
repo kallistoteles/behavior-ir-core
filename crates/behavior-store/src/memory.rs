@@ -3,6 +3,7 @@
 //! of the backend contract, not for production or physical crash durability.
 
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use crate::documents::{EntityKey, EntityVersion, Genesis, Head, RefChange, TransitionRecord};
 use crate::{Backend, BackendError, CasOutcome, RefEdge};
@@ -41,7 +42,7 @@ pub struct InMemoryBackend {
     /// Versions per entity, in revision order.
     versions: BTreeMap<EntityKey, Vec<EntityVersion>>,
     /// Records by position (index = position - 1).
-    records: Vec<TransitionRecord>,
+    records: Vec<Arc<TransitionRecord>>,
     /// Removal positions (feature 006).
     removed: BTreeMap<EntityKey, u64>,
     /// Index edge events per target (feature 006).
@@ -178,7 +179,7 @@ impl InMemoryBackend {
             self.removed.entry(k.clone()).or_insert(position);
         }
         self.apply_refs(ref_changes, position);
-        self.records.push(record.clone());
+        self.records.push(Arc::new(record.clone()));
         self.head = Some(new_head.clone());
         Ok(CasOutcome::Applied)
     }
@@ -401,6 +402,11 @@ impl Backend for InMemoryBackend {
     }
 
     fn record(&self, position: u64) -> Result<Option<TransitionRecord>, BackendError> {
+        self.record_shared(position)
+            .map(|record| record.map(|record| record.as_ref().clone()))
+    }
+
+    fn record_shared(&self, position: u64) -> Result<Option<Arc<TransitionRecord>>, BackendError> {
         #[cfg(feature = "validation-work")]
         behavior_core::eval::work::note(|w| w.backend_record_reads += 1);
         let Some(i) = position.checked_sub(1) else {

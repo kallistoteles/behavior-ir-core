@@ -1,0 +1,7 @@
+# Immutable record owner065 evidence
+
+[inputs.tar.xz](inputs.tar.xz) and the complete standard-gzip [manifest](manifest.json.gz) retain source versions, actual red executable, complete candidate endpoint/allocation projects and executables, every original candidate product, complete preserved baseline products, failed attempts, reviews, capacity/restoration evidence and all86 cleanup plans. Published051 baseline source/executable reuse is explicit in the manifest. Reproducible compiled caches and the complete retained private failed first packaging container are not imported as duplicate public payloads; its source/index/diagnosis and all source payloads remain.
+
+Each indexed archive member is complete. For86 explicitly marked gzip-plan entries, reconstruct the original full container using the pinned Python `gzip.compress(payload, compresslevel=1, mtime=0)`, then verify its recorded original size/SHA. Every original container reconstruction is byte-checked before publication. This is a lossless composition of standard tar/xz and gzip, not a truncated ledger. Restore exact files/modes before historical raw-only consumers; each plan contains the full canonical input-tree, ownership and timestamp instructions.
+
+See [checkpoint065](../../checkpoint-065.md). Full production P1–P8/Safety,50/100ms original-eight/lifecycle and independent release remain open. Research publication is recorded separately.

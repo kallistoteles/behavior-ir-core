@@ -85,6 +85,10 @@ First reviewable increment: safe canonical baseline plus honest delivery errors.
 
 ## Execution log — checkpoint001
 
+### Native ownership increment065
+
+The current immutable-record owner passes canonical044 and source-bound quality018:13 stages,1990 Rust pass occurrences,42 Python checks,1631 input files and complete process closure. Fresh old051/candidate065 cohorts each contain128 measured operations after8 warmups at256 objects/history8:198.339/221.456ms versus139.850/152.016ms diagnostic p50/p95. All420 original non-timing files and both actual restart responses match exactly without append. The separate allocation probe retains exact17-file comparisons and records63.47–63.83MB of regular allocation requests versus81.85–82.21MB in064. Canonical042/043 keep their CacheGrowthLimit outcomes. Current source catalogue is refreshed; packaging/publication remains in progress. T013–T016/T030–T034 remain open: the complete generic correspondence,50/100ms product/lifecycle and release requirements are not closed by this increment. Task count remains15/37.
+
 T001–T004 complete. T005: actual canonical attempt stopped on WallLimit after921 passes; unchanged full gate still required. T006: source inventory draft retained, incomplete diagnostics/field/test/proof links remain. T017/T018: CLI delivery/diagnostic portion passed four process controls; committed session delivery/retry controls remain. All other requirements retain their open state. See checkpoint-001.md and retained per-run receipts.
 
 T005 follow-up: canonical002 retained at WallLimit after922 passes; QA003 proceeds warm under the unchanged opt1 profile and limits. No checkbox is promoted by these partial runs.

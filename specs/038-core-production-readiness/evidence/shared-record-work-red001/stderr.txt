@@ -1,0 +1,11 @@
+   Compiling behavior-verify v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-verify)
+   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
+    Finished `test` profile [optimized] target(s) in 1m 18s
+     Running tests/shared_records.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/shared_records-c52a5c7ef9c18f72)
+
+thread 'repeated_immutable_record_reads_do_not_allocate_nested_copies' (784044) panicked at crates/behavior-store/tests/shared_records.rs:90:9:
+assertion `left == right` failed: immutable record read copied owned data
+  left: 409
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p behavior-store --test shared_records`

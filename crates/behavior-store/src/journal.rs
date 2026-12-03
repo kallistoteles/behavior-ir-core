@@ -400,6 +400,7 @@ impl Backend for JournalBackend {
         fn version_at(&self,k:&EntityKey,p:u64)->Result<Option<EntityVersion>,BackendError>;
         fn version(&self,k:&EntityKey,r:u64)->Result<Option<EntityVersion>,BackendError>;
         fn record(&self,p:u64)->Result<Option<TransitionRecord>,BackendError>;
+        fn record_shared(&self,p:u64)->Result<Option<std::sync::Arc<TransitionRecord>>,BackendError>;
         fn removed_at(&self,k:&EntityKey)->Result<Option<u64>,BackendError>;
         fn incoming_at(&self,k:&EntityKey,p:u64)->Result<Vec<RefEdge>,BackendError>;
         fn keys_at(&self,t:&str,p:u64)->Result<Vec<EntityKey>,BackendError>;

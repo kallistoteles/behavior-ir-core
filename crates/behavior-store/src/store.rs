@@ -204,23 +204,33 @@ impl<B: Backend> Store<B> {
     // These are pure results over complete freshly acquired records. Required
     // backend reads and their error order remain in history_with_head. A hit
     // compares every record field, including complete nested bundle JSON.
-    fn retained_record_kind(&self, record: &TransitionRecord) -> R<()> {
+    fn retained_record_kind(&self, record: &Arc<TransitionRecord>) -> R<()> {
         if let Ok(cached) = self.history_hashes.lock()
-            && cached.iter().any(|(value, _)| value == record)
+            && cached
+                .iter()
+                .any(|(value, _)| Arc::ptr_eq(value, record) || value.as_ref() == record.as_ref())
         {
             return Ok(());
         }
         record.check_kind()
     }
-    fn retained_record_hash(&self, record: TransitionRecord) -> R<String> {
-        if let Ok(cached) = self.history_hashes.lock()
-            && let Some((_, digest)) = cached.iter().find(|(value, _)| value == &record)
+    fn retained_record_hash(&self, record: Arc<TransitionRecord>) -> R<String> {
+        if let Ok(mut cached) = self.history_hashes.lock()
+            && let Some((value, digest)) = cached
+                .iter_mut()
+                .find(|(value, _)| Arc::ptr_eq(value, &record) || value.as_ref() == record.as_ref())
         {
+            // Equal complete content permits retaining this actual read's
+            // immutable owner. Later reads still execute; owner identity can
+            // then establish equality without traversing the same object.
+            *value = Arc::clone(&record);
             return Ok(digest.clone());
         }
         let digest = record.hash()?;
         if let Ok(mut cached) = self.history_hashes.lock()
-            && !cached.iter().any(|(value, _)| value == &record)
+            && !cached
+                .iter()
+                .any(|(value, _)| Arc::ptr_eq(value, &record) || value.as_ref() == record.as_ref())
         {
             if cached.len() == 2 {
                 cached.remove(0);
@@ -270,7 +280,7 @@ impl<B: Backend> Store<B> {
         } else {
             let event = self
                 .backend
-                .record(position)
+                .record_shared(position)
                 .map_err(backend_err)?
                 .ok_or_else(|| invalid("committed history event missing"))?;
             self.retained_record_kind(&event)?;
@@ -285,7 +295,7 @@ impl<B: Backend> Store<B> {
             } else {
                 self.retained_record_hash(
                     self.backend
-                        .record(position - 1)
+                        .record_shared(position - 1)
                         .map_err(backend_err)?
                         .ok_or_else(|| invalid("history parent missing"))?,
                 )?
@@ -472,7 +482,7 @@ impl<B: Backend> Store<B> {
                     code: "HISTORY_POSITION_EXHAUSTED",
                     message: "history position cannot advance".into(),
                 })?;
-        let existing = self.backend.record(next).map_err(backend_err)?;
+        let existing = self.backend.record_shared(next).map_err(backend_err)?;
         let historical = existing.as_ref().is_some_and(|event| {
             event.migration.as_ref().is_some_and(|bundle| {
                 if v2 {
@@ -548,7 +558,7 @@ impl<B: Backend> Store<B> {
                     auth.clone(),
                 )),
             )?;
-            if expected != *event {
+            if expected != **event {
                 return Err(invalid("migration recovery complete publication differs"));
             }
             if auth != event.authorization || self.history_at(next)?.record != event.hash()? {
@@ -585,7 +595,7 @@ impl<B: Backend> Store<B> {
                     None,
                     None,
                 )?;
-                if expected != *event || self.history_at(next)?.record != event.hash()? {
+                if expected != **event || self.history_at(next)?.record != event.hash()? {
                     return Err(invalid("migration recovery complete publication differs"));
                 }
                 return Ok(Committed {
@@ -743,7 +753,7 @@ pub struct Store<B: Backend> {
     validated: Mutex<Option<ValidatedSnapshot>>,
     /// At most two complete records and their successfully computed pure hashes.
     /// Required reads still execute; no persisted or semantic validity authority.
-    history_hashes: Mutex<Vec<(TransitionRecord, String)>>,
+    history_hashes: Mutex<Vec<(Arc<TransitionRecord>, String)>>,
     /// Successful pure document normalization only; independent of validity and backend state.
     candidate_memo: crate::documents::candidate_memo::Shared,
 }
@@ -1288,7 +1298,7 @@ impl<B: Backend> Store<B> {
     fn previous_schema(&self, s: &SchemaRef) -> R<SchemaRef> {
         let rec = self
             .backend
-            .record(s.since)
+            .record_shared(s.since)
             .map_err(backend_err)?
             .ok_or_else(|| StoreError::Backend(format!("record {} missing", s.since)))?;
         match &rec.migration {
@@ -1349,7 +1359,7 @@ impl<B: Backend> Store<B> {
         } else {
             let record = self
                 .backend
-                .record(at.position)
+                .record_shared(at.position)
                 .map_err(backend_err)?
                 .ok_or_else(|| invalid("snapshot history record missing"))?;
             if record.position != at.position || record.result_state != *at {
@@ -1557,10 +1567,10 @@ impl<B: Backend> Store<B> {
         }
         let rec = self
             .backend
-            .record(position + 1)
+            .record_shared(position + 1)
             .map_err(backend_err)?
             .ok_or_else(|| StoreError::Backend(format!("record {} missing", position + 1)))?;
-        Ok(rec.committed_on)
+        Ok(rec.committed_on.clone())
     }
 
     /// The version of `key` valid at state `at` of this store.
@@ -2450,7 +2460,10 @@ impl<B: Backend> Store<B> {
                 message: "history position cannot advance".into(),
             })?;
         // 1. Idempotency: a transition evaluated at p can only have become record p + 1.
-        if let Some(r) = self.backend.record(next_position).map_err(backend_err)?
+        if let Some(r) = self
+            .backend
+            .record_shared(next_position)
+            .map_err(backend_err)?
             && r.committed_on == *parent
             && r.bundle
                 .as_ref()
@@ -2842,7 +2855,7 @@ impl<B: Backend> Store<B> {
         };
         // Retain only the pure digest of this complete immutable event. Later
         // history queries still acquire and compare actual backend records.
-        let record_id = self.retained_record_hash(record.clone())?;
+        let record_id = self.retained_record_hash(Arc::new(record.clone()))?;
         let (n, d) = acc.normalize()?.to_hex();
         let new_head = Head {
             state_ref: result_state.clone(),
@@ -3321,7 +3334,7 @@ impl<B: Backend> Store<B> {
     fn conflict(&self, head: &Head, parent: &StateRef) -> StoreError {
         let mut changed = BTreeSet::new();
         for pos in (parent.position + 1)..=head.state_ref.position {
-            if let Ok(Some(r)) = self.backend.record(pos) {
+            if let Ok(Some(r)) = self.backend.record_shared(pos) {
                 if let Some(b) = &r.bundle {
                     for w in &b.write_set {
                         changed.insert(key(&w.entity, &w.id));

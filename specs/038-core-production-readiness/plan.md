@@ -182,3 +182,13 @@ Checkpoint063 connects independently specified query decisions/member traces and
 ## Prospective phase38 — acceptance-product diagnosis
 
 Retain published063 and continue the complete production contract. Fresh unchanged051 endpoint repetitions miss100ms; diagnose original-response reconstruction, immutable document allocation/serialization and physical publication independently before choosing a runtime change. The allocation probe is caller-only diagnostic instrumentation with full original-product comparison, not a latency improvement or native mathematical theorem. Phase38 extends cumulative eligibility288000→295200seconds with exact phase37 predecessor, preserved original goal/clocks/boot/repair and all other limits. Require real selector red and six green controls before new heavy work.
+
+
+## Candidate065 test-only unsafe allocation observer
+
+Constitution Technology Constraints permits unsafe only with plan justification and review. The new shared_records integration test must observe actual allocations at the Backend record-read seam; Rust GlobalAlloc requires unsafe forwarding. Production behavior-store still forbids unsafe code. Every pointer/layout/size is forwarded unchanged to System; const thread-local Cells allocate nothing, the counter is initialized before observation, and a synchronous nonnested scope/unwind guard disables measurement. Current fixed ledger/canary closures have bounded hundreds of allocations, exclude counter overflow and retain accessible destructor-free TLS while active. This justification does not cover arbitrary/nested closures or a reusable allocator utility. Independent read-only Standards safety review found no concrete defect under those limits; its original missing-plan finding is resolved by this recorded exception, without changing tested Native bytes. See evidence/shared-record-review065001.md. Full canonical/performance/source correspondence acceptance remains required.
+
+
+## Prospective phase39 — complete native ownership validation
+
+Full Native canonical042/043 stop at CacheGrowthLimit during compilation, with unchanged sources and empty trees/groups. Keep failures. Qualified complete checker sharing and closed import-alias restoration address cache bytes/file-count overhead before retrying the unchanged full suite and measuring complete endpoints. Observer CPU is a diagnosed measurement concern, not proof of intrinsic Core latency or a changed performance budget. Phase39 adds only7200seconds of cumulative eligibility to302400 with original clocks/identity and all other limits preserved. Require actual selector red and six green controls before new heavy jobs.

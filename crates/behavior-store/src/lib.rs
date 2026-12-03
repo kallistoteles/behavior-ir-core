@@ -82,6 +82,17 @@ pub trait Backend {
         revision: u64,
     ) -> Result<Option<EntityVersion>, BackendError>;
     fn record(&self, position: u64) -> Result<Option<TransitionRecord>, BackendError>;
+    /// Reads the same complete immutable record with shared ownership. Each
+    /// invocation is still a backend read and grants no validity or acceptance
+    /// authority. The default preserves existing hosts' record/error behavior.
+    /// Consumers needing mutation must create an independent value.
+    fn record_shared(
+        &self,
+        position: u64,
+    ) -> Result<Option<std::sync::Arc<TransitionRecord>>, BackendError> {
+        self.record(position)
+            .map(|record| record.map(std::sync::Arc::new))
+    }
     /// The position at which `key` was removed, if it was (feature 006). Set once, inside the
     /// commit that removes it, and never changed; versions of a removed entity are kept.
     fn removed_at(&self, key: &EntityKey) -> Result<Option<u64>, BackendError>;

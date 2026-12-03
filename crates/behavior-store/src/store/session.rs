@@ -792,7 +792,7 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
         if let Some(event) = session
             .store
             .backend()
-            .record(next)
+            .record_shared(next)
             .map_err(super::backend_err)?
         {
             let mut archived = bundle.clone();
