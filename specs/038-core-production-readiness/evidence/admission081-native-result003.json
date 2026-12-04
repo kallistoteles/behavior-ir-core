@@ -1,0 +1,349 @@
+{
+  "format": "core038.native-admission081-result.v1",
+  "corpus_cases": 202,
+  "complete_stdout_equal": true,
+  "text_and_wire_apis": true,
+  "admitted": 97,
+  "rejected": 105,
+  "actual_source_mutant_rejected": true,
+  "mutant_changed_cases": [
+    "tests/fixtures/wire/invalid/unknown_param.json"
+  ],
+  "protected_libraries_unchanged": true,
+  "candidate_unchanged": true,
+  "native_source_unchanged": true,
+  "native_compiler": {
+    "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+    "sha256": "0beece94b8c81cc784a21a1d556c5915275072e767d34d0d32276af329e97250",
+    "version_prefix": "rustc 1.98.1"
+  },
+  "flags": [
+    "--edition=2024",
+    "-Copt-level=1",
+    "-Cdebuginfo=0",
+    "-Cdebug-assertions=true",
+    "-Coverflow-checks=true",
+    "-Ccodegen-units=17",
+    "-Ctarget-cpu=x86-64",
+    "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+    "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps",
+    "--check-cfg=cfg(core038_analysis)"
+  ],
+  "commands": [
+    {
+      "label": "cargo-artifacts",
+      "argv": [
+        "cargo",
+        "build",
+        "--package",
+        "behavior-core",
+        "--lib",
+        "--locked",
+        "--offline",
+        "--message-format=json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/cargo-artifacts.stdout.txt",
+        "bytes": 37023,
+        "sha256": "9d5fd83af275ea3e11787923f210880634683a28c23925c00a605506f8da7d84"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/cargo-artifacts.stderr.txt",
+        "bytes": 58,
+        "sha256": "56420df240586ea42e682b429ed63dbeea18daa89a059cf24ce341ba47ecd87c"
+      }
+    },
+    {
+      "label": "baseline-probe-build",
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name=admission_native081_baseline",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/admission_native_probe081.rs",
+        "--edition=2024",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-Cdebug-assertions=true",
+        "-Coverflow-checks=true",
+        "-Ccodegen-units=17",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps",
+        "--check-cfg=cfg(core038_analysis)",
+        "--extern",
+        "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/target/debug/libbehavior_core.rlib",
+        "--extern",
+        "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde_json-d010b56e6ef6c0a0.rlib",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline.exe"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline-probe-build.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline-probe-build.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "baseline-probe",
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline.exe",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/corpus.json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline-probe.stdout.txt",
+        "bytes": 15829188,
+        "sha256": "04be1d35fc64564026c3f7d74adc0b0bec5c36f8ac31873bd73ed2353a8f8dae"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline-probe.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "candidate-library",
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name=behavior_core",
+        "--crate-type=rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/source-candidates/admission080combined001/crates/behavior-core/src/lib.rs",
+        "--edition=2024",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-Cdebug-assertions=true",
+        "-Coverflow-checks=true",
+        "-Ccodegen-units=17",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps",
+        "--check-cfg=cfg(core038_analysis)",
+        "-Cmetadata=admission_native081_candidate",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/libbehavior_core_candidate081.rlib",
+        "--extern",
+        "num_bigint=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_bigint-910298f6d3747153.rlib",
+        "--extern",
+        "num_integer=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_integer-2c7a5a148ecb52de.rlib",
+        "--extern",
+        "num_rational=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_rational-ef3c2c1a9c73217e.rlib",
+        "--extern",
+        "num_traits=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_traits-f1f251e0b77932c1.rlib",
+        "--extern",
+        "rust_decimal=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/librust_decimal-b9f4b91c771f887d.rlib",
+        "--extern",
+        "serde=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde-d2676e57e78ce51d.rlib",
+        "--extern",
+        "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde_json-d010b56e6ef6c0a0.rlib",
+        "--extern",
+        "sha2=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libsha2-90c9c86bfa7a1c83.rlib",
+        "--extern",
+        "thiserror=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libthiserror-dcda31f03dce877a.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate-library.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate-library.stderr.txt",
+        "bytes": 13154,
+        "sha256": "3eb5e3b53257e114c5690bff794cad909fce944ce3268e9f02622083267e193c"
+      }
+    },
+    {
+      "label": "candidate-probe-build",
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name=admission_native081_candidate",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/admission_native_probe081.rs",
+        "--edition=2024",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-Cdebug-assertions=true",
+        "-Coverflow-checks=true",
+        "-Ccodegen-units=17",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps",
+        "--check-cfg=cfg(core038_analysis)",
+        "--extern",
+        "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/libbehavior_core_candidate081.rlib",
+        "--extern",
+        "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde_json-d010b56e6ef6c0a0.rlib",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate.exe"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate-probe-build.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate-probe-build.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "candidate-probe",
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate.exe",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/corpus.json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate-probe.stdout.txt",
+        "bytes": 15829188,
+        "sha256": "04be1d35fc64564026c3f7d74adc0b0bec5c36f8ac31873bd73ed2353a8f8dae"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate-probe.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "mutant-library",
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name=behavior_core",
+        "--crate-type=rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant/crates/behavior-core/src/lib.rs",
+        "--edition=2024",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-Cdebug-assertions=true",
+        "-Coverflow-checks=true",
+        "-Ccodegen-units=17",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps",
+        "--check-cfg=cfg(core038_analysis)",
+        "-Cmetadata=admission_native081_mutant",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/libbehavior_core_mutant081.rlib",
+        "--extern",
+        "num_bigint=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_bigint-910298f6d3747153.rlib",
+        "--extern",
+        "num_integer=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_integer-2c7a5a148ecb52de.rlib",
+        "--extern",
+        "num_rational=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_rational-ef3c2c1a9c73217e.rlib",
+        "--extern",
+        "num_traits=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libnum_traits-f1f251e0b77932c1.rlib",
+        "--extern",
+        "rust_decimal=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/librust_decimal-b9f4b91c771f887d.rlib",
+        "--extern",
+        "serde=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde-d2676e57e78ce51d.rlib",
+        "--extern",
+        "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde_json-d010b56e6ef6c0a0.rlib",
+        "--extern",
+        "sha2=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libsha2-90c9c86bfa7a1c83.rlib",
+        "--extern",
+        "thiserror=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libthiserror-dcda31f03dce877a.rlib"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant-library.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant-library.stderr.txt",
+        "bytes": 12830,
+        "sha256": "eda613d2b5225f77198e0703b73dc8a2f41832a81a0c0afa6a1a2dedd54b40eb"
+      }
+    },
+    {
+      "label": "mutant-probe-build",
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name=admission_native081_mutant",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/admission_native_probe081.rs",
+        "--edition=2024",
+        "-Copt-level=1",
+        "-Cdebuginfo=0",
+        "-Cdebug-assertions=true",
+        "-Coverflow-checks=true",
+        "-Ccodegen-units=17",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps",
+        "--check-cfg=cfg(core038_analysis)",
+        "--extern",
+        "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/libbehavior_core_mutant081.rlib",
+        "--extern",
+        "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libserde_json-d010b56e6ef6c0a0.rlib",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant.exe"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant-probe-build.stdout.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant-probe-build.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "mutant-probe",
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant.exe",
+        "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/corpus.json"
+      ],
+      "exit_code": 0,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant-probe.stdout.txt",
+        "bytes": 15829202,
+        "sha256": "0932ca12b958227f23a4ee6efe83841be347d063424087c7dd8359fa8a6451b7"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant-probe.stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "binaries": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/baseline.exe",
+      "bytes": 7299344,
+      "sha256": "b7544b09a90915174d75f7a5958c221250b91d4154323be59cd7cf065500b112"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/libbehavior_core_candidate081.rlib",
+      "bytes": 42404886,
+      "sha256": "30a292cd8d47dbdf00ae2e23e1d8c0c8863d61194d4aabe8a16ee2ba744267e8"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/candidate.exe",
+      "bytes": 7303632,
+      "sha256": "d32d011ae16e570062105910607ee7026eba68bdfe06c59e6cf91371a6634868"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/libbehavior_core_mutant081.rlib",
+      "bytes": 42404390,
+      "sha256": "566d532977ce25458627a5c3fd1d820abb347e29e6d95ecc0b02b07b4fb7cf8c"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/admission-native081003/mutant.exe",
+      "bytes": 7302616,
+      "sha256": "3f04721fb143481d752b3d5e99e86ac5d6dd1c4b0d7dd8099058a06dfc43a629"
+    }
+  ],
+  "plan_sha256": "7df8e4fdc9e8b141bdb217413ed8658ba8d77781cae165028d4a2732fd1bc56b",
+  "native_source_correspondence": "unestablished",
+  "whole_product_complete": false
+}

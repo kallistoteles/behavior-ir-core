@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_stack080.py", line 154, in <module>
+    main()
+    ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_stack080.py", line 147, in main
+    extract()
+    ~~~~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_extract080.py", line 61, in main
+    assert hashlib.sha256(helper_source).hexdigest()==config["artifact_guard_sha256"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

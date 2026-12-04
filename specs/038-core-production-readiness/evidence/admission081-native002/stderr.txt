@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_native081.py", line 286, in <module>
+    main()
+    ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_native081.py", line 206, in main
+    guarded(Path(path)).relative_to(P / 'target/debug/deps')
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/lib/python3.13/pathlib/_local.py", line 385, in relative_to
+    raise ValueError(f"{str(self)!r} is not in the subpath of {str(other)!r}")
+ValueError: '/var/tmp/behavior-ir-core036-v2/w039/target/debug/libbehavior_core.rlib' is not in the subpath of '/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps'
