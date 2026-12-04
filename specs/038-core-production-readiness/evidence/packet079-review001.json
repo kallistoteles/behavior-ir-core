@@ -1,0 +1,39 @@
+{
+  "format": "core038.packet079-scoped-review.v1",
+  "fixed_parent": "5cb79c3e04bd81b1d63f3d1eb583ba44ae764495",
+  "sources": [
+    {
+      "path": "inputs/candidate_retain079.py",
+      "sha256": "7bb4fd0e92f813a5f68722f68020d00f37adb7658860857583c39bbf2cc3a4e9"
+    },
+    {
+      "path": "inputs/candidate_public_check079.py",
+      "sha256": "c7f752fd835167ad746c1870386feb3f9f053e39f32b90831e432c5bfac396cd"
+    },
+    {
+      "path": "inputs/retention_admit079.py",
+      "sha256": "98b8037cda71f7d2552ce13f92257b7043fd86fdec2d46912da565427a84340b"
+    }
+  ],
+  "spec": {
+    "agent": "/root/packet079_spec_final",
+    "actionable_findings": 0,
+    "performed": "Read-only decode/validate using the retained checker:3676 names/2495 payloads/546 pairs/512 measured/32 warmups/5 restarts/17 closed runs/120 model files; quantiles matched.",
+    "limitations": "Reused the retained checker; no Core/build/release/control writers/current Native recheck or independent cross076 rerun."
+  },
+  "standards": {
+    "agent": "/root/packet079_standards_final",
+    "hard_violations": 0,
+    "heuristics": [
+      {
+        "severity": "low",
+        "name": "possible Middle Man",
+        "location": "inputs/candidate_retain079.py:117",
+        "finding": "walk forwards to walk_regular_files without adding policy.",
+        "disposition": "Performed retention controller is immutable evidence; no runtime effect. Preserve its exact bytes and avoid this redundant wrapper in future controllers."
+      }
+    ],
+    "limitations": "Read-only static review; no independent test-first chronology or release reproduction."
+  },
+  "whole_product_complete": false
+}

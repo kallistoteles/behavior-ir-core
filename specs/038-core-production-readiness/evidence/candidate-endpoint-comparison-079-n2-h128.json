@@ -1,0 +1,110 @@
+{
+  "format": "core038.complete-candidate-endpoint-comparison079.v1",
+  "case": "n2-h128",
+  "native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "baseline_native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe.json",
+    "root_id": "work",
+    "sha256": "a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe"
+  },
+  "binary_sha256": "a465f96f42018ec66a11dadb4cb159aa5126546eae99127394304b7aae5aa99d",
+  "baseline_binary_sha256": "2915663466045c4a2668d801a553c466978624e8481c188f322523ed3042c667",
+  "workload_sha256": "bd8d851cdb503bdcf177c05c0c0ae4090a3435495e99378018a6628333e323be",
+  "model_source_commit": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+  "model_source_files": 120,
+  "closures": [
+    {
+      "run": "candidate079-cell-n2-h128",
+      "receipt_sha256": "2eda240612302bd30d7092ba6a308d0d75bafbd01599608388d5f72ffa4357a9",
+      "source_after_sha256": "fd3749b501583561f08c536a0a491c171cf69d2d0d98182b83b1964d17aa87ea",
+      "subject_sha256": "57f7c9b5f008048725e0dcbd375235738909dad0000c6dc052f9d40ab72c91cd",
+      "wall_ns": 95745703825
+    },
+    {
+      "run": "candidate079-restart-n2-h128",
+      "receipt_sha256": "85a196a249f2b61ef107980eca87fddf92cf905990d992918f50639026eef972",
+      "source_after_sha256": "a812aecc22a4d3fd61804ea4a05913c5adc599d20eeda9af95590c91d71d796d",
+      "subject_sha256": "06789a6939fc471c2757a7347c14fc1ad217799c7bd7f7c0b10e77678437ca90",
+      "wall_ns": 51896358054
+    }
+  ],
+  "full_original_pairs": 136,
+  "measured_operations": 128,
+  "warmups": 8,
+  "baseline_archive_path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-retention076001/inputs.tar.xz",
+  "baseline_archive_sha256": "bf25fa73fe31f1d070524eae040ffc5ac3e389ca907be424f948f5a214601521",
+  "baseline_archive_members_rechecked": 2421,
+  "full_original_files_byte_compared": 812,
+  "full_original_bytes_byte_compared": 4757577,
+  "source_only_workload_rebinding_verified": true,
+  "full_original_file_set_equal": true,
+  "all_eight_exact": true,
+  "original_safety_outcomes_equal": true,
+  "exact_restart_without_append": true,
+  "raw_result_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/candidate079-n2-h128/result.json",
+  "raw_result_sha256": "78c386c70c7e7ffa2f0555ed061b6672176032e9be1bbb3ce588bd6dc2386421",
+  "restart": {
+    "exact_original_response": true,
+    "format": "core038.native-endpoint-restart.v1",
+    "history": {
+      "format": "behavior.history_ref.v1",
+      "position": 264,
+      "record": "sha256:b8c5357c0e930dd4150fbf626d90bd8066ec932c25e88e5c60e1b843e4a389c3",
+      "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+      "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+    },
+    "native_ns": 2238867925,
+    "no_append": true,
+    "response_sha256": "11f450daa36dfcf94b44dab1f8c955bc3d1e39a01b80c7d4d69fe58d809a7f10",
+    "whole_product_complete": false
+  },
+  "product_p50_ns": 43489491,
+  "product_p95_ns": 65709252,
+  "baseline_product_p50_ns": 30182645,
+  "baseline_product_p95_ns": 48513694,
+  "product_plus_timed_audit_p50_ns": 121908623,
+  "product_plus_timed_audit_p95_ns": 199644243,
+  "phase_p50_ns": {
+    "decode_ns": 44945,
+    "prepare_ns": 3127451,
+    "commit_with_recovery_ns": 34722118,
+    "delivery_ns": 3709002,
+    "audit_ns": 75152640,
+    "reference_ns": 79144796
+  },
+  "p50_target_met": true,
+  "p95_target_met": true,
+  "establishment_ns": 1020352717,
+  "history_acquisition_ns": 3331237298,
+  "amortization": [
+    {
+      "establishment_plus_native_operations_ns": 1060850665,
+      "including_audits_ns": 1135065602,
+      "operations": 1
+    },
+    {
+      "establishment_plus_native_operations_ns": 1396910391,
+      "including_audits_ns": 2000338597,
+      "operations": 8
+    },
+    {
+      "establishment_plus_native_operations_ns": 2474282526,
+      "including_audits_ns": 4870313774,
+      "operations": 32
+    },
+    {
+      "establishment_plus_native_operations_ns": 6538854106,
+      "including_audits_ns": 18339425823,
+      "operations": 128
+    }
+  ],
+  "derivation_controller_sha256": "69c3facb1f47f4e3fecaf99db14c3cbca2dc416108c313f57dceba165be26e52",
+  "scope": "The retired076 checkout is read from its exact retained private transport and verified against the unchanged public index/manifest. Complete file-set and original-byte comparison against076, including both independent eight-product observations and real process restart. Only result.json and restart-result.json timing reports are excluded from cross-binary byte comparison. All declared samples retained without replacement. Separately timed runs are diagnostic observations, not a causal or population latency claim. Product plus timed audit excludes loop preamble/ledger/final retention; whole child wall is retained in closures. Full language/source proofs, other-operation/fault/invalidation lifecycle and independent release remain open.",
+  "whole_product_complete": false
+}

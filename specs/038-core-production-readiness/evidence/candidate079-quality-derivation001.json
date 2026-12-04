@@ -1,0 +1,66 @@
+{
+  "format": "core038.candidate-quality-derivation079.v1",
+  "quality": {
+    "path": "current-native-quality-022.json",
+    "bytes": 6548,
+    "sha256": "e2313dddc090a2c8596482219bf6e3d5908fef09644c295ea370b1646829eb19"
+  },
+  "canonical_run": "canonical-060",
+  "canonical_gate_passed": true,
+  "completed_gate_count": 13,
+  "rust_pass_occurrences": 2000,
+  "python_checks": 42,
+  "native_input_files": 1631,
+  "private_complete_sources_and_streams": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/controller.py",
+      "bytes": 11606,
+      "sha256": "a82af364f047bb556c3674becb0dc0a5efbfa0ba0ac3598ac09de59f1fb817f3"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/source-before.json",
+      "bytes": 443,
+      "sha256": "57225aa662e48b58271b925dca0ac7426e295106bb70591369b8c7e5c4639929"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/red.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/red.stderr.txt",
+      "bytes": 1010,
+      "sha256": "7de76248f713493c1e1b6ba7a16a08b04a4582f66cbb836d56ba509b3e55feae"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/red.json",
+      "bytes": 459,
+      "sha256": "eb60a3bae02cad4ac2ebe02a0db176d4cce75a776cbeb052450468cef0ef7aa3"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/controller-green.py",
+      "bytes": 11695,
+      "sha256": "3062c3b80585b8ca2fc9e0562d8ae24d5b9662b214aea7b7d4431e20525eff62"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/green.stdout.txt",
+      "bytes": 207,
+      "sha256": "7eda14b9e3127387b9ec4374d0a34e59e09b47fcdc2c3e892999751c278b65ba"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/green.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-quality079001/green.json",
+      "bytes": 344,
+      "sha256": "8fba42da84049fafc3b1c3989173881eda34bfb4942b26ddde4c2e5a894ee1d1"
+    }
+  ],
+  "initial_manual_derivation": "Failed before report output: pinned rustfmt symlink rejected by the existing unlinked-parent guard. Full original controller was captured before execution; tool transcript retains the initial error.",
+  "recorded_repeat": "Actual repeat preserves complete stdout/stderr and the same guard refusal; it is not promoted to success.",
+  "correction": "Use the existing name-first lexical guard then resolve and guard the pinned tool, hash that resolved file and execute it. No Native change or guard relaxation.",
+  "green": "Actual corrected derivation exits0 and independently reconstructs the complete source transformation, final canonical results and source/QA/hook bindings.",
+  "whole_product_complete": false
+}

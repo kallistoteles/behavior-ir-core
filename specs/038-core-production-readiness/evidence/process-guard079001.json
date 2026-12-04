@@ -1,0 +1,12 @@
+{
+  "format": "core038.process-guard079.v1",
+  "tests": 3,
+  "legacy_virtual_red": true,
+  "legacy_exit_code": 1,
+  "new_green_exit_code": 0,
+  "real_protected_process_access": false,
+  "source_frame": "Exact original _proc_rows body renamed, plus one pre-access reserved-PID condition; all other observed fields and exceptions unchanged.",
+  "historical_limitation": "The historical sampler lacked this exclusion. This does not assert whether that PID was present during earlier runs or retrospectively attest historical filtering. No real reserved-process file is opened by these tests.",
+  "private_full_sources_and_streams": "/var/tmp/behavior-ir-core036-v2/w039/process-guard079001",
+  "whole_product_complete": false
+}

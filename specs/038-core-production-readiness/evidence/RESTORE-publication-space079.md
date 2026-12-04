@@ -1,0 +1,3 @@
+# Closed079 publication duplicates
+
+Full raw originals and mode/uid/gid/timestamps are indexed in publication-space079-plan.json.gz. Every selected file has a verified complete existing private copy and unchanged immutable Git 5cb79c3e04bd81b1d63f3d1eb583ba44ae764495 at public_git_path. After retirement, restore full copy or Git bytes, check complete size/SHA, then restore metadata before historical raw-only consumers. Old run failures remain failures. No protected files, current Native manifests, current079 packet or current build output is selected. This relocates Data bytes to already preserved copies, not a global storage saving. A separate public result records actual completed retirements; preparation alone is not removal.

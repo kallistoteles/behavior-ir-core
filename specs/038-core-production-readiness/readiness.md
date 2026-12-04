@@ -1,4 +1,6 @@
-Current assessment: [checkpoint078](checkpoint-078.md) and [full requirement matrix078](current-readiness-078.md). **Not production ready;15 completed/37 open.** Native quality021 remains current.
+Current assessment: [full requirement matrix079](current-readiness-079.md) and [checkpoint079](checkpoint-079.md). [Quality022](evidence/current-native-quality-022.json) completes all13 final-source canonical gates,2,000 Rust pass occurrences and42 Python checks. The complete resident079 packet preserves546 original observation pairs,3,030 cross-binary original files and five exact restarts; public reconstruction and seven rejection controls pass. Both256-object cells still miss50/100ms (164.937/197.334ms and157.935/185.229ms diagnostic p50/p95). The constructor memory fix demonstrates no useful total latency improvement. **Not production ready;15 completed/37 open.** Full language, actual-source P1–P8, lifecycle and independent release acceptance remain required.
+
+Last published assessment: [checkpoint078](checkpoint-078.md) and [full requirement matrix078](current-readiness-078.md). Quality021 is the historical Native baseline; quality022 binds the two changed079 Native files and all1,631 Native inputs. Earlier current-state notes below describe their historical checkpoints.
 
 Current checkpoint: [077 — current commit/delivery diagnosis](checkpoint-077.md). Current full requirement matrix: [assessment 077](current-readiness-077.md). Production Rust and quality021 are unchanged; full production readiness remains open.
 

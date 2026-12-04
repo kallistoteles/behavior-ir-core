@@ -1,0 +1,159 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-060",
+  "source_git_parent": "5cb79c3e04bd81b1d63f3d1eb583ba44ae764495",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "7cf8e30f0403588ea949685189d077a52a86df03393831822b1b8e0ac07154f0",
+  "subject_sha256": "c1e487ffb4b7d76c6ddaca7d1acec1c1bdd714cecb60be2f2f0556a10874193d",
+  "source_after_sha256": "0c83a84410180f2347177386ae6e177a727bcda4dba101bbf963f4a52d24fff3",
+  "files_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "native_input_files_rechecked": 1631,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 2000,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 259,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 22.822
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 10.423
+    }
+  ],
+  "public_surface_items": 150,
+  "wall_ns": 2303963344381,
+  "profile_sha256": "b08b8f3b30101b96f54194bf1f02eab3b139cb068416b62990d987da9c8a012f",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11173448,
+      "sha256": "961a8b9241dd3a68a1b83195ef290693c1864a75f2cf697e9db74c742a7fc13d"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10966864,
+      "sha256": "2a873cd43e52578a4e2b8d97c39e7dd7535c22fc98fdf9a166c71830f1274bef"
+    }
+  ],
+  "qa_configuration": {
+    "documentation": "https://doc.rust-lang.org/cargo/reference/profiles.html#overrides",
+    "files": [
+      {
+        "bytes": 111,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075.toml",
+        "sha256": "1cfd39e28f89f5c78414529350456babf3b9a3f305e114bd7f8d9cc70b5454a8"
+      },
+      {
+        "bytes": 215,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075-bin/cargo",
+        "sha256": "1089a367ef72b88872486fd67409952d61ea10dee32384b711a8b0b056167635"
+      }
+    ],
+    "format": "core038.canonical-qa-configuration075.v1",
+    "only_change": "behavior-core dev/test package codegen-units=17 to preserve historical3c library; opt1/debug0/assertions-on/overflow-on, exact canonical commands and all physical/per-run limits unchanged"
+  },
+  "protected_library_after": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libbehavior_core-3c84244afc5e1a4f.rlib",
+      "bytes": 20849212,
+      "sha256": "a7f8baf8ac27ee658ae946ec1f4eb1da171bde96e0bc51bb6b2ee0f073582730"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libbehavior_core-3c84244afc5e1a4f.rmeta",
+      "bytes": 3392105,
+      "sha256": "36c996c718eece16f1d56da22434ca50872b024c4a97c7843b1acf23732b6e16"
+    }
+  ],
+  "previous_native_quality": "evidence/current-native-quality-021.json",
+  "native_input_changes_since_previous": [
+    "crates/behavior-verify/src/governance/trusted.rs",
+    "crates/behavior-verify/tests/value_normalization.rs"
+  ],
+  "native_inputs_added_since_previous": [],
+  "exact_source_rows": [
+    {
+      "path": "crates/behavior-verify/src/governance/trusted.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-source079001/0-before.rs",
+        "bytes": 95600,
+        "sha256": "b9a692a64096717c08368677e410606a446adf4e1b1a0d1b24f3606692b976b1"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-source079001/0-final.rs",
+        "bytes": 96362,
+        "sha256": "ac5e35dc08b50758dd055023a9c735744b977d450664ef9fef85e49284bfddec"
+      }
+    },
+    {
+      "path": "crates/behavior-verify/tests/value_normalization.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-source079001/1-before.rs",
+        "bytes": 2419,
+        "sha256": "753dd95fb62aea4e5c427b8d3a71cf03f663a782c90786f29222095a630f89a7"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/candidate-source079001/1-final.rs",
+        "bytes": 4693,
+        "sha256": "5756a69c06b950059b295c8a30195232b51b2a6a66d60203646787cd8ef9c6de"
+      }
+    }
+  ],
+  "exact_formatted_constructor_transformation_rederived": true,
+  "validation_content_borrow_substitutions": 25,
+  "complete_corpus_rows": 131,
+  "corpus_sha256": "2472dd54dfe7d147c0f959f0b235939ea4f07ac924195098b9521067028618ae",
+  "classified_probe_closures": [
+    {
+      "run": "candidate079-baseline001",
+      "exit_code": 1,
+      "receipt_sha256": "577db718af564aaa801dc8de37bade6dc8aeb4c3f4cd70594ad93684fda9b6d1",
+      "subject_sha256": "559c3155cd36d965a2a22d3aeb859fec43d96de348d8aa571775ec187c710a1e",
+      "source_after_sha256": "4f48880eecb4bbf80f194b697438857699433d2789cf3121e6b9817881746025"
+    },
+    {
+      "run": "candidate079-candidate002",
+      "exit_code": 0,
+      "receipt_sha256": "bab728daded02852f7b7a8c2a03c7d90ee741cc7fb6910f4e0dfd731f1dfcef0",
+      "subject_sha256": "adfcd0817ac9bf782f6901b015109f65ed16387ed131b9f50ebabf4d08c7a5e6",
+      "source_after_sha256": "61c6d2afb98843328f1a4cc261aad22c1c829185e3dfd40b67b6718ba6ddd1d5"
+    }
+  ],
+  "supervisor_frame": {
+    "bytes": 2204,
+    "path": "canonical-060-supervisor-source-before/index.json",
+    "root_id": "work",
+    "sha256": "9a85d5d8a0159c494df201fd650e3dc8bb6f4e18362d4d5ed03484e6dff05765"
+  },
+  "supervisor_source_files_rechecked": 7,
+  "derivation_controller_sha256": "3062c3b80585b8ca2fc9e0562d8ae24d5b9662b214aea7b7d4431e20525eff62",
+  "scope": "Complete final-source canonical suite for candidate envelope borrowing, with exact source transformation and selected original observation comparison. Canonical057/058 remain cache-limit failures and059 remains a supervisor failure. The131 cases and source frame are not general native/serde/compiler/heap or P1-P8/Safety proofs; no endpoint latency/lifecycle or independent release acceptance is established.",
+  "whole_product_complete": false
+}

@@ -1,0 +1,1 @@
+Closed published checkout copies were retired after exact private/Git mirroring. Restore any missing original using closed-published-copies079-plan.json.gz before historical raw-only consumers. All original bytes and metadata remain available; historical outcomes are unchanged.

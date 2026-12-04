@@ -165,8 +165,8 @@ def select_profile(root, mode):
 def select_allocation(root, phase):
  initial=guarded(root/'inputs/allocation.json')
  if phase=='phase1':return initial
- if phase not in ('phase2','phase3','phase4','phase5','phase6','phase7','phase8','phase9','phase10','phase11','phase12','phase13','phase14','phase15','phase16','phase17','phase18','phase19','phase20','phase21','phase22','phase23','phase24','phase25','phase26','phase27','phase28','phase29','phase30','phase31','phase32','phase33','phase34','phase35','phase36','phase37','phase38','phase39','phase40','phase41','phase42','phase43','phase44','phase45','phase46','phase47','phase48','phase49','phase50','phase51','phase52','phase53'):raise ValueError('UnknownAllocationPhase')
- predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5','phase7':'phase6','phase8':'phase7','phase9':'phase8','phase10':'phase9','phase11':'phase10','phase12':'phase11','phase13':'phase12','phase14':'phase13','phase15':'phase14','phase16':'phase15','phase17':'phase16','phase18':'phase17','phase19':'phase18','phase20':'phase19','phase21':'phase20','phase22':'phase21','phase23':'phase22','phase24':'phase23','phase25':'phase24','phase26':'phase25','phase27':'phase26','phase28':'phase27','phase29':'phase28','phase30':'phase29','phase31':'phase30','phase32':'phase31','phase33':'phase32','phase34':'phase33','phase35':'phase34','phase36':'phase35','phase37':'phase36','phase38':'phase37','phase39':'phase38','phase40':'phase39','phase41':'phase40','phase42':'phase41','phase43':'phase42','phase44':'phase43','phase45':'phase44','phase46':'phase45','phase47':'phase46','phase48':'phase47','phase49':'phase48','phase50':'phase49','phase51':'phase50','phase52':'phase51','phase53':'phase52'}[phase])
+ if phase not in ('phase2','phase3','phase4','phase5','phase6','phase7','phase8','phase9','phase10','phase11','phase12','phase13','phase14','phase15','phase16','phase17','phase18','phase19','phase20','phase21','phase22','phase23','phase24','phase25','phase26','phase27','phase28','phase29','phase30','phase31','phase32','phase33','phase34','phase35','phase36','phase37','phase38','phase39','phase40','phase41','phase42','phase43','phase44','phase45','phase46','phase47','phase48','phase49','phase50','phase51','phase52','phase53','phase54','phase55','phase56'):raise ValueError('UnknownAllocationPhase')
+ predecessor=initial if phase=='phase2' else select_allocation(root,{'phase3':'phase2','phase4':'phase3','phase5':'phase4','phase6':'phase5','phase7':'phase6','phase8':'phase7','phase9':'phase8','phase10':'phase9','phase11':'phase10','phase12':'phase11','phase13':'phase12','phase14':'phase13','phase15':'phase14','phase16':'phase15','phase17':'phase16','phase18':'phase17','phase19':'phase18','phase20':'phase19','phase21':'phase20','phase22':'phase21','phase23':'phase22','phase24':'phase23','phase25':'phase24','phase26':'phase25','phase27':'phase26','phase28':'phase27','phase29':'phase28','phase30':'phase29','phase31':'phase30','phase32':'phase31','phase33':'phase32','phase34':'phase33','phase35':'phase34','phase36':'phase35','phase37':'phase36','phase38':'phase37','phase39':'phase38','phase40':'phase39','phase41':'phase40','phase42':'phase41','phase43':'phase42','phase44':'phase43','phase45':'phase44','phase46':'phase45','phase47':'phase46','phase48':'phase47','phase49':'phase48','phase50':'phase49','phase51':'phase50','phase52':'phase51','phase53':'phase52','phase54':'phase53','phase55':'phase54','phase56':'phase55'}[phase])
  previous=read(predecessor);base=json.loads(previous)
  selected=guarded(root/'inputs'/('allocation-'+phase+'.json'));next_allocation=json.loads(read(selected))
  clock_keys=('goal_created_utc_seconds','clock_sample_monotonic_ns','clock_sample_utc_ns','boot_id','repair_cap_seconds')
@@ -179,10 +179,10 @@ def select_allocation(root, phase):
   raise ValueError('PhaseAllocationIdentity')
  return selected
 
-def main(*, qa075=False):
+def main(*, qa075=False, supervisor_frame=None):
  phase='phase1'
  if len(sys.argv)>1 and sys.argv[1].startswith('--phase'):
-  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20','--phase21','--phase22','--phase23','--phase24','--phase25','--phase26','--phase27','--phase28','--phase29','--phase30','--phase31','--phase32','--phase33','--phase34','--phase35','--phase36','--phase37','--phase38','--phase39','--phase40','--phase41','--phase42','--phase43','--phase44','--phase45','--phase46','--phase47','--phase48','--phase49','--phase50','--phase51','--phase52','--phase53'):raise ValueError('UnknownAllocationPhase')
+  if sys.argv[1] not in ('--phase2','--phase3','--phase4','--phase5','--phase6','--phase7','--phase8','--phase9','--phase10','--phase11','--phase12','--phase13','--phase14','--phase15','--phase16','--phase17','--phase18','--phase19','--phase20','--phase21','--phase22','--phase23','--phase24','--phase25','--phase26','--phase27','--phase28','--phase29','--phase30','--phase31','--phase32','--phase33','--phase34','--phase35','--phase36','--phase37','--phase38','--phase39','--phase40','--phase41','--phase42','--phase43','--phase44','--phase45','--phase46','--phase47','--phase48','--phase49','--phase50','--phase51','--phase52','--phase53','--phase54','--phase55','--phase56'):raise ValueError('UnknownAllocationPhase')
   phase=sys.argv.pop(1)[2:]
  evidence_mode='standard'
  if len(sys.argv)>1 and sys.argv[1]=='--data-reserve3824':
@@ -208,6 +208,9 @@ def main(*, qa075=False):
  allocation_ref={'path':str(allocation.relative_to(R)),'bytes':len(allocation_bytes),'sha256':hashlib.sha256(allocation_bytes).hexdigest(),'phase':phase}
  name=sys.argv[1]
  if not name.replace('-','').isalnum():raise ValueError('RunName')
+ if supervisor_frame is not None:
+  from supervisor_capture079 import verify_capture
+  verify_capture(name,supervisor_frame)
  tools=json.loads(read(F/'inputs/tools.json')); native=tools['native']
  for item in native.values():
   path=guard_owned_path(Path(item['path']));resolved=guarded(path.resolve())
@@ -244,14 +247,16 @@ def main(*, qa075=False):
  refs=collect(R,sorted(set(paths)))
  manifest=retain(F/'evidence',refs)
  subject=F/'evidence'/(name+'-subject.json')
- subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-008.json' if evidence_mode=='data-reserve3824' else 'inputs/resource-amendment-007.json' if evidence_mode=='production-evidence176' else 'inputs/resource-amendment-006.json' if evidence_mode=='production-evidence160' else 'inputs/resource-amendment-005.json' if evidence_mode=='production-evidence128' else 'inputs/resource-amendment-004.json' if evidence_mode=='production-gates40' else 'inputs/resource-amendment-003.json' if evidence_mode=='production-evidence96' else 'inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env,**({'qa_configuration':qa_configuration} if qa_configuration else {})},sort_keys=True)+'\n').encode()
+ subject_data=(json.dumps({'format':'core038.native-quality-subject.v2','git_commit':subprocess.check_output(['/nix/store/q9wb526c4vn8mz2sh24hpfxha83vqbsf-git-2.54.0/bin/git','rev-parse','HEAD'],cwd=R).decode().strip(),'controller_sha256':hashlib.sha256(read(Path(__file__))).hexdigest(),'allocation':allocation_ref,'profile_sha256':profile_sha,'profile_path':str(profile_path.relative_to(R)),'resource_amendment':('inputs/resource-amendment-008.json' if evidence_mode=='data-reserve3824' else 'inputs/resource-amendment-007.json' if evidence_mode=='production-evidence176' else 'inputs/resource-amendment-006.json' if evidence_mode=='production-evidence160' else 'inputs/resource-amendment-005.json' if evidence_mode=='production-evidence128' else 'inputs/resource-amendment-004.json' if evidence_mode=='production-gates40' else 'inputs/resource-amendment-003.json' if evidence_mode=='production-evidence96' else 'inputs/resource-amendment-002.json' if evidence_mode=='endpoint-release' else ('inputs/resource-amendment-001.json' if evidence_mode=='evidence64' else None)),'files_manifest':{'root_id':'work',**manifest},'source_freeze':'Exclusive native source ownership; F/CLI controls monitored; complete native inputs hashed before and after the closed child tree.','argv':sys.argv[2:],'environment':env,**({'qa_configuration':qa_configuration} if qa_configuration else {}),**({'supervisor_frame':supervisor_frame} if supervisor_frame is not None else {})},sort_keys=True)+'\n').encode()
  if guarded(subject).exists():raise ValueError('SubjectAlreadyExists')
  guarded(subject).write_bytes(subject_data)
  ref={'root_id':'work','path':subject.name,'bytes':len(subject_data),'sha256':hashlib.sha256(subject_data).hexdigest()}
  result=runner.run(sys.argv[2:],F/'evidence'/name,env=env,wall_seconds=json.loads(read(profile_path))['limits']['extended_child_seconds'],child_kind='extended',file_limit_bytes=1024**3,incremental_storage=False,source_subject_ref=ref)
  if not result.get('tree_empty') or not result.get('group_empty'):raise ValueError('UnclosedNativeTree')
  source_error=None
- try:verify(R,F/'evidence',manifest)
+ try:
+  verify(R,F/'evidence',manifest)
+  if supervisor_frame is not None:verify_capture(name,supervisor_frame)
  except (OSError,ValueError) as error:source_error=type(error).__name__+': '+str(error)
  check={'format':'core038.native-source-after.v1','run':name,'manifest':manifest,'source_unchanged':source_error is None,'error':source_error}
  after=guarded(F/'evidence'/(name+'-source-after.json'))

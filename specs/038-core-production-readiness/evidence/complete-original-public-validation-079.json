@@ -1,0 +1,54 @@
+{
+  "format": "core038.complete-original-public-validation079.v1",
+  "full_original_pairs": 546,
+  "measured_operations": 512,
+  "warmups": 32,
+  "exact_restarts": 5,
+  "closed_runs": 17,
+  "model_source_files": 120,
+  "archive_members": 2495,
+  "reconstructed_files": 3676,
+  "controller_sha256": "c7f752fd835167ad746c1870386feb3f9f053e39f32b90831e432c5bfac396cd",
+  "rejection_controls": [
+    {
+      "name": "missing-product",
+      "fixture_sha256": "549fedbbb602d547a124db26300e7f81ab58444532dd638d6d79166682ec1a76",
+      "rejection": "CompleteOriginalProductsRequired"
+    },
+    {
+      "name": "changed-commit-product",
+      "fixture_sha256": "5168b3234b336ff7e5240a6c0fc2be206fa5559f277b0c074bf99ef07c53c096",
+      "rejection": "CommitRecordMismatch"
+    },
+    {
+      "name": "boolean-history-position",
+      "fixture_sha256": "b01a1065b0a08e5f64471d7a43caf0dcf05e7a904d63a6bf0dc838617f524957",
+      "rejection": "NonnegativeIntegerRequired"
+    },
+    {
+      "name": "boolean-worker-exit",
+      "fixture_sha256": "443d93da3d176d4182037a8bc349ddb88f6117d6327362bcefbf411afaeac0b3",
+      "rejection": "PhaseProfileUnclosed"
+    },
+    {
+      "name": "changed-native-source",
+      "fixture_sha256": "7998cdaee25c9c4c3d913d37000d212f2625d6f661d526cac45d0671917a9979",
+      "rejection": "PhaseProfileUnclosed"
+    },
+    {
+      "name": "changed-supervisor-source",
+      "fixture_sha256": "4f3ef4ac0358a04ca07f51f62ddac4baea5ca2b57e02a1c4fca615672195662e",
+      "rejection": "SupervisorSourceMismatch"
+    },
+    {
+      "name": "missing-supervisor-source",
+      "fixture_sha256": "3deb65e32bc1b23fdaa8238278651508ad0abb1cb24224edce73470369b7747b",
+      "rejection": "CompleteSupervisorSourcesRequired"
+    }
+  ],
+  "public_only_payload_reconstruction": true,
+  "native_source_unchanged": true,
+  "complete_workload_harness": false,
+  "whole_product_complete": false,
+  "scope": "Public packet bytes and retained result/source frames rechecked; no independent Core execution, native theorem or release reproduction."
+}
