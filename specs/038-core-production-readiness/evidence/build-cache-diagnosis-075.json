@@ -1,0 +1,54 @@
+{
+  "format": "core038.build-cache-diagnosis075.v1",
+  "quality_attempt": "canonical-050",
+  "final_cache_bytes": 8597688006,
+  "stop_reason": "CacheGrowthLimit",
+  "source_unchanged": true,
+  "closed_without_leftovers": true,
+  "sampled_debug_executables": [
+    {
+      "path": "target/debug/deps/conformance-e637031da5c7ed84",
+      "bytes": 18444320,
+      "elf_debug_sections": []
+    },
+    {
+      "path": "target/debug/deps/behavior_store-0b4fea93145d119b",
+      "bytes": 16972184,
+      "elf_debug_sections": []
+    }
+  ],
+  "debug_deps_regular_executables": 192,
+  "debug_deps_unique_executable_bytes": 1476324936,
+  "debug_deps_object_files": 2,
+  "debug_deps_object_bytes": 249696,
+  "tracked_integration_rs_files": 233,
+  "cached_metadata_native_test_targets_excluding_cli": 200,
+  "interpretation": "The sampled ELF executables have no debug sections; leftover object files are negligible. Most observed debug/deps bytes are ordinary test executables. Duplicate stems can represent different crates and are not qualified as obsolete. Cached endpoint metadata excludesCLI and is not a full workspace target count.",
+  "exact_duplicate_historical_checker_groups": {
+    "groups_before": 3,
+    "groups_after": 1,
+    "bytes_per_group": 119778536,
+    "raw_names_preserved": 216,
+    "sha256": "67cc9935885df98a1da699db3fa39f6a136c3e50289560e5f37d40b4e0bff733",
+    "unique_bytes_reclaimed": 239557072
+  },
+  "negative_probes": [
+    {
+      "kind": "direct bounded full private-cache metadata inventory",
+      "cpu_seconds": 20,
+      "address_space_bytes": 268435456,
+      "exit_code": 137,
+      "not_admitted_or_validation": true,
+      "no_mutation": true
+    },
+    {
+      "kind": "checker-sharing qualification first attempt",
+      "exit_code": 1,
+      "reason": "Unqualified candidate was asserted instead of skipped; failure preceded stage creation and mutation. Corrected selector accepts only regular owned executable files.",
+      "not_validation": true,
+      "no_mutation": true
+    }
+  ],
+  "scope": "Post-run storage diagnosis only, not a Core latency or product acceptance result.",
+  "whole_product_complete": false
+}

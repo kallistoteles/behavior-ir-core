@@ -1,0 +1,234 @@
+{
+  "format": "core038.timing-source-frame075.v1",
+  "files": [
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "mode": 420,
+      "before": {
+        "path": "0-before.rs",
+        "bytes": 7926,
+        "sha256": "3bb4cb3e39463ccbc5fcd474a81b925f7138c280a949812c9976a99b48197a9c"
+      },
+      "after": {
+        "path": "0-after.rs",
+        "bytes": 10632,
+        "sha256": "e10bb3bf1f195624ac69793b273bbcb6ba832f055ec9cecb45d4115dc7cb6886"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/invocation.rs",
+      "mode": 420,
+      "before": {
+        "path": "1-before.rs",
+        "bytes": 56020,
+        "sha256": "b79798fd4b1247ca720901e5308a38f4b14c880fe115583d6363a5e99c82844c"
+      },
+      "after": {
+        "path": "1-after.rs",
+        "bytes": 56202,
+        "sha256": "76d8ae5b004e7f2153dbe811ca54869431ba568e260d8d9930f86f99259f3146"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/documents.rs",
+      "mode": 420,
+      "before": {
+        "path": "2-before.rs",
+        "bytes": 38305,
+        "sha256": "eba25e21cf3ebac83cc1541ac0e7f6cdaf926e9ecbd6529e316ecf0401826c3c"
+      },
+      "after": {
+        "path": "2-after.rs",
+        "bytes": 38403,
+        "sha256": "f8af1a572e39d347ec0439c1ea8aecccb0252458ffd147ef1b64c46eb620d624"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/documents/candidate_memo.rs",
+      "mode": 420,
+      "before": {
+        "path": "3-before.rs",
+        "bytes": 4536,
+        "sha256": "61d4056a49a2e2a58ab03b89442597e2ff6b614428fb1d8e55c2569ebe6e3d9c"
+      },
+      "after": {
+        "path": "3-after.rs",
+        "bytes": 4840,
+        "sha256": "14fb3a07ac50fac4369072eee0c059f1e36caf7baecdaf137d49d55561d8e753"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "mode": 420,
+      "before": {
+        "path": "4-before.rs",
+        "bytes": 46887,
+        "sha256": "ca163c690dd30430179d65d4f818033f4f7bb576066b6dddd1256d7cdc201ad9"
+      },
+      "after": {
+        "path": "4-after.rs",
+        "bytes": 47163,
+        "sha256": "555ab45cd6732c4e0740d858bcb44969f99d807719c30fcc8fb50fccb3ad340c"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/recovery.rs",
+      "mode": 420,
+      "before": {
+        "path": "5-before.rs",
+        "bytes": 8416,
+        "sha256": "2f336645dadeb6bc2108349e0f554f12d2c78faacc7a010ec8142c607f333df3"
+      },
+      "after": {
+        "path": "5-after.rs",
+        "bytes": 8518,
+        "sha256": "79c4de16a3d8365b720c6e306c41934a0b9e519f2c75607e38442011cbc52bea"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "mode": 420,
+      "before": {
+        "path": "6-before.rs",
+        "bytes": 153981,
+        "sha256": "998914269ab204610d7ed8f6361f25bc16596fe5a4ed710c25abc9d58771d6cc"
+      },
+      "after": {
+        "path": "6-after.rs",
+        "bytes": 154357,
+        "sha256": "cf5818101a24eb76a8b96778f9aaf3e96468cdde466e2b1a40fd101b64adf9db"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "mode": 420,
+      "before": {
+        "path": "7-before.rs",
+        "bytes": 39257,
+        "sha256": "0c768d302e2d81a47c7cb56ba422591334f8dd5b57d27df459a83adb691a3dc9"
+      },
+      "after": {
+        "path": "7-after.rs",
+        "bytes": 39509,
+        "sha256": "7309ed1814b1de91cb4dcc999fea1e36ffc4f186d76119dde73b0159c7578045"
+      }
+    }
+  ],
+  "patches": [
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "before": "pub fn to_canonical_string(v: &Value) -> Result<String, CanonicalError> {\n",
+      "after": "pub fn to_canonical_string(v: &Value) -> Result<String, CanonicalError> {\n        let _core075_timing = crate::canonical::core075_span(\"core.canonical_encode\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "before": "pub fn tagged_hash(tag: &str, doc: &Value) -> Result<String, CanonicalError> {\n",
+      "after": "pub fn tagged_hash(tag: &str, doc: &Value) -> Result<String, CanonicalError> {\n        let _core075_timing = crate::canonical::core075_span(\"core.tagged_hash\", tag);\n"
+    },
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "before": "pub fn decode_closed<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, CanonicalError> {\n",
+      "after": "pub fn decode_closed<T: serde::de::DeserializeOwned>(text: &str) -> Result<T, CanonicalError> {\n        let _core075_timing = crate::canonical::core075_span(\"core.decode_closed\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "before": "pub fn decode_strict(text: &str) -> Result<Value, CanonicalError> {\n",
+      "after": "pub fn decode_strict(text: &str) -> Result<Value, CanonicalError> {\n        let _core075_timing = crate::canonical::core075_span(\"core.decode_strict\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-core/src/invocation.rs",
+      "before": "    pub fn to_json_string(&self) -> String {\n",
+      "after": "    pub fn to_json_string(&self) -> String {\n        let _core075_timing = crate::canonical::core075_span(\"core.invocation_encode\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-core/src/invocation.rs",
+      "before": "    pub fn from_replay_retained(\n        module: &Module,\n        text: &str,\n        parent: &crate::eval::prepared::PreparedSnapshot,\n        hint: &crate::eval::prepared::CheckedEvaluation,\n    ) -> Result<Self, ReplayError> {\n",
+      "after": "    pub fn from_replay_retained(\n        module: &Module,\n        text: &str,\n        parent: &crate::eval::prepared::PreparedSnapshot,\n        hint: &crate::eval::prepared::CheckedEvaluation,\n    ) -> Result<Self, ReplayError> {\n        let _core075_timing = crate::canonical::core075_span(\"core.retained_replay\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "    fn commit_impl(\n        &mut self,\n        module: &Module,\n        expected_parent: &StateRef,\n        bundle: &CommitBundle,\n        context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,\n    ) -> R<Committed> {\n",
+      "after": "    fn commit_impl(\n        &mut self,\n        module: &Module,\n        expected_parent: &StateRef,\n        bundle: &CommitBundle,\n        context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,\n    ) -> R<Committed> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.commit\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "    fn rederive_for(\n        &self,\n        module: &Module,\n        at_schema: &SchemaRef,\n        parent: &StateRef,\n        record: &Json,\n        purpose: DecisionPurpose,\n    ) -> R<(\n        BTreeMap<EntityKey, EntityVersion>,\n        Vec<ReadEntry>,\n        Vec<WriteEntry>,\n        Json,\n    )> {\n",
+      "after": "    fn rederive_for(\n        &self,\n        module: &Module,\n        at_schema: &SchemaRef,\n        parent: &StateRef,\n        record: &Json,\n        purpose: DecisionPurpose,\n    ) -> R<(\n        BTreeMap<EntityKey, EntityVersion>,\n        Vec<ReadEntry>,\n        Vec<WriteEntry>,\n        Json,\n    )> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.rederive\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "    fn validate_snapshot_full(&self, module: &Module, position: u64) -> R<SeedFacts> {\n",
+      "after": "    fn validate_snapshot_full(&self, module: &Module, position: u64) -> R<SeedFacts> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.full_validation\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": "    fn retained_record_hash(&self, record: Arc<TransitionRecord>) -> R<String> {\n",
+      "after": "    fn retained_record_hash(&self, record: Arc<TransitionRecord>) -> R<String> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.record_hash\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/recovery.rs",
+      "before": "    fn capture_with(\n        module: &behavior_core::semantic::module::Module,\n        observation: &str,\n        diagnostics: &serde_json::Value,\n        retained: Option<(\n            &behavior_core::eval::prepared::PreparedSnapshot,\n            &behavior_core::eval::prepared::CheckedEvaluation,\n        )>,\n    ) -> crate::documents::R<Self> {\n",
+      "after": "    fn capture_with(\n        module: &behavior_core::semantic::module::Module,\n        observation: &str,\n        diagnostics: &serde_json::Value,\n        retained: Option<(\n            &behavior_core::eval::prepared::PreparedSnapshot,\n            &behavior_core::eval::prepared::CheckedEvaluation,\n        )>,\n    ) -> crate::documents::R<Self> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.provenance_capture\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/documents.rs",
+      "before": "pub fn hash_of<T: Serialize>(tag: &str, doc: &T) -> R<String> {\n",
+      "after": "pub fn hash_of<T: Serialize>(tag: &str, doc: &T) -> R<String> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.document_hash\", tag);\n"
+    },
+    {
+      "path": "crates/behavior-store/src/documents/candidate_memo.rs",
+      "before": "pub(super) fn normalize(content: &Json) -> R<Arc<GovernanceCandidate>> {\n",
+      "after": "pub(super) fn normalize(content: &Json) -> R<Arc<GovernanceCandidate>> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.candidate_normalize\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/documents/candidate_memo.rs",
+      "before": "fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {\n",
+      "after": "fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.candidate_compute\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/documents/candidate_memo.rs",
+      "before": "fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {\n",
+      "after": "fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {\n        let _core075_timing = behavior_core::canonical::core075_span(\"store.candidate_budget\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "before": "    fn publish_document<T: Serialize>(\n        &self,\n        filename: &str,\n        entry: &T,\n    ) -> Result<(), BackendError> {\n",
+      "after": "    fn publish_document<T: Serialize>(\n        &self,\n        filename: &str,\n        entry: &T,\n    ) -> Result<(), BackendError> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"journal.publish\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "before": "    fn read_document<T: serde::de::DeserializeOwned>(\n        &self,\n        filename: &str,\n    ) -> Result<Option<T>, BackendError> {\n",
+      "after": "    fn read_document<T: serde::de::DeserializeOwned>(\n        &self,\n        filename: &str,\n    ) -> Result<Option<T>, BackendError> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"journal.read\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "before": "    fn refresh(&self, cache: &mut InMemoryBackend) -> Result<(), BackendError> {\n",
+      "after": "    fn refresh(&self, cache: &mut InMemoryBackend) -> Result<(), BackendError> {\n        let _core075_timing = behavior_core::canonical::core075_span(\"journal.refresh\", \"\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "    pub fn prepare(\n        &mut self,\n        requested: &RequestedInvocation,\n        commit_time: &str,\n        evidence: Option<Evidence>,\n    ) -> R<&InvocationRecord> {\n",
+      "after": "    pub fn prepare(\n        &mut self,\n        requested: &RequestedInvocation,\n        commit_time: &str,\n        evidence: Option<Evidence>,\n    ) -> R<&InvocationRecord> {\n        let _core075_timing = behavior_core::canonical::core075_context(\"prepare\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "    pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {\n",
+      "after": "    pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {\n        let _core075_timing = behavior_core::canonical::core075_context(\"commit\");\n"
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "before": "    pub fn deliver<W: Write>(&mut self, out: &mut W) -> Result<Confirmed, DeliveryError> {\n",
+      "after": "    pub fn deliver<W: Write>(&mut self, out: &mut W) -> Result<Confirmed, DeliveryError> {\n        let _core075_timing = behavior_core::canonical::core075_context(\"delivery\");\n"
+    }
+  ],
+  "inverse_exact": true,
+  "original_native_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d.json",
+    "root_id": "work",
+    "sha256": "2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d"
+  },
+  "controller_sha256": "bb5fbbdc5460cbbcc9e543dc4cba138ede5778d9f898f4fd33f7fc5c18c3f5ad",
+  "scope": "Temporary timing-only compilation. No source proof or product latency acceptance. Restore every exact original before running the frozen diagnostic executable.",
+  "whole_product_complete": false
+}

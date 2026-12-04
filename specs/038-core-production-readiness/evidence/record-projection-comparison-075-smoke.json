@@ -1,0 +1,92 @@
+{
+  "format": "core038.complete-record-projection-comparison075.v1",
+  "case": "smoke",
+  "native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8.json",
+    "root_id": "work",
+    "sha256": "2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8"
+  },
+  "baseline_native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d.json",
+    "root_id": "work",
+    "sha256": "2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d"
+  },
+  "binary_sha256": "eadd26fc765f5990f7ebeafcb34b3901174408025794b97296785919276388a0",
+  "baseline_binary_sha256": "0df0934f7bdf311933504a6e240ad406875bd7b7645d642fe16ec97a5c328424",
+  "workload_sha256": "b746fda70f09633ffbfbf79c9a4ec815926cb98d23a0264421cd075348e5dcba",
+  "model_source_commit": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+  "model_source_files": 105,
+  "closures": [
+    {
+      "run": "record075-cell-smoke",
+      "receipt_sha256": "dd6848a4234d9b0517e39b582c6b529169241d2b7ed206b00d1c6702aaf5ce99",
+      "source_after_sha256": "0ffe1c8eb4e24ddbb3a5593ba269a7a0ea9012cd8fb9418eb74fff97a07cdfe9",
+      "subject_sha256": "cbd0cd0bd11dac17ba0362c74a718267b17c0e74d1ab075ea60d9e156b6924a9",
+      "wall_ns": 17606683632
+    },
+    {
+      "run": "record075-restart-smoke",
+      "receipt_sha256": "83ea1404df1160c413ed452c73296e764253ab59d68c0bda083e7802e674d0fc",
+      "source_after_sha256": "96a7f77a9bb1858342e481cc6de64e84403f31c61675fe0c563dbf335272d621",
+      "subject_sha256": "36113d7dd2cb9d07ac6eede16c468aac4c5d64442cf411b0d769a8fd83213d05",
+      "wall_ns": 19353779523
+    }
+  ],
+  "full_original_pairs": 2,
+  "measured_operations": 2,
+  "warmups": 0,
+  "baseline_archive_members_rechecked": 2334,
+  "full_original_files_byte_compared": 22,
+  "full_original_bytes_byte_compared": 107829,
+  "full_original_file_set_equal": true,
+  "all_eight_exact": true,
+  "original_safety_outcomes_equal": true,
+  "exact_restart_without_append": true,
+  "raw_result_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/record075-smoke/result.json",
+  "raw_result_sha256": "8d3c814fb487cc821ab8944936a9f82f1ad16cb0e7f0fad0e290f9c1d77d685b",
+  "restart": {
+    "exact_original_response": true,
+    "format": "core038.native-endpoint-restart.v1",
+    "history": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:ac2de9f7e10aed44f2d581d1e1578635fc0ea40641446f8e8c7aa19c15ce87bf",
+      "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+      "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+    },
+    "native_ns": 116919388,
+    "no_append": true,
+    "response_sha256": "6f8fe6638020e038d282abcca3d155322377be6635a7b8c41cfc9f010d672b44",
+    "whole_product_complete": false
+  },
+  "product_p50_ns": 39850710,
+  "product_p95_ns": 42616865,
+  "baseline_product_p50_ns": 42467000,
+  "baseline_product_p95_ns": 66084740,
+  "product_plus_timed_audit_p50_ns": 115824169,
+  "product_plus_timed_audit_p95_ns": 118467214,
+  "phase_p50_ns": {
+    "decode_ns": 36701,
+    "prepare_ns": 2505751,
+    "commit_with_recovery_ns": 25231507,
+    "delivery_ns": 3755658,
+    "audit_ns": 73207304,
+    "reference_ns": 78729044
+  },
+  "p50_target_met": true,
+  "p95_target_met": true,
+  "establishment_ns": 69529137,
+  "history_acquisition_ns": 227102677,
+  "amortization": [
+    {
+      "establishment_plus_native_operations_ns": 112146002,
+      "including_audits_ns": 185353306,
+      "operations": 1
+    }
+  ],
+  "derivation_controller_sha256": "a8c57180cc6a12c54ae0a5deae7435dbf50181a2a87fe7db9771d3a2f8c8e652",
+  "scope": "Complete file-set and original-byte comparison against074, including both independent eight-product observations and real process restart. Only result.json and restart-result.json timing reports are excluded from cross-binary byte comparison. All128 measured samples retained without replacement. Separately timed runs are diagnostic observations, not a causal or population latency claim. Product plus timed audit excludes loop preamble/ledger/final retention; whole child wall is retained in closures. Full language/source proofs, other-operation/fault/invalidation lifecycle and independent release remain open.",
+  "whole_product_complete": false
+}

@@ -1,0 +1,38 @@
+   Compiling libc v0.2.189
+   Compiling getrandom v0.3.4
+   Compiling getrandom v0.4.3
+   Compiling rustix v1.1.5
+   Compiling zerocopy v0.8.57
+   Compiling rand_core v0.9.5
+   Compiling bitflags v2.13.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling once_cell v1.21.4
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling ppv-lite86 v0.2.21
+   Compiling wait-timeout v0.2.1
+   Compiling quick-error v1.2.3
+   Compiling fnv v1.0.7
+   Compiling bit-vec v0.8.0
+   Compiling bit-set v0.8.0
+   Compiling rusty-fork v0.3.1
+   Compiling rand_chacha v0.9.0
+   Compiling rand v0.9.5
+   Compiling rand_xorshift v0.4.0
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling regex-syntax v0.8.11
+   Compiling unarray v0.1.4
+   Compiling proptest v1.11.0
+   Compiling pretty_assertions v1.4.1
+   Compiling behavior-core v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-core)
+    Finished `release` profile [optimized] target(s) in 2m 32s
+     Running unittests src/lib.rs (/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/behavior_core-349b92112bbf7f20)
+
+thread 'record::decoded_projection_tests::current_record_reuses_decoded_common_fields' (956948) panicked at crates/behavior-core/src/record.rs:1395:13:
+assertion `left == right` failed: already decoded current fields must reach the common validator without another JSON codec pass
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p behavior-core --lib`
+

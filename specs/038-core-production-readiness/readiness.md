@@ -1,5 +1,7 @@
 # Production readiness — open implementation ledger
 
+**Current assessment: [readiness075](current-readiness-075.md). Core is not production ready.** Quality020 passes the complete current Native gate; the four-cell complete-original experiment preserves outputs but still misses the large-population targets. All requirements and success criteria are assessed in that matrix. The checkpoint notes below are historical evidence for their named sources, including statements that were current when written.
+
 Current independent semantic increment068: [30 frozen claims](checkpoint-068.md) pass fresh original/benign checking; five semantic and two audit controls reject. The [result](evidence/evaluation-operators-068.json) distinguishes conditional operator/derived/fold preservation from still-open whole typed-expression induction and actual Rust relations. Independent review's retention fixes pass two actual red/green regressions; complete retained payloads are revalidated and current names synced. T007, P1–P8/Safety and product/lifecycle/release remain open;15/37 tasks stay closed.
 
 Current native baseline067: [quality019](evidence/current-native-quality-019.json) completes13 canonical stages,1,992 Rust pass occurrences and42 Python checks. Increment068 rehashes the same1,631 native inputs without runtime changes. The existing [067 endpoint diagnostic](checkpoint-067.md) is129.586/146.086ms p50/p95 and still misses50/100ms; model-only work supplies no new performance improvement.

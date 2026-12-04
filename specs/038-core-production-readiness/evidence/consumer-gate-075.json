@@ -1,0 +1,40 @@
+{
+  "format": "core038.current-consumer-gate075.v1",
+  "run": "consumer075-warm001",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/check-consumer.sh"
+  ],
+  "source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8.json",
+    "root_id": "work",
+    "sha256": "2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8"
+  },
+  "qa_configuration": {
+    "documentation": "https://doc.rust-lang.org/cargo/reference/profiles.html#overrides",
+    "files": [
+      {
+        "bytes": 111,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075.toml",
+        "sha256": "1cfd39e28f89f5c78414529350456babf3b9a3f305e114bd7f8d9cc70b5454a8"
+      },
+      {
+        "bytes": 215,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075-bin/cargo",
+        "sha256": "1089a367ef72b88872486fd67409952d61ea10dee32384b711a8b0b056167635"
+      }
+    ],
+    "format": "core038.canonical-qa-configuration075.v1",
+    "only_change": "behavior-core dev/test package codegen-units=17 to preserve historical3c library; opt1/debug0/assertions-on/overflow-on, exact canonical commands and all physical/per-run limits unchanged"
+  },
+  "receipt_sha256": "f4b49718c3ddf6021f304a24b20f081f7edb2892f8b31531c252c249fa10afce",
+  "source_after_sha256": "139d57d85977437535f1687ff3ddc96d88e74af154b2282c06132bea325150e9",
+  "subject_sha256": "2b07ea5b87aaec64d6207089ed53f256caf8671e63aa8b98dbb501bdfefeb9fa",
+  "rust_test_pass_occurrences": 143,
+  "test_groups": 31,
+  "failures": 0,
+  "ignored": 0,
+  "wall_ns": 288797620952,
+  "scope": "Exact current-source scoped public consumer gate. Full canonical051 remains incomplete CacheGrowthLimit; this does not replace full canonical quality or production acceptance.",
+  "whole_product_complete": false
+}

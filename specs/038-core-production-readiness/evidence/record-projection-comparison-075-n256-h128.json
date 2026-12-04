@@ -1,0 +1,107 @@
+{
+  "format": "core038.complete-record-projection-comparison075.v1",
+  "case": "n256-h128",
+  "native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8.json",
+    "root_id": "work",
+    "sha256": "2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8"
+  },
+  "baseline_native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d.json",
+    "root_id": "work",
+    "sha256": "2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d"
+  },
+  "binary_sha256": "eadd26fc765f5990f7ebeafcb34b3901174408025794b97296785919276388a0",
+  "baseline_binary_sha256": "0df0934f7bdf311933504a6e240ad406875bd7b7645d642fe16ec97a5c328424",
+  "workload_sha256": "b746fda70f09633ffbfbf79c9a4ec815926cb98d23a0264421cd075348e5dcba",
+  "model_source_commit": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+  "model_source_files": 105,
+  "closures": [
+    {
+      "run": "record075-cell-n256-h128",
+      "receipt_sha256": "7813ffc5197006d36bddaf097494c6e4c7419992c32f6c5d80140aab8857dada",
+      "source_after_sha256": "af293035588bfab20116e752984ae9cff74fd404f093cbc9d0a4376d5d584ae1",
+      "subject_sha256": "9a0af5c6c0c80698fc80a9093ad4c38a7d96b2fc726130046072632df7a4e5ee",
+      "wall_ns": 147166954131
+    },
+    {
+      "run": "record075-restart-n256-h128",
+      "receipt_sha256": "1eb0b587c2dfb20a3c7c35c84666356af7b6e7cb5bd7346b6eae3e6afc220af7",
+      "source_after_sha256": "38332c282eff04ca9b4fc4569e07ebdd38eaf543c132e47f588dc87a0bd6db4b",
+      "subject_sha256": "7ca4029b2f4fb441aa2acdee6f0ed5f2d905e943d9c05b6ebfbd9fd63dc605f4",
+      "wall_ns": 76017944302
+    }
+  ],
+  "full_original_pairs": 136,
+  "measured_operations": 128,
+  "warmups": 8,
+  "baseline_archive_members_rechecked": 2334,
+  "full_original_files_byte_compared": 812,
+  "full_original_bytes_byte_compared": 99283103,
+  "full_original_file_set_equal": true,
+  "all_eight_exact": true,
+  "original_safety_outcomes_equal": true,
+  "exact_restart_without_append": true,
+  "raw_result_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/record075-n256-h128/result.json",
+  "raw_result_sha256": "27ca7f591392ea59fbc2ab0860e55522bbe12a57213779cebed265d7ff384625",
+  "restart": {
+    "exact_original_response": true,
+    "format": "core038.native-endpoint-restart.v1",
+    "history": {
+      "format": "behavior.history_ref.v1",
+      "position": 264,
+      "record": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "native_ns": 58816866750,
+    "no_append": true,
+    "response_sha256": "973764204aa1aac09c720251fc4d768a1294110ce0628b5cb46213f8f1b9e40f",
+    "whole_product_complete": false
+  },
+  "product_p50_ns": 157673935,
+  "product_p95_ns": 176287254,
+  "baseline_product_p50_ns": 162376988,
+  "baseline_product_p95_ns": 173864643,
+  "product_plus_timed_audit_p50_ns": 376845132,
+  "product_plus_timed_audit_p95_ns": 398339025,
+  "phase_p50_ns": {
+    "decode_ns": 53719,
+    "prepare_ns": 31031649,
+    "commit_with_recovery_ns": 110674028,
+    "delivery_ns": 16684777,
+    "audit_ns": 217529419,
+    "reference_ns": 191756384
+  },
+  "p50_target_met": false,
+  "p95_target_met": false,
+  "establishment_ns": 26339100475,
+  "history_acquisition_ns": 20000007501,
+  "amortization": [
+    {
+      "establishment_plus_native_operations_ns": 26502822055,
+      "including_audits_ns": 26732867928,
+      "operations": 1
+    },
+    {
+      "establishment_plus_native_operations_ns": 27529575501,
+      "including_audits_ns": 29221222607,
+      "operations": 8
+    },
+    {
+      "establishment_plus_native_operations_ns": 31193058700,
+      "including_audits_ns": 37839873048,
+      "operations": 32
+    },
+    {
+      "establishment_plus_native_operations_ns": 46528135606,
+      "including_audits_ns": 74479870109,
+      "operations": 128
+    }
+  ],
+  "derivation_controller_sha256": "a8c57180cc6a12c54ae0a5deae7435dbf50181a2a87fe7db9771d3a2f8c8e652",
+  "scope": "Complete file-set and original-byte comparison against074, including both independent eight-product observations and real process restart. Only result.json and restart-result.json timing reports are excluded from cross-binary byte comparison. All128 measured samples retained without replacement. Separately timed runs are diagnostic observations, not a causal or population latency claim. Product plus timed audit excludes loop preamble/ledger/final retention; whole child wall is retained in closures. Full language/source proofs, other-operation/fault/invalidation lifecycle and independent release remain open.",
+  "whole_product_complete": false
+}

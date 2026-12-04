@@ -1189,45 +1189,103 @@ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
             &step.field,
         );
     }
-    let mut common = raw.clone();
-    if let Some(object) = common.as_object_mut() {
-        object.remove("validation_profile");
-        object.remove("refused_request");
-        object.insert("record_version".into(), json!(RECORD_VERSION_COMMANDS));
-        object.insert("semantic_profile".into(), json!("0.8"));
-        if record.commands.is_none() {
-            object.insert(
-                "commands".into(),
-                json!({"declarations":[],"types":[],"intents":[]}),
-            );
-        }
+    validate_common_record(project_current_common(record))
+}
+
+/// The current closed codec has already checked every common field and all
+/// child-only evidence. Move those typed fields into the frozen common shape;
+/// the former JSON projection changed only these two tags, the empty command
+/// default, and the three child-only trace fields.
+fn project_current_common(record: Record08) -> Record07 {
+    // Exhaustive patterns force new fields to receive an explicit projection decision.
+    let Record08 {
+        record_version: _,
+        validation_profile: _,
+        semantic_profile: _,
+        behavior_version,
+        data_version,
+        git_revision,
+        action,
+        state,
+        input,
+        context,
+        facts,
+        result,
+        reasons,
+        trace,
+        derived,
+        changes,
+        lifecycle,
+        commands,
+        refused_request: _,
+    } = record;
+    Record07 {
+        record_version: RECORD_VERSION_COMMANDS.into(),
+        semantic_profile: "0.8".into(),
+        behavior_version,
+        data_version,
+        git_revision,
+        action,
+        state,
+        input,
+        context,
+        facts,
+        result,
+        reasons,
+        trace: trace.into_iter().map(project_current_trace).collect(),
+        derived,
+        changes,
+        lifecycle,
+        commands: commands.unwrap_or_else(|| json!({"declarations":[],"types":[],"intents":[]})),
     }
-    if let Some(trace) = common["trace"].as_array_mut() {
-        for step in trace {
-            if let Some(object) = step.as_object_mut() {
-                object.remove("subject");
-                object.remove("obligation");
-                object.remove("observations");
-            }
-        }
+}
+
+fn project_current_trace(step: CurrentTrace) -> SemanticTrace {
+    let CurrentTrace {
+        phase,
+        hash,
+        reads,
+        outcome,
+        param,
+        role,
+        rescales,
+        emission,
+        canonical_index,
+        field,
+        subject: _,
+        obligation: _,
+        observations: _,
+    } = step;
+    SemanticTrace {
+        phase,
+        hash,
+        reads,
+        outcome,
+        param,
+        role,
+        rescales,
+        emission,
+        canonical_index,
+        field,
     }
-    let bag = validate_record07(&common)?;
-    let _ = (
-        record.behavior_version,
-        record.data_version,
-        record.git_revision,
-        record.action,
-        record.state,
-        record.input,
-        record.context,
-        record.reasons,
-    );
-    Ok(bag)
+}
+
+#[cfg(test)]
+std::thread_local! {
+    static LEGACY_CLOSED_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+    #[cfg(test)]
+    LEGACY_CLOSED_DECODES.with(|count| count.set(count.get() + 1));
     let record: Record07 =
         serde_json::from_value(raw.clone()).map_err(|e| record_error(e.to_string()))?;
+    validate_common_record(record)
+}
+
+fn validate_common_record(
+    record: Record07,
+) -> Result<crate::commands::CommandIntentBag, RecordError> {
     if record.record_version != RECORD_VERSION_COMMANDS || record.semantic_profile != "0.8" {
         return Err(record_error("unsupported record/profile pair"));
     }
@@ -1348,4 +1406,325 @@ fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
         record.context,
     );
     Ok(bag)
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod decoded_projection_tests {
+    use super::*;
+
+    fn current(commands: bool, child: bool) -> Json {
+        let hash = format!("sha256:{}", "0".repeat(64));
+        let mut raw = json!({
+            "record_version":"0.8", "validation_profile":VALIDATION_PROFILE_CURRENT,
+            "behavior_version":hash, "data_version":"deterministic-test",
+            "action":{"name":"finish","hash":hash}, "state":{}, "input":{}, "context":{},
+            "facts":{"universe":[]}, "result":"ALLOW", "reasons":[], "trace":[],
+            "derived":[], "changes":[], "lifecycle":[]
+        });
+        if commands {
+            raw["semantic_profile"] = json!("0.8");
+            raw["commands"] = json!({"declarations":[],"types":[],"intents":[]});
+        }
+        if child {
+            raw["trace"] = json!([{"phase":"constraint_post","hash":hash,"reads":{},"outcome":true,
+                "subject":{"entity":"Child","id":"c0000"},
+                "obligation":{"source":"declared","kind":"constraint","name":"valid","hash":hash},
+                "observations":[{"field":"phase","phase_state":"S'","value":"Terminal"}]}]);
+        }
+        raw
+    }
+
+    #[test]
+    fn current_record_reuses_decoded_common_fields() {
+        for (commands, child) in [(false, false), (true, false), (true, true)] {
+            let raw = current(commands, child);
+            LEGACY_CLOSED_DECODES.with(|count| count.set(0));
+            let actual = DecisionRecord::from_value(raw.clone()).unwrap();
+            assert_eq!(actual.as_json(), &raw);
+            assert!(actual.command_intents().is_empty());
+            assert_eq!(
+                LEGACY_CLOSED_DECODES.with(std::cell::Cell::get),
+                0,
+                "already decoded current fields must reach the common validator without another JSON codec pass"
+            );
+        }
+    }
+
+    #[test]
+    fn complete_results_and_errors_match_the_frozen_json_projection() {
+        let replacements = [
+            Json::Null,
+            json!(false),
+            json!(17),
+            json!("bad"),
+            json!([]),
+            json!({"unknown":true}),
+        ];
+        for (commands, child) in [(false, false), (true, false), (false, true), (true, true)] {
+            let raw = current(commands, child);
+            assert_eq!(
+                validate_record08(&raw),
+                frozen_json_projection_reference(&raw)
+            );
+            let keys: Vec<String> = raw.as_object().unwrap().keys().cloned().collect();
+            for key in keys {
+                let mut missing = raw.clone();
+                missing.as_object_mut().unwrap().remove(&key);
+                assert_eq!(
+                    validate_record08(&missing),
+                    frozen_json_projection_reference(&missing),
+                    "missing {key}"
+                );
+                for replacement in &replacements {
+                    let mut changed = raw.clone();
+                    changed[&key] = replacement.clone();
+                    assert_eq!(
+                        validate_record08(&changed),
+                        frozen_json_projection_reference(&changed),
+                        "changed {key}"
+                    );
+                }
+            }
+            let mut unknown = raw.clone();
+            unknown["additional"] = json!(true);
+            assert_eq!(
+                validate_record08(&unknown),
+                frozen_json_projection_reference(&unknown)
+            );
+        }
+    }
+
+    #[test]
+    fn child_validation_precedes_common_errors_and_never_escapes_its_phase() {
+        let raw = current(true, true);
+        for key in [
+            "subject",
+            "obligation",
+            "observations",
+            "outcome",
+            "hash",
+            "phase",
+        ] {
+            for replacement in [
+                Json::Null,
+                json!(false),
+                json!("invalid"),
+                json!({}),
+                json!([]),
+            ] {
+                let mut changed = raw.clone();
+                changed["behavior_version"] = json!("bad common hash");
+                changed["trace"][0][key] = replacement;
+                assert_eq!(
+                    validate_record08(&changed),
+                    frozen_json_projection_reference(&changed),
+                    "child {key}"
+                );
+            }
+        }
+        let mut changed = raw;
+        changed["trace"][0]["phase"] = json!("precondition");
+        assert_eq!(
+            validate_record08(&changed),
+            frozen_json_projection_reference(&changed)
+        );
+        assert!(validate_record08(&changed).is_err());
+    }
+
+    proptest::proptest! {
+        #![proptest_config(proptest::test_runner::Config::with_cases(128))]
+        #[test]
+        fn scalar_metadata_and_optional_products_preserve_exact_outcomes(
+            name in ".{0,32}", value in proptest::prelude::any::<i64>(), commands in proptest::prelude::any::<bool>(), child in proptest::prelude::any::<bool>()
+        ) {
+            let mut raw=current(commands,child);raw["action"]["name"]=json!(name);
+            raw["state"]=json!({"candidate":{"id":"a","value":value,"unicode":"å\\\""}});
+            raw["context"]=json!({"number":value});
+            proptest::prop_assert_eq!(validate_record08(&raw),frozen_json_projection_reference(&raw));
+        }
+    }
+
+    fn frozen_json_projection_reference(
+        raw: &Json,
+    ) -> Result<crate::commands::CommandIntentBag, RecordError> {
+        let record: Record08 =
+            serde_json::from_value(raw.clone()).map_err(|error| record_error(error.to_string()))?;
+        if record.record_version != RECORD_VERSION_CURRENT
+            || record.validation_profile != VALIDATION_PROFILE_CURRENT
+        {
+            return Err(record_error("unsupported record/validation profile pair"));
+        }
+        reject_null_fields(
+            raw,
+            &[
+                "semantic_profile",
+                "commands",
+                "git_revision",
+                "refused_request",
+            ],
+        )?;
+        match (&record.semantic_profile, &record.commands) {
+            (Some(profile), Some(_)) if profile == "0.8" => {}
+            (None, None) => {}
+            _ => {
+                return Err(record_error(
+                    "invalid command-language profile/archive pair",
+                ));
+            }
+        }
+        if record.result != "INVALID_INPUT"
+            && record
+                .facts
+                .as_ref()
+                .and_then(|facts| facts.get("universe"))
+                .and_then(Json::as_array)
+                .is_none()
+        {
+            return Err(record_error(
+                "current evaluation has no complete parent universe",
+            ));
+        }
+        if record.refused_request.is_some()
+            && (record.result != "INVALID_INPUT"
+                || !record.trace.is_empty()
+                || !record.derived.is_empty()
+                || !record.changes.is_empty()
+                || !record.lifecycle.is_empty())
+        {
+            return Err(record_error(
+                "refused input text conflicts with body evidence",
+            ));
+        }
+        reject_null_fields(&raw["action"], &["hash"])?;
+        for reason in raw["reasons"].as_array().into_iter().flatten() {
+            reject_null_fields(reason, &["path", "details"])?;
+        }
+        for (step, raw_step) in record
+            .trace
+            .iter()
+            .zip(raw["trace"].as_array().into_iter().flatten())
+        {
+            reject_null_fields(
+                raw_step,
+                &[
+                    "param",
+                    "role",
+                    "emission",
+                    "canonical_index",
+                    "field",
+                    "subject",
+                    "obligation",
+                    "observations",
+                ],
+            )?;
+            let child_kind = match step.phase.as_str() {
+                "invariant_post" => Some(ObligationKind::Invariant),
+                "constraint_post" => Some(ObligationKind::Constraint),
+                _ => None,
+            };
+            if let Some(expected_kind) = child_kind {
+                let subject = step
+                    .subject
+                    .as_ref()
+                    .ok_or_else(|| record_error("child validity step has no typed subject"))?;
+                record_identifier(&subject.entity)?;
+                let _ = &subject.id;
+                let obligation = step.obligation.as_ref().ok_or_else(|| {
+                    record_error("child validity step has no semantic obligation")
+                })?;
+                let (kind, hash) = match obligation {
+                    ChildObligation::Declared { kind, name, hash } => {
+                        record_identifier(name)?;
+                        (*kind, hash)
+                    }
+                    ChildObligation::SynthesizedReference {
+                        kind,
+                        entity_declaration,
+                        field,
+                        hash,
+                    } => {
+                        if *kind != ObligationKind::Constraint {
+                            return Err(record_error("a reference obligation is a constraint"));
+                        }
+                        record_hash(entity_declaration)?;
+                        record_identifier(field)?;
+                        (*kind, hash)
+                    }
+                };
+                record_hash(hash)?;
+                if kind != expected_kind || hash != &step.hash {
+                    return Err(record_error(
+                        "child obligation does not match trace phase/hash",
+                    ));
+                }
+                let observations = step
+                    .observations
+                    .as_ref()
+                    .ok_or_else(|| record_error("child validity step has no observations"))?;
+                if step.outcome == json!("skipped") && !observations.is_empty() {
+                    return Err(record_error("skipped child step has observations"));
+                }
+                for observation in observations {
+                    if observation.field.is_empty() || observation.phase_state != "S'" {
+                        return Err(record_error("invalid child field observation"));
+                    }
+                    crate::canonical::to_canonical_string(&observation.value)
+                        .map_err(|error| record_error(error.to_string()))?;
+                }
+            } else if ["subject", "obligation", "observations"]
+                .iter()
+                .any(|field| raw_step.get(*field).is_some())
+            {
+                return Err(record_error(
+                    "child evidence outside the child validity phase",
+                ));
+            }
+            // Common outcome, hash, role and rescale checks use the same validator
+            // below; the closed typed parse has already rejected unknown fields.
+            let _ = (
+                &step.reads,
+                &step.param,
+                &step.role,
+                &step.rescales,
+                &step.emission,
+                step.canonical_index,
+                &step.field,
+            );
+        }
+        let mut common = raw.clone();
+        if let Some(object) = common.as_object_mut() {
+            object.remove("validation_profile");
+            object.remove("refused_request");
+            object.insert("record_version".into(), json!(RECORD_VERSION_COMMANDS));
+            object.insert("semantic_profile".into(), json!("0.8"));
+            if record.commands.is_none() {
+                object.insert(
+                    "commands".into(),
+                    json!({"declarations":[],"types":[],"intents":[]}),
+                );
+            }
+        }
+        if let Some(trace) = common["trace"].as_array_mut() {
+            for step in trace {
+                if let Some(object) = step.as_object_mut() {
+                    object.remove("subject");
+                    object.remove("obligation");
+                    object.remove("observations");
+                }
+            }
+        }
+        let bag = validate_record07(&common)?;
+        let _ = (
+            record.behavior_version,
+            record.data_version,
+            record.git_revision,
+            record.action,
+            record.state,
+            record.input,
+            record.context,
+            record.reasons,
+        );
+        Ok(bag)
+    }
 }

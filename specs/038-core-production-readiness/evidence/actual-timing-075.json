@@ -1,0 +1,763 @@
+{
+  "format": "core038.actual-timing-comparison075.v1",
+  "all_non_timing_products_exact": true,
+  "files": [
+    {
+      "path": "journal/journal-00000000000000000000.json",
+      "bytes": 83096,
+      "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+    },
+    {
+      "path": "journal/journal-00000000000000000001.json",
+      "bytes": 120750,
+      "sha256": "333f1c846221d6bc37b987d4069cf5283136a78c9dbb7dfb9597b9385cadb4c3"
+    },
+    {
+      "path": "journal/journal-00000000000000000002.json",
+      "bytes": 121157,
+      "sha256": "62960a11d4b0dad94c117807ecd9e61105dcda01cc4c06ff10e5d2c68249aded"
+    },
+    {
+      "path": "journal/journal-00000000000000000003.json",
+      "bytes": 120750,
+      "sha256": "2abc10df9df6688c64ffba0887f156b239e9ea1e40f7c71a34f2fe2443dfb3ef"
+    },
+    {
+      "path": "journal/journal-00000000000000000004.json",
+      "bytes": 121157,
+      "sha256": "8f833226b1dad89a808ce9a1e8ef8d62386664417e1dcb1ce38cb13b5663db01"
+    },
+    {
+      "path": "journal/journal-00000000000000000005.json",
+      "bytes": 120750,
+      "sha256": "11facc09f90897f6f129c6aca6093661a3544b658782da72e0d0573dca7393f5"
+    },
+    {
+      "path": "journal/journal-00000000000000000006.json",
+      "bytes": 121157,
+      "sha256": "edf1c2825fabac092763fb64dc86419a59678c8948d04a229ed6ef44efa2625d"
+    },
+    {
+      "path": "journal/journal-00000000000000000007.json",
+      "bytes": 120750,
+      "sha256": "e3026a215765aed0b4efd464d7edd495dc6c1adb08d3c9cbcc59838d4dda32a1"
+    },
+    {
+      "path": "journal/journal-00000000000000000008.json",
+      "bytes": 121157,
+      "sha256": "3fc1363b07e44c19f5217b1ccd94afea3287db90384b4c8a31070ae54dd4ee24"
+    },
+    {
+      "path": "journal/journal-00000000000000000009.json",
+      "bytes": 120751,
+      "sha256": "2064bb95c950b0c3d229bd134c4946751e2964d540ecf06cc7f5345f30c7d8f6"
+    },
+    {
+      "path": "journal/journal-00000000000000000010.json",
+      "bytes": 121163,
+      "sha256": "6798e31a47611f2bc949496ac5d08674f55d821c6c6ec35aa37a577a82a90f92"
+    },
+    {
+      "path": "journal/operation-operation-0000.json",
+      "bytes": 330938,
+      "sha256": "e63752171783d89bc47142c0d02d700ca9755ef97c6112a94008c6907c1971f3"
+    },
+    {
+      "path": "journal/operation-operation-0001.json",
+      "bytes": 332369,
+      "sha256": "4dafe05216b7e08e7433dc7d5ff92d4bcbdffd29d0c7af538133ab1da443375f"
+    },
+    {
+      "path": "journal/writer.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "observations/actual-0000.json.gz",
+      "bytes": 28168,
+      "sha256": "db1a701760d985117df677a3874d2cf3d52741406a44211ad7ff5953e855c150"
+    },
+    {
+      "path": "observations/actual-0001.json.gz",
+      "bytes": 29365,
+      "sha256": "4d1e5f9fcab2e0fefa5836d21760f22771538cb979c9bc4777385e25ffdafd3c"
+    },
+    {
+      "path": "observations/reference-0000.json.gz",
+      "bytes": 28168,
+      "sha256": "db1a701760d985117df677a3874d2cf3d52741406a44211ad7ff5953e855c150"
+    },
+    {
+      "path": "observations/reference-0001.json.gz",
+      "bytes": 29365,
+      "sha256": "4d1e5f9fcab2e0fefa5836d21760f22771538cb979c9bc4777385e25ffdafd3c"
+    },
+    {
+      "path": "responses/response-0000.json",
+      "bytes": 104332,
+      "sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497"
+    },
+    {
+      "path": "responses/response-0001.json",
+      "bytes": 104770,
+      "sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+    },
+    {
+      "path": "restart-contract.json",
+      "bytes": 822,
+      "sha256": "68b3776aa62282fd6294747c2c75305476fdbfe498fbc1b78b300b3f4c06e71b"
+    }
+  ],
+  "result": {
+    "format": "core038.actual-timing075.v1",
+    "timings": [
+      {
+        "stage": "other",
+        "area": "core.canonical_encode",
+        "tag": "",
+        "calls": 33978,
+        "wall_ns": 290415349
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.safety_inventory.v1",
+        "calls": 1,
+        "wall_ns": 63290
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.model.v1",
+        "calls": 3,
+        "wall_ns": 21732
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.safety_policy_set.v1",
+        "calls": 1,
+        "wall_ns": 5703
+      },
+      {
+        "stage": "other",
+        "area": "core.decode_strict",
+        "tag": "",
+        "calls": 117,
+        "wall_ns": 80602511
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.evidence_policy.v2",
+        "calls": 2,
+        "wall_ns": 20177
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.store_genesis.v2",
+        "calls": 16,
+        "wall_ns": 3586914
+      },
+      {
+        "stage": "other",
+        "area": "store.document_hash",
+        "tag": "behavior.store_genesis.v2",
+        "calls": 16,
+        "wall_ns": 12042322
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.entity_content.v1",
+        "calls": 11802,
+        "wall_ns": 42422335
+      },
+      {
+        "stage": "other",
+        "area": "store.document_hash",
+        "tag": "behavior.entity_content.v1",
+        "calls": 11802,
+        "wall_ns": 63430936
+      },
+      {
+        "stage": "other",
+        "area": "journal.read",
+        "tag": "",
+        "calls": 14741,
+        "wall_ns": 137025993
+      },
+      {
+        "stage": "other",
+        "area": "journal.refresh",
+        "tag": "",
+        "calls": 14730,
+        "wall_ns": 420619843
+      },
+      {
+        "stage": "other",
+        "area": "journal.publish",
+        "tag": "",
+        "calls": 9,
+        "wall_ns": 136425381
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.candidate_transition.v2",
+        "calls": 262,
+        "wall_ns": 362572024
+      },
+      {
+        "stage": "other",
+        "area": "store.document_hash",
+        "tag": "behavior.candidate_transition.v2",
+        "calls": 131,
+        "wall_ns": 300963920
+      },
+      {
+        "stage": "other",
+        "area": "store.candidate_compute",
+        "tag": "",
+        "calls": 131,
+        "wall_ns": 1567370257
+      },
+      {
+        "stage": "other",
+        "area": "store.candidate_budget",
+        "tag": "",
+        "calls": 21,
+        "wall_ns": 38275326
+      },
+      {
+        "stage": "other",
+        "area": "store.candidate_normalize",
+        "tag": "",
+        "calls": 225,
+        "wall_ns": 1651870385
+      },
+      {
+        "stage": "other",
+        "area": "core.invocation_encode",
+        "tag": "",
+        "calls": 18,
+        "wall_ns": 19316320
+      },
+      {
+        "stage": "other",
+        "area": "store.rederive",
+        "tag": "",
+        "calls": 26,
+        "wall_ns": 556593715
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.commit_bundle.v2",
+        "calls": 139,
+        "wall_ns": 163836885
+      },
+      {
+        "stage": "other",
+        "area": "store.document_hash",
+        "tag": "behavior.commit_bundle.v2",
+        "calls": 139,
+        "wall_ns": 340418643
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.transition_record.v2",
+        "calls": 77,
+        "wall_ns": 91198869
+      },
+      {
+        "stage": "other",
+        "area": "store.document_hash",
+        "tag": "behavior.transition_record.v2",
+        "calls": 77,
+        "wall_ns": 183743738
+      },
+      {
+        "stage": "other",
+        "area": "store.record_hash",
+        "tag": "",
+        "calls": 238,
+        "wall_ns": 375175830
+      },
+      {
+        "stage": "other",
+        "area": "harness.capture_clone",
+        "tag": "",
+        "calls": 18,
+        "wall_ns": 9453672
+      },
+      {
+        "stage": "other",
+        "area": "store.commit",
+        "tag": "",
+        "calls": 18,
+        "wall_ns": 887427835
+      },
+      {
+        "stage": "other",
+        "area": "core.decode_closed",
+        "tag": "",
+        "calls": 11,
+        "wall_ns": 29055712
+      },
+      {
+        "stage": "other",
+        "area": "store.full_validation",
+        "tag": "",
+        "calls": 12,
+        "wall_ns": 130930064
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.safety_snapshot_export.v1",
+        "calls": 4,
+        "wall_ns": 763575
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.safety_dependency.v1",
+        "calls": 12,
+        "wall_ns": 995923
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.safety_state_validator.v1",
+        "calls": 4,
+        "wall_ns": 760345
+      },
+      {
+        "stage": "other",
+        "area": "core.tagged_hash",
+        "tag": "behavior.safety_state_validation.v1",
+        "calls": 4,
+        "wall_ns": 109172
+      },
+      {
+        "stage": "prepare",
+        "area": "journal.read",
+        "tag": "",
+        "calls": 33,
+        "wall_ns": 190785
+      },
+      {
+        "stage": "prepare",
+        "area": "journal.refresh",
+        "tag": "",
+        "calls": 33,
+        "wall_ns": 296707
+      },
+      {
+        "stage": "prepare",
+        "area": "store.record_hash",
+        "tag": "",
+        "calls": 14,
+        "wall_ns": 9109
+      },
+      {
+        "stage": "prepare",
+        "area": "core.canonical_encode",
+        "tag": "",
+        "calls": 294,
+        "wall_ns": 3275931
+      },
+      {
+        "stage": "prepare",
+        "area": "core.tagged_hash",
+        "tag": "behavior.candidate_transition.v2",
+        "calls": 4,
+        "wall_ns": 5249310
+      },
+      {
+        "stage": "prepare",
+        "area": "store.document_hash",
+        "tag": "behavior.candidate_transition.v2",
+        "calls": 2,
+        "wall_ns": 5575246
+      },
+      {
+        "stage": "prepare",
+        "area": "store.candidate_compute",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 29630852
+      },
+      {
+        "stage": "prepare",
+        "area": "store.candidate_budget",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 3634886
+      },
+      {
+        "stage": "prepare",
+        "area": "store.candidate_normalize",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 37719497
+      },
+      {
+        "stage": "prepare",
+        "area": "total",
+        "tag": "prepare",
+        "calls": 2,
+        "wall_ns": 63619468
+      },
+      {
+        "stage": "commit",
+        "area": "core.invocation_encode",
+        "tag": "",
+        "calls": 4,
+        "wall_ns": 3565753
+      },
+      {
+        "stage": "commit",
+        "area": "core.canonical_encode",
+        "tag": "",
+        "calls": 574,
+        "wall_ns": 8889649
+      },
+      {
+        "stage": "commit",
+        "area": "core.decode_strict",
+        "tag": "",
+        "calls": 10,
+        "wall_ns": 9915090
+      },
+      {
+        "stage": "commit",
+        "area": "core.retained_replay",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 41146740
+      },
+      {
+        "stage": "commit",
+        "area": "store.provenance_capture",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 45361908
+      },
+      {
+        "stage": "commit",
+        "area": "journal.read",
+        "tag": "",
+        "calls": 45,
+        "wall_ns": 415337
+      },
+      {
+        "stage": "commit",
+        "area": "journal.refresh",
+        "tag": "",
+        "calls": 43,
+        "wall_ns": 477713
+      },
+      {
+        "stage": "commit",
+        "area": "journal.publish",
+        "tag": "",
+        "calls": 4,
+        "wall_ns": 72290029
+      },
+      {
+        "stage": "commit",
+        "area": "store.record_hash",
+        "tag": "",
+        "calls": 20,
+        "wall_ns": 13325127
+      },
+      {
+        "stage": "commit",
+        "area": "store.candidate_normalize",
+        "tag": "",
+        "calls": 10,
+        "wall_ns": 2104566
+      },
+      {
+        "stage": "commit",
+        "area": "store.rederive",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 24765480
+      },
+      {
+        "stage": "commit",
+        "area": "core.tagged_hash",
+        "tag": "behavior.entity_content.v1",
+        "calls": 2,
+        "wall_ns": 18156
+      },
+      {
+        "stage": "commit",
+        "area": "store.document_hash",
+        "tag": "behavior.entity_content.v1",
+        "calls": 2,
+        "wall_ns": 25102
+      },
+      {
+        "stage": "commit",
+        "area": "core.tagged_hash",
+        "tag": "behavior.commit_bundle.v2",
+        "calls": 6,
+        "wall_ns": 7169628
+      },
+      {
+        "stage": "commit",
+        "area": "store.document_hash",
+        "tag": "behavior.commit_bundle.v2",
+        "calls": 6,
+        "wall_ns": 14700860
+      },
+      {
+        "stage": "commit",
+        "area": "core.tagged_hash",
+        "tag": "behavior.transition_record.v2",
+        "calls": 4,
+        "wall_ns": 4704372
+      },
+      {
+        "stage": "commit",
+        "area": "store.document_hash",
+        "tag": "behavior.transition_record.v2",
+        "calls": 4,
+        "wall_ns": 9491307
+      },
+      {
+        "stage": "commit",
+        "area": "harness.capture_clone",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 1106435
+      },
+      {
+        "stage": "commit",
+        "area": "store.commit",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 129400333
+      },
+      {
+        "stage": "commit",
+        "area": "total",
+        "tag": "commit",
+        "calls": 2,
+        "wall_ns": 220935889
+      },
+      {
+        "stage": "delivery",
+        "area": "core.invocation_encode",
+        "tag": "",
+        "calls": 2,
+        "wall_ns": 1763604
+      },
+      {
+        "stage": "delivery",
+        "area": "journal.read",
+        "tag": "",
+        "calls": 6,
+        "wall_ns": 39059
+      },
+      {
+        "stage": "delivery",
+        "area": "journal.refresh",
+        "tag": "",
+        "calls": 6,
+        "wall_ns": 82956
+      },
+      {
+        "stage": "delivery",
+        "area": "store.record_hash",
+        "tag": "",
+        "calls": 4,
+        "wall_ns": 1603
+      },
+      {
+        "stage": "delivery",
+        "area": "total",
+        "tag": "delivery",
+        "calls": 2,
+        "wall_ns": 27172779
+      }
+    ],
+    "native_result": {
+      "all_samples": [
+        {
+          "action": "finish",
+          "affected_entities": 1,
+          "all_eight_bytes": 472055,
+          "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+          "audit_ns": 235919375,
+          "commit_with_recovery_ns": 107147515,
+          "complete_ns": 151085632,
+          "decode_ns": 50412,
+          "delivery_ns": 10725122,
+          "directory_syncs": 1,
+          "exact_reply_history_record_support": true,
+          "file_syncs": 1,
+          "history": {
+            "format": "behavior.history_ref.v1",
+            "position": 9,
+            "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+            "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+            "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+          },
+          "index": 0,
+          "position": 9,
+          "prepare_ns": 33162171,
+          "product_plus_audit_ns": 387005007,
+          "reference_ns": 164819992,
+          "response_bytes": 104332,
+          "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+          "total_with_reference_ns": 551824999
+        },
+        {
+          "action": "activate",
+          "affected_entities": 1,
+          "all_eight_bytes": 473724,
+          "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+          "audit_ns": 218158995,
+          "commit_with_recovery_ns": 113798864,
+          "complete_ns": 161032180,
+          "decode_ns": 52253,
+          "delivery_ns": 16714576,
+          "directory_syncs": 1,
+          "exact_reply_history_record_support": true,
+          "file_syncs": 1,
+          "history": {
+            "format": "behavior.history_ref.v1",
+            "position": 10,
+            "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+            "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+            "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+          },
+          "index": 1,
+          "position": 10,
+          "prepare_ns": 30466074,
+          "product_plus_audit_ns": 379191175,
+          "reference_ns": 173095197,
+          "response_bytes": 104770,
+          "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+          "total_with_reference_ns": 552286372
+        }
+      ],
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 2247679062,
+          "including_audits_ns": 2483598437,
+          "operations": 1
+        }
+      ],
+      "analysis_ns": 3377426,
+      "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+      "debug_assertions": false,
+      "establishment_ns": 2096593430,
+      "final_audit_ns": 42577229,
+      "final_history": {
+        "format": "behavior.history_ref.v1",
+        "position": 10,
+        "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+        "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+        "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+      },
+      "format": "core038.complete-endpoint.v1",
+      "full_original_eight_observations": true,
+      "history_acquisition_ns": 1335434921,
+      "initial_history": 8,
+      "journal_creation_ns": 136110677,
+      "p50_ns": 151085632,
+      "p95_ns": 161032180,
+      "population": 256,
+      "program_ns": 1405179,
+      "sample_count": 2,
+      "samples": [
+        {
+          "action": "finish",
+          "affected_entities": 1,
+          "all_eight_bytes": 472055,
+          "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+          "audit_ns": 235919375,
+          "commit_with_recovery_ns": 107147515,
+          "complete_ns": 151085632,
+          "decode_ns": 50412,
+          "delivery_ns": 10725122,
+          "directory_syncs": 1,
+          "exact_reply_history_record_support": true,
+          "file_syncs": 1,
+          "history": {
+            "format": "behavior.history_ref.v1",
+            "position": 9,
+            "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+            "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+            "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+          },
+          "index": 0,
+          "position": 9,
+          "prepare_ns": 33162171,
+          "product_plus_audit_ns": 387005007,
+          "reference_ns": 164819992,
+          "response_bytes": 104332,
+          "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+          "total_with_reference_ns": 551824999
+        },
+        {
+          "action": "activate",
+          "affected_entities": 1,
+          "all_eight_bytes": 473724,
+          "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+          "audit_ns": 218158995,
+          "commit_with_recovery_ns": 113798864,
+          "complete_ns": 161032180,
+          "decode_ns": 52253,
+          "delivery_ns": 16714576,
+          "directory_syncs": 1,
+          "exact_reply_history_record_support": true,
+          "file_syncs": 1,
+          "history": {
+            "format": "behavior.history_ref.v1",
+            "position": 10,
+            "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+            "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+            "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+          },
+          "index": 1,
+          "position": 10,
+          "prepare_ns": 30466074,
+          "product_plus_audit_ns": 379191175,
+          "reference_ns": 173095197,
+          "response_bytes": 104770,
+          "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+          "total_with_reference_ns": 552286372
+        }
+      ],
+      "scope": "All eight complete originals compared against separate ordinary InMemory execution. Unchanged external Safety snapshot validation. Full argument capture copy is included in product time; complete materialization, independent Journal observer, gzip preservation and comparisons are charged in audit/reference times. This is diagnostic performance evidence, not static Safety certification or whole-product acceptance.",
+      "warmup": 0,
+      "whole_product_complete": false
+    },
+    "binary_sha256": "75a06d4a8eeb64c7ce8204d6a6d255bf649064c574afe2dce8ccfd7ed8edb0bc",
+    "compiled_native_source_manifest": {
+      "bytes": 253483,
+      "path": "source-inputs-410cdb42d45c5cf3b60c48e5092df38ab84043a689d6b04d6e4f2a91b5b7ea86.json",
+      "root_id": "work",
+      "sha256": "410cdb42d45c5cf3b60c48e5092df38ab84043a689d6b04d6e4f2a91b5b7ea86"
+    },
+    "runtime_native_source_manifest": {
+      "bytes": 253482,
+      "path": "source-inputs-2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d.json",
+      "root_id": "work",
+      "sha256": "2a11ddec1c8ad8d1daa2b14020982d70b1b4f177eed7021e5d0cbabf5b72376d"
+    },
+    "scope": "Two-operation temporary diagnostic variant. Inclusive intervals overlap. Counts and durations may not be summed indiscriminately or treated as product quantiles. Every actual/reference full original is preserved. No new mathematical or production acceptance.",
+    "whole_product_complete": false
+  },
+  "production_sources_restored": true,
+  "whole_product_complete": false
+}

@@ -1,0 +1,119 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-052",
+  "source_git_parent": "4917d55b450437ab7e0d99ee743eb690f2933f31",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "c32e5a1dbc1df566462deb583803ee9af3c0900f8f9f2dbab1e87ed9cbee86a3",
+  "subject_sha256": "9d69dc9f8d6dac8953fba58c00e64cb6dc6bcfae5460f41c059c8114bd1aa200",
+  "source_after_sha256": "8e3a7cd122e065cce3d10302a1a628d7a66de76f3451f593c4055f73072e7bd6",
+  "files_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8.json",
+    "root_id": "work",
+    "sha256": "2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8"
+  },
+  "native_input_files_rechecked": 1631,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1996,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 259,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 22.064
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 13.587
+    }
+  ],
+  "public_surface_items": 150,
+  "wall_ns": 1391430977231,
+  "profile_sha256": "b08b8f3b30101b96f54194bf1f02eab3b139cb068416b62990d987da9c8a012f",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11171984,
+      "sha256": "a05e5bf5c1f210673099388adaef7be017a2f4646fdaf968117ff32d4195550c"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10966944,
+      "sha256": "9c15774d80b76125ad8cccc5ca7bffe29f0dada1db7f3bc8b4b8e11ad733c6a1"
+    }
+  ],
+  "qa_configuration": {
+    "documentation": "https://doc.rust-lang.org/cargo/reference/profiles.html#overrides",
+    "files": [
+      {
+        "bytes": 111,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075.toml",
+        "sha256": "1cfd39e28f89f5c78414529350456babf3b9a3f305e114bd7f8d9cc70b5454a8"
+      },
+      {
+        "bytes": 215,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075-bin/cargo",
+        "sha256": "1089a367ef72b88872486fd67409952d61ea10dee32384b711a8b0b056167635"
+      }
+    ],
+    "format": "core038.canonical-qa-configuration075.v1",
+    "only_change": "behavior-core dev/test package codegen-units=17 to preserve historical3c library; opt1/debug0/assertions-on/overflow-on, exact canonical commands and all physical/per-run limits unchanged"
+  },
+  "protected_library_after": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libbehavior_core-3c84244afc5e1a4f.rlib",
+      "bytes": 20849212,
+      "sha256": "a7f8baf8ac27ee658ae946ec1f4eb1da171bde96e0bc51bb6b2ee0f073582730"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libbehavior_core-3c84244afc5e1a4f.rmeta",
+      "bytes": 3392105,
+      "sha256": "36c996c718eece16f1d56da22434ca50872b024c4a97c7843b1acf23732b6e16"
+    }
+  ],
+  "previous_native_quality": "evidence/current-native-quality-019.json",
+  "native_input_changes_since_previous": [
+    "crates/behavior-core/src/record.rs"
+  ],
+  "native_inputs_added_since_previous": [],
+  "source_frame_sha256": "3eb2466015969735a260602f4b9b6e7106b625c06b4317d567e07d4404fe0243",
+  "common_validator_body_byte_identical": true,
+  "genuine_decoder_red": {
+    "run": "record075-projection-red001",
+    "exit_code": 101,
+    "receipt_sha256": "96afad41ac06c971de91cd72ee06284073234690dd2d1a56f73a0b974b68e992",
+    "subject_sha256": "fc052cf1cc76697522d90501f3ed44a281d15206c176ab6c90b5094c4e94ec76",
+    "source_after_sha256": "bd8e335896ce029e78262cbeee88431f62b5450d3bfad81e30a47204c3b4a250"
+  },
+  "final_source_core_library_green": {
+    "run": "record075-core-all-green002",
+    "passed": 45,
+    "receipt_sha256": "9000f16ad3fa0e7f3a83ab633a547f9820eac0bc9397c6c248478887907dc04d",
+    "subject_sha256": "c74475bbd27ec3155b3c00c15359e0c5dd4e34a47a3f73c6a2db6d07eeac67eb",
+    "source_after_sha256": "7eae9b10c89fb5cb2276758f124f90077073f33b9ffe79886b9013eb4a6d63a1"
+  },
+  "derivation_controller_sha256": "85787b588617ae9165e12aa4bce9fecaff97b06cb87677dd1fc1233bb3c8e3b3",
+  "scope": "Complete current-source canonical suite for the one-file typed record projection. Core-only codegen-units17 preserves historical library; semantic compiler flags and full gate unchanged. The common validator body is byte-identical; genuine redundant-decode red and final-source45-test green retained. Canonical047 through051 remain incomplete resource-stopped attempts. This does not establish full source/stdlib/compiler/heap refinement, P1-P8/Safety, product latency/lifecycle or independent release acceptance.",
+  "whole_product_complete": false
+}

@@ -1,0 +1,3 @@
+# Prospective phase47 continuation
+
+Continue the full038 production goal through a short actual latency loop and test-backed native fixes, exact original outputs and all outstanding language/source/Safety/lifecycle/release obligations. Extend cumulative eligibility352800 to360000seconds only. Original clocks, boot, repair and every physical/per-run cap stay fixed. Phase46 expired; the direct lightweight selector red is not an admitted46 gate. The exact three-selector inverse is checked; require all six phase47 controls green before heavy work. No source/control edits or cleanup during a live supervised tree.
