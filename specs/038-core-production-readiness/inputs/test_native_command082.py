@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 from types import SimpleNamespace
 import unittest
@@ -79,6 +80,17 @@ class CommandTests(unittest.TestCase):
             capture(self.work, 'setup', ['recorded-tool'], {}, expected={0}, timeout=5, spawn=broken)
         record = json.loads((self.work / 'setup.command.json').read_text())
         self.assertIn('SubprocessError', record['error'])
+
+    def test_artifact_file_limit_is_separate_from_log_read_bound(self):
+        artifact = self.work / 'compiled-artifact'
+        program = "from pathlib import Path; Path(" + repr(str(artifact)) + ").write_bytes(b'x'*33); print('ok')"
+        result = capture(self.work, 'artifact', [sys.executable, '-c', program], {},
+                         expected={0}, timeout=5, max_bytes=16, file_limit_bytes=64)
+        self.assertEqual(result[1], b'ok\n')
+        self.assertEqual(artifact.stat().st_size, 33)
+        with self.assertRaises(ValueError):
+            capture(self.work, 'logs-still-bounded', ['recorded-tool'], {}, expected={0}, timeout=5,
+                    spawn=self.fake(), max_bytes=4, file_limit_bytes=64)
 
 
 if __name__ == '__main__':

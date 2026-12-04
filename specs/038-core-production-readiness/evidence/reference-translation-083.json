@@ -1,0 +1,160 @@
+{
+  "format": "core038.reference-translation083.v1",
+  "run": "graph083-references003",
+  "artifact": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/graph083references003/behavior_core.llbc",
+    "bytes": 611032,
+    "sha256": "03e34675f56b91c8b698ae2576f3c618f388bc600eb2ee7351570afe4bf286fa"
+  },
+  "body_closure": {
+    "format": "core038.graph-actual-body083.v1",
+    "actual_options": {
+      "ullbc": false,
+      "no_code_duplication": false,
+      "precise_drops": false,
+      "mir": "Promoted",
+      "rustc_args": [],
+      "targets": [],
+      "sysroot": "default",
+      "monomorphize": false,
+      "monomorphize_mut": null,
+      "start_from": [
+        "crate::admit::graph::references"
+      ],
+      "start_from_if_exists": [],
+      "start_from_attribute": [],
+      "start_from_pub": false,
+      "start_from_global_ctors": false,
+      "include": [],
+      "opaque": [],
+      "exclude": [],
+      "extract_opaque_bodies": false,
+      "translate_all_methods": false,
+      "eager_vtables": false,
+      "duplicate_defaulted_methods": false,
+      "lift_associated_types": [
+        "*"
+      ],
+      "hide_marker_traits": true,
+      "hide_allocator": true,
+      "no_doc_comments": false,
+      "remove_unused_clauses": false,
+      "remove_unused_self_clauses": true,
+      "remove_adt_clauses": true,
+      "desugar_drops": false,
+      "resugar_drops": false,
+      "detect_drop_flags": false,
+      "ops_to_function_calls": true,
+      "index_to_function_calls": true,
+      "treat_box_as_builtin": true,
+      "no_gen_tuple_structs": true,
+      "raw_consts": false,
+      "inline_anon_consts": false,
+      "consts": null,
+      "reconstruct_fallible_operations": true,
+      "reconstruct_panic_calls": true,
+      "reconstruct_asserts": true,
+      "reconstruct_matches": true,
+      "deallocate_all_locals": true,
+      "unbind_item_vars": true,
+      "print_original_ullbc": false,
+      "print_ullbc": false,
+      "print_built_llbc": false,
+      "print_llbc": false,
+      "print_layouts": false,
+      "print_safety": false,
+      "dest_dir": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/graph083references003",
+      "dest_file": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/graph083references003/behavior_core.llbc",
+      "no_dedup_serialized_ast": false,
+      "format": null,
+      "run_with_minirust": false,
+      "no_serialize": false,
+      "skip_borrowck": false,
+      "erase_body_lifetimes": false,
+      "no_typecheck": false,
+      "no_normalize": false,
+      "no_reorder_decls": false,
+      "no_compute_layout_guarantees": false,
+      "abort_on_error": false,
+      "error_on_warnings": true,
+      "preset": "Aeneas"
+    },
+    "roots": [
+      {
+        "id": 11,
+        "name": [
+          {
+            "Ident": [
+              "behavior_core",
+              0
+            ]
+          },
+          {
+            "Ident": [
+              "admit",
+              0
+            ]
+          },
+          {
+            "Ident": [
+              "graph",
+              0
+            ]
+          },
+          {
+            "Ident": [
+              "references",
+              0
+            ]
+          }
+        ],
+        "source_text": "pub(crate) fn references(e: &WExpr, out: &mut BTreeSet<String>) {\n    match &e.kind {\n        WExprKind::Derived { name, .. } => {\n            out.insert(name.clone());\n        }\n        WExprKind::Op { args, .. } => {\n            for a in args {\n                references(a, out);\n            }\n        }\n        WExprKind::In { arg, .. }\n        | WExprKind::Wrap { arg, .. }\n        | WExprKind::Rescale { arg, .. }\n        | WExprKind::StrictUnwrap(arg)\n        | WExprKind::EnumMap { arg, .. } => references(arg, out),\n        WExprKind::Lambda { query, body, .. } => {\n            references(query, out);\n            references(body, out);\n        }\n        WExprKind::Lit { .. }\n        | WExprKind::Field { .. }\n        | WExprKind::Param(_)\n        | WExprKind::Select { .. } => {}\n    }\n}",
+        "body_sha256": "5dc13bc1c5b0a84ebff26e16dadb24241ce29e28b80cb3cce2827624a09292e2"
+      }
+    ],
+    "source_files": [
+      {
+        "path": "crates/behavior-core/src/lib.rs",
+        "bytes": 2424,
+        "sha256": "0af812796693f55661f89bf0c59a96bc618d76d665a2a1950190a7acba223698"
+      },
+      {
+        "path": "crates/behavior-core/src/admit/mod.rs",
+        "bytes": 7540,
+        "sha256": "4573b1951654a7c48f7584fea2cd0e1354f7b546980578096df4f8209a3bbb64"
+      },
+      {
+        "path": "crates/behavior-core/src/admit/graph.rs",
+        "bytes": 4994,
+        "sha256": "50ca0af0be030dabdb420ad3d799fbf75e25de080b8889b0401d910592a816b5"
+      },
+      {
+        "path": "crates/behavior-core/src/wire.rs",
+        "bytes": 51134,
+        "sha256": "56c7b0ec3dfd01b65bb6e0c6ca802f5d74418bd2fb371fb318f3a71b40f5aed3"
+      }
+    ],
+    "local_structured_bodies": 1,
+    "proof_status": "not_checked",
+    "native_correspondence": "unestablished",
+    "whole_product_complete": false,
+    "artifact": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/graph083references003/behavior_core.llbc",
+      "bytes": 611032,
+      "sha256": "03e34675f56b91c8b698ae2576f3c618f388bc600eb2ee7351570afe4bf286fa"
+    }
+  },
+  "packet": {
+    "path": "graph083-reference-translation.tar.xz",
+    "bytes": 137724,
+    "sha256": "6d9bb1c1314cc1f94d5a4a8dfa81029830a835a9ad4da70f83589a2a52ac3d7d",
+    "all_members_complete_and_byte_checked": true
+  },
+  "default_external_templates_contain_axioms": true,
+  "kernel_check_performed": false,
+  "full_admission_translated": false,
+  "source_correspondence": "unestablished",
+  "whole_orchestration_unit_qualification": "incomplete",
+  "production_source_changed": false,
+  "whole_product_complete": false
+}
