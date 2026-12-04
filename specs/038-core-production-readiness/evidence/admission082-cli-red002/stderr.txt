@@ -1,0 +1,21 @@
+error[E0425]: cannot find function `cli` in module `probe`
+  --> /data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_probe082_tests.rs:81:29
+   |
+81 |         let result = probe::cli(args.into_iter(), |_path| panic!("must not load"), &mut output);
+   |                             ^^^ not found in `probe`
+
+error[E0425]: cannot find function `cli` in module `probe`
+  --> /data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_probe082_tests.rs:86:24
+   |
+86 |     let error = probe::cli(vec!["fixture".into()].into_iter(), |path| {
+   |                        ^^^ not found in `probe`
+
+error[E0425]: cannot find function `cli` in module `probe`
+  --> /data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_probe082_tests.rs:92:12
+   |
+92 |     probe::cli(vec!["fixture".into()].into_iter(), |path| {
+   |            ^^^ not found in `probe`
+
+error: aborting due to 3 previous errors
+
+For more information about this error, try `rustc --explain E0425`.

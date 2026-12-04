@@ -1,0 +1,73 @@
+"""The publication parent and active user checkout are deliberately different."""
+import copy
+import hashlib
+from pathlib import Path
+import tempfile
+import unittest
+
+import publication082 as publication
+import git_tree_budget082 as budget
+from publication082 import validate_checkout
+
+
+class PublicationTests(unittest.TestCase):
+    def test_standalone_budget_selects_the_same_snapshot_as_the_publisher(self):
+        self.assertEqual(budget.selected_plan_path(), publication.ALT.parent / 'plan.json')
+
+    def test_snapshot_parent_is_not_the_active_checkout(self):
+        plan = dict(base='published081', active_head='user078', branch='research',
+                    original_index_sha256='opaque-index')
+        validate_checkout('user078', 'research', 'opaque-index', plan)
+        with self.assertRaises(ValueError):
+            validate_checkout('published081', 'research', 'opaque-index', plan)
+
+    def test_every_user_checkout_coordinate_is_preserved(self):
+        plan = dict(base='published081', active_head='user078', branch='research',
+                    original_index_sha256='opaque-index')
+        for head, branch, index in [('other', 'research', 'opaque-index'),
+                                    ('user078', 'other', 'opaque-index'),
+                                    ('user078', 'research', 'changed-index')]:
+            with self.assertRaises(ValueError):
+                validate_checkout(head, branch, index, plan)
+        self.assertEqual(plan, copy.deepcopy(plan))
+
+    def test_opaque_copy_preserves_bytes_and_rejects_bad_subject_before_write(self):
+        with tempfile.TemporaryDirectory(dir=publication.P / 'tmp', prefix='publication082-control-') as name:
+            root = Path(name)
+            source = root / 'source-index'
+            source.write_bytes(b'opaque test bytes')
+            expected = hashlib.sha256(source.read_bytes()).hexdigest()
+            publication.copy_opaque_index(source, root / 'good-index', expected, max_bytes=17)
+            self.assertEqual((root / 'good-index').read_bytes(), source.read_bytes())
+            for label, digest, bound in [('wrong-digest', '0' * 64, 17),
+                                          ('oversize', expected, 16)]:
+                target = root / label
+                with self.assertRaises(ValueError):
+                    publication.copy_opaque_index(source, target, digest, max_bytes=bound)
+                self.assertFalse(target.exists())
+
+    def test_remote_update_uses_expected_old_value_and_preserves_a_racing_peer(self):
+        for race in [False, True]:
+            remote = ['parent']
+            def invoke(args):
+                if args[0] == 'ls-remote':
+                    return (remote[0] + '\trefs/heads/research\n').encode()
+                self.assertEqual(args[0], 'push')
+                if race:
+                    remote[0] = 'peer'
+                leases = [arg for arg in args if arg.startswith('--force-with-lease=')]
+                if leases and leases != ['--force-with-lease=refs/heads/research:' + remote[0]]:
+                    raise RuntimeError('remote compare-and-swap refused')
+                remote[0] = 'ours'
+                return b''
+            if race:
+                with self.assertRaises(RuntimeError):
+                    publication.push_snapshot('ours', 'parent', 'refs/heads/research', invoke)
+                self.assertEqual(remote[0], 'peer')
+            else:
+                publication.push_snapshot('ours', 'parent', 'refs/heads/research', invoke)
+                self.assertEqual(remote[0], 'ours')
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -184,3 +184,8 @@ The existing free check_expr reproducer also fails allocation. A private combine
 ## Complete private admission081
 
 The same7+9-helper candidate now yields a complete243589717-byte graph,694 local structured bodies and18 exact local source files. Charon/inspection succeed; Aeneas rejects seven mixed function/trait groups and five loop-control cases. All202 native module fixtures match both APIs and complete typed module/report bytes, with an actual compiled error-code mutant detected. This is diagnostic finite conformance: independent Standards retains an incomplete test-first/unit qualification gap in the new probe/orchestration. Neither the full native/analysis correspondence nor any new P1-P8 theorem is established. Production954/quality022 are unchanged and all whole-source roots remain open. See ../checkpoint-081.md and ../evidence/admission-feasibility-081.json.
+
+
+## Qualified finite native validation082
+
+New Rust probe/control/source-guard/process boundaries have actual test-first reds, five passing Rust tests and thirteen passing Python controls. Complete202 original module fixtures agree across both APIs, reports and typed bodies; actual typed-body omission and frozen Core error-code source mutations reject. Independent Spec/Standards inspect clean Native source/tree closure and exact source/plan bindings. This qualifies this finite validator, not a native P1-P8 theorem. Historical081 qualifications and all whole-source roots remain open; production954/quality022 are unchanged. See ../checkpoint-082.md and ../evidence/native-validation-082.json.

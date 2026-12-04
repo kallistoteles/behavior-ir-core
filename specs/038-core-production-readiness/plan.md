@@ -310,3 +310,21 @@ Publish the reviewable080/081 investigation and explicit unresolved readiness st
 
 
 Publication081 review repairs: a prepared-but-unstaged001 snapshot is retained. Before the new implementation, two additional unit cases fail on missing copy/CAS helpers. Four controls then pass: the actual opaque copy is capped15MiB within16MiB prepare growth, wrong size/hash refuses before destination creation, and simulated concurrent remote changes reject through an explicit expected-old lease. The commit parent/tree is revalidated before the leased push. Use fresh private work/ALT research-publication081002; no real user index bytes or active HEAD are changed.
+
+
+## Prospective native validation qualification082
+
+Keep all081 results and their historical qualification gap unchanged. Before a replacement probe implementation, freeze four complete original Native golden cases (empty admitted module, nonempty typed expression, admission refusal and decode refusal), unit controls for exact rows/batch order/empty input/malformed input and performed write/final-flush failures, and observe an actual missing-source compiler red. Then implement the tested probe boundary, require a typed-body omission source mutation to fail those tests, and rerun all202 frozen modules with exact original full observations and the existing actual Core error-code mutant. Test the Python batch/source-guard orchestration before its replacement implementation. Reuse only source/hash-bound existing Native081 libraries and dependencies, preserve original sources/streams and all physical/per-run limits. Prospective additional growth: cache48MiB, temporary64MiB, evidence/data96KiB under phase58. This supplies finite validation evidence only; it cannot establish native source P1-P8 or production readiness.
+
+
+## Actual082 resource deviation and read-only repair
+
+The96KiB evidence forecast omitted mandatory Native supervisor/source-context capture. The CLI-red001 attempt stops at DataFreeFloor before the compiler and is not accepted as a red or green test; tree/group close empty and Native sources remain unchanged. Mandatory setup crossed the unchanged Data floor by a small amount before worker admission; retain this deviation. Defer all further Data writes/builds until read/copy-only qualified evacuation restores that same floor. Three tests precede the new cleanup-only policy; wrong preserved bytes reject before unlink. The first cleanup uses an insufficient1GiB local Git mapping restriction and fails before unlink; the fresh trial uses the original8GiB limit, preserves complete Git/private bytes and metadata, then retires fourteen closed published duplicate files totaling1111164 gross Data bytes. Current954/a11f/quality022 and every protected artifact remain untouched. No floor/cap is lowered. Restore old manifests/context paths before historical consumers. Future Native082 runs prospectively reserve384KiB evidence/Data EACH, with captured-source/setup overhead included, plus64KiB documentation allowance.
+
+
+## Prospective isolated publication082
+
+Publish the completed qualified finite validation and retained resource/failure history over parent5bc8389, preserving activeHEAD5cb and the entire real user index. Reuse the reviewed081 opaque-copy/checkout/tree/leased-push boundaries with actual missing-module red/four green controls. Seed a new owned082 index from the latest081002 snapshot; do not mutate old snapshot indices. Prepare reserves16MiB cache; stage reserves20MiB including the<=15MiB index-lock replacement plus<=2MiB owned input payloads and a<=512KiB pack+index. Data reserve768KiB remains unchanged. Keep every absent historical parent blob, revalidate actual commit parent/tree before expected-old leased push, and verify remote afterward. No production/source theorem, main merge, deployment or trust/finality/identity change is selected.
+
+
+Publication082 review: standalone tree-budget plan selection used an inconsistent copied suffix. An actual missing-selector regression precedes the replacement helper; five controls pass. The helper now derives its plan from publisherALT, avoiding a second hardcoded work label. Both fresh review axes confirm the issue resolved with no remaining scoped finding. Source/closure/current-Native and actual remote/index checks remain mandatory.
