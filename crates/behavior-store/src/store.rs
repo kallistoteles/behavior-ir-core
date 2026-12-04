@@ -3490,9 +3490,9 @@ impl<B: Backend> Store<B> {
         let reproduced = if matches!(purpose, DecisionPurpose::Current)
             && let Some((prepared, hint)) = self.prepared_for(&snapshot)
         {
-            behavior_core::record::reproduce_prepared(
+            behavior_core::record::reproduce_prepared_value(
                 module,
-                &record.to_string(),
+                record,
                 &facts,
                 &prepared,
                 hint.as_ref(),

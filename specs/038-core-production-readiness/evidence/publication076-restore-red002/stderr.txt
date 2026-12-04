@@ -1,0 +1,27 @@
+.FF
+======================================================================
+FAIL: test_one_restore_failure_does_not_skip_other_originals (__main__.RestoreTests.test_one_restore_failure_does_not_skip_other_originals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication_restore076.py", line 39, in test_one_restore_failure_does_not_skip_other_originals
+    for row in self.rows[1:]:self.assertTrue(Path(row['path']).exists(),'later original must still be restored')
+                             ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: False is not true : later original must still be restored
+
+======================================================================
+FAIL: test_recovery_is_idempotent (__main__.RestoreTests.test_recovery_is_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication_restore076.py", line 41, in test_recovery_is_idempotent
+    self.run_finally();self.run_finally();self.assert_complete()
+                       ~~~~~~~~~~~~~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication_restore076.py", line 26, in run_finally
+    def run_finally(self):exec(self.code,self.ns)
+                          ~~~~^^^^^^^^^^^^^^^^^^^
+  File "actual-publication-finally", line 82, in <module>
+AssertionError
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.150s
+
+FAILED (failures=2)

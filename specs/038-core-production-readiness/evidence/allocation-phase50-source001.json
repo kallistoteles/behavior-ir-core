@@ -1,0 +1,29 @@
+{
+  "format": "core038.allocation-selector-source.v1",
+  "before": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/allocation-phase50-source001/before.py",
+    "bytes": 24944,
+    "sha256": "024e40c9331f67349c97982869ae024d0ce0118a714442cd0f85f2a87795b8ce"
+  },
+  "after": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/allocation-phase50-source001/after.py",
+    "bytes": 24986,
+    "sha256": "e6039f588f32debec3c9cecda567ac34ffbbfad934278fe03e508c51b7ca4fd3"
+  },
+  "patches": [
+    {
+      "before": "'phase48','phase49')",
+      "after": "'phase48','phase49','phase50')"
+    },
+    {
+      "before": "'phase49':'phase48'}",
+      "after": "'phase49':'phase48','phase50':'phase49'}"
+    },
+    {
+      "before": "'--phase48','--phase49')",
+      "after": "'--phase48','--phase49','--phase50')"
+    }
+  ],
+  "inverse_exact": true,
+  "all_physical_and_per_run_caps_unchanged": true
+}

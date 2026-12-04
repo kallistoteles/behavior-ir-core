@@ -1,0 +1,53 @@
+{
+  "format": "core038.incomplete-native-qa076.v1",
+  "run": "canonical-055",
+  "files_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe.json",
+    "root_id": "work",
+    "sha256": "a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe"
+  },
+  "exit_code": -9,
+  "stop_reason": "WallLimit",
+  "tree_empty": true,
+  "group_empty": true,
+  "leftovers_killed": false,
+  "source_unchanged": true,
+  "stages_started": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check"
+  ],
+  "rust_pass_occurrences": 1855,
+  "rust_failed_occurrences": 0,
+  "groups": 228,
+  "canonical_gate_passed": false,
+  "whole_product_complete": false,
+  "refs": {
+    "canonical-055/receipt.json": {
+      "bytes": 489561,
+      "sha256": "d20e965631f93073efbf1ae5f2e36df8ebe72cf158f3da440a8ed7f66d0fd594"
+    },
+    "canonical-055-subject.json": {
+      "bytes": 4307,
+      "sha256": "21f6c10f021b71e5f009a22ff98fecbe68e7080e09d3e9f8e1b0dae4bd5bd65f"
+    },
+    "canonical-055-source-after.json": {
+      "bytes": 314,
+      "sha256": "292f5d98fa0e649a030ff0fe06c56ccd5204f3ad5c8abc033fb07e1f1ebd9356"
+    },
+    "canonical-055/stdout.txt": {
+      "bytes": 28059,
+      "sha256": "afffcd3f28803f6c7daf387d6eae6765b1526d47de13928db58820d9e8a3cc99"
+    },
+    "canonical-055/stderr.txt": {
+      "bytes": 377,
+      "sha256": "5dc7559d2201c367bbdeec260190efb484fff0361cb1ca74346c0f904c4ae19d"
+    }
+  },
+  "scope": "WallLimit during determinism after workspace/prepared/incremental/build passed. No final-suite acceptance; physically closed, final Native source unchanged. Keep exact warmed debug caches for bounded unchanged retry."
+}

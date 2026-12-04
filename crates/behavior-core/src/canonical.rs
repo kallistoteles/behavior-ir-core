@@ -29,11 +29,18 @@ pub fn decode_strict(text: &str) -> Result<Value, CanonicalError> {
 /// Shallow canonical values already have unique keys and valid strings. Other
 /// values use the text codec, preserving its numeric/depth rejection and errors.
 pub fn strict_value(value: Value) -> Result<Value, CanonicalError> {
-    if reusable_strict_value(&value, 64) {
+    if borrow_strict_value(&value).is_some() {
         Ok(value)
     } else {
         decode_strict(&value.to_string())
     }
+}
+
+/// A borrowed value with exactly the same conservative codec precondition as
+/// `strict_value`. None requires the original text codec; it does not mean that
+/// the value is invalid (a deeper value can still pass that codec).
+pub(crate) fn borrow_strict_value(value: &Value) -> Option<&Value> {
+    reusable_strict_value(value, 64).then_some(value)
 }
 
 fn reusable_strict_value(value: &Value, remaining: usize) -> bool {

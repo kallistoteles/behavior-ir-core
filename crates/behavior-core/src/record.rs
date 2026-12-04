@@ -12,6 +12,11 @@ use serde_json::{Value as Json, json};
 
 use crate::semantic::module::Module;
 
+#[cfg(test)]
+thread_local! {
+    pub(crate) static REPLAY_TEXT_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
 #[derive(Debug, Clone)]
 pub struct DecisionRecord {
     json: Json,
@@ -376,11 +381,11 @@ pub fn reproduce_observed_with(
 /// inputs while keeping an otherwise authentic inner computation.
 pub(crate) fn reproduce_requested_with(
     module: &Module,
-    record: &str,
+    record: &Json,
     request: &Json,
     provider: &dyn crate::EvaluationFacts,
 ) -> Result<(DecisionRecord, crate::Observed), RecordError> {
-    reproduce_record(module, record, Some(provider), Some(request), None)
+    reproduce_record_value(module, record, Some(provider), Some(request), None)
         .map(Reproduced::into_parts)
 }
 
@@ -389,7 +394,7 @@ pub(crate) fn reproduce_requested_with(
 /// parent's inherited validity. Strict profile and full result checks stay below.
 pub(crate) fn reproduce_requested_retained(
     module: &Module,
-    record: &str,
+    record: &Json,
     request: &Json,
     provider: &dyn crate::EvaluationFacts,
     parent: &crate::eval::prepared::PreparedSnapshot,
@@ -402,7 +407,7 @@ pub(crate) fn reproduce_requested_retained(
         parent,
         hint: Some(hint),
     };
-    reproduce_record(module, record, Some(provider), Some(request), Some(&replay))
+    reproduce_record_value(module, record, Some(provider), Some(request), Some(&replay))
         .map(Reproduced::into_parts)
 }
 
@@ -422,12 +427,25 @@ pub fn reproduce_prepared(
     hint: Option<&crate::eval::prepared::CheckedEvaluation>,
 ) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
     let replay = PreparedReplay { parent, hint };
-    match reproduce_record(module, record, Some(provider), None, Some(&replay))? {
-        Reproduced::Checked(checked) => Ok(checked),
-        Reproduced::Ordinary(_) => Err(record_error(
-            "prepared reproduction requires the current profile",
-        )),
-    }
+    reproduce_record(module, record, Some(provider), None, Some(&replay))
+        .and_then(Reproduced::into_checked)
+}
+
+/// Store's existing JSON decision, with the same result and errors as passing
+/// its serialized text to `reproduce_prepared`. Canonical shallow values can be
+/// borrowed; unusual numbers/depth use the unchanged text codec. All profile,
+/// parent/request/source, provider and complete-result checks still execute.
+#[doc(hidden)]
+pub fn reproduce_prepared_value(
+    module: &Module,
+    record: &Json,
+    provider: &dyn crate::EvaluationFacts,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+    hint: Option<&crate::eval::prepared::CheckedEvaluation>,
+) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
+    let replay = PreparedReplay { parent, hint };
+    reproduce_record_value(module, record, Some(provider), None, Some(&replay))
+        .and_then(Reproduced::into_checked)
 }
 
 // Ordinary replay keeps ownership of its actual result. Prepared replay borrows
@@ -440,6 +458,14 @@ enum Reproduced {
 impl Reproduced {
     fn ordinary(pair: (DecisionRecord, crate::Observed)) -> Self {
         Self::Ordinary(Box::new(pair))
+    }
+    fn into_checked(self) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
+        match self {
+            Self::Checked(checked) => Ok(checked),
+            Self::Ordinary(_) => Err(record_error(
+                "prepared reproduction requires the current profile",
+            )),
+        }
     }
     fn record(&self) -> &DecisionRecord {
         match self {
@@ -462,9 +488,34 @@ fn reproduce_record(
     requested: Option<&Json>,
     prepared: Option<&PreparedReplay<'_>>,
 ) -> Result<Reproduced, RecordError> {
+    #[cfg(test)]
+    REPLAY_TEXT_DECODES.with(|count| count.set(count.get() + 1));
     let stored: Json = crate::canonical::decode_strict(record)
         .map_err(|e| record_error(format!("record is not valid JSON: {e}")))?;
-    let execution = replay_profile(module, &stored)?;
+    reproduce_decoded_record(module, &stored, provider, requested, prepared)
+}
+
+fn reproduce_record_value(
+    module: &Module,
+    record: &Json,
+    provider: Option<&dyn crate::EvaluationFacts>,
+    requested: Option<&Json>,
+    prepared: Option<&PreparedReplay<'_>>,
+) -> Result<Reproduced, RecordError> {
+    match crate::canonical::borrow_strict_value(record) {
+        Some(stored) => reproduce_decoded_record(module, stored, provider, requested, prepared),
+        None => reproduce_record(module, &record.to_string(), provider, requested, prepared),
+    }
+}
+
+fn reproduce_decoded_record(
+    module: &Module,
+    stored: &Json,
+    provider: Option<&dyn crate::EvaluationFacts>,
+    requested: Option<&Json>,
+    prepared: Option<&PreparedReplay<'_>>,
+) -> Result<Reproduced, RecordError> {
+    let execution = replay_profile(module, stored)?;
     let version = module.behavior_version();
     if stored["behavior_version"] != json!(version) {
         return Err(record_error(format!(
@@ -538,7 +589,7 @@ fn reproduce_record(
             crate::eval::evaluate_archived(module, &request_text, provider),
         ),
     };
-    match first_difference("", &stored, replayed.record().as_json()) {
+    match first_difference("", stored, replayed.record().as_json()) {
         None => Ok(replayed),
         Some(d) => Err(record_error(d)),
     }
@@ -1448,6 +1499,135 @@ mod decoded_projection_tests {
                 0,
                 "already decoded current fields must reach the common validator without another JSON codec pass"
             );
+        }
+    }
+
+    #[test]
+    fn borrowed_replay_preserves_complete_text_results_and_errors() {
+        let root =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/commands");
+        let module =
+            crate::admit(&std::fs::read_to_string(root.join("modules/receipt.json")).unwrap())
+                .unwrap();
+        let invocation: Json = serde_json::from_str(
+            &std::fs::read_to_string(root.join("records/receipt.invocation.json")).unwrap(),
+        )
+        .unwrap();
+        let legacy = invocation["outcome"]["record"].clone();
+        let request = json!({"action":legacy["action"]["name"],
+            "data_version":legacy["data_version"],"state":legacy["state"],
+            "input":legacy["input"],"context":legacy["context"],"facts":legacy["facts"]});
+        let (current, _) = crate::eval::evaluate_observed(&module, &request.to_string());
+        assert_eq!(current.as_json()["result"], "ALLOW");
+        let current = current.into_json();
+        assert_eq!(current["record_version"], "0.8");
+        let mut cases = vec![
+            legacy.clone(),
+            current.clone(),
+            Json::Null,
+            json!(false),
+            json!(7),
+        ];
+        for original in [&legacy, &current] {
+            for (field, replacement) in [
+                ("record_version", json!("unsupported")),
+                (
+                    "behavior_version",
+                    json!(format!("sha256:{}", "0".repeat(64))),
+                ),
+                ("validation_profile", json!("wrong")),
+                ("result", json!("DENY")),
+                (
+                    "commands",
+                    json!({"declarations":[],"types":[],"intents":[]}),
+                ),
+                ("git_revision", json!("changed-metadata")),
+                ("unknown_field", json!("\u{0}\"\\é雪")),
+            ] {
+                let mut value = original.clone();
+                value[field] = replacement;
+                cases.push(value);
+            }
+            for leaf in [json!(1.25), json!(-0.0), json!(i64::MIN), json!(u64::MAX)] {
+                for depth in [0, 63, 64, 65, 127, 128, 160] {
+                    let mut nested = leaf.clone();
+                    for _ in 0..depth {
+                        nested = json!([nested]);
+                    }
+                    let mut value = original.clone();
+                    value["codec_boundary"] = nested;
+                    cases.push(value);
+                }
+            }
+        }
+        let outcome = |result: Result<Reproduced, RecordError>| {
+            result
+                .map(|value| {
+                    let (record, observed) = value.into_parts();
+                    (
+                        record.as_json().clone(),
+                        record.diagnostics().clone(),
+                        observed.fields,
+                        observed.facts,
+                    )
+                })
+                .map_err(|error| error.to_string())
+        };
+        for (index, value) in cases.iter().enumerate() {
+            let expected = outcome(reproduce_record(
+                &module,
+                &value.to_string(),
+                None,
+                None,
+                None,
+            ));
+            let actual = outcome(reproduce_record_value(&module, value, None, None, None));
+            assert_eq!(
+                actual, expected,
+                "complete codec/replay boundary case {index}"
+            );
+        }
+        let provider = crate::facts::Facts::default();
+        let parent = crate::eval::prepared::PreparedSnapshot::new(&module, &provider)
+            .unwrap()
+            .unwrap();
+        let other_parent = crate::eval::prepared::PreparedSnapshot::new(&module, &provider)
+            .unwrap()
+            .unwrap();
+        let mut provider_request = request.clone();
+        provider_request.as_object_mut().unwrap().remove("facts");
+        let checked = parent.evaluate(&module, &provider_request.to_string(), &provider);
+        let prepared_outcome =
+            |result: Result<crate::eval::prepared::CheckedEvaluation, RecordError>| {
+                result
+                    .map(|value| {
+                        (
+                            value.record().as_json().clone(),
+                            value.record().diagnostics().clone(),
+                            value.observed().fields.clone(),
+                            value.observed().facts.clone(),
+                        )
+                    })
+                    .map_err(|error| error.to_string())
+            };
+        for value in cases {
+            for (parent, hint) in [
+                (&parent, None),
+                (&parent, Some(&checked)),
+                (&other_parent, Some(&checked)),
+            ] {
+                let expected = prepared_outcome(reproduce_prepared(
+                    &module,
+                    &value.to_string(),
+                    &provider,
+                    parent,
+                    hint,
+                ));
+                let actual = prepared_outcome(reproduce_prepared_value(
+                    &module, &value, &provider, parent, hint,
+                ));
+                assert_eq!(actual, expected, "prepared codec/replay boundary");
+            }
         }
     }
 

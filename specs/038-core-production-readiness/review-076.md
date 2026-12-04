@@ -1,0 +1,33 @@
+# Review076 — borrowed replay and evidence controls
+
+Review base: `5809d079702e6dbd8d11cda5aa33d6df078b6828`. Final Native subject: `a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe`, five changed Native files and1,631 complete inputs. The reviews below are read-only AI source reviews. They do not establish mathematical correspondence, independent release reproduction or product readiness.
+
+## Standards
+
+Fresh-context reviewer `/root/borrowed076_standards_review` reported zero documented violations and zero remaining material smells for the five Native files. The initial optional duplicate-result-conversion finding was resolved by `Reproduced::into_checked`; the two removed borrows preserve the replay body.
+
+Fresh-context reviewer `/root/borrowed076_controls_standards` reported no documented violations or material smells in the reviewed076 candidate, comparison, quality and retention controllers. Its final recheck confirmed protected-name rejection before classification, deterministic complete traversal, symlink rejection and actual source-backed red/green evidence for the guard repair. Frozen/versioned audit-controller copies were assessed as intentional.
+
+The reviewer retained a methodology limitation: dedicated tests-first history for every inherited archive/derivation helper was not established. This is unverified history, not a confirmed violation. Actual Native red/green evidence, complete-payload qualification and recorded failures are not represented as a retrospective tests-first history for all Python logic.
+
+The new debug-cache retention controller received a separate static recheck: no documented violations or material smells. Complete payloads, restoration maps, bounded temporary staging, barriers before unlink, final same-filesystem rename and protected/current application checks were assessed. The reviewer did not independently read or decode the retained executables.
+
+## Spec
+
+Fresh-context reviewer `/root/borrowed076_spec_review` found no material Native scope/correctness issue. The shared result conversion preserves the prior success/error behavior; source-only performance rebinding changes just `source_parent`, `native_source_manifest` and `source_pins`.
+
+Fresh-context reviewer `/root/borrowed076_controls_spec` found one P2 defect: `os.walk` could classify entries before the candidate/comparator rejected protected names, contrary to FR-013. The repair uses `guarded_inventory076.walk_regular_files`: candidate capture skips protected names and comparator inventory rejects them before metadata access. The genuine two-path red is `inventory076-red002`; `inventory076-green001` passes four controls, including complete nested/dotfile inventory and symlink rejection. `inventory076-red001` was a test-wrapper iterator setup failure and is explicitly excluded from the intended red. No protected artifact was created or inspected by these synthetic-entry controls.
+
+The final Spec recheck found no unresolved issue in those sources. A separate static check of `debug_test_cache_preserve076.py` found no material custody/resource/scope defect; the failed release build remains failed. The package recheck confirmed that `borrowed_retain076.py` includes the shared inventory helper/tests, exact source/failure frames, successful closed cohort prerequisites, complete original payloads and publication barriers for both target and evidence directory entries. Packaging had not executed at review time.
+
+Native QA is separately established by [quality021](evidence/current-native-quality-021.json): canonical056 closed successfully after all13 gates,1,998 Rust pass occurrences/259 result groups,42 Python checks and150 public items, with all1,631 Native inputs rechecked. Earlier47-Core/one-Store focused greens apply to the preceding source and remain labelled pre-final. Full endpoint measurements, packaging and their performed checks are separate evidence; these static reviews do not assert their completion.
+
+## Publication and performed follow-through
+
+The final public-only validation actually passed after the binding repair; [its report](evidence/complete-original-public-validation-076.json) is separate from the earlier reviewers' static conclusions. Fresh reviewers `/root/publication076_spec` and `/root/publication076_standards` inspected publication against base5809 and the same specification/constitution. Spec found a fail-fast restoration defect and then a temporary-file permission interruption window. Both were fixed before any temporary original removal; corrected red002/final green004 provide performed four-case restoration evidence. Final Spec recheck reports zero unresolved material findings; Standards reports no material custody issue. An optional duplicate Git file-identity calculation remains a non-blocking smell.
+
+Both reviewers separately inspected the two-archive checkout retirement controller and the isolated owned-blob Git pack installer: no material custody/staging-isolation finding. The retirement subsequently reconstructed every old archive member and original, verified exact private and published Git bytes, recorded durable restoration mappings, then retired only two checkout copies. Static review does not itself establish test-first history for every new archive/pack control, independent executable reproduction or full product readiness.
+
+Publication's first reserve attempt failed before removing originals or changing either index. Spec review then required a prospective post-restoration floor check. The final block checks actual prepared-index allocation, reclaimed old-index blocks and rounded restoration bytes plus1MiB headroom before installation. Final Spec/Standards rechecks report no remaining material custody issue. Performed isolated index controls pass four cases; these exercise the actual block with synthetic indexes and do not claim a full interruption proof. Current source frames verify the earlier restoration function/finally remain unchanged.
+
+The later 003 attempt stopped at its conservative post-restoration margin, before real-index replacement; all 186 originals were restored. The final retry uses measured changed-tree allocations at pinned loose compression, verifies the resulting root against actual write-tree, reuses existing repository blobs, and retains exact original index backups by immutable sharing. Both reviewers found no material issue in these revised controls or the two closed-cache actions. Sharing preserved every redundant cache path and full bytes; generated-index retention kept complete private gzip with a restoration map. Current physical caps and the data reserve are unchanged.

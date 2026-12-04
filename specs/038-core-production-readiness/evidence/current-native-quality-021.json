@@ -1,0 +1,200 @@
+{
+  "format": "core038.current-native-quality.v1",
+  "run": "canonical-056",
+  "source_git_parent": "5809d079702e6dbd8d11cda5aa33d6df078b6828",
+  "canonical_gate_passed": true,
+  "receipt_sha256": "2281ae47ceb691236a50b1e1b195cc9e4f47c9b390e2e7b46779ca7c0e6fcdd3",
+  "subject_sha256": "21f6c10f021b71e5f009a22ff98fecbe68e7080e09d3e9f8e1b0dae4bd5bd65f",
+  "source_after_sha256": "50533cb375579f8f863c6d23b15eb030a4d8b26d4a2f5e975866ae0dfbf5b84e",
+  "files_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe.json",
+    "root_id": "work",
+    "sha256": "a11f79827cc6223e367090b0ddf55fb0de2c3fe4d528c2bf1fdbc1317ef7efbe"
+  },
+  "native_input_files_rechecked": 1631,
+  "stages": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests",
+    "OK"
+  ],
+  "completed_gate_count": 13,
+  "rust_test_pass_occurrences": 1998,
+  "rust_test_failed_occurrences": 0,
+  "preexisting_ignored_occurrences": 34,
+  "test_result_groups": 259,
+  "python_tests": 42,
+  "python_suites": [
+    {
+      "tests": 11,
+      "reported_seconds": 22.312
+    },
+    {
+      "tests": 31,
+      "reported_seconds": 9.931
+    }
+  ],
+  "public_surface_items": 150,
+  "wall_ns": 2070751356877,
+  "profile_sha256": "b08b8f3b30101b96f54194bf1f02eab3b139cb068416b62990d987da9c8a012f",
+  "argv": [
+    "/data/repos/behavior-ir-core-033/scripts/gates.sh"
+  ],
+  "compiled_applications": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/behavior",
+      "bytes": 11174232,
+      "sha256": "5bc9bd12c371b5117258c83ef4a8e232ffe2070a8d8978118d4b6dda27c43b85"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/consumer/debug/examples/durable_commands",
+      "bytes": 10967928,
+      "sha256": "59676fc2cafbcc46b6993d69449d21a69e1df4b9a0e811231e069bca5b5e88e3"
+    }
+  ],
+  "qa_configuration": {
+    "documentation": "https://doc.rust-lang.org/cargo/reference/profiles.html#overrides",
+    "files": [
+      {
+        "bytes": 111,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075.toml",
+        "sha256": "1cfd39e28f89f5c78414529350456babf3b9a3f305e114bd7f8d9cc70b5454a8"
+      },
+      {
+        "bytes": 215,
+        "path": "specs/038-core-production-readiness/inputs/qa-record075-bin/cargo",
+        "sha256": "1089a367ef72b88872486fd67409952d61ea10dee32384b711a8b0b056167635"
+      }
+    ],
+    "format": "core038.canonical-qa-configuration075.v1",
+    "only_change": "behavior-core dev/test package codegen-units=17 to preserve historical3c library; opt1/debug0/assertions-on/overflow-on, exact canonical commands and all physical/per-run limits unchanged"
+  },
+  "protected_library_after": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libbehavior_core-3c84244afc5e1a4f.rlib",
+      "bytes": 20849212,
+      "sha256": "a7f8baf8ac27ee658ae946ec1f4eb1da171bde96e0bc51bb6b2ee0f073582730"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/libbehavior_core-3c84244afc5e1a4f.rmeta",
+      "bytes": 3392105,
+      "sha256": "36c996c718eece16f1d56da22434ca50872b024c4a97c7843b1acf23732b6e16"
+    }
+  ],
+  "previous_native_quality": "evidence/current-native-quality-020.json",
+  "native_input_changes_since_previous": [
+    "crates/behavior-core/src/canonical.rs",
+    "crates/behavior-core/src/invocation.rs",
+    "crates/behavior-core/src/invocation/replay.rs",
+    "crates/behavior-core/src/record.rs",
+    "crates/behavior-store/src/store.rs"
+  ],
+  "native_inputs_added_since_previous": [],
+  "initial_source_frame_sha256": "3159a736abd340acda4799b631c26276f8b9eed6ac5e9a98907fb09f84e19a14",
+  "final_source_reference_sha256": "84ffa7913310f490adca94f386512aa963133f3cc991ac7acd1b26d70b19ff2b",
+  "exact_source_rows": [
+    {
+      "path": "crates/behavior-core/src/record.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/0-before.rs",
+        "bytes": 60891,
+        "sha256": "4eb3cda3d6ae796da15573210533e77be565816c6c8e0a1037df4afaf6fcae50"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/0-final.rs",
+        "bytes": 68225,
+        "sha256": "0abdd8c61e263ea66ad66d44ce3010ec20231270d8a4a027ea3a455bb0f78122"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/invocation/replay.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/1-before.rs",
+        "bytes": 27741,
+        "sha256": "4a56445d66294d4165cd5a0bbf9ccb343b8a68dcd2c5e4d837ee3985c1d5c492"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/1-green.rs",
+        "bytes": 29421,
+        "sha256": "95831576423be6599b287b77d0f17a7ecec38baa34371288aff23d20611aceac"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/2-before.rs",
+        "bytes": 7926,
+        "sha256": "3bb4cb3e39463ccbc5fcd474a81b925f7138c280a949812c9976a99b48197a9c"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/2-green.rs",
+        "bytes": 8284,
+        "sha256": "6cd69b54c554c89e155cd4adcd9959832ab4b3a9d211a4b2c0ceeb1aba3fa8e3"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/invocation.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/3-before.rs",
+        "bytes": 56020,
+        "sha256": "b79798fd4b1247ca720901e5308a38f4b14c880fe115583d6363a5e99c82844c"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/3-green.rs",
+        "bytes": 55994,
+        "sha256": "873b9eab8c3b6d1db620cce61ebc42166bf047f736c02cca79905909b5981471"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/4-before.rs",
+        "bytes": 153981,
+        "sha256": "998914269ab204610d7ed8f6361f25bc16596fe5a4ed710c25abc9d58771d6cc"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/4-green.rs",
+        "bytes": 153974,
+        "sha256": "a7a1be7564de6710ef2f4a5cba2cb173621c565e60ae9f5f0d59ab85081ba4ab"
+      }
+    }
+  ],
+  "replay_body_identical_except_two_borrows": true,
+  "existing_codec_predicate_byte_identical": true,
+  "common_validator_body_byte_identical": true,
+  "genuine_decoder_red": {
+    "run": "borrowed076-red002",
+    "exit_code": 101,
+    "receipt_sha256": "2573434331ec842f47d8a6e274fb52bc74b67bab573171b8bca5e735e2d4437f",
+    "subject_sha256": "63cd9c03b7ff58f5f7d2748864b52fef078dce393ba763bffe2c83f1fff1dca9",
+    "source_after_sha256": "3df44bc7dec2298a7e0138beccff16a7112b70359e457a0a20dd6619d84a96e3"
+  },
+  "pre_final_scoped_core_green": {
+    "run": "borrowed076-core-green001",
+    "passed": 47,
+    "receipt_sha256": "84a66730838ef61c8195181ed53d1b14d1280ca68ea921eb1d7ab8ef6a96c9a0",
+    "subject_sha256": "fb972f696de733c617c3742ff3c98b37814e86a57c05ced00ad5e9c6c0937e8c",
+    "source_after_sha256": "0f08792cee4650a47f08f33442f460172e1b02585439cf01d9e9ce3285f9bd2d"
+  },
+  "pre_final_scoped_store_green": {
+    "run": "borrowed076-store-work001",
+    "passed": 1,
+    "receipt_sha256": "1a4f5df733d94a3ac9e3477ee1f3ee16b9444f90f89467df060b58d3a6a40879",
+    "subject_sha256": "dfe0c6c705666cd2b9279e7e22feb2e41890bbbb9004fec7b427424196adced0",
+    "source_after_sha256": "0a6a7c780751f9ed39bde2e47fc57d2a9aa3654e6eb121150e4dd6a238e34a2f"
+  },
+  "derivation_controller_sha256": "82ac288421538fbb93b919c58e3a3d14a76bda74a2aba4903b851824ffa1c2bd",
+  "scope": "Complete final-source canonical suite for five-file borrowed decision replay. Core-only codegen-units17 preserves historical library; semantic compiler flags and full gate unchanged. The replay body differs only by two borrow adjustments; the existing codec predicate and common validator are byte-identical. Scoped Core47/Store1 green runs precede the final record.rs Clippy/shared-result-helper correction and are explicitly pre-final. The setup failure borrowed076-red001 is not the genuine decoder red. Canonical053/054 retain Clippy/cache-stop failures;055 retains its incomplete WallLimit outcome after1855 passing occurrences. This does not establish full source/stdlib/compiler/heap refinement, P1-P8/Safety, product latency/lifecycle or independent release acceptance.",
+  "whole_product_complete": false
+}

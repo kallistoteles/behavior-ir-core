@@ -1,0 +1,99 @@
+{
+  "format": "core038.borrowed-replay-source076.v1",
+  "baseline_commit": "5809d079702e6dbd8d11cda5aa33d6df078b6828",
+  "baseline_native_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8.json",
+    "root_id": "work",
+    "sha256": "2298aae8b566f3cbb136c120933841bdd3e016a8ead066b430d6ca44794ad6c8"
+  },
+  "native_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-45a1d10e713e837251af690b55231af51ccfa1fb20a95d1abb0df829d46e2fcb.json",
+    "root_id": "work",
+    "sha256": "45a1d10e713e837251af690b55231af51ccfa1fb20a95d1abb0df829d46e2fcb"
+  },
+  "changed": [
+    "crates/behavior-core/src/canonical.rs",
+    "crates/behavior-core/src/invocation.rs",
+    "crates/behavior-core/src/invocation/replay.rs",
+    "crates/behavior-core/src/record.rs",
+    "crates/behavior-store/src/store.rs"
+  ],
+  "rows": [
+    {
+      "path": "crates/behavior-core/src/record.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/0-before.rs",
+        "bytes": 60891,
+        "sha256": "4eb3cda3d6ae796da15573210533e77be565816c6c8e0a1037df4afaf6fcae50"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/0-green.rs",
+        "bytes": 68218,
+        "sha256": "47a761130d55242fc45cd8b53fa98573c81fea6f6d998ee0660426ade5650913"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/invocation/replay.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/1-before.rs",
+        "bytes": 27741,
+        "sha256": "4a56445d66294d4165cd5a0bbf9ccb343b8a68dcd2c5e4d837ee3985c1d5c492"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/1-green.rs",
+        "bytes": 29421,
+        "sha256": "95831576423be6599b287b77d0f17a7ecec38baa34371288aff23d20611aceac"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/canonical.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/2-before.rs",
+        "bytes": 7926,
+        "sha256": "3bb4cb3e39463ccbc5fcd474a81b925f7138c280a949812c9976a99b48197a9c"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/2-green.rs",
+        "bytes": 8284,
+        "sha256": "6cd69b54c554c89e155cd4adcd9959832ab4b3a9d211a4b2c0ceeb1aba3fa8e3"
+      }
+    },
+    {
+      "path": "crates/behavior-core/src/invocation.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/3-before.rs",
+        "bytes": 56020,
+        "sha256": "b79798fd4b1247ca720901e5308a38f4b14c880fe115583d6363a5e99c82844c"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/3-green.rs",
+        "bytes": 55994,
+        "sha256": "873b9eab8c3b6d1db620cce61ebc42166bf047f736c02cca79905909b5981471"
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store.rs",
+      "before": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/4-before.rs",
+        "bytes": 153981,
+        "sha256": "998914269ab204610d7ed8f6361f25bc16596fe5a4ed710c25abc9d58771d6cc"
+      },
+      "after": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/borrowed-replay076001/4-green.rs",
+        "bytes": 153974,
+        "sha256": "a7a1be7564de6710ef2f4a5cba2cb173621c565e60ae9f5f0d59ab85081ba4ab"
+      }
+    }
+  ],
+  "replay_body_identical_except_shared_borrow": true,
+  "codec_precondition": "Existing reusable_strict_value(value,64), same exact text fallback for every other value.",
+  "red_setup_failure": "borrowed076-red001 (read fixture, not intended red; source reconstructed against exact compiled manifest)",
+  "genuine_red": "borrowed076-red002 (one actual nested text decode versus zero expected)",
+  "core_green": "borrowed076-core-green001",
+  "core_tests_passed": 47,
+  "store_validation_complete": false,
+  "full_native_qa_complete": false,
+  "whole_product_complete": false
+}

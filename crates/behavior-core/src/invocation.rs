@@ -1522,7 +1522,7 @@ fn reproduce_record_with_retained(
                 let reproduced = match retained {
                     Some((parent, hint)) => crate::record::reproduce_requested_retained(
                         module,
-                        &inner.to_string(),
+                        inner,
                         &request,
                         &evaluation_facts,
                         parent,
@@ -1530,7 +1530,7 @@ fn reproduce_record_with_retained(
                     ),
                     None => crate::record::reproduce_requested_with(
                         module,
-                        &inner.to_string(),
+                        inner,
                         &request,
                         &evaluation_facts,
                     ),

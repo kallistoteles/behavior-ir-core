@@ -613,6 +613,43 @@ mod tests {
         (module, record)
     }
 
+    #[test]
+    fn prepared_replay_reuses_decoded_decision_value() {
+        let root =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/commands");
+        let module =
+            crate::admit(&std::fs::read_to_string(root.join("modules/receipt.json")).unwrap())
+                .unwrap();
+        let text = std::fs::read_to_string(root.join("records/receipt.invocation.json")).unwrap();
+        let snapshot = Snapshot::decode(
+            &module,
+            &std::fs::read_to_string(root.join("snapshots/receipt.json")).unwrap(),
+        )
+        .unwrap()
+        .0
+        .unwrap();
+        let requested = RequestedInvocation::decode(
+            &std::fs::read_to_string(root.join("invocations/receipt.json")).unwrap(),
+        )
+        .unwrap()
+        .0
+        .unwrap();
+        let current = invoke_with_snapshot(&module, &requested, &snapshot).unwrap();
+        assert_eq!(current.inner_record().unwrap()["record_version"], "0.8");
+        for text in [text, current.to_json_string()] {
+            let prepared = prepare_invocation_replay(&module, &text).unwrap();
+            assert_eq!(prepared.stored["outcome"]["record_kind"], "decision");
+            crate::record::REPLAY_TEXT_DECODES.with(|count| count.set(0));
+            let reproduced = reproduce_invocation_replay(&module, &prepared).unwrap();
+            assert_eq!(reproduced.stored(), &prepared.stored);
+            assert_eq!(
+                crate::record::REPLAY_TEXT_DECODES.with(std::cell::Cell::get),
+                0,
+                "an already decoded canonical decision must not be encoded and decoded again"
+            );
+        }
+    }
+
     #[cfg(feature = "validation-work")]
     #[test]
     fn prepared_replay_reuses_decoded_refusal() {
