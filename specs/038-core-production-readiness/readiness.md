@@ -1,3 +1,5 @@
+Current assessment: [checkpoint078](checkpoint-078.md) and [full requirement matrix078](current-readiness-078.md). **Not production ready;15 completed/37 open.** Native quality021 remains current.
+
 Current checkpoint: [077 — current commit/delivery diagnosis](checkpoint-077.md). Current full requirement matrix: [assessment 077](current-readiness-077.md). Production Rust and quality021 are unchanged; full production readiness remains open.
 
 # Production readiness — open implementation ledger
