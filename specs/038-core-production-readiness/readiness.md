@@ -1,3 +1,5 @@
+Current checkpoint: [077 — current commit/delivery diagnosis](checkpoint-077.md). Current full requirement matrix: [assessment 077](current-readiness-077.md). Production Rust and quality021 are unchanged; full production readiness remains open.
+
 # Production readiness — open implementation ledger
 
 **Current assessment: [readiness076](current-readiness-076.md). Core is not production ready.** Quality021 passes all13 final-source Native gates; the complete-original experiment preserves outputs but still misses both large-population targets and demonstrates no useful total speedup over075. All requirements and success criteria are assessed in that matrix. The checkpoint notes below are historical evidence for their named sources, including statements that were current when written.
