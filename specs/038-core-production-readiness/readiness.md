@@ -4,7 +4,7 @@
 
 Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json),1631 files. [Quality022](evidence/current-native-quality-022.json) completes the13 unchanged applicable canonical gates on that source:2000 Rust pass occurrences,42 Python checks and150 public-surface items. The34 preexisting ignored occurrences are retained as such. This is native quality evidence, not whole-source proof or release acceptance.
 
-The latest increment is [checkpoint093](checkpoint-093.md): all52 affected modules in the272-module verification-library inventory rebuild312 runtime companions. The full consumer and complete registry delta pass; three unchanged Type0 expectations pass independent type/axiom/fresh-kernel checking over2,250 selected declarations in the3,236-file rebuilt context. Invalid proof and forced dispatch reject. Native Rust constructor/dictionary correspondence and a rebuilt/adopted translator remain open; production source is unchanged.
+The latest increment is [checkpoint094](checkpoint-094.md): dependency intake now rejects redirects before following, checks error provenance and uses explicit Nix configuration and invocation bindings. Twelve unchanged regression tests pass after actual reds; fresh read-only package/cache metadata jobs close0. Pinned upstream recipes identify compatible dependency candidates but no compiler is installed or translator rebuilt. [Checkpoint093](checkpoint-093.md) retains the52-module library rebuild and three Type0 model equations over2,250 selected declarations. Native Rust constructor/dictionary correspondence remains open; production source is unchanged.
 
 ## Current requirement matrix
 
