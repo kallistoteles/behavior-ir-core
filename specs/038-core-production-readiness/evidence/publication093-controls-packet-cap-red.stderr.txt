@@ -1,0 +1,22 @@
+E.F.......
+======================================================================
+ERROR: test_retry_reserves_pack_and_index_together_without_changing_original (__main__.PackBoundTests.test_retry_reserves_pack_and_index_together_without_changing_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication093.py", line 95, in test_retry_reserves_pack_and_index_together_without_changing_original
+    from publication_pack093 import PACK_LIMIT, validate_pack_size
+ModuleNotFoundError: No module named 'publication_pack093'
+
+======================================================================
+FAIL: test_complete_data_reserve_covers_measured087_failure (__main__.PublicationTests.test_complete_data_reserve_covers_measured087_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication093.py", line 80, in test_complete_data_reserve_covers_measured087_failure
+    self.assertEqual(publication.publication_data_growth(budget,4096),wanted)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1212416 != 1998848
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.016s
+
+FAILED (failures=1, errors=1)

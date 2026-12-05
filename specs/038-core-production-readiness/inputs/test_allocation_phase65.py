@@ -1,0 +1,88 @@
+"""SixtyFifth bounded continuation: preserved full chain, real current eligibility."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+R = Path(__file__).absolute().parents[3]
+sys.path.insert(0, str(R / "experiments/kernel037"))
+from runner import guarded, read, allocation_check
+sys.path.insert(0, str(Path(__file__).parent))
+from run import select_allocation
+F = R / "specs/038-core-production-readiness"
+P = Path("/var/tmp/behavior-ir-core036-v2/w039")
+
+class SixtyFifthAllocation(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="phase65-controls-", dir=guarded(P / "tmp"))
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        guarded(self.root / "inputs").mkdir()
+        self.values = [json.loads(read(F / "inputs" / ("allocation.json" if index == 1
+            else "allocation-phase" + str(index) + ".json"))) for index in range(1,66)]
+        self.write(rehash=True)
+
+    def write(self, rehash=False):
+        for index, value in enumerate(self.values):
+            name = "allocation.json" if index == 0 else "allocation-phase"+str(index+1)+".json"
+            if rehash and index:
+                parent = "allocation.json" if index == 1 else "allocation-phase"+str(index)+".json"
+                value["predecessor"]["sha256"] = hashlib.sha256(read(self.root / "inputs" / parent)).hexdigest()
+            guarded(self.root / "inputs" / name).write_text(json.dumps(value))
+
+    def test_complete_chain_and_current_eligibility(self):
+        selected = select_allocation(self.root,"phase65")
+        allocation_check(selected)
+        self.assertEqual(json.loads(read(selected))["engineering_cap_seconds"],489600)
+        for key in ["goal_created_utc_seconds","clock_sample_monotonic_ns","clock_sample_utc_ns","boot_id","repair_cap_seconds"]:
+            self.assertEqual(json.loads(read(selected))[key],self.values[0][key])
+
+    def test_each_clock_boot_and_repair_reset_is_rejected(self):
+        original = copy.deepcopy(self.values)
+        for key in ["goal_created_utc_seconds","clock_sample_monotonic_ns","clock_sample_utc_ns","boot_id","repair_cap_seconds"]:
+            self.values = copy.deepcopy(original)
+            self.values[64][key] = "forged" if key == "boot_id" else self.values[64][key]+1
+            self.write()
+            with self.assertRaisesRegex(ValueError,"PhaseAllocationIdentity"):
+                select_allocation(self.root,"phase65")
+
+    def test_rehashed_forged_earlier_phases_are_rejected(self):
+        original = copy.deepcopy(self.values)
+        for index in range(1,64):
+            self.values = copy.deepcopy(original)
+            self.values[index]["goal_created_utc_seconds"] += 1
+            self.write(rehash=True)
+            with self.assertRaisesRegex(ValueError,"PhaseAllocationIdentity"):
+                select_allocation(self.root,"phase65")
+
+    def test_extra_budget_wrong_parent_unknown_fields_are_rejected(self):
+        original = copy.deepcopy(self.values)
+        for change in [{"engineering_cap_seconds":489601},{"phase_extension_seconds":7201},
+            {"predecessor":{"path":"inputs/allocation.json","sha256":"0"*64}},
+            {"hidden_budget":1}]:
+            self.values = copy.deepcopy(original)
+            self.values[64].update(change)
+            self.write()
+            with self.assertRaisesRegex(ValueError,"PhaseAllocationIdentity"):
+                select_allocation(self.root,"phase65")
+
+    def test_prior_chain_bytes_default_and_unknown_phase(self):
+        before = [read(self.root / "inputs" / name)for name in
+            ["allocation.json","allocation-phase2.json","allocation-phase3.json"]]
+        self.assertEqual(select_allocation(self.root,"phase1"),self.root/"inputs/allocation.json")
+        select_allocation(self.root,"phase65")
+        self.assertEqual(before,[read(self.root / "inputs" / name)for name in
+            ["allocation.json","allocation-phase2.json","allocation-phase3.json"]])
+        with self.assertRaisesRegex(ValueError,"UnknownAllocationPhase"):
+            select_allocation(self.root,"phase999")
+
+    def test_elapsed_allocation_remains_refused(self):
+        expired = copy.deepcopy(self.values[64]);expired["engineering_cap_seconds"] = 1
+        path = guarded(self.root/"expired.json");path.write_text(json.dumps(expired))
+        with self.assertRaisesRegex(ValueError,"CumulativeGateAllocationExceeded"):
+            allocation_check(path)
+
+if __name__ == "__main__": unittest.main()

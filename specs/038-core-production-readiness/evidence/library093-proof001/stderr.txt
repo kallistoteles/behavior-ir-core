@@ -1,0 +1,24 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/library_proof093.py", line 57, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/library_proof093.py", line 56, in main
+    run_guarded(sources,action)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_batch082.py", line 10, in run_guarded
+    return action()
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/library_proof093.py", line 54, in action
+    result=check_declared_proof_reused091(project=W/'project',compiled=W/'compiled',sdk=sdk,backend=backend,env=env,modules=['LibraryConsumer093'],roots=json.loads(read(W/'stdmap-model092-roots.json')),expected_files={'LibraryConsumer093':plan['frozen_hashes']['project/LibraryConsumer093.lean']},out=W/'check',kernel_mode='selected-root-literal-replay-v2',imported_context=context,replay_tool=json.loads(read(W/'replay-tool.json')))
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/reused_proofs091.py", line 49, in check_declared_proof_reused091
+    prefix, verify_imports = declared_environment_v2(
+                             ~~~~~~~~~~~~~~~~~~~~~~~^
+        compiled=compiled,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        imported_context=imported_context,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/check_proofs.py", line 193, in declared_environment_v2
+    raise ValueError("DeclaredProofImportRoot")
+ValueError: DeclaredProofImportRoot

@@ -451,3 +451,8 @@ Six native construction tests pass and compiled consume-first mutation fails101;
 
 
 Publication092 retry: failed original pack/index688,779B exceeds unchanged512KiB old guard. Separately reviewed768KiB retry forecasts full pack/trees/ref storage within original physical limits;10predicate controls pass, full orchestration remains unqualified. See checkpoint-092.md and evidence/publication092-retry.json. Task acceptance unchanged:15complete37open.
+
+
+## Compatible iterator library closure093 (partial T007/T012)
+
+Actual compiler dependencies cover272 modules/1,909,517 source bytes; all52 affected modules rebuild312 fresh companions/48,656,716B. FullAeneas consumer0/wrongdispatch1 and full registry524-to525 exact1removed2added pass. Three unchanged Type0 expectations pass fresh type/axiom/default-kernel checks over2,250 selected declarations in the3,236-entry context; invalid proof rejects. Failed guard/preparation/packet/resource attempts and full originals remain retained. Native Rust constructor/dictionary/general ABI/heap/compiler refinement, compatible Aeneas binary, full P1-P8/language/lifecycle/release and50/100ms remain open. No task checkbox closes:15complete37open. See checkpoint-093.md and evidence/library093-assessment.json.
