@@ -1,0 +1,62 @@
+{
+  "format": "core038.complete-admission-stream084-result.v1",
+  "completed": [
+    "link-smoke",
+    "charon",
+    "inspector",
+    "aeneas-attempt"
+  ],
+  "charon_succeeded": true,
+  "inspection_succeeded": true,
+  "aeneas_exit_code": 2,
+  "aeneas_succeeded": false,
+  "artifact": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/admission084stream001/behavior_core.llbc.gz",
+    "bytes": 20015992,
+    "sha256": "06a006cd1191dc126c662db191cb85db2d13ef7d339d1a4d3d86f079dab2363f"
+  },
+  "proof_status": "not_checked",
+  "native_correspondence": "unestablished",
+  "whole_product_complete": false,
+  "run": "admission084-stream001",
+  "complete_raw_reference": {
+    "format": "core038.compressed-ir084.v1",
+    "raw_max_bytes": 268435456,
+    "compressed_max_bytes": 33554432,
+    "raw_bytes": 243703104,
+    "raw_sha256": "8d7bb5fe85071075f9e3a76545677982d7429d4da10dbef53827f3450c02393b",
+    "compressed_bytes": 20015992,
+    "compressed_sha256": "06a006cd1191dc126c662db191cb85db2d13ef7d339d1a4d3d86f079dab2363f"
+  },
+  "source_body_counts": {
+    "Structured": 685
+  },
+  "source_files": 18,
+  "counts": {
+    "type_decls": 345,
+    "fun_decls": 1239,
+    "global_decls": 694,
+    "trait_decls": 101,
+    "trait_impls": 740
+  },
+  "prior_loop_return_diagnostics_observed": 0,
+  "remaining_mixed_groups": [
+    "wire Serialize",
+    "wire WExpr/WExprKind Clone",
+    "semantic Expr/Query Clone"
+  ],
+  "native_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "production_source_changed": false,
+  "body_packet": {
+    "path": "admission084-body-closure.json.gz",
+    "decoded_bytes": 342413,
+    "decoded_sha256": "1705d9f3d4c558a7572892ff14f65afcceea90aa4f43b189264b1a004c5a8017"
+  },
+  "retention": "Complete gzip remains privately retained at its recorded path; it contains every raw IR byte, not only hashes. Reproduce from locked public source/configuration before any independent adoption claim.",
+  "qualification": "Complete-root diagnostic failed at Aeneas mixed recursive groups; no fresh Lean/source/compiler/library theorem or product acceptance."
+}
