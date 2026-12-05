@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_model_red092.py", line 53, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_model_red092.py", line 52, in main
+    run_guarded(sources,action)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_batch082.py", line 10, in run_guarded
+    return action()
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_model_red092.py", line 49, in action
+    code,out,err=capture(W,'lean-red',[str(Path(config['sdk'])/'bin/lean'),'-j1','-M4096','-R',str(W/'project'),'-o',str(W/'compiled/StdMapModel092.olean'),str(W/'project/StdMapModel092.lean')],env,expected={1},timeout=120,file_limit_bytes=8*1024**2)
+                 ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native_command082.py", line 15, in capture
+    raise ValueError('NativeCaptureFileLimit')
+ValueError: NativeCaptureFileLimit

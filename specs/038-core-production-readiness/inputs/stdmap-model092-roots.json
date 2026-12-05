@@ -1,0 +1,5 @@
+[
+  {"id":"MC01","declaration":"StdMapModel092.default_stores_fields","expected_type":"∀ {I F : Type} (iter : I) (f : F), Aeneas.Std.core.iter.traits.iterator.Iterator.map.default iter f = Aeneas.Std.Result.ok (Aeneas.Std.core.iter.adapters.map.Map.mk iter f)"},
+  {"id":"MC02","declaration":"StdMapModel092.default_instance_preserves_input","expected_type":"∀ {I A F B : Type} (next : I → Aeneas.Std.Result (Option A × I)) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (iter : I) (f : F), StdMapModel092.dispatch ({next := next} : Aeneas.Std.core.iter.traits.iterator.Iterator I A) callback iter f = Aeneas.Std.Result.ok (Aeneas.Std.core.iter.adapters.map.Map.mk iter f)"},
+  {"id":"MC03","declaration":"StdMapModel092.override_is_respected","expected_type":"∀ {I A F B : Type} (next : I → Aeneas.Std.Result (Option A × I)) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (iter : I) (f : F), StdMapModel092.dispatch ({next := next, map := fun {_ _} _ _ _ => Aeneas.Std.Result.fail .panic} : Aeneas.Std.core.iter.traits.iterator.Iterator I A) callback iter f = Aeneas.Std.Result.fail .panic"}
+]

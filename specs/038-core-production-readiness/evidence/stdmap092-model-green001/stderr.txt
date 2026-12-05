@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_model_green092.py", line 82, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_model_green092.py", line 81, in main
+    run_guarded(sources,action)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_batch082.py", line 10, in run_guarded
+    return action()
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_model_green092.py", line 61, in action
+    capture(W,'registry-before',[*argv,'-o',str(W/'registry-before/Registry092.olean'),str(W/'project/Registry092.lean')],environment([W/'registry-before',ORIGIN/'imports']),expected={0},timeout=180,max_bytes=8*1024**2,file_limit_bytes=8*1024**2)
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native_command082.py", line 43, in capture
+    raise ValueError('NativeCaptureFailed:' + label)
+ValueError: NativeCaptureFailed:registry-before

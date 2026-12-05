@@ -1,0 +1,101 @@
+{
+  "format": "core038.stdmap092-assessment.v1",
+  "closures": [
+    {
+      "run": "stdmap092-construct001",
+      "worker_exit": 1,
+      "receipt_sha256": "a7aa205ceac39cd728094cbaa07fac4dbfe818d3fdc327388c81cd4bb1c69526",
+      "source_after_sha256": "2ccb3c3be8f5016fe1c4541ff226920965036550c6e3d76ef3f08e95ceaa2003"
+    },
+    {
+      "run": "stdmap092-model-red001",
+      "worker_exit": 1,
+      "receipt_sha256": "ac8ca60342e3355856f6493aa467e678fd81b106bf9770d8b0bfc4bc797c8074",
+      "source_after_sha256": "8b2ebf129f6f3709fa4ba6a6fc607cbb49b59dbbad7db6347be488a6f1833c97"
+    },
+    {
+      "run": "stdmap092-model-red003",
+      "worker_exit": 0,
+      "receipt_sha256": "133830d3e0d945b5792d8557a89eedf66091d7cff1923e8c8ba73695b51735f6",
+      "source_after_sha256": "b1dabd42ffe9e840b44d7b8d847bc29b943816d8372c5d8f378fd37ccf26754f"
+    },
+    {
+      "run": "stdmap092-model-green001",
+      "worker_exit": 1,
+      "receipt_sha256": "3c5e88b0da90ddacb436525c4a0c19f022725753218b10f752e084c40e6afe4c",
+      "source_after_sha256": "3b87e11d2b1793f8c7cd483a4e23e19d8dedbad392f74211e37e85698997e949"
+    },
+    {
+      "run": "stdmap092-model-green002",
+      "worker_exit": 1,
+      "receipt_sha256": "cfeb9277e7d56548dafa37b6915374c86e774092067aed4321b257ecc54c001d",
+      "source_after_sha256": "fe6aafc90b27fd7f347001d75ee68471fde7363b1519de064e589a7a038712c3"
+    },
+    {
+      "run": "stdmap092-model-green004",
+      "worker_exit": 1,
+      "receipt_sha256": "7cfb5ac60a323c54b426b289376a6314a92ca9c9bdcbb570e1ba046b810ac2e4",
+      "source_after_sha256": "06ae533e87726f4a99e39ad4cb2c5142067c7e0b6e1b99d859fa075c3f9ce450"
+    },
+    {
+      "run": "stdmap092-model-green005",
+      "worker_exit": 1,
+      "receipt_sha256": "7ad9b0b380277bd6265cf8da06da1242f645d0c34f754c8c70bfa64b9e5ed66c",
+      "source_after_sha256": "2b09cf1f19b0078ac0b9e3fe8c2633987d48c78dc1407793b85c8e6b435b68b2"
+    },
+    {
+      "run": "stdmap092-model-green006",
+      "worker_exit": 1,
+      "receipt_sha256": "c1494ea82bb6c8d5146421adc247c5da20c5e3849f82f5686b1afa8960ae0ba5",
+      "source_after_sha256": "65fcfc063e573e637d537978b2a2635b69c52ff0634f49188262344a92ef62ab"
+    },
+    {
+      "run": "stdmap092-model-green007",
+      "worker_exit": 1,
+      "receipt_sha256": "6f5628ace5b8bc4fba195351e04d4f94a207ae1038063950fcda03b815d0a6fa",
+      "source_after_sha256": "6261ea322b2aec5ad2541624272dee7b8b6eb9780cee59b211634da829978010"
+    },
+    {
+      "run": "stdmap092-model-green008",
+      "worker_exit": 1,
+      "receipt_sha256": "7e3439cbc92e46a6aa9233427f2682d8927b1ef15dc4ffa1a6849356b403b2fd",
+      "source_after_sha256": "6e24a2b56026cc8d241d970c2065236fc183c75018967fcbda091c2e43dcea63"
+    },
+    {
+      "run": "stdmap092-model-green009",
+      "worker_exit": 0,
+      "receipt_sha256": "50e8c0ab9fbda08af445e19d4937c2f75ca8d2edb537b84e077107769a46d1d2",
+      "source_after_sha256": "025cc086b5c75432e0b297317a2ba45265b5a5e3e1378d8db129efd3f5ab10f0"
+    }
+  ],
+  "native_tests": 6,
+  "all_four_existing_tool_translations_failed": true,
+  "private_model_roots": 3,
+  "selected_declarations": 2250,
+  "exports": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/stdlib092-model-green009/proof/check/export-roots/stdout.txt",
+      "bytes": 5738702,
+      "sha256": "bfc66771f50373123d89158a3e1619134cfea40f1239a2a1ffbe82dfcdd8b5de",
+      "retained_complete_private": true
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/stdlib092-model-green009/proof/check/wrong-root-proof.jsonl",
+      "bytes": 5738702,
+      "sha256": "75f7eac5ea040ac254d64eba45b912b5ade2422ee8762ec7e9563034b8ecc1a8",
+      "retained_complete_private": true
+    }
+  ],
+  "candidate_module_scope": "Actual pinned Core.Iter source private candidate only. Six runtime companions replace the staged module; seven stale Lake receipts excluded;3593explicit proof inputs. Original3600-entry library separately pinned/unchanged. No whole-library rebuild.",
+  "universe_scope": "Self and item retain independent universes; callback state/output of map share Self universe. All three roots use Type0. Full universe/ABI/native refinement unestablished.",
+  "registry_scope": "Core.Iter imported dependency descriptors, not full Aeneas registry or binary adoption.",
+  "whole_orchestration_unit_qualification": "incomplete",
+  "native_baseline": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "production_source_changed": false,
+  "whole_product_complete": false
+}
