@@ -1,0 +1,156 @@
+{
+  "format": "core038.complete-admission-stream085-result.v1",
+  "completed": [
+    "link-smoke",
+    "charon",
+    "inspector",
+    "aeneas-attempt"
+  ],
+  "charon_succeeded": true,
+  "inspection_succeeded": true,
+  "aeneas_exit_code": 2,
+  "aeneas_succeeded": false,
+  "artifact": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/admission085stream001/behavior_core.llbc.gz",
+    "bytes": 20032080,
+    "sha256": "0f2af732c2d8e4aaac3c70e801cd1cfc60b24dfe68511c581765ce864e4e1847"
+  },
+  "proof_status": "not_checked",
+  "native_correspondence": "unestablished",
+  "whole_product_complete": false,
+  "run": "admission085-stream001",
+  "complete_raw_reference": {
+    "format": "core038.compressed-ir084.v1",
+    "raw_max_bytes": 268435456,
+    "compressed_max_bytes": 33554432,
+    "raw_bytes": 243812488,
+    "raw_sha256": "7d3d7358f0dd1ab53e7442d9f3f71213226f636984bdf56c714b924ee6c18b9a",
+    "compressed_bytes": 20032080,
+    "compressed_sha256": "0f2af732c2d8e4aaac3c70e801cd1cfc60b24dfe68511c581765ce864e4e1847"
+  },
+  "counts": {
+    "type_decls": 345,
+    "fun_decls": 1243,
+    "global_decls": 694,
+    "trait_decls": 101,
+    "trait_impls": 736
+  },
+  "local_body_counts": {
+    "Structured": 689
+  },
+  "source_file_count": 18,
+  "prior_clone_mixed_groups_observed": 0,
+  "remaining_mixed_groups": [
+    "wire WExpr/WExprKind Serialize"
+  ],
+  "prepasses_completed": 1243,
+  "production_source_changed": false,
+  "local_inventory_comparison": {
+    "key": "Ident path with implementation identity abstracted; a family count check, not signature/body semantic equivalence",
+    "removed": [
+      {
+        "name": [
+          "behavior_core",
+          "wire",
+          "<impl>",
+          "clone"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "semantic",
+          "expr",
+          "<impl>",
+          "clone"
+        ],
+        "count": 3
+      }
+    ],
+    "added": [
+      {
+        "name": [
+          "behavior_core",
+          "semantic",
+          "expr",
+          "clone_expr"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "semantic",
+          "expr",
+          "clone_expr_kind"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "semantic",
+          "expr",
+          "clone_query"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "semantic",
+          "expr",
+          "clone_exprs"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "semantic",
+          "expr",
+          "clone_query_kind"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "wire",
+          "clone_wexpr"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "wire",
+          "clone_wexpr_kind"
+        ],
+        "count": 1
+      },
+      {
+        "name": [
+          "behavior_core",
+          "wire",
+          "clone_wexprs"
+        ],
+        "count": 1
+      }
+    ],
+    "explanation": "Four old Clone trait wrapper bodies cease to be reachable from admit_wire. Eight direct clone workers are reachable instead. The full public six-Clone API is preserved in source and covered by focused native checks."
+  },
+  "native_baseline": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "body_packet": "admission085-body-closure.json.gz",
+  "body_decoded_bytes": 343123,
+  "body_decoded_sha256": "52d943096c3968644bfd32aa528f8700b35959b4b47f204ac3bdf229930e7a6f",
+  "source_correspondence": "unestablished",
+  "whole_orchestration_unit_qualification": "incomplete",
+  "qualification": "Full actual root extraction and strict source/body inspection succeed. Aeneas exits2 for one Serialize mixed group after1243 prepasses; no Lean/kernel/native/compiler/library theorem or product acceptance. Complete IR privately retained losslessly, not merely hashed. Independent full reproduction remains required."
+}
