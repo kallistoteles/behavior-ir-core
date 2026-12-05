@@ -1,0 +1,63 @@
+{
+  "format": "core038.publication090-controls.v1",
+  "red": {
+    "command": [
+      "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin/python3",
+      "-B",
+      "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication090.py"
+    ],
+    "exit_code": 1,
+    "usage": {
+      "cache": 8512205423,
+      "temporary": 998118245,
+      "artifacts": 69872025,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 15024148480,
+      "data": 4010921984
+    },
+    "projection": {
+      "cache_growth": 1048576,
+      "temporary_growth": 65536,
+      "evidence_growth": 16384,
+      "data_growth": 16384
+    },
+    "scope": "Eight focused publisher controls only; no whole orchestration/source/product qualification."
+  },
+  "green": {
+    "command": [
+      "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin/python3",
+      "-B",
+      "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/test_publication090.py"
+    ],
+    "exit_code": 0,
+    "usage": {
+      "cache": 8512206268,
+      "temporary": 998118245,
+      "artifacts": 69890995,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 15024095232,
+      "data": 4010901504
+    },
+    "projection": {
+      "cache_growth": 1048576,
+      "temporary_growth": 65536,
+      "evidence_growth": 16384,
+      "data_growth": 16384
+    },
+    "scope": "Eight focused publisher controls only; no whole orchestration/source/product qualification."
+  },
+  "green_tests": 8,
+  "actual_missing_module_red": true,
+  "source_before_sha256": {
+    "publication_controls090.py": "705da49d14999f13d33dbeb0caf7b662852030122e936dd205dbba01f2b744f0",
+    "test_publication090.py": "73d026233b8ce810a5eddb398a6f1f2f63301aafaf7df2e3a01e6da3b2f0f0a2"
+  },
+  "publisher_sha256": "acaa63b74934dc885542ab7ec0fda4bca0077804ce6bac5b1acbaadac3a3d5ba",
+  "budget_helper_sha256": "4a756deb16fb7b603b6d5f7936afaf5f7f7d0b975197b979a67bca2b8ed3e71c",
+  "whole_orchestration_unit_qualification": "incomplete",
+  "whole_product_complete": false
+}

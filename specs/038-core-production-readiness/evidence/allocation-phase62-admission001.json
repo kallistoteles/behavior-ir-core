@@ -1,0 +1,20 @@
+{
+  "format": "core038.allocation-phase62-admission.v1",
+  "allocation": "inputs/allocation-phase62.json",
+  "engineering_cap_seconds": 468000,
+  "only_extension_seconds": 7200,
+  "original_goal_clock_boot_repair_preserved": true,
+  "all_physical_and_per_run_limits_unchanged": true,
+  "actual_missing_selector_red": true,
+  "control_tests": 6,
+  "selector_frame_exact": true,
+  "source_capture": "/var/tmp/behavior-ir-core036-v2/w039/allocation-phase62-source003",
+  "prior_captures": [
+    "/var/tmp/behavior-ir-core036-v2/w039/allocation-phase62-source001",
+    "/var/tmp/behavior-ir-core036-v2/w039/allocation-phase62-source002"
+  ],
+  "scope": "Initial controller rejects old selector frames before any selector write. Second applies exact3frames and passes6freshprocess tests, then its already-imported old selector rejects phase62 in memory. This freshprocess verifies exactexistingselector/allocationbytes, rechecks6controls and does not rewrite either. No budget or clock reset.",
+  "before_sha256": "3e7f44904c98f71a82d407a622bfa8f71440c3f1206475510f6b8e44604ff5ae",
+  "after_sha256": "16857d71c39fa4c7c6dcc174beaedde251e3f085545aa7fe343a96c82091e52d",
+  "whole_product_complete": false
+}

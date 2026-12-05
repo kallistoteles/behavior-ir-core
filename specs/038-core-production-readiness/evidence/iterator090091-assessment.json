@@ -1,0 +1,99 @@
+{
+  "format": "core038.iterator090091-assessment.v1",
+  "closures": [
+    {
+      "run": "trim090-unit-red001",
+      "worker_exit": 0,
+      "receipt_sha256": "13819a0d34b818230aa8cf84f13ab8e1d2aa85a97bd103dcabe5e8e890a4b5e6",
+      "source_after_sha256": "37945f7a877e01d46e34bb8a6ba87986a1c1fb574e4639919380c6bdfed82b5c"
+    },
+    {
+      "run": "trim090-unit-green001",
+      "worker_exit": 0,
+      "receipt_sha256": "81d9933bd2028f1998bfed01d6cd2dc96660e21c740c3e80e974524ae52b879f",
+      "source_after_sha256": "dfdb2c577eb1c458c706f9d1f1be8abaa47ec1bf5c574cf44d85fdc7862e72bc"
+    },
+    {
+      "run": "trim090-native001",
+      "worker_exit": 0,
+      "receipt_sha256": "e7026bf100bef00928903c4eae2ecfceed8eb831eab83d4bb085c0f328df2410",
+      "source_after_sha256": "e375327f7c8eb22b707c0257a64251ff829bbee2c0b975427452a52517a65ff6"
+    },
+    {
+      "run": "admission090-stream001",
+      "worker_exit": 1,
+      "receipt_sha256": "89577dd68640017b8765729d9768278975c48138b1d9e8a298471c88b97ac0f4",
+      "source_after_sha256": "51c7bd31c9dfa1ab1696a4e2442fb27f01f78638b4d8b1596c8fc8f73a637b59"
+    },
+    {
+      "run": "iterator090-diagnostic001",
+      "worker_exit": 0,
+      "receipt_sha256": "e5df6246ed9ac3697b0f809068b90ab6ee271c1083bfce4a2f05d91a6e167b41",
+      "source_after_sha256": "e35c8692b2595ec5b5bbb9554365070b5ba730dfc2d1dc166b83a4463eb7666a"
+    },
+    {
+      "run": "iterator091-repro001",
+      "worker_exit": 0,
+      "receipt_sha256": "0e802548347d7b1e8f530614348eac12fab054678fc3ee58ff43c5198530bb8d",
+      "source_after_sha256": "87b2fbe4414899da09bbc922dfa0a4709f8f3ef28a810178fb736720acc1766d"
+    },
+    {
+      "run": "iterator091-matrix001",
+      "worker_exit": 0,
+      "receipt_sha256": "6051806b5d69f91e306526561779b191e23932e6ee48cbe0ce8c4c7980067703",
+      "source_after_sha256": "1476b7cf6f1f4886f25d012fdf4bee1b387e33366fbec16436329dbb6488f6d5"
+    }
+  ],
+  "core_methods": [
+    "next",
+    "chain",
+    "zip",
+    "map",
+    "filter",
+    "filter_map",
+    "enumerate",
+    "skip",
+    "collect",
+    "all",
+    "any",
+    "rev",
+    "cloned"
+  ],
+  "core_constrained_methods": [
+    "cloned"
+  ],
+  "standalone_methods": 15,
+  "translation_exit0": [
+    "next",
+    "enumerate",
+    "all",
+    "any",
+    "step_by",
+    "take"
+  ],
+  "translation_exit2": [
+    "chain",
+    "zip",
+    "map",
+    "filter",
+    "filter_map",
+    "skip",
+    "collect",
+    "rev",
+    "cloned"
+  ],
+  "core_retained_methods_translation_exit0": [
+    "next",
+    "enumerate",
+    "all",
+    "any"
+  ],
+  "source_correspondence": "unestablished",
+  "lean_kernel_check": "not_run",
+  "external_templates_must_be_resolved": true,
+  "latest_two_source_files_equal": true,
+  "latest_commit": "7d2dc3990a5947c7769da8ef5e16c028fc49b592",
+  "whole_orchestration_unit_qualification": "incomplete",
+  "setup_capture_scope": "New standalone prepare controllers captured their own/helper bytes after allocation/storage preflight and before crate creation. No failed preflight observed; this does not establish capture before every failure-prone setup. The packet builder captures before its own setup.",
+  "whole_product_complete": false
+}
