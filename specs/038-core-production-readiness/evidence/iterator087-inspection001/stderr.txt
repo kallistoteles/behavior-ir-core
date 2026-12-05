@@ -1,0 +1,19 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/iterator_dependency087.py", line 78, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/iterator_dependency087.py", line 77, in main
+    run_guarded(sources,action)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_batch082.py", line 10, in run_guarded
+    return action()
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/iterator_dependency087.py", line 65, in action
+    name=label(function['item_meta']['name']);callee_name=label(functions[callee]['item_meta']['name']) if type(callee) is int and callee in functions else None
+                                                          ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/iterator_dependency087.py", line 21, in label
+    return '::'.join(p['Ident'][0] if 'Ident' in p else '<impl:'+str(p['Impl'].get('Trait','type'))+'>' for p in name)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/iterator_dependency087.py", line 21, in <genexpr>
+    return '::'.join(p['Ident'][0] if 'Ident' in p else '<impl:'+str(p['Impl'].get('Trait','type'))+'>' for p in name)
+                                                                     ~^^^^^^^^
+KeyError: 'Impl'

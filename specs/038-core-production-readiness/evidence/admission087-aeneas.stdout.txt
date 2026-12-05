@@ -1,0 +1,15 @@
+[[92mInfo[39m ] Imported: /var/tmp/behavior-ir-core036-v2/w039/typing-extractions/admission087stream001/behavior_core.llbc
+[[91mError[39m] Unimplemented: found an occurrence of a lifetime constraint relating
+         a higher-ranked lifetime to a free lifetime.
+Source: '/rustc/library/alloc/src/string.rs', lines 1073:4-1073:38
+[[91mError[39m] Could not translate the function signature of 'alloc::string::{alloc::string::String}::{impl core::ops::function::FnMut<(&'_0 alloc::string::String,), &'_0 str> for for<'_0_1> alloc::string::{alloc::string::String}::as_str<'_0_1>}::call_mut because of previous error
+Name pattern: 'alloc::string::{alloc::string::String}::{core::ops::function::FnMut<@, (&'0 alloc::string::String), &'0 str>}::call_mut'
+Definition span: '/rustc/library/alloc/src/string.rs', lines 1073:4-1073:38
+
+This definition is (transitively) used at the following locations:
+Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 1662:38-1662:81
+Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 1662:38-1662:91
+Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 952:34-956:32
+Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 952:34-957:22
+
+Source: '/rustc/library/alloc/src/string.rs', lines 1073:4-1073:38

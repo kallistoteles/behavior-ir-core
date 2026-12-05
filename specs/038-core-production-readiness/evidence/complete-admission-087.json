@@ -1,0 +1,85 @@
+{
+  "format": "core038.complete-admission-stream087-result.v1",
+  "completed": [
+    "link-smoke",
+    "charon",
+    "inspector",
+    "aeneas-attempt"
+  ],
+  "charon_succeeded": true,
+  "inspection_succeeded": true,
+  "aeneas_exit_code": 2,
+  "aeneas_succeeded": false,
+  "artifact": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/admission087stream001/behavior_core.llbc.gz",
+    "bytes": 20176560,
+    "sha256": "165d03639411889328abd94ec967f8806c7c6380c7dcfb517e96baca6fca2039"
+  },
+  "proof_status": "not_checked",
+  "native_correspondence": "unestablished",
+  "whole_product_complete": false,
+  "run": "admission087-stream001",
+  "counts": {
+    "type_decls": 335,
+    "fun_decls": 1240,
+    "global_decls": 667,
+    "trait_decls": 102,
+    "trait_impls": 705
+  },
+  "local_body_counts": {
+    "Structured": 689
+  },
+  "source_file_count": 18,
+  "find_declarations": 0,
+  "previous_iterator_failure_removed": true,
+  "prepasses_completed": 1240,
+  "remaining_failure": "Higher-ranked/free lifetime constraint in the String::as_str FnMut adapter, transitively used by typecheck.rs map(String::as_str) expressions.",
+  "generated_lean_files": 0,
+  "production_source_changed": false,
+  "native_baseline": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "source_correspondence": "unestablished",
+  "whole_orchestration_unit_qualification": "incomplete",
+  "compiler_unused_parentheses_warnings": 4,
+  "body_packet": {
+    "path": "admission087-body-closure.json.gz",
+    "decoded_bytes": 340202,
+    "decoded_sha256": "1368281f1797554a4f3640baeb302ec53ff13c52208b7f75457c57883c92d1b0"
+  },
+  "complete_private_ir": {
+    "format": "core038.compressed-ir084.v1",
+    "raw_max_bytes": 268435456,
+    "compressed_max_bytes": 33554432,
+    "raw_bytes": 245399635,
+    "raw_sha256": "b9b062668271281477dc619dd6d689b2c52962ee6f0b82d697c1207071cf0c13",
+    "compressed_bytes": 20176560,
+    "compressed_sha256": "165d03639411889328abd94ec967f8806c7c6380c7dcfb517e96baca6fca2039"
+  },
+  "candidate_source_archive": {
+    "path": "candidate087-source-complete.tar.xz",
+    "bytes": 21756,
+    "sha256": "6d39763c496129068d57b4b6d6d48ef7637e317b1562d6694c20e770e3698c65",
+    "files": [
+      {
+        "path": "crates/behavior-core/src/admit/typecheck.rs",
+        "bytes": 86969,
+        "sha256": "252a20b48c05bc8cad1f5eb7619f5e0a3ceb2a4ae4c78cd93bd57ab2e88550a7"
+      },
+      {
+        "path": "crates/behavior-core/src/exact.rs",
+        "bytes": 9562,
+        "sha256": "fd9b2aee03df64c497da2aad011a8c9a93f0bf3718ec1755caf5b070dda2ca8d"
+      },
+      {
+        "path": "crates/behavior-core/src/semantic/module.rs",
+        "bytes": 18228,
+        "sha256": "4528a6b2d0b65d2a730abd3c414025a938d760042da560d9002a24c30b751405"
+      }
+    ]
+  },
+  "qualification": "Native finite comparisons and complete actual extraction/inspection succeed; Aeneas exits2. No opacity, skipped validation or modified IR. No Lean/kernel/source/compiler/library theorem, complete canonical quality or production acceptance. Four source warnings remain. Complete source members/IR bytes are retained. The source archive/patch are from the frozen private candidate, not production changes."
+}

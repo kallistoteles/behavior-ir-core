@@ -1,0 +1,160 @@
+--- 086/crates/behavior-core/src/admit/typecheck.rs
++++ 087/crates/behavior-core/src/admit/typecheck.rs
+@@ -324,7 +324,16 @@
+     }
+ 
+     fn param(&self, name: &str) -> Option<&Param> {
+-        self.scope.iter().find(|p| p.name == name)
++        ({
++            let mut found = None;
++            for p in self.scope {
++                if p.name == name {
++                    found = Some(p);
++                    break;
++                }
++            }
++            found
++        })
+     }
+ 
+     fn resolve_type(&mut self, t: &crate::wire::WType, loc: &Loc) -> Option<Type> {
+@@ -1489,14 +1498,17 @@
+     // optional reference), so evaluation and verification see one existence semantics.
+     for (entity, item) in &decls.entities {
+         for (field, fty) in item.fields.iter().filter(|(f, _)| item.is_reference(f)) {
+-            let loc = item
+-                .fields
+-                .iter()
+-                .skip(1)
+-                .zip(&item.field_locs)
+-                .find(|((f, _), _)| f == field)
+-                .map(|(_, l)| l.clone())
+-                .unwrap_or_else(|| item.loc.clone());
++            let loc = ({
++                let mut found = None;
++                for ((f, _), l) in item.fields.iter().skip(1).zip(&item.field_locs) {
++                    if f == field {
++                        found = Some(l.clone());
++                        break;
++                    }
++                }
++                found
++            })
++            .unwrap_or_else(|| item.loc.clone());
+             let param = "self".to_string();
+             let read = Expr::new(
+                 ExprKind::Field {
+@@ -1664,7 +1676,16 @@
+                     payload_ok = false;
+                     continue;
+                 };
+-                let Some(field) = declaration.fields.iter().find(|f| f.name == *name) else {
++                let Some(field) = ({
++                    let mut found = None;
++                    for f in &declaration.fields {
++                        if f.name == *name {
++                            found = Some(f);
++                            break;
++                        }
++                    }
++                    found
++                }) else {
+                     continue;
+                 };
+                 match store_value(value, &field.ty, &format!("{}.{}", declaration.name, name)) {
+@@ -2125,7 +2146,18 @@
+                     .fields
+                     .iter()
+                     .skip(1)
+-                    .filter_map(|(n, _)| values.iter().find(|(f, _)| f == n).cloned())
++                    .filter_map(|(n, _)| {
++                        ({
++                            let mut found = None;
++                            for value in &values {
++                                if value.0 == *n {
++                                    found = Some(value.clone());
++                                    break;
++                                }
++                            }
++                            found
++                        })
++                    })
+                     .collect();
+                 let field_hashes: Vec<_> =
+                     ordered.iter().map(|(n, e)| (n.clone(), e.hash)).collect();
+@@ -2139,7 +2171,16 @@
+                 });
+             }
+             WLifecycle::Remove { param, loc } => {
+-                let Some(p) = ps.iter().find(|p| p.name == *param) else {
++                let Some(p) = ({
++                    let mut found = None;
++                    for p in ps {
++                        if p.name == *param {
++                            found = Some(p);
++                            break;
++                        }
++                    }
++                    found
++                }) else {
+                     ctx.err("UNKNOWN_PARAM", format!("unknown parameter `{param}`"), loc);
+                     *ok = false;
+                     continue;
+@@ -2261,7 +2302,16 @@
+     param: &str,
+     field: &str,
+ ) -> Result<Type, (&'static str, String)> {
+-    let Some(p) = scope.iter().find(|p| p.name == param) else {
++    let Some(p) = ({
++        let mut found = None;
++        for p in scope {
++            if p.name == param {
++                found = Some(p);
++                break;
++            }
++        }
++        found
++    }) else {
+         return Err(("UNKNOWN_PARAM", format!("unknown parameter `{param}`")));
+     };
+     if p.role != ParamRole::State {
+--- 086/crates/behavior-core/src/exact.rs
++++ 087/crates/behavior-core/src/exact.rs
+@@ -50,7 +50,16 @@
+     }
+ 
+     pub fn parse(s: &str) -> Option<Rounding> {
+-        Rounding::ALL.into_iter().find(|r| r.as_str() == s)
++        ({
++            let mut found = None;
++            for r in Rounding::ALL {
++                if r.as_str() == s {
++                    found = Some(r);
++                    break;
++                }
++            }
++            found
++        })
+     }
+ 
+     /// The byte used in content hashes.
+--- 086/crates/behavior-core/src/semantic/module.rs
++++ 087/crates/behavior-core/src/semantic/module.rs
+@@ -126,7 +126,16 @@
+         &self.fields
+     }
+     pub fn field_type(&self, name: &str) -> Option<&Type> {
+-        self.fields.iter().find(|(n, _)| n == name).map(|(_, t)| t)
++        ({
++            let mut found = None;
++            for (n, t) in &self.fields {
++                if n == name {
++                    found = Some(t);
++                    break;
++                }
++            }
++            found
++        })
+     }
+ }
+ 
