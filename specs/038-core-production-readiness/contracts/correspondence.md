@@ -189,3 +189,8 @@ The same7+9-helper candidate now yields a complete243589717-byte graph,694 local
 ## Qualified finite native validation082
 
 New Rust probe/control/source-guard/process boundaries have actual test-first reds, five passing Rust tests and thirteen passing Python controls. Complete202 original module fixtures agree across both APIs, reports and typed bodies; actual typed-body omission and frozen Core error-code source mutations reject. Independent Spec/Standards inspect clean Native source/tree closure and exact source/plan bindings. This qualifies this finite validator, not a native P1-P8 theorem. Historical081 qualifications and all whole-source roots remain open; production954/quality022 are unchanged. See ../checkpoint-082.md and ../evidence/native-validation-082.json.
+
+
+## Callback compatibility088–089
+
+Private088/089 preserve both complete202-case original admission streams,2pretty and9migration tests with zero compiler-warning bytes. Complete actual extraction/inspection succeed across18 source files; latest089 has692 local Structured bodies and1241 completed prepasses. Previously reported String::as_str/literal_parts callback signature errors disappear, then Aeneas exits2 on unchanged str::trim_end_matches at exact.rs269. No generated Lean/kernel/source theorem follows. Full P1–P8, complete normative language/actions and all product/release obligations remain open. See [checkpoint089](../checkpoint-089.md) for exact subjects, complete source/body bundles, independent review, resource-budget correction and restoration requirements.
