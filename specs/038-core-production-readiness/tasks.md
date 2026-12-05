@@ -1,5 +1,7 @@
 # Tasks: Core production readiness
 
+Checkpoint086 (partial T007/T012): complete admission JSON specialization preserves public serialization and length/error checks. Five focused checks/162complete decoded values, compiled metadata mutation,202original cases/2pretty/9migration pass. Fullroot707local Structured/18files and1264prepasses; prior mixedgroups absent, then standard slice-iterator higher-ranked lifetime signature fails. No source/kernel/full-orchestration or product acceptance; Native954/q022 and15complete/37open unchanged. See checkpoint-086.md.
+
 Checkpoint085 (partial T007/T012): direct private clones remove both prior Clone mixed groups. Full actual root has689 local Structured bodies/18 source files and1243 prepasses; one Serialize group remains. Four focused clone checks,202 complete original admission comparisons,2pretty and9migration pass. Failed harness/spawn/cleanup attempts and lossless custody are explicit; whole-source theorem/orchestration qualification and product acceptance remain open. Native954/q022 and15 complete/37 open unchanged. See checkpoint-085.md.
 
 Checkpoint084 (partial T007/T012): full-root rerun now passes all1239 prepasses with no earlier loop-return/closure-group diagnostics, then fails on three Clone/Serialize mixed groups. Full243703104-byte graph retained losslessly;685 local structured bodies/18 actual files. Native202 full originals+2pretty+9migration tests pass. No source/kernel/full-orchestration qualification or product acceptance; Native954/q022 and15 complete/37 open unchanged. See checkpoint-084.md.
