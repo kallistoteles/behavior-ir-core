@@ -1,5 +1,7 @@
 # Tasks: Core production readiness
 
+Checkpoint096 (partial T007/T012/T052): separate53-object dependency SDK passes exact graph, native content/signatures and actual compiler probes; both jobsclose0 with unchangedNative954. Explicit resource009 profile and phase67 retain original clocks and all undeclared limits after reviewed10+6 controls. Core/custom/fullbuildinputs, source correspondence and release remain open. No Core speedup or checkbox closure;15 complete/37 open. See checkpoint-096.md.
+
 Checkpoint095 (partial T007/T012/T052): the owned private SDK passes native signature/content verification, exact nine-object installed graph, OCaml5.4.1/Dune3.21.1/findlib and actual bytecode compile/run. All three jobs close0 with unchanged source. Complete cache custody preserves333 artifacts; actual durability/caller reds precede13+4 green controls. Source/tool/release composition remains open; no Core speedup or checkbox closure. Native954/q022 and15 complete/37 open unchanged. See checkpoint-095.md.
 
 Checkpoint094 (partial T007/T012/T052): repaired dependency-intake provenance after reviewed actual-controller reds and12 green tests. Explicit Nix environment/overlays and both invocation bindings; no-follow HTTP redirects and error-origin checks. Fresh metadata004/cache002 close0 with unchanged sources and empty trees/groups. Twelve pinned upstream blobs identify existing dependency recipes. No installed compiler, rebuilt translator, native theorem, speedup or checkbox closure; Native954/q022 and15 complete/37 open unchanged. See checkpoint-094.md.
