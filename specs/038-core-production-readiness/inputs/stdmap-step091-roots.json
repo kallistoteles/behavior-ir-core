@@ -1,0 +1,42 @@
+[
+  {
+    "id": "SM01",
+    "declaration": "StdMapStep091.method_exact",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F), stdmap091.core.iter.adapters.map.Map.Insts.CoreIterTraitsIteratorIterator.next it callback state = StdMapStep091.expected it.next callback.call_mut state"
+  },
+  {
+    "id": "SM02",
+    "declaration": "StdMapStep091.wrapper_exact",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F), stdmap091.map_step it callback state = StdMapStep091.expected it.next callback.call_mut state"
+  },
+  {
+    "id": "SM03",
+    "declaration": "StdMapStep091.none_preserves_callback",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F) (nextState : I) (hnext : it.next state.iter = Aeneas.Std.Result.ok (none, nextState)), stdmap091.map_step it callback state = Aeneas.Std.Result.ok (none, \u27e8nextState, state.f\u27e9)"
+  },
+  {
+    "id": "SM04",
+    "declaration": "StdMapStep091.some_updates_both",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F) (item : A) (nextState : I) (value : B) (nextCallback : F) (hnext : it.next state.iter = Aeneas.Std.Result.ok (some item, nextState)) (hcallback : callback.call_mut state.f item = Aeneas.Std.Result.ok (value, nextCallback)), stdmap091.map_step it callback state = Aeneas.Std.Result.ok (some value, \u27e8nextState, nextCallback\u27e9)"
+  },
+  {
+    "id": "SM05",
+    "declaration": "StdMapStep091.iterator_failure",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F) (error : Aeneas.Std.Error) (hnext : it.next state.iter = Aeneas.Std.Result.fail error), stdmap091.map_step it callback state = Aeneas.Std.Result.fail error"
+  },
+  {
+    "id": "SM06",
+    "declaration": "StdMapStep091.callback_failure",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F) (item : A) (nextState : I) (error : Aeneas.Std.Error) (hnext : it.next state.iter = Aeneas.Std.Result.ok (some item, nextState)) (hcallback : callback.call_mut state.f item = Aeneas.Std.Result.fail error), stdmap091.map_step it callback state = Aeneas.Std.Result.fail error"
+  },
+  {
+    "id": "SM07",
+    "declaration": "StdMapStep091.iterator_divergence",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (callback : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F) (hnext : it.next state.iter = Aeneas.Std.Result.div), stdmap091.map_step it callback state = Aeneas.Std.Result.div"
+  },
+  {
+    "id": "SM08",
+    "declaration": "StdMapStep091.none_independent_of_callback",
+    "expected_type": "\u2200 {I F A B : Type} (it : Aeneas.Std.core.iter.traits.iterator.Iterator I A) (first second : Aeneas.Std.core.ops.function.FnMut F A B) (state : StdMapStep091.State I F) (nextState : I) (hnext : it.next state.iter = Aeneas.Std.Result.ok (none, nextState)), stdmap091.map_step it first state = stdmap091.map_step it second state"
+  }
+]

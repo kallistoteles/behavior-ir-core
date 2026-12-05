@@ -1,0 +1,32 @@
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_variants091.py", line 83, in action
+    result=check_declared_proof_reused091(replay_tool=reference,project=project,compiled=out/'compiled',sdk=Path(config['sdk']),backend=backend,env=lean_env,modules=modules,roots=roots,expected_files=expected,out=out/'check',kernel_mode='selected-root-literal-replay-v2',imported_context=context)
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/reused_proofs091.py", line 49, in check_declared_proof_reused091
+    prefix, verify_imports = declared_environment_v2(
+                             ~~~~~~~~~~~~~~~~~~~~~~~^
+        compiled=compiled,
+        ^^^^^^^^^^^^^^^^^^
+    ...<4 lines>...
+        imported_context=imported_context,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/data/repos/behavior-ir-core-033/experiments/transition-study036/check_proofs.py", line 193, in declared_environment_v2
+    raise ValueError("DeclaredProofImportRoot")
+ValueError: DeclaredProofImportRoot
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_variants091.py", line 98, in <module>
+    if __name__=='__main__':main()
+                            ~~~~^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_variants091.py", line 97, in main
+    run_guarded(sources,action)
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/admission_batch082.py", line 10, in run_guarded
+    return action()
+  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/stdmap_variants091.py", line 87, in action
+    assert label!='benign' and str(error)=='DeclaredProofCommand:'+target
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
