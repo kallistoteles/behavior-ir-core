@@ -1,0 +1,807 @@
+{
+  "format": "core038.decimal-decoder126-indexed.v1",
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "prospective": {
+    "usage": {
+      "cache": 11384628325,
+      "temporary": 938348380,
+      "artifacts": 69580478,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 6452023296,
+      "data": 3987628032
+    },
+    "growth": {
+      "cache_growth": 0,
+      "temporary_growth": 9437184,
+      "evidence_growth": 131072,
+      "data_growth": 131072
+    }
+  },
+  "subject": {
+    "path": "/data/repos/behavior-ir-core-033/crates/behavior-core/src/decimal.rs",
+    "bytes": 5492,
+    "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+  },
+  "vendor_sources": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/Cargo.toml",
+      "bytes": 7070,
+      "sha256": "ad1516e2d7485904ed2e6346828d8db490b6d5609ab02e81c2c0d1af540b2534"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/build.rs",
+      "bytes": 2338,
+      "sha256": "8e3e103ed2ddeeafa2ff5429256bde8ae0060520f27c0d422a3561d3e17006c9"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/lib.rs",
+      "bytes": 2444,
+      "sha256": "8d627e7f1ed96a098f69e6d09ec0ad6365b4d125ddc8a925c0912a8c604fe06e"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/str.rs",
+      "bytes": 39983,
+      "sha256": "1f52ae05a4b1ee043606805b71dbbe2599ccd400a7027294110393de3733ea20"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/decimal.rs",
+      "bytes": 94059,
+      "sha256": "936fbbc1c82e84ccdfb62ec9bbe3c4b761bf010097c0584d30470b52a2b65410"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/constants.rs",
+      "bytes": 2508,
+      "sha256": "f9da2ec0ca027695275736594367580d7a9b7b14cf78bec1aa89627f887aa910"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/error.rs",
+      "bytes": 2342,
+      "sha256": "ed047a861bae3e829a76b7b13065d404b6b817ec4966b9a2789d14fee95de066"
+    }
+  ],
+  "tools": {
+    "cargo": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/cargo",
+      "bytes": 36147120,
+      "sha256": "da33dc02cca953f067dedd00c82303d94545066124569c3f8d7555273fb0fa2e"
+    },
+    "rustc": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/rustc",
+      "bytes": 656872,
+      "sha256": "d32bc350244a3e07f3408e9cc05bebb2a0b18e4b2705977626d9999e4dfa98bb"
+    },
+    "charon": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+      "bytes": 18054048,
+      "sha256": "6a2488b5622780ebcb5c6a2e23f88307b4f1236f2e58ebbfbcde06890bc34724"
+    },
+    "charon-driver": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon-driver",
+      "bytes": 26883448,
+      "sha256": "b8757eed687b6e849a0257a5be2edd249b494fe83692481907316509217c1540"
+    }
+  },
+  "commands": {
+    "build-indexed": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2021",
+        "-Copt-level=3",
+        "-Cdebug-assertions=yes",
+        "-Coverflow-checks=yes",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps",
+        "--crate-name=rust_decimal",
+        "--crate-type=rlib",
+        "-Cmetadata=decimal126_exact",
+        "--cfg",
+        "feature=\"default\"",
+        "--cfg",
+        "feature=\"serde\"",
+        "--cfg",
+        "feature=\"std\"",
+        "--extern",
+        "arrayvec=/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/libarrayvec-098e39ba0ffe52c5.rlib",
+        "--extern",
+        "num_traits=/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/libnum_traits-e626e92023112e63.rlib",
+        "--extern",
+        "serde=/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/libserde-978ee09aa7bb1236.rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/lib.rs",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/librust_decimal_indexed.rlib"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 3.2133202888071537,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/build-indexed.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/build-indexed.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "build-compare": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2021",
+        "-Copt-level=3",
+        "-Cdebug-assertions=yes",
+        "-Coverflow-checks=yes",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps",
+        "-Cstrip=symbols",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "--extern",
+        "original=/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/librust_decimal-67d9bbe73ad89683.rlib",
+        "--extern",
+        "indexed=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/librust_decimal_indexed.rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/decoder126/compare.rs",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/compare"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 0.7105622109957039,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/build-compare.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/build-compare.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "compare": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/compare"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 1.058080199174583,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/compare.stdout",
+        "bytes": 85,
+        "sha256": "8798f95cd305511e1b98e64b3ff0016e4e981b1c125da0be10fe03d1df42bdf0"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/compare.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "extract-indexed": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+        "rustc",
+        "--preset",
+        "aeneas",
+        "--sysroot",
+        "default",
+        "--error-on-warnings",
+        "--mir",
+        "promoted",
+        "--include",
+        "core::str",
+        "--start-from",
+        "crate::str::parse_str_radix_10_exact",
+        "--dest-file",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/indexed.llbc",
+        "--",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--crate-name=rust_decimal",
+        "-Copt-level=3",
+        "-Cdebug-assertions=yes",
+        "-Coverflow-checks=yes",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker-features=-lld",
+        "--cfg",
+        "feature=\"default\"",
+        "--cfg",
+        "feature=\"serde\"",
+        "--cfg",
+        "feature=\"std\"",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/arrayvec/8764771667b35449/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/autocfg/e48aca11887142ca/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/num-traits/aeeb004bf63da5c4/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/rust_decimal/57de218dc7880292/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/serde/83efbad3dcaf73f9/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/serde_core/2d0bd8e75ac963bb/out",
+        "--extern",
+        "arrayvec=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/arrayvec/8764771667b35449/out/libarrayvec-8764771667b35449.rmeta",
+        "--extern",
+        "num_traits=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/num-traits/aeeb004bf63da5c4/out/libnum_traits-aeeb004bf63da5c4.rmeta",
+        "--extern",
+        "serde=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/serde/83efbad3dcaf73f9/out/libserde-83efbad3dcaf73f9.rmeta",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/lib.rs"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 0.9412895259447396,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/extract-indexed.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/extract-indexed.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "strict-indexed": {
+      "argv": [
+        "/nix/store/f82xir6jh4ad169dpcs8hf32pjzs7sgy-nix-2.34.8/bin/nix",
+        "--extra-experimental-features",
+        "nix-command",
+        "--store",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001",
+        "--option",
+        "gc-reserved-space",
+        "0",
+        "--option",
+        "builders",
+        "",
+        "--max-jobs",
+        "0",
+        "--option",
+        "substitute",
+        "false",
+        "--option",
+        "trusted-public-keys",
+        "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=",
+        "--option",
+        "require-sigs",
+        "true",
+        "shell",
+        "--offline",
+        "/nix/store/29qjlshvklnyr67nhpprzgb9igmsfsjj-gcc-wrapper-15.2.0",
+        "/nix/store/34zxi60vj12d1mzvvj0q0rsw4wnpwd25-ocaml5.4.1-zarith-1.14",
+        "/nix/store/46pmvwwqivgd308pnsy8xx737fa6m04l-ocaml5.4.1-ppx_deriving-6.1.1",
+        "/nix/store/4isjap3rs6mlpjgxs3h64s44sw1f9yjh-ocaml5.4.1-cppo-1.8.0",
+        "/nix/store/ahlwi779lbrk118f0k1fr207mgb0mbhv-ocaml5.4.1-menhir-20260203",
+        "/nix/store/ayifrvfsqfkff2a0aq8s7xmg3ldcc02f-ocaml5.4.1-domainslib-0.5.2",
+        "/nix/store/bsr8h452944fp6yax0zhmj0748vw0kvq-ocaml5.4.1-logs-0.10.0",
+        "/nix/store/d1bcqnaw4spd72cyvq77n5ldrjgfjqvy-ocaml5.4.1-calendar-3.0.0",
+        "/nix/store/f9amxb40r8dglz95lp5k8k5zwlz51x54-ocaml5.4.1-unionFind-20250818",
+        "/nix/store/hc52fmn6z9qqfbzmax65fk9waci6mljq-ocaml5.4.1-findlib-1.9.8",
+        "/nix/store/ib9pl9psvjnb5dganfycil0yqj24j0yc-ocaml5.4.1-ppx_deriving_yojson-3.10.0",
+        "/nix/store/inh6iglgv6xqhyfycdf5v6331arw49zb-ocaml5.4.1-ppxlib-0.38.0",
+        "/nix/store/jikgsg1fppfg9dfsgcqgpr7vp30g73h6-ocaml5.4.1-progress-0.5.0",
+        "/nix/store/kk7p6y5hznc7jb2zl3h56jp3ci0mjf4z-dune-3.21.1",
+        "/nix/store/m0rzkbcl9djyxlbbqgbp28bwsnh2kkaq-ocaml5.4.1-yojson-3.0.0",
+        "/nix/store/p6s5y6yzm46maq9bdm8kcr8ig4j1p8sp-ocaml5.4.1-ocamlgraph-2.2.0",
+        "/nix/store/s3ndc227j20l8l59k4pf690x3s6fqcwj-ocaml-5.4.1",
+        "/nix/store/wh36qgx916nw16ajdn9wsa94d6psvr7r-ocaml5.4.1-result-1.5",
+        "/nix/store/fmmhdx9k95s8iqag7zip533mbl3f27sw-bash-5.3p9",
+        "--command",
+        "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/helper106replay003/aeneas-sharedstr105.exe",
+        "-backend",
+        "lean",
+        "-warnings-as-errors",
+        "-emit-json",
+        "-strict-joins",
+        "-split-files",
+        "-gen-lib-entry",
+        "-dest",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/generated",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/indexed.llbc"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 3.3781337440013885,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/strict-indexed.stdout",
+        "bytes": 767,
+        "sha256": "c8e2d3e15f80a7465e0dbf69fc1c9a885b83cc15f830bc9a2454dce72b57fcda"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/strict-indexed.stderr",
+        "bytes": 4108,
+        "sha256": "6b3ffab565b7ca9891d28231712f801bce5a2389670609f3f44ce9afd98f4e6c"
+      }
+    }
+  },
+  "whole_product_complete": false,
+  "indexed_receipt": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-indexed/result.json",
+    "bytes": 35617,
+    "sha256": "5de1c060e08eaad0b7090ff8ba6ad032184ff39c2cbb3bc0fcb938a6cc0a46fd"
+  },
+  "stage_files": {
+    ".buildnumber": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/.buildnumber",
+      "bytes": 7,
+      "sha256": "885a39cc4b6dd50faf132abc6f07f43baeb7599d495e547c0e3fd19b677fec3b"
+    },
+    ".cargo/config.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/.cargo/config.toml",
+      "bytes": 408,
+      "sha256": "40da1e46fb059584168bdf0cbdac55645a875b333936c1b392f55b5b09744967"
+    },
+    ".cargo_vcs_info.json": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/.cargo_vcs_info.json",
+      "bytes": 94,
+      "sha256": "ace7084494a9459875285fe9ed11f4f33b9e6c9f2663c447efc75aa41230f34e"
+    },
+    ".editorconfig": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/.editorconfig",
+      "bytes": 287,
+      "sha256": "42538f11aa64e8854bcdda2580bbeb6e655d24d85212dee6d08c023947db80c3"
+    },
+    ".github/workflows/main.yml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/.github/workflows/main.yml",
+      "bytes": 10519,
+      "sha256": "93249ffec7495c193423550c36215df457b8653dbb9c54dccd1642a0fe82dd54"
+    },
+    ".gitignore": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/.gitignore",
+      "bytes": 417,
+      "sha256": "46b91efa9e0509dd990a5d26b976e9676d530f2bf0ddb1602753ba4694dab0f9"
+    },
+    "BUILD.md": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/BUILD.md",
+      "bytes": 4616,
+      "sha256": "302c5260cb6eb87efc1d968b42f082ea3569cca084c0cbcc1821a8670235c19a"
+    },
+    "CHANGELOG.md": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/CHANGELOG.md",
+      "bytes": 43319,
+      "sha256": "5b9d443fa24553085c7d8d5ee91ee1a00089e8c3b438d4e9f2eba0326112d417"
+    },
+    "CODE_OF_CONDUCT.md": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/CODE_OF_CONDUCT.md",
+      "bytes": 3213,
+      "sha256": "64765f10290cfce7191b4208cb21698b708a118568f5016602cccc304846a09a"
+    },
+    "CONTRIBUTING.md": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/CONTRIBUTING.md",
+      "bytes": 1822,
+      "sha256": "067b5df57acde371f7bc32721e4e8868e587bad3a5473e5efb2287a4f51d6d2d"
+    },
+    "Cargo.lock": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/Cargo.lock",
+      "bytes": 82630,
+      "sha256": "35d9226d9c26e8a1509827d103d860e854ab39df77d5408ac83f4398640d5fec"
+    },
+    "Cargo.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/Cargo.toml",
+      "bytes": 7070,
+      "sha256": "ad1516e2d7485904ed2e6346828d8db490b6d5609ab02e81c2c0d1af540b2534"
+    },
+    "Cargo.toml.orig": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/Cargo.toml.orig",
+      "bytes": 5453,
+      "sha256": "7335794b4bf76d0be3146495fb04f3c0c2289e6c224cf09d6cba6751ef6b9daf"
+    },
+    "LICENSE": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/LICENSE",
+      "bytes": 1067,
+      "sha256": "f8218253704e32441cafea1b9b3bcb2c6a3c51c5553cd8513d179290202bccb2"
+    },
+    "Makefile.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/Makefile.toml",
+      "bytes": 1090,
+      "sha256": "b910dce200c8e18c82da77c4a2035f35237c4178381b74d5a0850c805fc422f4"
+    },
+    "README.md": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/README.md",
+      "bytes": 16157,
+      "sha256": "5587c6a021d9189acedeb68db3c356b41990c498e566db203d70c074263bb31c"
+    },
+    "benches/comparison.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/benches/comparison.rs",
+      "bytes": 1773,
+      "sha256": "e8b14531b129acb8ffca2dd44565d9160f510ec38abd32fc49fd4e2386067e25"
+    },
+    "benches/lib_benches.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/benches/lib_benches.rs",
+      "bytes": 12813,
+      "sha256": "2dcf6d6920b756848be20bf9460d9af89a7c346cd27a5fc15830989adcba6bd9"
+    },
+    "benches/perf_ops.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/benches/perf_ops.rs",
+      "bytes": 5064,
+      "sha256": "4b1866e25e388c5002cf31474ff592a1d4113fa80668971ed3123717b55b8f03"
+    },
+    "build.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/build.rs",
+      "bytes": 2338,
+      "sha256": "8e3e103ed2ddeeafa2ff5429256bde8ae0060520f27c0d422a3561d3e17006c9"
+    },
+    "examples/README.md": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/examples/README.md",
+      "bytes": 535,
+      "sha256": "b6f776ab76263752e0caca446ed0cc9d81a97b0bc733eefcadf262a601c43c66"
+    },
+    "examples/rkyv-remote.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/examples/rkyv-remote.rs",
+      "bytes": 964,
+      "sha256": "b24870898ff9dd45a5343e70887804f95093e111df93db00c90dd488bd96ee70"
+    },
+    "make/benchmark.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/benchmark.toml",
+      "bytes": 747,
+      "sha256": "814aaa44c14a453b42db7497cd56f5cacb5138c5c194d12e42d4830cca65ba07"
+    },
+    "make/coverage.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/coverage.toml",
+      "bytes": 935,
+      "sha256": "ff1451c115f67fafbd0a694709cf5cc92bb003591a6ddac65dff977a9b48d2a2"
+    },
+    "make/fuzz.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/fuzz.toml",
+      "bytes": 425,
+      "sha256": "65ce58c42ebb8ad6c3aadbb06d726cfc35d166a265ea193dbf5c40f100ddca60"
+    },
+    "make/scripts/version.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/scripts/version.rs",
+      "bytes": 2783,
+      "sha256": "9195001f3a66969746ec06916ad316b290a7119686dfb3de342ebb3f8d4a5a4a"
+    },
+    "make/tests/db.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/tests/db.toml",
+      "bytes": 1458,
+      "sha256": "b0d04ceea8479d4129afe8181440140a5ec36f1690f4aff793526c7c995774ec"
+    },
+    "make/tests/macros.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/tests/macros.toml",
+      "bytes": 37,
+      "sha256": "b85bd3cef1117cfde43d68d12e64cc6830c3f139fb9d2e5b2e7e2b523583d1a8"
+    },
+    "make/tests/maths.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/tests/maths.toml",
+      "bytes": 613,
+      "sha256": "8ed49451b5b3c1809771b98318d0960411c9927a395456dcad71b34f14157d32"
+    },
+    "make/tests/misc.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/tests/misc.toml",
+      "bytes": 1222,
+      "sha256": "3b6edf7d498f1a22e57a543fcabe67222ed773ccfd5f3a5cd0d879a61fb7bbb9"
+    },
+    "make/tests/serde.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/tests/serde.toml",
+      "bytes": 1631,
+      "sha256": "3cc2fe27809fb56fc995232bb55fe47fd45bd5fb96975cb60951b27f7ebef983"
+    },
+    "make/tests.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/tests.toml",
+      "bytes": 999,
+      "sha256": "6ce7e2a3f4d2b60d825b78396702ed5deced5a988d3635b908efb02d70f6222b"
+    },
+    "make/utils.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/make/utils.toml",
+      "bytes": 809,
+      "sha256": "9cb76d1f113e16f7752818b4bc6f55636d1f5f2ef3adcb26ae3d65066d33691f"
+    },
+    "rustfmt.toml": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/rustfmt.toml",
+      "bytes": 15,
+      "sha256": "f33bda44a494d17c95b7bc1b3dd88c203030b75be766f3a7f9b63ef45d960bb0"
+    },
+    "src/arithmetic_impls.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/arithmetic_impls.rs",
+      "bytes": 9673,
+      "sha256": "0240e398ce6743ac529d091d0fd5e2cb38426b5845137520b58ea5b76e18a73a"
+    },
+    "src/constants.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/constants.rs",
+      "bytes": 2508,
+      "sha256": "f9da2ec0ca027695275736594367580d7a9b7b14cf78bec1aa89627f887aa910"
+    },
+    "src/decimal.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/decimal.rs",
+      "bytes": 94059,
+      "sha256": "936fbbc1c82e84ccdfb62ec9bbe3c4b761bf010097c0584d30470b52a2b65410"
+    },
+    "src/error.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/error.rs",
+      "bytes": 2342,
+      "sha256": "ed047a861bae3e829a76b7b13065d404b6b817ec4966b9a2789d14fee95de066"
+    },
+    "src/fuzz.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/fuzz.rs",
+      "bytes": 491,
+      "sha256": "f5b4b091e045a44116e55ec093bc965605f3afc058c986154d91d07fb293590a"
+    },
+    "src/lib.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/lib.rs",
+      "bytes": 2444,
+      "sha256": "8d627e7f1ed96a098f69e6d09ec0ad6365b4d125ddc8a925c0912a8c604fe06e"
+    },
+    "src/maths.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/maths.rs",
+      "bytes": 23890,
+      "sha256": "59393a67cd08daeeaba0758a41581761306ad2ebc9a1f8194a2a884253ec4aa0"
+    },
+    "src/mysql.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/mysql.rs",
+      "bytes": 5271,
+      "sha256": "9096c7e6c6aaa6f929850a6b95ee211869043d0c5c594cc5aa86891f749af2b6"
+    },
+    "src/ops/add.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/add.rs",
+      "bytes": 14928,
+      "sha256": "540c9f13dabb01e2acdc513d249bec38db172570066ba0469cf534f35f5ba5a9"
+    },
+    "src/ops/array.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/array.rs",
+      "bytes": 15353,
+      "sha256": "6cafa9449c1ba5933540a145e725053ba4ab12b3bcf0d130a95881d6634d4858"
+    },
+    "src/ops/cmp.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/cmp.rs",
+      "bytes": 2888,
+      "sha256": "95437401daf93d60425c388fc243e52ad5570cfe6c5d818b5aa144759a5f2ef1"
+    },
+    "src/ops/common.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/common.rs",
+      "bytes": 13531,
+      "sha256": "510e500d6a1035acca5504b5fe2f0b7ef32b9ce762ba8520831740df6937eb68"
+    },
+    "src/ops/div.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/div.rs",
+      "bytes": 26527,
+      "sha256": "d88ac26a9e6e1505bafc3037cfccad2e8eca0dbe1c97317bda5924ad58e01309"
+    },
+    "src/ops/legacy.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/legacy.rs",
+      "bytes": 29106,
+      "sha256": "3c475c3e77506a4c99d5b392cc323f48e2a45669b662436e6d12de716e807e1e"
+    },
+    "src/ops/mul.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/mul.rs",
+      "bytes": 6976,
+      "sha256": "aadc1d2711b29a27586c45b83089f4a1516174ec256cfc2715983bd041c1282f"
+    },
+    "src/ops/rem.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/rem.rs",
+      "bytes": 9527,
+      "sha256": "0afb52cc7674581544984faa31f995d4fad6b200d9059c300e442d59eb460ed3"
+    },
+    "src/ops/wide.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops/wide.rs",
+      "bytes": 27580,
+      "sha256": "a3e917beea67fdeda01a7b5a824bcadf98f4636d70c1842f20e5666823e395f3"
+    },
+    "src/ops.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/ops.rs",
+      "bytes": 1113,
+      "sha256": "d59215f1a8b54fa59e987724e7606d624c441e2b7aca19eaa437003d6f4e454a"
+    },
+    "src/postgres/common.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/postgres/common.rs",
+      "bytes": 5455,
+      "sha256": "e8c076662fc0b6663422eeab1af41c7bff2ea35c9497052ccef2253ad3544675"
+    },
+    "src/postgres/diesel.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/postgres/diesel.rs",
+      "bytes": 10548,
+      "sha256": "67e1fad6cd54852be91a0751ea914cc0d4cbabec28f6b0f3d07cdd6dc0050b66"
+    },
+    "src/postgres/driver.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/postgres/driver.rs",
+      "bytes": 16786,
+      "sha256": "0a7074c94654150c1b30c3e352f11ac303767c90115dbaada24365b3fb075dd8"
+    },
+    "src/postgres.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/postgres.rs",
+      "bytes": 155,
+      "sha256": "b1d9470ecb73bbc31efd1b4b3036689a2368dc40a6b1190c072d6f2fe2723c0b"
+    },
+    "src/proptest.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/proptest.rs",
+      "bytes": 663,
+      "sha256": "d4a21bb325fa8430a1f2f5d7466e18a59f9357cb2a8f910abbe4e5da299fbf64"
+    },
+    "src/rand.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/rand.rs",
+      "bytes": 5569,
+      "sha256": "6646349daaef850442b923d27253a16aeb3862ea7ed5d2ef7b3199433793c30c"
+    },
+    "src/rand_0_9.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/rand_0_9.rs",
+      "bytes": 5747,
+      "sha256": "9ce76af335224139fd1e30f500a8afea406dc2e6df85e308d876fd0ccdb273e9"
+    },
+    "src/rocket.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/rocket.rs",
+      "bytes": 374,
+      "sha256": "4d05f292281e4d463abeba603b07ea460065cb1b8ec1c6dafdb4e41f7b89e828"
+    },
+    "src/serde.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/serde.rs",
+      "bytes": 31418,
+      "sha256": "540f0764eaa9e6883ec0cc7af444ff856a95ec9e344611d81ce18ec5edef08ae"
+    },
+    "src/str.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/str.rs",
+      "bytes": 45987,
+      "sha256": "96f455d4828c4db2af53ede07c6ca7cdec2ef285ea6aa7f0357d74368f82289f"
+    },
+    "src/wasm.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/src/wasm.rs",
+      "bytes": 1715,
+      "sha256": "6b4b1b1de30411b20c49c83d81b595aefd318cdb693596cddf6a87fda9f5b277"
+    },
+    "tests/decimal_tests.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/tests/decimal_tests.rs",
+      "bytes": 182021,
+      "sha256": "d2b0c88eda8141bea7c2c5c023d629bb69a0b56ac767d79475e841ff34312301"
+    },
+    "tests/macros.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/tests/macros.rs",
+      "bytes": 1252,
+      "sha256": "f4e1ade99bf8a7aaf2a2d4ee557df5b0b32266a349daf59b2e8b1ae7bc72599c"
+    },
+    "tests/version-numbers.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/tests/version-numbers.rs",
+      "bytes": 196,
+      "sha256": "73301b7bfe500eada5ede66f0dce89bd3e354af50a8e7a123b02931cd5eb8e16"
+    },
+    "tests/wasm.rs": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/package/tests/wasm.rs",
+      "bytes": 8712,
+      "sha256": "14bccadfda691a20e5d923bba59468b266201be18db9b8e63c7a7957cfa9ee26"
+    }
+  },
+  "edits": {
+    "exact_entry_calls": 2,
+    "exact_family": [
+      "parse_str_radix_10_dispatch",
+      "dispatch_next",
+      "non_digit_dispatch_u64",
+      "byte_dispatch_u64",
+      "handle_digit_64",
+      "handle_point",
+      "handle_separator",
+      "handle_full_128"
+    ],
+    "compile_time_round_constants_removed": 8,
+    "exact_specialized_calls": 15,
+    "false_values": [
+      "Err(Error::Underflow)",
+      "Err(Error::Underflow)",
+      "Err(Error::Underflow)"
+    ],
+    "checked_inverse": true,
+    "unchanged_rounding_function": true
+  },
+  "harness": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/decoder126/compare.rs",
+    "bytes": 2959,
+    "sha256": "0aec9a917f9abdc7caaee4c6825d23f164f2f51c14196a53d31595bca88a1b69"
+  },
+  "stable_artifacts": {
+    "arrayvec": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/libarrayvec-098e39ba0ffe52c5.rlib",
+      "bytes": 353020,
+      "sha256": "335b25041b1f02fb964f0df2c0fc6604ba6af82cabfa9c0738f5579625d1d858"
+    },
+    "num_traits": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/libnum_traits-e626e92023112e63.rlib",
+      "bytes": 1834764,
+      "sha256": "7e63a8dc1b0fa4118995341a248d34b944b9023d6c7606465ed679c41fb0ba3f"
+    },
+    "serde": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/libserde-978ee09aa7bb1236.rlib",
+      "bytes": 977348,
+      "sha256": "7fe08cbaac0f2dd1faae93c06861c952e04ca75d0a1c1cdfdb7a2c2a721ef176"
+    },
+    "rust_decimal": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/native-decimal115-rebuild002/target/release/deps/librust_decimal-67d9bbe73ad89683.rlib",
+      "bytes": 884740,
+      "sha256": "2640332ab618e76e1b0251aabbf2e56477fce83f30c7117a81206f09a51975df"
+    }
+  },
+  "native_compiler": {
+    "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+    "bytes": 656848,
+    "sha256": "0beece94b8c81cc784a21a1d556c5915275072e767d34d0d32276af329e97250"
+  },
+  "native_linker": {
+    "path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/gcc",
+    "bytes": 11497,
+    "sha256": "450fa1e55d5a9b78873f14eb6c4c3823d3226eb1399a4554704d644364707811"
+  },
+  "native_library": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/librust_decimal_indexed.rlib",
+    "bytes": 1245430,
+    "sha256": "84b98c20ef111176feb3b2b0117a0d9c59a621c7495ba8681589ad8a2eee839a"
+  },
+  "native_probe": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/compare",
+    "bytes": 439104,
+    "sha256": "f5219eaa9b9f5c7f0cc5e00a19e77e51fb0d20c8c5a466c8f99781295b59a31a"
+  },
+  "comparison": "matched 521715 inputs in both modes; exact successes 36972, rounded successes 136113",
+  "ir": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/indexed.llbc",
+    "bytes": 877043,
+    "sha256": "63782f9daba74d77ce9b7b20dd9ea12af50a72e3dd5ef2f0a2d3c900d650e02d"
+  },
+  "structured_names": [
+    "core::str::as_bytes",
+    "rust_decimal::constants::BYTES_TO_OVERFLOW_U64",
+    "rust_decimal::constants::MAX_SCALE",
+    "rust_decimal::constants::MAX_SCALE_U32",
+    "rust_decimal::constants::OVERFLOW_U96",
+    "rust_decimal::constants::SCALE_SHIFT",
+    "rust_decimal::constants::SIGN_SHIFT",
+    "rust_decimal::constants::WILL_OVERFLOW_U64",
+    "rust_decimal::decimal::MAX_SCALE",
+    "rust_decimal::decimal::flags",
+    "rust_decimal::decimal::from_parts",
+    "rust_decimal::error::Error",
+    "rust_decimal::error::from",
+    "rust_decimal::error::tail_error",
+    "rust_decimal::str::byte_dispatch_u64_exact",
+    "rust_decimal::str::dispatch_next_exact",
+    "rust_decimal::str::handle_data",
+    "rust_decimal::str::handle_digit_64_exact",
+    "rust_decimal::str::handle_full_128_exact",
+    "rust_decimal::str::handle_point_exact",
+    "rust_decimal::str::handle_separator_exact",
+    "rust_decimal::str::non_digit_dispatch_u64_exact",
+    "rust_decimal::str::overflow_128",
+    "rust_decimal::str::overflow_64",
+    "rust_decimal::str::parse_str_radix_10_dispatch_exact",
+    "rust_decimal::str::parse_str_radix_10_exact",
+    "rust_decimal::str::split_first_indexed",
+    "rust_decimal::str::tail_invalid_digit",
+    "rust_decimal::str::tail_no_has"
+  ],
+  "patched_aeneas": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/helper106replay003/aeneas-sharedstr105.exe",
+    "bytes": 51553864,
+    "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+  },
+  "generated": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/generated/Funs.lean",
+      "bytes": 17717,
+      "sha256": "8ecbc17c262e3d8631aa3ac944a35536fb2e217f38671f5c7f80d2ff85845e28"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/generated/FunsExternal_Template.lean",
+      "bytes": 1284,
+      "sha256": "385d1b815b74c5be23db0a63421f754687f28a9bc67851892a219fce0f001236"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/generated/Indexed.lean",
+      "bytes": 34,
+      "sha256": "3b99d473109458b3ca0298e0b0fa63e26ad834219db2019f0a34c63dd66315eb"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/generated/Types.lean",
+      "bytes": 1359,
+      "sha256": "bbbddff3aa7ea1cb11f94bf801289770c154c5bbccbea5ba017cf12398f76c40"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder126-exact/generated/translation.json",
+      "bytes": 14343,
+      "sha256": "42144429b29ae513182dbb5a2c3c45628fcda7da0fb90e8e14e3a25eb37de182"
+    }
+  ],
+  "source_unchanged": true,
+  "local_peak_bytes": 3419409
+}
