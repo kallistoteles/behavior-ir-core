@@ -68,3 +68,25 @@ gates remain open. No task checkbox was closed. There are 15 checked and 37 open
 [Prototype and comparison](inputs/decimal_validation113.rs) ·
 [Commands and results](evidence/decimal-validation113.json) ·
 [Source recheck](evidence/helper106-replay003-source-after.json)
+
+## Follow-up isolation
+
+Three smaller Rust probes translated successfully with Aeneas 105. They
+converted text to bytes, reborrowed the entire byte slice, and read the first
+byte with a slice pattern. Their Lean output was generated and proof checking
+remains open. Three further probes that bind the tail of the slice all failed
+with the same metadata projection diagnostic. This includes a single tail
+binding with no loop. The retained tail IR computes a shortened length using
+`PtrMetadata` as an arithmetic operand, whereas the existing lowering covers
+direct assignments. This narrows the cause to operations used to construct the
+shortened view.
+
+A second version keeps a byte index into the original slice. It passed the same
+native comparisons and Charon extraction. The strict translator reached loop
+analysis and failed to establish a fixed point in its two-iteration limit.
+The indexed source gives a route to investigate loop-state representation before
+adding support for tail construction. No Lean files were emitted for either
+complete validator.
+
+[Indexed prototype](inputs/decimal_validation_index113.rs) ·
+[Probe and indexed run evidence](evidence/decimal-validation-followup113.json)
