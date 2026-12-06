@@ -8,6 +8,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 
 [Status 126](status-126.md) runs the indexed byte operation inside the pinned vendor decoder in two isolated source variants. The exact specialization with a parameter rename passes strict extraction and a fresh four-module Lean build with the existing text-copy model. Native comparison matches the original library on 521,715 test cases in both modes, including exact serialized values and errors. The universal parser correspondence, whole-Core integration, and complete latency target remain open.
 
+[Status 127](status-127.md) reproduces the complete Native954 latency miss in two fresh untraced 256-object operations at 150.468 and 171.663 ms. Both traced replays match the 22 non-timing products and recover the same response without appending history. A separate raw-trace check distinguishes production durability barriers from the observer's later journal reread. The measured complete intervals minus the traced production sync durations leave 113.210 to 118.037 ms in the four traced operations. This is diagnostic accounting. The final frozen lifecycle matrix remains open.
+
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
 ## Current requirement matrix

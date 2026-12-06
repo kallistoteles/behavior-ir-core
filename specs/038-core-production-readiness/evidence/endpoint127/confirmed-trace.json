@@ -1,0 +1,1209 @@
+{
+  "format": "core038.complete-endpoint127.v1",
+  "prospective": {
+    "usage": {
+      "cache": 11384667810,
+      "temporary": 932995235,
+      "artifacts": 72225911,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 6451867648,
+      "data": 3984760832
+    },
+    "growth": {
+      "cache_growth": 0,
+      "temporary_growth": 4194304,
+      "evidence_growth": 131072,
+      "data_growth": 131072
+    }
+  },
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "mode": "trace",
+  "binary": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/candidate-endpoint079",
+    "bytes": 12668624,
+    "sha256": "a465f96f42018ec66a11dadb4cb159aa5126546eae99127394304b7aae5aa99d"
+  },
+  "native": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "build": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/candidate079/build-result.json",
+    "bytes": 282,
+    "sha256": "592bfc0052a889649e6dd807cac2848f759ef25fb572c99e192e661384c403a6"
+  },
+  "build_subject": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/candidate079/subject.json",
+    "bytes": 35543,
+    "sha256": "8b92bd193f2fc4cd65b17b5baf991984d73f949b416aa7832e66958a239a57f2"
+  },
+  "historical_build_closure": [
+    {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate079-endpoint-build001/receipt.json",
+      "bytes": 13597,
+      "sha256": "8780a71a909886d22e1a689b7635aa7838f7add205a7cd471c13a7660f52b4b1"
+    },
+    {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate079-endpoint-build001-source-after.json",
+      "bytes": 331,
+      "sha256": "cd43ca9c1297d834527b04028bbcff1b9fc424aebbcd655612b1d659dc5e222f"
+    }
+  ],
+  "commands": {
+    "run": {
+      "argv": [
+        "/nix/store/l6fs3r4m651cc3f6awpf38lpli5ssvm4-strace-7.3/bin/strace",
+        "-f",
+        "--always-show-pid",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-y",
+        "-s",
+        "4096",
+        "-e",
+        "trace=fsync,fdatasync,rename,renameat,renameat2",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/syscalls.txt",
+        "/var/tmp/behavior-ir-core036-v2/w039/target/release/candidate-endpoint079",
+        "run",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+        "256",
+        "8",
+        "0",
+        "2"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 7.566509210970253,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/run.stdout",
+        "bytes": 102,
+        "sha256": "09e2c83e0a46ec2acbc1456cd9323442981c1758af0f27c63c1ddec959158b9a"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/run.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "restart": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/target/release/candidate-endpoint079",
+        "restart",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 2.77326038479805,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/restart.stdout",
+        "bytes": 543,
+        "sha256": "652b31cf5a3c16c5d421e2c4e0e3b532ab2b451a9427e6564cec20624da458cc"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/restart.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "controller": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint127/confirm127.py",
+    "bytes": 10050,
+    "sha256": "7e52336763f613f624c7f4a9762737f261cd39d66c56a6818ff7fe0feeee0b42"
+  },
+  "whole_product_complete": false,
+  "tracer": {
+    "path": "/nix/store/l6fs3r4m651cc3f6awpf38lpli5ssvm4-strace-7.3/bin/strace",
+    "bytes": 2337944,
+    "sha256": "24a465f26180d3d011731f550c622284403a24922a000edc93bfe344bbd1c48a"
+  },
+  "diagnostic_target_met": false,
+  "workload": {
+    "all_samples": [
+      {
+        "action": "finish",
+        "affected_entities": 1,
+        "all_eight_bytes": 472055,
+        "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+        "audit_ns": 638625302,
+        "commit_with_recovery_ns": 113122529,
+        "complete_ns": 167209940,
+        "decode_ns": 35397,
+        "delivery_ns": 24835003,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 29215655,
+        "product_plus_audit_ns": 805835242,
+        "reference_ns": 199746580,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+        "total_with_reference_ns": 1005581822
+      },
+      {
+        "action": "activate",
+        "affected_entities": 1,
+        "all_eight_bytes": 473724,
+        "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+        "audit_ns": 624150495,
+        "commit_with_recovery_ns": 131375687,
+        "complete_ns": 182326641,
+        "decode_ns": 50212,
+        "delivery_ns": 17929702,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 32969963,
+        "product_plus_audit_ns": 806477136,
+        "reference_ns": 230431488,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+        "total_with_reference_ns": 1036908624
+      }
+    ],
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 2916780187,
+        "including_audits_ns": 3555405489,
+        "operations": 1
+      }
+    ],
+    "analysis_ns": 3950121,
+    "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+    "debug_assertions": false,
+    "establishment_ns": 2749570247,
+    "final_audit_ns": 172772454,
+    "final_history": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "format": "core038.complete-endpoint.v1",
+    "full_original_eight_observations": true,
+    "history_acquisition_ns": 1362307753,
+    "initial_history": 8,
+    "journal_creation_ns": 420725464,
+    "p50_ns": 167209940,
+    "p95_ns": 182326641,
+    "population": 256,
+    "program_ns": 2062569,
+    "sample_count": 2,
+    "samples": [
+      {
+        "action": "finish",
+        "affected_entities": 1,
+        "all_eight_bytes": 472055,
+        "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+        "audit_ns": 638625302,
+        "commit_with_recovery_ns": 113122529,
+        "complete_ns": 167209940,
+        "decode_ns": 35397,
+        "delivery_ns": 24835003,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 29215655,
+        "product_plus_audit_ns": 805835242,
+        "reference_ns": 199746580,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+        "total_with_reference_ns": 1005581822
+      },
+      {
+        "action": "activate",
+        "affected_entities": 1,
+        "all_eight_bytes": 473724,
+        "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+        "audit_ns": 624150495,
+        "commit_with_recovery_ns": 131375687,
+        "complete_ns": 182326641,
+        "decode_ns": 50212,
+        "delivery_ns": 17929702,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 32969963,
+        "product_plus_audit_ns": 806477136,
+        "reference_ns": 230431488,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+        "total_with_reference_ns": 1036908624
+      }
+    ],
+    "scope": "All eight complete originals compared against separate ordinary InMemory execution. Unchanged external Safety snapshot validation. Full argument capture copy is included in product time; complete materialization, independent Journal observer, gzip preservation and comparisons are charged in audit/reference times. This is diagnostic performance evidence, not static Safety certification or whole-product acceptance.",
+    "warmup": 0,
+    "whole_product_complete": false
+  },
+  "recovery": {
+    "exact_original_response": true,
+    "format": "core038.native-endpoint-restart.v1",
+    "history": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "native_ns": 2673099160,
+    "no_append": true,
+    "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+    "whole_product_complete": false
+  },
+  "non_timing_products": [
+    {
+      "name": "journal/journal-00000000000000000000.json",
+      "bytes": 83096,
+      "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+    },
+    {
+      "name": "journal/journal-00000000000000000001.json",
+      "bytes": 120750,
+      "sha256": "333f1c846221d6bc37b987d4069cf5283136a78c9dbb7dfb9597b9385cadb4c3"
+    },
+    {
+      "name": "journal/journal-00000000000000000002.json",
+      "bytes": 121157,
+      "sha256": "62960a11d4b0dad94c117807ecd9e61105dcda01cc4c06ff10e5d2c68249aded"
+    },
+    {
+      "name": "journal/journal-00000000000000000003.json",
+      "bytes": 120750,
+      "sha256": "2abc10df9df6688c64ffba0887f156b239e9ea1e40f7c71a34f2fe2443dfb3ef"
+    },
+    {
+      "name": "journal/journal-00000000000000000004.json",
+      "bytes": 121157,
+      "sha256": "8f833226b1dad89a808ce9a1e8ef8d62386664417e1dcb1ce38cb13b5663db01"
+    },
+    {
+      "name": "journal/journal-00000000000000000005.json",
+      "bytes": 120750,
+      "sha256": "11facc09f90897f6f129c6aca6093661a3544b658782da72e0d0573dca7393f5"
+    },
+    {
+      "name": "journal/journal-00000000000000000006.json",
+      "bytes": 121157,
+      "sha256": "edf1c2825fabac092763fb64dc86419a59678c8948d04a229ed6ef44efa2625d"
+    },
+    {
+      "name": "journal/journal-00000000000000000007.json",
+      "bytes": 120750,
+      "sha256": "e3026a215765aed0b4efd464d7edd495dc6c1adb08d3c9cbcc59838d4dda32a1"
+    },
+    {
+      "name": "journal/journal-00000000000000000008.json",
+      "bytes": 121157,
+      "sha256": "3fc1363b07e44c19f5217b1ccd94afea3287db90384b4c8a31070ae54dd4ee24"
+    },
+    {
+      "name": "journal/journal-00000000000000000009.json",
+      "bytes": 120751,
+      "sha256": "2064bb95c950b0c3d229bd134c4946751e2964d540ecf06cc7f5345f30c7d8f6"
+    },
+    {
+      "name": "journal/journal-00000000000000000010.json",
+      "bytes": 121163,
+      "sha256": "6798e31a47611f2bc949496ac5d08674f55d821c6c6ec35aa37a577a82a90f92"
+    },
+    {
+      "name": "journal/operation-operation-0000.json",
+      "bytes": 330938,
+      "sha256": "e63752171783d89bc47142c0d02d700ca9755ef97c6112a94008c6907c1971f3"
+    },
+    {
+      "name": "journal/operation-operation-0001.json",
+      "bytes": 332369,
+      "sha256": "4dafe05216b7e08e7433dc7d5ff92d4bcbdffd29d0c7af538133ab1da443375f"
+    },
+    {
+      "name": "journal/writer.lock",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "observations/actual-0000.json.gz",
+      "bytes": 28168,
+      "sha256": "db1a701760d985117df677a3874d2cf3d52741406a44211ad7ff5953e855c150"
+    },
+    {
+      "name": "observations/actual-0001.json.gz",
+      "bytes": 29365,
+      "sha256": "4d1e5f9fcab2e0fefa5836d21760f22771538cb979c9bc4777385e25ffdafd3c"
+    },
+    {
+      "name": "observations/reference-0000.json.gz",
+      "bytes": 28168,
+      "sha256": "db1a701760d985117df677a3874d2cf3d52741406a44211ad7ff5953e855c150"
+    },
+    {
+      "name": "observations/reference-0001.json.gz",
+      "bytes": 29365,
+      "sha256": "4d1e5f9fcab2e0fefa5836d21760f22771538cb979c9bc4777385e25ffdafd3c"
+    },
+    {
+      "name": "responses/response-0000.json",
+      "bytes": 104332,
+      "sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497"
+    },
+    {
+      "name": "responses/response-0001.json",
+      "bytes": 104770,
+      "sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+    },
+    {
+      "name": "responses/restarted.json",
+      "bytes": 104770,
+      "sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01"
+    },
+    {
+      "name": "restart-contract.json",
+      "bytes": 822,
+      "sha256": "68b3776aa62282fd6294747c2c75305476fdbfe498fbc1b78b300b3f4c06e71b"
+    }
+  ],
+  "trace_partition": [
+    {
+      "index": 0,
+      "position": 9,
+      "action": "finish",
+      "barriers": {
+        "recovery_support": {
+          "file_ns": 15010000,
+          "directory_ns": 2756000,
+          "reported_wall_ns": 17766000
+        },
+        "transition_publication": {
+          "file_ns": 11338000,
+          "directory_ns": 2830000,
+          "reported_wall_ns": 14168000
+        },
+        "response_delivery": {
+          "file_ns": 19505000,
+          "directory_ns": 2561000,
+          "reported_wall_ns": 22066000
+        },
+        "post_delivery_journal_read": {
+          "file_ns": 3068000,
+          "directory_ns": 2362000,
+          "reported_wall_ns": 5430000
+        }
+      },
+      "commit_barriers_ns": 31934000,
+      "response_barriers_ns": 22066000,
+      "complete_ns": 167209940,
+      "complete_minus_traced_product_barriers_ns": 113209940
+    },
+    {
+      "index": 1,
+      "position": 10,
+      "action": "activate",
+      "barriers": {
+        "recovery_support": {
+          "file_ns": 33222000,
+          "directory_ns": 2524000,
+          "reported_wall_ns": 35746000
+        },
+        "transition_publication": {
+          "file_ns": 13025000,
+          "directory_ns": 2495000,
+          "reported_wall_ns": 15520000
+        },
+        "response_delivery": {
+          "file_ns": 12380000,
+          "directory_ns": 2761000,
+          "reported_wall_ns": 15141000
+        },
+        "post_delivery_journal_read": {
+          "file_ns": 3448000,
+          "directory_ns": 2810000,
+          "reported_wall_ns": 6258000
+        }
+      },
+      "commit_barriers_ns": 51266000,
+      "response_barriers_ns": 15141000,
+      "complete_ns": 182326641,
+      "complete_minus_traced_product_barriers_ns": 115919641
+    }
+  ],
+  "trace_partition_controls": {
+    "missing_final_barrier": "TraceOperationCoverage",
+    "journal_reread_as_second_publication": "TraceReadOrResponseIdentity"
+  },
+  "partition_source": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint127/partition127.py",
+    "bytes": 3772,
+    "sha256": "dbf078e4a116712ca60d14ed04cf15369b38e5d0a367a5a3536d8bcbce5e779e"
+  },
+  "trace_parser": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint127/trace_support127.py",
+    "bytes": 2966,
+    "sha256": "249c31495f4b6db8effecf6880c07b59cd61c6efdf9d2c6fe05ddb7e086bd048"
+  },
+  "trace_raw": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/syscalls.txt",
+    "bytes": 15168,
+    "sha256": "0d19772d594f9a95a9e54dfdbbaad06bdf6f0f6bdd477312c43cb27818cc57bc"
+  },
+  "trace_groups": [
+    {
+      "role": "commit_support",
+      "calls": 4,
+      "file_calls": 2,
+      "directory_calls": 2,
+      "reported_wall_ns": 53512000
+    },
+    {
+      "role": "commit_transition",
+      "calls": 8,
+      "file_calls": 4,
+      "directory_calls": 4,
+      "reported_wall_ns": 41376000
+    },
+    {
+      "role": "delivery",
+      "calls": 4,
+      "file_calls": 2,
+      "directory_calls": 2,
+      "reported_wall_ns": 37207000
+    },
+    {
+      "role": "other",
+      "calls": 56,
+      "file_calls": 24,
+      "directory_calls": 32,
+      "reported_wall_ns": 357194000
+    }
+  ],
+  "trace_syncs": [
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+      "wall_ns": 3111000,
+      "raw_line": "1469421 1796599129.725146 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products>) = 0 <0.003111>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed",
+      "wall_ns": 2683000,
+      "raw_line": "1469421 1796599129.728639 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed>) = 0 <0.002683>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2868000,
+      "raw_line": "1469421 1796599129.731683 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002868>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+      "wall_ns": 12965000,
+      "raw_line": "1469421 1796599129.734778 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products>) = 0 <0.012965>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses",
+      "wall_ns": 13324000,
+      "raw_line": "1469421 1796599129.748106 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses>) = 0 <0.013324>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+      "wall_ns": 2855000,
+      "raw_line": "1469421 1796599129.761609 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products>) = 0 <0.002855>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations",
+      "wall_ns": 2698000,
+      "raw_line": "1469421 1796599129.764802 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations>) = 0 <0.002698>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+      "wall_ns": 2559000,
+      "raw_line": "1469421 1796599129.767678 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products>) = 0 <0.002559>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-0.tmp",
+      "wall_ns": 12710000,
+      "raw_line": "1469421 1796599129.919026 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-0.tmp>) = 0 <0.012710>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000000.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 19750000,
+      "raw_line": "1469421 1796599129.932105 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.019750>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-1.tmp",
+      "wall_ns": 13344000,
+      "raw_line": "1469421 1796599130.513531 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-1.tmp>) = 0 <0.013344>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000001.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 11453000,
+      "raw_line": "1469421 1796599130.527176 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.011453>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-2.tmp",
+      "wall_ns": 9441000,
+      "raw_line": "1469421 1796599130.687449 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-2.tmp>) = 0 <0.009441>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000002.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2946000,
+      "raw_line": "1469421 1796599130.697191 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002946>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-3.tmp",
+      "wall_ns": 12743000,
+      "raw_line": "1469421 1796599130.835595 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-3.tmp>) = 0 <0.012743>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000003.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2927000,
+      "raw_line": "1469421 1796599130.848615 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002927>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-4.tmp",
+      "wall_ns": 14069000,
+      "raw_line": "1469421 1796599130.992386 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-4.tmp>) = 0 <0.014069>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000004.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2876000,
+      "raw_line": "1469421 1796599131.006754 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002876>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-5.tmp",
+      "wall_ns": 26960000,
+      "raw_line": "1469421 1796599131.147897 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-5.tmp>) = 0 <0.026960>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000005.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 7564000,
+      "raw_line": "1469421 1796599131.175141 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.007564>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-6.tmp",
+      "wall_ns": 15014000,
+      "raw_line": "1469421 1796599131.324143 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-6.tmp>) = 0 <0.015014>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000006.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 3103000,
+      "raw_line": "1469421 1796599131.339443 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.003103>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-7.tmp",
+      "wall_ns": 10510000,
+      "raw_line": "1469421 1796599131.489808 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-7.tmp>) = 0 <0.010510>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000007.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 3247000,
+      "raw_line": "1469421 1796599131.500593 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.003247>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-8.tmp",
+      "wall_ns": 16589000,
+      "raw_line": "1469421 1796599131.645069 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-8.tmp>) = 0 <0.016589>",
+      "role": "other",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000008.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2451000,
+      "raw_line": "1469421 1796599131.661938 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002451>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000000.json",
+      "wall_ns": 2801000,
+      "raw_line": "1469421 1796599131.676896 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000000.json>) = 0 <0.002801>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2180000,
+      "raw_line": "1469421 1796599131.679864 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002180>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000001.json",
+      "wall_ns": 2649000,
+      "raw_line": "1469421 1796599131.716105 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000001.json>) = 0 <0.002649>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 3114000,
+      "raw_line": "1469421 1796599131.718868 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.003114>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000002.json",
+      "wall_ns": 2678000,
+      "raw_line": "1469421 1796599131.742162 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000002.json>) = 0 <0.002678>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2184000,
+      "raw_line": "1469421 1796599131.744981 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002184>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000003.json",
+      "wall_ns": 2686000,
+      "raw_line": "1469421 1796599131.767388 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000003.json>) = 0 <0.002686>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2323000,
+      "raw_line": "1469421 1796599131.770183 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002323>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000004.json",
+      "wall_ns": 2399000,
+      "raw_line": "1469421 1796599131.792141 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000004.json>) = 0 <0.002399>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2181000,
+      "raw_line": "1469421 1796599131.794648 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002181>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000005.json",
+      "wall_ns": 5738000,
+      "raw_line": "1469421 1796599131.816342 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000005.json>) = 0 <0.005738>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2332000,
+      "raw_line": "1469421 1796599131.822185 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002332>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000006.json",
+      "wall_ns": 2623000,
+      "raw_line": "1469421 1796599131.844562 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000006.json>) = 0 <0.002623>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2189000,
+      "raw_line": "1469421 1796599131.847312 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002189>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000007.json",
+      "wall_ns": 2701000,
+      "raw_line": "1469421 1796599131.871096 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000007.json>) = 0 <0.002701>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2494000,
+      "raw_line": "1469421 1796599131.873922 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002494>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000008.json",
+      "wall_ns": 2575000,
+      "raw_line": "1469421 1796599131.897488 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000008.json>) = 0 <0.002575>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2057000,
+      "raw_line": "1469421 1796599131.900170 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002057>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/reference-0000.json.gz",
+      "wall_ns": 5264000,
+      "raw_line": "1469441 1796599135.148101 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/reference-0000.json.gz>) = 0 <0.005264>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations",
+      "wall_ns": 2597000,
+      "raw_line": "1469441 1796599135.153696 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations>) = 0 <0.002597>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-9.tmp",
+      "wall_ns": 15010000,
+      "raw_line": "1469421 1796599135.217152 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-9.tmp>) = 0 <0.015010>",
+      "role": "commit_support",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/operation-operation-0000.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2756000,
+      "raw_line": "1469421 1796599135.232460 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002756>",
+      "role": "commit_support",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-10.tmp",
+      "wall_ns": 11338000,
+      "raw_line": "1469421 1796599135.284952 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-10.tmp>) = 0 <0.011338>",
+      "role": "commit_transition",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000009.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2830000,
+      "raw_line": "1469421 1796599135.296594 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002830>",
+      "role": "commit_transition",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses/response-0000.json",
+      "wall_ns": 19505000,
+      "raw_line": "1469421 1796599135.309231 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses/response-0000.json>) = 0 <0.019505>",
+      "role": "delivery",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses",
+      "wall_ns": 2561000,
+      "raw_line": "1469421 1796599135.328911 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses>) = 0 <0.002561>",
+      "role": "delivery",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000009.json",
+      "wall_ns": 3068000,
+      "raw_line": "1469421 1796599135.348277 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000009.json>) = 0 <0.003068>",
+      "role": "commit_transition",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2362000,
+      "raw_line": "1469421 1796599135.351509 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002362>",
+      "role": "commit_transition",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/actual-0000.json.gz",
+      "wall_ns": 14255000,
+      "raw_line": "1469443 1796599135.946548 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/actual-0000.json.gz>) = 0 <0.014255>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations",
+      "wall_ns": 2540000,
+      "raw_line": "1469443 1796599135.961096 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations>) = 0 <0.002540>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/reference-0001.json.gz",
+      "wall_ns": 19938000,
+      "raw_line": "1469445 1796599136.183199 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/reference-0001.json.gz>) = 0 <0.019938>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations",
+      "wall_ns": 3098000,
+      "raw_line": "1469445 1796599136.203526 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations>) = 0 <0.003098>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-11.tmp",
+      "wall_ns": 33222000,
+      "raw_line": "1469421 1796599136.271288 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-11.tmp>) = 0 <0.033222>",
+      "role": "commit_support",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/operation-operation-0001.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2524000,
+      "raw_line": "1469421 1796599136.304819 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002524>",
+      "role": "commit_support",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-12.tmp",
+      "wall_ns": 13025000,
+      "raw_line": "1469421 1796599136.353440 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-12.tmp>) = 0 <0.013025>",
+      "role": "commit_transition",
+      "kind": "file",
+      "published_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000010.json"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2495000,
+      "raw_line": "1469421 1796599136.366818 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002495>",
+      "role": "commit_transition",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses/response-0001.json",
+      "wall_ns": 12380000,
+      "raw_line": "1469421 1796599136.379695 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses/response-0001.json>) = 0 <0.012380>",
+      "role": "delivery",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses",
+      "wall_ns": 2761000,
+      "raw_line": "1469421 1796599136.392226 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/responses>) = 0 <0.002761>",
+      "role": "delivery",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000010.json",
+      "wall_ns": 3448000,
+      "raw_line": "1469421 1796599136.412220 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000010.json>) = 0 <0.003448>",
+      "role": "commit_transition",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal",
+      "wall_ns": 2810000,
+      "raw_line": "1469421 1796599136.415796 fsync(4</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal>) = 0 <0.002810>",
+      "role": "commit_transition",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/actual-0001.json.gz",
+      "wall_ns": 16730000,
+      "raw_line": "1469446 1796599136.992661 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations/actual-0001.json.gz>) = 0 <0.016730>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations",
+      "wall_ns": 2661000,
+      "raw_line": "1469446 1796599137.009811 fsync(3</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/observations>) = 0 <0.002661>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/restart-contract.json",
+      "wall_ns": 4007000,
+      "raw_line": "1469421 1796599137.207235 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/restart-contract.json>) = 0 <0.004007>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+      "wall_ns": 2072000,
+      "raw_line": "1469421 1796599137.211453 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products>) = 0 <0.002072>",
+      "role": "other",
+      "kind": "directory"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/result.json",
+      "wall_ns": 3527000,
+      "raw_line": "1469421 1796599137.213996 fsync(5</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/result.json>) = 0 <0.003527>",
+      "role": "other",
+      "kind": "file"
+    },
+    {
+      "syscall": "fsync",
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products",
+      "wall_ns": 1841000,
+      "raw_line": "1469421 1796599137.217659 fsync(6</var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products>) = 0 <0.001841>",
+      "role": "other",
+      "kind": "directory"
+    }
+  ],
+  "trace_renames": [
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-0.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000000.json",
+      "role": "other",
+      "wall_ns": 65000,
+      "raw_line": "1469421 1796599129.931915 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-0.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000000.json\") = 0 <0.000065>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-1.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000001.json",
+      "role": "other",
+      "wall_ns": 53000,
+      "raw_line": "1469421 1796599130.527040 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-1.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000001.json\") = 0 <0.000053>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-2.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000002.json",
+      "role": "other",
+      "wall_ns": 52000,
+      "raw_line": "1469421 1796599130.697056 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-2.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000002.json\") = 0 <0.000052>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-3.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000003.json",
+      "role": "other",
+      "wall_ns": 54000,
+      "raw_line": "1469421 1796599130.848477 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-3.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000003.json\") = 0 <0.000054>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-4.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000004.json",
+      "role": "other",
+      "wall_ns": 67000,
+      "raw_line": "1469421 1796599131.006603 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-4.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000004.json\") = 0 <0.000067>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-5.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000005.json",
+      "role": "other",
+      "wall_ns": 53000,
+      "raw_line": "1469421 1796599131.175001 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-5.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000005.json\") = 0 <0.000053>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-6.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000006.json",
+      "role": "other",
+      "wall_ns": 54000,
+      "raw_line": "1469421 1796599131.339304 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-6.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000006.json\") = 0 <0.000054>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-7.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000007.json",
+      "role": "other",
+      "wall_ns": 52000,
+      "raw_line": "1469421 1796599131.500469 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-7.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000007.json\") = 0 <0.000052>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-8.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000008.json",
+      "role": "other",
+      "wall_ns": 70000,
+      "raw_line": "1469421 1796599131.661786 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-8.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000008.json\") = 0 <0.000070>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-9.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/operation-operation-0000.json",
+      "role": "commit_support",
+      "wall_ns": 66000,
+      "raw_line": "1469421 1796599135.232297 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-9.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/operation-operation-0000.json\") = 0 <0.000066>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-10.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000009.json",
+      "role": "commit_transition",
+      "wall_ns": 62000,
+      "raw_line": "1469421 1796599135.296433 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-10.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000009.json\") = 0 <0.000062>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-11.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/operation-operation-0001.json",
+      "role": "commit_support",
+      "wall_ns": 58000,
+      "raw_line": "1469421 1796599136.304659 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-11.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/operation-operation-0001.json\") = 0 <0.000058>"
+    },
+    {
+      "from": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-12.tmp",
+      "to": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000010.json",
+      "role": "commit_transition",
+      "wall_ns": 71000,
+      "raw_line": "1469421 1796599136.366636 rename(\"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-stage-1469421-12.tmp\", \"/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/products/journal/journal-00000000000000000010.json\") = 0 <0.000071>"
+    }
+  ],
+  "source_unchanged": true,
+  "local_peak_bytes": 2407094
+}

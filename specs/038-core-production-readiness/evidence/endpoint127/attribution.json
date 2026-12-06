@@ -1,0 +1,243 @@
+{
+  "receipts": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-baseline/result.json",
+      "bytes": 14942,
+      "sha256": "daad62625a5c3b696df3b8edbc056eddce1525c4c89114243d7bbea4e8bc1cef"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace/result.json",
+      "bytes": 15510,
+      "sha256": "1f8fc699b46f7315d4a9dd31343fc24f964925254632f8651c38c9a84327a3e9"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/result.json",
+      "bytes": 57884,
+      "sha256": "22a5e64fff98411add90052ccfe59f4a753eea9af8503ac2fd4b8c8c81b169c6"
+    }
+  ],
+  "identical_non_timing_products": 22,
+  "traced": [
+    {
+      "label": "first-trace",
+      "trace": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace/syscalls.txt",
+        "bytes": 14188,
+        "sha256": "ad265ca88cc4a036b724c599e799072c4e4e422208708d41c3e125ff7322174c"
+      },
+      "sample_results": [
+        {
+          "index": 0,
+          "position": 9,
+          "action": "finish",
+          "barriers": {
+            "recovery_support": {
+              "file_ns": 21368000,
+              "directory_ns": 3704000,
+              "reported_wall_ns": 25072000
+            },
+            "transition_publication": {
+              "file_ns": 19708000,
+              "directory_ns": 9730000,
+              "reported_wall_ns": 29438000
+            },
+            "response_delivery": {
+              "file_ns": 40193000,
+              "directory_ns": 3209000,
+              "reported_wall_ns": 43402000
+            },
+            "post_delivery_journal_read": {
+              "file_ns": 3380000,
+              "directory_ns": 3033000,
+              "reported_wall_ns": 6413000
+            }
+          },
+          "commit_barriers_ns": 54510000,
+          "response_barriers_ns": 43402000,
+          "complete_ns": 215949252,
+          "complete_minus_traced_product_barriers_ns": 118037252
+        },
+        {
+          "index": 1,
+          "position": 10,
+          "action": "activate",
+          "barriers": {
+            "recovery_support": {
+              "file_ns": 13845000,
+              "directory_ns": 2962000,
+              "reported_wall_ns": 16807000
+            },
+            "transition_publication": {
+              "file_ns": 22985000,
+              "directory_ns": 2688000,
+              "reported_wall_ns": 25673000
+            },
+            "response_delivery": {
+              "file_ns": 6419000,
+              "directory_ns": 3101000,
+              "reported_wall_ns": 9520000
+            },
+            "post_delivery_journal_read": {
+              "file_ns": 3779000,
+              "directory_ns": 16469000,
+              "reported_wall_ns": 20248000
+            }
+          },
+          "commit_barriers_ns": 42480000,
+          "response_barriers_ns": 9520000,
+          "complete_ns": 167544148,
+          "complete_minus_traced_product_barriers_ns": 115544148
+        }
+      ]
+    },
+    {
+      "label": "confirmed-trace",
+      "trace": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint127-trace-confirmed/syscalls.txt",
+        "bytes": 15168,
+        "sha256": "0d19772d594f9a95a9e54dfdbbaad06bdf6f0f6bdd477312c43cb27818cc57bc"
+      },
+      "sample_results": [
+        {
+          "index": 0,
+          "position": 9,
+          "action": "finish",
+          "barriers": {
+            "recovery_support": {
+              "file_ns": 15010000,
+              "directory_ns": 2756000,
+              "reported_wall_ns": 17766000
+            },
+            "transition_publication": {
+              "file_ns": 11338000,
+              "directory_ns": 2830000,
+              "reported_wall_ns": 14168000
+            },
+            "response_delivery": {
+              "file_ns": 19505000,
+              "directory_ns": 2561000,
+              "reported_wall_ns": 22066000
+            },
+            "post_delivery_journal_read": {
+              "file_ns": 3068000,
+              "directory_ns": 2362000,
+              "reported_wall_ns": 5430000
+            }
+          },
+          "commit_barriers_ns": 31934000,
+          "response_barriers_ns": 22066000,
+          "complete_ns": 167209940,
+          "complete_minus_traced_product_barriers_ns": 113209940
+        },
+        {
+          "index": 1,
+          "position": 10,
+          "action": "activate",
+          "barriers": {
+            "recovery_support": {
+              "file_ns": 33222000,
+              "directory_ns": 2524000,
+              "reported_wall_ns": 35746000
+            },
+            "transition_publication": {
+              "file_ns": 13025000,
+              "directory_ns": 2495000,
+              "reported_wall_ns": 15520000
+            },
+            "response_delivery": {
+              "file_ns": 12380000,
+              "directory_ns": 2761000,
+              "reported_wall_ns": 15141000
+            },
+            "post_delivery_journal_read": {
+              "file_ns": 3448000,
+              "directory_ns": 2810000,
+              "reported_wall_ns": 6258000
+            }
+          },
+          "commit_barriers_ns": 51266000,
+          "response_barriers_ns": 15141000,
+          "complete_ns": 182326641,
+          "complete_minus_traced_product_barriers_ns": 115919641
+        }
+      ]
+    }
+  ],
+  "native": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "binary": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/candidate-endpoint079",
+    "bytes": 12668624,
+    "sha256": "a465f96f42018ec66a11dadb4cb159aa5126546eae99127394304b7aae5aa99d"
+  },
+  "baseline_samples": [
+    {
+      "action": "finish",
+      "affected_entities": 1,
+      "all_eight_bytes": 472055,
+      "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+      "audit_ns": 231027287,
+      "commit_with_recovery_ns": 115796362,
+      "complete_ns": 150468374,
+      "decode_ns": 36302,
+      "delivery_ns": 6230892,
+      "directory_syncs": 1,
+      "exact_reply_history_record_support": true,
+      "file_syncs": 1,
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 9,
+        "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+        "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+        "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+      },
+      "index": 0,
+      "position": 9,
+      "prepare_ns": 28403876,
+      "product_plus_audit_ns": 381495661,
+      "reference_ns": 168402415,
+      "response_bytes": 104332,
+      "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+      "total_with_reference_ns": 549898076
+    },
+    {
+      "action": "activate",
+      "affected_entities": 1,
+      "all_eight_bytes": 473724,
+      "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+      "audit_ns": 225260929,
+      "commit_with_recovery_ns": 121879641,
+      "complete_ns": 171663062,
+      "decode_ns": 50842,
+      "delivery_ns": 25331446,
+      "directory_syncs": 1,
+      "exact_reply_history_record_support": true,
+      "file_syncs": 1,
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 10,
+        "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+        "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+        "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+      },
+      "index": 1,
+      "position": 10,
+      "prepare_ns": 24399721,
+      "product_plus_audit_ns": 396923991,
+      "reference_ns": 175604689,
+      "response_bytes": 104770,
+      "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+      "total_with_reference_ns": 572528680
+    }
+  ],
+  "trace_partition_controls": {
+    "missing_final_barrier": "TraceOperationCoverage",
+    "journal_reread_as_second_publication": "TraceReadOrResponseIdentity"
+  },
+  "full_slo_acceptance": false,
+  "whole_product_complete": false
+}
