@@ -1,0 +1,90 @@
+--- a/crates/behavior-core/src/decimal.rs
++++ b/crates/behavior-core/src/decimal.rs
+@@ -10,6 +10,64 @@
+ 
+ /// Maximum number of significant digits a decimal may carry.
+ pub const MAX_DIGITS: usize = 28;
++
++#[derive(Clone, Copy)]
++struct Scan {
++    significant: usize,
++    fractional: usize,
++    has_dot: bool,
++    previous_is_digit: bool,
++}
++
++impl Scan {
++    fn advance(self, byte: u8) -> Option<Self> {
++        match byte {
++            b'0'..=b'9' => {
++                let significant = self.significant
++                    + if self.significant != 0 || byte != b'0' { 1 } else { 0 };
++                let fractional = self.fractional + if self.has_dot { 1 } else { 0 };
++                if significant > MAX_DIGITS || fractional > MAX_DIGITS {
++                    return None;
++                }
++                Some(Self {
++                    significant,
++                    fractional,
++                    has_dot: self.has_dot,
++                    previous_is_digit: true,
++                })
++            }
++            b'.' if self.previous_is_digit && !self.has_dot => Some(Self {
++                has_dot: true,
++                previous_is_digit: false,
++                ..self
++            }),
++            _ => None,
++        }
++    }
++}
++
++fn accepts_decimal_bytes(bytes: &[u8]) -> bool {
++    let mut index = if !bytes.is_empty() && bytes[0] == b'-' { 1 } else { 0 };
++    let mut state = Scan {
++        significant: 0,
++        fractional: 0,
++        has_dot: false,
++        previous_is_digit: false,
++    };
++    while index < bytes.len() {
++        let Some(next) = state.advance(bytes[index]) else {
++            return false;
++        };
++        state = next;
++        index += 1;
++    }
++    state.previous_is_digit
++}
++
++fn accepts_decimal_text(text: &str) -> bool {
++    accepts_decimal_bytes(text.as_bytes())
++}
++
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+ pub enum NumError {
+@@ -36,21 +94,7 @@
+ impl Dec {
+     /// Parses plain decimal notation: optional `-`, digits, optional `.` followed by digits.
+     pub fn parse_str(s: &str) -> Result<Dec, NumError> {
+-        let body = s.strip_prefix('-').unwrap_or(s);
+-        let (int_part, frac_part) = match body.split_once('.') {
+-            Some((i, f)) => (i, Some(f)),
+-            None => (body, None),
+-        };
+-        let digits_ok = |p: &str| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit());
+-        if !digits_ok(int_part) || frac_part.is_some_and(|f| !digits_ok(f)) {
+-            return Err(NumError::Invalid);
+-        }
+-        let all: String = int_part
+-            .chars()
+-            .chain(frac_part.unwrap_or("").chars())
+-            .collect();
+-        let significant = all.trim_start_matches('0').len();
+-        if significant > MAX_DIGITS || frac_part.is_some_and(|f| f.len() > MAX_DIGITS) {
++        if !accepts_decimal_text(s) {
+             return Err(NumError::Invalid);
+         }
+         Decimal::from_str_exact(s)

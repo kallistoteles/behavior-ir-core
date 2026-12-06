@@ -1,0 +1,921 @@
+{
+  "initial_attempt": {
+    "format": "decimal116.native-Core-admission.v1",
+    "allocation_sha256": "5014693618fa759efc498ab545bac44e51c38a9c9f2767020aedf34ad092d208",
+    "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+    "prospective": {
+      "usage": {
+        "cache": 11494810022,
+        "temporary": 666408719,
+        "artifacts": 78607655,
+        "shared_store": 0
+      },
+      "free": {
+        "root": 6652424192,
+        "data": 3989307392
+      },
+      "forecast": {
+        "cache_growth": 1048576,
+        "temporary_growth": 167772160,
+        "evidence_growth": 196608,
+        "data_growth": 196608
+      }
+    },
+    "source_manifest": {
+      "bytes": 253482,
+      "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+      "root_id": "work",
+      "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+    },
+    "source_copies": {
+      "candidate": {
+        "files": 1631,
+        "changed": {
+          "crates/behavior-core/src/decimal.rs": "4d6b5ad6e0c607c4dc6a622fb71ae3f559cd66cf194ed72f03a1bd7d3e43b75c"
+        }
+      },
+      "wrong_limit": {
+        "files": 1631,
+        "changed": {
+          "crates/behavior-core/src/decimal.rs": "ba9ec0ceee6c784444ef9254967d04ae3f11d5f24614b58ede3c41436402c843"
+        }
+      }
+    },
+    "probe_inputs": {
+      "admission_probe082_main.rs": "d71c81b437af2b108dabb9593baae63389244d33278a488768eb8456e233a9e3",
+      "admission_probe082.rs": "6757937c5c469e94d4049ada4b5231da4c07bf74b8e9745ca08ba5c4454b240a",
+      "corpus.json": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7",
+      "mutant-corpus.json": "09805d90699f1c49cfaf554e0175c2d1784999cb123504f05e435950407e45b0"
+    },
+    "legacy_corpus_sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7",
+    "retained_baseline": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/admission082-validation003/baseline.stdout.txt",
+      "bytes": 15829188,
+      "sha256": "04be1d35fc64564026c3f7d74adc0b0bec5c36f8ac31873bd73ed2353a8f8dae"
+    },
+    "commands": {
+      "candidate-cargo": {
+        "argv": [
+          "/nix/store/g3b44129gm5z6wglnia7dzhmnrzlba77-cargo-1.98.1-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--package",
+          "behavior-core",
+          "--lib",
+          "--release",
+          "--offline",
+          "--locked",
+          "--message-format=json"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 128.02773929201066,
+        "observed_peak_bytes": 93949996,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-cargo.stdout",
+          "bytes": 40521,
+          "sha256": "ea0cbed5bb58be8d2f6e46cd80aff0aec24c320e91ec5e3d92f9bf14e465a32f"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-cargo.stderr",
+          "bytes": 1083,
+          "sha256": "02dcc32666868a0f1898ddc9c9ed1f2e7ee427db07935b96ff8d4c910b09211a"
+        }
+      },
+      "candidate-compile": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-Copt-level=2",
+          "-Coverflow-checks=yes",
+          "-Cdebug-assertions=yes",
+          "-Ctarget-cpu=x86-64",
+          "-Cembed-bitcode=no",
+          "-Clto=off",
+          "-Dwarnings",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps",
+          "--extern",
+          "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+          "--extern",
+          "serde_json=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/probe/admission_probe082_main.rs",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-probe"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 3.5064687081612647,
+        "observed_peak_bytes": 99362681,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-compile.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-compile.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "candidate-admission": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-probe",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/probe/corpus.json"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 1.1497845631092787,
+        "observed_peak_bytes": 118217074,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-admission.stdout",
+          "bytes": 15829188,
+          "sha256": "04be1d35fc64564026c3f7d74adc0b0bec5c36f8ac31873bd73ed2353a8f8dae"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-admission.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wrong-cargo": {
+        "argv": [
+          "/nix/store/g3b44129gm5z6wglnia7dzhmnrzlba77-cargo-1.98.1-x86_64-unknown-linux-gnu/bin/cargo",
+          "build",
+          "--package",
+          "behavior-core",
+          "--lib",
+          "--release",
+          "--offline",
+          "--locked",
+          "--message-format=json"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 0.5761608621105552,
+        "observed_peak_bytes": 122309133,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-cargo.stdout",
+          "bytes": 40487,
+          "sha256": "e34095bfceadc56f8944ad6e5da51d1468b32f9e6d1f1d1bf5f4ab7a66cba355"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-cargo.stderr",
+          "bytes": 62,
+          "sha256": "1ff8bbcb4151dc887e69b78a29bc241d5062cba4757aa5f4639926ae712a8181"
+        }
+      },
+      "wrong-compile": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-Copt-level=2",
+          "-Coverflow-checks=yes",
+          "-Cdebug-assertions=yes",
+          "-Ctarget-cpu=x86-64",
+          "-Cembed-bitcode=no",
+          "-Clto=off",
+          "-Dwarnings",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps",
+          "--extern",
+          "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+          "--extern",
+          "serde_json=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/probe/admission_probe082_main.rs",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-probe"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 3.431101684924215,
+        "observed_peak_bytes": 122570398,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-compile.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-compile.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wrong-admission": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-probe",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/probe/mutant-corpus.json"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 0.5788141982629895,
+        "observed_peak_bytes": 129687662,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-admission.stdout",
+          "bytes": 370412,
+          "sha256": "4cf8c6ffde3b1cd023cc47428d12aa983f8de3d55e9c07f2cb792330d78ce181"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-admission.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "production_complete": false,
+    "scope": "Actual behavior-core crate, finite comparisons through admit and admit_wire.",
+    "candidate_libraries": {
+      "serde_json": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+        "bytes": 2105964,
+        "sha256": "b6f286ed04fbb1d9e849edfb84e7a2df003ab1bf95936940638766c4071c70c3"
+      },
+      "behavior_core": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+        "bytes": 16645128,
+        "sha256": "eaf450ecfa8c4b1f16a2c3d6ca3208a17e0e14626f55a9ffcd8325416f7f72a0"
+      }
+    },
+    "candidate_executable": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate-probe",
+      "bytes": 7337912,
+      "sha256": "b733eafd71b745bcafec1c59a95d7e5e4ffc5d2153c5ddb4029e34758dc1d9af"
+    },
+    "same_original_observations": 202,
+    "admitted": 97,
+    "rejected": 105,
+    "wrong_libraries": {
+      "serde_json": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+        "bytes": 2105964,
+        "sha256": "b6f286ed04fbb1d9e849edfb84e7a2df003ab1bf95936940638766c4071c70c3"
+      },
+      "behavior_core": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+        "bytes": 16645128,
+        "sha256": "eaf450ecfa8c4b1f16a2c3d6ca3208a17e0e14626f55a9ffcd8325416f7f72a0"
+      }
+    },
+    "wrong_executable": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong-probe",
+      "bytes": 7337912,
+      "sha256": "b733eafd71b745bcafec1c59a95d7e5e4ffc5d2153c5ddb4029e34758dc1d9af"
+    },
+    "source_copies_and_baseline_unchanged": true,
+    "final_temporary_bytes": 130058074
+  },
+  "fresh_wrong_and_scoped": {
+    "format": "decimal116.fresh-wrong-Core-unit.v1",
+    "allocation_sha256": "5014693618fa759efc498ab545bac44e51c38a9c9f2767020aedf34ad092d208",
+    "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+    "prospective": {
+      "usage": {
+        "cache": 11494834054,
+        "temporary": 813128969,
+        "artifacts": 78607655,
+        "shared_store": 0
+      },
+      "free": {
+        "root": 6496727040,
+        "data": 3989307392
+      },
+      "forecast": {
+        "cache_growth": 1048576,
+        "temporary_growth": 50331648,
+        "evidence_growth": 196608,
+        "data_growth": 196608
+      }
+    },
+    "original_result_sha256": "2f140ee1445e16584bf5ca0b219a0a2c0baa344dda8832c7da76ef662ef6e28f",
+    "candidate_library_snapshot": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/libbehavior_core.rlib",
+      "bytes": 16645128,
+      "sha256": "eaf450ecfa8c4b1f16a2c3d6ca3208a17e0e14626f55a9ffcd8325416f7f72a0"
+    },
+    "stale_wrong_unit": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core#0.16.0",
+      "manifest_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "behavior_core",
+        "src_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libbehavior_core-a3b8bec3dbe8598f.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    "commands": {
+      "wrong-cargo-fresh": {
+        "argv": [
+          "/nix/store/g3b44129gm5z6wglnia7dzhmnrzlba77-cargo-1.98.1-x86_64-unknown-linux-gnu/bin/cargo",
+          "rustc",
+          "--package",
+          "behavior-core",
+          "--lib",
+          "--release",
+          "--offline",
+          "--locked",
+          "--message-format=json",
+          "--",
+          "-Cmetadata=decimal116_wrong_limit"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 67.51028487831354,
+        "observed_peak_bytes": 167261562,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-cargo-fresh.stdout",
+          "bytes": 40488,
+          "sha256": "fa8bac9068fd65d5d73da2ea9d2a1eef110b5c66c3c456734b8808439a969a97"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-cargo-fresh.stderr",
+          "bytes": 190,
+          "sha256": "b9b212cee0f499fde88557e1cb65eabc8ef89cfc22f6a98c118e986d126accf3"
+        }
+      },
+      "wrong-compile-fresh": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-Copt-level=2",
+          "-Coverflow-checks=yes",
+          "-Cdebug-assertions=yes",
+          "-Ctarget-cpu=x86-64",
+          "-Cembed-bitcode=no",
+          "-Clto=off",
+          "-Dwarnings",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps",
+          "--extern",
+          "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+          "--extern",
+          "serde_json=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/probe/admission_probe082_main.rs",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-probe"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 3.488799976184964,
+        "observed_peak_bytes": 167482210,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-compile-fresh.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-compile-fresh.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "wrong-admission-fresh": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-probe",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/probe/mutant-corpus.json"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 0.5800436590798199,
+        "observed_peak_bytes": 174609250,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-admission-fresh.stdout",
+          "bytes": 9720,
+          "sha256": "a93c74986c98e2f8c82cf5354705afdcfa299097aa37a2169e363e5884637034"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-admission-fresh.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "scoped-compile": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-Copt-level=2",
+          "-Coverflow-checks=yes",
+          "-Cdebug-assertions=yes",
+          "-Ctarget-cpu=x86-64",
+          "-Cembed-bitcode=no",
+          "-Clto=off",
+          "-Dwarnings",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps",
+          "--extern",
+          "sha2=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libsha2-08965141fe0f9728.rlib",
+          "--extern",
+          "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/libbehavior_core.rlib",
+          "--extern",
+          "serde_json=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+          "--test",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped.rs",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped-tests"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 8.65097022568807,
+        "observed_peak_bytes": 176468786,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped-compile.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped-compile.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "scoped-tests": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped-tests",
+          "--test-threads=1"
+        ],
+        "exit_code": 0,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 0.5819581598043442,
+        "observed_peak_bytes": 186767467,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped-tests.stdout",
+          "bytes": 2404,
+          "sha256": "599916b889da4b96afc6cfe1a7faa1d3c397099dd422b46ce1c26201607e3c78"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped-tests.stderr",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    },
+    "production_complete": false,
+    "candidate_library_prior_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+    "prior_scoped_retry_sha256": "59507499b463bd3e4ef4c0c9edb51f7faac65c2deb630bb175cccd658b617e56",
+    "wrong_unit": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core#0.16.0",
+      "manifest_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "behavior_core",
+        "src_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libbehavior_core-2e0af3d52201bcdd.rmeta"
+      ],
+      "executable": null,
+      "fresh": false
+    },
+    "wrong_libraries": {
+      "serde_json": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+        "bytes": 2105964,
+        "sha256": "b6f286ed04fbb1d9e849edfb84e7a2df003ab1bf95936940638766c4071c70c3"
+      },
+      "behavior_core": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+        "bytes": 16645360,
+        "sha256": "83c0ef8230949c5b99be03afefba0fa7eef9f01d78f7b565f8879e84fc0feb61"
+      }
+    },
+    "wrong_executable": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/wrong-probe",
+      "bytes": 7337968,
+      "sha256": "771e5980901d5e758d9ba0c60e08fca5394c85f4491922630e177bd726ea65e5"
+    },
+    "wrong_boundary_cases": {
+      "tests/fixtures/soundness/large-read-module.json": {
+        "errors": [
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          }
+        ],
+        "evaluation_order": [],
+        "items": {},
+        "ok": false
+      },
+      "tests/fixtures/soundness/rescale-module.json": {
+        "errors": [
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          },
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "numeric-audit.py",
+              "line": 1
+            },
+            "message": "invalid `Decimal` literal \"1000000000000000000000000000\": expected a decimal (string or integer)"
+          }
+        ],
+        "evaluation_order": [],
+        "items": {},
+        "ok": false
+      },
+      "tests/fixtures/verify/rounding.json": {
+        "errors": [
+          {
+            "code": "INVALID_LITERAL",
+            "loc": {
+              "file": "build_verify_fixtures.py",
+              "line": 151
+            },
+            "message": "invalid `Decimal` literal \"0.3333333333333333333333333334\": expected a decimal (string or integer)"
+          }
+        ],
+        "evaluation_order": [],
+        "items": {},
+        "ok": false
+      }
+    },
+    "harness": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild003/scoped.rs",
+      "bytes": 584,
+      "sha256": "ca59e3e1314b516daa2f90f28e803bb53679142ddcd9f5ed405644ff09ca2f51"
+    },
+    "test_sources": {
+      "decimal": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/decimal.rs",
+        "bytes": 2161,
+        "sha256": "64204872e7d38e9eb367104d5bfe899c4106e1c3be8eae9028f43766981a7ac7"
+      },
+      "decimal_exact": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/decimal_exact.rs",
+        "bytes": 8093,
+        "sha256": "bf77aa431f9f56395abc6c63724f2a4b404d7bd16aedbefb0655d3369073101f"
+      },
+      "read_replay_integrity": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/read_replay_integrity.rs",
+        "bytes": 10633,
+        "sha256": "7f9cd1a16f7dc94c5106556a32924fb02eef6b8db729b9daf70d97bdb93a720d"
+      },
+      "migration_admission": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/migration_admission.rs",
+        "bytes": 9407,
+        "sha256": "198d6ca7a2f082a8c4d2140f0434e2ca99d54dd8790f462c5e6d1a3d5d6777a4"
+      }
+    },
+    "scoped_sha2_library": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libsha2-08965141fe0f9728.rlib",
+      "bytes": 722638,
+      "sha256": "7b0200e112456d98bac82bcd46bcafb5b35a8c6c30692b8ad964fb0366eaf222"
+    },
+    "scoped_passes": 29,
+    "source_copies_and_baseline_unchanged": true,
+    "final_temporary_bytes": 186768830
+  },
+  "earlier_scoped_attempt": {
+    "format": "decimal116.fresh-wrong-Core-unit.v1",
+    "allocation_sha256": "5014693618fa759efc498ab545bac44e51c38a9c9f2767020aedf34ad092d208",
+    "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+    "prospective": {
+      "usage": {
+        "cache": 11494821523,
+        "temporary": 796477591,
+        "artifacts": 78607655,
+        "shared_store": 0
+      },
+      "free": {
+        "root": 6513590272,
+        "data": 3989307392
+      },
+      "forecast": {
+        "cache_growth": 1048576,
+        "temporary_growth": 58720256,
+        "evidence_growth": 196608,
+        "data_growth": 196608
+      }
+    },
+    "original_result_sha256": "2f140ee1445e16584bf5ca0b219a0a2c0baa344dda8832c7da76ef662ef6e28f",
+    "candidate_library_snapshot": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/libbehavior_core.rlib",
+      "bytes": 16645128,
+      "sha256": "eaf450ecfa8c4b1f16a2c3d6ca3208a17e0e14626f55a9ffcd8325416f7f72a0"
+    },
+    "stale_wrong_unit": {
+      "reason": "compiler-artifact",
+      "package_id": "path+file:///var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core#0.16.0",
+      "manifest_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core/Cargo.toml",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "behavior_core",
+        "src_path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/wrong_limit/crates/behavior-core/src/lib.rs",
+        "edition": "2024",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "3",
+        "debuginfo": 0,
+        "debug_assertions": false,
+        "overflow_checks": false,
+        "test": false
+      },
+      "features": [],
+      "filenames": [
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/libbehavior_core.rlib",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libbehavior_core-a3b8bec3dbe8598f.rmeta"
+      ],
+      "executable": null,
+      "fresh": true
+    },
+    "commands": {
+      "scoped-compile": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-Copt-level=2",
+          "-Coverflow-checks=yes",
+          "-Cdebug-assertions=yes",
+          "-Ctarget-cpu=x86-64",
+          "-Cembed-bitcode=no",
+          "-Clto=off",
+          "-Dwarnings",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps",
+          "--extern",
+          "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/libbehavior_core.rlib",
+          "--extern",
+          "serde_json=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/target/release/deps/libserde_json-4cb6decb637514dd.rlib",
+          "--test",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/scoped.rs",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/scoped-tests"
+        ],
+        "exit_code": 1,
+        "stop_reason": null,
+        "group_empty": true,
+        "elapsed_seconds": 0.5783164845779538,
+        "observed_peak_bytes": 146714584,
+        "stdout": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/scoped-compile.stdout",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/scoped-compile.stderr",
+          "bytes": 432,
+          "sha256": "971baff22a3733cca95372ac67ad2b9a2b0c0573710efe6baf985f1b73a4b122"
+        }
+      }
+    },
+    "production_complete": false,
+    "harness": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/rebuild002/scoped.rs",
+      "bytes": 584,
+      "sha256": "ca59e3e1314b516daa2f90f28e803bb53679142ddcd9f5ed405644ff09ca2f51"
+    },
+    "test_sources": {
+      "decimal": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/decimal.rs",
+        "bytes": 2161,
+        "sha256": "64204872e7d38e9eb367104d5bfe899c4106e1c3be8eae9028f43766981a7ac7"
+      },
+      "decimal_exact": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/decimal_exact.rs",
+        "bytes": 8093,
+        "sha256": "bf77aa431f9f56395abc6c63724f2a4b404d7bd16aedbefb0655d3369073101f"
+      },
+      "read_replay_integrity": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/read_replay_integrity.rs",
+        "bytes": 10633,
+        "sha256": "7f9cd1a16f7dc94c5106556a32924fb02eef6b8db729b9daf70d97bdb93a720d"
+      },
+      "migration_admission": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-core116/candidate/crates/behavior-core/tests/migration_admission.rs",
+        "bytes": 9407,
+        "sha256": "198d6ca7a2f082a8c4d2140f0434e2ca99d54dd8790f462c5e6d1a3d5d6777a4"
+      }
+    },
+    "source_copies_and_baseline_unchanged": true,
+    "final_temporary_bytes": 146715016
+  },
+  "scoped_counts": {
+    "decimal": 5,
+    "decimal_exact": 5,
+    "migration_admission": 9,
+    "read_replay_integrity": 10
+  },
+  "scoped_stdout": "\nrunning 29 tests\ntest decimal::arithmetic_is_exact_and_checked ... ok\ntest decimal::equality_is_numeric ... ok\ntest decimal::json_accepts_strings_and_integers_only ... ok\ntest decimal::parses_and_normalizes ... ok\ntest decimal::rejects_non_plain_forms ... ok\ntest decimal_exact::admission_does_not_read_entity_constraints ... ok\ntest decimal_exact::constant_store_evaluates_exactly ... ok\ntest decimal_exact::decimal_arithmetic_is_exact ... ok\ntest decimal_exact::project_margin_is_exact ... ok\ntest decimal_exact::stores_are_admitted_only_when_provably_representable ... ok\ntest migration_admission::automatic_copies_are_explicit_in_the_resolved_document ... ok\ntest migration_admission::errors_name_what_is_wrong ... ok\ntest migration_admission::invalid_migrations_are_refused_with_their_codes ... ok\ntest migration_admission::malformed_documents_are_decode_errors ... ok\ntest migration_admission::migration_operators_are_not_part_of_modules ... ok\ntest migration_admission::the_fixture_modules_name_the_schemas_the_migrations_relate ... ok\ntest migration_admission::the_identity_ignores_name_and_locations_but_not_content ... ok\ntest migration_admission::the_resolved_document_is_admitted_to_the_same_migration ... ok\ntest migration_admission::valid_migrations_are_admitted_with_their_summary ... ok\ntest read_replay_integrity::a_query_used_only_in_a_declared_read_replays_its_success_and_empty_result ... ok\ntest read_replay_integrity::a_query_used_only_in_a_projection_replays_its_success ... ok\ntest read_replay_integrity::an_ad_hoc_query_replays_the_exact_captured_input ... ok\ntest read_replay_integrity::an_ad_hoc_read_supplies_its_own_query_definitions_for_replay ... ok\ntest read_replay_integrity::equivalent_exact_decimal_encodings_have_identical_replay_evidence ... ok\ntest read_replay_integrity::historical_v1_query_agreement_refusals_keep_their_original_interpretation ... ok\ntest read_replay_integrity::read_only_fold_queries_replay_their_members_and_field_observations ... ok\ntest read_replay_integrity::semantically_equal_redundant_decimal_facts_are_accepted_and_replay ... ok\ntest read_replay_integrity::strict_transport_refusals_are_self_contained_replayable_records ... ok\ntest read_replay_integrity::transport_refusal_evidence_cannot_claim_a_valid_request_or_body_observations ... ok\n\ntest result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s\n\n",
+  "controllers": {
+    "run-first.py": "ef67596aba29ea12b4a811ce0ee0f030bf349403873ff8e5fd63eb6d95f86ee8",
+    "run.py": "b7b813794cac34cdb84a58824f77fa43d6c4b4c1a18dbb69a7afdd40f6c2c702",
+    "rebuild116-first.py": "10889a9c4e4aefe6b14ed7ba6cafbc1dcdd7e87b12e5d7ebcec3b7a7b924d4e8",
+    "rebuild116.py": "31e441df8cdaab27dc037493e46df80562b03a62fe3286365729a3d8c3ee6e55"
+  },
+  "patch_sha256": "a751310908d55cc81e25586b0c5555d47de86cd79acd27df7ed3cd9a58569791",
+  "scope": "Isolated complete Core workspace, finite native admission and scoped existing tests.",
+  "production_source_changed": false,
+  "whole_product_complete": false
+}
