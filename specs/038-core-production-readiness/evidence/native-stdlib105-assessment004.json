@@ -1,0 +1,859 @@
+{
+  "format": "core038.stdlib105-assessment.v1",
+  "status": "four_generated_string_model_laws_checked",
+  "full_goal": "Production readiness remains active and incomplete",
+  "tasks": {
+    "checked": 15,
+    "open": 37,
+    "changed_this_turn": 0
+  },
+  "proof_scope": "Four exact data/model equalities corresponding to unchanged frozen RED statements. Native physical span/borrow/caller and first-read source correspondence remain open; full Core incomplete.",
+  "subject": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/NativeStd105.lean",
+    "bytes": 2877,
+    "sha256": "2848317bcf5bbaa43338fded73a4c4e72eb35fc950467ac08547b24e51fbba62"
+  },
+  "expected_roots": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native-stdlib105-admission-roots.json",
+    "bytes": 1202,
+    "sha256": "5dcfeb3dab5dc7dd260321db2f42444409f0abd8adfa97eee82e7ad67ccb4c79"
+  },
+  "actual_runs": [
+    {
+      "name": "sharedstr105-build008",
+      "exit_code": 0,
+      "wall_ns": 840503234699,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/sharedstr105-build008/receipt.json",
+        "bytes": 29201,
+        "sha256": "5e4a2d3c47dbe3e04d02f25580ee6aec70e929fbd3e1d43cad7040d3b7f5f8b3"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/sharedstr105-build008-source-after.json",
+        "bytes": 322,
+        "sha256": "8796705ea81fe4a721f8378fde41e3a73b2184989dd586e26406b209766cce4f"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/sharedstr105build008/result.json",
+        "bytes": 3214,
+        "sha256": "ad931e05f18306beddc531f511310c11326889e2463e20265afc69f98ec2659d"
+      }
+    },
+    {
+      "name": "native-stdlib105-red002",
+      "exit_code": 0,
+      "wall_ns": 118981146265,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-red002/receipt.json",
+        "bytes": 7038,
+        "sha256": "ca9681475ebc8a51b05b49a070bb4e24662bf1cc78e29f622f2d040f190b82ed"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-red002-source-after.json",
+        "bytes": 324,
+        "sha256": "c7dd6eea916179f34a343684b0312712e0ca700c6298d247775f64a894338040"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-red002/result.json",
+        "bytes": 3511,
+        "sha256": "5307c48dd55ed85b8b44367ee2ea1c9ddcfce9df75e0f307b05fd8dc05ddd436"
+      }
+    },
+    {
+      "name": "native-stdlib105-green001",
+      "exit_code": 1,
+      "wall_ns": 129704122480,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green001/receipt.json",
+        "bytes": 7015,
+        "sha256": "c55c5e5144a2326d0f278734d9d8eccccc900b0c28626d519da0e1dd1386ea09"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green001-source-after.json",
+        "bytes": 326,
+        "sha256": "c796c66110b914961f6f869c3151a03639d733c20476878e618cef88c6c3d0c3"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-green001/result.json",
+        "bytes": 736,
+        "sha256": "2a7003fcf6f3ad494f947d7a6c38a1c844f00825913d0a53b7baebd2925c8d21"
+      }
+    },
+    {
+      "name": "native-stdlib105-green002",
+      "exit_code": 1,
+      "wall_ns": 129766251341,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green002/receipt.json",
+        "bytes": 7014,
+        "sha256": "46fcbf3c3359105f8e12bf9eb86f48b469e5654817407daaa3b14dd0c65828a5"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green002-source-after.json",
+        "bytes": 326,
+        "sha256": "d1b25d2bf6206f010298a67c87ffd6f823365f5271ce7b6330e9996d851af11a"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-green002/result.json",
+        "bytes": 736,
+        "sha256": "f4eb8ca7f0061fe6334be1f28daec54521e3edfba22cf0192d9f632e0f10279b"
+      }
+    },
+    {
+      "name": "native-stdlib105-green003",
+      "exit_code": 1,
+      "wall_ns": 112974605592,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green003/receipt.json",
+        "bytes": 7014,
+        "sha256": "32ce9129c98a01dcd2bceeff85aeb8d180a216a15e3f0947e612062bc3535878"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green003-source-after.json",
+        "bytes": 326,
+        "sha256": "64fca6ceccba8c1c91df59ed177f99a6fd9e1772d7a96c8bc21a11238f3aed19"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-green003/result.json",
+        "bytes": 42947,
+        "sha256": "ceae771ae4839cbe64c54f21a63b2fcc651191c60edc86948fadfd7541bac8b4"
+      }
+    },
+    {
+      "name": "native-stdlib105-green004",
+      "exit_code": 0,
+      "wall_ns": 113036915057,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green004/receipt.json",
+        "bytes": 7017,
+        "sha256": "ee920f829bca56979ad1b1e7310d4d5ed4cfbe6d0d58613a8a27a7fef75e4258"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-green004-source-after.json",
+        "bytes": 326,
+        "sha256": "d0b20ad7b3d069c236e4cdcb5b9ea414c53af692d9a738bde771203621448ace"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-green004/result.json",
+        "bytes": 44638,
+        "sha256": "9b1816fdaa079da1376f7640f025753682d14fda84abb40ac3c9a6b65b785e07"
+      }
+    },
+    {
+      "name": "native-stdlib105-admission003",
+      "exit_code": 0,
+      "wall_ns": 190590675031,
+      "receipt": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-admission003/receipt.json",
+        "bytes": 8235,
+        "sha256": "8656dd78d2b44bec03f47127f9cddc3c83b644f7bd5b2f62fc340839daeadf63"
+      },
+      "source_after": {
+        "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-admission003-source-after.json",
+        "bytes": 330,
+        "sha256": "f891cf16e2d5a1f27f6be095f3a726da22a5cd4683547ee46cf6ddb6be2f61f0"
+      },
+      "result": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/result.json",
+        "bytes": 39748,
+        "sha256": "dd2f0197038b3fc69132c28b12ee2f554b8f65df5a1b4e7e030f5d9435dab2d2"
+      }
+    }
+  ],
+  "proof": {
+    "format": "core036.declared-proof-check.v2",
+    "status": "proved_for_declared_subject",
+    "expected_roots": [
+      {
+        "id": "as_bytes_exact",
+        "declaration": "NativeStd105.as_bytes_exact",
+        "expected_type": "\u2200 (s : Aeneas.Std.Str), native104probe.core.str.Str.as_bytes s = Aeneas.Std.Result.ok s"
+      },
+      {
+        "id": "byte_view_exact",
+        "declaration": "NativeStd105.byte_view_exact",
+        "expected_type": "\u2200 (s : Aeneas.Std.Str), native104probe.byte_view s = Aeneas.Std.Result.ok s"
+      },
+      {
+        "id": "first_model_exact",
+        "declaration": "NativeStd105.first_model_exact",
+        "expected_type": "\u2200 (s : Aeneas.Std.Str), native104probe.first s = Aeneas.Std.Result.ok s.val.head?"
+      },
+      {
+        "id": "boundary_exact",
+        "declaration": "NativeStd105.boundary_exact",
+        "expected_type": "\u2200 (s : Aeneas.Std.Str) (i : Aeneas.Std.Usize), native104probe.boundary s i = Aeneas.Std.Result.ok (AsciiHelpers101.boundary s i.val)"
+      }
+    ],
+    "audit": [
+      {
+        "axioms": [
+          {
+            "name": "propext",
+            "type_repr": "Lean.Expr.forallE\n  `a\n  (Lean.Expr.sort (Lean.Level.zero))\n  (Lean.Expr.forallE\n    `b\n    (Lean.Expr.sort (Lean.Level.zero))\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.app (Lean.Expr.app (Lean.Expr.const `Iff []) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.sort (Lean.Level.zero)))\n          (Lean.Expr.bvar 2))\n        (Lean.Expr.bvar 1))\n      (Lean.BinderInfo.default))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          },
+          {
+            "name": "Quot.sound",
+            "type_repr": "Lean.Expr.forallE\n  `\u03b1\n  (Lean.Expr.sort (Lean.Level.param `u))\n  (Lean.Expr.forallE\n    `r\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.bvar 0)\n      (Lean.Expr.forallE\n        (Lean.Name.mkNum `a._@._internal._hyg 0)\n        (Lean.Expr.bvar 1)\n        (Lean.Expr.sort (Lean.Level.zero))\n        (Lean.BinderInfo.default))\n      (Lean.BinderInfo.default))\n    (Lean.Expr.forallE\n      `a\n      (Lean.Expr.bvar 1)\n      (Lean.Expr.forallE\n        `b\n        (Lean.Expr.bvar 2)\n        (Lean.Expr.forallE\n          (Lean.Name.mkNum `a._@._internal._hyg 0)\n          (Lean.Expr.app (Lean.Expr.app (Lean.Expr.bvar 2) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.const `Eq [Lean.Level.param `u])\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3)))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3))\n                (Lean.Expr.bvar 2)))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                (Lean.Expr.bvar 3))\n              (Lean.Expr.bvar 1)))\n          (Lean.BinderInfo.default))\n        (Lean.BinderInfo.implicit))\n      (Lean.BinderInfo.implicit))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          }
+        ],
+        "declaration": "NativeStd105.as_bytes_exact",
+        "id": "as_bytes_exact",
+        "type_repr": "Lean.Expr.forallE\n  `s\n  (Lean.Expr.const `Aeneas.Std.Str [])\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])\n        (Lean.Expr.app\n          (Lean.Expr.const `Aeneas.Std.Result [Lean.Level.zero])\n          (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Slice [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.U8 []))))\n      (Lean.Expr.app (Lean.Expr.const `native104probe.core.str.Str.as_bytes []) (Lean.Expr.bvar 0)))\n    (Lean.Expr.app\n      (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Result.ok [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.Str []))\n      (Lean.Expr.bvar 0)))\n  (Lean.BinderInfo.default)"
+      },
+      {
+        "axioms": [
+          {
+            "name": "propext",
+            "type_repr": "Lean.Expr.forallE\n  `a\n  (Lean.Expr.sort (Lean.Level.zero))\n  (Lean.Expr.forallE\n    `b\n    (Lean.Expr.sort (Lean.Level.zero))\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.app (Lean.Expr.app (Lean.Expr.const `Iff []) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.sort (Lean.Level.zero)))\n          (Lean.Expr.bvar 2))\n        (Lean.Expr.bvar 1))\n      (Lean.BinderInfo.default))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          },
+          {
+            "name": "Quot.sound",
+            "type_repr": "Lean.Expr.forallE\n  `\u03b1\n  (Lean.Expr.sort (Lean.Level.param `u))\n  (Lean.Expr.forallE\n    `r\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.bvar 0)\n      (Lean.Expr.forallE\n        (Lean.Name.mkNum `a._@._internal._hyg 0)\n        (Lean.Expr.bvar 1)\n        (Lean.Expr.sort (Lean.Level.zero))\n        (Lean.BinderInfo.default))\n      (Lean.BinderInfo.default))\n    (Lean.Expr.forallE\n      `a\n      (Lean.Expr.bvar 1)\n      (Lean.Expr.forallE\n        `b\n        (Lean.Expr.bvar 2)\n        (Lean.Expr.forallE\n          (Lean.Name.mkNum `a._@._internal._hyg 0)\n          (Lean.Expr.app (Lean.Expr.app (Lean.Expr.bvar 2) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.const `Eq [Lean.Level.param `u])\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3)))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3))\n                (Lean.Expr.bvar 2)))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                (Lean.Expr.bvar 3))\n              (Lean.Expr.bvar 1)))\n          (Lean.BinderInfo.default))\n        (Lean.BinderInfo.implicit))\n      (Lean.BinderInfo.implicit))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          }
+        ],
+        "declaration": "NativeStd105.byte_view_exact",
+        "id": "byte_view_exact",
+        "type_repr": "Lean.Expr.forallE\n  `s\n  (Lean.Expr.const `Aeneas.Std.Str [])\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])\n        (Lean.Expr.app\n          (Lean.Expr.const `Aeneas.Std.Result [Lean.Level.zero])\n          (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Slice [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.U8 []))))\n      (Lean.Expr.app (Lean.Expr.const `native104probe.byte_view []) (Lean.Expr.bvar 0)))\n    (Lean.Expr.app\n      (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Result.ok [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.Str []))\n      (Lean.Expr.bvar 0)))\n  (Lean.BinderInfo.default)"
+      },
+      {
+        "axioms": [
+          {
+            "name": "propext",
+            "type_repr": "Lean.Expr.forallE\n  `a\n  (Lean.Expr.sort (Lean.Level.zero))\n  (Lean.Expr.forallE\n    `b\n    (Lean.Expr.sort (Lean.Level.zero))\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.app (Lean.Expr.app (Lean.Expr.const `Iff []) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.sort (Lean.Level.zero)))\n          (Lean.Expr.bvar 2))\n        (Lean.Expr.bvar 1))\n      (Lean.BinderInfo.default))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          },
+          {
+            "name": "Classical.choice",
+            "type_repr": "Lean.Expr.forallE\n  `\u03b1\n  (Lean.Expr.sort (Lean.Level.param `u))\n  (Lean.Expr.forallE\n    (Lean.Name.mkNum `a._@._internal._hyg 0)\n    (Lean.Expr.app (Lean.Expr.const `Nonempty [Lean.Level.param `u]) (Lean.Expr.bvar 0))\n    (Lean.Expr.bvar 1)\n    (Lean.BinderInfo.default))\n  (Lean.BinderInfo.implicit)"
+          },
+          {
+            "name": "Quot.sound",
+            "type_repr": "Lean.Expr.forallE\n  `\u03b1\n  (Lean.Expr.sort (Lean.Level.param `u))\n  (Lean.Expr.forallE\n    `r\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.bvar 0)\n      (Lean.Expr.forallE\n        (Lean.Name.mkNum `a._@._internal._hyg 0)\n        (Lean.Expr.bvar 1)\n        (Lean.Expr.sort (Lean.Level.zero))\n        (Lean.BinderInfo.default))\n      (Lean.BinderInfo.default))\n    (Lean.Expr.forallE\n      `a\n      (Lean.Expr.bvar 1)\n      (Lean.Expr.forallE\n        `b\n        (Lean.Expr.bvar 2)\n        (Lean.Expr.forallE\n          (Lean.Name.mkNum `a._@._internal._hyg 0)\n          (Lean.Expr.app (Lean.Expr.app (Lean.Expr.bvar 2) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.const `Eq [Lean.Level.param `u])\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3)))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3))\n                (Lean.Expr.bvar 2)))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                (Lean.Expr.bvar 3))\n              (Lean.Expr.bvar 1)))\n          (Lean.BinderInfo.default))\n        (Lean.BinderInfo.implicit))\n      (Lean.BinderInfo.implicit))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          }
+        ],
+        "declaration": "NativeStd105.first_model_exact",
+        "id": "first_model_exact",
+        "type_repr": "Lean.Expr.forallE\n  `s\n  (Lean.Expr.const `Aeneas.Std.Str [])\n  (Lean.Expr.app\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])\n        (Lean.Expr.app\n          (Lean.Expr.const `Aeneas.Std.Result [Lean.Level.zero])\n          (Lean.Expr.app (Lean.Expr.const `Option [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.U8 []))))\n      (Lean.Expr.app (Lean.Expr.const `native104probe.first []) (Lean.Expr.bvar 0)))\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.const `Aeneas.Std.Result.ok [Lean.Level.zero])\n        (Lean.Expr.app (Lean.Expr.const `Option [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.U8 [])))\n      (Lean.Expr.app\n        (Lean.Expr.app (Lean.Expr.const `List.head? [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.U8 []))\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Slice.val [Lean.Level.zero]) (Lean.Expr.const `Aeneas.Std.U8 []))\n          (Lean.Expr.bvar 0)))))\n  (Lean.BinderInfo.default)"
+      },
+      {
+        "axioms": [
+          {
+            "name": "propext",
+            "type_repr": "Lean.Expr.forallE\n  `a\n  (Lean.Expr.sort (Lean.Level.zero))\n  (Lean.Expr.forallE\n    `b\n    (Lean.Expr.sort (Lean.Level.zero))\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.app (Lean.Expr.app (Lean.Expr.const `Iff []) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)]) (Lean.Expr.sort (Lean.Level.zero)))\n          (Lean.Expr.bvar 2))\n        (Lean.Expr.bvar 1))\n      (Lean.BinderInfo.default))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          },
+          {
+            "name": "Classical.choice",
+            "type_repr": "Lean.Expr.forallE\n  `\u03b1\n  (Lean.Expr.sort (Lean.Level.param `u))\n  (Lean.Expr.forallE\n    (Lean.Name.mkNum `a._@._internal._hyg 0)\n    (Lean.Expr.app (Lean.Expr.const `Nonempty [Lean.Level.param `u]) (Lean.Expr.bvar 0))\n    (Lean.Expr.bvar 1)\n    (Lean.BinderInfo.default))\n  (Lean.BinderInfo.implicit)"
+          },
+          {
+            "name": "Quot.sound",
+            "type_repr": "Lean.Expr.forallE\n  `\u03b1\n  (Lean.Expr.sort (Lean.Level.param `u))\n  (Lean.Expr.forallE\n    `r\n    (Lean.Expr.forallE\n      (Lean.Name.mkNum `a._@._internal._hyg 0)\n      (Lean.Expr.bvar 0)\n      (Lean.Expr.forallE\n        (Lean.Name.mkNum `a._@._internal._hyg 0)\n        (Lean.Expr.bvar 1)\n        (Lean.Expr.sort (Lean.Level.zero))\n        (Lean.BinderInfo.default))\n      (Lean.BinderInfo.default))\n    (Lean.Expr.forallE\n      `a\n      (Lean.Expr.bvar 1)\n      (Lean.Expr.forallE\n        `b\n        (Lean.Expr.bvar 2)\n        (Lean.Expr.forallE\n          (Lean.Name.mkNum `a._@._internal._hyg 0)\n          (Lean.Expr.app (Lean.Expr.app (Lean.Expr.bvar 2) (Lean.Expr.bvar 1)) (Lean.Expr.bvar 0))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.const `Eq [Lean.Level.param `u])\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3)))\n              (Lean.Expr.app\n                (Lean.Expr.app\n                  (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                  (Lean.Expr.bvar 3))\n                (Lean.Expr.bvar 2)))\n            (Lean.Expr.app\n              (Lean.Expr.app\n                (Lean.Expr.app (Lean.Expr.const `Quot.mk [Lean.Level.param `u]) (Lean.Expr.bvar 4))\n                (Lean.Expr.bvar 3))\n              (Lean.Expr.bvar 1)))\n          (Lean.BinderInfo.default))\n        (Lean.BinderInfo.implicit))\n      (Lean.BinderInfo.implicit))\n    (Lean.BinderInfo.implicit))\n  (Lean.BinderInfo.implicit)"
+          }
+        ],
+        "declaration": "NativeStd105.boundary_exact",
+        "id": "boundary_exact",
+        "type_repr": "Lean.Expr.forallE\n  `s\n  (Lean.Expr.const `Aeneas.Std.Str [])\n  (Lean.Expr.forallE\n    `i\n    (Lean.Expr.const `Aeneas.Std.Usize [])\n    (Lean.Expr.app\n      (Lean.Expr.app\n        (Lean.Expr.app\n          (Lean.Expr.const `Eq [Lean.Level.succ (Lean.Level.zero)])\n          (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Result [Lean.Level.zero]) (Lean.Expr.const `Bool [])))\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `native104probe.boundary []) (Lean.Expr.bvar 1))\n          (Lean.Expr.bvar 0)))\n      (Lean.Expr.app\n        (Lean.Expr.app (Lean.Expr.const `Aeneas.Std.Result.ok [Lean.Level.zero]) (Lean.Expr.const `Bool []))\n        (Lean.Expr.app\n          (Lean.Expr.app (Lean.Expr.const `AsciiHelpers101.boundary []) (Lean.Expr.bvar 1))\n          (Lean.Expr.app\n            (Lean.Expr.app\n              (Lean.Expr.const `Aeneas.Std.UScalar.val [])\n              (Lean.Expr.const `Aeneas.Std.UScalarTy.Usize []))\n            (Lean.Expr.bvar 0)))))\n    (Lean.BinderInfo.default))\n  (Lean.BinderInfo.default)"
+      }
+    ],
+    "commands": [
+      {
+        "label": "lean-BehaviorCore-Types",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Types.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/BehaviorCore/Types.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-AsciiHelpers101External",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101External.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/AsciiHelpers101External.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-BehaviorCore-FunsExternal",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/FunsExternal.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/BehaviorCore/FunsExternal.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-BehaviorCore-Funs",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Funs.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/BehaviorCore/Funs.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-BehaviorCore",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/BehaviorCore.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-AsciiHelpers101Support",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101Support.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/AsciiHelpers101Support.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-NativeStd105",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/NativeStd105.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/NativeStd105.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "3743e05c743e61e6090e6767ac97c147ddd8ed6e64b1800166422347899259be",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "lean-Audit",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/Audit.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/project/Audit.lean"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "6c393f8195a3be4e78ec89a530505eeb2287a3bfea45db5ed87c06882dd78dbf",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "export-roots",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/leanexport",
+          "NativeStd105",
+          "--",
+          "NativeStd105.as_bytes_exact",
+          "NativeStd105.byte_view_exact",
+          "NativeStd105.first_model_exact",
+          "NativeStd105.boundary_exact"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "d31e9287d4cc205119af3e3c5a18f841cdf3c2d821e09c1810ab5448c6b5576e",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "fresh-kernel",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/compiled/kernel-literal-replay",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/check/export-roots/stdout.txt"
+        ],
+        "exit_code": 0,
+        "stdout_sha256": "9a21f8359cc9a817674cb84ef082f6a852304747eaec77fc6c519e08961a17ab",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "fresh-kernel-wrong-proof",
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/compiled/kernel-literal-replay",
+          "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/check/wrong-root-proof.jsonl"
+        ],
+        "exit_code": 1,
+        "stdout_sha256": "f73f9079b49bf035ebd7890d11db79a5f47e6b1b8141b2e09942b6c5189b3772",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "expected_exit_code": 1
+      }
+    ],
+    "source_sha256": {
+      "BehaviorCore.Types": "d111aba2a9061ad38e0bb0beae98d13b26d868cf9dd172b3e48139582f402ce5",
+      "AsciiHelpers101External": "ea50435c490a5d4c43e239dd7083363591d212132697254c2205e21c81f7d58b",
+      "BehaviorCore.FunsExternal": "c90cf458011632faf2e4b50c3278fbedfafbea498e622cfe8a1f4375e902e35c",
+      "BehaviorCore.Funs": "8a33114f0551bf0a4a84a2aec970d6022061d89aaee453d1eca7a9bfab19f325",
+      "BehaviorCore": "c25e8f84d2e2ba903bb2fda692a66826467fb641cdf1a12339dae88703cd90a3",
+      "AsciiHelpers101Support": "68cd8383e9f81a86091610461b874ca7711b02f911d5f272e69b1111da065f18",
+      "NativeStd105": "2848317bcf5bbaa43338fded73a4c4e72eb35fc950467ac08547b24e51fbba62"
+    },
+    "audit_sha256": "29151b48170d55fa26d145d320d2c6bbb5a2bb2ded5e77402a8fe1d1348f13fe",
+    "feature_native_status": "unestablished",
+    "feature_complete": false,
+    "kernel_scope": "selected_expected_root_transitive_dependencies",
+    "all_imported_constants_rechecked": false,
+    "export_sha256": "d31e9287d4cc205119af3e3c5a18f841cdf3c2d821e09c1810ab5448c6b5576e",
+    "export_policy": {
+      "declaration_count": 4723,
+      "name_count": 26491,
+      "root_count": 4,
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "root_line_indices": {
+        "NativeStd105.as_bytes_exact": 19896,
+        "NativeStd105.byte_view_exact": 19909,
+        "NativeStd105.first_model_exact": 95546,
+        "NativeStd105.boundary_exact": 347591
+      }
+    },
+    "literal_prerequisites_explicitly_scheduled": true,
+    "literal_replay_control": {
+      "source_sha256": "3aa6ed5683f48571ca105c8dd91abc23fbc75a9ef0b1d2af2ea08fa21f27035e",
+      "c_source_sha256": "e9423cc0555a07574e0ca1a6158092a744edc0bf55523e0df366e520788c69fd",
+      "executable_sha256": "67cc9935885df98a1da699db3fa39f6a136c3e50289560e5f37d40b4e0bff733",
+      "compiler": {
+        "path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "sha256": "450fa1e55d5a9b78873f14eb6c4c3823d3226eb1399a4554704d644364707811"
+      },
+      "wrong_proof_sha256": "d2d911fb429f96ec3f91eafc75d3f3c8057da59b9676e5a479b433d4ee3a7c14",
+      "rejection_exit_code": 1,
+      "scope": "same default kernel, explicit literal prerequisite scheduling, unchanged quotient/constructor/recursor checks"
+    },
+    "reused_replay_tool": {
+      "format": "core038.replay-tool091.v1",
+      "sdk": "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux",
+      "sdk_archive_sha256": "0a0a3208617e9eab92f1041efa83ad94d405e69d172fb654a62dbfa9fbc5313b",
+      "source": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/project/KernelLiteralReplay.lean",
+        "bytes": 2243,
+        "sha256": "3aa6ed5683f48571ca105c8dd91abc23fbc75a9ef0b1d2af2ea08fa21f27035e"
+      },
+      "c_source": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/project/KernelLiteralReplay.c",
+        "bytes": 66833,
+        "sha256": "e9423cc0555a07574e0ca1a6158092a744edc0bf55523e0df366e520788c69fd"
+      },
+      "binary": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/compiled/kernel-literal-replay",
+        "bytes": 119778536,
+        "sha256": "67cc9935885df98a1da699db3fa39f6a136c3e50289560e5f37d40b4e0bff733"
+      },
+      "compiler": {
+        "path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "sha256": "450fa1e55d5a9b78873f14eb6c4c3823d3226eb1399a4554704d644364707811"
+      },
+      "build_commands": [
+        {
+          "label": "compile-kernel-replay",
+          "sha256": "f362a40f859557f2e4ffbe80137acedc2eb38a0bdc3fee6bd62707810b43df9a",
+          "exit_code": 0
+        },
+        {
+          "label": "link-kernel-replay",
+          "sha256": "cf768381b65b28e1466655ccd008a11dccebb4eb07e3a3f6864892550397ced0",
+          "exit_code": 0
+        }
+      ],
+      "producer_receipt_sha256": "afa6dff0a9057fd453de11e7a9769058565c708ef4acc65332764c5a87fd1c22",
+      "producer_source_after_sha256": "79a98ceef2e88c77a5edd662de86032b64b6bd9eb1dea203857e716e379c3f0a",
+      "producer_worker_exit_code": 1,
+      "scope": "Reuse the completed source/compiler-bound generic tool build only. Its producer remains a failed proof run. Every actual proof starts a new process and default kernel; input type/axiom/export checks and wrong-proof rejection remain required.",
+      "whole_product_complete": false
+    }
+  },
+  "generated_companions": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101External.ir",
+      "bytes": 32520,
+      "sha256": "510539b88b51c7de71044788f66fd58910469808f22e6ad87fa9a3c89f007859"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101External.ir.sig",
+      "bytes": 176,
+      "sha256": "43754c35f5fe69f8f7de7527bca8f3361f04b63c9fc80b22f4f150ad1e67ad22"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101External.olean",
+      "bytes": 108600,
+      "sha256": "9d3fb22fd125767c099873849472090beb3570cd3f9ef4db1d9947a6a20eb04b"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101External.olean.private",
+      "bytes": 72776,
+      "sha256": "116e66e7ff6589d1351f1c3fbe8e6d95ab309111d52e9972a39b23bb8320fb82"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101External.olean.server",
+      "bytes": 5488,
+      "sha256": "cf6ecf03c303adf6675c33521014f8cfb9f5fd1c9de8a25ab4e8d2177b07f4b2"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101Support.ir",
+      "bytes": 1368,
+      "sha256": "6bf02083a6505c66b87a47e833e356eed36491d9c9e552e8367035421e24cb0e"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101Support.ir.sig",
+      "bytes": 176,
+      "sha256": "7449d64846ffdbca4b6f2a19b6f5c6f531a612e6004c6b03d667c07476873ae4"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101Support.olean",
+      "bytes": 8200,
+      "sha256": "2689b028531549c9e98189045c2400815fd9e9b3ebf75a6ae51dfba007115be9"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101Support.olean.private",
+      "bytes": 12656,
+      "sha256": "2b0405b3afbefeb7fd903d1dc750ce2c0af67ba6016858587c948f14d9af2af9"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/AsciiHelpers101Support.olean.server",
+      "bytes": 1272,
+      "sha256": "c86f69caf1e10ed87aa79e2770144f278794ce9f49971e328a36050c220c98f4"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/Audit.olean",
+      "bytes": 843792,
+      "sha256": "a1d814de73970f3b06197bb1cb0c21530d901121bdc372bce869cfced5edac17"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore.ir",
+      "bytes": 1368,
+      "sha256": "a214bd32282ce1a6fa37cadca99fb053da5b506e326359164e6cf247719e48b3"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore.ir.sig",
+      "bytes": 176,
+      "sha256": "0b35a1eea3fa8c458435eb45ac94fab8a1f8663b2dc65eb1cc24f23fe7ccee1f"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore.olean",
+      "bytes": 1216,
+      "sha256": "980a96c67f15d0f3a097c17132740ccea25e1070dce44b3710067b1104c52916"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore.olean.private",
+      "bytes": 96,
+      "sha256": "de6d764f12197e1af16931009a6cdd213126f6d5d59281bfb9e3eea5ddb5d7aa"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore.olean.server",
+      "bytes": 96,
+      "sha256": "9021199459bda6233b53f6031e4a3c8a66ecceaa1e2a88c8f27f33f367cf814c"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Funs.ir",
+      "bytes": 15680,
+      "sha256": "0d880319052b772ec99a75838d85dc7f5170716f9003c5c687b9bb35624f0625"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Funs.ir.sig",
+      "bytes": 176,
+      "sha256": "ef9996a3f5e8ac9be16cc489dcda571b6eb5b6f0e44629a8023ed57c70acff53"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Funs.olean",
+      "bytes": 28440,
+      "sha256": "7e15ff9e244a893344c92c0f1cd0d3ced3bd29328ba51f8da68150bfdc688f28"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Funs.olean.private",
+      "bytes": 31000,
+      "sha256": "276803f28a967e3a84412a5efc6ae6aeff0d1357ff8468a3603916d481c64bca"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Funs.olean.server",
+      "bytes": 2656,
+      "sha256": "058ebbfd5587eb5af2b7ea07f15850058d06b5bb133351ccd57617ff58fc4828"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/FunsExternal.ir",
+      "bytes": 1304,
+      "sha256": "9f67f654498818778ecba3acf23c0ad13b5777a389b9f3d837dbe4198401ccb8"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/FunsExternal.ir.sig",
+      "bytes": 176,
+      "sha256": "1f44a69954c89cb9f868c698e580ff4927de49a371018e4946f958f5f35fa612"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/FunsExternal.olean",
+      "bytes": 1152,
+      "sha256": "64e3ef00edb828c05d50e5d3fb26a4d604e844c5eac42ff704fc0011e3240189"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/FunsExternal.olean.private",
+      "bytes": 96,
+      "sha256": "481fe1da950e83920f031d52263d9674c236b6921e250d84ac0255e89bc7e4fc"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/FunsExternal.olean.server",
+      "bytes": 96,
+      "sha256": "774a8ecbb9e781fc5af1cb7cd1d94ab90861938ca3c478270fefbd7c1abafe56"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Types.ir",
+      "bytes": 1288,
+      "sha256": "5b4ef58a216c7bf2b7e1f5d949700d38dedb95bcf3939e8094dcf15e340c3d42"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Types.ir.sig",
+      "bytes": 176,
+      "sha256": "fe74696b4e2fe52e81e592349495a4187193352a58b7f3970f3ca3ab4811ca3d"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Types.olean",
+      "bytes": 1504,
+      "sha256": "375661a807180f670753f4801d5e87dd025a6337151476d832a2fd827e4b5735"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Types.olean.private",
+      "bytes": 96,
+      "sha256": "f54920cf8f12ce22494ab493991bfbf6e77596b38aee708f0fe53521801208e0"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/BehaviorCore/Types.olean.server",
+      "bytes": 96,
+      "sha256": "57884e1ad85e2deb9a665f29a86d34dc5d46eeb9e8b440f37fb8dea3bbd3f153"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/NativeStd105.ir",
+      "bytes": 4944,
+      "sha256": "0a3113555d69eb71843af7592a3427e96247fd2339977da59aac3f2454b1a995"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/NativeStd105.ir.sig",
+      "bytes": 176,
+      "sha256": "7fe3bccc65db1d9cf9f78be4ed3cdffddf4170b978da5ab2280ddf7e05066bc2"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/NativeStd105.olean",
+      "bytes": 38600,
+      "sha256": "4e635c92417329af2a41061860e419dbb659a8d3cd4272ad87a01d104d1b7c37"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/NativeStd105.olean.private",
+      "bytes": 218400,
+      "sha256": "8b6f55d07edcaccb5ac45ab4b49fdeec6a797ce8c6163c898c44fdceb5a033be"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/compiled/NativeStd105.olean.server",
+      "bytes": 1976,
+      "sha256": "076327d789a59e2ad704b6db1a1e5628b0e25aad578931efdf8ad6565981f681"
+    }
+  ],
+  "generated_checkpoint_trace": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/generated-checkpoints.json",
+    "bytes": 152034,
+    "sha256": "a4215e9f93a11ffdf803632e5d777a25059027cf95976ca7fe3cdc664a1ee3d5"
+  },
+  "export": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/check/export-roots/stdout.txt",
+    "bytes": 18240588,
+    "sha256": "d31e9287d4cc205119af3e3c5a18f841cdf3c2d821e09c1810ab5448c6b5576e"
+  },
+  "companion_controls": {
+    "rejections": [
+      "Std105CompanionChanged",
+      "Std105CompanionInventory",
+      "Std105CompanionInventory"
+    ],
+    "tampered": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/tampered-companion.private",
+      "bytes": 128,
+      "sha256": "54996731697da0572cb96f8ffa4a710c7770f8e5cf924398ead68de13b73a094"
+    },
+    "original_manifest": [
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/companion-fixture/BehaviorCore/Types.ilean",
+        "bytes": 1361,
+        "sha256": "5b07420ddb0a940e3601266e72223697bbd3547ed904b893ed97b85ea3ca397f"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/companion-fixture/BehaviorCore/Types.ir",
+        "bytes": 1288,
+        "sha256": "5b4ef58a216c7bf2b7e1f5d949700d38dedb95bcf3939e8094dcf15e340c3d42"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/companion-fixture/BehaviorCore/Types.ir.sig",
+        "bytes": 176,
+        "sha256": "fe74696b4e2fe52e81e592349495a4187193352a58b7f3970f3ca3ab4811ca3d"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/companion-fixture/BehaviorCore/Types.olean",
+        "bytes": 1504,
+        "sha256": "375661a807180f670753f4801d5e87dd025a6337151476d832a2fd827e4b5735"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/companion-fixture/BehaviorCore/Types.olean.private",
+        "bytes": 96,
+        "sha256": "f54920cf8f12ce22494ab493991bfbf6e77596b38aee708f0fe53521801208e0"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/companion-fixture/BehaviorCore/Types.olean.server",
+        "bytes": 96,
+        "sha256": "57884e1ad85e2deb9a665f29a86d34dc5d46eeb9e8b440f37fb8dea3bbd3f153"
+      }
+    ],
+    "old_main_only_check_accepted_mutation": true,
+    "restored": true
+  },
+  "wrong_boundary_command": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/native-stdlib105-admission003/wrong-boundary.command.json",
+    "bytes": 837,
+    "sha256": "76b36390c801ce410942ed12f318afe063b942b1bc6ac95b3a7f1caf3b7e2c9f"
+  },
+  "fresh_lean": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+    "bytes": 17136,
+    "sha256": "c9a1d0a7ca00ba26334dbd77d47bf96eb577b7c4eb2387e88550eeb85eb8535d"
+  },
+  "previous_elaboration_lean": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+    "bytes": 17192,
+    "sha256": "ce564eec4a78037546ea3f6ab225899eb143e85000aa4aa830b58761d63f3b04"
+  },
+  "checker_configuration": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/semantic-model-tools.json",
+    "bytes": 10196,
+    "sha256": "19ec4e742f1341446a713e3933a297fdbb56890da60b7bc6eb4576a65f836b78"
+  },
+  "checker_derivation": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/reused-proofs105-derivation.json",
+    "bytes": 1200,
+    "sha256": "1618f632009276d7f56b00de06550463ad9972cbdc52383f797287ad9ecdd332"
+  },
+  "strict_extraction_origin": {
+    "receipt_sha256": "5e4a2d3c47dbe3e04d02f25580ee6aec70e929fbd3e1d43cad7040d3b7f5f8b3",
+    "after_sha256": "8796705ea81fe4a721f8378fde41e3a73b2184989dd586e26406b209766cce4f",
+    "result_sha256": "ad931e05f18306beddc531f511310c11326889e2463e20265afc69f98ec2659d",
+    "generated": [
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/sharedstr105build008/generated/BehaviorCore.lean",
+        "bytes": 39,
+        "sha256": "c25e8f84d2e2ba903bb2fda692a66826467fb641cdf1a12339dae88703cd90a3"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/sharedstr105build008/generated/Funs.lean",
+        "bytes": 2502,
+        "sha256": "8a33114f0551bf0a4a84a2aec970d6022061d89aaee453d1eca7a9bfab19f325"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/sharedstr105build008/generated/FunsExternal_Template.lean",
+        "bytes": 1122,
+        "sha256": "4f4c4794fbede50e518fd62d0acdd8a4f5dbf5a46107bd09099c01fbaa88b81a"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/sharedstr105build008/generated/Types.lean",
+        "bytes": 737,
+        "sha256": "d111aba2a9061ad38e0bb0beae98d13b26d868cf9dd172b3e48139582f402ce5"
+      },
+      {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/sharedstr105build008/generated/translation.json",
+        "bytes": 2858,
+        "sha256": "54615f9b7651c23eb6bb56e49c04eea396ddff964dba80e0d417b00909aa4222"
+      }
+    ]
+  },
+  "library": {
+    "receipt_sha256": "8415de76b33cdcecab946edc033e87081f44c4001c4b0893b78182ec2066af5b",
+    "source_after_sha256": "7c9035a6bc9519eb3c2e12f58d697452a16a8c2c082a87295071c75d7c5dd0be",
+    "manifest_sha256": "1fe2807a7fdd720708285c6dbb6be5e74c0cff8e462dfbf7c86db472835422cb",
+    "stdout_sha256": "8e040e6833c9fb28b276f361be9c055becd8d03bb1cfb880d0591369ac25cfde",
+    "result_sha256": "720b2eb06091734f3b2c56a7fb38deeb863513350ac9655dc2d8b21d7a86255f",
+    "producer_plan_sha256": "e220e8456ac5b0edc66438fb6ebc607ce5c072ae9f33bf7cd0cefd237398cfc4",
+    "producer_binding_sha256": "5b70073f6da0e084b93d0b1198bac44cd45d3193df4061c8ab48eb43e596ad60"
+  },
+  "resource_phase": "phase78",
+  "resource_profile": "core-work10g75-data3792",
+  "preparation_history": [
+    {
+      "name": "admission001",
+      "state": "prepared but unexecuted; prospective retained-ref/checker-source fixes"
+    },
+    {
+      "name": "admission002",
+      "state": "failed setup SDK equality; no Native execution or plan; authored observation in revision003"
+    },
+    {
+      "name": "admission003",
+      "state": "completed actual Native run"
+    }
+  ],
+  "historical_import_gap": "Green001/002 bound parent main olean only and remain diagnostic/elaboration-only. Green003 freshly compiled six successful package modules, failed its seventh proof module and retained36 companions. Green004 freshly compiled all7 successfully and retained42 companions. Final admission003 compiled all7 anew, validated checker stack, and bound all36 produced artifacts including Audit around every consumer.",
+  "open_obligations": [
+    "Actual Rust physical span/provenance/borrow/caller representation",
+    "Native source correspondence for concrete external Slice.first model",
+    "Broader native typing/admission/execution and complete P1\u2013P8/Safety",
+    "Final durability/recovery/deployment/independent reproduction and complete performance matrix"
+  ],
+  "product_source_changes": false,
+  "new_product_latency_measurement": false,
+  "independent_review": "Both actual final read-only reviews qualified the four model laws; publication correction to historical counts pending final confirmation.",
+  "whole_orchestration_qualification": "incomplete",
+  "whole_product_complete": false,
+  "supersedes": {
+    "assessment": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/native-stdlib105-assessment003.json",
+      "bytes": 51564,
+      "sha256": "c7f9b3050ace660504d589e4a8c5f632dfc8f235f2add7c4a29504bcafe1b455"
+    },
+    "field": "historical_import_gap",
+    "reason": "Publication review caught aggregate history miscount; Green003 failed its seventh module and retained36 files, whereas Green004 compiled all7 and retained42. No proof/kernel result changes."
+  }
+}

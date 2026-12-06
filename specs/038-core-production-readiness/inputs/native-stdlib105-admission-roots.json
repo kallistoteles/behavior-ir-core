@@ -1,0 +1,26 @@
+{
+  "red_source_sha256": "efb99708cb0a69551c4ce8b45998f4db484ab79a44c0baa8a17b8388a932e512",
+  "roots": [
+    {
+      "id": "as_bytes_exact",
+      "declaration": "NativeStd105.as_bytes_exact",
+      "expected_type": "\u2200 (s : Aeneas.Std.Str), native104probe.core.str.Str.as_bytes s = Aeneas.Std.Result.ok s"
+    },
+    {
+      "id": "byte_view_exact",
+      "declaration": "NativeStd105.byte_view_exact",
+      "expected_type": "\u2200 (s : Aeneas.Std.Str), native104probe.byte_view s = Aeneas.Std.Result.ok s"
+    },
+    {
+      "id": "first_model_exact",
+      "declaration": "NativeStd105.first_model_exact",
+      "expected_type": "\u2200 (s : Aeneas.Std.Str), native104probe.first s = Aeneas.Std.Result.ok s.val.head?"
+    },
+    {
+      "id": "boundary_exact",
+      "declaration": "NativeStd105.boundary_exact",
+      "expected_type": "\u2200 (s : Aeneas.Std.Str) (i : Aeneas.Std.Usize), native104probe.boundary s i = Aeneas.Std.Result.ok (AsciiHelpers101.boundary s i.val)"
+    }
+  ],
+  "scope": "Four exact data/model equalities corresponding to unchanged frozen RED statements. Native physical span/borrow/caller and first-read source correspondence remain open; full Core incomplete."
+}

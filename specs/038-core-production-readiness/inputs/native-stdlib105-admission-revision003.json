@@ -1,0 +1,14 @@
+{
+  "preparation": "native-stdlib105-admission002",
+  "observed_exec_session": 88288,
+  "observed_terminal_exit": 1,
+  "error": "AssertionError at line162: str(sdk)==checker_configuration[\"sdk\"]",
+  "evidence_kind": "Authored observation of actual tool terminal result; not a Native receipt or reconstructed raw stderr capture.",
+  "source_before_sha256": "f324c7fcd79332af56ce93b79dc31b7e7002a1c7bd257f849e2e6ac8b4edfd0f",
+  "prior_controller_sha256": "9f331297910566f36e62be01b87c2071d5734881c1797fd49d2b6c0f415e4deb",
+  "candidate_controller_sha256": "9ee2c471232b9e7cd399c23551b4ec4a4265bab5f71cddc5b76d0992cd6fce5d",
+  "diagnosis": "Previous elaboration/Lproducer uses w001 diagnostic SDK, while validated checker configuration and qualified replay091 bind w038 SDK. Different pinned binary hashes must remain distinct.",
+  "prospective_fix": "Fresh admission003 selects the exact existing checker SDK/environment/Lean identity and replay pin; freezes previous elaboration Lean separately. All seven unchanged sources compile anew against the complete frozen ABI context, so compatibility remains an actual check.",
+  "native_run_performed": false,
+  "whole_product_complete": false
+}

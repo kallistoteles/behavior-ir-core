@@ -1,0 +1,26 @@
+{
+  "base": "reused_proofs091.py",
+  "base_sha256": "7f7404cb574bfdf2c35e9da864ced25092b10029f6d77cca79740c1fc88c04dc",
+  "candidate_sha256": "05654dbecb07dc9ceafd68c24438f21f80c48002f668fe57fb390e2ea40f1bda",
+  "patches": [
+    {
+      "before": "def check_declared_proof_reused091(",
+      "after": "def check_declared_proof_reused105("
+    },
+    {
+      "before": "    replay_tool=None,\n",
+      "after": "    replay_tool=None,\n    generated_checkpoint=None,\n"
+    },
+    {
+      "before": "        log = out / label\n",
+      "after": "        if generated_checkpoint is None:\n            raise ValueError(\"MissingGeneratedCheckpoint105\")\n        generated_checkpoint(\"before\", label)\n        log = out / label\n"
+    },
+    {
+      "before": "        if child.returncode != expected_exit:\n",
+      "after": "        generated_checkpoint(\"after\", label)\n        if child.returncode != expected_exit:\n"
+    }
+  ],
+  "inverse_equals_base": true,
+  "only_behavior_change": "Required generated companion checkpoint before/after each existing command. All source/import/type/axiom/export/kernel/wrong-proof checks and command arguments unchanged.",
+  "whole_product_complete": false
+}
