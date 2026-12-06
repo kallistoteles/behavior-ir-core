@@ -1,0 +1,33 @@
+{
+  "format": "core038.resource-amendment.v13",
+  "status": "declared_under_active_goal",
+  "base_profile": {
+    "path": "inputs/profile-core-work10g75-data3792.json",
+    "sha256": "a258b3abb81b8b359b332e6ac5f84ee838beb0b8c92083024e79d001b9bac23a"
+  },
+  "next_profile": {
+    "path": "inputs/profile-core-work10g75-root6g-data3792-active.json",
+    "sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439"
+  },
+  "allocation": {
+    "path": "inputs/allocation-phase81.json",
+    "sha256": "5014693618fa759efc498ab545bac44e51c38a9c9f2767020aedf34ad092d208"
+  },
+  "decision_record": {
+    "path": "evidence/resource112-activation-decision001.json",
+    "sha256": "c7e6366255a09577be8018f28c7d8303a7d463f7bb5f4224c4562cd35d7e2e70"
+  },
+  "only_resource_changes": [
+    {
+      "field": "limits.root_admission_bytes",
+      "before": 8589934592,
+      "after": 6442450944
+    },
+    {
+      "field": "limits.root_stop_bytes",
+      "before": 8589934592,
+      "after": 6442450944
+    }
+  ],
+  "reason": "Prospective reviewed local6GiB Root admission/stop reserve under the active production-readiness goal. The separate operator decision records existing task authorization; no separate user approval is claimed. Explicit opt-in investigation mode only. CPU/memory/cache/tmp/evidence/Data/combined/sharedstore/per-run/original clocks and all Core semantics, trust/finality/identities/LegacySync/SLO requirements remain unchanged. Preserve all old profiles, proposals and failed attempts; require complete fresh admission/source fences for every new job. No old quota stop is promoted or Core acceptance inferred."
+}

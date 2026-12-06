@@ -1,0 +1,54 @@
+{
+  "format": "core038.resource112-active-controls.v1",
+  "status": "explicit_investigation_mode_declared",
+  "mode": "core-work10g75-root6g-data3792-active",
+  "authority": "Existing active production goal; prospective independently reviewed local resource adjustment. No separate user approval claimed.",
+  "separate_user_approval_claimed": false,
+  "decision_sha256": "c7e6366255a09577be8018f28c7d8303a7d463f7bb5f4224c4562cd35d7e2e70",
+  "actual_missing_selector_red": true,
+  "green_tests": 13,
+  "green_exit_code": 0,
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "amendment_sha256": "1786a456320045a6fb79a77cfec0ea1feaabc7c07f539c206f277673a857e79f",
+  "validator_sha256": "86389ca9e6ea5c55c9cb09cf6ac3ffc92f332673f623770bc801968bc73229a8",
+  "before_run_sha256": "76b8ebe905ee78368ec62cd5281da5eb367a0ca2d57c2190c3e120b0501ddd61",
+  "after_run_sha256": "3bca2f56c5d6de60deb69b1d7b4f8a9ab882280e25dd7093e29c1c36cc9642c9",
+  "only_resource_changes": [
+    {
+      "field": "limits.root_admission_bytes",
+      "before": 8589934592,
+      "after": 6442450944
+    },
+    {
+      "field": "limits.root_stop_bytes",
+      "before": 8589934592,
+      "after": 6442450944
+    }
+  ],
+  "prior_profiles_and_draft_unchanged": true,
+  "selector_frame_exact": true,
+  "validator_frame_exact": true,
+  "root_reserve_bytes": 6442450944,
+  "ordinary_process_admitted": false,
+  "preflight": {
+    "usage": {
+      "cache": 11295838687,
+      "temporary": 613633415,
+      "artifacts": 78178038,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 6921916416,
+      "data": 3989889024
+    },
+    "projection": {
+      "cache_growth": 4194304,
+      "temporary_growth": 1048576,
+      "evidence_growth": 65536,
+      "data_growth": 65536
+    },
+    "old_profile_refusal": "ProspectiveRootFloor"
+  },
+  "scope": "Prospective explicit local resource mode only. Fresh ordinary admission still required; no Core behavior/proof/performance/release acceptance. Old profiles/defaults/failures and complete original objective remain.",
+  "whole_product_complete": false
+}
