@@ -1,0 +1,113 @@
+{
+  "format": "core038.complete-endpoint128.v1",
+  "prospective": {
+    "usage": {
+      "cache": 11384742960,
+      "temporary": 935460213,
+      "artifacts": 72362867,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 6445985792,
+      "data": 3984510976
+    },
+    "growth": {
+      "cache_growth": 0,
+      "temporary_growth": 3276800,
+      "evidence_growth": 131072,
+      "data_growth": 131072
+    }
+  },
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "mode": "profile",
+  "binary": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/candidate-endpoint079",
+    "bytes": 12668624,
+    "sha256": "a465f96f42018ec66a11dadb4cb159aa5126546eae99127394304b7aae5aa99d"
+  },
+  "native": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "build": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/candidate079/build-result.json",
+    "bytes": 282,
+    "sha256": "592bfc0052a889649e6dd807cac2848f759ef25fb572c99e192e661384c403a6"
+  },
+  "build_subject": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/endpoint-projects/candidate079/subject.json",
+    "bytes": 35543,
+    "sha256": "8b92bd193f2fc4cd65b17b5baf991984d73f949b416aa7832e66958a239a57f2"
+  },
+  "historical_build_closure": [
+    {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate079-endpoint-build001/receipt.json",
+      "bytes": 13597,
+      "sha256": "8780a71a909886d22e1a689b7635aa7838f7add205a7cd471c13a7660f52b4b1"
+    },
+    {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate079-endpoint-build001-source-after.json",
+      "bytes": 331,
+      "sha256": "cd43ca9c1297d834527b04028bbcff1b9fc424aebbcd655612b1d659dc5e222f"
+    }
+  ],
+  "commands": {
+    "run": {
+      "argv": [
+        "/nix/store/l6fs3r4m651cc3f6awpf38lpli5ssvm4-strace-7.3/bin/strace",
+        "-f",
+        "--always-show-pid",
+        "-qq",
+        "-ttt",
+        "-T",
+        "-y",
+        "-s",
+        "512",
+        "-e",
+        "trace=openat,wait4,waitid,fsync,rename",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint128-profile/syscalls.txt",
+        "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin/python3",
+        "-B",
+        "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint128/record128.py",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint128-profile/products",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint128-profile/cpu-records.raw",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint128-profile/perf-worker.json"
+      ],
+      "exit_code": -9,
+      "stop_reason": "ValueError:LocalTemporaryCap",
+      "group_empty": false,
+      "elapsed_seconds": 3.5933345686644316,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint128-profile/run.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint128-profile/run.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "controller": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint128/profile128.py",
+    "bytes": 9452,
+    "sha256": "d6ed251d78fb523d6684fb415361b6bdb7e18868490b473de42232723a8d752d"
+  },
+  "whole_product_complete": false,
+  "tracer": {
+    "path": "/nix/store/l6fs3r4m651cc3f6awpf38lpli5ssvm4-strace-7.3/bin/strace",
+    "bytes": 2337944,
+    "sha256": "24a465f26180d3d011731f550c622284403a24922a000edc93bfe344bbd1c48a"
+  },
+  "profiler": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/endpoint128/record128.py",
+    "bytes": 3520,
+    "sha256": "ac8c42eefcd37755a68c0778fc13ca71d43e15ce9d62ebd23ce42d5f24fd3ec7"
+  },
+  "source_unchanged": true,
+  "local_peak_bytes": 3110659
+}
