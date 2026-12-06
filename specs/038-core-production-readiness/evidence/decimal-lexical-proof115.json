@@ -1,0 +1,550 @@
+{
+  "format": "decimal115.bound-replay.v1",
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "prospective": {
+    "usage": {
+      "cache": 11433058508,
+      "temporary": 613633415,
+      "artifacts": 78489853,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 6774296576,
+      "data": 3989471232
+    },
+    "forecast": {
+      "cache_growth": 75497472,
+      "temporary_growth": 8388608,
+      "evidence_growth": 131072,
+      "data_growth": 131072
+    }
+  },
+  "scope": "Isolated generated decimal validator on represented Unicode vs original pre-decoder rules.",
+  "roots": [
+    {
+      "id": "accepts_legacy",
+      "declaration": "DecimalLegacy115.accepts_legacy",
+      "expected_type": "\u2200 (bytes : List Aeneas.Std.U8), DecimalStep114.accepts bytes = true \u2194 DecimalLegacy115.legacyGate bytes"
+    },
+    {
+      "id": "charGate_exact",
+      "declaration": "DecimalSourceRules115.charGate_exact",
+      "expected_type": "\u2200 (cs : List Char), DecimalScalar115.charGate cs \u2194 DecimalSourceRules115.sourceGate cs"
+    },
+    {
+      "id": "generated_lexical_success",
+      "declaration": "DecimalSourceRules115.generated_lexical_success",
+      "expected_type": "\u2200 (text : Aeneas.Std.Str) (cs : List Char), text.val = DecimalScalar115.encoding cs \u2192 decimal_text_gate.accepts_decimal_text text = Aeneas.Std.Result.ok true \u2194 DecimalSourceRules115.sourceGate cs"
+    },
+    {
+      "id": "generated_lexical_rejection",
+      "declaration": "DecimalSourceRules115.generated_lexical_rejection",
+      "expected_type": "\u2200 (text : Aeneas.Std.Str) (cs : List Char), text.val = DecimalScalar115.encoding cs \u2192 decimal_text_gate.accepts_decimal_text text = Aeneas.Std.Result.ok false \u2194 \u00ac DecimalSourceRules115.sourceGate cs"
+    }
+  ],
+  "sources": {
+    "AsciiUtf8099.lean": "e50c777eafdd698041f8f5e6825f3ee39cb148cf968148e54708a86d08fc9ca9",
+    "AsciiStrings100.lean": "667239c6dc79192a4a1348eecdd9db5c658690818f46e0f36ae09b4dfc1dc26f",
+    "DecimalLegacy115.lean": "c62023b90a15f523ed6ea68ad886fbebb0f214c89acdeaff0bf05b05c6167446",
+    "DecimalScalar115.lean": "9f19aa7868815435c7b003335ed9667eb43aec6016daa52dc68aa7778589c930",
+    "DecimalSourceRules115.lean": "a0557b06d93e99d8064cf9d5031ff732fedf7c64c5af38a59334689f9f1a12ad",
+    "Audit115.lean": "48957fd534a5fa5c78f3e181a7172de91d082480ac069f2c6473d4877f63b80c"
+  },
+  "builds": [
+    {
+      "module": "AsciiUtf8099",
+      "command": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiUtf8099.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project/AsciiUtf8099.lean"
+        ],
+        "source_sha256": "e50c777eafdd698041f8f5e6825f3ee39cb148cf968148e54708a86d08fc9ca9",
+        "exit_code": 0,
+        "timeout": false,
+        "group_empty": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "AsciiUtf8099.ir": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiUtf8099.ir",
+          "bytes": 1888,
+          "sha256": "da00644adfc04b40c95f49300d97d6550bf6b67866f974e092384b5d7f6adb69"
+        },
+        "AsciiUtf8099.ir.sig": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiUtf8099.ir.sig",
+          "bytes": 176,
+          "sha256": "43fdbbd565f5b29aeb3435361fea75d2e8e7254928f7ab67d7a9c9e22d3a05a2"
+        },
+        "AsciiUtf8099.olean": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiUtf8099.olean",
+          "bytes": 9608,
+          "sha256": "a07e26ff7c887e43ef8604b4abd3e58d4bf486d693fd70efd80a545e863be16d"
+        },
+        "AsciiUtf8099.olean.private": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiUtf8099.olean.private",
+          "bytes": 78296,
+          "sha256": "f9dfb776bb931748a3a302bcf6fd0c707e5e97c61c3bf7180d833a6ad96a643c"
+        },
+        "AsciiUtf8099.olean.server": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiUtf8099.olean.server",
+          "bytes": 1456,
+          "sha256": "3c37908054aee60ac24a5fa0dd75beaab2ff539d2b8620ae2e8e6e940bd11957"
+        }
+      }
+    },
+    {
+      "module": "AsciiStrings100",
+      "command": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiStrings100.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project/AsciiStrings100.lean"
+        ],
+        "source_sha256": "667239c6dc79192a4a1348eecdd9db5c658690818f46e0f36ae09b4dfc1dc26f",
+        "exit_code": 0,
+        "timeout": false,
+        "group_empty": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "AsciiStrings100.ir": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiStrings100.ir",
+          "bytes": 6112,
+          "sha256": "e5e39cfd1eeb7c025c7cc80c5cbef54585ad6cd7ce27cf4e5e0c2a01925b4e62"
+        },
+        "AsciiStrings100.ir.sig": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiStrings100.ir.sig",
+          "bytes": 176,
+          "sha256": "a76e2c2ec328ddb8739a9545340a6267996432746597f4026e1ea1147a35aabc"
+        },
+        "AsciiStrings100.olean": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiStrings100.olean",
+          "bytes": 33320,
+          "sha256": "33ed8bdb45f1eac7c87e7e84fd01f85c8120e7ce93193c1e3817cac5df643982"
+        },
+        "AsciiStrings100.olean.private": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiStrings100.olean.private",
+          "bytes": 211104,
+          "sha256": "9ff8fbda380557c68f54a6d87ff78297aa697dae54e7d5de3306a42783e33cda"
+        },
+        "AsciiStrings100.olean.server": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/AsciiStrings100.olean.server",
+          "bytes": 6272,
+          "sha256": "82a0a76a2e7fee6b7ec7497398fde4c515b3569fec80761fb479dc5d3d4bb99e"
+        }
+      }
+    },
+    {
+      "module": "DecimalLegacy115",
+      "command": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalLegacy115.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project/DecimalLegacy115.lean"
+        ],
+        "source_sha256": "c62023b90a15f523ed6ea68ad886fbebb0f214c89acdeaff0bf05b05c6167446",
+        "exit_code": 0,
+        "timeout": false,
+        "group_empty": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "DecimalLegacy115.ir": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalLegacy115.ir",
+          "bytes": 13720,
+          "sha256": "d837ec9e16aba4e6be99818365be548f72d94b25968de2c3d6e0479d45399584"
+        },
+        "DecimalLegacy115.ir.sig": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalLegacy115.ir.sig",
+          "bytes": 176,
+          "sha256": "17922b078dec4706952148a33c2fd5b9df3d2fd7fef1a5bd67999d45d6058649"
+        },
+        "DecimalLegacy115.olean": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalLegacy115.olean",
+          "bytes": 52624,
+          "sha256": "9b283bee33855fc3e965c9f837e83624dd065f64961e2fd8e35c361592a93143"
+        },
+        "DecimalLegacy115.olean.private": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalLegacy115.olean.private",
+          "bytes": 308896,
+          "sha256": "d1f8b0d2121d85108ec1cece300b3ebe5cb1578952e733d06c4ebc0c806331c4"
+        },
+        "DecimalLegacy115.olean.server": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalLegacy115.olean.server",
+          "bytes": 6912,
+          "sha256": "123914d23dc023574a1423ba09bf352fbae1043ed420b4df08b4a54e60b88450"
+        }
+      }
+    },
+    {
+      "module": "DecimalScalar115",
+      "command": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalScalar115.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project/DecimalScalar115.lean"
+        ],
+        "source_sha256": "9f19aa7868815435c7b003335ed9667eb43aec6016daa52dc68aa7778589c930",
+        "exit_code": 0,
+        "timeout": false,
+        "group_empty": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "DecimalScalar115.ir": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalScalar115.ir",
+          "bytes": 14792,
+          "sha256": "9933c3375d07ec5f4be70f7500d86c3c8c9ef38cc85be1e575ed43057195ab98"
+        },
+        "DecimalScalar115.ir.sig": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalScalar115.ir.sig",
+          "bytes": 176,
+          "sha256": "23c0ef364348ed05bc3df5c72663781d98ef9bfad3ec165f93a92a787524b50c"
+        },
+        "DecimalScalar115.olean": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalScalar115.olean",
+          "bytes": 42376,
+          "sha256": "d4f10282b4c364c994f84c3461a5351a70b673cf47443ce988dcfea768faa454"
+        },
+        "DecimalScalar115.olean.private": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalScalar115.olean.private",
+          "bytes": 355280,
+          "sha256": "4334c3fe107e00d137b1cea31a1ea5e54f3ba5f023e5d5f13d577b2fae35e0f4"
+        },
+        "DecimalScalar115.olean.server": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalScalar115.olean.server",
+          "bytes": 7368,
+          "sha256": "e41de7d3239c3c51db95dc83bc3bae00b99bcda25106427a76c1f7bb4a1f6f8b"
+        }
+      }
+    },
+    {
+      "module": "DecimalSourceRules115",
+      "command": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalSourceRules115.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project/DecimalSourceRules115.lean"
+        ],
+        "source_sha256": "a0557b06d93e99d8064cf9d5031ff732fedf7c64c5af38a59334689f9f1a12ad",
+        "exit_code": 0,
+        "timeout": false,
+        "group_empty": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "DecimalSourceRules115.ir": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalSourceRules115.ir",
+          "bytes": 1304,
+          "sha256": "0a997e293db6e3423cf77ae6795b8fead931381283cf861e4c3f822ce04d2a6d"
+        },
+        "DecimalSourceRules115.ir.sig": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalSourceRules115.ir.sig",
+          "bytes": 176,
+          "sha256": "75f345665a415a13ee54919febdbc679f119146e379520ee826a8085400dedf0"
+        },
+        "DecimalSourceRules115.olean": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalSourceRules115.olean",
+          "bytes": 16320,
+          "sha256": "507ec9e1d7ce7ade63fd69f936319e7b0ca9a65ca5941b508411957a4c7083fe"
+        },
+        "DecimalSourceRules115.olean.private": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalSourceRules115.olean.private",
+          "bytes": 66776,
+          "sha256": "48efd7dae3c62fc33db97a70094063c8d832bce30844261c339ce8320d6cf1d9"
+        },
+        "DecimalSourceRules115.olean.server": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/DecimalSourceRules115.olean.server",
+          "bytes": 2368,
+          "sha256": "d9a53010f94e22949db0bf3486a551f0150b2ceee1f4299545377c91cbaf0cb4"
+        }
+      }
+    },
+    {
+      "module": "Audit115",
+      "command": {
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-DwarningAsError=true",
+          "-j1",
+          "-s131072",
+          "-M4096",
+          "-R",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project",
+          "-o",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/Audit115.olean",
+          "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/project/Audit115.lean"
+        ],
+        "source_sha256": "48957fd534a5fa5c78f3e181a7172de91d082480ac069f2c6473d4877f63b80c",
+        "exit_code": 0,
+        "timeout": false,
+        "group_empty": true,
+        "stdout_sha256": "93db2aa1b227f2a2beda0297cfeb0e4c65731d7707aad66d29b9ff77d72f3cb5",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputs": {
+        "Audit115.ir": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/Audit115.ir",
+          "bytes": 1304,
+          "sha256": "aeaa7ae8dea31873a9d2fd0d9fb56f4029274a102abca9fda697488e16280458"
+        },
+        "Audit115.ir.sig": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/Audit115.ir.sig",
+          "bytes": 176,
+          "sha256": "ea37b4544d0ba32162b2de9f09b9e2cd26e5c9b2ccdef428011b604110bff758"
+        },
+        "Audit115.olean": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/Audit115.olean",
+          "bytes": 1152,
+          "sha256": "9c99c0ae2af334eb72886178a6846aa38ed645a9316cbe5959a37d410a766094"
+        },
+        "Audit115.olean.private": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/Audit115.olean.private",
+          "bytes": 688,
+          "sha256": "ed9ab980e13ac81e7ed6d07b4f4b11da821da654cb3d72677c3002fc85228893"
+        },
+        "Audit115.olean.server": {
+          "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/compiled/Audit115.olean.server",
+          "bytes": 96,
+          "sha256": "f620bf71de618ee9940a29796b0b32d0ab1edf354a997a90361207dc9dcd0fea"
+        }
+      }
+    }
+  ],
+  "commands": {
+    "export115": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w038/sdk/lean-4.36.0-rc2-linux/bin/leanexport",
+        "DecimalSourceRules115",
+        "--",
+        "DecimalLegacy115.accepts_legacy",
+        "DecimalSourceRules115.charGate_exact",
+        "DecimalSourceRules115.generated_lexical_success",
+        "DecimalSourceRules115.generated_lexical_rejection"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "group_empty": true,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/export115.stdout",
+        "bytes": 30164757,
+        "sha256": "1e303220835b1089d7ff2e03e9569b5dc714c3663cff0ce44745de4a1082debf"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/export115.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "replay115": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/compiled/kernel-literal-replay",
+        "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/export115.stdout"
+      ],
+      "exit_code": 0,
+      "timeout": false,
+      "group_empty": true,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/replay115.stdout",
+        "bytes": 50,
+        "sha256": "9a21f8359cc9a817674cb84ef082f6a852304747eaec77fc6c519e08961a17ab"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/replay115.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "wrong-proof115": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/stdmap091-proof-checked001/compiled/kernel-literal-replay",
+        "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/wrong-root115.jsonl"
+      ],
+      "exit_code": 1,
+      "timeout": false,
+      "group_empty": true,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/wrong-proof115.stdout",
+        "bytes": 354,
+        "sha256": "25495c8eb48501f67d4b8a28491dfb91e9f31372406d25c9a4338469506010cc"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/wrong-proof115.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "prior_result_sha256": "90127b013898ff6330954fa44a14531400b3c5537063021612b2ec2c21d57992",
+  "prior_outputs": {
+    "DecimalTextGate/Types.ir": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Types.ir",
+      "bytes": 1288,
+      "sha256": "9bead1c52adf82da5a180be6165e462a80129914afa364dce5e38de57d885277"
+    },
+    "DecimalTextGate/Types.ir.sig": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Types.ir.sig",
+      "bytes": 176,
+      "sha256": "9078d04204f56fdb7857fcd7f70ae5c6237ffb2af025a9e40a7781dcb7028e2e"
+    },
+    "DecimalTextGate/Types.olean": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Types.olean",
+      "bytes": 30344,
+      "sha256": "080b9faa47b760a8919e6e90eb7555834c89883deacaab1a4d49d1f858e6260f"
+    },
+    "DecimalTextGate/Types.olean.private": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Types.olean.private",
+      "bytes": 7328,
+      "sha256": "3b1b4b35ff68b5f3839b44c2660abf86a4ddd8873a390b99dccd40aee32d0fbe"
+    },
+    "DecimalTextGate/Types.olean.server": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Types.olean.server",
+      "bytes": 1616,
+      "sha256": "91a1b2887dc25ae1306b4bd98d13807536e988f10c0bc5611ebfb2461f1526c2"
+    },
+    "DecimalTextGate/Funs.ir": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Funs.ir",
+      "bytes": 31680,
+      "sha256": "bc808350a07ac13d9f509ec5420bba115f70b4a61ee162236d74dc95921cf6d0"
+    },
+    "DecimalTextGate/Funs.ir.sig": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Funs.ir.sig",
+      "bytes": 176,
+      "sha256": "93d02258fe59aadae1494da764593506f3af3c59d0474cf6c1a8602c5601f96d"
+    },
+    "DecimalTextGate/Funs.olean": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Funs.olean",
+      "bytes": 50496,
+      "sha256": "b49441cdecd922e4da466768dfdc31854d0c2ef2627f05e091d0a35a1be7ca37"
+    },
+    "DecimalTextGate/Funs.olean.private": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Funs.olean.private",
+      "bytes": 76456,
+      "sha256": "abf3f84ee57cf13d421468473f24ef7d5717e2ec9c4b34fa1afd997742418a80"
+    },
+    "DecimalTextGate/Funs.olean.server": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalTextGate/Funs.olean.server",
+      "bytes": 3456,
+      "sha256": "108f7a7e6594a7b64a1b2be7437c0b64e0a667b7b119d076fe5d7f32d449f305"
+    },
+    "DecimalStep114.ir": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalStep114.ir",
+      "bytes": 23608,
+      "sha256": "ebf91ababcc1e68acf76b744dc634cc4dd0cf3dac464e42bc7bdb46abe285e5b"
+    },
+    "DecimalStep114.ir.sig": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalStep114.ir.sig",
+      "bytes": 176,
+      "sha256": "ca2238bea413ce47603dfd8ec8aca9643c9e4b5e3488b3f81b57bdc607db2aac"
+    },
+    "DecimalStep114.olean": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalStep114.olean",
+      "bytes": 123448,
+      "sha256": "3c143258b754284d1122dee7bf3a8bad7c6655c960796192ec9ee3e5b5065eb6"
+    },
+    "DecimalStep114.olean.private": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalStep114.olean.private",
+      "bytes": 564392,
+      "sha256": "b29650bcccb9aad4a7bbdd670ca714782cccadcc05e935f9d35dda816cc11873"
+    },
+    "DecimalStep114.olean.server": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/DecimalStep114.olean.server",
+      "bytes": 4120,
+      "sha256": "059c42f9efb6e9e4e7784391472aa012f631efd4c7037f99c19e21843874f8d3"
+    },
+    "Audit114.ir": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/Audit114.ir",
+      "bytes": 1296,
+      "sha256": "ef9facf28362d6da55911104697b18341d07fe658ce6fcb67acf7e1e30cfc35b"
+    },
+    "Audit114.ir.sig": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/Audit114.ir.sig",
+      "bytes": 176,
+      "sha256": "75e5ccc1d26a2aa583069bda0f8b688d15d05479f224685f0d0c5835b0761f39"
+    },
+    "Audit114.olean": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/Audit114.olean",
+      "bytes": 1144,
+      "sha256": "1e8a9f420a80a788192c920c8bc9dd110f5f7c65f8f161bd0153cddfa58cd280"
+    },
+    "Audit114.olean.private": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/Audit114.olean.private",
+      "bytes": 696,
+      "sha256": "8343077d3ebdc365d6489c8bdfd99611a204920bea06f73592b1e4e259249aa3"
+    },
+    "Audit114.olean.server": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/proof-bound/compiled/Audit114.olean.server",
+      "bytes": 96,
+      "sha256": "5353b4157d7661cb038c43cca9cad9746a8259f90fc7f06d186befff8e4e9963"
+    }
+  },
+  "export_policy": {
+    "declaration_count": 6690,
+    "name_count": 38558,
+    "root_count": 4,
+    "axioms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "root_line_indices": {
+      "DecimalLegacy115.accepts_legacy": 110491,
+      "DecimalSourceRules115.charGate_exact": 177649,
+      "DecimalSourceRules115.generated_lexical_success": 580436,
+      "DecimalSourceRules115.generated_lexical_rejection": 580635
+    }
+  },
+  "wrong_proof": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/legacy115-bound/wrong-root115.jsonl",
+    "bytes": 30164757,
+    "sha256": "e9a72e425064b8c7292350fbda89658ca516dde12ea035ac8c6bc8255d647b38"
+  },
+  "outputs": {
+    "audit": "'DecimalLegacy115.accepts_legacy' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DecimalSourceRules115.charGate_exact' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DecimalSourceRules115.generated_lexical_success' depends on axioms: [propext, Classical.choice, Quot.sound]\n'DecimalSourceRules115.generated_lexical_rejection' depends on axioms: [propext, Classical.choice, Quot.sound]\n",
+    "replay": "Core036 fresh default kernel accepts the solution\n",
+    "wrong_proof": "Core036 fresh default kernel rejects the solution: while replaying declaration 'DecimalLegacy115.accepts_legacy':\n(kernel) declaration type mismatch, 'DecimalLegacy115.accepts_legacy' has type\n  Prop\nbut it is expected to have type\n  \u2200 (bytes : List Aeneas.Std.U8), Iff (Eq (DecimalStep114.accepts bytes) Bool.true) (DecimalLegacy115.legacyGate bytes)\n"
+  },
+  "controller_sha256": "9f731aa9f5bb26b78b485606990239fdedaf817cbf2b6418c546061412bdb706",
+  "whole_product_complete": false
+}
