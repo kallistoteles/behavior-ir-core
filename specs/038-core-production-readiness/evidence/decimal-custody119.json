@@ -1,0 +1,65 @@
+{
+  "format": "core038.decimal-custody119.v1",
+  "records": [
+    {
+      "label": "good-proof117",
+      "record": {
+        "source": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-coefficient117-replay/export.stdout",
+        "payload": {
+          "bytes": 22563378,
+          "sha256": "4b7cba44b54ff6e655de4296685cb78758e99f0e01e022f65335084bc3f584cf"
+        },
+        "archive": "/var/tmp/behavior-ir-core036-v2/w039/tmp/custody-decimal119/good-proof117.gz",
+        "packed": {
+          "bytes": 3573647,
+          "sha256": "229951fa6ecc815a0a71030466f1cbc599308524f54996f2d74c05762718deb4"
+        },
+        "duplicate": null,
+        "mode": 420,
+        "uid": 1000,
+        "gid": 100,
+        "mtime_ns": 1796592282790752215,
+        "atime_ns": 1796592282984753353,
+        "inode": 3933054
+      },
+      "retirement": {
+        "source": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-coefficient117-replay/export.stdout",
+        "absent": true,
+        "metadata_sha256": "c4df9968b53b96a5d990f0cc354e657e8a9e92058cc0da45d24182f8f5837c90"
+      }
+    },
+    {
+      "label": "wrong-proof117",
+      "record": {
+        "source": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-coefficient117-replay/wrong-root.jsonl",
+        "payload": {
+          "bytes": 22563378,
+          "sha256": "639ad49d1bc5cc7d19168aa4e63e0dee32c779321dcd890871b877cad78d9cc7"
+        },
+        "archive": "/var/tmp/behavior-ir-core036-v2/w039/tmp/custody-decimal119/wrong-proof117.gz",
+        "packed": {
+          "bytes": 3573649,
+          "sha256": "5b57ce437bbb435ce04f237cdff53bc07ca3106a8182a43c32c602b09bac65d8"
+        },
+        "duplicate": null,
+        "mode": 420,
+        "uid": 1000,
+        "gid": 100,
+        "mtime_ns": 1796592302575740683,
+        "atime_ns": 1796592302672868961,
+        "inode": 3933058
+      },
+      "retirement": {
+        "source": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-coefficient117-replay/wrong-root.jsonl",
+        "absent": true,
+        "metadata_sha256": "504a5ca24f00ad07a78bf29788df37d88ec2fe74db4d41bfca71e11aa1f5a8ec"
+      }
+    }
+  ],
+  "gross_apparent_bytes_reclaimed": 37979460,
+  "archive_sha256": "2a0afd6857bb921285cfc62a92cc175d2b419fe68a620b101ebded3762e009f9",
+  "restoration": [
+    "python3 /var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/payload119/custody119.py restore good-proof117",
+    "python3 /var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/payload119/custody119.py restore wrong-proof117"
+  ]
+}
