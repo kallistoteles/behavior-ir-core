@@ -1,0 +1,27 @@
+[Info ] Imported: /var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder124-wildcard-split/decoder_split.llbc
+[Error] Inconsistent projection:
+- pe: Generated_Expressions.PtrMetadata
+- v:
+(Values.VBorrow (Values.VSharedBorrow (0, 0)))
+- ty:
+(Generated_Types.TRef (Generated_Types.RErased,
+   (Generated_Types.TSlice ((Generated_Types.TVar (Generated_Types.Free 0)),
+      None)),
+   Generated_Types.RShared))
+Source: '/rustc/library/core/src/slice/mod.rs', lines 201:15-201:33
+[Error] Could not translate the body of function 'core::slice::{[T]}::split_first because of previous error
+Name pattern: 'core::slice::{[@T]}::split_first'
+Definition span: '/rustc/library/core/src/slice/mod.rs', lines 200:4-200:57
+
+This definition is (transitively) used at the following locations:
+Source: '/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/decoder124/split_first_u8.rs', lines 2:4-2:23
+
+Source: '/rustc/library/core/src/slice/mod.rs', lines 201:15-201:33
+[Error] Could not translate the function 'core::slice::{[T]}::split_first because of previous error.
+Name pattern: 'core::slice::{[@T]}::split_first'
+Definition span: '/rustc/library/core/src/slice/mod.rs', lines 200:4-200:57
+
+This definition is (transitively) used at the following locations:
+Source: '/var/tmp/behavior-ir-core036-v2/w039/typing-extractions/decimal-validation113/loop-shapes114/indexed_step/decoder124/split_first_u8.rs', lines 2:4-2:23
+
+Source: '/rustc/library/core/src/slice/mod.rs', lines 201:15-201:33
