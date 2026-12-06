@@ -1,0 +1,32 @@
+{
+  "format": "core038.native-u8-boundary104-source.v1",
+  "repository": "rust-lang/rust",
+  "native_revision": "48a229ceaefd4985c50990b14116b6d856af0985",
+  "analysis_revision": "923c95cdf5ba65cea505aa2ea829f578e1506ed8",
+  "native_api_response": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/native104-source-intake001/native-num-response.json",
+    "bytes": 68917,
+    "sha256": "8291ef2ae1604dd1546edb05c47c0687fc4fa4b215211c83d55e254531bafa3a"
+  },
+  "native": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/native104-source-intake001/native-num.rs",
+    "bytes": 65709,
+    "sha256": "18488b4e0820bf6f9f6253cdcd7df8134ac9beaa0ae7cdb97050b18b02a93c37"
+  },
+  "native_git_blob": "002c56083659cab0f49c39a5b5facdf923e95c23",
+  "analysis": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/lib/rustlib/src/rust/library/core/src/num/mod.rs",
+    "bytes": 67252,
+    "sha256": "9bfc784c93ff8de5ef52a137b53408bdab4aab9c0c41a63acfc997f295635c1b"
+  },
+  "selected_definition": {
+    "bytes": 162,
+    "sha256": "4e1ac9957e18a4ac0a67318c1efce959d97fbfe563746c958e574742256f4865",
+    "native_start_byte": 42176,
+    "analysis_start_byte": 42660,
+    "text": "    pub(crate) const fn is_utf8_char_boundary(self) -> bool {\n        // This is bit magic equivalent to: b < 128 || b >= 192\n        (self as i8) >= -0x40\n    }\n"
+  },
+  "selected_definition_identical": true,
+  "scope": "Exact selected scalar operation source binding only; no native/Lean, borrow or whole Core theorem.",
+  "whole_product_complete": false
+}
