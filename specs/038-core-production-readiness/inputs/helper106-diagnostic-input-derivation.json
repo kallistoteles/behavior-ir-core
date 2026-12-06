@@ -1,0 +1,38 @@
+{
+  "base": "helper106_inspect.py",
+  "base_sha256": "5f4980530f874b61a883272bf79a27bacc3ecf62ce6a10b7b877d2593c641077",
+  "candidate_sha256": "05e1d8172cf64bccb7217f34256ad8dc578e4adbbd4d709d6222e8d7e89b7da8",
+  "frames": [
+    {
+      "before": "work!=P/'typing-extractions/nativehelper106001'",
+      "after": "work!=P/'typing-extractions/helper106replay002'"
+    },
+    {
+      "before": "    concrete_str = required_bodies(ir, expected['required_core_str_methods'])\n",
+      "after": "    concrete_str = required_bodies(ir, ['as_bytes'])\n    named_boundary = [f for f in translated['fun_decls'] if f and f['item_meta']['name'][-1].get('Ident',[None])[0]=='is_char_boundary']\n    assert named_boundary == []\n"
+    },
+    {
+      "before": "concrete_str_bodies=concrete_str,",
+      "after": "concrete_str_bodies=concrete_str, original_named_body_acquisition_succeeded=False, named_boundary_present=False,"
+    },
+    {
+      "before": "core038.actual-helper-str-ir106.v1",
+      "after": "core038.helper106-diagnostic-input.v1"
+    },
+    {
+      "before": "output = guarded(work / 'body-closure.json')",
+      "after": "output = guarded(work / 'diagnostic-input.json')"
+    },
+    {
+      "before": "No native/compiler/cfg/library refinement or Core proof acceptance.",
+      "after": "DIAGNOSTIC INPUT VALIDATION ONLY. Original named-boundary acquisition remains failed. No native/compiler/cfg/library refinement or Core proof acceptance."
+    },
+    {
+      "before": "dict(body_closure=checked_file(output)",
+      "after": "dict(diagnostic_input=checked_file(output)"
+    }
+  ],
+  "inverse_equals_base": true,
+  "scope": "Separate diagnostic-only source/root/options validation. This does not satisfy or replace the failed original named-boundary acquisition predicate. No inline equivalence proof claimed.",
+  "whole_product_complete": false
+}

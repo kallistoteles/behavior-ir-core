@@ -1,0 +1,35 @@
+{
+  "format": "core038.helper106-expectations.v1",
+  "source_mode": "isolated_candidate_not_production",
+  "candidate_subject_sha256": "48ffd881c6f3df0db5bcbab9de54424b89c4fd8b593a7da46683bb3e3317ec75",
+  "candidate_source_root": "/var/tmp/behavior-ir-core036-v2/w039/source-candidates/admission099ascii001",
+  "helper_source_text": {
+    "ascii_decimal_unsigned": "fn ascii_decimal_unsigned(text: &str) -> &str {\n    if text.as_bytes().first() == Some(&b'-') {\n        &text[1..]\n    } else {\n        text\n    }\n}",
+    "ascii_decimal_parts": "fn ascii_decimal_parts(body: &str) -> (&str, Option<&str>) {\n    match body.as_bytes().iter().position(|byte| *byte == b'.') {\n        Some(index) => (&body[..index], Some(&body[index + 1..])),\n        None => (body, None),\n    }\n}"
+  },
+  "roots": [
+    "crate::decimal::ascii_decimal_unsigned",
+    "crate::decimal::ascii_decimal_parts"
+  ],
+  "required_core_str_methods": [
+    "as_bytes",
+    "is_char_boundary"
+  ],
+  "charon_options": [
+    "--preset",
+    "aeneas",
+    "--sysroot",
+    "default",
+    "--error-on-warnings",
+    "--mir",
+    "promoted",
+    "--include",
+    "core::str",
+    "--include",
+    "core::num"
+  ],
+  "no_extra_opacity_or_exclusions": true,
+  "no_skipped_typecheck_borrowcheck_or_normalization": true,
+  "scope": "Actual same candidate helper source plus concrete reachable library bodies. Body acquisition/translation only; all physical/native/caller/full Core obligations remain.",
+  "whole_product_complete": false
+}
