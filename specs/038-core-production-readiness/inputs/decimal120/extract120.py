@@ -1,0 +1,174 @@
+"""Acquire the pinned library decoder's reachable actual MIR without editing it."""
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import subprocess
+import sys
+import time
+import tomllib
+
+HERE = Path(__file__).absolute().parent
+P = HERE.parents[4]
+R = Path('/data/repos/behavior-ir-core-033')
+F = R / 'specs/038-core-production-readiness'
+sys.path[:0] = [str(R / 'experiments/kernel037'), str(F / 'inputs')]
+from admission_native081 import checked_file, checked_tool
+from guarded_storage079 import footprints, observe, admit
+from retention_io068 import sync_retained
+from runner import GateRunner37, allocation_check, guarded, read
+from run import select_profile, select_allocation
+
+if P.name != 'w039' or guarded(P / 'active-tree.json').exists():
+    raise ValueError('LiveNativeTree')
+os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+resource.setrlimit(resource.RLIMIT_AS, (8 * 1024**3,) * 2)
+resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+resource.setrlimit(resource.RLIMIT_CPU, (150, 150))
+allocation = select_allocation(F, 'phase82')
+allocation_check(allocation)
+profile, profile_sha = select_profile(F, 'core-work10g75-root6g-data3792-active')
+g = GateRunner37(profile_path=profile, expected_sha=profile_sha, allocation_path=allocation)
+usage, free = observe(g)
+MIB = 1024**2
+growth = dict(cache_growth=MIB, temporary_growth=36*MIB, evidence_growth=128*1024,
+              data_growth=128*1024)
+admit(g.limits, usage, free, **growth)
+
+w = guarded(P / 'tmp/decimal-decoder120-extract')
+w.mkdir(mode=0o700)
+(w / 'src').mkdir()
+(w / 'src/lib.rs').write_bytes(read(HERE / 'decode.rs'))
+prior = P / 'tmp/native-decimal115-rebuild002'
+prior_cargo = prior / 'candidate'
+prior_record = json.loads(read(prior / 'result.json'))
+prior_lock = read(prior_cargo / 'Cargo.lock')
+assert __import__('hashlib').sha256(prior_lock).hexdigest() == prior_record['cargo_lock_sha256']
+(w / 'Cargo.lock').write_bytes(prior_lock)
+(w / 'Cargo.toml').write_text('''[package]
+name = "decimal-validation-module"
+version = "0.0.0"
+edition = "2024"
+
+[dependencies]
+rust_decimal = "=1.43.0"
+
+[profile.release]
+debug = 0
+incremental = false
+overflow-checks = true
+debug-assertions = true
+''')
+root = guarded(P / 'cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0')
+vendor = [root / n for n in ('Cargo.toml', 'build.rs', 'src/lib.rs', 'src/str.rs', 'src/decimal.rs',
+                            'src/constants.rs', 'src/error.rs')]
+vendor_refs = [checked_file(path, MIB) for path in vendor]
+subject = checked_file(R / 'crates/behavior-core/src/decimal.rs', MIB)
+assert subject['sha256'] == 'ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f'
+tools = json.loads(read(F / 'inputs/tools.json'))
+qualified = {k:checked_tool(tools['analysis'][k]) for k in ('cargo','rustc','charon','charon-driver')}
+env = dict(os.environ, **tools['analysis_environment'])
+env.update(CARGO_HOME=str(P/'cargo-home'), CARGO_TARGET_DIR=str(w/'target'),
+           CHARON_CACHE_DIR=str(w/'charon-cache'), TMPDIR=str(w), PYTHONDONTWRITEBYTECODE='1')
+env['RUSTFLAGS'] += ' -Zalways-encode-mir'
+for inherited in ('RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER','CARGO_ENCODED_RUSTFLAGS'):
+    env.pop(inherited,None)
+
+record = dict(format='core038.decimal-decoder120-acquisition.v1',profile_sha256=profile_sha,
+              prospective=dict(usage=usage,free=free,growth=growth), subject=subject,
+              vendor_sources=vendor_refs, tools=qualified, commands={}, whole_product_complete=False)
+packet = [w/'Cargo.toml',w/'src/lib.rs']
+runtime_cap = 34 * MIB
+peak = 0
+
+def check_live():
+    global peak
+    allocation_check(allocation)
+    peak = max(peak,footprints({'local':w})['local'])
+    if peak >= runtime_cap:
+        raise ValueError('LocalTemporaryCap')
+    for base,key in ((P,'root_stop_bytes'),(R,'data_stop_bytes')):
+        fs=os.statvfs(base)
+        if fs.f_bavail*fs.f_frsize < g.limits[key]:
+            raise ValueError('PhysicalFreeFloor')
+
+def limits():
+    resource.setrlimit(resource.RLIMIT_FSIZE,(8*MIB,)*2)
+    resource.setrlimit(resource.RLIMIT_CPU,(80,80))
+
+def run(label,argv):
+    print(label,'start',flush=True)
+    out=w/(label+'.stdout'); err=w/(label+'.stderr')
+    stop=None
+    with out.open('xb') as stdout, err.open('xb') as stderr:
+        proc=subprocess.Popen(argv,stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,
+                              cwd=w,env=env,preexec_fn=limits,start_new_session=True)
+        started=time.monotonic()
+        while proc.poll() is None:
+            try:
+                check_live()
+                if time.monotonic()-started>100:
+                    raise ValueError('Deadline')
+            except BaseException as exc:
+                stop=f'{type(exc).__name__}:{exc}'
+                os.killpg(proc.pid,signal.SIGKILL)
+                break
+            time.sleep(0.10)
+        code=proc.wait(timeout=5)
+    try:
+        os.killpg(proc.pid,0)
+    except ProcessLookupError:
+        closed=True
+    else:
+        os.killpg(proc.pid,signal.SIGKILL)
+        closed=False
+    record['commands'][label]=dict(argv=argv,exit_code=code,stop_reason=stop,group_empty=closed,
+        elapsed_seconds=time.monotonic()-started,stdout=checked_file(out,8*MIB),stderr=checked_file(err,8*MIB))
+    packet.extend([out,err])
+    print(label,code,'peak',peak,'stop',stop,flush=True)
+    if code or stop:
+        print(err.read_bytes()[-4200:].decode(errors='replace'),flush=True)
+    assert closed and stop is None
+    check_live()
+    return code
+
+prior_pkgs={(row['name'],row['version'],row.get('source'),row.get('checksum'))
+            for row in tomllib.loads(prior_lock.decode())['package'] if row.get('source')}
+try:
+    cargo = tools['analysis']['cargo']['path']
+    charon = tools['analysis']['charon']['path']
+    assert run('lock',[cargo,'update','--workspace','--offline'])==0
+    selected=tomllib.loads((w/'Cargo.lock').read_text())['package']
+    chosen={(row['name'],row['version'],row.get('source'),row.get('checksum'))
+            for row in selected if row.get('source')}
+    assert chosen <= prior_pkgs and any(row[:2]==('rust_decimal','1.43.0') for row in chosen)
+    record['locked_packages']=sorted(chosen)
+    lock=checked_file(w/'Cargo.lock',MIB)
+    packet.append(w/'Cargo.lock')
+    raw=w/'decimal_decoder.llbc'
+    cmd=[charon,'cargo','--preset','aeneas','--error-on-warnings','--mir','promoted',
+         '--include','rust_decimal::str','--include','rust_decimal::decimal',
+         '--include','core::str','--start-from','crate::decode','--dest-file',str(raw),
+         '--','--release','--offline','--locked','--lib']
+    result=run('extract',cmd)
+    assert checked_file(w/'Cargo.lock',MIB)==lock
+    if raw.exists():
+        ref=checked_file(raw,8*MIB)
+        packet.append(raw)
+        record['ir']=ref
+        if result==0:
+            ir=json.loads(read(raw))
+            t=ir['translated']
+            assert ir['has_errors'] is False
+            assert t['options']['exclude']==t['options']['opaque']==[]
+            record['structured']=[row['item_meta']['name'] for row in t['fun_decls']
+                if row and isinstance(row['body'],dict) and 'Structured' in row['body']]
+finally:
+    assert [checked_file(path,MIB) for path in vendor]==vendor_refs
+    assert checked_file(Path(subject['path']),MIB)==subject
+    record['source_unchanged']=True
+    record['local_peak_bytes']=peak
+    result=w/'result.json'
+    result.write_text(json.dumps(record,indent=2)+'\n')
+    sync_retained([*packet,result],[w/'src',w,w.parent])

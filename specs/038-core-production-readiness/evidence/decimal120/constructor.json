@@ -1,0 +1,163 @@
+{
+  "format": "core038.decimal-decoder120-translation.v1",
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "prospective": {
+    "usage": {
+      "cache": 11433006688,
+      "temporary": 887367872,
+      "artifacts": 69022340,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 6473166848,
+      "data": 3988852736
+    },
+    "growth": {
+      "cache_growth": 1048576,
+      "temporary_growth": 20971520,
+      "evidence_growth": 131072,
+      "data_growth": 131072
+    }
+  },
+  "subject": {
+    "path": "/data/repos/behavior-ir-core-033/crates/behavior-core/src/decimal.rs",
+    "bytes": 5492,
+    "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+  },
+  "vendor_sources": [
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/Cargo.toml",
+      "bytes": 7070,
+      "sha256": "ad1516e2d7485904ed2e6346828d8db490b6d5609ab02e81c2c0d1af540b2534"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/build.rs",
+      "bytes": 2338,
+      "sha256": "8e3e103ed2ddeeafa2ff5429256bde8ae0060520f27c0d422a3561d3e17006c9"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/lib.rs",
+      "bytes": 2444,
+      "sha256": "8d627e7f1ed96a098f69e6d09ec0ad6365b4d125ddc8a925c0912a8c604fe06e"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/str.rs",
+      "bytes": 39983,
+      "sha256": "1f52ae05a4b1ee043606805b71dbbe2599ccd400a7027294110393de3733ea20"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/decimal.rs",
+      "bytes": 94059,
+      "sha256": "936fbbc1c82e84ccdfb62ec9bbe3c4b761bf010097c0584d30470b52a2b65410"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/constants.rs",
+      "bytes": 2508,
+      "sha256": "f9da2ec0ca027695275736594367580d7a9b7b14cf78bec1aa89627f887aa910"
+    },
+    {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/error.rs",
+      "bytes": 2342,
+      "sha256": "ed047a861bae3e829a76b7b13065d404b6b817ec4966b9a2789d14fee95de066"
+    }
+  ],
+  "tools": {
+    "cargo": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/cargo",
+      "bytes": 36147120,
+      "sha256": "da33dc02cca953f067dedd00c82303d94545066124569c3f8d7555273fb0fa2e"
+    },
+    "rustc": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/bin/rustc",
+      "bytes": 656872,
+      "sha256": "d32bc350244a3e07f3408e9cc05bebb2a0b18e4b2705977626d9999e4dfa98bb"
+    },
+    "charon": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+      "bytes": 18054048,
+      "sha256": "6a2488b5622780ebcb5c6a2e23f88307b4f1236f2e58ebbfbcde06890bc34724"
+    },
+    "charon-driver": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon-driver",
+      "bytes": 26883448,
+      "sha256": "b8757eed687b6e849a0257a5be2edd249b494fe83692481907316509217c1540"
+    }
+  },
+  "commands": {
+    "extract-constructor": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+        "rustc",
+        "--preset",
+        "aeneas",
+        "--sysroot",
+        "default",
+        "--error-on-warnings",
+        "--mir",
+        "promoted",
+        "--include",
+        "core::str",
+        "--start-from",
+        "crate::decimal::{rust_decimal::decimal::Decimal}::from_parts",
+        "--dest-file",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-constructor/constructor.llbc",
+        "--",
+        "--edition=2021",
+        "--crate-type=lib",
+        "--crate-name=rust_decimal",
+        "-Copt-level=3",
+        "-Cdebug-assertions=yes",
+        "-Coverflow-checks=yes",
+        "-Ctarget-cpu=x86-64",
+        "-Clinker-features=-lld",
+        "--cfg",
+        "feature=\"default\"",
+        "--cfg",
+        "feature=\"serde\"",
+        "--cfg",
+        "feature=\"std\"",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/arrayvec/8764771667b35449/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/autocfg/e48aca11887142ca/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/num-traits/aeeb004bf63da5c4/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/rust_decimal/57de218dc7880292/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/serde/83efbad3dcaf73f9/out",
+        "-L",
+        "dependency=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/serde_core/2d0bd8e75ac963bb/out",
+        "--extern",
+        "arrayvec=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/arrayvec/8764771667b35449/out/libarrayvec-8764771667b35449.rmeta",
+        "--extern",
+        "num_traits=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/num-traits/aeeb004bf63da5c4/out/libnum_traits-aeeb004bf63da5c4.rmeta",
+        "--extern",
+        "serde=/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-check/target/release/build/serde/83efbad3dcaf73f9/out/libserde-83efbad3dcaf73f9.rmeta",
+        "/var/tmp/behavior-ir-core036-v2/w039/cargo-home/registry/src/index.crates.io-1949cf8c6b5b557f/rust_decimal-1.43.0/src/lib.rs"
+      ],
+      "exit_code": 2,
+      "stop_reason": null,
+      "group_empty": true,
+      "elapsed_seconds": 0.7197447740472853,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-constructor/extract-constructor.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-constructor/extract-constructor.stderr",
+        "bytes": 450,
+        "sha256": "882398223f0e79bd28e95f6af88a96e409308c923ac33c17aa51d7e70a9d5e9f"
+      }
+    }
+  },
+  "whole_product_complete": false,
+  "primary_receipt": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/decimal-decoder120-primary/result.json",
+    "bytes": 36308,
+    "sha256": "6551607c3b35101a00c10b078fc7a217943ff8a0d7e3f51b45167cbff84badb9"
+  },
+  "source_unchanged": true,
+  "local_peak_bytes": 450
+}
