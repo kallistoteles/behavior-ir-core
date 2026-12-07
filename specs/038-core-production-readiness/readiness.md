@@ -18,6 +18,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 
 [Status 131](status-131.md) confirms all 120 external benchmark-model inputs against public Behavior IR main at 8c0849fb8234. Two instrumented replay-candidate operations preserve the exact 22 original files and restart response. Commit provenance takes 19.67–24.95 ms, both journal publication phases together take 23.47–25.26 ms, and the five candidate-construction calls take 11.09–11.34 ms inclusive. These are two diagnostic observations. Release and formal gates remain open.
 
+[Status 132](status-132.md) matches complete candidate results and errors in 246 cases with a staged borrowed-content lookup. Warm lookups on the two retained fixtures decrease from about 1.69 ms to 0.13–0.15 ms. The candidate and replay reference each match 22 exact original files and the same no-append restart outcome. Complete candidate operations take 135.43 and 161.60 ms. Source correspondence and release gates remain open.
+
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
 ## Current requirement matrix
