@@ -24,6 +24,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 
 [Status 134](status-134.md) passes all 23 unchanged Journal integration tests on the staged 133 libraries. A separate fault-enabled Store run passes six existing fault tests covering 72 process exits and four operational errors. The disabled-hook control fails at the intended first boundary. Mathematical P5/P6/P7, device qualification and release acceptance remain open.
 
+[Status 135](status-135.md) measures 512 transitions across all four frozen resident cells on the staged 133 endpoint. The 3,008 original files and all four fresh-process restart responses match exactly. The 256-object p50/p95 pairs are 117.03/134.34 ms and 111.13/129.03 ms. Final lifecycle, the actual-source correspondence and release acceptance remain open.
+
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
 ## Current requirement matrix
