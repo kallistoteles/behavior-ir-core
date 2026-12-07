@@ -20,6 +20,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 
 [Status 132](status-132.md) matches complete candidate results and errors in 246 cases with a staged borrowed-content lookup. Warm lookups on the two retained fixtures decrease from about 1.69 ms to 0.13–0.15 ms. The candidate and replay reference each match 22 exact original files and the same no-append restart outcome. Complete candidate operations take 135.43 and 161.60 ms. Source correspondence and release gates remain open.
 
+[Status 133](status-133.md) preserves the complete recovery observation through a staged guarded borrow. The two retained diagnostic controls reduce reconstruction from 11.75–13.19 ms to 7.53–7.91 ms. Both durable arms match 22 exact original files and the same no-append restart outcome. The candidate complete operations take 141.90 and 149.58 ms. Actual-source correspondence and release acceptance remain open.
+
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
 ## Current requirement matrix
