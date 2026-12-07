@@ -1,0 +1,284 @@
+{
+  "format": "core038.candidate129-endpoint-summary.v1",
+  "native_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "source_changes": [
+    "crates/behavior-store/src/documents/candidate_memo.rs",
+    "crates/behavior-verify/src/governance/trusted.rs"
+  ],
+  "candidate": {
+    "path": "/dev/shm/behavior-core129-endpoint-checked-1000/endpoint",
+    "bytes": 12666048,
+    "sha256": "6e225caafa52f2cdd4a83f59c375e0a093914e34d52bb7bfde14abbf73a96a93"
+  },
+  "baseline": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/candidate-endpoint079",
+    "bytes": 12668624,
+    "sha256": "a465f96f42018ec66a11dadb4cb159aa5126546eae99127394304b7aae5aa99d"
+  },
+  "records": [
+    {
+      "content_bytes": 118513,
+      "iterations": 24,
+      "old_median_ns": 7645234,
+      "reuse_median_ns": 6741294,
+      "rounds": 7,
+      "sample": 0
+    },
+    {
+      "content_bytes": 118923,
+      "iterations": 24,
+      "old_median_ns": 7661061,
+      "reuse_median_ns": 6730169,
+      "rounds": 7,
+      "sample": 1
+    },
+    {
+      "accepted": 25,
+      "construction_rows": 402,
+      "external_claim_rows": 12,
+      "same_exact_observations": true
+    }
+  ],
+  "typed_store_comparison": {
+    "accepted": 4,
+    "complete_normalized_outputs_equal": true,
+    "rows": 200
+  },
+  "exact_unchanged_products": 22,
+  "typed_endpoint": {
+    "all_samples": [
+      {
+        "action": "finish",
+        "affected_entities": 1,
+        "all_eight_bytes": 472055,
+        "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+        "audit_ns": 247114866,
+        "commit_with_recovery_ns": 116031234,
+        "complete_ns": 176871491,
+        "decode_ns": 38254,
+        "delivery_ns": 33798073,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 27002674,
+        "product_plus_audit_ns": 423986357,
+        "reference_ns": 190425502,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+        "total_with_reference_ns": 614411859
+      },
+      {
+        "action": "activate",
+        "affected_entities": 1,
+        "all_eight_bytes": 473724,
+        "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+        "audit_ns": 230585352,
+        "commit_with_recovery_ns": 122967089,
+        "complete_ns": 166127457,
+        "decode_ns": 47765,
+        "delivery_ns": 17330597,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 25780589,
+        "product_plus_audit_ns": 396712809,
+        "reference_ns": 188313120,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+        "total_with_reference_ns": 585025929
+      }
+    ],
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 2071746490,
+        "including_audits_ns": 2318861356,
+        "operations": 1
+      }
+    ],
+    "analysis_ns": 3779216,
+    "behavior_version": "sha256:f54560a37b47ca3e97826a78ab142b1a6870dc98d3c19076f2b73096780dc211",
+    "debug_assertions": false,
+    "establishment_ns": 1894874999,
+    "final_audit_ns": 40999802,
+    "final_history": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "format": "core038.complete-endpoint.v1",
+    "full_original_eight_observations": true,
+    "history_acquisition_ns": 1390226546,
+    "initial_history": 8,
+    "journal_creation_ns": 154150386,
+    "p50_ns": 166127457,
+    "p95_ns": 176871491,
+    "population": 256,
+    "program_ns": 2362065,
+    "sample_count": 2,
+    "samples": [
+      {
+        "action": "finish",
+        "affected_entities": 1,
+        "all_eight_bytes": 472055,
+        "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+        "audit_ns": 247114866,
+        "commit_with_recovery_ns": 116031234,
+        "complete_ns": 176871491,
+        "decode_ns": 38254,
+        "delivery_ns": 33798073,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 27002674,
+        "product_plus_audit_ns": 423986357,
+        "reference_ns": 190425502,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+        "total_with_reference_ns": 614411859
+      },
+      {
+        "action": "activate",
+        "affected_entities": 1,
+        "all_eight_bytes": 473724,
+        "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+        "audit_ns": 230585352,
+        "commit_with_recovery_ns": 122967089,
+        "complete_ns": 166127457,
+        "decode_ns": 47765,
+        "delivery_ns": 17330597,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 25780589,
+        "product_plus_audit_ns": 396712809,
+        "reference_ns": 188313120,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+        "total_with_reference_ns": 585025929
+      }
+    ],
+    "scope": "All eight complete originals compared against separate ordinary InMemory execution. Unchanged external Safety snapshot validation. Full argument capture copy is included in product time; complete materialization, independent Journal observer, gzip preservation and comparisons are charged in audit/reference times. This is diagnostic performance evidence, not static Safety certification or whole-product acceptance.",
+    "warmup": 0,
+    "whole_product_complete": false
+  },
+  "recovery": {
+    "exact_original_response": true,
+    "format": "core038.native-endpoint-restart.v1",
+    "history": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "native_ns": 2852721783,
+    "no_append": true,
+    "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+    "whole_product_complete": false
+  },
+  "exact_model_build_stamp": {
+    "BEHAVIOR_CORE_RELEASE_COMMIT": "63a8c164523275e06ac1d7dc5330db4a899c9d99",
+    "BEHAVIOR_CORE_RELEASE_VERSION": "0.16.0"
+  },
+  "durable_binary_custody": {
+    "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/custody-candidate129-typed/binaries.tar.xz",
+    "bytes": 10387120,
+    "sha256": "11c7fee87fc2348cdddc09859a532b3a383e80e182c80c9822c5d6489189a7f4"
+  },
+  "evidence": {
+    "verify-initial": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/candidate129-verify/result.json",
+      "bytes": 14690,
+      "sha256": "570373664cf1964c204b118214354fc4cbb097922cd0271ccf8892cae3282f17"
+    },
+    "probe-resource-stop": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/candidate129-probe-retry/result.json",
+      "bytes": 4270,
+      "sha256": "70945b7e67560b3ef5c569ee12fe979966016e469b9bccd91c6618ba161412b9"
+    },
+    "probe": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/candidate129-probe-checked/result.json",
+      "bytes": 5991,
+      "sha256": "0d3fedd489166af74e983fc9922e6dc2565716317baebc5352bbc6244c4dea4a"
+    },
+    "store-resource-stop": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/candidate129-store/result.json",
+      "bytes": 24187,
+      "sha256": "1c6f8f0dd8a3bdd789cf88669b5bdb6342b3156254b78fa187bdaa5b3cfcbb5c"
+    },
+    "typed-build": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate129-typed-checked/result.json",
+      "bytes": 72390,
+      "sha256": "44d157a96595eb1e7cd227ef50abcbaa7d5779675a0cbbfae3bcfc7fedb9e476"
+    },
+    "typed-store-probe": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate129-typed-resumed/result.json",
+      "bytes": 68173,
+      "sha256": "369e2a090ea957fe065235d857ffa8ff7a0f3b50081a67d28c260e1802d75afa"
+    },
+    "typed-endpoint": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/candidate129-endpoint-checked/result.json",
+      "bytes": 72263,
+      "sha256": "9368fb715f8041250f04c0801127a3a46a05cbe0598ba2846eef3e0ec1868cf2"
+    },
+    "retained-binaries": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/custody-candidate129-typed/result.json",
+      "bytes": 2076,
+      "sha256": "8b977ad79f85cbca8ed89f545fbf7694176d0d39ab41b3b07cb78cd8e2cccfbc"
+    },
+    "compiler-custody": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/private-custody-129/result.json",
+      "bytes": 1701,
+      "sha256": "16b43ebe2778998998e3da2745b47750164692b1368e8c1cee32c8d3437465a3"
+    },
+    "auxiliary-custody": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/private-custody-129/auxiliary/result.json",
+      "bytes": 2836,
+      "sha256": "e9d4cdca7afaceb301a7a6ad5be724079ed5fa9d37f04c3ffc8fc7844e7000bd"
+    }
+  },
+  "whole_product_complete": false
+}

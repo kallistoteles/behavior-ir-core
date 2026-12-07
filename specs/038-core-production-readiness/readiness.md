@@ -1,6 +1,6 @@
 # Current production-readiness assessment
 
-**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This is the current assessment as of 2026-12-06; historical checkpoints describe their own sources and do not override it.
+**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This is the current assessment as of 2026-12-07; historical checkpoints describe their own sources and do not override it.
 
 Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json),1631 files. [Quality022](evidence/current-native-quality-022.json) completes the13 unchanged applicable canonical gates on that source:2000 Rust pass occurrences,42 Python checks and150 public-surface items. The34 preexisting ignored occurrences are retained as such. This is native quality evidence, not whole-source proof or release acceptance.
 
@@ -11,6 +11,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 [Status 127](status-127.md) reproduces the complete Native954 latency miss in two fresh untraced 256-object operations at 150.468 and 171.663 ms. Both traced replays match the 22 non-timing products and recover the same response without appending history. A separate raw-trace check distinguishes production durability barriers from the observer's later journal reread. The measured complete intervals minus the traced production sync durations leave 113.210 to 118.037 ms in the four traced operations. This is diagnostic accounting. The final frozen lifecycle matrix remains open.
 
 [Status 128](status-128.md) identifies current-release user CPU samples within prepare and commit. Directly named work includes SHA-256, JSON codecs and JSON trees, while many libc leaf samples remain unresolved. An isolated exact-value probe on the two original responses measures strict decode around 1.15 ms versus a checked borrow around 0.05 ms, or around 0.80 ms with an owned clone. The scope is a single JSON decode. Product integration, the complete latency target and release acceptance remain open.
+
+[Status 129](status-129.md) implements a staged, typed candidate hash reuse path. It matches 402 direct construction cases, 12 external claim cases and 200 normalized results through the Store boundary across the recorded variants. The complete typed endpoint matches 22 original products and recovers the exact response without appending history. Its two 256-object operations take 166.127 and 176.871 ms. The candidate construction saves about 0.9 ms in an isolated comparison. The production files are unchanged. Whole-source correspondence, the final latency matrix and release acceptance remain open.
 
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
