@@ -14,6 +14,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 
 [Status 129](status-129.md) implements a staged, typed candidate hash reuse path. It matches 402 direct construction cases, 12 external claim cases and 200 normalized results through the Store boundary across the recorded variants. The complete typed endpoint matches 22 original products and recovers the exact response without appending history. Its two 256-object operations take 166.127 and 176.871 ms. The candidate construction saves about 0.9 ms in an isolated comparison. The production files are unchanged. Whole-source correspondence, the final latency matrix and release acceptance remain open.
 
+[Status 130](status-130.md) verifies a staged replay candidate in 218 comparator and 172 ordinary replay cases. A four-cell frozen endpoint run matches all 3,008 files and all four fresh-process restarts. The 256-object cases reach p50 122.21–147.13 ms and p95 137.86–170.73 ms against targets of 50 and 100 ms. Production remains on Native954. The full lifecycle, actual-source correspondence and release acceptance remain open.
+
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
 ## Current requirement matrix
