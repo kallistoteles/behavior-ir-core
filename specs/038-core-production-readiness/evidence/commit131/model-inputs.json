@@ -1,0 +1,734 @@
+{
+  "repository": "kallistoteles/behavior-ir",
+  "branch": "main",
+  "revision": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+  "core_pin": {
+    "BEHAVIOR_CORE_RELEASE_COMMIT": "63a8c164523275e06ac1d7dc5330db4a899c9d99",
+    "BEHAVIOR_CORE_RELEASE_VERSION": "0.16.0"
+  },
+  "model_paths": [
+    {
+      "path": "Cargo.lock",
+      "git_blob": "22bd386ac63ac486bcf75b9a45bcaa28efc905e1",
+      "sha256": "bfd902d07d722ccbeacda0b97ef05258b9d2a1ca563123bae37ac2a4d765201a",
+      "bytes": 25628
+    },
+    {
+      "path": "Cargo.toml",
+      "git_blob": "d89db44d4237243fd53a69225e5fced7d4286491",
+      "sha256": "04bf925f96fb089045001810ae0cc2446f3cf09cb223b3b9fa8122bee6d49704",
+      "bytes": 590
+    },
+    {
+      "path": "core-release.json",
+      "git_blob": "9968dc181f3813b498ea20279169192a2e119af8",
+      "sha256": "41046aa05e933c1ac7081a288e0015ac4e29ace8e2ae6054d6a11e03cdc43908",
+      "bytes": 460
+    },
+    {
+      "path": "crates/behavior-models/build.rs",
+      "git_blob": "79f8a1853fd72d6593c50354dd9a5e272f607eca",
+      "sha256": "72b8d3670212fe25f10b37b22524b098515f82ab3d583ad4c0aa56e5a3b3d2e2",
+      "bytes": 991
+    },
+    {
+      "path": "crates/behavior-models/Cargo.toml",
+      "git_blob": "6a7a91823daee904713ec91bd22a0f509ce6739f",
+      "sha256": "5ccf816e19947e7b34952de1c6363000eefce82e6067ed5a7e93ffec8571222f",
+      "bytes": 601
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/Audit.lean",
+      "git_blob": "6960723d27ed769c898cdfd72adfbb66e2632b75",
+      "sha256": "31fce3ff2dc902c660913f02c3f72183b9e92d47368ecd22891e4e4f7c35e7bd",
+      "bytes": 1266
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/Check.lean",
+      "git_blob": "bab4bdb2d03c6fe2464ec84816a965f6ef9bf8f5",
+      "sha256": "10bfeb8df2bd9e073e698712ee2a633c46f2d1a6e164c5698860ab0b5247018c",
+      "bytes": 7356
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/Data.lean",
+      "git_blob": "c7645d8b35ff174d04f1666c53808a57729c6b80",
+      "sha256": "ce9575fd136ac99a8309770e47fc92af008c05b4f1e860bd067bf5d3999df597",
+      "bytes": 3579
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/FieldOwnership.lean",
+      "git_blob": "33968a3f5226308e0b810a77d7c3df25316f41ad",
+      "sha256": "70681decdd8b4f79c42be86d4cde623001ee0c22d878787fb456b3eba10c2adb",
+      "bytes": 3187
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/Finite.lean",
+      "git_blob": "b298c6665d66929a17163e3e8ab188e845d384d2",
+      "sha256": "0735cc4c50fb5aec2245b944c94aef90b6a9b6fc9d65a8e3bb80063d16a4c83b",
+      "bytes": 6658
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/LifecycleCheck.lean",
+      "git_blob": "9ac431ea69ab8602750060845d145ede34b4667c",
+      "sha256": "5e40a0186815009e1765fbcb0eaa59319b0fe2c953940e0e56d8477f7b916b63",
+      "bytes": 20096
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/LifecycleData.lean",
+      "git_blob": "686ab3ca254a287fdcb5e6c46e24825d8c135845",
+      "sha256": "1a713d8446969ff79ad7efd2ac584039100fdd781b244bd3cdd8dc2b002fe19c",
+      "bytes": 4709
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/LifecycleDependency.lean",
+      "git_blob": "4c8cbe03bc05107a02aa723f6c042bc3095dac13",
+      "sha256": "7312b46b075adf258d77eaf7713ff8bc8f27fd4e07370fe3479119d33b13cefa",
+      "bytes": 8823
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/LifecycleSequence.lean",
+      "git_blob": "401b60fcfd8cb505f781434bf1ff598687128590",
+      "sha256": "ce336014bfd77e929e233ab39e41ea543592b604aaad72bfcdfec1ec5f19d245",
+      "bytes": 4405
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/tests/CategoryMembership.lean",
+      "git_blob": "d39afe98b94d9d75fab6c7119eb4d5599e1bece9",
+      "sha256": "f1857f218061d109cf9cfe75a6321057be8943128e8b21d8530c4c2b44e7cf48",
+      "bytes": 1931
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/tests/LifecycleMutations.lean",
+      "git_blob": "15c0bcc69afc1b1a9a7974f327aabcf0d8fdda6b",
+      "sha256": "62e5a3837fe86a203608fc981696bfe53b01518c4afcdcb999e82c05a7b388ba",
+      "bytes": 7317
+    },
+    {
+      "path": "crates/behavior-models/proofs/safety/tests/OwnershipMutations.lean",
+      "git_blob": "e90ecfef5d43a249b72e14743589284c3e2592b5",
+      "sha256": "4002d84904eb9b3eebc0b4f37022d46f4a814840fec2c0886f657adce89a403f",
+      "bytes": 5508
+    },
+    {
+      "path": "crates/behavior-models/proofs/toolchain.json",
+      "git_blob": "9316d51d5259edf9b44d21a7a82988e30cddc782",
+      "sha256": "a4c34efbb8133243e77b7cb4d163c910ce0d91f8c2818c4b41a3c8ccb18514e0",
+      "bytes": 541
+    },
+    {
+      "path": "crates/behavior-models/src/approval/decls.rs",
+      "git_blob": "db9412410f780374f409eaba1b98485d4cb4d923",
+      "sha256": "f50f018ef631af85e39ca1939548795845e5ca9419971a22d4362c053df0f6a3",
+      "bytes": 8060
+    },
+    {
+      "path": "crates/behavior-models/src/approval/identity.rs",
+      "git_blob": "c00dda432485c43c2e17419608e0379f53bff005",
+      "sha256": "3f609b2ac93765c0461cdfcb0f967d8319189022f4e2e89539f8af9677d30efb",
+      "bytes": 9741
+    },
+    {
+      "path": "crates/behavior-models/src/approval/input.rs",
+      "git_blob": "0c63dabedcad0419a6f3d3460e340c7869cbd103",
+      "sha256": "521cbcb9fc36e2b02f783ea9a1763898ac1f3c696778af2b07b03f23f0e96c94",
+      "bytes": 3216
+    },
+    {
+      "path": "crates/behavior-models/src/approval/lower.rs",
+      "git_blob": "553bb54e5cb90447de7b8d0e3ce6acf89ebb8cb1",
+      "sha256": "23d32463198057344eda8c3b3c7931797e0eb6d935e7c0831fb71f8aa4ff1d4e",
+      "bytes": 24352
+    },
+    {
+      "path": "crates/behavior-models/src/approval/mod.rs",
+      "git_blob": "4006fbfd24a375dfa8197202ce58918150687638",
+      "sha256": "c636ce944eb900a1eeb07d07a4e0582a96ab3baaac35b93cd4fad842c78646b2",
+      "bytes": 940
+    },
+    {
+      "path": "crates/behavior-models/src/approval/ownership.rs",
+      "git_blob": "b44b1864569a35b73e3b9a784f49374885efde04",
+      "sha256": "781f0229d4c907bb2e61aae17bd95815b580c73a4e7554ba70bd7913724197fd",
+      "bytes": 4281
+    },
+    {
+      "path": "crates/behavior-models/src/approval/resolve.rs",
+      "git_blob": "05c5f3aebdbfb588d694c6c5e12e0cc7e137fe2b",
+      "sha256": "4e551a727339349696a5ee37ee4bd9dc7b9332e353e1766f4689159478ed54a8",
+      "bytes": 12966
+    },
+    {
+      "path": "crates/behavior-models/src/composition.rs",
+      "git_blob": "de40747170f15fdd78e9e71704b9761096ec0bc8",
+      "sha256": "854b60e86070382c9051699ae311680d93044de6e3a9d31a30a0eb0cf2500cda",
+      "bytes": 42796
+    },
+    {
+      "path": "crates/behavior-models/src/error.rs",
+      "git_blob": "efa2e8cd86e5577eca3741f71463be868a7f7bfc",
+      "sha256": "fc21166140fe7a05d35c50b3c3a6fcb88625c4724f218b9db0cf6b902066d25f",
+      "bytes": 23738
+    },
+    {
+      "path": "crates/behavior-models/src/identity.rs",
+      "git_blob": "251726eb7c50c052caf990ad74118bedf0d45d3f",
+      "sha256": "ca5ca6b7459a9aca7911fcce96ecd1f954f2c45a9a816e8bd0be282a5c133f0b",
+      "bytes": 13688
+    },
+    {
+      "path": "crates/behavior-models/src/ids.rs",
+      "git_blob": "82bce95e83203cdb50735870b6010a2181ff7ab6",
+      "sha256": "945a80cfc5f8ee0ee9082d1985bad4426e8fee7cac797ce7956beeb92a22abeb",
+      "bytes": 4007
+    },
+    {
+      "path": "crates/behavior-models/src/kinds.rs",
+      "git_blob": "850e68a2b4d2f643cc7e860f1c2d8cf3abcdf27f",
+      "sha256": "b7dd988045bfce7465696ddc29e28ff8f620c6276d0cc9a6d743208b4250d60f",
+      "bytes": 24090
+    },
+    {
+      "path": "crates/behavior-models/src/lib.rs",
+      "git_blob": "a7de21384faf1cc60ddeb371b6976b3d64c5b628",
+      "sha256": "ad76619cf8640f42be169f81f1dd5171f5d2aaaa25b1f5d8b54d7ce7f476d5f6",
+      "bytes": 6048
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/create.rs",
+      "git_blob": "13d55de7416bc60ee5f42f770ac570f4f7b557c6",
+      "sha256": "2cd6a785d3e53672382cc2bdb9dc48730e7f82f45cf05762e365aa7c6cc11747",
+      "bytes": 7307
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/decls.rs",
+      "git_blob": "23ed98f7593c180359697104264412b1c69b5437",
+      "sha256": "d4ce40fb590ff3a0effb99b88e1c864f2792a97278fbd1ba587739b63926d927",
+      "bytes": 775
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/identity.rs",
+      "git_blob": "e5cd6a5f05c2a4720d8041c23fa6ad78dc2c9ad1",
+      "sha256": "ba3f5555b8ce5f840aa3c9e804bae1f2dd990fbe2e78f47e09b253fa58a253ed",
+      "bytes": 8797
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/input.rs",
+      "git_blob": "279d9d0dd4327583f73199497b4d4c39569d9265",
+      "sha256": "d43c0db443c088b7be827411b8726cd1f870fe9c02df32605f807cd361663a74",
+      "bytes": 3208
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/mod.rs",
+      "git_blob": "eb8e8aa491d7a438cd2968a5118c8ac9009e702c",
+      "sha256": "8ad5f44ee56e469aa1120a41f5ec51eca6a79f396d4697a0d2e8d7a21b62d4b3",
+      "bytes": 457
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/ownership.rs",
+      "git_blob": "0f2cb9c5bdd06b25dd2dd3a0119fb4330e550985",
+      "sha256": "1c386a6e5d4ec52175c1ff20847867dfaba3386f9d1a11cdf0be59813926d4d2",
+      "bytes": 2478
+    },
+    {
+      "path": "crates/behavior-models/src/request_flow/resolve.rs",
+      "git_blob": "4ef0ca06a9ffa0a698656f8b3ffdd5a28ff3e5fc",
+      "sha256": "d238c801d9b81a340ccbe9545ba268d158a00f94de976f314a7ec4955c46fc8f",
+      "bytes": 12106
+    },
+    {
+      "path": "crates/behavior-models/src/safety/certify.rs",
+      "git_blob": "52fbbf4abbcb34c677c7913ad3ed6a00dcbd7a37",
+      "sha256": "5313c688fcbbb573705e95cb5d8933198506bdf0434a14bc3eb730867cb6ac43",
+      "bytes": 41759
+    },
+    {
+      "path": "crates/behavior-models/src/safety/evidence.rs",
+      "git_blob": "4eab69237f34815f8f8c8cf7ad0fd283dd3f9149",
+      "sha256": "d4936d73c9a6074d7d367e1c93c850c95e235c8aeeaf91018163b64f5836aec7",
+      "bytes": 12811
+    },
+    {
+      "path": "crates/behavior-models/src/safety/field_ownership.rs",
+      "git_blob": "89169b75b54bd94a7454ce1a983f6fdef0ceba55",
+      "sha256": "ed6cd0426f20589d60756a2af9d9528c620068b868c71843504fea8228cdf913",
+      "bytes": 2122
+    },
+    {
+      "path": "crates/behavior-models/src/safety/guards.rs",
+      "git_blob": "9827da08b4001bd11d27577a2a0c0062899c2cf9",
+      "sha256": "4a2d21e7269b3ea7775b127decee720a7240a652c2afac367ed06d53894a81c9",
+      "bytes": 20044
+    },
+    {
+      "path": "crates/behavior-models/src/safety/identity.rs",
+      "git_blob": "a12422857bd8be5bedb9f6dca821515592b6733d",
+      "sha256": "d2480b4710878d93e75b4db20eb72441267695c7cee947f6190f8f755d48fee6",
+      "bytes": 1333
+    },
+    {
+      "path": "crates/behavior-models/src/safety/input.rs",
+      "git_blob": "c823831eba26005e012d234eedb9ac03b2cd5c0c",
+      "sha256": "c2e6debfb00a326ffbd189b63b7eb88ade0cf5d3503b3bfb0be31fd467e9b8d6",
+      "bytes": 9882
+    },
+    {
+      "path": "crates/behavior-models/src/safety/inventory.rs",
+      "git_blob": "df8918acc153ff349b57134c57746503ef428b73",
+      "sha256": "21b9bbe85e8d33f239d8bb2579d651b0e55994211bc6573220ea159a62e23ef7",
+      "bytes": 25131
+    },
+    {
+      "path": "crates/behavior-models/src/safety/lifecycle_dependency.rs",
+      "git_blob": "1a5802fe6ef63fa4dcafc28a1d1636a8fc1d0134",
+      "sha256": "2e991c6abbc3192fc1aa94cdd328cf88c711925c1da4db3b45fd274f94bb5ede",
+      "bytes": 17452
+    },
+    {
+      "path": "crates/behavior-models/src/safety/membership_orders.rs",
+      "git_blob": "d889c6c372c5a755b4fa44845828e43e5b4cc87b",
+      "sha256": "f4d98f414839bbcfacef050c1348ae4253ccb28a6d46b4558296522d96e70445",
+      "bytes": 6105
+    },
+    {
+      "path": "crates/behavior-models/src/safety/merge_witness.rs",
+      "git_blob": "9c6adc722836de728b05e760ab28846fb3ebb754",
+      "sha256": "1d88b69f5f002a67ec1cde0832d9b498886ad0a1b9975f87dc13588d9b99975d",
+      "bytes": 7188
+    },
+    {
+      "path": "crates/behavior-models/src/safety/mod.rs",
+      "git_blob": "7137309b10b927ca27fe4520f8dabad67d3ff935",
+      "sha256": "b33e5f832b41781b8fa703b00d39e8fd800a0ce9d2000d725e8b500805d902a1",
+      "bytes": 1978
+    },
+    {
+      "path": "crates/behavior-models/src/safety/proof_data.rs",
+      "git_blob": "cc528d72d4f0ab86b5be92f3ef4b252180fd97cb",
+      "sha256": "d57487e37c3a836c0dcbe4db13c5f289a03f4cdd1d8d879f22cb8af3926b0d50",
+      "bytes": 12967
+    },
+    {
+      "path": "crates/behavior-models/src/safety/resolve.rs",
+      "git_blob": "dd3d5b5abc9d5d66e2a0d7e3476ccc064bfc3bad",
+      "sha256": "379781f5e5b20f4e0ea764ffb513a712e0f53d0ae70e614274aca612c311c859",
+      "bytes": 10013
+    },
+    {
+      "path": "crates/behavior-models/src/safety/snapshot.rs",
+      "git_blob": "11c5d3cef77311d6a5b9a5b961cbb51f7e39ff47",
+      "sha256": "52412971e257a7804f506c38dcd6600f8bee016cabc67284729eb67b86b78c4b",
+      "bytes": 7704
+    },
+    {
+      "path": "crates/behavior-models/src/source_map.rs",
+      "git_blob": "05eab88af9f9ae97acb4fc989ff7f5391dd25eb5",
+      "sha256": "99d3dc9b5b45b7bedff893c1a09bd4bb778c4f5701cffc88fb3aba5d92302bb3",
+      "bytes": 10122
+    },
+    {
+      "path": "crates/behavior-models/src/state_machine/input.rs",
+      "git_blob": "ec302ccaa9edb5d6f741953e045edb7a6a78202e",
+      "sha256": "37ce5d60fe1f356518551e7b9e57140e86ecd86639fa68355220d3521b66eab4",
+      "bytes": 5021
+    },
+    {
+      "path": "crates/behavior-models/src/state_machine/lower.rs",
+      "git_blob": "67d8d8584c3e1cece0d0acc1d13f0c60967b97a1",
+      "sha256": "1e450b99a5c9897446d37c1642101493ac09aaa772e21e3289cd034584c0fc1b",
+      "bytes": 7152
+    },
+    {
+      "path": "crates/behavior-models/src/state_machine/mod.rs",
+      "git_blob": "724e6706efd4ccb43e8bf7cf82d1407c450e399a",
+      "sha256": "38881ccfb8da0e50edef948207d3433b031819f25e8f0c3a128ce3a4dc23fe08",
+      "bytes": 298
+    },
+    {
+      "path": "crates/behavior-models/src/state_machine/resolve.rs",
+      "git_blob": "581f5bdbbefb41fbcc775292241df1f1944463f6",
+      "sha256": "ac6f199740c9a8b04f683536b8c8ff7539bdb37bfcc222e8dd5422213ded69e3",
+      "bytes": 9749
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/decls.rs",
+      "git_blob": "70ab93bbb5336bc6b8f673c01a8941a66b21925c",
+      "sha256": "c39dbd2b0d9638a5e6600043e4e64bc2c401cbba287871eda8221bd9209a6744",
+      "bytes": 9257
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/identity.rs",
+      "git_blob": "4d84853b1b58736895050ec4357453e3f5dfa835",
+      "sha256": "593f52d58425afa52acbb24749721abe90e06a8857db87135fe863d51444461b",
+      "bytes": 9066
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/input.rs",
+      "git_blob": "beafc33d4fbe07d778ea2ccfa96f805248d1c446",
+      "sha256": "958997c61e52b243c9fe59b2fb96f47894191f9164ce540247fba81d355ec4bf",
+      "bytes": 3395
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/lower.rs",
+      "git_blob": "5edc87bd012bbe7a2b0cb4b7d61d7132d4d2c28a",
+      "sha256": "1c244282a46ea2a95f922f3b2284373c6f7592d40720ce2e498298c49f488390",
+      "bytes": 16758
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/mod.rs",
+      "git_blob": "474510ca62586f85259ab9937425a4eaca7bbc6d",
+      "sha256": "8115cc465bee23df10bae9e45a2e211ded8036eaca5757f31dd75354abde369b",
+      "bytes": 800
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/ownership.rs",
+      "git_blob": "6bd3260e008e5a9a85b585cd98bfe7d3e7b6dffe",
+      "sha256": "e795c339c38c681bc80a578b155a3a511c525f9fa36a1616ad8ec944d88d793d",
+      "bytes": 4858
+    },
+    {
+      "path": "crates/behavior-models/src/work_queue/resolve.rs",
+      "git_blob": "1a8f42b89364abc1571aa487209c23c7120dd8b0",
+      "sha256": "f61bebe4b9283cf9bf212e6be55ea0da945899e1daa472a84daf1f3053eaba91",
+      "bytes": 18026
+    },
+    {
+      "path": "crates/behavior-models/tests/approval_identity.rs",
+      "git_blob": "d3644692980116aa0f8a9c83bb6d871ca61618e3",
+      "sha256": "f12cbbaf026a54bff8f3060523088b48ddb859814e4077295b263d3d9c577890",
+      "bytes": 25792
+    },
+    {
+      "path": "crates/behavior-models/tests/approval_laws.rs",
+      "git_blob": "a14032f169bbe5411c6ad985eefd3aad55fd41c5",
+      "sha256": "ec4f64221274bac014853717ab166d0aff6f9a1b82d8d635f12adff40abf7baf",
+      "bytes": 14906
+    },
+    {
+      "path": "crates/behavior-models/tests/approval_lower.rs",
+      "git_blob": "a53f902be925a1006717092b22fe1826e6ccb5ac",
+      "sha256": "bebe318a4669dbd62ad98f0233b695a3f01adecdae6efc6842f62ad58b9878ca",
+      "bytes": 22498
+    },
+    {
+      "path": "crates/behavior-models/tests/approval_ownership.rs",
+      "git_blob": "5e20e11761c08edcd27af784acf45b9cde635702",
+      "sha256": "27cd2fb4cca7b2d1c860f0b6861264e3e76e6600df64ee9f05525dece4c227e5",
+      "bytes": 13922
+    },
+    {
+      "path": "crates/behavior-models/tests/approval_resolve.rs",
+      "git_blob": "9f886f3fd029e72e9176695a4fdfa0e3eab63436",
+      "sha256": "2bd205ed3e145e5a97381aca08091f6345389681818b391045d15113172753de",
+      "bytes": 9419
+    },
+    {
+      "path": "crates/behavior-models/tests/common/ap.rs",
+      "git_blob": "74cc82fdecd7d796643b0ea83d768515d67c0ebf",
+      "sha256": "b6bf669cdbe2eface399f355b950e29f6b3baf53837887440f47342e6da64126",
+      "bytes": 11469
+    },
+    {
+      "path": "crates/behavior-models/tests/common/mod.rs",
+      "git_blob": "56aeeddd4f431857a9d6758d83174a6e2e37d4a1",
+      "sha256": "fb57b33842ba30b5f8b4062bde0f9222fd7bc0e244f2de2a300029dbd011c759",
+      "bytes": 9820
+    },
+    {
+      "path": "crates/behavior-models/tests/common/rf.rs",
+      "git_blob": "c84189e40223182d28aa5e41080d3a61f981cb50",
+      "sha256": "b326d15dc83ece43a945167b7134d610aaddefcdab43ac3ca0aff40dcd6c31be",
+      "bytes": 7456
+    },
+    {
+      "path": "crates/behavior-models/tests/common/wq.rs",
+      "git_blob": "371df65b65129b026ed3bd5613fbac4c5fcb34e8",
+      "sha256": "75b97afb5ba4614675f5de02507512e03c521cdd7a74df14caef7c060d05f588",
+      "bytes": 4623
+    },
+    {
+      "path": "crates/behavior-models/tests/composition.rs",
+      "git_blob": "2915135c7f1eed4f40e5979f8de19b1fd46418ae",
+      "sha256": "32248f9a9ce5ec77ffe0678bfed92202f195cb04389bc9ee99d81707c8f62f90",
+      "bytes": 5411
+    },
+    {
+      "path": "crates/behavior-models/tests/core_assumptions.rs",
+      "git_blob": "b0193c9f00a0772a96dea550edfbcf05b3c5b064",
+      "sha256": "0da15f226cff87384e125f0a3cf9245c5837cfbd5b5df991f8b7721f0fc2e855",
+      "bytes": 14242
+    },
+    {
+      "path": "crates/behavior-models/tests/declaration_dag.rs",
+      "git_blob": "68e8534777fa87b7e7573a7b41680287331c3a94",
+      "sha256": "8d56b3278468dea3e7e761b204191530a48e67f941039d5be930c51903e497e4",
+      "bytes": 14052
+    },
+    {
+      "path": "crates/behavior-models/tests/e2e_reference.rs",
+      "git_blob": "75b4716e7327d484c085e2452ce98e2c68b608ba",
+      "sha256": "9efd50406c1a622ff50ef3f696dc8d21bcb8aaa23a932262002213d916256cf0",
+      "bytes": 17311
+    },
+    {
+      "path": "crates/behavior-models/tests/errors.rs",
+      "git_blob": "55d80672625bd75591263e2b1f37b61970413130",
+      "sha256": "36241d950f3f5e306f78a1db36f80afabe24d58683b34ffd3a4fb9239ca1bce6",
+      "bytes": 7605
+    },
+    {
+      "path": "crates/behavior-models/tests/fixture_smoke.rs",
+      "git_blob": "2306fdb58874ca06047c03947c6ccb4e1fc5dedb",
+      "sha256": "189a4d433ce19ce21b14eb56357b040c1a6a18e2e965530a54c8596bb98837b4",
+      "bytes": 459
+    },
+    {
+      "path": "crates/behavior-models/tests/identity.rs",
+      "git_blob": "87200f884207ff309b510c65a88e52f77afef758",
+      "sha256": "4f07508b2eb986f6b62985ca291fc0bc2070a7ee2362bbf161a8be10f9887651",
+      "bytes": 18780
+    },
+    {
+      "path": "crates/behavior-models/tests/ids.rs",
+      "git_blob": "b7adb977f94055a8eb08e772a6ed4d7bf8f1a15e",
+      "sha256": "b86eec5252b8b98d7df20f6e15d8d2b5f1a575b1768ceaee5b806e2de3467642",
+      "bytes": 5364
+    },
+    {
+      "path": "crates/behavior-models/tests/laws.rs",
+      "git_blob": "27adc210a4bf09a58bc43a84fa90f28dbf425a43",
+      "sha256": "6577d10b471448c325391bb2534f0a127fd1142c0bec4588942c4b3a7f4d1715",
+      "bytes": 11219
+    },
+    {
+      "path": "crates/behavior-models/tests/lower.rs",
+      "git_blob": "1f9c6d185c8bbcc4c9a18e82a32c3be95a976e12",
+      "sha256": "ae17370e853fe0a9759b26212e885e7e36cfcd1d3dbd46be5c31ea0811715a7b",
+      "bytes": 12169
+    },
+    {
+      "path": "crates/behavior-models/tests/ownership.rs",
+      "git_blob": "0db6076176e98cb66093c14135b5f2101f63691e",
+      "sha256": "95f58e3a17837e3a187fa394bde1553fee640fc077186f3eee89f30d69981291",
+      "bytes": 6663
+    },
+    {
+      "path": "crates/behavior-models/tests/request_flow_composition.rs",
+      "git_blob": "7112b9479c27867039e84fb30ff810583357fe5a",
+      "sha256": "288ec2782d3dffa43339760e40444d3e2599ff37a0f674ea09a72562b7c7d49e",
+      "bytes": 9622
+    },
+    {
+      "path": "crates/behavior-models/tests/request_flow_create.rs",
+      "git_blob": "6ec1099353978f6859a51cd80d242a48e21a6506",
+      "sha256": "cd76aff4bd5b18d467e385bb7e02143e524045cf2d746c6bb2bf995ac9fc5f34",
+      "bytes": 9960
+    },
+    {
+      "path": "crates/behavior-models/tests/request_flow_identity.rs",
+      "git_blob": "3a11e5be2e01ebd16846e36f0d043a21a297a6d5",
+      "sha256": "8b8ed84431063d51820025f8863c6f56ffcf52b3abcba93214e7182e9edd5ced",
+      "bytes": 19302
+    },
+    {
+      "path": "crates/behavior-models/tests/request_flow_ownership.rs",
+      "git_blob": "1146b97ed8060a530173ffba7337e1a666de6873",
+      "sha256": "d0ebf49650a8ead3c8876051113b89c9bc79c118ca14594f332518a18b5a5cfb",
+      "bytes": 9301
+    },
+    {
+      "path": "crates/behavior-models/tests/request_flow_resolve.rs",
+      "git_blob": "c1506f1f1c4b7c155e49f6a71729b05fdd77cd56",
+      "sha256": "6100518b4e94cee1824edebd44f3d2e1c3f7312e16e38de8fa93103d4cd70541",
+      "bytes": 4546
+    },
+    {
+      "path": "crates/behavior-models/tests/request_flow_staging.rs",
+      "git_blob": "e77ba279dd692953b7e34cc478cc1ac53f73014b",
+      "sha256": "3147054fea306f0aba1adcbf0b75a66025cfd61f63865480cfdd392e7c9b0c15",
+      "bytes": 6964
+    },
+    {
+      "path": "crates/behavior-models/tests/resolve.rs",
+      "git_blob": "c525a0615c0f941dfe61d6abecfdc2ab1f7a0f61",
+      "sha256": "85375cc7f62f15e0192c96646e62284bdc9d1f37571e18596ce64de3334271f6",
+      "bytes": 5394
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_composition.rs",
+      "git_blob": "f706d87dbe4c91824b9c873148c94d4672a92f9a",
+      "sha256": "a6c4a80b2ece37919e68bb56503c86114053b8b15e3b5d740dd39001f8325d80",
+      "bytes": 4315
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_correspondence.rs",
+      "git_blob": "dce5661cdfa88b9139f76fa3873e31595e595445",
+      "sha256": "aa321a81f8b0c571a741b50633559f3396758875924b44c50595ba2fd6f97dd0",
+      "bytes": 26134
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_deployment.rs",
+      "git_blob": "9193efc7ab4b9d58b9e1c05d14d1f50e0ec4b81e",
+      "sha256": "8cc0f97b420f909054d9d05876d41f7364fb426a946324fcbe53b11bb7df36bf",
+      "bytes": 7314
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_evidence.rs",
+      "git_blob": "87bbce9eaa8834e44c533847f9ff5689b2631357",
+      "sha256": "07d17f3bb27a3e3c8b24849c3ba6b240c19d355632568c165929bea2f8c22285",
+      "bytes": 8947
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_exhaustive.rs",
+      "git_blob": "56c847f2b4913c701c7b2348c96a1d171bbd95f9",
+      "sha256": "ea2fe91d6205b6dbfd296fd7935acb942e92c7b465161f4a669b17a12cde2767",
+      "bytes": 10040
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_identity.rs",
+      "git_blob": "080c34f33c84459a4e8043442e9c2b47120a31d7",
+      "sha256": "1d830de41ba361fb288ae3efa03b363be4812b6d34727d5e351e4243245bf6ad",
+      "bytes": 4664
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_input.rs",
+      "git_blob": "c91985e093492b7750a9744a105fd42c823b8160",
+      "sha256": "449c061ed805cc098a04f2ad1f5636dc44333f76e12b4a3df7924ad31f4b517f",
+      "bytes": 3586
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_inventory.rs",
+      "git_blob": "8a0d954306ee37d78b32dc00b396f862347a094c",
+      "sha256": "cf9c64ceb244c75830fdb697b4718746a9dbc914340cbf56a7372a83446d55c8",
+      "bytes": 3933
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_lifecycle_proofs.rs",
+      "git_blob": "2359d1b51e8139f0bf2f8a6f96507bf42b1a7c54",
+      "sha256": "8feba433e08b5f6ec264132e2142897063445d5ca3c1bc224d36095bfa3eb8d3",
+      "bytes": 4765
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_lifecycle.rs",
+      "git_blob": "3a4e1314f451111c3e83031fb2c9ee52be96487b",
+      "sha256": "06ffe0ee4ab783030bc0d8f53be485274fa7df22f078694f390f4a4a783c5d2e",
+      "bytes": 16121
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_membership.rs",
+      "git_blob": "0e21bf6b9938d39d30e40a257a3fcc948f1a5ecd",
+      "sha256": "53fb00096f42276a3c4a692a17fce5628bbadeaa9a34c7e0d24802b677717838",
+      "bytes": 16945
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_ownership.rs",
+      "git_blob": "f326a35877768d31db899ab1f4685729ffd95364",
+      "sha256": "b239ee80e6ac96cfba5540c6ce83ecad15005c48e489ab1c896fafc780b4380f",
+      "bytes": 8281
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_proof_integrity.rs",
+      "git_blob": "9677979adff238bb4dbcd2da1e8e8a8ff1e63d11",
+      "sha256": "ca44f07f5b286aa898e09a9b10d8330a4f6e65894353a4c8acb13d5427b27d2e",
+      "bytes": 7321
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_reproducibility.rs",
+      "git_blob": "9c4a1f5a31aba03988e68766eb968c2bd929e795",
+      "sha256": "077b14e0abcd9a271bf483cb2c96a69954ed7873cbfbf178e553fc454fa2ab02",
+      "bytes": 4013
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_snapshot.rs",
+      "git_blob": "711e61b724003506ec7f9d1ec67e0bf748e1775e",
+      "sha256": "79820da71aa53282cb5906f1d48e69cfdaa0253043bb445889408a5fd47a0f13",
+      "bytes": 6772
+    },
+    {
+      "path": "crates/behavior-models/tests/safety_transitions.rs",
+      "git_blob": "2bdda3e75a79d6da3d4514d1fae8439aafbfc190",
+      "sha256": "e019713a69b9d0b11cb86077a75371ab87095de2ac3907c7187af7194c3d0f77",
+      "bytes": 4461
+    },
+    {
+      "path": "crates/behavior-models/tests/state_machine_bindings.rs",
+      "git_blob": "fb2199c0dca9c64c0df40f59bcd23844c6016454",
+      "sha256": "da4e1184351931fb64bf558965886c322699b3cceb6b2c4276ed00a991193949",
+      "bytes": 8943
+    },
+    {
+      "path": "crates/behavior-models/tests/support/independent_witness.rs",
+      "git_blob": "135b52fee0284c911b7e2c5021459874e4c1fb78",
+      "sha256": "13267887e065ab65db7939d26edc0a008327e5a8be482d1db03421f97d0e490d",
+      "bytes": 5188
+    },
+    {
+      "path": "crates/behavior-models/tests/support/lifecycle.rs",
+      "git_blob": "7f386a138201d921ebc4d6205b740c262a0ef991",
+      "sha256": "ba1b61646f8488e9d3694c4c2d735c619b7c466d2b4745ef448cb1a5dab0c158",
+      "bytes": 15027
+    },
+    {
+      "path": "crates/behavior-models/tests/support/safety.rs",
+      "git_blob": "a4a06626357e79e1881cdbd50c7ba0aeb343764f",
+      "sha256": "9f5c42fcdf2c14c79cfb00a7a701764c8ea9e0705c45a57e5d1d3dab74464a18",
+      "bytes": 3924
+    },
+    {
+      "path": "crates/behavior-models/tests/support/stage_resources.rs",
+      "git_blob": "440d3312a9de18ed30706983f5c80bfbf280d75a",
+      "sha256": "3d7654e98dfae99d0c7184079e6d6418d17d98ef1f53ddac094e37e7d2f8fe53",
+      "bytes": 2871
+    },
+    {
+      "path": "crates/behavior-models/tests/work_queue_identity.rs",
+      "git_blob": "ff715343f1778b466d62fc415edc6ccc3fbbeeb2",
+      "sha256": "c229e6e88808c064c8c1b656824f1ada06872faaaaccd02f88dd9a4b8c7493f5",
+      "bytes": 3545
+    },
+    {
+      "path": "crates/behavior-models/tests/work_queue_laws.rs",
+      "git_blob": "fc746831a94ae3bbf8fb289ee3486bbe51042041",
+      "sha256": "f78a5cf9aaa68936995f47599c3c9fed99aebf18c51ecee704fb515d1a0ec0b5",
+      "bytes": 3076
+    },
+    {
+      "path": "crates/behavior-models/tests/work_queue_lower.rs",
+      "git_blob": "180acbd67118e861f2dde260d34b3726658ffeec",
+      "sha256": "eac20a5efc76bc19ffc631aa3c324ee79a22446ff0666edfa73bcc7014cbffcf",
+      "bytes": 6422
+    },
+    {
+      "path": "crates/behavior-models/tests/work_queue_ownership.rs",
+      "git_blob": "117a4e5462cf730a6f90e04e2608ed7f46420118",
+      "sha256": "aec534d87eaa3cdfcd5f9c42d75849c9e4a3f51d635fc50d56a834cc7539b015",
+      "bytes": 6763
+    },
+    {
+      "path": "crates/behavior-models/tests/work_queue_reference.rs",
+      "git_blob": "239fd0bde061e4ecbd8f2a8d4bba6398da82ef01",
+      "sha256": "d1ae3c7cac9f64d062df246c0f98aa27ff0164c12bdd6fc0baea9e03a8e6579b",
+      "bytes": 11949
+    },
+    {
+      "path": "crates/behavior-models/tests/work_queue_resolve.rs",
+      "git_blob": "ef1ff1a3ffd118272c4dab47e4e4908628d12da5",
+      "sha256": "de345d5c6f4d590fe56a824834c99a1e1d95f81e0c9037adf264fb30028844a9",
+      "bytes": 5160
+    },
+    {
+      "path": "models/fixtures/safety-compat.json",
+      "git_blob": "8be484e53d76e8c9e0a38f501f4ce20ffe17015b",
+      "sha256": "fc06e3a66c01830b7e88f6e34a048540f009cccd90569f5b9e9f9542249aafac",
+      "bytes": 15970
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "git_blob": "c9901407d5fdc851007a5fd87852ec1efa418e52",
+      "sha256": "7553618f800829444096beea3dce84c3d07585efda504c19adb6787369bbd9e8",
+      "bytes": 86
+    }
+  ],
+  "safety_readme_sha": "034290765dcdc7457f65552c27f77b878346e7f5",
+  "feature512_readme_sha": "df00751fe47c25bf78957a7a15e920dd98897f0b",
+  "model_readme_sha": "9e3290a3640ef58033a19a870012ff5ddda2048b"
+}
