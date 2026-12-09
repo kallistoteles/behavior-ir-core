@@ -213,8 +213,10 @@ impl GovernanceCandidate {
             }
         }
         if content["kind"] == "action" {
-            bundle_evidence::ValidatedBundleEvidence::from_json(&content["read_facts"])?
-                .into_facts()?;
+            // Closed shape and strict ordering already establish the Facts
+            // projection. Validate the observed evidence without building a
+            // second representation that this path does not consume.
+            bundle_evidence::validate(&content["read_facts"])?;
         } else {
             behavior_core::facts::Facts::from_json(&content["read_facts"]).map_err(|_| {
                 TrustedError {
