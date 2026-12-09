@@ -810,12 +810,6 @@ fn legacy_v1_support_keeps_semantic_recovery_without_claiming_original_diagnosti
     assert!(store.backend().record(2).unwrap().is_none());
 }
 
-fn deep_builder_stage(label: &str) {
-    use std::io::Write;
-    let mut stderr = std::io::stderr().lock();
-    writeln!(stderr, "core149-deep-recovery {label}").unwrap();
-}
-
 fn nested_flag_program(
     file: &str,
     profile: behavior_core::semantic::types::SemanticProfile,
@@ -826,7 +820,6 @@ fn nested_flag_program(
         file: file.into(),
         line: 1,
     };
-    deep_builder_stage("start-builder");
     let mut builder = Builder::with_semantic_profile(profile);
     builder
         .declare_entity(
@@ -864,7 +857,6 @@ fn nested_flag_program(
         )
         .unwrap();
     builder.pop_scope();
-    deep_builder_stage("finish-builder");
     builder.finish(None).unwrap()
 }
 
@@ -873,13 +865,9 @@ fn admitted_deep_builder_program_recovery_uses_exact_known_source() {
     use behavior_core::semantic::types::SemanticProfile;
     for profile in [SemanticProfile::Legacy, SemanticProfile::CommandIntents] {
         for enabled in [true, false] {
-            deep_builder_stage("construct-module");
             let module = nested_flag_program("original-builder.beh", profile);
-            deep_builder_stage("serialize-module");
             let wire = behavior_core::serialize::to_wire_json(&module);
-            deep_builder_stage("wire-check");
             assert!(behavior_core::admit(&wire).is_err());
-            deep_builder_stage("create-root");
             let root = Root::new();
             let seed = vec![behavior_store::documents::SeedEntity {
                 entity: "Flag".into(),
@@ -895,7 +883,6 @@ fn admitted_deep_builder_program_recovery_uses_exact_known_source() {
                     behavior_store::store::genesis_v2_for(&module, policy, seed).unwrap()
                 }
             };
-            deep_builder_stage("create-store");
             let mut store = Store::create(root.backend(), &module, genesis).unwrap();
             let origin = store.current_history().unwrap();
             let empty_modules = BTreeMap::new();
@@ -916,7 +903,6 @@ fn admitted_deep_builder_program_recovery_uses_exact_known_source() {
                     expected(&origin, &origin, &module, &empty_modules, &migrations),
                 )
                 .unwrap();
-                deep_builder_stage("prepare");
                 let observed = session.prepare(&requested, common::T0, None).unwrap();
                 assert_eq!(
                     observed.inner_record().unwrap()["result"],
@@ -925,31 +911,25 @@ fn admitted_deep_builder_program_recovery_uses_exact_known_source() {
                 let text = observed.to_json_string();
                 let diagnostics = observed.diagnostics().clone();
                 let head = if enabled {
-                    deep_builder_stage("commit");
                     session.commit_with_recovery("deep-known").unwrap().history
                 } else {
-                    deep_builder_stage("retain");
                     session.retain_observation("deep-known").unwrap();
                     assert!(session.confirmed().is_none());
                     origin.clone()
                 };
                 (text, diagnostics, head)
             };
-            deep_builder_stage("read-event");
             let event = store.backend().record(1).unwrap();
             drop(store);
             // Construct a fresh admitted program rather than relying on a
             // process-local pointer, cached flag, or successful wire re-admission.
-            deep_builder_stage("rebuild");
             let rebuilt = nested_flag_program("original-builder.beh", profile);
             assert_eq!(behavior_core::serialize::to_wire_json(&rebuilt), wire);
             let modules = BTreeMap::from([(rebuilt.behavior_version(), rebuilt.clone())]);
-            deep_builder_stage("reopen");
             let mut reopened = Store::open(root.backend()).unwrap();
             // Identical semantic identity is insufficient: the complete retained
             // source must match a supplied admitted object or pass admission.
             let support_path = root.0.join("operation-deep-known.json");
-            deep_builder_stage("corrupt-support-control");
             let support = std::fs::read(&support_path).unwrap();
             let mut changed: serde_json::Value = serde_json::from_slice(&support).unwrap();
             changed["provenance"]["program"] = serde_json::json!(format!("{wire} "));
@@ -968,10 +948,8 @@ fn admitted_deep_builder_program_recovery_uses_exact_known_source() {
             );
             assert_eq!(reopened.current_history().unwrap(), head);
             assert_eq!(reopened.backend().record(1).unwrap(), event);
-            deep_builder_stage("restore-original-support");
             std::fs::write(&support_path, &support).unwrap();
             if profile == SemanticProfile::CommandIntents {
-                deep_builder_stage("rebuild-relocated");
                 let relocated = nested_flag_program("relocated-builder.beh", profile);
                 assert_eq!(relocated.behavior_version(), rebuilt.behavior_version());
                 assert_ne!(behavior_core::serialize::to_wire_json(&relocated), wire);
