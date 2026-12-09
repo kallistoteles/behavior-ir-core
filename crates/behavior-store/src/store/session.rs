@@ -77,6 +77,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         program: &'p Module,
         expected: Establishment<'_>,
     ) -> R<Self> {
+        let _document_scope = store.document_scope();
         expected.expected_origin.validate()?;
         expected.expected_head.validate()?;
         if expected.expected_origin.position != 0
