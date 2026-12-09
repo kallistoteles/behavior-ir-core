@@ -1,0 +1,65 @@
+{
+  "format": "core038.replay144-proof-of-comparison.v1",
+  "cases": 94,
+  "explicit_error_cases": 42,
+  "exact_source_change": [
+    "crates/behavior-core/src/record.rs"
+  ],
+  "original_build_path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/recovery133/result.json",
+  "original_build_sha256": "050b5a995b470e41533c7a815eaf370134011c7819d46b31e7215860d32b578b",
+  "compiled_candidate": {
+    "path": "/dev/shm/core038-replay144-retry/libbehavior_core.rlib",
+    "bytes": 15394556,
+    "sha256": "082d6e5bbdeb8c4c80b8d62362b01cd7c006e1f6c06152f68c7739ad94d9d743"
+  },
+  "paired_summary": [
+    {
+      "fixture": "finish.json",
+      "phases": {
+        "retained_invocation": {
+          "raw_ns": 9747729,
+          "candidate_ns": 9012015,
+          "paired_saving_ns": 735714,
+          "faster_rounds": 7
+        },
+        "retained_decision": {
+          "raw_ns": 3330745,
+          "candidate_ns": 3274905,
+          "paired_saving_ns": 13043,
+          "faster_rounds": 4
+        },
+        "different_epoch_invocation": {
+          "raw_ns": 14140983,
+          "candidate_ns": 14280922,
+          "paired_saving_ns": -139939,
+          "faster_rounds": 3
+        }
+      }
+    },
+    {
+      "fixture": "activate.json",
+      "phases": {
+        "retained_invocation": {
+          "raw_ns": 9027676,
+          "candidate_ns": 8153216,
+          "paired_saving_ns": 812344,
+          "faster_rounds": 6
+        },
+        "retained_decision": {
+          "raw_ns": 3572721,
+          "candidate_ns": 3461318,
+          "paired_saving_ns": 168162,
+          "faster_rounds": 6
+        },
+        "different_epoch_invocation": {
+          "raw_ns": 14494002,
+          "candidate_ns": 14336458,
+          "paired_saving_ns": 305994,
+          "faster_rounds": 7
+        }
+      }
+    }
+  ],
+  "metadata_annotation": "The link controller reused a local variable holding a fixture path in the first previous entry. The compilation receipt carries the original build fingerprint, and this cross-check independently verifies the same compiled original and candidate bindings.",
+  "whole_product_complete": false
+}
