@@ -1,0 +1,88 @@
+{
+  "format": "core038.endpoint152-competing-writer-probe.v1",
+  "binary_sha256": "8fd90411ca7d5d624072c367eaf8813b996623c01726b77798085da1c6da64a5",
+  "build_receipt_sha256": "6cc0b459d228bc78f133968a5c1d15faac0ab346a62ddb2e0b07cf14055ec2d5",
+  "case_source_sha256": "6043fcf21e68f262f6bebbb9fdbd352ec690812240adfb8e1a7e2cf9a28dc2ba",
+  "libraries": {
+    "libbehavior_engine.rlib": "0782251247d3939e463d115b7f4a503d5c483aa1179c8a16bb4accc92c1e8bbc",
+    "libbehavior_models.rlib": "217c6e3ca82838ba531657e61b435169be5bdbb645fa2fef52817f5ac5ba1a77",
+    "libbehavior_store.rlib": "0c76189bae6b445dda54f36ce040fc775384bb1b3409276000cfdf3d75194ada",
+    "libbehavior_verify.rlib": "19bc852c0b92087c5ce31a39b936fac0dfd56746a54a212bd792c8462479ea42",
+    "libbehavior_core.rlib": "082d6e5bbdeb8c4c80b8d62362b01cd7c006e1f6c06152f68c7739ad94d9d743",
+    "libserde-181e2bbbfb2ab4e4.rlib": "2189b8953a122bd2a125dba467518b70a5e609a3d2e079de7565629abec1c7d3",
+    "libserde_json-30d4ecabb5419899.rlib": "fb6f536b4a53822d4954af91679c2b51f191ede452261acf6e3c0a8a995c013a",
+    "libsha2-712c41dfb3dc9ff2.rlib": "593340698ed9b1b67dbb31b700379988d672debf6928bf4df68c56018b70dba5"
+  },
+  "storage": "isolated tmpfs",
+  "exact_source_release": "Stage 145 retained library cohort",
+  "root_owned_scope_used": false,
+  "frozen_filesystem_qualified": false,
+  "compete-result.json": {
+    "bytes_written_before_failed_flush": 104332,
+    "failed_flush_errno": 22,
+    "failed_flush_ns": 636026,
+    "failed_write_errno": 28,
+    "failed_write_ns": 749862,
+    "format": "core038.endpoint152-competing-writers.v1",
+    "initial_history": 8,
+    "losing_code": "SESSION_HISTORY_MOVED",
+    "losing_establishment_ns": 1503938584,
+    "losing_prepare_ns": 19120576,
+    "losing_rejection_ns": 40616135,
+    "losing_support_retained": true,
+    "matched_original_observations": 8,
+    "observation_sha256": "5a808bdf9ecc8624c7e0a061b44530094eacfdf956151e4c0577c82bf872e40a",
+    "one_append": true,
+    "population": 256,
+    "predecessor": {
+      "format": "behavior.history_ref.v1",
+      "position": 8,
+      "record": "sha256:96489de691b6016224a70411cba14dce55fc232cf09aa4f1c932bae03e70a613",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "response_sha256": "443b741a20a4e0a9348ec033e09d0b15f1b0c901e74f85a41c601355ed7249fc",
+    "whole_product_complete": false,
+    "winner": {
+      "format": "behavior.history_ref.v1",
+      "position": 9,
+      "record": "sha256:0e746b183f0a694ab95113c7fbecf3bcc1a1acbda6f0a928dc2c8c1257d5aaec",
+      "state": "sha256:ff6cb8d113fa5dbb25275e79abc38e537a63e94c32ca565a8b9f6f9ddabe047e",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "winning_commit_ns": 34814237,
+    "winning_delivery_ns": 1261702,
+    "winning_establishment_ns": 1485120461,
+    "winning_prepare_ns": 19815833
+  },
+  "compete-restart.json": {
+    "format": "core038.endpoint152-competing-fresh-process.v1",
+    "head": {
+      "format": "behavior.history_ref.v1",
+      "position": 9,
+      "record": "sha256:0e746b183f0a694ab95113c7fbecf3bcc1a1acbda6f0a928dc2c8c1257d5aaec",
+      "state": "sha256:ff6cb8d113fa5dbb25275e79abc38e537a63e94c32ca565a8b9f6f9ddabe047e",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "loser_code": "SESSION_OPERATION_CONFLICT",
+    "loser_reconciliation_ns": 2013888140,
+    "no_append": true,
+    "whole_product_complete": false,
+    "winner_exact_response": true
+  },
+  "restart-result.json": {
+    "exact_original_response": true,
+    "format": "core038.native-endpoint-restart.v1",
+    "history": {
+      "format": "behavior.history_ref.v1",
+      "position": 9,
+      "record": "sha256:0e746b183f0a694ab95113c7fbecf3bcc1a1acbda6f0a928dc2c8c1257d5aaec",
+      "state": "sha256:ff6cb8d113fa5dbb25275e79abc38e537a63e94c32ca565a8b9f6f9ddabe047e",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "native_ns": 2301073916,
+    "no_append": true,
+    "response_sha256": "443b741a20a4e0a9348ec033e09d0b15f1b0c901e74f85a41c601355ed7249fc",
+    "whole_product_complete": false
+  }
+}

@@ -1,0 +1,120 @@
+diff --git a/crates/behavior-core/src/invocation.rs b/crates/behavior-core/src/invocation.rs
+--- a/crates/behavior-core/src/invocation.rs
++++ b/crates/behavior-core/src/invocation.rs
+@@ -694,11 +694,22 @@
+     }
+ }
+ 
+-#[derive(Debug, Clone)]
++#[derive(Clone)]
+ pub struct InvocationRecord {
+     json: Json,
+     record_id: String,
+     diagnostics: Json,
++    evaluated_text: Option<std::sync::Arc<String>>,
++}
++impl std::fmt::Debug for InvocationRecord {
++    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        formatter
++            .debug_struct("InvocationRecord")
++            .field("json", &self.json)
++            .field("record_id", &self.record_id)
++            .field("diagnostics", &self.diagnostics)
++            .finish()
++    }
+ }
+ impl InvocationRecord {
+     /// Restores an original record only after reproducing its complete Core
+@@ -768,6 +779,7 @@
+             json,
+             record_id,
+             diagnostics,
++            evaluated_text: None,
+         })
+     }
+     /// Detached provenance; never a field of the semantic invocation record.
+@@ -778,7 +790,10 @@
+         &self.json
+     }
+     pub fn to_json_string(&self) -> String {
+-        self.json.to_string()
++        match &self.evaluated_text {
++            Some(text) => (**text).clone(),
++            None => self.json.to_string(),
++        }
+     }
+     pub fn record_id(&self) -> &str {
+         &self.record_id
+@@ -807,6 +822,7 @@
+         json,
+         record_id,
+         diagnostics: Json::Null,
++        evaluated_text: None,
+     })
+ }
+ 
+@@ -816,14 +832,24 @@
+ ) -> Result<InvocationRecord, TransportError> {
+     // The private caller obtained inner_text from the very record moved into
+     // outcome.record. Reuse those exact canonical bytes rather than serialize
+-    // the complete inner evidence a second time. Both maps have UTF-8 key order.
++    // the complete inner evidence a second time. The envelope is freshly
++    // constructed without a record_id. Reserve its position in the actual
++    // map ordering, then omit the placeholder when rendering the hash input.
++    record["record_id"] = Json::Null;
+     let mut text = String::with_capacity(inner_text.len().saturating_add(1024));
+     text.push('{');
++    let mut identity_offset = 1;
++    let mut has_fields = false;
+     if let Some(fields) = record.as_object() {
+-        for (index, (key, value)) in fields.iter().enumerate() {
+-            if index > 0 {
++        for (key, value) in fields {
++            if key == "record_id" {
++                identity_offset = text.len();
++                continue;
++            }
++            if has_fields {
+                 text.push(',');
+             }
++            has_fields = true;
+             text.push_str(&serde_json::to_string(key)?);
+             text.push(':');
+             if key == "outcome" {
+@@ -854,10 +880,21 @@
+         crate::canonical::tagged_hash_canonical_text("behavior.invocation_record.v1", &text)
+     );
+     record["record_id"] = json!(record_id);
++    // The identity consists of a fixed ASCII tag and lower-case hex. At a
++    // noninitial position the existing suffix already has its separator.
++    let identity_field = if identity_offset > 1 {
++        format!(",\"record_id\":\"{record_id}\"")
++    } else if has_fields {
++        format!("\"record_id\":\"{record_id}\",")
++    } else {
++        format!("\"record_id\":\"{record_id}\"")
++    };
++    text.insert_str(identity_offset, &identity_field);
+     Ok(InvocationRecord {
+         json: record,
+         record_id,
+         diagnostics: Json::Null,
++        evaluated_text: Some(std::sync::Arc::new(text)),
+     })
+ }
+ 
+diff --git a/crates/behavior-core/tests/invocation_conformance.rs b/crates/behavior-core/tests/invocation_conformance.rs
+--- a/crates/behavior-core/tests/invocation_conformance.rs
++++ b/crates/behavior-core/tests/invocation_conformance.rs
+@@ -77,7 +77,10 @@
+                     .0
+                     .unwrap();
+                 let record = invoke_with_snapshot(&module, &requested, &snapshot).unwrap();
+-                let replay = replay_invocation(&module, &record.to_json_string());
++                let exact_text = record.to_json_string();
++                assert_eq!(exact_text, record.as_json().to_string());
++                assert_eq!(record.clone().to_json_string(), exact_text);
++                let replay = replay_invocation(&module, &exact_text);
+                 assert!(replay.matches, "{capability}/{outcome}: {:?}", replay.diff);
+                 results.push(record);
+             }

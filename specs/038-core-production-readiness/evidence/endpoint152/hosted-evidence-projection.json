@@ -1,0 +1,213 @@
+{
+  "format": "core038.endpoint152-hosted-projection.v1",
+  "run": {
+    "id": 48407133650,
+    "event": "pull_request",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "head_sha": "75bcebf062de14f833966949aabb2488e065a29d",
+    "created_at": "2026-12-09T21:16:01Z",
+    "updated_at": "2026-12-09T21:37:21Z",
+    "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48407133650",
+    "path": ".github/workflows/core-ci.yml"
+  },
+  "pr": {
+    "draft": true,
+    "state": "open",
+    "head": "75bcebf062de14f833966949aabb2488e065a29d",
+    "base": "38464d34e221d24aacef731201e3a048d5e5bdd2",
+    "merge_commit_sha": "6976fd42e25f63c75e9cd499ff56a6a8e7edde23",
+    "changed_files": 14
+  },
+  "merge": {
+    "sha": "6976fd42e25f63c75e9cd499ff56a6a8e7edde23",
+    "tree": "2d5981df97ffa94b70042f2cae73892d8a329394",
+    "parents": [
+      "38464d34e221d24aacef731201e3a048d5e5bdd2",
+      "75bcebf062de14f833966949aabb2488e065a29d"
+    ]
+  },
+  "jobs": [
+    {
+      "id": 148672354824,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success",
+      "application_step": {
+        "name": "Run nix develop -c scripts/check-consumer.sh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      }
+    },
+    {
+      "id": 148672355471,
+      "name": "gates",
+      "status": "completed",
+      "conclusion": "success",
+      "application_step": {
+        "name": "Run nix develop -c scripts/gates.sh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      }
+    }
+  ],
+  "log_evidence": [
+    {
+      "id": 148672355471,
+      "total_lines": 2296,
+      "stages": [
+        "cargo fmt",
+        "clippy",
+        "cargo test",
+        "prepared state work",
+        "incremental validation work",
+        "cargo build",
+        "determinism check",
+        "boundary",
+        "public surface",
+        "external consumer",
+        "workflows",
+        "terms",
+        "script tests",
+        "OK"
+      ],
+      "test_result_groups": 259,
+      "rust_test_result_totals": {
+        "passed": 2000,
+        "failed": 0,
+        "ignored": 34
+      },
+      "groups_with_ignored": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          97,
+          0,
+          5
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          11,
+          0,
+          1
+        ],
+        [
+          21,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          55,
+          0,
+          5
+        ]
+      ],
+      "checkout_matching_lines": 3,
+      "diagnosticMarkers": [],
+      "journalTestGroup": []
+    },
+    {
+      "id": 148672354824,
+      "total_lines": 1394,
+      "stages": [],
+      "test_result_groups": 31,
+      "rust_test_result_totals": {
+        "passed": 143,
+        "failed": 0,
+        "ignored": 0
+      },
+      "groups_with_ignored": [],
+      "checkout_matching_lines": 3,
+      "diagnosticMarkers": [],
+      "journalTestGroup": []
+    }
+  ],
+  "count_scope": "Occurrences in complete Cargo result summaries by job, including separate gate invocations",
+  "quality_scope": "Native hosted gate and external consumer on exact action evidence projection revision",
+  "frozen_performance_run": false
+}
