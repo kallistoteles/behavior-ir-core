@@ -1,0 +1,45 @@
+{
+  "format": "core038.restart155-negative-controls.v1",
+  "results": [
+    {
+      "control": "other-head",
+      "memo": "0",
+      "expected_code": "SESSION_HISTORY_MISMATCH",
+      "actual_message": "ENDPOINT_FAILURE: SESSION_HISTORY_MISMATCH: actual origin/head differs from the independently expected history",
+      "exit": 1,
+      "originals_unchanged": true,
+      "response_absent": true,
+      "binary_sha256": "64e624e51712aedf691d7169307df0f2b3a1b8d4c642e63cdfb2a56cef901650"
+    },
+    {
+      "control": "missing-support",
+      "memo": "0",
+      "expected_code": "SESSION_OPERATION_MISSING",
+      "actual_message": "ENDPOINT_FAILURE: SESSION_OPERATION_MISSING: no retained original operation",
+      "exit": 1,
+      "originals_unchanged": true,
+      "response_absent": true,
+      "binary_sha256": "64e624e51712aedf691d7169307df0f2b3a1b8d4c642e63cdfb2a56cef901650"
+    },
+    {
+      "control": "other-head",
+      "memo": "1",
+      "expected_code": "SESSION_HISTORY_MISMATCH",
+      "actual_message": "ENDPOINT_FAILURE: SESSION_HISTORY_MISMATCH: actual origin/head differs from the independently expected history",
+      "exit": 1,
+      "originals_unchanged": true,
+      "response_absent": true,
+      "binary_sha256": "64e624e51712aedf691d7169307df0f2b3a1b8d4c642e63cdfb2a56cef901650"
+    },
+    {
+      "control": "missing-support",
+      "memo": "1",
+      "expected_code": "SESSION_OPERATION_MISSING",
+      "actual_message": "ENDPOINT_FAILURE: SESSION_OPERATION_MISSING: no retained original operation",
+      "exit": 1,
+      "originals_unchanged": true,
+      "response_absent": true,
+      "binary_sha256": "64e624e51712aedf691d7169307df0f2b3a1b8d4c642e63cdfb2a56cef901650"
+    }
+  ]
+}

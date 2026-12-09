@@ -1,0 +1,120 @@
+{
+  "format": "core038.restart155-candidate-source-v1",
+  "source": {
+    "branch": "research/038-composed-ci-20261209",
+    "parent": "e8b6336e6a6c54238265d2ec698d32f86b949722",
+    "tree": "7211adda5cbb74c799b223c80b2510ae4383a41e",
+    "sha": "098fba198dbfb1331264a93811a4c5b46274654c",
+    "files": [
+      {
+        "path": "crates/behavior-store/src/store/session.rs",
+        "sha": "13375697c398c153facf4bc9576f10764578bc67",
+        "sha256": "b0a00af9664c09d7ee734c3cd1198b21cf2df697536fe817f153f4e8120758f1",
+        "bytes": 39118
+      },
+      {
+        "path": "crates/behavior-store/src/store/incremental/workload_tests.rs",
+        "sha": "b4cfafc5136c8efadcd3c87274260404687147bc",
+        "sha256": "946eeba39aca39fb73ed1693da1c17e280ed36e3e10c88ef18e9145af74d90af",
+        "bytes": 40341
+      }
+    ]
+  },
+  "merge": {
+    "sha": "db07e9a68a229d9d364ea40689bab09a89951eca",
+    "tree": "7211adda5cbb74c799b223c80b2510ae4383a41e",
+    "parents": [
+      "38464d34e221d24aacef731201e3a048d5e5bdd2",
+      "098fba198dbfb1331264a93811a4c5b46274654c"
+    ]
+  },
+  "hosted": {
+    "run_id": 48424372916,
+    "jobs": [
+      {
+        "id": 148733893024,
+        "name": "consumer",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 148733893489,
+        "name": "gates",
+        "status": "in_progress",
+        "conclusion": null
+      }
+    ],
+    "consumer_log": {
+      "total_lines": 496,
+      "stages": [],
+      "test_result_groups": 31,
+      "rust_test_result_totals": {
+        "passed": 143,
+        "failed": 0,
+        "ignored": 0
+      },
+      "groups_with_ignored": [],
+      "checkout_matching_lines": 3,
+      "diagnosticMarkers": [],
+      "journalTestGroup": []
+    }
+  },
+  "plain_build": {
+    "bytes": 15394,
+    "sha256": "dfc0b7ce7a1ee5a3276e88341d7be277149dab1c9b4be787b42c7a5c9e8137a5"
+  },
+  "source_checked_model": {
+    "normalizer_inputs": {
+      "crates/behavior-store/src/documents/candidate_memo.rs": {
+        "bytes": 5114,
+        "sha256": "cdbda90cd7383d5a2249484e36060b24221ddda4b0ce3b4f6d8e3d8e9400f390",
+        "git_blob": "c06711001dd7589a2eb8a354e6c7b3ea03208cad"
+      },
+      "crates/behavior-store/src/documents.rs": {
+        "bytes": 40552,
+        "sha256": "38c50bfa713b0f466f8636c938816540b9c2291a3fb43fcc45eaee64b0e7873d",
+        "git_blob": "df2d13d17fe8428aa4aabed3b1e73bff9854c586"
+      },
+      "crates/behavior-verify/src/governance/trusted.rs": {
+        "bytes": 98557,
+        "sha256": "95a2e0aca1397802d6199a666292af5fded9c92913f37ef6592e1cd17fcde694",
+        "git_blob": "5c67aea4ef3391bd5599d6e717131b9a3cf7ede1"
+      }
+    },
+    "profiles": {
+      "lean_options": [
+        "-t0",
+        "-j1",
+        "-M512",
+        "-s8192"
+      ],
+      "time_limit_s": 30,
+      "address_space_bytes": 3221225472
+    },
+    "inputs": {
+      "RestartMemo.lean": {
+        "bytes": 4132,
+        "sha256": "5ca1cf69b289cbc6ee8dd7921910d1aa9b65a1a6d23e2c96715dccfaf1371a16"
+      },
+      "RestartMemoAudit.lean": {
+        "bytes": 2265,
+        "sha256": "84fb5ade1cbf4f5115e5c8277a456e7516e2f191d45f7c4fc0f79f39d6d06d95"
+      }
+    },
+    "fresh_outputs": {
+      "kernel.stdout": {
+        "bytes": 209,
+        "sha256": "1fa92652191ccae2a65233ddd1929cd9f94a9db79fabd6c8c7322181f01cf60e"
+      },
+      "audit.stdout": {
+        "bytes": 244,
+        "sha256": "9a70f97a0f2ae720429544d6ca0257230b7801c8917a9b901617da8d4dddcc5c"
+      },
+      "RestartMemo.olean": {
+        "bytes": 160696,
+        "sha256": "c9e9ad5da15c1fef26d0a682b389348507b0686251c2cafc51613d6491490c24"
+      }
+    },
+    "scope": "Lookup equality and deterministic memo reuse. Actual native serde/map/Arc and whole history proofs remain outside this check."
+  }
+}
