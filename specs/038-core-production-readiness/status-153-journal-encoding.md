@@ -1,6 +1,6 @@
 # Status 153 — exact Journal encoding and same-state history
 
-2026-12-09 · The staged Journal change reuses the event bytes already generated for hashing. The isolated comparisons saved about **1.5 ms** across hash and publication encoding. A separate lifecycle case validates a program change and two events that keep the same state identity. The earlier invocation-encoding revision passed all 143 hosted consumer tests. Its full gate job was still running when this record was captured at 22:06 UTC. [Hosted run](https://github.com/kallistoteles/behavior-ir-core/actions/runs/48411584364) · [Run observation](evidence/endpoint153/hosted-invocation-observation.json)
+2026-12-09 · The staged Journal change reuses the event bytes already generated for hashing. The isolated comparisons saved about **1.5 ms** across hash and publication encoding. A separate lifecycle case validates a program change and two events that keep the same state identity. The earlier invocation-encoding revision passed both hosted jobs, recording 2,000 passing gate results, 34 ignored entries and no failures, plus all 143 external consumer tests. [Hosted run](https://github.com/kallistoteles/behavior-ir-core/actions/runs/48411584364) · [Final job receipt](evidence/endpoint153/hosted-invocation.json)
 
 ## Reuse the hash input under the existing Journal contract
 
