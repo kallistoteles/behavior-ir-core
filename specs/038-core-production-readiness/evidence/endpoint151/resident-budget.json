@@ -1,0 +1,670 @@
+{
+  "format": "core038.endpoint151-resident-budget.v1",
+  "matrix": {
+    "bytes": 47179,
+    "sha256": "c34292198a53b0809a7fece5755266699d9e21f35fc8f121527d56868fc17b72"
+  },
+  "workload": {
+    "bytes": 13367,
+    "sha256": "bd8d851cdb503bdcf177c05c0c0ae4090a3435495e99378018a6628333e323be"
+  },
+  "targets_ns": {
+    "50": 50000000,
+    "95": 100000000
+  },
+  "scope": "arithmetic on archived measured intervals; no latency predictions or new endpoint execution",
+  "passes_frozen_latency": false,
+  "cells": [
+    {
+      "case": "n2-h8",
+      "timing": {
+        "bytes": 240590,
+        "sha256": "9e2987edc31e433e83ea4e251c0f56855ecf96ad1a65a637eb721a82a22e3306"
+      },
+      "sample_count": 128,
+      "complete_ns": {
+        "50": 77132125,
+        "95": 116364007
+      },
+      "missed_percentiles": [
+        50,
+        95
+      ],
+      "zero_single_phase_ns": {
+        "decode_ns": {
+          "50": 77079756,
+          "95": 116317308
+        },
+        "prepare_ns": {
+          "50": 74315041,
+          "95": 113594194
+        },
+        "commit_with_recovery_ns": {
+          "50": 18492724,
+          "95": 38992207
+        },
+        "delivery_ns": {
+          "50": 61962632,
+          "95": 92592269
+        }
+      },
+      "ideal_prepare_commit_cap_frontier": [
+        {
+          "prepare_cap_ms": null,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 30,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 25,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 20,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 15,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 10,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 5,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 31550808
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 61007793
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 0,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 34563604
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 63921135
+            }
+          }
+        }
+      ],
+      "establishment_ns": 63671198,
+      "history_acquisition_ns": 287334392,
+      "fresh_contiguous_observed_prefixes_including_warmup": [
+        {
+          "operations": 1,
+          "establish_plus_operations_ns": 89969805,
+          "operations_ns": 26298607,
+          "audit_ns": 93255491
+        },
+        {
+          "operations": 8,
+          "establish_plus_operations_ns": 601599804,
+          "operations_ns": 537928606,
+          "audit_ns": 709400028
+        },
+        {
+          "operations": 32,
+          "establish_plus_operations_ns": 2449638824,
+          "operations_ns": 2385967626,
+          "audit_ns": 2908250407
+        },
+        {
+          "operations": 128,
+          "establish_plus_operations_ns": 9925548416,
+          "operations_ns": 9861877218,
+          "audit_ns": 11399684010
+        }
+      ]
+    },
+    {
+      "case": "n256-h8",
+      "timing": {
+        "bytes": 242381,
+        "sha256": "d21cad3d41fa54bc1340acc8c685592ee9edb74729c6b79519567763dc8b2f68"
+      },
+      "sample_count": 128,
+      "complete_ns": {
+        "50": 127786235,
+        "95": 179728776
+      },
+      "missed_percentiles": [
+        50,
+        95
+      ],
+      "zero_single_phase_ns": {
+        "decode_ns": {
+          "50": 127737209,
+          "95": 179672135
+        },
+        "prepare_ns": {
+          "50": 96903433,
+          "95": 153068799
+        },
+        "commit_with_recovery_ns": {
+          "50": 42104030,
+          "95": 72310334
+        },
+        "delivery_ns": {
+          "50": 111145183,
+          "95": 147528060
+        }
+      },
+      "ideal_prepare_commit_cap_frontier": [
+        {
+          "prepare_cap_ms": null,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 7895970
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 27689666
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 30,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 9189195
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 27820665
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 25,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 12130515
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 32818768
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 20,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 17130515
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 37818768
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 15,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 22130515
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 42818768
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 10,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 27130515
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 47818768
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 5,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 32130515
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 52818768
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 0,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 37130515
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 57818768
+            }
+          }
+        }
+      ],
+      "establishment_ns": 1661796619,
+      "history_acquisition_ns": 1033775696,
+      "fresh_contiguous_observed_prefixes_including_warmup": [
+        {
+          "operations": 1,
+          "establish_plus_operations_ns": 1803967186,
+          "operations_ns": 142170567,
+          "audit_ns": 239552865
+        },
+        {
+          "operations": 8,
+          "establish_plus_operations_ns": 2837146043,
+          "operations_ns": 1175349424,
+          "audit_ns": 1775672126
+        },
+        {
+          "operations": 32,
+          "establish_plus_operations_ns": 6633289768,
+          "operations_ns": 4971493149,
+          "audit_ns": 7257715755
+        },
+        {
+          "operations": 128,
+          "establish_plus_operations_ns": 18869715409,
+          "operations_ns": 17207918790,
+          "audit_ns": 29062193676
+        }
+      ]
+    },
+    {
+      "case": "n2-h128",
+      "timing": {
+        "bytes": 240501,
+        "sha256": "b5ab180bafab64d0033622e2ab0445300f956d44be1ad53e2e9f40386bc361b0"
+      },
+      "sample_count": 128,
+      "complete_ns": {
+        "50": 27014655,
+        "95": 33620721
+      },
+      "missed_percentiles": [],
+      "zero_single_phase_ns": {
+        "decode_ns": {
+          "50": 26973693,
+          "95": 33574266
+        },
+        "prepare_ns": {
+          "50": 24365628,
+          "95": 30920329
+        },
+        "commit_with_recovery_ns": {
+          "50": 6255659,
+          "95": 7126535
+        },
+        "delivery_ns": {
+          "50": 23458793,
+          "95": 26869010
+        }
+      },
+      "ideal_prepare_commit_cap_frontier": [
+        {
+          "prepare_cap_ms": null,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 30,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 25,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 20,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 15,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 10,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 5,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 0,
+          "commit_cap_ns": {
+            "50": {
+              "status": "uncapped_commit_fits"
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        }
+      ],
+      "establishment_ns": 983667778,
+      "history_acquisition_ns": 2864203014,
+      "fresh_contiguous_observed_prefixes_including_warmup": [
+        {
+          "operations": 1,
+          "establish_plus_operations_ns": 1011847846,
+          "operations_ns": 28180068,
+          "audit_ns": 71292755
+        },
+        {
+          "operations": 8,
+          "establish_plus_operations_ns": 1205083458,
+          "operations_ns": 221415680,
+          "audit_ns": 571539096
+        },
+        {
+          "operations": 32,
+          "establish_plus_operations_ns": 1868442316,
+          "operations_ns": 884774538,
+          "audit_ns": 2308946496
+        },
+        {
+          "operations": 128,
+          "establish_plus_operations_ns": 4539860624,
+          "operations_ns": 3556192846,
+          "audit_ns": 9299348652
+        }
+      ]
+    },
+    {
+      "case": "n256-h128",
+      "timing": {
+        "bytes": 242453,
+        "sha256": "03906903615c33ad1fa19af0c14f422ae8963a1523538c37e317d29bc89760c7"
+      },
+      "sample_count": 128,
+      "complete_ns": {
+        "50": 99790618,
+        "95": 126623854
+      },
+      "missed_percentiles": [
+        50,
+        95
+      ],
+      "zero_single_phase_ns": {
+        "decode_ns": {
+          "50": 99726822,
+          "95": 126560293
+        },
+        "prepare_ns": {
+          "50": 72259559,
+          "95": 94184036
+        },
+        "commit_with_recovery_ns": {
+          "50": 35358987,
+          "95": 51803880
+        },
+        "delivery_ns": {
+          "50": 91474856,
+          "95": 110462162
+        }
+      },
+      "ideal_prepare_commit_cap_frontier": [
+        {
+          "prepare_cap_ms": null,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 14641013
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 48196120
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 30,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 14641013
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 50153645
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 25,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 17477836
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 53581309
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 20,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 22477836
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 58581309
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 15,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 27477836
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 64026917
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 10,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 32477836
+            },
+            "95": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 71114380
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 5,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 37477836
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        },
+        {
+          "prepare_cap_ms": 0,
+          "commit_cap_ns": {
+            "50": {
+              "status": "commit_cap_required",
+              "max_commit_cap_ns": 42477836
+            },
+            "95": {
+              "status": "uncapped_commit_fits"
+            }
+          }
+        }
+      ],
+      "establishment_ns": 22050089928,
+      "history_acquisition_ns": 14761864560,
+      "fresh_contiguous_observed_prefixes_including_warmup": [
+        {
+          "operations": 1,
+          "establish_plus_operations_ns": 22135945493,
+          "operations_ns": 85855565,
+          "audit_ns": 220113827
+        },
+        {
+          "operations": 8,
+          "establish_plus_operations_ns": 22741859840,
+          "operations_ns": 691769912,
+          "audit_ns": 1664183020
+        },
+        {
+          "operations": 32,
+          "establish_plus_operations_ns": 24999157247,
+          "operations_ns": 2949067319,
+          "audit_ns": 6736718958
+        },
+        {
+          "operations": 128,
+          "establish_plus_operations_ns": 34938799261,
+          "operations_ns": 12888709333,
+          "audit_ns": 27850952839
+        }
+      ]
+    }
+  ]
+}
