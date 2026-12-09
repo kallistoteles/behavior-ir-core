@@ -1,0 +1,212 @@
+{
+  "format": "core038.replay135-phase-budget.v1",
+  "native_run": false,
+  "matrix_index_sha256": "bdcf2df212611ff45a45ccb832593bb772fd972ed6ea260d6221e00624302638",
+  "binary": {
+    "path": "/dev/shm/behavior-core133-recovery-1000/endpoint",
+    "bytes": 12659080,
+    "sha256": "634ea0f51c5781a2e4a6ccaa8ca62282db58b4a3f801d808428d93f8451c30af"
+  },
+  "targets_ns": {
+    "50": 50000000,
+    "95": 100000000
+  },
+  "cells": [
+    {
+      "case": "n2-h8",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/replay135-matrix/n2-h8/result.json",
+        "bytes": 240324,
+        "sha256": "61d5fb2b80b0b0b5dd85dada064052030fdb6c1883f970d4d4b5cfe9fdc9a714"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 29936127,
+          "95": 66123475
+        },
+        "decode_ns": {
+          "50": 39324,
+          "95": 51691
+        },
+        "prepare_ns": {
+          "50": 2886367,
+          "95": 3220930
+        },
+        "commit_with_recovery_ns": {
+          "50": 22958245,
+          "95": 55303825
+        },
+        "delivery_ns": {
+          "50": 3923598,
+          "95": 16021084
+        }
+      },
+      "meets_target": {
+        "50": true,
+        "95": true
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 26987567,
+          "95": 63245453
+        },
+        "commit_with_recovery_ns": {
+          "50": 6855663,
+          "95": 18800938
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": null,
+        "95": null
+      }
+    },
+    {
+      "case": "n256-h8",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/replay135-matrix/n256-h8/result.json",
+        "bytes": 242261,
+        "sha256": "bfa9711ed056569faf6e8e3d024df33f873398ae6d24e559eb2233ccd60f64c2"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 117033334,
+          "95": 134343758
+        },
+        "decode_ns": {
+          "50": 50389,
+          "95": 65528
+        },
+        "prepare_ns": {
+          "50": 27915081,
+          "95": 33299502
+        },
+        "commit_with_recovery_ns": {
+          "50": 79316421,
+          "95": 91285165
+        },
+        "delivery_ns": {
+          "50": 7748145,
+          "95": 25515952
+        }
+      },
+      "meets_target": {
+        "50": false,
+        "95": false
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 89193545,
+          "95": 106126452
+        },
+        "commit_with_recovery_ns": {
+          "50": 36833733,
+          "95": 52886104
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": 13166267,
+        "95": 47113896
+      }
+    },
+    {
+      "case": "n2-h128",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/replay135-matrix/n2-h128/result.json",
+        "bytes": 240529,
+        "sha256": "7ed603a94eaa9eac614c0d0ceb1c69c7fba0d553afa92d5feb5d37390225d709"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 28632327,
+          "95": 33142370
+        },
+        "decode_ns": {
+          "50": 40264,
+          "95": 59530
+        },
+        "prepare_ns": {
+          "50": 2853500,
+          "95": 3177788
+        },
+        "commit_with_recovery_ns": {
+          "50": 21895297,
+          "95": 24160643
+        },
+        "delivery_ns": {
+          "50": 3766652,
+          "95": 4242058
+        }
+      },
+      "meets_target": {
+        "50": true,
+        "95": true
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 25718077,
+          "95": 28257556
+        },
+        "commit_with_recovery_ns": {
+          "50": 6708937,
+          "95": 7323702
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": null,
+        "95": null
+      }
+    },
+    {
+      "case": "n256-h128",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/replay135-matrix/n256-h128/result.json",
+        "bytes": 242538,
+        "sha256": "5c1a4125e0d0d69af4011599739131f69fb9329679d6aca7b3355ddb45f54ca6"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 111128924,
+          "95": 129033913
+        },
+        "decode_ns": {
+          "50": 54664,
+          "95": 81132
+        },
+        "prepare_ns": {
+          "50": 27557148,
+          "95": 30484426
+        },
+        "commit_with_recovery_ns": {
+          "50": 76264343,
+          "95": 88679742
+        },
+        "delivery_ns": {
+          "50": 7181108,
+          "95": 10995001
+        }
+      },
+      "meets_target": {
+        "50": false,
+        "95": false
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 83425396,
+          "95": 98996837
+        },
+        "commit_with_recovery_ns": {
+          "50": 34873060,
+          "95": 42095923
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": 15126940,
+        "95": 57904077
+      }
+    }
+  ]
+}
