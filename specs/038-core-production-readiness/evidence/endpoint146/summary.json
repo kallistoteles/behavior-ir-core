@@ -1,0 +1,611 @@
+{
+  "format": "core038.endpoint146-trace-summary.v1",
+  "whole_product_complete": false,
+  "latency_distribution": false,
+  "exact_files_per_route": 22,
+  "analyses": [
+    {
+      "action": "finish",
+      "baseline": {
+        "action": "finish",
+        "affected_entities": 1,
+        "all_eight_bytes": 472055,
+        "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+        "audit_ns": 221076587,
+        "commit_with_recovery_ns": 53572473,
+        "complete_ns": 88449710,
+        "decode_ns": 46752,
+        "delivery_ns": 5766957,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 29061760,
+        "product_plus_audit_ns": 309526297,
+        "reference_ns": 153088266,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+        "total_with_reference_ns": 462614563
+      },
+      "instrumented": {
+        "action": "finish",
+        "affected_entities": 1,
+        "all_eight_bytes": 472055,
+        "all_eight_sha256": "467a71be5a3d779b363080c45a768b3145af4bab82f317b317513e0ab3f97559",
+        "audit_ns": 218627211,
+        "commit_with_recovery_ns": 52950148,
+        "complete_ns": 85597048,
+        "decode_ns": 48114,
+        "delivery_ns": 6033108,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:1fe6c130a2703ede5245f16183e673d3a9e1488e26aec635d48ad99b48ccd095",
+          "state": "sha256:c64250c49e16d5a97ce30c700bf33b52bac54e904b54ee23a14e1baddcfe5645",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 0,
+        "position": 9,
+        "prepare_ns": 26565194,
+        "product_plus_audit_ns": 304224259,
+        "reference_ns": 155267456,
+        "response_bytes": 104332,
+        "response_sha256": "e0363e6e92d8bdb4843074a03cb6dc9a2c1c4c3b31abb6c7ce96a11b24b2d497",
+        "total_with_reference_ns": 459491715
+      },
+      "phases": [
+        {
+          "phase": "prepare",
+          "ns": 26428515,
+          "spans": {
+            "bind_schema": {
+              "count": 1,
+              "ns": 28339,
+              "max_ns": 28339
+            },
+            "candidate": {
+              "count": 1,
+              "ns": 14919867,
+              "max_ns": 14919867
+            },
+            "canonical_document_hash": {
+              "count": 1,
+              "ns": 3190035,
+              "max_ns": 3190035
+            },
+            "current_history": {
+              "count": 2,
+              "ns": 216322,
+              "max_ns": 129351
+            },
+            "history_at": {
+              "count": 1,
+              "ns": 97469,
+              "max_ns": 97469
+            },
+            "history_with_head": {
+              "count": 3,
+              "ns": 139776,
+              "max_ns": 55593
+            },
+            "journal_access": {
+              "count": 15,
+              "ns": 413779,
+              "max_ns": 69297
+            },
+            "journal_refresh": {
+              "count": 15,
+              "ns": 137740,
+              "max_ns": 27269
+            },
+            "session_current_check": {
+              "count": 2,
+              "ns": 219368,
+              "max_ns": 130932
+            },
+            "validate_snapshot": {
+              "count": 1,
+              "ns": 863876,
+              "max_ns": 863876
+            }
+          }
+        },
+        {
+          "phase": "commit",
+          "ns": 52657576,
+          "spans": {
+            "archived_bundle_hash": {
+              "count": 1,
+              "ns": 2871717,
+              "max_ns": 2871717
+            },
+            "bind_schema": {
+              "count": 1,
+              "ns": 41487,
+              "max_ns": 41487
+            },
+            "candidate": {
+              "count": 4,
+              "ns": 767502,
+              "max_ns": 298610
+            },
+            "canonical_document_hash": {
+              "count": 4,
+              "ns": 7428379,
+              "max_ns": 2694090
+            },
+            "carry_incremental_child": {
+              "count": 1,
+              "ns": 923614,
+              "max_ns": 923614
+            },
+            "current_history": {
+              "count": 2,
+              "ns": 168885,
+              "max_ns": 94538
+            },
+            "event": {
+              "count": 1,
+              "ns": 9504172,
+              "max_ns": 9504172
+            },
+            "event_hash": {
+              "count": 1,
+              "ns": 4877238,
+              "max_ns": 4877238
+            },
+            "history_at": {
+              "count": 1,
+              "ns": 92748,
+              "max_ns": 92748
+            },
+            "history_with_head": {
+              "count": 4,
+              "ns": 173974,
+              "max_ns": 57642
+            },
+            "incremental_child": {
+              "count": 1,
+              "ns": 661338,
+              "max_ns": 661338
+            },
+            "journal_access": {
+              "count": 20,
+              "ns": 21779498,
+              "max_ns": 11698509
+            },
+            "journal_canonical": {
+              "count": 2,
+              "ns": 1740436,
+              "max_ns": 1255458
+            },
+            "journal_commit": {
+              "count": 1,
+              "ns": 9649284,
+              "max_ns": 9649284
+            },
+            "journal_directory_sync": {
+              "count": 2,
+              "ns": 5078455,
+              "max_ns": 2770714
+            },
+            "journal_file_sync": {
+              "count": 2,
+              "ns": 8742971,
+              "max_ns": 4681472
+            },
+            "journal_refresh": {
+              "count": 20,
+              "ns": 157986,
+              "max_ns": 19836
+            },
+            "journal_save_support": {
+              "count": 1,
+              "ns": 11700414,
+              "max_ns": 11700414
+            },
+            "journal_serde": {
+              "count": 2,
+              "ns": 3172990,
+              "max_ns": 1841212
+            },
+            "journal_strict_guard": {
+              "count": 2,
+              "ns": 1130917,
+              "max_ns": 739747
+            },
+            "provenance": {
+              "count": 1,
+              "ns": 9529133,
+              "max_ns": 9529133
+            },
+            "provenance_check": {
+              "count": 1,
+              "ns": 7877376,
+              "max_ns": 7877376
+            },
+            "provenance_module_encode": {
+              "count": 1,
+              "ns": 429434,
+              "max_ns": 429434
+            },
+            "provenance_reply_encode": {
+              "count": 1,
+              "ns": 1216069,
+              "max_ns": 1216069
+            },
+            "rederive": {
+              "count": 1,
+              "ns": 3722623,
+              "max_ns": 3722623
+            },
+            "session_acceptance": {
+              "count": 1,
+              "ns": 170624,
+              "max_ns": 170624
+            },
+            "session_current_check": {
+              "count": 1,
+              "ns": 95911,
+              "max_ns": 95911
+            },
+            "store_commit": {
+              "count": 1,
+              "ns": 29120818,
+              "max_ns": 29120818
+            },
+            "support": {
+              "count": 1,
+              "ns": 11329168,
+              "max_ns": 11329168
+            },
+            "validate_snapshot": {
+              "count": 1,
+              "ns": 490690,
+              "max_ns": 490690
+            }
+          }
+        },
+        {
+          "phase": "deliver",
+          "ns": 5895166,
+          "spans": {
+            "current_history": {
+              "count": 1,
+              "ns": 94768,
+              "max_ns": 94768
+            },
+            "history_with_head": {
+              "count": 1,
+              "ns": 36710,
+              "max_ns": 36710
+            },
+            "journal_access": {
+              "count": 3,
+              "ns": 88138,
+              "max_ns": 55722
+            },
+            "journal_refresh": {
+              "count": 3,
+              "ns": 28343,
+              "max_ns": 16486
+            }
+          }
+        }
+      ]
+    },
+    {
+      "action": "activate",
+      "baseline": {
+        "action": "activate",
+        "affected_entities": 1,
+        "all_eight_bytes": 473724,
+        "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+        "audit_ns": 199477283,
+        "commit_with_recovery_ns": 53942060,
+        "complete_ns": 82942727,
+        "decode_ns": 57755,
+        "delivery_ns": 6569762,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 22371425,
+        "product_plus_audit_ns": 282420010,
+        "reference_ns": 150120387,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+        "total_with_reference_ns": 432540397
+      },
+      "instrumented": {
+        "action": "activate",
+        "affected_entities": 1,
+        "all_eight_bytes": 473724,
+        "all_eight_sha256": "5b95b443e4776d7c0701f8cadf44460cfdbc7a4e4c11e4bb9a1395c71c137448",
+        "audit_ns": 197964051,
+        "commit_with_recovery_ns": 53385096,
+        "complete_ns": 82109622,
+        "decode_ns": 49988,
+        "delivery_ns": 6023360,
+        "directory_syncs": 1,
+        "exact_reply_history_record_support": true,
+        "file_syncs": 1,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "index": 1,
+        "position": 10,
+        "prepare_ns": 22650612,
+        "product_plus_audit_ns": 280073673,
+        "reference_ns": 149515150,
+        "response_bytes": 104770,
+        "response_sha256": "b8b06f338a35e3dac291a7acb0b77d5d71559d5a4bd7e35327e9fa4fb1881a01",
+        "total_with_reference_ns": 429588823
+      },
+      "phases": [
+        {
+          "phase": "prepare",
+          "ns": 22526194,
+          "spans": {
+            "bind_schema": {
+              "count": 1,
+              "ns": 29864,
+              "max_ns": 29864
+            },
+            "candidate": {
+              "count": 1,
+              "ns": 12152181,
+              "max_ns": 12152181
+            },
+            "canonical_document_hash": {
+              "count": 1,
+              "ns": 2357161,
+              "max_ns": 2357161
+            },
+            "current_history": {
+              "count": 2,
+              "ns": 206099,
+              "max_ns": 114500
+            },
+            "history_at": {
+              "count": 1,
+              "ns": 82886,
+              "max_ns": 82886
+            },
+            "history_with_head": {
+              "count": 3,
+              "ns": 128722,
+              "max_ns": 53549
+            },
+            "journal_access": {
+              "count": 18,
+              "ns": 449057,
+              "max_ns": 56328
+            },
+            "journal_refresh": {
+              "count": 18,
+              "ns": 143765,
+              "max_ns": 15530
+            },
+            "session_current_check": {
+              "count": 2,
+              "ns": 209377,
+              "max_ns": 116252
+            },
+            "validate_snapshot": {
+              "count": 1,
+              "ns": 854539,
+              "max_ns": 854539
+            }
+          }
+        },
+        {
+          "phase": "commit",
+          "ns": 53028700,
+          "spans": {
+            "archived_bundle_hash": {
+              "count": 1,
+              "ns": 2542832,
+              "max_ns": 2542832
+            },
+            "bind_schema": {
+              "count": 1,
+              "ns": 42216,
+              "max_ns": 42216
+            },
+            "candidate": {
+              "count": 4,
+              "ns": 830039,
+              "max_ns": 327643
+            },
+            "canonical_document_hash": {
+              "count": 4,
+              "ns": 7033098,
+              "max_ns": 2356011
+            },
+            "carry_incremental_child": {
+              "count": 1,
+              "ns": 980938,
+              "max_ns": 980938
+            },
+            "current_history": {
+              "count": 2,
+              "ns": 150950,
+              "max_ns": 97898
+            },
+            "event": {
+              "count": 1,
+              "ns": 9218842,
+              "max_ns": 9218842
+            },
+            "event_hash": {
+              "count": 1,
+              "ns": 4821283,
+              "max_ns": 4821283
+            },
+            "history_at": {
+              "count": 1,
+              "ns": 699339,
+              "max_ns": 699339
+            },
+            "history_with_head": {
+              "count": 4,
+              "ns": 753945,
+              "max_ns": 649319
+            },
+            "incremental_child": {
+              "count": 1,
+              "ns": 717780,
+              "max_ns": 717780
+            },
+            "journal_access": {
+              "count": 23,
+              "ns": 22059278,
+              "max_ns": 11644707
+            },
+            "journal_canonical": {
+              "count": 2,
+              "ns": 1447877,
+              "max_ns": 1042731
+            },
+            "journal_commit": {
+              "count": 1,
+              "ns": 9344149,
+              "max_ns": 9344149
+            },
+            "journal_directory_sync": {
+              "count": 2,
+              "ns": 5574399,
+              "max_ns": 2870438
+            },
+            "journal_file_sync": {
+              "count": 2,
+              "ns": 9153356,
+              "max_ns": 4933665
+            },
+            "journal_refresh": {
+              "count": 23,
+              "ns": 778856,
+              "max_ns": 609611
+            },
+            "journal_save_support": {
+              "count": 1,
+              "ns": 11646993,
+              "max_ns": 11646993
+            },
+            "journal_serde": {
+              "count": 2,
+              "ns": 2281920,
+              "max_ns": 1424437
+            },
+            "journal_strict_guard": {
+              "count": 2,
+              "ns": 1076990,
+              "max_ns": 751861
+            },
+            "provenance": {
+              "count": 1,
+              "ns": 10238110,
+              "max_ns": 10238110
+            },
+            "provenance_check": {
+              "count": 1,
+              "ns": 8138283,
+              "max_ns": 8138283
+            },
+            "provenance_module_encode": {
+              "count": 1,
+              "ns": 489664,
+              "max_ns": 489664
+            },
+            "provenance_reply_encode": {
+              "count": 1,
+              "ns": 1604546,
+              "max_ns": 1604546
+            },
+            "rederive": {
+              "count": 1,
+              "ns": 3754072,
+              "max_ns": 3754072
+            },
+            "session_acceptance": {
+              "count": 1,
+              "ns": 756066,
+              "max_ns": 756066
+            },
+            "session_current_check": {
+              "count": 1,
+              "ns": 99449,
+              "max_ns": 99449
+            },
+            "store_commit": {
+              "count": 1,
+              "ns": 28694847,
+              "max_ns": 28694847
+            },
+            "support": {
+              "count": 1,
+              "ns": 11348696,
+              "max_ns": 11348696
+            },
+            "validate_snapshot": {
+              "count": 1,
+              "ns": 455795,
+              "max_ns": 455795
+            }
+          }
+        },
+        {
+          "phase": "deliver",
+          "ns": 5886918,
+          "spans": {
+            "current_history": {
+              "count": 1,
+              "ns": 92891,
+              "max_ns": 92891
+            },
+            "history_with_head": {
+              "count": 1,
+              "ns": 35352,
+              "max_ns": 35352
+            },
+            "journal_access": {
+              "count": 3,
+              "ns": 86537,
+              "max_ns": 55274
+            },
+            "journal_refresh": {
+              "count": 3,
+              "ns": 26958,
+              "max_ns": 15400
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "target_missed_on_uninstrumented_diagnostic": true
+}

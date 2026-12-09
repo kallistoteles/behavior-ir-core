@@ -1,0 +1,212 @@
+{
+  "format": "core038.endpoint145-phase-budget.v1",
+  "native_run": false,
+  "matrix_index_sha256": "c34292198a53b0809a7fece5755266699d9e21f35fc8f121527d56868fc17b72",
+  "binary": {
+    "path": "/dev/shm/core038-endpoint145-build/endpoint",
+    "bytes": 12684280,
+    "sha256": "022bcca3c9e25eed2803750af6e6dc6395bfd6de9d8ed2795c29e5176e9383ef"
+  },
+  "targets_ns": {
+    "50": 50000000,
+    "95": 100000000
+  },
+  "cells": [
+    {
+      "case": "n2-h8",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint145-frozen-products/n2-h8/result.json",
+        "bytes": 240590,
+        "sha256": "9e2987edc31e433e83ea4e251c0f56855ecf96ad1a65a637eb721a82a22e3306"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 77132125,
+          "95": 116364007
+        },
+        "decode_ns": {
+          "50": 45026,
+          "95": 57618
+        },
+        "prepare_ns": {
+          "50": 2780349,
+          "95": 3002504
+        },
+        "commit_with_recovery_ns": {
+          "50": 59169521,
+          "95": 89688415
+        },
+        "delivery_ns": {
+          "50": 15628550,
+          "95": 36030598
+        }
+      },
+      "meets_target": {
+        "50": false,
+        "95": false
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 74315041,
+          "95": 113594194
+        },
+        "commit_with_recovery_ns": {
+          "50": 18492724,
+          "95": 38992207
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": 31550808,
+        "95": 61007793
+      }
+    },
+    {
+      "case": "n256-h8",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint145-frozen-products/n256-h8/result.json",
+        "bytes": 242381,
+        "sha256": "d21cad3d41fa54bc1340acc8c685592ee9edb74729c6b79519567763dc8b2f68"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 127786235,
+          "95": 179728776
+        },
+        "decode_ns": {
+          "50": 58447,
+          "95": 75136
+        },
+        "prepare_ns": {
+          "50": 28931515,
+          "95": 32179383
+        },
+        "commit_with_recovery_ns": {
+          "50": 81850557,
+          "95": 121020058
+        },
+        "delivery_ns": {
+          "50": 12815587,
+          "95": 42132875
+        }
+      },
+      "meets_target": {
+        "50": false,
+        "95": false
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 96903433,
+          "95": 153068799
+        },
+        "commit_with_recovery_ns": {
+          "50": 42104030,
+          "95": 72310334
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": 7895970,
+        "95": 27689666
+      }
+    },
+    {
+      "case": "n2-h128",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint145-frozen-products/n2-h128/result.json",
+        "bytes": 240501,
+        "sha256": "b5ab180bafab64d0033622e2ab0445300f956d44be1ad53e2e9f40386bc361b0"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 27014655,
+          "95": 33620721
+        },
+        "decode_ns": {
+          "50": 39791,
+          "95": 56625
+        },
+        "prepare_ns": {
+          "50": 2663931,
+          "95": 2878092
+        },
+        "commit_with_recovery_ns": {
+          "50": 20724105,
+          "95": 24296781
+        },
+        "delivery_ns": {
+          "50": 3512771,
+          "95": 4334839
+        }
+      },
+      "meets_target": {
+        "50": true,
+        "95": true
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 24365628,
+          "95": 30920329
+        },
+        "commit_with_recovery_ns": {
+          "50": 6255659,
+          "95": 7126535
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": null,
+        "95": null
+      }
+    },
+    {
+      "case": "n256-h128",
+      "sample_count": 128,
+      "raw_timing": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/endpoint145-frozen-products/n256-h128/result.json",
+        "bytes": 242453,
+        "sha256": "03906903615c33ad1fa19af0c14f422ae8963a1523538c37e317d29bc89760c7"
+      },
+      "quantiles_ns": {
+        "complete_ns": {
+          "50": 99790618,
+          "95": 126623854
+        },
+        "decode_ns": {
+          "50": 53653,
+          "95": 79507
+        },
+        "prepare_ns": {
+          "50": 27530523,
+          "95": 37965185
+        },
+        "commit_with_recovery_ns": {
+          "50": 63689707,
+          "95": 80189068
+        },
+        "delivery_ns": {
+          "50": 7467147,
+          "95": 21356474
+        }
+      },
+      "meets_target": {
+        "50": false,
+        "95": false
+      },
+      "subtract_interval_ns": {
+        "prepare_ns": {
+          "50": 72259559,
+          "95": 94184036
+        },
+        "commit_with_recovery_ns": {
+          "50": 35358987,
+          "95": 51803880
+        }
+      },
+      "uniform_commit_cap_ns": {
+        "50": 14641013,
+        "95": 48196120
+      }
+    }
+  ]
+}
