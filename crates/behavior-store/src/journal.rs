@@ -9,7 +9,6 @@ use crate::memory::CommitRecord;
 use crate::store::HashedTransition;
 use crate::{Backend, BackendError, CasOutcome, InMemoryBackend, RefEdge};
 use serde::{Deserialize, Serialize};
-use std::borrow::Cow;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
@@ -23,7 +22,7 @@ static NEXT: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "format", deny_unknown_fields)]
-enum Entry<'a> {
+enum Entry<Record> {
     #[serde(rename = "behavior.journal.creation.v1")]
     Creation {
         genesis: Box<Genesis>,
@@ -32,10 +31,7 @@ enum Entry<'a> {
         refs: Vec<RefChange>,
     },
     #[serde(rename = "behavior.journal.transition.v1")]
-    Transition {
-        record: Cow<'a, TransitionRecord>,
-        head: Head,
-    },
+    Transition { record: Record, head: Head },
 }
 
 /// A resident cache is advisory. Only locked, synchronized journal publication
@@ -188,7 +184,10 @@ impl JournalBackend {
         file.lock().map_err(error)?;
         Ok(file)
     }
-    fn read_entry(&self, position: u64) -> Result<Option<Entry<'static>>, BackendError> {
+    fn read_entry(
+        &self,
+        position: u64,
+    ) -> Result<Option<Entry<Box<TransitionRecord>>>, BackendError> {
         self.read_document(&name(position))
     }
     fn read_document<T: serde::de::DeserializeOwned>(
@@ -291,7 +290,7 @@ impl JournalBackend {
                 self.publish(
                     input.record().position,
                     &Entry::Transition {
-                        record: Cow::Borrowed(input.record()),
+                        record: input.record(),
                         head: head.clone(),
                     },
                 )?;
@@ -301,7 +300,7 @@ impl JournalBackend {
             })
         })
     }
-    fn publish(&self, position: u64, entry: &Entry<'_>) -> Result<(), BackendError> {
+    fn publish(&self, position: u64, entry: &Entry<&TransitionRecord>) -> Result<(), BackendError> {
         self.publish_document(&name(position), entry)
     }
     fn publish_document<T: Serialize>(
@@ -646,6 +645,20 @@ mod tests {
             assert_eq!(store.backend().record(1).unwrap().unwrap(), expected_record);
             assert_eq!(store.backend().head().unwrap().unwrap(), expected_head);
             assert!(store.backend().record(2).unwrap().is_none());
+            let expected_entry = json!({
+                "format": "behavior.journal.transition.v1",
+                "record": expected_record,
+                "head": expected_head,
+            });
+            let expected_bytes =
+                behavior_core::canonical::to_canonical_string(&expected_entry).unwrap();
+            assert_eq!(
+                std::fs::read(root.0.join(name(1))).unwrap(),
+                expected_bytes.as_bytes()
+            );
+            let reopened = root.backend();
+            assert_eq!(reopened.record(1).unwrap().unwrap(), expected_record);
+            assert_eq!(reopened.head().unwrap().unwrap(), expected_head);
             println!("trusted={trusted}, complete_product_checks={checks}");
             assert_eq!(
                 checks, 1,
