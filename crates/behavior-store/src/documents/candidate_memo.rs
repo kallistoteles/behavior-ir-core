@@ -26,7 +26,7 @@ pub(crate) fn normalization_work() -> usize {
 const MAX_ENTRIES: usize = 2;
 const MAX_ENCODED_BYTES: usize = 1024 * 1024;
 struct Entry {
-    content: Json,
+    pre_codec_content: Option<Json>,
     candidate: Arc<GovernanceCandidate>,
 }
 #[derive(Default)]
@@ -72,9 +72,9 @@ impl Write for Budget {
 fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {
     let mut budget = Budget(0);
     serde_json::to_writer(&mut budget, content).is_ok()
-        && serde_json::to_writer(&mut budget, &candidate.as_json()).is_ok()
+        && serde_json::to_writer(&mut budget, candidate.as_json_ref()).is_ok()
 }
-fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
+fn compute(content: Json) -> R<(GovernanceCandidate, Option<Json>)> {
     #[cfg(all(test, feature = "validation-work"))]
     NORMALIZATION_WORK.with(|count| count.set(count.get().saturating_add(1)));
     #[cfg(feature = "validation-work")]
@@ -82,8 +82,7 @@ fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
         work.document_hash_calls += 1;
         work.hash_document_json_bytes += content.to_string().len();
     });
-    GovernanceCandidate::from_transition_content(content)
-        .map(Arc::new)
+    GovernanceCandidate::from_owned_transition_content(content)
         .map_err(|error| StoreError::BundleInvalid(error.to_string()))
 }
 /// Called only after the original format/history/state/store prechecks.
@@ -98,7 +97,11 @@ pub(super) fn normalize(
     let hit = memo.as_ref().and_then(|memo| {
         let memo = memo.lock().ok()?;
         memo.entries.iter().find_map(|entry| {
-            let content = entry.content.as_object()?;
+            let content = entry
+                .pre_codec_content
+                .as_ref()
+                .unwrap_or_else(|| entry.candidate.content())
+                .as_object()?;
             (content.len() == header.len()
                 && content.get("record") == Some(record)
                 && content.get("read_facts") == Some(read_facts)
@@ -115,13 +118,18 @@ pub(super) fn normalize(
 
     header.insert("record".into(), serde_json::json!(record));
     header.insert("read_facts".into(), serde_json::json!(read_facts));
-    let content = Json::Object(header);
-    let candidate = compute(&content)?;
+    let (candidate, pre_codec_content) = compute(Json::Object(header))?;
+    let candidate = Arc::new(candidate);
     if let Some(memo) = memo
-        && eligible(&content, &candidate)
+        && eligible(
+            pre_codec_content
+                .as_ref()
+                .unwrap_or_else(|| candidate.content()),
+            &candidate,
+        )
     {
         let entry = Entry {
-            content,
+            pre_codec_content,
             candidate: Arc::clone(&candidate),
         };
         if let Ok(mut memo) = memo.lock() {

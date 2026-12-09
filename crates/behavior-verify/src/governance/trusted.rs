@@ -45,6 +45,12 @@ struct CandidateBody {
     #[serde(rename = "content")]
     _content: serde::de::IgnoredAny,
 }
+enum CandidateHash<'a> {
+    Compute,
+    Constructed(String),
+    BeforeStrictCodec(&'a Json, String),
+}
+
 #[derive(Debug, Clone)]
 pub struct GovernanceCandidate {
     claim: Json,
@@ -53,38 +59,67 @@ pub struct GovernanceCandidate {
 impl GovernanceCandidate {
     pub fn from_json(text: &str) -> R<Self> {
         let claim = legacy_reduction(text)?;
-        Self::from_decoded(claim, None)
+        Self::from_decoded(claim, CandidateHash::Compute)
     }
 
     /// Validate a materialized claim with the same results and errors as its
     /// serialized form. Live authority and commitment remain separate checks.
     pub fn from_value(value: Json) -> R<Self> {
-        Self::from_decoded(Self::strict_claim(value)?, None)
+        Self::from_decoded(Self::strict_claim(value)?, CandidateHash::Compute)
     }
 
     /// Construct a claim from exact transition content using the same preliminary
     /// identity calculation and error messages as Store normalization.
     #[doc(hidden)]
     pub fn from_transition_content(content: &Json) -> Result<Self, CandidateConstructionError> {
+        if behavior_core::canonical::reusable_strict_value_inside(content, 1) {
+            Self::from_shallow_content(content.clone())
+        } else {
+            Self::from_other_content(content)
+        }
+    }
+
+    /// Build a candidate from owned content. A returned input supplies the exact
+    /// pre-codec memo key. Shallow input is moved directly into the claim.
+    #[doc(hidden)]
+    pub fn from_owned_transition_content(
+        content: Json,
+    ) -> Result<(Self, Option<Json>), CandidateConstructionError> {
+        if behavior_core::canonical::reusable_strict_value_inside(&content, 1) {
+            Ok((Self::from_shallow_content(content)?, None))
+        } else {
+            Ok((Self::from_other_content(&content)?, Some(content)))
+        }
+    }
+
+    fn from_shallow_content(content: Json) -> Result<Self, CandidateConstructionError> {
         // The enclosing claim adds one object and two ordinary strings.
-        // On this path the source already has the strict materialized shape.
-        let shallow = behavior_core::canonical::reusable_strict_value_inside(content, 1);
-        let copied = (!shallow)
-            .then(|| serde_json::to_value(content))
-            .transpose()?;
-        let hash_input = copied.as_ref().unwrap_or(content);
-        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, hash_input)?;
+        // The exact value used for the hash becomes the claim's content.
+        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &content)?;
+        let mut claim = serde_json::json!({
+            "format": "behavior.governance_candidate.v2",
+            "content": null,
+            "transition_hash": identity,
+        });
+        claim["content"] = content;
+        Ok(Self::from_decoded(
+            claim,
+            CandidateHash::Constructed(identity),
+        )?)
+    }
+
+    fn from_other_content(content: &Json) -> Result<Self, CandidateConstructionError> {
+        let hash_input = serde_json::to_value(content)?;
+        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &hash_input)?;
         let claim = serde_json::json!({
             "format": "behavior.governance_candidate.v2",
             "content": content,
             "transition_hash": identity,
         });
-        let claim = if shallow {
-            claim
-        } else {
-            Self::strict_claim(claim)?
-        };
-        Ok(Self::from_decoded(claim, Some((hash_input, identity)))?)
+        Ok(Self::from_decoded(
+            Self::strict_claim(claim)?,
+            CandidateHash::BeforeStrictCodec(&hash_input, identity),
+        )?)
     }
 
     fn strict_claim(value: Json) -> R<Json> {
@@ -94,7 +129,7 @@ impl GovernanceCandidate {
         })
     }
 
-    fn from_decoded(claim: Json, hashed_content: Option<(&Json, String)>) -> R<Self> {
+    fn from_decoded(claim: Json, hashed_content: CandidateHash<'_>) -> R<Self> {
         // Decode the same closed three-field envelope without materializing
         // its complete content again. All content validation and identity
         // checks below still run against the original immutable value.
@@ -389,7 +424,8 @@ impl GovernanceCandidate {
             }
         }
         let identity = match hashed_content {
-            Some((hashed, identity))
+            CandidateHash::Constructed(identity) => identity,
+            CandidateHash::BeforeStrictCodec(hashed, identity)
                 if behavior_core::canonical::same_json_order(content, hashed) =>
             {
                 identity
@@ -403,6 +439,10 @@ impl GovernanceCandidate {
     }
     pub fn as_json(&self) -> Json {
         self.claim.clone()
+    }
+    #[doc(hidden)]
+    pub fn as_json_ref(&self) -> &Json {
+        &self.claim
     }
     pub fn hash(&self) -> &str {
         &self.identity
