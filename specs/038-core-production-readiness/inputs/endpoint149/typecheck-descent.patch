@@ -1,0 +1,291 @@
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -413,6 +413,13 @@
+     }
+ 
+     fn expr(&mut self, w: &WExpr) -> Option<Expr> {
++        match &w.kind {
++            WExprKind::Op { op, args } => self.operator(op, args, &w.loc),
++            _ => self.non_operator(w),
++        }
++    }
++
++    fn non_operator(&mut self, w: &WExpr) -> Option<Expr> {
+         let loc = &w.loc;
+         match &w.kind {
+             WExprKind::Lit { ty, value } => {
+@@ -669,149 +676,151 @@
+                 mapping,
+                 strict,
+             } => self.enum_map(arg, to, mapping, *strict, loc),
+-            WExprKind::Op {
+-                op: OpName::Union | OpName::Intersection | OpName::Difference,
+-                ..
+-            } => {
++            WExprKind::Op { .. } => unreachable!("operators are handled by expr"),
++        }
++    }
++
++    fn operator(&mut self, op: &OpName, args: &[WExpr], loc: &Loc) -> Option<Expr> {
++        match op {
++            OpName::Union | OpName::Intersection | OpName::Difference => {
+                 self.err(
+                     "TYPE_MISMATCH",
+                     "a query is not a value; use count, any, all, sum, min, max or unique",
+                     loc,
+                 );
+-                None
+-            }
+-            WExprKind::Op {
+-                op: OpName::Count,
+-                args,
+-            } => {
++                return None;
++            }
++            OpName::Count => {
+                 if !self.relational_allowed(loc) {
+                     return None;
+                 }
+                 let q = self.query(args.first()?)?;
+-                Some(Expr::new(
++                return Some(Expr::new(
+                     ExprKind::Count(Box::new(q)),
+                     Type::Int,
+                     loc.clone(),
+-                ))
+-            }
+-            WExprKind::Op {
+-                op: OpName::Exists | OpName::Referenced,
+-                ..
+-            } if self.lambda => {
++                ));
++            }
++            OpName::Exists | OpName::Referenced if self.lambda => {
+                 self.err(
+                     "NON_LOCAL_PREDICATE",
+                     "a query predicate reads only the candidate, captured values, inputs and \
+                      context; `exists` and `referenced` read other entities",
+                     loc,
+                 );
+-                None
+-            }
+-            WExprKind::Op { op, args } => {
+-                let mut typed = Vec::new();
+-                let mut failed = false;
+-                for a in args {
+-                    match self.expr(a) {
+-                        Some(e) => typed.push(e),
+-                        None => failed = true,
+-                    }
+-                }
+-                if failed {
+-                    return None;
+-                }
+-                let operands: Vec<Type> = typed.iter().map(|e| e.ty.clone()).collect();
+-                if matches!(op, OpName::Exists | OpName::Referenced) {
+-                    // `exists` takes `Id<T>` or `Option<Id<T>>`; `referenced` takes `Id<T>`.
+-                    let ok = match (&operands[..], op) {
+-                        ([Type::Id(_)], _) => true,
+-                        ([Type::Option(inner)], OpName::Exists) => {
+-                            matches!(inner.as_ref(), Type::Id(_))
+-                        }
+-                        _ => false,
+-                    };
+-                    if !ok {
+-                        self.type_error(TypeCode::TypeMismatch, op_label(*op), &operands, loc);
+-                        return None;
+-                    }
+-                    let arg = Box::new(typed.pop()?);
+-                    let kind = if *op == OpName::Exists {
+-                        ExprKind::Exists(arg)
+-                    } else {
+-                        ExprKind::Referenced(arg)
+-                    };
+-                    return Some(Expr::new(kind, Type::Bool, loc.clone()));
+-                }
+-                let sig = match op {
+-                    OpName::Eq => OpSig::Cmp(CmpOp::Eq),
+-                    OpName::Ne => OpSig::Cmp(CmpOp::Ne),
+-                    OpName::Lt => OpSig::Cmp(CmpOp::Lt),
+-                    OpName::Le => OpSig::Cmp(CmpOp::Le),
+-                    OpName::Gt => OpSig::Cmp(CmpOp::Gt),
+-                    OpName::Ge => OpSig::Cmp(CmpOp::Ge),
+-                    OpName::Add => OpSig::Arith(ArithOp::Add),
+-                    OpName::Sub => OpSig::Arith(ArithOp::Sub),
+-                    OpName::Mul => OpSig::Arith(ArithOp::Mul),
+-                    OpName::Div => OpSig::Arith(ArithOp::Div),
+-                    OpName::And => OpSig::And,
+-                    OpName::Or => OpSig::Or,
+-                    OpName::Not => OpSig::Not,
+-                    OpName::IsNone => OpSig::IsNone,
+-                    OpName::IsSome => OpSig::IsSome,
+-                    OpName::Some => OpSig::Some,
+-                    OpName::ToDecimal => OpSig::ToDecimal,
+-                    OpName::Unwrap => OpSig::Unwrap,
+-                    OpName::ValueOr => OpSig::ValueOr,
+-                    OpName::Exists
+-                    | OpName::Referenced
+-                    | OpName::Count
+-                    | OpName::Union
+-                    | OpName::Intersection
+-                    | OpName::Difference => return None,
+-                };
+-                let (ty, convs) = match type_of_op(&sig, &operands) {
+-                    Ok(r) => r,
+-                    Err(code) => {
+-                        self.type_error(code, op_label(*op), &operands, loc);
+-                        return None;
+-                    }
+-                };
+-                let mut xs: Vec<Expr> = typed
+-                    .into_iter()
+-                    .zip(convs)
+-                    .map(|(e, c)| convert(e, c))
+-                    .collect();
+-                let l = loc.clone();
+-                let b = |e: Expr| Box::new(e);
+-                let expr = match (op, xs.len()) {
+-                    (OpName::Some, 1) => return xs.pop().map(|e| make_some(e, loc)),
+-                    (OpName::ToDecimal, 1) => return xs.pop().map(|e| make_to_decimal(e, loc)),
+-                    (OpName::Unwrap, 1) => {
+-                        let e = xs.pop()?;
+-                        match e.kind {
+-                            ExprKind::Lit(v) => Expr::new(ExprKind::Lit(v), ty, l),
+-                            _ => Expr::new(ExprKind::Unwrap(b(e)), ty, l),
+-                        }
+-                    }
+-                    (OpName::Not, 1) => Expr::new(ExprKind::Not(b(xs.pop()?)), ty, l),
+-                    (OpName::IsNone, 1) => Expr::new(ExprKind::IsNone(b(xs.pop()?)), ty, l),
+-                    (OpName::IsSome, 1) => Expr::new(ExprKind::IsSome(b(xs.pop()?)), ty, l),
+-                    (OpName::And, _) => Expr::new(ExprKind::And(xs), ty, l),
+-                    (OpName::Or, _) => Expr::new(ExprKind::Or(xs), ty, l),
+-                    (_, 2) => {
+-                        let second = xs.pop()?;
+-                        let first = xs.pop()?;
+-                        let kind = match &sig {
+-                            OpSig::Cmp(c) => ExprKind::Cmp(*c, b(first), b(second)),
+-                            OpSig::Arith(a) => ExprKind::Arith(*a, b(first), b(second)),
+-                            OpSig::ValueOr => ExprKind::ValueOr(b(first), b(second)),
+-                            _ => return None,
+-                        };
+-                        Expr::new(kind, ty, l)
+-                    }
++                return None;
++            }
++            _ => {}
++        }
++        let mut typed = Vec::new();
++        let mut failed = false;
++        for a in args {
++            match self.expr(a) {
++                Some(e) => typed.push(e),
++                None => failed = true,
++            }
++        }
++        if failed {
++            return None;
++        }
++        self.finish_operator(op, typed, loc)
++    }
++
++    // Construct the typed operator after checking its children, so that
++    // recursive descent does not retain this frame.
++    fn finish_operator(&mut self, op: &OpName, mut typed: Vec<Expr>, loc: &Loc) -> Option<Expr> {
++        let operands: Vec<Type> = typed.iter().map(|e| e.ty.clone()).collect();
++        if matches!(op, OpName::Exists | OpName::Referenced) {
++            // `exists` takes `Id<T>` or `Option<Id<T>>`; `referenced` takes `Id<T>`.
++            let ok = match (&operands[..], op) {
++                ([Type::Id(_)], _) => true,
++                ([Type::Option(inner)], OpName::Exists) => {
++                    matches!(inner.as_ref(), Type::Id(_))
++                }
++                _ => false,
++            };
++            if !ok {
++                self.type_error(TypeCode::TypeMismatch, op_label(*op), &operands, loc);
++                return None;
++            }
++            let arg = Box::new(typed.pop()?);
++            let kind = if *op == OpName::Exists {
++                ExprKind::Exists(arg)
++            } else {
++                ExprKind::Referenced(arg)
++            };
++            return Some(Expr::new(kind, Type::Bool, loc.clone()));
++        }
++        let sig = match op {
++            OpName::Eq => OpSig::Cmp(CmpOp::Eq),
++            OpName::Ne => OpSig::Cmp(CmpOp::Ne),
++            OpName::Lt => OpSig::Cmp(CmpOp::Lt),
++            OpName::Le => OpSig::Cmp(CmpOp::Le),
++            OpName::Gt => OpSig::Cmp(CmpOp::Gt),
++            OpName::Ge => OpSig::Cmp(CmpOp::Ge),
++            OpName::Add => OpSig::Arith(ArithOp::Add),
++            OpName::Sub => OpSig::Arith(ArithOp::Sub),
++            OpName::Mul => OpSig::Arith(ArithOp::Mul),
++            OpName::Div => OpSig::Arith(ArithOp::Div),
++            OpName::And => OpSig::And,
++            OpName::Or => OpSig::Or,
++            OpName::Not => OpSig::Not,
++            OpName::IsNone => OpSig::IsNone,
++            OpName::IsSome => OpSig::IsSome,
++            OpName::Some => OpSig::Some,
++            OpName::ToDecimal => OpSig::ToDecimal,
++            OpName::Unwrap => OpSig::Unwrap,
++            OpName::ValueOr => OpSig::ValueOr,
++            OpName::Exists
++            | OpName::Referenced
++            | OpName::Count
++            | OpName::Union
++            | OpName::Intersection
++            | OpName::Difference => return None,
++        };
++        let (ty, convs) = match type_of_op(&sig, &operands) {
++            Ok(r) => r,
++            Err(code) => {
++                self.type_error(code, op_label(*op), &operands, loc);
++                return None;
++            }
++        };
++        let mut xs: Vec<Expr> = typed
++            .into_iter()
++            .zip(convs)
++            .map(|(e, c)| convert(e, c))
++            .collect();
++        let l = loc.clone();
++        let b = |e: Expr| Box::new(e);
++        let expr = match (op, xs.len()) {
++            (OpName::Some, 1) => return xs.pop().map(|e| make_some(e, loc)),
++            (OpName::ToDecimal, 1) => return xs.pop().map(|e| make_to_decimal(e, loc)),
++            (OpName::Unwrap, 1) => {
++                let e = xs.pop()?;
++                match e.kind {
++                    ExprKind::Lit(v) => Expr::new(ExprKind::Lit(v), ty, l),
++                    _ => Expr::new(ExprKind::Unwrap(b(e)), ty, l),
++                }
++            }
++            (OpName::Not, 1) => Expr::new(ExprKind::Not(b(xs.pop()?)), ty, l),
++            (OpName::IsNone, 1) => Expr::new(ExprKind::IsNone(b(xs.pop()?)), ty, l),
++            (OpName::IsSome, 1) => Expr::new(ExprKind::IsSome(b(xs.pop()?)), ty, l),
++            (OpName::And, _) => Expr::new(ExprKind::And(xs), ty, l),
++            (OpName::Or, _) => Expr::new(ExprKind::Or(xs), ty, l),
++            (_, 2) => {
++                let second = xs.pop()?;
++                let first = xs.pop()?;
++                let kind = match &sig {
++                    OpSig::Cmp(c) => ExprKind::Cmp(*c, b(first), b(second)),
++                    OpSig::Arith(a) => ExprKind::Arith(*a, b(first), b(second)),
++                    OpSig::ValueOr => ExprKind::ValueOr(b(first), b(second)),
+                     _ => return None,
+                 };
+-                Some(expr)
+-            }
+-        }
++                Expr::new(kind, ty, l)
++            }
++            _ => return None,
++        };
++        Some(expr)
+     }
+ 
+     /// Reports `QUERY_NOT_ALLOWED` where relational forms are not allowed.

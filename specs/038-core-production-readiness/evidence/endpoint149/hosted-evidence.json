@@ -1,0 +1,560 @@
+{
+  "host149-pr": {
+    "number": 41,
+    "url": "https://github.com/kallistoteles/behavior-ir-core/pull/41",
+    "head": "56bd66a0010003cd23cec6fe70c9a8b460978fde",
+    "base": "458d6fe9854d9229ad522213588587c0719177ad",
+    "merge": null
+  },
+  "host149-runtime": {
+    "run": {
+      "id": 48388968827,
+      "path": ".github/workflows/core-ci.yml",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "event": "pull_request",
+      "head_sha": "56bd66a0010003cd23cec6fe70c9a8b460978fde",
+      "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48388968827"
+    },
+    "jobs": [
+      {
+        "id": 148607161437,
+        "name": "consumer",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-09T19:42:02Z",
+        "completed_at": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T19:42:03Z",
+            "completed_at": "2026-12-09T19:42:06Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T19:42:06Z",
+            "completed_at": "2026-12-09T19:42:12Z"
+          },
+          {
+            "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T19:42:12Z",
+            "completed_at": "2026-12-09T19:42:21Z"
+          },
+          {
+            "name": "Run nix develop -c scripts/check-consumer.sh",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 4,
+            "started_at": "2026-12-09T19:42:21Z",
+            "completed_at": null
+          },
+          {
+            "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          }
+        ]
+      },
+      {
+        "id": 148607162030,
+        "name": "gates",
+        "status": "in_progress",
+        "conclusion": null,
+        "started_at": "2026-12-09T19:42:02Z",
+        "completed_at": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-09T19:42:03Z",
+            "completed_at": "2026-12-09T19:42:06Z"
+          },
+          {
+            "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-09T19:42:06Z",
+            "completed_at": "2026-12-09T19:42:12Z"
+          },
+          {
+            "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-09T19:42:12Z",
+            "completed_at": "2026-12-09T19:42:19Z"
+          },
+          {
+            "name": "Run nix develop -c scripts/gates.sh",
+            "status": "in_progress",
+            "conclusion": null,
+            "number": 4,
+            "started_at": "2026-12-09T19:42:19Z",
+            "completed_at": null
+          },
+          {
+            "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+            "status": "pending",
+            "conclusion": null,
+            "number": 7,
+            "started_at": null,
+            "completed_at": null
+          },
+          {
+            "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+            "status": "pending",
+            "conclusion": null,
+            "number": 8,
+            "started_at": null,
+            "completed_at": null
+          }
+        ]
+      }
+    ],
+    "merge": {
+      "sha": "d593000ccb15ba51a9013531b44253c138f5ddcc",
+      "tree": "b6fe15b8ce0d73d3592ab5a522b6fdc1197eb731",
+      "parents": [
+        "458d6fe9854d9229ad522213588587c0719177ad",
+        "56bd66a0010003cd23cec6fe70c9a8b460978fde"
+      ]
+    }
+  },
+  "host149-consumer-evidence": [
+    {
+      "job_id": 148607161437,
+      "groups": 31,
+      "counts": [
+        143,
+        0,
+        0
+      ],
+      "marker": "2026-12-09T19:44:13.2229348Z check-consumer: OK",
+      "test_results": [
+        "2026-12-09T19:43:50.6506151Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-09T19:43:50.6709093Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:43:50.8359568Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "2026-12-09T19:43:50.9353937Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "2026-12-09T19:43:51.1568159Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s",
+        "2026-12-09T19:43:54.9541383Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.80s",
+        "2026-12-09T19:43:55.1120076Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "2026-12-09T19:43:57.4557258Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.34s",
+        "2026-12-09T19:43:57.4640681Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "2026-12-09T19:43:57.5023500Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "2026-12-09T19:43:57.6399347Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "2026-12-09T19:43:57.7843685Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "2026-12-09T19:43:57.9224633Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "2026-12-09T19:43:57.9423308Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:43:58.1084702Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "2026-12-09T19:43:58.6797503Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s",
+        "2026-12-09T19:44:00.4336336Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.75s",
+        "2026-12-09T19:44:00.7813013Z test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s",
+        "2026-12-09T19:44:00.9062069Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+        "2026-12-09T19:44:01.3105515Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s",
+        "2026-12-09T19:44:01.5053375Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s",
+        "2026-12-09T19:44:01.5357386Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "2026-12-09T19:44:01.7087412Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s",
+        "2026-12-09T19:44:01.7321044Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:44:01.7520845Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:44:11.2338560Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.48s",
+        "2026-12-09T19:44:12.2187841Z test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s",
+        "2026-12-09T19:44:13.0201595Z test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s",
+        "2026-12-09T19:44:13.1324104Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+        "2026-12-09T19:44:13.2072028Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "2026-12-09T19:44:13.2184263Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "job_id": 148609615017,
+      "groups": 31,
+      "counts": [
+        143,
+        0,
+        0
+      ],
+      "marker": "2026-12-09T19:48:01.9122136Z check-consumer: OK",
+      "test_results": [
+        "2026-12-09T19:47:28.8200527Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-09T19:47:28.8406787Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:47:29.0550553Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s",
+        "2026-12-09T19:47:29.2226436Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s",
+        "2026-12-09T19:47:29.4942945Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s",
+        "2026-12-09T19:47:34.5248948Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.03s",
+        "2026-12-09T19:47:34.8057319Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s",
+        "2026-12-09T19:47:41.5626404Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.75s",
+        "2026-12-09T19:47:41.5719900Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "2026-12-09T19:47:41.6189441Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s",
+        "2026-12-09T19:47:41.7949244Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s",
+        "2026-12-09T19:47:41.9733370Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s",
+        "2026-12-09T19:47:42.1527494Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s",
+        "2026-12-09T19:47:42.1791814Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:47:42.2712202Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+        "2026-12-09T19:47:42.3983379Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s",
+        "2026-12-09T19:47:44.7128518Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s",
+        "2026-12-09T19:47:45.1438120Z test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s",
+        "2026-12-09T19:47:45.3235618Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s",
+        "2026-12-09T19:47:45.8518620Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s",
+        "2026-12-09T19:47:46.1087808Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s",
+        "2026-12-09T19:47:46.1463921Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s",
+        "2026-12-09T19:47:46.3701745Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s",
+        "2026-12-09T19:47:46.3999827Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "2026-12-09T19:47:46.4239516Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:47:59.2682202Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 12.84s",
+        "2026-12-09T19:48:00.6076727Z test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s",
+        "2026-12-09T19:48:01.6471338Z test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s",
+        "2026-12-09T19:48:01.7943205Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "2026-12-09T19:48:01.8947193Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "2026-12-09T19:48:01.9062307Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    {
+      "job_id": 148611963430,
+      "groups": 31,
+      "counts": [
+        143,
+        0,
+        0
+      ],
+      "marker": "2026-12-09T19:50:58.0516110Z check-consumer: OK",
+      "test_results": [
+        "2026-12-09T19:50:33.5246107Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "2026-12-09T19:50:33.5414176Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:50:33.6998069Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "2026-12-09T19:50:33.8131532Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s",
+        "2026-12-09T19:50:34.0574267Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s",
+        "2026-12-09T19:50:37.5484909Z test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.49s",
+        "2026-12-09T19:50:37.9594961Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s",
+        "2026-12-09T19:50:39.8312432Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.87s",
+        "2026-12-09T19:50:39.8392818Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "2026-12-09T19:50:39.8720141Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "2026-12-09T19:50:39.9944361Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+        "2026-12-09T19:50:40.1216656Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s",
+        "2026-12-09T19:50:40.2554968Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s",
+        "2026-12-09T19:50:40.2732897Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:50:40.3476474Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "2026-12-09T19:50:40.4421080Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s",
+        "2026-12-09T19:50:42.1370053Z test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.69s",
+        "2026-12-09T19:50:42.4579477Z test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s",
+        "2026-12-09T19:50:42.5774758Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s",
+        "2026-12-09T19:50:45.6797402Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.10s",
+        "2026-12-09T19:50:45.8652130Z test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s",
+        "2026-12-09T19:50:45.8923746Z test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s",
+        "2026-12-09T19:50:46.0422772Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s",
+        "2026-12-09T19:50:46.0635658Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:50:46.0813449Z test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "2026-12-09T19:50:56.0883646Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.01s",
+        "2026-12-09T19:50:57.1533303Z test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s",
+        "2026-12-09T19:50:57.8575760Z test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.70s",
+        "2026-12-09T19:50:57.9642566Z test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s",
+        "2026-12-09T19:50:58.0325872Z test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s",
+        "2026-12-09T19:50:58.0452669Z test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    }
+  ],
+  "host149-gates-first-summary": {
+    "job_id": 148607162030,
+    "matched_lines": [
+      "2026-12-09T19:42:15.3276427Z Failed to save: Unable to reserve cache with key determinatesystem-nix-installer-x86_64-linux-a6ba800e7a0503cbe81f0813210b5cd4, another job may be creating this cache.",
+      "2026-12-09T19:42:47.9193438Z gates: cargo fmt",
+      "2026-12-09T19:42:49.3221615Z gates: clippy",
+      "2026-12-09T19:42:59.8491367Z error: couldn't read `crates/behavior-verify/src/encode/../../../../specs/028-query-summary-congruence/evidence/minimal.json`: No such file or directory (os error 2)",
+      "2026-12-09T19:43:02.2294353Z error: could not compile `behavior-verify` (lib test) due to 1 previous error",
+      "2026-12-09T19:43:02.4036898Z gates: FAILED clippy"
+    ],
+    "log_lines": 349
+  },
+  "host149-gates-second-summary": {
+    "job_id": 148609615820,
+    "matched_lines": [
+      "2026-12-09T19:46:10.4201165Z gates: cargo fmt",
+      "2026-12-09T19:46:11.8082645Z gates: clippy",
+      "2026-12-09T19:46:27.1689544Z error: large size difference between variants",
+      "2026-12-09T19:46:27.4729832Z error: could not compile `behavior-store` (lib) due to 1 previous error",
+      "2026-12-09T19:46:29.6594605Z error: could not compile `behavior-store` (lib test) due to 1 previous error",
+      "2026-12-09T19:46:29.7015866Z gates: FAILED clippy"
+    ],
+    "log_lines": 374
+  },
+  "host149-clippy-excerpt": [
+    "2026-12-09T19:46:27.1689544Z error: large size difference between variants",
+    "2026-12-09T19:46:27.1749431Z   --> crates/behavior-store/src/journal.rs:26:1",
+    "2026-12-09T19:46:27.1779018Z    |",
+    "2026-12-09T19:46:27.1808874Z 26 | /   enum Entry<'a> {",
+    "2026-12-09T19:46:27.1869038Z 27 | |       #[serde(rename = \"behavior.journal.creation.v1\")]",
+    "2026-12-09T19:46:27.1898917Z 28 | | /     Creation {",
+    "2026-12-09T19:46:27.1899512Z 29 | | |         genesis: Box<Genesis>,",
+    "2026-12-09T19:46:27.1928714Z 30 | | |         head: Head,",
+    "2026-12-09T19:46:27.1929169Z 31 | | |         seed: Vec<EntityVersion>,",
+    "2026-12-09T19:46:27.1929722Z 32 | | |         refs: Vec<RefChange>,",
+    "2026-12-09T19:46:27.1930077Z 33 | | |     },",
+    "2026-12-09T19:46:27.1930474Z    | | |_____- the second-largest variant contains at least 240 bytes",
+    "2026-12-09T19:46:27.1931010Z 34 | |       #[serde(rename = \"behavior.journal.transition.v1\")]",
+    "2026-12-09T19:46:27.1931454Z 35 | | /     Transition {",
+    "2026-12-09T19:46:27.1931848Z 36 | | |         record: Cow<'a, TransitionRecord>,",
+    "2026-12-09T19:46:27.1932270Z 37 | | |         head: Head,",
+    "2026-12-09T19:46:27.1932860Z 38 | | |     },",
+    "2026-12-09T19:46:27.1933220Z    | | |_____- the largest variant contains at least 1600 bytes",
+    "2026-12-09T19:46:27.1933567Z 39 | |   }",
+    "2026-12-09T19:46:27.1933883Z    | |___^ the entire enum is at least 1600 bytes",
+    "2026-12-09T19:46:27.1934244Z    |",
+    "2026-12-09T19:46:27.1934775Z    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.98.0/index.html#large_enum_variant",
+    "2026-12-09T19:46:27.1950100Z    = note: `-D clippy::large-enum-variant` implied by `-D warnings`",
+    "2026-12-09T19:46:27.1951143Z    = help: to override `-D warnings` add `#[allow(clippy::large_enum_variant)]`",
+    "2026-12-09T19:46:27.1951940Z help: consider boxing the large fields or introducing indirection in some other way to reduce the total size of the enum",
+    "2026-12-09T19:46:27.1952542Z    |",
+    "2026-12-09T19:46:27.1952908Z 36 -         record: Cow<'a, TransitionRecord>,",
+    "2026-12-09T19:46:27.1953370Z 36 +         record: Box<Cow<'a, TransitionRecord>>,",
+    "2026-12-09T19:46:27.1953809Z    |",
+    "2026-12-09T19:46:27.1953962Z ",
+    "2026-12-09T19:46:27.4729832Z error: could not compile `behavior-store` (lib) due to 1 previous error",
+    "2026-12-09T19:46:29.6594605Z error: could not compile `behavior-store` (lib test) due to 1 previous error"
+  ],
+  "host149-second-run": {
+    "merge_sha": "542dc830f6b047d5c3990db83f00c74b32d9b08d",
+    "tree": "1a7a7e2e5d381c36c2523574f11375e9d09db9dc",
+    "runs": [
+      {
+        "id": 48389654041,
+        "path": ".github/workflows/core-ci.yml",
+        "status": "in_progress",
+        "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48389654041",
+        "conclusion": null,
+        "run_attempt": 1
+      }
+    ]
+  },
+  "host149-journal-fix-commit": {
+    "sha": "7d66e4dde468245478547f55ca8c956066fd77c1",
+    "branch": "research/038-composed-ci-20261209",
+    "tree": "34f53ab667a9fdcee0b5a470ba4198f196dd6b0c",
+    "parent": "5f1814d4f669abf91b7e960e33e1dbe231cb9a33"
+  },
+  "host149-journal-fix": {
+    "sha": "2cebbc0608d925d4a4d1a9b164592816dff739e1",
+    "sha256": "547cb71baeb732d97a1e16b2d8dea2782c8c000319a966754f7bd1965852c4b8",
+    "size": 49579,
+    "base": "1a7a7e2e5d381c36c2523574f11375e9d09db9dc",
+    "tree": "34f53ab667a9fdcee0b5a470ba4198f196dd6b0c"
+  },
+  "host149-third-run": {
+    "merge_sha": "0eaf32d1e7bb307b5124ec1d888d3817895cfc90",
+    "tree": "34f53ab667a9fdcee0b5a470ba4198f196dd6b0c",
+    "runs": [
+      {
+        "id": 48390297139,
+        "path": ".github/workflows/core-ci.yml",
+        "status": "in_progress",
+        "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48390297139",
+        "conclusion": null,
+        "run_attempt": 1
+      }
+    ]
+  },
+  "host149-gates-third-summary": {
+    "job_id": 148611962841,
+    "matched_lines": [
+      "2026-12-09T19:49:37.5151657Z gates: cargo fmt",
+      "2026-12-09T19:49:38.9106421Z gates: clippy",
+      "2026-12-09T19:50:02.5816932Z gates: cargo test",
+      "2026-12-09T19:54:40.5638087Z fatal runtime error: stack overflow, aborting",
+      "2026-12-09T19:54:40.7984039Z error: test failed, to rerun pass `-p behavior-store --test journal_backend`",
+      "2026-12-09T19:54:40.8039096Z gates: FAILED cargo test"
+    ],
+    "failures": [],
+    "log_lines": 1016,
+    "counts": [
+      949,
+      0,
+      10
+    ],
+    "groups": 131
+  },
+  "host149-stack-excerpt": [
+    "2026-12-09T19:54:40.2013783Z ",
+    "2026-12-09T19:54:40.2014230Z running 1 test",
+    "2026-12-09T19:54:40.2014610Z i",
+    "2026-12-09T19:54:40.2014991Z test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+    "2026-12-09T19:54:40.2015455Z ",
+    "2026-12-09T19:54:40.2015990Z test: three_binding_invocation_adds_at_most_ten_percent_over_legacy_evaluation, ignore_message: release-mode invocation wrapper performance (012 T037)",
+    "2026-12-09T19:54:40.2016536Z ",
+    "2026-12-09T19:54:40.2066074Z ",
+    "2026-12-09T19:54:40.2066188Z running 3 tests",
+    "2026-12-09T19:54:40.4179734Z ...",
+    "2026-12-09T19:54:40.4180338Z test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s",
+    "2026-12-09T19:54:40.4180693Z ",
+    "2026-12-09T19:54:40.4226668Z ",
+    "2026-12-09T19:54:40.4227508Z running 23 tests",
+    "2026-12-09T19:54:40.5636758Z ",
+    "2026-12-09T19:54:40.5637437Z thread 'admitted_deep_builder_program_recovery_uses_exact_known_source' (41857) has overflowed its stack",
+    "2026-12-09T19:54:40.5638087Z fatal runtime error: stack overflow, aborting",
+    "2026-12-09T19:54:40.7984039Z error: test failed, to rerun pass `-p behavior-store --test journal_backend`",
+    "2026-12-09T19:54:40.7984476Z ",
+    "2026-12-09T19:54:40.7984729Z Caused by:",
+    "2026-12-09T19:54:40.7985801Z   process didn't exit successfully: `/home/runner/work/behavior-ir-core/behavior-ir-core/target/debug/deps/journal_backend-56a2c6df39527cf1 --quiet` (signal: 6, SIGABRT: process abort signal)",
+    "2026-12-09T19:54:40.8039096Z gates: FAILED cargo test",
+    "2026-12-09T19:54:40.8139373Z ..",
+    "2026-12-09T19:54:40.8177836Z ##[error]Process completed with exit code 1.",
+    "2026-12-09T19:54:40.8426402Z Post job cleanup.",
+    "2026-12-09T19:54:41.5783733Z Determinate Systems, Inc. | Status Status",
+    "2026-12-09T19:54:41.5784729Z \ud83d\udee0\ufe0f resolved: TLS Key + Configuration Migration (https://status.determinate.systems/incidents/3cc573ff-c68e-49e5-a778-67da83eb5ee2)",
+    "2026-12-09T19:54:41.5785566Z See: https://status.determinate.systems/",
+    "2026-12-09T19:54:41.5785749Z ",
+    "2026-12-09T19:54:41.5798028Z [command]/usr/bin/sudo mkdir -p /var/lib/determinate",
+    "2026-12-09T19:54:42.4327101Z Post job cleanup.",
+    "2026-12-09T19:54:42.4979148Z [command]/usr/bin/git version",
+    "2026-12-09T19:54:42.5036596Z git version 2.56.1"
+  ],
+  "host149-recovery-probe": {
+    "sha": "92311d80aea0bd7079e618b12294699e4d5cc96f",
+    "sha256": "8f9c07bcf9b1f69e74d6ecc84bc98d82f461ad6a201d9127b56a0aae9d50fc99",
+    "size": 61738,
+    "path": "crates/behavior-store/tests/journal_backend.rs",
+    "tree": "e2424e75bc4c6faa9f4b04c21e92bd4dc0fd304c",
+    "parent": "7d66e4dde468245478547f55ca8c956066fd77c1",
+    "branch": "research/038-composed-ci-20261209"
+  },
+  "host149-stack-run": {
+    "merge_sha": "de8427eb98211182091776fda8658bb8187f5f01",
+    "tree": "e2424e75bc4c6faa9f4b04c21e92bd4dc0fd304c",
+    "runs": [
+      {
+        "id": 48392086243,
+        "path": ".github/workflows/core-ci.yml",
+        "status": "in_progress",
+        "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48392086243",
+        "conclusion": null,
+        "run_attempt": 1
+      }
+    ]
+  },
+  "host149-stack-run-summary": {
+    "job_id": 148618413567,
+    "matched_lines": [
+      "2026-12-09T19:58:43.4999943Z gates: cargo fmt",
+      "2026-12-09T19:58:44.8841074Z gates: clippy",
+      "2026-12-09T19:59:07.3104053Z gates: cargo test",
+      "2026-12-09T20:03:42.2950923Z core149-deep-recovery construct-module",
+      "2026-12-09T20:03:42.2970223Z core149-deep-recovery start-builder",
+      "2026-12-09T20:03:42.3114683Z thread 'admitted_deep_builder_program_recovery_uses_exact_known_source' (41867) has overflowed its stack",
+      "2026-12-09T20:03:42.3115269Z fatal runtime error: stack overflow, aborting",
+      "2026-12-09T20:03:42.5478956Z error: test failed, to rerun pass `-p behavior-store --test journal_backend`",
+      "2026-12-09T20:03:42.5542816Z gates: FAILED cargo test"
+    ],
+    "log_lines": 1016
+  },
+  "host149-typecheck-fix": {
+    "blob": "5cb025068caa22c9fa5737bf53066d800b7fb56d",
+    "sha256": "5412ae4fa7e1cff46ff1eefa1c7401bcedc00240abfc11a3bef8c769625d256a",
+    "size": 84009,
+    "path": "crates/behavior-core/src/admit/typecheck.rs",
+    "tree": "71b514c0598975b194712627c620f61805b0f81c",
+    "sha": "a5f58ee47ca6b5210fd4958ffdf728144ec5e0db",
+    "parent": "92311d80aea0bd7079e618b12294699e4d5cc96f",
+    "branch": "research/038-composed-ci-20261209",
+    "old_tree": "e2424e75bc4c6faa9f4b04c21e92bd4dc0fd304c"
+  },
+  "host149-typecheck-run": {
+    "merge_sha": "cda25e4fd7d22f3f16762d837b07857ca59bdca6",
+    "tree": "71b514c0598975b194712627c620f61805b0f81c",
+    "runs": [
+      {
+        "id": 48393754365,
+        "path": ".github/workflows/core-ci.yml",
+        "status": "in_progress",
+        "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48393754365",
+        "conclusion": null,
+        "run_attempt": 1
+      }
+    ]
+  },
+  "host149-typecheck-jobs": [
+    {
+      "id": 148624376301,
+      "name": "gates",
+      "status": "in_progress",
+      "conclusion": null,
+      "stage": {
+        "name": "Run nix develop -c scripts/gates.sh",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 4
+      }
+    },
+    {
+      "id": 148624377049,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success",
+      "stage": {
+        "name": "Run nix develop -c scripts/check-consumer.sh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      }
+    }
+  ],
+  "host149-clean-typecheck": {
+    "tree": "e6f419239ac9bcafd0fe2f4bb105157b8f82592d",
+    "sha": "1cdf9fab7eca2e875fbcd97a9a14f1e48109ebe1",
+    "parent": "a5f58ee47ca6b5210fd4958ffdf728144ec5e0db",
+    "branch": "research/038-composed-ci-20261209",
+    "restored": {
+      "path": "crates/behavior-store/tests/journal_backend.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0cd730e3fad21161a49f3e22eca93effd410806"
+    }
+  },
+  "host149-current-branches": [
+    {
+      "branch": "research/038-native954-ci-base-20261209",
+      "sha": "38464d34e221d24aacef731201e3a048d5e5bdd2"
+    },
+    {
+      "branch": "research/038-composed-ci-20261209",
+      "sha": "5f1814d4f669abf91b7e960e33e1dbe231cb9a33"
+    }
+  ],
+  "captured_at": "2026-12-09T20:19:15.118266+00:00",
+  "scope": "Research draft PR and actual workflow evidence; native local admission unchanged; no deployment",
+  "expected_canonical_gate_names": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests"
+  ],
+  "frozen_workload_qualification": false
+}
