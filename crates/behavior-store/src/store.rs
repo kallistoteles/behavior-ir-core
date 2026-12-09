@@ -246,7 +246,11 @@ impl<B: Backend> Store<B> {
     pub(crate) fn hash_transition(&self, record: TransitionRecord) -> R<HashedTransition> {
         let record = Arc::new(record);
         let hash = self.retained_record_hash(Arc::clone(&record))?;
-        Ok(HashedTransition { record, hash })
+        Ok(HashedTransition {
+            record,
+            hash,
+            journal_text: None,
+        })
     }
 
     pub(crate) fn history_with_head(
@@ -757,6 +761,8 @@ pub struct Committed {
 pub struct HashedTransition {
     record: Arc<TransitionRecord>,
     hash: String,
+    #[cfg(target_os = "linux")]
+    journal_text: Option<String>,
 }
 
 impl HashedTransition {
@@ -766,6 +772,11 @@ impl HashedTransition {
 
     pub fn hash(&self) -> &str {
         &self.hash
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn journal_text(&self) -> Option<&str> {
+        self.journal_text.as_deref()
     }
 
     pub(crate) fn shared_record(&self) -> Arc<TransitionRecord> {
@@ -2887,10 +2898,15 @@ impl<B: Backend> Store<B> {
         };
         // Retain only the pure digest of this complete immutable event. Later
         // history queries still acquire and compare actual backend records.
-        let (record, hash) = record.hash_new_action(archived_bundle)?;
+        let (record, hash, _journal_text) = record.hash_new_action(archived_bundle)?;
         let record = Arc::new(record);
         self.remember_record_hash(&record, &hash);
-        let record = HashedTransition { record, hash };
+        let record = HashedTransition {
+            record,
+            hash,
+            #[cfg(target_os = "linux")]
+            journal_text: _journal_text,
+        };
         let record_id = record.hash().to_owned();
         let (n, d) = acc.normalize()?.to_hex();
         let new_head = Head {

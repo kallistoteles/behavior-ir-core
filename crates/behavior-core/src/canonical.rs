@@ -40,7 +40,17 @@ pub fn strict_value(value: Value) -> Result<Value, CanonicalError> {
 /// `strict_value`. None requires the original text codec; it does not mean that
 /// the value is invalid (a deeper value can still pass that codec).
 pub(crate) fn borrow_strict_value(value: &Value) -> Option<&Value> {
-    reusable_strict_value(value, 64).then_some(value)
+    reusable_strict_value_inside(value, 0).then_some(value)
+}
+
+/// Conservative eligibility for the existing strict value codec after embedding
+/// this value below the given number of enclosing arrays or objects. Callers
+/// also check the other fields of the enclosing document.
+#[doc(hidden)]
+pub fn reusable_strict_value_inside(value: &Value, containers: usize) -> bool {
+    64_usize
+        .checked_sub(containers)
+        .is_some_and(|remaining| reusable_strict_value(value, remaining))
 }
 
 fn reusable_strict_value(value: &Value, remaining: usize) -> bool {

@@ -83,6 +83,42 @@ fn removals(record: &TransitionRecord) -> Vec<EntityKey> {
         })
         .collect()
 }
+// The store supplies the exact canonical record and checks its eligibility
+// one level below the root. Serialize the same envelope with a small placeholder
+// to preserve its actual field order and check the remaining reader premises.
+fn transition_text(record: &str, head: &Head) -> Result<Option<String>, BackendError> {
+    let envelope = serde_json::to_value(Entry::Transition {
+        record: (),
+        head: head.clone(),
+    })
+    .map_err(error)?;
+    let Some(fields) = envelope
+        .as_object()
+        .filter(|fields| fields.get("record").is_some_and(serde_json::Value::is_null))
+    else {
+        return Ok(None);
+    };
+    if !behavior_core::canonical::reusable_strict_value_inside(&envelope, 0) {
+        return Ok(None);
+    }
+    let mut text = String::with_capacity(record.len().saturating_add(2048));
+    text.push('{');
+    for (index, (key, value)) in fields.iter().enumerate() {
+        if index != 0 {
+            text.push(',');
+        }
+        text.push_str(&serde_json::to_string(key).map_err(error)?);
+        text.push(':');
+        if key == "record" {
+            text.push_str(record);
+        } else {
+            text.push_str(&serde_json::to_string(value).map_err(error)?);
+        }
+    }
+    text.push('}');
+    Ok(Some(text))
+}
+
 fn versions(record: &TransitionRecord) -> Vec<EntityVersion> {
     record
         .new_versions
@@ -287,21 +323,28 @@ impl JournalBackend {
     ) -> Result<CasOutcome, BackendError> {
         self.with_cache(|cache| {
             cache.commit_with_publication(expected, versions, removals, refs, input, head, || {
-                self.publish(
-                    input.record().position,
-                    &Entry::Transition {
-                        record: input.record(),
-                        head: head.clone(),
-                    },
-                )?;
+                self.publish_transition(input, head)?;
                 #[cfg(feature = "validation-work")]
                 behavior_core::eval::work::note(|w| w.backend_commits += 1);
                 Ok(())
             })
         })
     }
-    fn publish(&self, position: u64, entry: &Entry<&TransitionRecord>) -> Result<(), BackendError> {
-        self.publish_document(&name(position), entry)
+    fn publish_transition(&self, input: CommitRecord<'_>, head: &Head) -> Result<(), BackendError> {
+        let filename = name(input.record().position);
+        if let CommitRecord::Hashed(record) = input
+            && let Some(text) = record.journal_text()
+            && let Some(bytes) = transition_text(text, head)?
+        {
+            return self.publish_bytes(&filename, &bytes, || Ok(()));
+        }
+        self.publish_document(
+            &filename,
+            &Entry::Transition {
+                record: input.record(),
+                head: head.clone(),
+            },
+        )
     }
     fn publish_document<T: Serialize>(
         &self,
@@ -310,6 +353,20 @@ impl JournalBackend {
     ) -> Result<(), BackendError> {
         let value = serde_json::to_value(entry).map_err(error)?;
         let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;
+        self.publish_bytes(filename, &bytes, || {
+            // Check the original reader's compatibility after the size and
+            // destination checks and before staging anything.
+            drop(behavior_core::canonical::strict_value(value).map_err(error)?);
+            Ok(())
+        })
+    }
+
+    fn publish_bytes(
+        &self,
+        filename: &str,
+        bytes: &str,
+        validate_reader: impl FnOnce() -> Result<(), BackendError>,
+    ) -> Result<(), BackendError> {
         if bytes.len() as u64 > MAX_ENTRY_BYTES {
             return Err(error("journal entry exceeds 32MiB"));
         }
@@ -319,9 +376,7 @@ impl JournalBackend {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
             Err(e) => return Err(error(e)),
         }
-        // Programmatically constructed values can serialize at a depth that
-        // the strict journal reader rejects. Check compatibility before staging.
-        drop(behavior_core::canonical::strict_value(value).map_err(error)?);
+        validate_reader()?;
         let temp = self.root.join(format!(
             "journal-stage-{}-{}.tmp",
             std::process::id(),
@@ -447,9 +502,9 @@ impl Backend for JournalBackend {
             let existed = cache.genesis()?.is_some();
             cache.create(genesis, head, seed, refs)?;
             if !existed {
-                self.publish(
-                    0,
-                    &Entry::Creation {
+                self.publish_document(
+                    &name(0),
+                    &Entry::<&TransitionRecord>::Creation {
                         genesis: Box::new(genesis.clone()),
                         head: head.clone(),
                         seed: seed.to_vec(),
@@ -649,7 +704,8 @@ mod tests {
             action.bundle_hash.clear();
             #[cfg(feature = "validation-work")]
             behavior_core::eval::work::reset();
-            let (new_record, new_hash) = action.clone().hash_new_action(bundle.clone()).unwrap();
+            let (new_record, new_hash, journal_text) =
+                action.clone().hash_new_action(bundle.clone()).unwrap();
             #[cfg(feature = "validation-work")]
             {
                 let actual_hashes = behavior_core::eval::work::read().document_hash_calls;
@@ -701,6 +757,10 @@ mod tests {
             });
             let expected_bytes =
                 behavior_core::canonical::to_canonical_string(&expected_entry).unwrap();
+            assert_eq!(
+                transition_text(journal_text.as_deref().unwrap(), &expected_head).unwrap(),
+                Some(expected_bytes.clone())
+            );
             assert_eq!(
                 std::fs::read(root.0.join(name(1))).unwrap(),
                 expected_bytes.as_bytes()
