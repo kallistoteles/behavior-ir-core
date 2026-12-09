@@ -1,0 +1,117 @@
+--- a/crates/behavior-verify/src/governance/trusted.rs
++++ b/crates/behavior-verify/src/governance/trusted.rs
+@@ -2,6 +2,7 @@
+ //! Decoding authenticates claims; only live store rederivation establishes commitment.
+ 
+ use crate::hashing::*;
++use behavior_core::canonical::CanonicalError;
+ use behavior_core::migration::Migration;
+ use behavior_core::semantic::module::Module;
+ use ed25519_dalek::{Signature, Signer, SigningKey, VerifyingKey};
+@@ -19,6 +20,15 @@
+ 
+ pub type R<T> = Result<T, TrustedError>;
+ 
++/// Failure to derive a candidate from content before a caller claim exists.
++#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
++pub enum CandidateContentError {
++    #[error(transparent)]
++    Hash(#[from] CanonicalError),
++    #[error(transparent)]
++    Validation(#[from] TrustedError),
++}
++
+ fn legacy_reduction(text: &str) -> R<Json> {
+     behavior_core::canonical::decode_strict(text).map_err(|e| TrustedError {
+         code: "INVALID_GOVERNANCE_DOCUMENT",
+@@ -42,7 +52,7 @@
+ impl GovernanceCandidate {
+     pub fn from_json(text: &str) -> R<Self> {
+         let claim = legacy_reduction(text)?;
+-        Self::from_decoded(claim)
++        Self::from_decoded(claim, None)
+     }
+ 
+     /// Validate a materialized claim with the same results and errors as its
+@@ -53,10 +63,30 @@
+                 code: "INVALID_GOVERNANCE_DOCUMENT",
+                 message: error.to_string(),
+             })?;
+-        Self::from_decoded(claim)
+-    }
+-
+-    fn from_decoded(claim: Json) -> R<Self> {
++        Self::from_decoded(claim, None)
++    }
++
++    /// Derive the closed candidate envelope and its identity from content.
++    /// The caller supplies no digest and receives no live commitment authority.
++    pub fn from_content(content: &Json) -> Result<Self, CandidateContentError> {
++        let hash = document_hash(TAG_CANDIDATE_TRANSITION_V2, content)?;
++        let claim = serde_json::json!({
++            "format": "behavior.governance_candidate.v2",
++            "content": content,
++            "transition_hash": hash,
++        });
++        let claim =
++            behavior_core::canonical::strict_value(claim).map_err(|error| TrustedError {
++                code: "INVALID_GOVERNANCE_DOCUMENT",
++                message: error.to_string(),
++            })?;
++        // The entire content must survive strict decoding unchanged. The hash
++        // belongs only to the exact content seen above, never to a caller claim.
++        let derived = (claim.get("content") == Some(content)).then_some(hash);
++        Ok(Self::from_decoded(claim, derived)?)
++    }
++
++    fn from_decoded(claim: Json, derived: Option<String>) -> R<Self> {
+         // Decode the same closed three-field envelope without materializing
+         // its complete content again. All content validation and identity
+         // checks below still run against the original immutable value.
+@@ -348,7 +378,10 @@
+                 );
+             }
+         }
+-        let identity = content_hash(TAG_CANDIDATE_TRANSITION_V2, content)?;
++        let identity = match derived {
++            Some(hash) => hash,
++            None => content_hash(TAG_CANDIDATE_TRANSITION_V2, content)?,
++        };
+         if identity != body.transition_hash {
+             return fail("HASH_MISMATCH", "candidate content identity differs");
+         }
+--- a/crates/behavior-store/src/documents/candidate_memo.rs
++++ b/crates/behavior-store/src/documents/candidate_memo.rs
+@@ -1,6 +1,6 @@
+ //! Bounded reuse of successful pure normalization, owned by one Store.
+ //! No entry establishes current state, authorization, semantic validity or acceptance.
+-use super::{Json, R, StoreError, hash_of};
++use super::{Json, R, StoreError};
+ use behavior_verify::governance::trusted::GovernanceCandidate;
+ use std::{
+     cell::RefCell,
+@@ -77,16 +77,14 @@
+ fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
+     #[cfg(all(test, feature = "validation-work"))]
+     NORMALIZATION_WORK.with(|count| count.set(count.get().saturating_add(1)));
+-    let transition = hash_of(
+-        behavior_verify::hashing::TAG_CANDIDATE_TRANSITION_V2,
+-        content,
+-    )?;
+-    GovernanceCandidate::from_value(
+-        serde_json::json!({"format":"behavior.governance_candidate.v2",
+-        "content":content,"transition_hash":transition}),
+-    )
+-    .map(Arc::new)
+-    .map_err(|e| StoreError::BundleInvalid(e.to_string()))
++    #[cfg(feature = "validation-work")]
++    behavior_core::eval::work::note(|w| {
++        w.document_hash_calls += 1;
++        w.hash_document_json_bytes += content.to_string().len();
++    });
++    GovernanceCandidate::from_content(content)
++        .map(Arc::new)
++        .map_err(|error| StoreError::BundleInvalid(error.to_string()))
+ }
+ /// Called only after the original format/history/state/store prechecks.
+ /// The complete content determines normalization. A hit compares every field
