@@ -1,0 +1,207 @@
+{
+  "format": "core038.endpoint145.independent.v1",
+  "matrix": [
+    {
+      "case": "n2-h8",
+      "p50_ns": 77132125,
+      "p95_ns": 116364007,
+      "audit_inclusive_p95_ns": 214655413,
+      "exact_files": 692,
+      "exact_bytes": 4122523,
+      "samples": 128,
+      "warmups": 8,
+      "medians_ns": {
+        "decode_ns": 45026,
+        "prepare_ns": 2780349,
+        "commit_with_recovery_ns": 59169521,
+        "delivery_ns": 15628550
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 144,
+        "record": "sha256:cc25eb83ab3e7beb1b0acfc78c12a511cdce112afa276919c81edc123e2b7814",
+        "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+        "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+      },
+      "establishment_ns": 63671198,
+      "restart_wall_seconds": 1.3577789883129299,
+      "endpoint_sampled_process": {
+        "VmHWM": 25907200,
+        "VmRSS": 25907200,
+        "read_bytes": 0,
+        "write_bytes": 5283840,
+        "cancelled_write_bytes": 0
+      },
+      "meets_resident_latency_both": false
+    },
+    {
+      "case": "n256-h8",
+      "p50_ns": 127786235,
+      "p95_ns": 179728776,
+      "audit_inclusive_p95_ns": 417052517,
+      "exact_files": 692,
+      "exact_bytes": 84764651,
+      "samples": 128,
+      "warmups": 8,
+      "medians_ns": {
+        "decode_ns": 58447,
+        "prepare_ns": 28931515,
+        "commit_with_recovery_ns": 81850557,
+        "delivery_ns": 12815587
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 144,
+        "record": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+        "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+        "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+      },
+      "establishment_ns": 1661796619,
+      "restart_wall_seconds": 29.195671354886144,
+      "endpoint_sampled_process": {
+        "VmHWM": 612048896,
+        "VmRSS": 610824192,
+        "read_bytes": 0,
+        "write_bytes": 86020096,
+        "cancelled_write_bytes": 0
+      },
+      "meets_resident_latency_both": false
+    },
+    {
+      "case": "n2-h128",
+      "p50_ns": 27014655,
+      "p95_ns": 33620721,
+      "audit_inclusive_p95_ns": 112657439,
+      "exact_files": 812,
+      "exact_bytes": 4757577,
+      "samples": 128,
+      "warmups": 8,
+      "medians_ns": {
+        "decode_ns": 39791,
+        "prepare_ns": 2663931,
+        "commit_with_recovery_ns": 20724105,
+        "delivery_ns": 3512771
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 264,
+        "record": "sha256:b8c5357c0e930dd4150fbf626d90bd8066ec932c25e88e5c60e1b843e4a389c3",
+        "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+        "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+      },
+      "establishment_ns": 983667778,
+      "restart_wall_seconds": 2.7416737736202776,
+      "endpoint_sampled_process": {
+        "VmHWM": 36405248,
+        "VmRSS": 36405248,
+        "read_bytes": 0,
+        "write_bytes": 6340608,
+        "cancelled_write_bytes": 0
+      },
+      "meets_resident_latency_both": true
+    },
+    {
+      "case": "n256-h128",
+      "p50_ns": 99790618,
+      "p95_ns": 126623854,
+      "audit_inclusive_p95_ns": 351711225,
+      "exact_files": 812,
+      "exact_bytes": 99283103,
+      "samples": 128,
+      "warmups": 8,
+      "medians_ns": {
+        "decode_ns": 53653,
+        "prepare_ns": 27530523,
+        "commit_with_recovery_ns": 63689707,
+        "delivery_ns": 7467147
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 264,
+        "record": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+        "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+        "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+      },
+      "establishment_ns": 22050089928,
+      "restart_wall_seconds": 54.00936306687072,
+      "endpoint_sampled_process": {
+        "VmHWM": 1066975232,
+        "VmRSS": 1065771008,
+        "read_bytes": 0,
+        "write_bytes": 101015552,
+        "cancelled_write_bytes": 0
+      },
+      "meets_resident_latency_both": false
+    }
+  ],
+  "release_qualification": false,
+  "control": [
+    {
+      "case": "n2-h8-prior",
+      "p50_ns": 28582072,
+      "p95_ns": 31151728,
+      "audit_inclusive_p95_ns": 109103101,
+      "exact_files": 692,
+      "exact_bytes": 4122523,
+      "samples": 128,
+      "warmups": 8,
+      "medians_ns": {
+        "decode_ns": 41831,
+        "prepare_ns": 2970615,
+        "commit_with_recovery_ns": 21836851,
+        "delivery_ns": 3700954
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 144,
+        "record": "sha256:cc25eb83ab3e7beb1b0acfc78c12a511cdce112afa276919c81edc123e2b7814",
+        "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+        "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+      },
+      "establishment_ns": 64912432,
+      "restart_wall_seconds": 1.3619950460270047,
+      "endpoint_sampled_process": {
+        "VmHWM": 25583616,
+        "VmRSS": 25583616,
+        "read_bytes": 0,
+        "write_bytes": 5246976,
+        "cancelled_write_bytes": 0
+      },
+      "meets_resident_latency_both": true
+    },
+    {
+      "case": "n2-h8-current",
+      "p50_ns": 26750584,
+      "p95_ns": 34298139,
+      "audit_inclusive_p95_ns": 109428401,
+      "exact_files": 692,
+      "exact_bytes": 4122523,
+      "samples": 128,
+      "warmups": 8,
+      "medians_ns": {
+        "decode_ns": 41096,
+        "prepare_ns": 2769891,
+        "commit_with_recovery_ns": 20609833,
+        "delivery_ns": 3462068
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 144,
+        "record": "sha256:cc25eb83ab3e7beb1b0acfc78c12a511cdce112afa276919c81edc123e2b7814",
+        "state": "sha256:fd2fb95fa786ce52b0e1b66b06a640d7d04cdb429676e3ed36fa2d1d8dfed777",
+        "store": "sha256:c013f54204f6394d1c585512eee709467de4b550d643d9197f2f091e488cfb77"
+      },
+      "establishment_ns": 65912421,
+      "restart_wall_seconds": 1.359996953047812,
+      "endpoint_sampled_process": {
+        "VmHWM": 25788416,
+        "VmRSS": 25788416,
+        "read_bytes": 0,
+        "write_bytes": 5283840,
+        "cancelled_write_bytes": 0
+      },
+      "meets_resident_latency_both": true
+    }
+  ],
+  "checked_utc": "2026-12-09T19:03:51.711967+00:00"
+}
