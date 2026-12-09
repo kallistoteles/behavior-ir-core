@@ -1,6 +1,6 @@
 //! Bounded reuse of successful pure normalization, owned by one Store.
 //! No entry establishes current state, authorization, semantic validity or acceptance.
-use super::{Json, R, StoreError, hash_of};
+use super::{Json, R, StoreError};
 use behavior_verify::governance::trusted::GovernanceCandidate;
 use std::{
     cell::RefCell,
@@ -77,37 +77,51 @@ fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {
 fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
     #[cfg(all(test, feature = "validation-work"))]
     NORMALIZATION_WORK.with(|count| count.set(count.get().saturating_add(1)));
-    let transition = hash_of(
-        behavior_verify::hashing::TAG_CANDIDATE_TRANSITION_V2,
-        content,
-    )?;
-    GovernanceCandidate::from_value(
-        serde_json::json!({"format":"behavior.governance_candidate.v2",
-        "content":content,"transition_hash":transition}),
-    )
-    .map(Arc::new)
-    .map_err(|e| StoreError::BundleInvalid(e.to_string()))
+    #[cfg(feature = "validation-work")]
+    behavior_core::eval::work::note(|work| {
+        work.document_hash_calls += 1;
+        work.hash_document_json_bytes += content.to_string().len();
+    });
+    GovernanceCandidate::from_transition_content(content)
+        .map(Arc::new)
+        .map_err(|error| StoreError::BundleInvalid(error.to_string()))
 }
 /// Called only after the original format/history/state/store prechecks.
-/// The exact content is this pure computation's entire input; errors are never cached.
-pub(super) fn normalize(content: &Json) -> R<Arc<GovernanceCandidate>> {
-    let Some(memo) = ACTIVE.with(|active| active.borrow().clone()) else {
-        return compute(content);
-    };
-    let hit = memo.lock().ok().and_then(|memo| {
-        memo.entries
-            .iter()
-            .find(|entry| entry.content == *content)
-            .map(|entry| Arc::clone(&entry.candidate))
+/// The complete content determines normalization. A hit compares every field
+/// while borrowing the two potentially large JSON values.
+pub(super) fn normalize(
+    mut header: serde_json::Map<String, Json>,
+    record: &Json,
+    read_facts: &Json,
+) -> R<Arc<GovernanceCandidate>> {
+    let memo = ACTIVE.with(|active| active.borrow().clone());
+    let hit = memo.as_ref().and_then(|memo| {
+        let memo = memo.lock().ok()?;
+        memo.entries.iter().find_map(|entry| {
+            let content = entry.content.as_object()?;
+            (content.len() == header.len()
+                && content.get("record") == Some(record)
+                && content.get("read_facts") == Some(read_facts)
+                && header
+                    .iter()
+                    .filter(|(key, _)| !matches!(key.as_str(), "record" | "read_facts"))
+                    .all(|(key, value)| content.get(key) == Some(value)))
+            .then(|| Arc::clone(&entry.candidate))
+        })
     });
     if let Some(candidate) = hit {
         return Ok(candidate);
     }
-    let candidate = compute(content)?;
-    if eligible(content, &candidate) {
-        // Clone before locking; computation and public-result cloning never hold the memo lock.
+
+    header.insert("record".into(), serde_json::json!(record));
+    header.insert("read_facts".into(), serde_json::json!(read_facts));
+    let content = Json::Object(header);
+    let candidate = compute(&content)?;
+    if let Some(memo) = memo
+        && eligible(&content, &candidate)
+    {
         let entry = Entry {
-            content: content.clone(),
+            content,
             candidate: Arc::clone(&candidate),
         };
         if let Ok(mut memo) = memo.lock() {

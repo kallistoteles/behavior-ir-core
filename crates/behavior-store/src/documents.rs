@@ -730,9 +730,27 @@ impl CommitBundle {
                 "history/state/store basis differs".into(),
             ));
         }
-        let content = serde_json::json!({"kind":"action","store":self.store,"evaluated_history":history,"behavior_version":self.behavior_version,"record":self.record,
-            "entity_declarations":self.entity_declarations,"read_set":self.read_set,"read_facts":if self.read_facts.is_null(){serde_json::json!({})}else{self.read_facts.clone()},"write_set":self.write_set,"write_lifecycle":self.write_lifecycle});
-        candidate_memo::normalize(&content)
+        let empty_facts = Json::Object(serde_json::Map::new());
+        let facts = if self.read_facts.is_null() {
+            &empty_facts
+        } else {
+            &self.read_facts
+        };
+        let Json::Object(header) = serde_json::json!({
+            "kind": "action",
+            "store": self.store,
+            "evaluated_history": history,
+            "behavior_version": self.behavior_version,
+            "record": null,
+            "entity_declarations": self.entity_declarations,
+            "read_set": self.read_set,
+            "read_facts": null,
+            "write_set": self.write_set,
+            "write_lifecycle": self.write_lifecycle,
+        }) else {
+            unreachable!("candidate header is a JSON object");
+        };
+        candidate_memo::normalize(header, &self.record, facts)
     }
     pub fn with_trusted_evidence(
         &self,

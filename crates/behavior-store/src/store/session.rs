@@ -547,13 +547,9 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 "missing original observation",
             )
         })?;
-        let text = observation.to_json_string();
-        let provenance = self.store.capture_invocation_provenance(
-            self.program,
-            &parent,
-            &text,
-            observation.diagnostics(),
-        )?;
+        let (text, provenance) =
+            self.store
+                .capture_invocation_provenance(self.program, &parent, observation)?;
         let record = crate::recovery::RecoveryRecord {
             format: crate::recovery::OBSERVATION_FORMAT.into(),
             operation_id: operation_id.into(),
@@ -614,13 +610,9 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
                 "missing original observation",
             )
         })?;
-        let original_text = observation.to_json_string();
-        let provenance = self.store.capture_invocation_provenance(
-            self.program,
-            &pending.parent,
-            &original_text,
-            observation.diagnostics(),
-        )?;
+        let (original_text, provenance) =
+            self.store
+                .capture_invocation_provenance(self.program, &pending.parent, observation)?;
         pending.recovery_id = Some(operation_id.into());
         self.status = SessionStatus::Quarantined;
         let record = crate::recovery::RecoveryRecord {

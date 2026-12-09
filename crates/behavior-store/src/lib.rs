@@ -133,4 +133,27 @@ pub trait Backend {
         record: &TransitionRecord,
         new_head: &Head,
     ) -> Result<CasOutcome, BackendError>;
+
+    /// The same compare-and-set with a freshly constructed record and its
+    /// checked digest. Existing hosts receive the original complete call.
+    #[doc(hidden)]
+    #[allow(clippy::too_many_arguments)]
+    fn commit_hashed(
+        &mut self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        record: &store::HashedTransition,
+        new_head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        self.commit(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            record.record(),
+            new_head,
+        )
+    }
 }

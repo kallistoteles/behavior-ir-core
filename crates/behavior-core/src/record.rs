@@ -47,16 +47,20 @@ impl DecisionRecord {
     }
 
     fn from_decoded(json: Json) -> Result<Self, RecordError> {
-        let commands = match json.get("record_version").and_then(Json::as_str) {
-            Some(RECORD_VERSION_COMMANDS) => validate_record07(&json)?,
-            Some(RECORD_VERSION_CURRENT) => validate_record08(&json)?,
-            _ => return Err(record_error("unsupported decision record version")),
-        };
+        let commands = Self::validate_decoded(&json)?;
         Ok(Self {
             json,
             commands,
             diagnostics: Json::Null,
         })
+    }
+
+    fn validate_decoded(json: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+        match json.get("record_version").and_then(Json::as_str) {
+            Some(RECORD_VERSION_COMMANDS) => validate_record07(json),
+            Some(RECORD_VERSION_CURRENT) => validate_record08(json),
+            _ => Err(record_error("unsupported decision record version")),
+        }
     }
     pub(crate) fn new(json: Json) -> Self {
         DecisionRecord {
@@ -293,12 +297,22 @@ impl ReplayResult {
 
 /// Compares a stored record with its replay (feature 010 shares this with read records).
 pub fn compare(stored: &Json, replayed: &Json) -> ReplayResult {
-    match first_difference("", stored, replayed) {
+    match record_difference(stored, replayed) {
         None => ReplayResult {
             matches: true,
             diff: None,
         },
         Some(d) => ReplayResult::mismatch(d),
+    }
+}
+
+fn record_difference(stored: &Json, replayed: &Json) -> Option<String> {
+    // Equal values have no differing path. Keep the existing ordered diagnostic
+    // walk for all cases where equality does not already settle the comparison.
+    if stored == replayed {
+        None
+    } else {
+        first_difference("", stored, replayed)
     }
 }
 
@@ -400,12 +414,10 @@ pub(crate) fn reproduce_requested_retained(
     parent: &crate::eval::prepared::PreparedSnapshot,
     hint: &crate::eval::prepared::CheckedEvaluation,
 ) -> Result<(DecisionRecord, crate::Observed), RecordError> {
-    if !hint.matches(module, &request.to_string(), parent) {
-        return reproduce_requested_with(module, record, request, provider);
-    }
     let replay = PreparedReplay {
         parent,
         hint: Some(hint),
+        miss: PreparedMiss::Ordinary,
     };
     reproduce_record_value(module, record, Some(provider), Some(request), Some(&replay))
         .map(Reproduced::into_parts)
@@ -414,6 +426,12 @@ pub(crate) fn reproduce_requested_retained(
 struct PreparedReplay<'a> {
     parent: &'a crate::eval::prepared::PreparedSnapshot,
     hint: Option<&'a crate::eval::prepared::CheckedEvaluation>,
+    miss: PreparedMiss,
+}
+
+enum PreparedMiss {
+    AtParent,
+    Ordinary,
 }
 /// Reproduce against engine-owned complete-state evidence. The optional hint is
 /// usable only at its exact private parent epoch and for the same request. The
@@ -426,7 +444,11 @@ pub fn reproduce_prepared(
     parent: &crate::eval::prepared::PreparedSnapshot,
     hint: Option<&crate::eval::prepared::CheckedEvaluation>,
 ) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
-    let replay = PreparedReplay { parent, hint };
+    let replay = PreparedReplay {
+        parent,
+        hint,
+        miss: PreparedMiss::AtParent,
+    };
     reproduce_record(module, record, Some(provider), None, Some(&replay))
         .and_then(Reproduced::into_checked)
 }
@@ -443,7 +465,11 @@ pub fn reproduce_prepared_value(
     parent: &crate::eval::prepared::PreparedSnapshot,
     hint: Option<&crate::eval::prepared::CheckedEvaluation>,
 ) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
-    let replay = PreparedReplay { parent, hint };
+    let replay = PreparedReplay {
+        parent,
+        hint,
+        miss: PreparedMiss::AtParent,
+    };
     reproduce_record_value(module, record, Some(provider), None, Some(&replay))
         .and_then(Reproduced::into_checked)
 }
@@ -560,17 +586,21 @@ fn reproduce_decoded_record(
     };
     let replayed = match (execution, provider) {
         (RecordExecution::Current, Some(provider)) => {
-            if let Some(replay) = prepared {
-                let checked = match replay
+            let hint = prepared.and_then(|replay| {
+                replay
                     .hint
-                    .filter(|h| h.matches(module, &request_text, replay.parent))
-                {
-                    Some(hint) => hint.clone(),
-                    None => replay.parent.evaluate(module, &request_text, provider),
-                };
-                Reproduced::Checked(checked)
-            } else {
-                Reproduced::ordinary(crate::eval::evaluate_with(module, &request_text, provider))
+                    .filter(|hint| hint.matches(module, &request_text, replay.parent))
+            });
+            match (hint, prepared) {
+                (Some(hint), _) => Reproduced::Checked(hint.clone()),
+                (None, Some(replay)) if matches!(replay.miss, PreparedMiss::AtParent) => {
+                    Reproduced::Checked(replay.parent.evaluate(module, &request_text, provider))
+                }
+                _ => Reproduced::ordinary(crate::eval::evaluate_with(
+                    module,
+                    &request_text,
+                    provider,
+                )),
             }
         }
         (RecordExecution::Current, None) => {
@@ -589,7 +619,7 @@ fn reproduce_decoded_record(
             crate::eval::evaluate_archived(module, &request_text, provider),
         ),
     };
-    match first_difference("", stored, replayed.record().as_json()) {
+    match record_difference(stored, replayed.record().as_json()) {
         None => Ok(replayed),
         Some(d) => Err(record_error(d)),
     }
@@ -608,7 +638,9 @@ fn replay_profile(module: &Module, stored: &Json) -> Result<RecordExecution, Rec
     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
     match stored.get("record_version").and_then(Json::as_str) {
         Some(RECORD_VERSION_CURRENT) => {
-            DecisionRecord::from_json(&stored.to_string())?;
+            // The replay entry points already established the strict value
+            // domain before passing this immutable record here.
+            DecisionRecord::validate_decoded(stored)?;
             if command_module != stored.get("semantic_profile").is_some() {
                 return Err(record_error("record/module profile mismatch"));
             }

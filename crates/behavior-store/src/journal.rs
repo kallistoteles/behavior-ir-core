@@ -5,8 +5,11 @@
 //! Each accepted creation/transition has one immutable publication file. Cached
 //! indexes are rebuilt on open and extended from newly published events.
 use crate::documents::{EntityKey, EntityVersion, Genesis, Head, RefChange, TransitionRecord};
+use crate::memory::CommitRecord;
+use crate::store::HashedTransition;
 use crate::{Backend, BackendError, CasOutcome, InMemoryBackend, RefEdge};
 use serde::{Deserialize, Serialize};
+use std::borrow::Cow;
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
 use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
@@ -20,7 +23,7 @@ static NEXT: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Serialize, Deserialize)]
 #[serde(tag = "format", deny_unknown_fields)]
-enum Entry {
+enum Entry<'a> {
     #[serde(rename = "behavior.journal.creation.v1")]
     Creation {
         genesis: Box<Genesis>,
@@ -30,7 +33,7 @@ enum Entry {
     },
     #[serde(rename = "behavior.journal.transition.v1")]
     Transition {
-        record: Box<TransitionRecord>,
+        record: Cow<'a, TransitionRecord>,
         head: Head,
     },
 }
@@ -185,7 +188,7 @@ impl JournalBackend {
         file.lock().map_err(error)?;
         Ok(file)
     }
-    fn read_entry(&self, position: u64) -> Result<Option<Entry>, BackendError> {
+    fn read_entry(&self, position: u64) -> Result<Option<Entry<'static>>, BackendError> {
         self.read_document(&name(position))
     }
     fn read_document<T: serde::de::DeserializeOwned>(
@@ -273,7 +276,32 @@ impl JournalBackend {
         }
         result
     }
-    fn publish(&self, position: u64, entry: &Entry) -> Result<(), BackendError> {
+    #[allow(clippy::too_many_arguments)]
+    fn commit_record(
+        &self,
+        expected: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        refs: &[RefChange],
+        input: CommitRecord<'_>,
+        head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        self.with_cache(|cache| {
+            cache.commit_with_publication(expected, versions, removals, refs, input, head, || {
+                self.publish(
+                    input.record().position,
+                    &Entry::Transition {
+                        record: Cow::Borrowed(input.record()),
+                        head: head.clone(),
+                    },
+                )?;
+                #[cfg(feature = "validation-work")]
+                behavior_core::eval::work::note(|w| w.backend_commits += 1);
+                Ok(())
+            })
+        })
+    }
+    fn publish(&self, position: u64, entry: &Entry<'_>) -> Result<(), BackendError> {
         self.publish_document(&name(position), entry)
     }
     fn publish_document<T: Serialize>(
@@ -292,6 +320,9 @@ impl JournalBackend {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
             Err(e) => return Err(error(e)),
         }
+        // Programmatically constructed values can serialize at a depth that
+        // the strict journal reader rejects. Check compatibility before staging.
+        drop(behavior_core::canonical::strict_value(value).map_err(error)?);
         let temp = self.root.join(format!(
             "journal-stage-{}-{}.tmp",
             std::process::id(),
@@ -439,20 +470,32 @@ impl Backend for JournalBackend {
         record: &TransitionRecord,
         head: &Head,
     ) -> Result<CasOutcome, BackendError> {
-        self.with_cache(|cache| {
-            cache.commit_with_publication(expected, versions, removals, refs, record, head, || {
-                self.publish(
-                    record.position,
-                    &Entry::Transition {
-                        record: Box::new(record.clone()),
-                        head: head.clone(),
-                    },
-                )?;
-                #[cfg(feature = "validation-work")]
-                behavior_core::eval::work::note(|w| w.backend_commits += 1);
-                Ok(())
-            })
-        })
+        self.commit_record(
+            expected,
+            versions,
+            removals,
+            refs,
+            CommitRecord::Borrowed(record),
+            head,
+        )
+    }
+    fn commit_hashed(
+        &mut self,
+        expected: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        refs: &[RefChange],
+        record: &HashedTransition,
+        head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        self.commit_record(
+            expected,
+            versions,
+            removals,
+            refs,
+            CommitRecord::Hashed(record),
+            head,
+        )
     }
 }
 
@@ -647,61 +690,71 @@ mod tests {
         let removals = removals(&record);
         let parent = before.head().unwrap().unwrap().last_record;
         let before_debug = format!("{before:?}");
-        for mode in ["moved", "invalid", "error", "success"] {
-            let mut cache = before.clone();
-            let mut supplied_head = head.clone();
-            if mode == "invalid" {
-                supplied_head.last_record.push('x');
-            }
-            let expected = if mode == "moved" {
-                "not-current"
-            } else {
-                parent.as_str()
-            };
-            let publications = Cell::new(0);
-            let result = cache.commit_with_publication(
-                expected,
-                &versions,
-                &removals,
-                &record.ref_changes,
-                &record,
-                &supplied_head,
-                || {
-                    publications.set(publications.get() + 1);
-                    if mode == "error" {
-                        Err(BackendError("injected publication failure".into()))
-                    } else {
-                        Ok(())
+        let hashed = reference.hash_transition(record.clone()).unwrap();
+        for input in [
+            CommitRecord::Borrowed(&record),
+            CommitRecord::Hashed(&hashed),
+        ] {
+            for mode in ["moved", "invalid", "error", "success"] {
+                let mut cache = before.clone();
+                let mut supplied_head = head.clone();
+                if mode == "invalid" {
+                    supplied_head.last_record.push('x');
+                }
+                let expected = if mode == "moved" {
+                    "not-current"
+                } else {
+                    parent.as_str()
+                };
+                let publications = Cell::new(0);
+                let result = cache.commit_with_publication(
+                    expected,
+                    &versions,
+                    &removals,
+                    &record.ref_changes,
+                    input,
+                    &supplied_head,
+                    || {
+                        publications.set(publications.get() + 1);
+                        if mode == "error" {
+                            Err(BackendError("injected publication failure".into()))
+                        } else {
+                            Ok(())
+                        }
+                    },
+                );
+                match mode {
+                    "moved" => {
+                        assert_eq!(result.unwrap(), CasOutcome::HeadMoved);
+                        assert_eq!(publications.get(), 0);
                     }
-                },
-            );
-            match mode {
-                "moved" => {
-                    assert_eq!(result.unwrap(), CasOutcome::HeadMoved);
-                    assert_eq!(publications.get(), 0);
+                    "invalid" => {
+                        assert!(result.is_err());
+                        assert_eq!(publications.get(), 0);
+                    }
+                    "error" => {
+                        assert_eq!(result.unwrap_err().0, "injected publication failure");
+                        assert_eq!(publications.get(), 1);
+                    }
+                    "success" => {
+                        assert_eq!(result.unwrap(), CasOutcome::Applied);
+                        assert_eq!(publications.get(), 1);
+                        let shared = cache.record_shared(1).unwrap().unwrap();
+                        assert_eq!(shared.as_ref(), &record);
+                        let same_owner = std::sync::Arc::ptr_eq(&shared, &hashed.shared_record());
+                        assert_eq!(same_owner, matches!(input, CommitRecord::Hashed(_)));
+                    }
+                    _ => unreachable!(),
                 }
-                "invalid" => {
-                    assert!(result.is_err());
-                    assert_eq!(publications.get(), 0);
-                }
-                "error" => {
-                    assert_eq!(result.unwrap_err().0, "injected publication failure");
-                    assert_eq!(publications.get(), 1);
-                }
-                "success" => {
-                    assert_eq!(result.unwrap(), CasOutcome::Applied);
-                    assert_eq!(publications.get(), 1);
-                }
-                _ => unreachable!(),
+                // Derived Debug includes every private cache/index field. Error
+                // paths must preserve the whole original representation.
+                let expected = if mode == "success" {
+                    format!("{:?}", reference.backend())
+                } else {
+                    before_debug.clone()
+                };
+                assert_eq!(format!("{cache:?}"), expected, "{mode}");
             }
-            // Derived Debug includes every private cache/index field. Error
-            // paths must preserve the whole original representation.
-            let expected = if mode == "success" {
-                format!("{:?}", reference.backend())
-            } else {
-                before_debug.clone()
-            };
-            assert_eq!(format!("{cache:?}"), expected, "{mode}");
         }
     }
 

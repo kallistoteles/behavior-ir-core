@@ -726,8 +726,40 @@ impl InvocationRecord {
             replay::reproduce_invocation_replay_retained(module, &prepared, parent, hint)?;
         Self::from_reproduced(checked)
     }
+    /// Checks the current evaluated action's complete recovery observation
+    /// directly from this immutable record. A false result selects text replay.
+    /// This confirms reconstruction only. Store must still check its parent,
+    /// its authorization and the result of the physical publication.
+    #[doc(hidden)]
+    pub fn check_retained_recovery(
+        &self,
+        module: &Module,
+        parent: &crate::eval::prepared::PreparedSnapshot,
+        hint: &crate::eval::prepared::CheckedEvaluation,
+    ) -> Result<bool, ReplayError> {
+        if module.semantic_profile() != crate::semantic::types::SemanticProfile::CommandIntents
+            || self.json["kind"] != "action"
+            || self.json["outcome"]["kind"] != "evaluated"
+            || self.json["outcome"]["record_kind"] != "decision"
+            || self.json["outcome"].get("decode_evidence").is_some()
+            || self.json["outcome"]["record"]["record_version"] != "0.8"
+        {
+            return Ok(false);
+        }
+        let Some(stored) = crate::canonical::borrow_strict_value(&self.json) else {
+            return Ok(false);
+        };
+        let reproduced = reproduce_record_with_retained(module, stored, Some((parent, hint)))?;
+        replay::check_reproduced_observation(stored, reproduced.as_json())?;
+        if reproduced.diagnostics() != self.diagnostics() {
+            return Err(ReplayError::InvalidRecord(
+                "original invocation diagnostics differ".into(),
+            ));
+        }
+        Ok(true)
+    }
     fn from_reproduced(checked: ReproducedInvocationReplay) -> Result<Self, ReplayError> {
-        let json = checked.stored().clone();
+        let (json, diagnostics) = checked.into_original_parts();
         let record_id = json["record_id"]
             .as_str()
             .ok_or_else(|| ReplayError::InvalidRecord("missing invocation identity".into()))?
@@ -735,7 +767,7 @@ impl InvocationRecord {
         Ok(Self {
             json,
             record_id,
-            diagnostics: checked.diagnostics.clone(),
+            diagnostics,
         })
     }
     /// Detached provenance; never a field of the semantic invocation record.

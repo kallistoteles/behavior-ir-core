@@ -121,13 +121,18 @@ pub struct ReproducedInvocationReplay {
     claims: Vec<ClaimDemand>,
     requests: Vec<ReplayEvidenceRequest>,
     comparison: ReplayResult,
-    pub(super) diagnostics: Json,
+    diagnostics: Json,
 }
 
 impl ReproducedInvocationReplay {
     pub fn stored(&self) -> &Json {
         &self.stored
     }
+
+    pub(super) fn into_original_parts(self) -> (Json, Json) {
+        (self.stored, self.diagnostics)
+    }
+
     pub fn data_version(&self) -> &str {
         self.stored["data_version"].as_str().unwrap_or_default()
     }
@@ -331,13 +336,7 @@ fn reproduce_invocation_replay_with(
     // Preparation owns this exact decoded value; its fields have no public
     // mutation/deserialization path. Full module binding is checked above.
     let reproduced = reproduce_record_with_retained(module, &prepared.stored, retained)?;
-    let comparison = crate::record::compare(&prepared.stored, reproduced.as_json());
-    if !comparison.matches {
-        // compare constructs every mismatch with its nonempty first difference.
-        return Err(ReplayError::InvalidRecord(
-            comparison.diff.unwrap_or_default(),
-        ));
-    }
+    let comparison = check_reproduced_observation(&prepared.stored, reproduced.as_json())?;
     let stored = &prepared.stored;
     let mut claims = Vec::new();
     let mut requested = None;
@@ -466,6 +465,20 @@ fn reproduce_invocation_replay_with(
         comparison,
         diagnostics: reproduced.diagnostics,
     })
+}
+
+pub(super) fn check_reproduced_observation(
+    stored: &Json,
+    reproduced: &Json,
+) -> Result<ReplayResult, ReplayError> {
+    let comparison = crate::record::compare(stored, reproduced);
+    if !comparison.matches {
+        // compare constructs every mismatch with its nonempty first difference.
+        return Err(ReplayError::InvalidRecord(
+            comparison.diff.unwrap_or_default(),
+        ));
+    }
+    Ok(comparison)
 }
 
 fn canonical_value(
