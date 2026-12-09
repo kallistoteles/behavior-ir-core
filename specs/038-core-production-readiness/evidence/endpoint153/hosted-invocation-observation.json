@@ -1,0 +1,67 @@
+{
+  "format": "core038.endpoint153-hosted-invocation-observation.v1",
+  "run": {
+    "id": 48411584364,
+    "event": "pull_request",
+    "status": "in_progress",
+    "conclusion": null,
+    "run_attempt": 1,
+    "head_sha": "369b38f0d1abefd8fc11cde41d490f87938318fb",
+    "created_at": "2026-12-09T21:39:25Z",
+    "updated_at": "2026-12-09T21:39:28Z",
+    "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48411584364",
+    "path": ".github/workflows/core-ci.yml"
+  },
+  "observation_utc": "2026-12-09 22:06:05 UTC",
+  "merge": {
+    "sha": "bd37c7ea815e279945e12564212d06c3e6a79155",
+    "tree": "ad0be0e6234b1c15324bd5ab752ae55336dc4f50",
+    "parents": [
+      "38464d34e221d24aacef731201e3a048d5e5bdd2",
+      "369b38f0d1abefd8fc11cde41d490f87938318fb"
+    ]
+  },
+  "jobs": [
+    {
+      "id": 148688360842,
+      "name": "gates",
+      "status": "in_progress",
+      "conclusion": null,
+      "application_step": {
+        "name": "Run nix develop -c scripts/gates.sh",
+        "status": "in_progress",
+        "conclusion": null,
+        "number": 4
+      }
+    },
+    {
+      "id": 148688361368,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success",
+      "application_step": {
+        "name": "Run nix develop -c scripts/check-consumer.sh",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      }
+    }
+  ],
+  "consumer_log_evidence": {
+    "id": 148688361368,
+    "total_lines": 495,
+    "stages": [],
+    "test_result_groups": 31,
+    "rust_test_result_totals": {
+      "passed": 143,
+      "failed": 0,
+      "ignored": 0
+    },
+    "groups_with_ignored": [],
+    "checkout_matching_lines": 3,
+    "diagnosticMarkers": [],
+    "journalTestGroup": []
+  },
+  "quality_scope": "Hosted external consumer complete; full gate live at observation time",
+  "frozen_performance_run": false
+}

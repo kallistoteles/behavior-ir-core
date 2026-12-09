@@ -1,0 +1,84 @@
+{
+  "format": "core038.endpoint153-same-state-probe.v1",
+  "binary_sha256": "084cd80eebb13e1fab8eebbc99b00eae714c77f3f603a7f9f7b4f7bc6169cbf9",
+  "build_receipt_sha256": "6cc0b459d228bc78f133968a5c1d15faac0ab346a62ddb2e0b07cf14055ec2d5",
+  "case_source_sha256": "5f6a7d13dfa6acadb3df78ab67e62a5a4cb1d97119ac98c45e3bd412f4c01ac8",
+  "libraries": {
+    "libbehavior_engine.rlib": "0782251247d3939e463d115b7f4a503d5c483aa1179c8a16bb4accc92c1e8bbc",
+    "libbehavior_models.rlib": "217c6e3ca82838ba531657e61b435169be5bdbb645fa2fef52817f5ac5ba1a77",
+    "libbehavior_store.rlib": "0c76189bae6b445dda54f36ce040fc775384bb1b3409276000cfdf3d75194ada",
+    "libbehavior_verify.rlib": "19bc852c0b92087c5ce31a39b936fac0dfd56746a54a212bd792c8462479ea42",
+    "libbehavior_core.rlib": "082d6e5bbdeb8c4c80b8d62362b01cd7c006e1f6c06152f68c7739ad94d9d743",
+    "libserde-181e2bbbfb2ab4e4.rlib": "2189b8953a122bd2a125dba467518b70a5e609a3d2e079de7565629abec1c7d3",
+    "libserde_json-30d4ecabb5419899.rlib": "fb6f536b4a53822d4954af91679c2b51f191ede452261acf6e3c0a8a995c013a",
+    "libsha2-712c41dfb3dc9ff2.rlib": "593340698ed9b1b67dbb31b700379988d672debf6928bf4df68c56018b70dba5"
+  },
+  "storage": "isolated tmpfs",
+  "exact_source_release": "Stage 145 retained library cohort",
+  "root_owned_scope_used": false,
+  "frozen_filesystem_qualified": false,
+  "changed-program.json": {
+    "command_read_ns": 1038099418,
+    "command_stream_sha256": "e607bc97261210ede08cfb82b46cb4af403be79464733a741ba05501bbe00ac2",
+    "distinct_occurrences": 4,
+    "duplicate_intents_per_event": 2,
+    "format": "core038.endpoint153-same-state-prefix.v1",
+    "history_steps_added": 2,
+    "initial_history": 8,
+    "matched_original_observations_per_transition": 8,
+    "missing_archive_code": "SESSION_PREFIX_INVALID",
+    "missing_archive_refusal_ns": 990403683,
+    "new_program_establishment_ns": 1462657921,
+    "population": 256,
+    "stale_code": "SESSION_HISTORY_MOVED",
+    "stale_prepare_ns": 20034636,
+    "stale_rejection_ns": 42227056,
+    "state_preserved": true,
+    "transition_samples": [
+      {
+        "commit_ns": 33262345,
+        "delivery_ns": 1378481,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 9,
+          "record": "sha256:d718b1858696cace6ada63dd79ebbd6fdab60ea70062e2f4bcc4bd8d3b4a0845",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "observations_sha256": "a2f88dbed7015b41641d0a71c041c0401f7758d5e77a87c2281195f06647ab6b",
+        "prepare_ns": 21659268,
+        "reply_sha256": "01867344916c21adf1b7418c32d2dee0a7e0dfa379a340a90b00b40b5d9123a8"
+      },
+      {
+        "commit_ns": 33867749,
+        "delivery_ns": 1660862,
+        "history": {
+          "format": "behavior.history_ref.v1",
+          "position": 10,
+          "record": "sha256:5fc8a584c43aa05b8684cb0043edee4d27304c1a35b1b26313ee52333bc5eb23",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+        },
+        "observations_sha256": "067d6a27d225424a5fb9b949e9fb37e38f7a638e68582ac888e3cdaa0ece087b",
+        "prepare_ns": 22173493,
+        "reply_sha256": "3e2eb42606657fbff8868a77a791d96cf93e55dba0087e989a872298a1e53436"
+      }
+    ],
+    "whole_product_complete": false
+  },
+  "changed-program-restart.json": {
+    "exact_original_response": true,
+    "format": "core038.endpoint153-same-state-restart.v1",
+    "head": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:5fc8a584c43aa05b8684cb0043edee4d27304c1a35b1b26313ee52333bc5eb23",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "no_append": true,
+    "restart_and_reply_ns": 2522881761,
+    "stale_recovery_code": "SESSION_OPERATION_CONFLICT",
+    "whole_product_complete": false
+  }
+}
