@@ -1,0 +1,93 @@
+{
+  "format": "core038.endpoint154-build-setup.v1",
+  "profile": {
+    "bytes": 1634,
+    "sha256": "823c24ed7dfbd3a1c26da27d06c5afde791ed3cb07c57f47b76c415670f5f471"
+  },
+  "sources": {
+    "bytes": 50464,
+    "sha256": "a394cf506ffc1fdcea0146fe136afce698ef96a04ddbfa808338363131dcb157"
+  },
+  "added_inputs": {
+    "tests/fixtures/commands/modules/receipt.json": {
+      "bytes": 1295,
+      "sha256": "a5962d71c3cc5b0e8434fd6a5455cc3e096653ee6cf5f3cc755e21db7756f642",
+      "git_blob": "f5858a3ec974fc025af6e69c996fbd1d5acaedd0"
+    },
+    "tests/fixtures/migration/modules/cultures_v1.json": {
+      "bytes": 3937,
+      "sha256": "3dc193630cedc49bb63d815012796a4e48cf7e037d5963c866d5bad4cdba171b",
+      "git_blob": "cb96efc16bb7d8fea608da835461b41d0e122e36"
+    },
+    "tests/fixtures/migration/modules/cultures_v2.json": {
+      "bytes": 3814,
+      "sha256": "fbb08583ed02967f6ba3e8b8586b9d8385ba0c77752f712820f1bb3e85bbc9e8",
+      "git_blob": "343be00213da2b9f94490e018f502cdb48ecd19f"
+    },
+    "tests/fixtures/migration/valid/cultures_v1_to_v2.json": {
+      "bytes": 1591,
+      "sha256": "f9f14d7986ee7fffe5a907e31d84dbfe56523ffe5d473e110263a2e36879ed1c",
+      "git_blob": "e65b488a841339ff8e4f156087d1ed04fc672384"
+    },
+    "tests/fixtures/reads/modules/lab.json": {
+      "bytes": 10493,
+      "sha256": "876f4e693dde07c947909dc41a97bfe47a315040284a769b232064387b504435",
+      "git_blob": "c45d435a895a4423b28b6cd92addb86d32eb4bb0"
+    },
+    "tests/fixtures/wire/valid/accounts.json": {
+      "bytes": 8471,
+      "sha256": "4650b7120ad183e34afa88bd171c46cec42c06c4ad1cadceb2fc094e2eb17999",
+      "git_blob": "be6eda5e2908b4dac959d9653d62d98065a428f4"
+    },
+    "tests/fixtures/wire/valid/ledger.json": {
+      "bytes": 3412,
+      "sha256": "afc1a226e3116d3ecf0262bb7eb74bdcffdb7990a641cd4fa30c6f15505122dc",
+      "git_blob": "931891afb4246ddbe3a5b212ffde9c7194bb915b"
+    },
+    "tests/fixtures/wire/valid/orders.json": {
+      "bytes": 27290,
+      "sha256": "439dd291ad20ee88a19107963be2cd0f5dc5be09161e3758c7d99f0f4defaee7",
+      "git_blob": "87e5a5fd4462daddd44d40ae553ade2a224d077b"
+    }
+  },
+  "recovery_attempts": [
+    {
+      "phase": "behavior_store.missing-fixture",
+      "stderr": {
+        "bytes": 20009,
+        "sha256": "d7fc7f0ad2a3f0b4f4b1fa791ac914d60821bfcdfe9d33d5ae4e787441c8623f"
+      },
+      "messages": [
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/conformance/../../../../tests/fixtures/reads/modules/lab.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/wire/valid/ledger.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/wire/valid/accounts.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/wire/valid/orders.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/migration/modules/cultures_v1.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/migration/modules/cultures_v2.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/migration/valid/cultures_v1_to_v2.json`: No such file or directory (os error 2)",
+        "couldn't read `/dev/shm/core038-endpoint154-inputs/sources/clean/crates/behavior-store/src/../../../tests/fixtures/commands/modules/receipt.json`: No such file or directory (os error 2)",
+        "aborting due to 8 previous errors"
+      ],
+      "repair": "Include the eight exact files required by the production library."
+    },
+    {
+      "phase": "behavior_models.missing-env",
+      "stderr": {
+        "bytes": 4750,
+        "sha256": "f8f155a12ad3f5f477079df6530fa9724c2d43424752282bd7b9a1a9a9f2903f"
+      },
+      "messages": [
+        "environment variable `BEHAVIOR_CORE_RELEASE_VERSION` not defined at compile time",
+        "environment variable `BEHAVIOR_CORE_RELEASE_COMMIT` not defined at compile time",
+        "aborting due to 2 previous errors"
+      ],
+      "repair": "Restore both original Model release metadata variables on both builds."
+    }
+  ],
+  "old_ext4_receipt": {
+    "bytes": 47179,
+    "sha256": "c34292198a53b0809a7fece5755266699d9e21f35fc8f121527d56868fc17b72"
+  },
+  "protected_artifact_access": false,
+  "repository_and_host_cache_changes": false
+}

@@ -1,0 +1,201 @@
+{
+  "format": "core038.endpoint154-hosted-native-qualification.v1",
+  "run_id": 48416890929,
+  "source_tree": [
+    {
+      "sha": "e8b6336e6a6c54238265d2ec698d32f86b949722",
+      "tree": "dcf2b4154c5b7c2c3312e0e22d61bd11735e5cf9",
+      "parents": [
+        "369b38f0d1abefd8fc11cde41d490f87938318fb"
+      ]
+    },
+    {
+      "sha": "e55a7b1fc924e82ac4586dcd17275ca6316148fb",
+      "tree": "dcf2b4154c5b7c2c3312e0e22d61bd11735e5cf9",
+      "parents": [
+        "38464d34e221d24aacef731201e3a048d5e5bdd2",
+        "e8b6336e6a6c54238265d2ec698d32f86b949722"
+      ]
+    }
+  ],
+  "pull_request": {
+    "url": "https://github.com/kallistoteles/behavior-ir-core/pull/41",
+    "number": 41,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "base": "research/038-native954-ci-base-20261209",
+    "base_sha": "38464d34e221d24aacef731201e3a048d5e5bdd2",
+    "head": "research/038-composed-ci-20261209",
+    "head_sha": "e8b6336e6a6c54238265d2ec698d32f86b949722",
+    "head_repo_id": 1403489228,
+    "head_repo_full_name": "kallistoteles/behavior-ir-core",
+    "merge_commit_sha": "e55a7b1fc924e82ac4586dcd17275ca6316148fb",
+    "display_url": "https://github.com/kallistoteles/behavior-ir-core/pull/41"
+  },
+  "jobs": [
+    {
+      "id": 148707336687,
+      "name": "gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148707337288,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "gate_log_summary": {
+    "total_lines": 1747,
+    "stages": [
+      "cargo fmt",
+      "clippy",
+      "cargo test",
+      "prepared state work",
+      "incremental validation work",
+      "cargo build",
+      "determinism check",
+      "boundary",
+      "public surface",
+      "external consumer",
+      "workflows",
+      "terms",
+      "script tests",
+      "OK"
+    ],
+    "test_result_groups": 259,
+    "rust_test_result_totals": {
+      "passed": 2000,
+      "failed": 0,
+      "ignored": 34
+    },
+    "groups_with_ignored": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        97,
+        0,
+        5
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        12,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        1
+      ],
+      [
+        6,
+        0,
+        1
+      ],
+      [
+        1,
+        0,
+        1
+      ],
+      [
+        11,
+        0,
+        1
+      ],
+      [
+        21,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        3
+      ],
+      [
+        55,
+        0,
+        5
+      ]
+    ],
+    "checkout_matching_lines": 3,
+    "diagnosticMarkers": [],
+    "journalTestGroup": []
+  },
+  "external_consumer_log_summary": {
+    "total_lines": 494,
+    "stages": [],
+    "test_result_groups": 31,
+    "rust_test_result_totals": {
+      "passed": 143,
+      "failed": 0,
+      "ignored": 0
+    },
+    "groups_with_ignored": [],
+    "checkout_matching_lines": 3,
+    "diagnosticMarkers": [],
+    "journalTestGroup": []
+  },
+  "time_utc": "2026-12-09 22:32:41 UTC"
+}

@@ -1,0 +1,39 @@
+{
+  "format": "core038.endpoint154-paired-diagnostic-profile.v1",
+  "scope": "Native paired release diagnostic on isolated tmpfs. The original frozen ext4 acceptance profile and criteria remain in effect.",
+  "source_arms": {
+    "clean": {
+      "commit": "1cdf9fab7eca2e875fbcd97a9a14f1e48109ebe1",
+      "tree": "e6f419239ac9bcafd0fe2f4bb105157b8f82592d"
+    },
+    "journal": {
+      "commit": "e8b6336e6a6c54238265d2ec698d32f86b949722",
+      "tree": "dcf2b4154c5b7c2c3312e0e22d61bd11735e5cf9"
+    }
+  },
+  "release_flags": "Reuse pinned Stage 144/145 rustc commands and external package bindings, building each Core cohort independently",
+  "cpu_count": 1,
+  "compile_process_cpu_seconds": 200,
+  "compile_process_wall_seconds": 230,
+  "case_process_cpu_seconds": 300,
+  "case_process_wall_seconds": 390,
+  "process_address_space_bytes": 3221225472,
+  "individual_file_bytes": 67108864,
+  "minimum_initial_tmpfs_bytes": 2147483648,
+  "maximum_owned_tmpfs_bytes": 754974720,
+  "host_filesystem_writes": "none outside the owned tmpfs directory; Nix and pinned dependency mounts are read-only and network is unshared",
+  "unowned_cache_install_or_retirement": false,
+  "test_write_target": "/var/tmp/behavior-ir-core036-v2/w039/tmp inside the isolated namespace only",
+  "warmup_operations": 8,
+  "measured_operations_per_cell": 128,
+  "smoke": [256, 8, 0, 2],
+  "cells": [
+    [2, 8, "clean", "journal"],
+    [256, 8, "journal", "clean"],
+    [2, 128, "journal", "clean"],
+    [256, 128, "clean", "journal"]
+  ],
+  "timeout_or_bound_stop_is_failure": true,
+  "protected_artifact_access": false,
+  "production_acceptance": false
+}
