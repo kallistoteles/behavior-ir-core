@@ -1,0 +1,49 @@
+{
+  "format": "core038.resident156-phase-budget.v1",
+  "inputs": {
+    "bytes": 31924,
+    "sha256": "f69a88760eb45e89c9e9ed22af30549590d29a053ee8c62f7c6a9516a1ae273c"
+  },
+  "scope": "Counterfactual arithmetic on individual measured samples with other time held fixed. Neither check is waived and this is not physical ext4 qualification.",
+  "results": [
+    {
+      "case": "smoke",
+      "exact_files": 22,
+      "samples": 2,
+      "p50_ns": 49208181,
+      "p95_ns": 51084691,
+      "arithmetic_p50_ns_after_subtracting_one_phase": {
+        "provenance_reconstruction": 41495059,
+        "candidate_total": 37283967,
+        "both": 29644748
+      },
+      "equal_fraction_of_two_spans_to_fit_50ms_p50": 0.0
+    },
+    {
+      "case": "n256-h8",
+      "exact_files": 692,
+      "samples": 128,
+      "p50_ns": 64671134,
+      "p95_ns": 68861413,
+      "arithmetic_p50_ns_after_subtracting_one_phase": {
+        "provenance_reconstruction": 53337614,
+        "candidate_total": 53846149,
+        "both": 42719352
+      },
+      "equal_fraction_of_two_spans_to_fit_50ms_p50": 0.6673995564864966
+    },
+    {
+      "case": "n256-h128",
+      "exact_files": 812,
+      "samples": 128,
+      "p50_ns": 61294231,
+      "p95_ns": 64810838,
+      "arithmetic_p50_ns_after_subtracting_one_phase": {
+        "provenance_reconstruction": 50746183,
+        "candidate_total": 50671280,
+        "both": 40327535
+      },
+      "equal_fraction_of_two_spans_to_fit_50ms_p50": 0.5331915646046648
+    }
+  ]
+}

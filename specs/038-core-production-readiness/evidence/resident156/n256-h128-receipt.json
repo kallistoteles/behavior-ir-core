@@ -1,0 +1,354 @@
+{
+  "key": "n256-h128",
+  "config": [
+    256,
+    128,
+    8,
+    128
+  ],
+  "statistics": {
+    "p50_ns": 61294231,
+    "p95_ns": 64810838,
+    "phase_p50_ns": {
+      "decode_ns": 44116,
+      "prepare_ns": 23872036,
+      "commit_with_recovery_ns": 35652221,
+      "delivery_ns": 1589230,
+      "audit_ns": 180187326,
+      "reference_ns": 141053559,
+      "product_plus_audit_ns": 242034774
+    },
+    "history_acquisition_ns": 10661184621,
+    "establishment_ns": 13256677142,
+    "cold_process_restart_ns": 30591570233,
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 13312040906,
+        "including_audits_ns": 13502650430,
+        "operations": 1
+      },
+      {
+        "establishment_plus_native_operations_ns": 13686470139,
+        "including_audits_ns": 15116699278,
+        "operations": 8
+      },
+      {
+        "establishment_plus_native_operations_ns": 15072335132,
+        "including_audits_ns": 20938439860,
+        "operations": 32
+      },
+      {
+        "establishment_plus_native_operations_ns": 21000915239,
+        "including_audits_ns": 44331384328,
+        "operations": 128
+      }
+    ],
+    "end": {
+      "format": "behavior.history_ref.v1",
+      "position": 264,
+      "record": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "raw_timing": {
+      "bytes": 242274,
+      "sha256": "61a99a15ff068d511173271e2e765e3163ce160ce8cee5c42a4f8e1fc0e276c9"
+    },
+    "raw_restart": {
+      "bytes": 544,
+      "sha256": "c36a7acafa3c73d5c7c776cc0023cde057ad384d3a2f602281225fd88bc9ef61"
+    },
+    "no_append": true
+  },
+  "phases": {
+    "bind_schema": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 64606,
+      "p95_inclusive_ns": 83556
+    },
+    "bundle": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 9996142,
+      "p95_inclusive_ns": 11013279
+    },
+    "candidate_budget": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 1751005,
+      "p95_inclusive_ns": 1984792
+    },
+    "candidate_compute": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 6281191,
+      "p95_inclusive_ns": 6905246
+    },
+    "candidate_memo": {
+      "median_calls": 4,
+      "p50_inclusive_ns": 10339674,
+      "p95_inclusive_ns": 11364091
+    },
+    "candidate_total": {
+      "median_calls": 4,
+      "p50_inclusive_ns": 10400987,
+      "p95_inclusive_ns": 11419209
+    },
+    "carry_child": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 1451632,
+      "p95_inclusive_ns": 1854958
+    },
+    "commit_recovery": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 35649993,
+      "p95_inclusive_ns": 38659349
+    },
+    "confirm": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 150920,
+      "p95_inclusive_ns": 377077
+    },
+    "deliver": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 1539540,
+      "p95_inclusive_ns": 1803537
+    },
+    "document_hash": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 2125095,
+      "p95_inclusive_ns": 2391989
+    },
+    "invoke": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 21625475,
+      "p95_inclusive_ns": 23672782
+    },
+    "invoke_resolved": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 9579642,
+      "p95_inclusive_ns": 10322898
+    },
+    "journal_canonical": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 953025,
+      "p95_inclusive_ns": 1078070
+    },
+    "journal_commit": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 294788,
+      "p95_inclusive_ns": 338467
+    },
+    "journal_directory_sync": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1990,
+      "p95_inclusive_ns": 2390
+    },
+    "journal_event": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 187461,
+      "p95_inclusive_ns": 218121
+    },
+    "journal_file_sync": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 3302,
+      "p95_inclusive_ns": 3845
+    },
+    "journal_general_publication": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 3436691,
+      "p95_inclusive_ns": 3853741
+    },
+    "journal_lock": {
+      "median_calls": 38,
+      "p50_inclusive_ns": 560707,
+      "p95_inclusive_ns": 767190
+    },
+    "journal_publish_bytes": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1151070,
+      "p95_inclusive_ns": 1380400
+    },
+    "journal_reader_guard": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 703976,
+      "p95_inclusive_ns": 812378
+    },
+    "journal_refresh": {
+      "median_calls": 38,
+      "p50_inclusive_ns": 417479,
+      "p95_inclusive_ns": 810556
+    },
+    "journal_serde": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 1462527,
+      "p95_inclusive_ns": 1663344
+    },
+    "journal_support": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 3720018,
+      "p95_inclusive_ns": 4142614
+    },
+    "local_child": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 807588,
+      "p95_inclusive_ns": 1012060
+    },
+    "prepare": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 23870047,
+      "p95_inclusive_ns": 26168132
+    },
+    "provenance": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 11172742,
+      "p95_inclusive_ns": 12346632
+    },
+    "provenance_check": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 10504394,
+      "p95_inclusive_ns": 11613196
+    },
+    "rederive": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 3635532,
+      "p95_inclusive_ns": 3972889
+    },
+    "require_current": {
+      "median_calls": 3,
+      "p50_inclusive_ns": 296331,
+      "p95_inclusive_ns": 732407
+    },
+    "snapshot": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1406873,
+      "p95_inclusive_ns": 1530650
+    },
+    "snapshot_identity": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1391272,
+      "p95_inclusive_ns": 1515666
+    },
+    "store_commit": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 18154706,
+      "p95_inclusive_ns": 19566644
+    }
+  },
+  "trace": {
+    "bytes": 131709,
+    "sha256": "952e54e021c03396de2bc4681a4c2ffc3d08456e0439368d5716a135eaee89f4"
+  },
+  "exact_history_products": 812,
+  "reference_products": {
+    "bytes": 121983,
+    "sha256": "475b12e769e9e89ca19011d9760f7179341a2f9b08f461ee91d1034728acad6f"
+  },
+  "run": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "--bind",
+      "/dev/shm/core038-resident156/runs/trace",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--chdir",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "TMPDIR",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "CORE141_PATH",
+      "handoff",
+      "--",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "run",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/n256-h128",
+      "256",
+      "128",
+      "8",
+      "128"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_ns": 81863763319,
+    "peak_observed_owned_bytes": 252698624,
+    "sampled_endpoint_memory": {
+      "VmRSS_bytes": 1066954752,
+      "VmHWM_bytes": 1067614208
+    },
+    "stdout": {
+      "bytes": 135,
+      "sha256": "4f511fb37695c5fb404e5850b376ddbc325a73788eea1348adce5ae56cda1d40"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "restart": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "--bind",
+      "/dev/shm/core038-resident156/runs/trace",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--chdir",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "TMPDIR",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "CORE141_PATH",
+      "handoff",
+      "--",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "restart",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/n256-h128"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_ns": 31038492277,
+    "peak_observed_owned_bytes": 252702720,
+    "sampled_endpoint_memory": {
+      "VmRSS_bytes": 362070016,
+      "VmHWM_bytes": 362070016
+    },
+    "stdout": {
+      "bytes": 545,
+      "sha256": "18ca1d782521ed21ff0bff566ea0b52a8484a6814025e2d4eb097b140571da14"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

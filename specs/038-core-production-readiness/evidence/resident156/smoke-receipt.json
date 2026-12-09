@@ -1,0 +1,339 @@
+{
+  "key": "smoke",
+  "config": [
+    256,
+    8,
+    0,
+    2
+  ],
+  "statistics": {
+    "p50_ns": 49208181,
+    "p95_ns": 51084691,
+    "phase_p50_ns": {
+      "decode_ns": 48554,
+      "prepare_ns": 19797648,
+      "commit_with_recovery_ns": 28144327,
+      "delivery_ns": 792172,
+      "audit_ns": 169407159,
+      "reference_ns": 122609925,
+      "product_plus_audit_ns": 218615340
+    },
+    "history_acquisition_ns": 708139196,
+    "establishment_ns": 1008945974,
+    "cold_process_restart_ns": 1716432926,
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 1060030665,
+        "including_audits_ns": 1244754184,
+        "operations": 1
+      }
+    ],
+    "end": {
+      "format": "behavior.history_ref.v1",
+      "position": 10,
+      "record": "sha256:212b0bfaf52681c243fe9daf4797b0cbda74e4b79bc65d42f6a0082a00e7da3d",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "raw_timing": {
+      "bytes": 5010,
+      "sha256": "75378193bc06d4bf5ba7b1bbc2efd06614cd8937ad3597c079fcc8709247316b"
+    },
+    "raw_restart": {
+      "bytes": 542,
+      "sha256": "40435102d21fe8f7224af9cd86083630958676a10783778c069eb583c201f0cb"
+    },
+    "no_append": true
+  },
+  "phases": {
+    "bind_schema": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 61492,
+      "p95_inclusive_ns": 65276
+    },
+    "bundle": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 9914363,
+      "p95_inclusive_ns": 13591832
+    },
+    "candidate_budget": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 1633679,
+      "p95_inclusive_ns": 1642504
+    },
+    "candidate_compute": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 6297462,
+      "p95_inclusive_ns": 9073063
+    },
+    "candidate_memo": {
+      "median_calls": 4,
+      "p50_inclusive_ns": 10200890,
+      "p95_inclusive_ns": 13738159
+    },
+    "candidate_total": {
+      "median_calls": 4,
+      "p50_inclusive_ns": 10254749,
+      "p95_inclusive_ns": 13800724
+    },
+    "carry_child": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 648071,
+      "p95_inclusive_ns": 990472
+    },
+    "commit_recovery": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 28142270,
+      "p95_inclusive_ns": 28469256
+    },
+    "confirm": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 114519,
+      "p95_inclusive_ns": 130090
+    },
+    "deliver": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 747578,
+      "p95_inclusive_ns": 842856
+    },
+    "document_hash": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 2112624,
+      "p95_inclusive_ns": 2160796
+    },
+    "invoke": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 18145485,
+      "p95_inclusive_ns": 21876588
+    },
+    "invoke_resolved": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 6731172,
+      "p95_inclusive_ns": 6740136
+    },
+    "journal_canonical": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 986219,
+      "p95_inclusive_ns": 1042229
+    },
+    "journal_commit": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 245927,
+      "p95_inclusive_ns": 245966
+    },
+    "journal_directory_sync": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1800,
+      "p95_inclusive_ns": 1940
+    },
+    "journal_event": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 164226,
+      "p95_inclusive_ns": 164238
+    },
+    "journal_file_sync": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 2569,
+      "p95_inclusive_ns": 2666
+    },
+    "journal_general_publication": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 3100006,
+      "p95_inclusive_ns": 3242980
+    },
+    "journal_lock": {
+      "median_calls": 38,
+      "p50_inclusive_ns": 451836,
+      "p95_inclusive_ns": 491480
+    },
+    "journal_publish_bytes": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 997935,
+      "p95_inclusive_ns": 1071336
+    },
+    "journal_reader_guard": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 632774,
+      "p95_inclusive_ns": 694973
+    },
+    "journal_refresh": {
+      "median_calls": 38,
+      "p50_inclusive_ns": 337415,
+      "p95_inclusive_ns": 383864
+    },
+    "journal_serde": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 1233779,
+      "p95_inclusive_ns": 1235156
+    },
+    "journal_support": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 3366467,
+      "p95_inclusive_ns": 3515026
+    },
+    "local_child": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 532081,
+      "p95_inclusive_ns": 577123
+    },
+    "prepare": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 19795657,
+      "p95_inclusive_ns": 22097708
+    },
+    "provenance": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 8221086,
+      "p95_inclusive_ns": 8527833
+    },
+    "provenance_check": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 7639219,
+      "p95_inclusive_ns": 7713122
+    },
+    "rederive": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 3102031,
+      "p95_inclusive_ns": 3237657
+    },
+    "require_current": {
+      "median_calls": 3,
+      "p50_inclusive_ns": 271775,
+      "p95_inclusive_ns": 281639
+    },
+    "snapshot": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1163217,
+      "p95_inclusive_ns": 1179855
+    },
+    "snapshot_identity": {
+      "median_calls": 2,
+      "p50_inclusive_ns": 1143471,
+      "p95_inclusive_ns": 1151270
+    },
+    "store_commit": {
+      "median_calls": 1,
+      "p50_inclusive_ns": 14730544,
+      "p95_inclusive_ns": 15052213
+    }
+  },
+  "trace": {
+    "bytes": 1930,
+    "sha256": "a79b6b167e468d0ab2a3d74669cc47f950fa6355f03b6c2d54b510a6df0911ab"
+  },
+  "exact_history_products": 22,
+  "reference_products": {
+    "bytes": 3299,
+    "sha256": "1b1f9f3e1cf4373dc6a93dd15ca9702af9e64a17bd2d38fb104eb20b31f172c3"
+  },
+  "run": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "--bind",
+      "/dev/shm/core038-resident156/runs/trace",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--chdir",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "TMPDIR",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "CORE141_PATH",
+      "handoff",
+      "--",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "run",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/smoke",
+      "256",
+      "8",
+      "0",
+      "2"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_ns": 3570359713,
+    "peak_observed_owned_bytes": 64786432,
+    "sampled_endpoint_memory": {
+      "VmRSS_bytes": 101339136,
+      "VmHWM_bytes": 101339136
+    },
+    "stdout": {
+      "bytes": 130,
+      "sha256": "1bbdfa026f71d86d223b90acfa2f8ca6810869bd44bd15593dd2d9a6221b1946"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "restart": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "--bind",
+      "/dev/shm/core038-resident156/runs/trace",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--chdir",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "TMPDIR",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "CORE141_PATH",
+      "handoff",
+      "--",
+      "/dev/shm/core038-resident156/build/endpoint",
+      "restart",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/smoke"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_ns": 2150188980,
+    "peak_observed_owned_bytes": 64843776,
+    "sampled_endpoint_memory": {
+      "VmRSS_bytes": 41152512,
+      "VmHWM_bytes": 41177088
+    },
+    "stdout": {
+      "bytes": 543,
+      "sha256": "71c97163166d1c8a981f712c1a11ecd538ba1da3edf117e61301319eb6a31545"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

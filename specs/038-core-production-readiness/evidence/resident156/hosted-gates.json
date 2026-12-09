@@ -1,0 +1,196 @@
+{
+  "format": "core038.resident156-native-repair.v1",
+  "previous": {
+    "run": 48424372916,
+    "gates_job": 148733893489,
+    "source": "098fba198dbfb1331264a93811a4c5b46274654c",
+    "failed_fixture": "successful_process_with_protocol_error_cannot_establish_proof",
+    "failure": "Spawn(\"/tmp/nix-shell.0fPtjm/013-protocol-z3-48756/solver\", \"Error(\\\"Text file busy (os error 26)\\\")\")",
+    "gate_log_summary": {
+      "total_lines": 1468,
+      "stages": [
+        "cargo fmt",
+        "clippy",
+        "cargo test",
+        "FAILED cargo test"
+      ],
+      "test_result_groups": 219,
+      "rust_test_result_totals": {
+        "passed": 1781,
+        "failed": 1,
+        "ignored": 29
+      },
+      "groups_with_ignored": [
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          97,
+          0,
+          5
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          12,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          6,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          11,
+          0,
+          1
+        ],
+        [
+          21,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "checkout_matching_lines": 3,
+      "diagnosticMarkers": [],
+      "journalTestGroup": []
+    }
+  },
+  "current": {
+    "run_id": 48428025935,
+    "candidate": {
+      "branch": "research/038-composed-ci-20261209",
+      "parent": "098fba198dbfb1331264a93811a4c5b46274654c",
+      "tree": "509cc333dcc3701d50bac67660ea50ba4a277c01",
+      "sha": "f33237e534d4aabe1be0b1545be166e0d4b15e46",
+      "files": [
+        {
+          "path": "crates/behavior-verify/tests/solver.rs",
+          "sha": "550963c995d1bb107dcad73b6e1a2cc1161a681c",
+          "sha256": "3857b60ee42355a8fa4a6c71e687077dc7734969d1c8a727a377bf06468ad33b",
+          "bytes": 3059
+        },
+        {
+          "path": "crates/behavior-verify/tests/trusted_verification.rs",
+          "sha": "91ae215a6c7bfbdd6c7ab71789ce928be51350de",
+          "sha256": "c3dae3581b4bc048273399534ced95a2511e87427eb6f9e1d194c1f084b0c3c9",
+          "bytes": 34050
+        },
+        {
+          "path": "crates/behavior-verify/tests/support/solver_process.rs",
+          "sha": "ca7dc4705e23ed1036ca202496e131f701eb97cc",
+          "sha256": "58d167211ff2dbfac9c6c65817240c25fc0534b1ba879a1889c89c09ad7c1960",
+          "bytes": 692
+        }
+      ]
+    },
+    "merge": {
+      "sha": "23a7123573270ba19183deb40bda7c213bd54ebc",
+      "tree": "509cc333dcc3701d50bac67660ea50ba4a277c01",
+      "parents": [
+        "38464d34e221d24aacef731201e3a048d5e5bdd2",
+        "f33237e534d4aabe1be0b1545be166e0d4b15e46"
+      ]
+    },
+    "consumer": {
+      "total_lines": 494,
+      "stages": [],
+      "test_result_groups": 31,
+      "rust_test_result_totals": {
+        "passed": 143,
+        "failed": 0,
+        "ignored": 0
+      },
+      "groups_with_ignored": [],
+      "checkout_matching_lines": 3,
+      "diagnosticMarkers": [],
+      "journalTestGroup": []
+    },
+    "jobs": [
+      {
+        "id": 148746804085,
+        "name": "gates",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 148746804825,
+        "name": "consumer",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ]
+  },
+  "production_acceptance": false
+}

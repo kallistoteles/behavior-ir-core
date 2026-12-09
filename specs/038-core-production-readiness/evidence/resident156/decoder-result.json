@@ -1,0 +1,172 @@
+{
+  "rows": {
+    "finish": {
+      "control": {
+        "p50_ns": 1923971,
+        "p95_ns": 1999043,
+        "result": {
+          "bytes": 114510,
+          "sha256": "5b0c9a11ba97bbdfd8df97c7c91d2b05c5cc65bfd664f53b4e6ff476845c3b13"
+        }
+      },
+      "candidate": {
+        "p50_ns": 1388664,
+        "p95_ns": 1470230,
+        "result": {
+          "bytes": 114510,
+          "sha256": "498321e0f0d4a76871d0cce4019a5a417b925895ba80ebb69eb97c6116943417"
+        }
+      }
+    },
+    "activate": {
+      "control": {
+        "p50_ns": 1918179,
+        "p95_ns": 2000039,
+        "result": {
+          "bytes": 114813,
+          "sha256": "48001dc53323927bbce7e844692a0915aa0cd160db377fccb206f6f48bb18235"
+        }
+      },
+      "candidate": {
+        "p50_ns": 1396155,
+        "p95_ns": 1489071,
+        "result": {
+          "bytes": 114813,
+          "sha256": "b1e6efc962e57567e428ed7a7bcb1ca535f208bd7ebb52c68f01c087a08ee8ca"
+        }
+      }
+    }
+  },
+  "fixtures": {
+    "finish": {
+      "original_event": {
+        "bytes": 120751,
+        "sha256": "2064bb95c950b0c3d229bd134c4946751e2964d540ecf06cc7f5345f30c7d8f6"
+      },
+      "fixture": {
+        "bytes": 161433,
+        "sha256": "31f6d9b0ffbfed32b1d301e7c1d02ddd64b17907e58505abaf4e4b43fcef59e0"
+      }
+    },
+    "activate": {
+      "original_event": {
+        "bytes": 121163,
+        "sha256": "6798e31a47611f2bc949496ac5d08674f55d821c6c6ec35aa37a577a82a90f92"
+      },
+      "fixture": {
+        "bytes": 161847,
+        "sha256": "a77fdaf45d043196168219a64d8d458fa5a8943e2c8f76adeecd8d753a437ec7"
+      }
+    }
+  },
+  "executables": {
+    "control": {
+      "path": "/dev/shm/core038-resident156/decoder/build/control/decoder",
+      "bytes": 6110536,
+      "sha256": "99a3143861313feadbb39bd22befaf4e1e4d2f96f18c39819ee4e2d1c11f1b6c"
+    },
+    "candidate": {
+      "path": "/dev/shm/core038-resident156/decoder/build/candidate/decoder",
+      "bytes": 6210168,
+      "sha256": "683e62e51f0debae22bfd5cacd945241dbcd5eede71659f73699b0ab0edb12d9"
+    }
+  },
+  "candidate_compile": {
+    "elapsed_ns": 114226385315,
+    "exit_code": 0,
+    "rustc_argv": [
+      "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "--crate-name",
+      "behavior_core",
+      "--edition=2024",
+      "/dev/shm/core038-resident156/decoder/candidate-source/crates/behavior-core/src/lib.rs",
+      "--error-format=json",
+      "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+      "--crate-type",
+      "lib",
+      "--emit=link",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "embed-bitcode=no",
+      "-C",
+      "codegen-units=16",
+      "--deny=clippy::unwrap_used",
+      "--warn=unexpected_cfgs",
+      "--deny=clippy::expect_used",
+      "--check-cfg",
+      "cfg(core038_analysis)",
+      "-C",
+      "overflow-checks=on",
+      "--check-cfg",
+      "cfg(docsrs,test)",
+      "--check-cfg",
+      "cfg(feature, values(\"validation-work\"))",
+      "-C",
+      "strip=debuginfo",
+      "-L",
+      "dependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+      "--extern",
+      "num_bigint=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_bigint-cf253e64613f2791.rmeta",
+      "--extern",
+      "num_integer=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_integer-af4d79c76361cc47.rmeta",
+      "--extern",
+      "num_rational=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_rational-b35c9123c2472056.rmeta",
+      "--extern",
+      "num_traits=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_traits-03635127edd66d6b.rmeta",
+      "--extern",
+      "rust_decimal=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/librust_decimal-d63f9af4724380b5.rmeta",
+      "--extern",
+      "serde=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde-181e2bbbfb2ab4e4.rmeta",
+      "--extern",
+      "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rmeta",
+      "--extern",
+      "sha2=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libsha2-712c41dfb3dc9ff2.rmeta",
+      "--extern",
+      "thiserror=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libthiserror-95163b2631cd35c7.rmeta",
+      "-C",
+      "target-cpu=x86-64",
+      "-Cmetadata=resident156_borrowed_codec",
+      "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+      "-o",
+      "/dev/shm/core038-resident156/decoder/build/libbehavior_core.rlib"
+    ],
+    "env": {
+      "CARGO_PKG_VERSION": "0.16.0",
+      "CARGO_MANIFEST_DIR": "/dev/shm/core038-resident156/decoder/candidate-source/crates/behavior-core"
+    }
+  },
+  "link_commands": {
+    "control": [
+      "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "--edition=2024",
+      "/dev/shm/core038-resident156/decoder/probe.rs",
+      "-Copt-level=3",
+      "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+      "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+      "-Ldependency=/dev/shm/core038-endpoint154-inputs/build/journal",
+      "--extern",
+      "behavior_core=/dev/shm/core038-endpoint154-inputs/build/journal/libbehavior_core.rlib",
+      "--extern",
+      "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+      "-o",
+      "/dev/shm/core038-resident156/decoder/build/control/decoder"
+    ],
+    "candidate": [
+      "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "--edition=2024",
+      "/dev/shm/core038-resident156/decoder/probe.rs",
+      "-Copt-level=3",
+      "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+      "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+      "-Ldependency=/dev/shm/core038-resident156/decoder/build",
+      "--extern",
+      "behavior_core=/dev/shm/core038-resident156/decoder/build/libbehavior_core.rlib",
+      "--extern",
+      "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+      "-o",
+      "/dev/shm/core038-resident156/decoder/build/candidate/decoder"
+    ]
+  },
+  "materialized_input_and_all_errors_equal": true
+}

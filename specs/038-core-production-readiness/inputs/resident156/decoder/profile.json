@@ -1,0 +1,14 @@
+{
+  "scope": "Compare the current closed DecisionRecord decoder with a borrowed-deserializer variant. Production acceptance and the resident latency target are separate.",
+  "source_commit": "098fba198dbfb1331264a93811a4c5b46274654c",
+  "control": "Exact pinned behavior_core used by Stage 156",
+  "candidate": "One Record08 typed parse uses serde_json's borrowed Value deserializer",
+  "case_order": [["finish","control"],["activate","candidate"],["finish","candidate"],["activate","control"]],
+  "warmup": 8,
+  "samples": 128,
+  "compile_cpu_seconds": 200,
+  "compile_wall_seconds": 230,
+  "run_wall_seconds": 75,
+  "same_accepted_and_rejected_outputs": true,
+  "protected_artifact_access": false
+}
