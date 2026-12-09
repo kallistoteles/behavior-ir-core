@@ -4,6 +4,8 @@ mod common;
 #[path = "support/trusted.rs"]
 mod oracle;
 use behavior_verify::governance::trusted::*;
+#[path = "support/solver_process.rs"]
+mod solver_process;
 use behavior_verify::solver::{Query, Solver, SolverAnswer, UnknownReason, Z3Process};
 use behavior_verify::{CheckKind, Profile};
 use serde_json::{Value, json};
@@ -659,7 +661,7 @@ fn successful_process_with_protocol_error_cannot_establish_proof() {
     let path = dir.join("solver");
     std::fs::write(&path,"#!/bin/sh\nif [ \"$1\" = \"--version\" ]; then echo 'Z3 version 4.16.0'; else cat >/dev/null; printf 'unsat\\n(:reason-unknown \"\")\\n(error \"bad transport\")\\n'; fi\n").unwrap();
     std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
-    let z = Z3Process::new(path.clone(), std::time::Duration::from_secs(2)).unwrap();
+    let z = solver_process::start(&path, std::time::Duration::from_secs(2)).unwrap();
     let result = verify_authenticated(
         &GovernanceSubject::Module(&module("module.json")),
         &profile(),
