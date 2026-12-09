@@ -634,6 +634,55 @@ mod tests {
                 .unwrap();
             let expected_record = reference.backend().record(1).unwrap().unwrap();
             let expected_head = reference.backend().head().unwrap().unwrap();
+            let bundle = expected_record.bundle.as_ref().unwrap();
+            #[cfg(feature = "validation-work")]
+            behavior_core::eval::work::reset();
+            let bundle_hash = bundle.hash().unwrap();
+            let reference_hash = expected_record.hash().unwrap();
+            #[cfg(feature = "validation-work")]
+            let reference_hashes = behavior_core::eval::work::read().document_hash_calls;
+            assert_eq!(expected_record.bundle_hash, bundle_hash);
+            assert_eq!(expected.record_id, reference_hash);
+
+            let mut action = expected_record.clone();
+            action.bundle = None;
+            action.bundle_hash.clear();
+            #[cfg(feature = "validation-work")]
+            behavior_core::eval::work::reset();
+            let (new_record, new_hash) = action.clone().hash_new_action(bundle.clone()).unwrap();
+            #[cfg(feature = "validation-work")]
+            {
+                let actual_hashes = behavior_core::eval::work::read().document_hash_calls;
+                assert_eq!(
+                    reference_hashes - actual_hashes,
+                    if trusted { 2 } else { 0 },
+                    "only the repeated v2 bundle hash and its uncached candidate hash may disappear"
+                );
+            }
+            assert_eq!(new_hash, reference_hash);
+            assert_eq!(
+                behavior_core::canonical::canonical(&new_record).unwrap(),
+                behavior_core::canonical::canonical(&expected_record).unwrap()
+            );
+
+            let mut invalid_bundle = bundle.clone();
+            invalid_bundle.record["state"]["floating"] = json!(1.25);
+            assert_eq!(
+                action
+                    .clone()
+                    .hash_new_action(invalid_bundle.clone())
+                    .unwrap_err(),
+                invalid_bundle.hash().unwrap_err()
+            );
+            if trusted {
+                action.result_state.position += 1;
+                let mut invalid_event = expected_record.clone();
+                invalid_event.result_state.position += 1;
+                assert_eq!(
+                    action.hash_new_action(bundle.clone()).unwrap_err(),
+                    invalid_event.hash().unwrap_err()
+                );
+            }
             let mut store = Store::create(root.backend(), &m, genesis).unwrap();
             let original = candidate(&store, &m);
             crate::memory::product_work::reset();

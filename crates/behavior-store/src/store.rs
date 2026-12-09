@@ -227,18 +227,22 @@ impl<B: Backend> Store<B> {
             return Ok(digest.clone());
         }
         let digest = record.hash()?;
+        self.remember_record_hash(&record, &digest);
+        Ok(digest)
+    }
+    fn remember_record_hash(&self, record: &Arc<TransitionRecord>, digest: &str) {
         if let Ok(mut cached) = self.history_hashes.lock()
             && !cached
                 .iter()
-                .any(|(value, _)| Arc::ptr_eq(value, &record) || value.as_ref() == record.as_ref())
+                .any(|(value, _)| Arc::ptr_eq(value, record) || value.as_ref() == record.as_ref())
         {
             if cached.len() == 2 {
                 cached.remove(0);
             }
-            cached.push((record, digest.clone()));
+            cached.push((Arc::clone(record), digest.to_owned()));
         }
-        Ok(digest)
     }
+    #[cfg(all(test, target_os = "linux"))]
     pub(crate) fn hash_transition(&self, record: TransitionRecord) -> R<HashedTransition> {
         let record = Arc::new(record);
         let hash = self.retained_record_hash(Arc::clone(&record))?;
@@ -2858,7 +2862,6 @@ impl<B: Backend> Store<B> {
             state: acc.state_id()?,
             position,
         };
-        let bundle_hash = archived_bundle.hash()?;
         let record = TransitionRecord {
             format: if v2 {
                 crate::documents::TAG_TRANSITION_RECORD_V2
@@ -2869,9 +2872,9 @@ impl<B: Backend> Store<B> {
             position,
             previous_record: head.last_record.clone(),
             kind: if v2 { Some("action".into()) } else { None },
-            bundle: Some(archived_bundle),
+            bundle: None,
             migration: None,
-            bundle_hash,
+            bundle_hash: String::new(),
             evaluated_against: parent.clone(),
             committed_on: parent.clone(),
             result_state: result_state.clone(),
@@ -2884,7 +2887,10 @@ impl<B: Backend> Store<B> {
         };
         // Retain only the pure digest of this complete immutable event. Later
         // history queries still acquire and compare actual backend records.
-        let record = self.hash_transition(record)?;
+        let (record, hash) = record.hash_new_action(archived_bundle)?;
+        let record = Arc::new(record);
+        self.remember_record_hash(&record, &hash);
+        let record = HashedTransition { record, hash };
         let record_id = record.hash().to_owned();
         let (n, d) = acc.normalize()?.to_hex();
         let new_head = Head {

@@ -945,6 +945,20 @@ pub struct TransitionRecord {
 impl TransitionRecord {
     pub fn hash(&self) -> R<String> {
         self.check_kind()?;
+        self.hash_after_kind_check()
+    }
+
+    /// Finalizes a locally built action with the very bundle checked here.
+    /// No claimed digest or detached validation can enter through this path.
+    pub(crate) fn hash_new_action(mut self, bundle: CommitBundle) -> R<(Self, String)> {
+        self.bundle_hash = bundle.hash()?;
+        self.bundle = Some(bundle);
+        self.check_kind_with_action_bundle(|_| Ok(()))?;
+        let hash = self.hash_after_kind_check()?;
+        Ok((self, hash))
+    }
+
+    fn hash_after_kind_check(&self) -> R<String> {
         match self.format.as_str() {
             TAG_TRANSITION_RECORD => hash_of(TAG_TRANSITION_RECORD, self),
             TAG_TRANSITION_RECORD_V2 => hash_of(TAG_TRANSITION_RECORD_V2, self),
@@ -957,6 +971,13 @@ impl TransitionRecord {
     /// The record is exactly one kind: an action record (no `kind`, a bundle, no migration) or a
     /// migration record (`kind: "migration"`, a migration bundle, no commit bundle).
     pub fn check_kind(&self) -> R<()> {
+        self.check_kind_with_action_bundle(|bundle| bundle.hash().map(|_| ()))
+    }
+
+    fn check_kind_with_action_bundle(
+        &self,
+        check_action_bundle: impl FnOnce(&CommitBundle) -> R<()>,
+    ) -> R<()> {
         let valid = match (
             self.format.as_str(),
             self.kind.as_deref(),
@@ -966,7 +987,7 @@ impl TransitionRecord {
             (TAG_TRANSITION_RECORD, None, Some(b), None) => b.format == TAG_COMMIT_BUNDLE,
             (TAG_TRANSITION_RECORD, Some(KIND_MIGRATION), None, Some(m)) => m.format.is_none(),
             (TAG_TRANSITION_RECORD_V2, Some("action"), Some(b), None) => {
-                b.hash()?;
+                check_action_bundle(b)?;
                 let h = b
                     .evaluated_history
                     .as_ref()
