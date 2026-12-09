@@ -66,14 +66,25 @@ impl GovernanceCandidate {
     /// identity calculation and error messages as Store normalization.
     #[doc(hidden)]
     pub fn from_transition_content(content: &Json) -> Result<Self, CandidateConstructionError> {
-        let hash_input = serde_json::to_value(content)?;
-        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &hash_input)?;
-        let claim = Self::strict_claim(serde_json::json!({
+        // The enclosing claim adds one object and two ordinary strings.
+        // On this path the source already has the strict materialized shape.
+        let shallow = behavior_core::canonical::reusable_strict_value_inside(content, 1);
+        let copied = (!shallow)
+            .then(|| serde_json::to_value(content))
+            .transpose()?;
+        let hash_input = copied.as_ref().unwrap_or(content);
+        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, hash_input)?;
+        let claim = serde_json::json!({
             "format": "behavior.governance_candidate.v2",
             "content": content,
             "transition_hash": identity,
-        }))?;
-        Ok(Self::from_decoded(claim, Some((&hash_input, identity)))?)
+        });
+        let claim = if shallow {
+            claim
+        } else {
+            Self::strict_claim(claim)?
+        };
+        Ok(Self::from_decoded(claim, Some((hash_input, identity)))?)
     }
 
     fn strict_claim(value: Json) -> R<Json> {
@@ -378,7 +389,11 @@ impl GovernanceCandidate {
             }
         }
         let identity = match hashed_content {
-            Some((hashed, identity)) if same_json_order(content, hashed) => identity,
+            Some((hashed, identity))
+                if behavior_core::canonical::same_json_order(content, hashed) =>
+            {
+                identity
+            }
             _ => content_hash(TAG_CANDIDATE_TRANSITION_V2, content)?,
         };
         if identity != body.transition_hash {
@@ -407,29 +422,6 @@ impl GovernanceCandidate {
         }
     }
 }
-// Compare the values' serialization order as well as their leaves.
-fn same_json_order(left: &Json, right: &Json) -> bool {
-    match (left, right) {
-        (Json::Object(left), Json::Object(right)) => {
-            left.len() == right.len()
-                && left
-                    .iter()
-                    .zip(right)
-                    .all(|((key, value), (other_key, other_value))| {
-                        key == other_key && same_json_order(value, other_value)
-                    })
-        }
-        (Json::Array(left), Json::Array(right)) => {
-            left.len() == right.len()
-                && left
-                    .iter()
-                    .zip(right)
-                    .all(|(value, other)| same_json_order(value, other))
-        }
-        _ => left == right,
-    }
-}
-
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct CandidateRead {

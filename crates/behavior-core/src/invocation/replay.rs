@@ -335,7 +335,7 @@ fn reproduce_invocation_replay_with(
     prepared.module.check(module)?;
     // Preparation owns this exact decoded value; its fields have no public
     // mutation/deserialization path. Full module binding is checked above.
-    let reproduced = reproduce_record_with_retained(module, &prepared.stored, retained)?;
+    let reproduced = reproduce_record_with_retained(module, &prepared.stored, retained, None)?;
     let comparison = check_reproduced_observation(&prepared.stored, reproduced.as_json())?;
     let stored = &prepared.stored;
     let mut claims = Vec::new();

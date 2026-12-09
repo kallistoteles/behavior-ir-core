@@ -216,3 +216,27 @@ pub(crate) fn tagged_hash_canonical_text(tag: &str, text: &str) -> String {
     }
     hash
 }
+
+// Compare the values' serialization order as well as their leaves.
+#[doc(hidden)]
+pub fn same_json_order(left: &Value, right: &Value) -> bool {
+    match (left, right) {
+        (Value::Object(left), Value::Object(right)) => {
+            left.len() == right.len()
+                && left
+                    .iter()
+                    .zip(right)
+                    .all(|((key, value), (other_key, other_value))| {
+                        key == other_key && same_json_order(value, other_value)
+                    })
+        }
+        (Value::Array(left), Value::Array(right)) => {
+            left.len() == right.len()
+                && left
+                    .iter()
+                    .zip(right)
+                    .all(|(value, other)| same_json_order(value, other))
+        }
+        _ => left == right,
+    }
+}

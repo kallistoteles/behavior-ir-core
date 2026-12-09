@@ -1128,7 +1128,7 @@ fn reject_null_fields(raw: &Json, fields: &[&str]) -> Result<(), RecordError> {
 
 fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
     let record: Record08 =
-        serde_json::from_value(raw.clone()).map_err(|error| record_error(error.to_string()))?;
+        serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))?;
     if record.record_version != RECORD_VERSION_CURRENT
         || record.validation_profile != VALIDATION_PROFILE_CURRENT
     {
