@@ -1,5 +1,0 @@
-# Phase32 continuation
-
-The full production goal remains unchanged after051 runtime validation and052 evaluation/admission boundary checks. `allocation-phase32.json` preserves the original goal, UTC/monotonic samples, boot and repair identity and exact phase31 predecessor. Only cumulative admission extends244800→252000seconds by7200, ending2026-12-02T19:27:58Z. Every per-run/resource limit remains unchanged; retained-evidence amendment007 continues to apply.
-
-`phase32-red001` runs under still-eligible phase31 and rejects the missing selector. Exactly three adapter edits admit32; `phase32-green001` closes0 after all six current-eligibility/clock/forged-chain/extra-budget/default/expiry controls. Original allocations and previous failed outcomes retain their meaning. Complete admitted-language/evaluation/native P1–P8/Safety, original observations,50/100ms complete-operation performance/lifecycle and independent release remain required. No task checkbox or whole-product claim is promoted.

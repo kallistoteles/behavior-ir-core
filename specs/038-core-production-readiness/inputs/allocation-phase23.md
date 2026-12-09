@@ -1,3 +1,0 @@
-# Prospective phase23 continuation
-
-The full production goal remains open. This continuation completes the independent typing checks and actual-source admission/execution work without narrowing the final requirements. Cumulative admission eligibility180000→187200 seconds, preserving the original goal/UTC/monotonic samples, boot and3600-second repair allowance and exact phase22 predecessor. All CPU, memory/address, cache, temporary/evidence/free-floor and2400-second child bounds remain unchanged. The supervisor checks cumulative eligibility before admission, not a live cumulative clamp. Six controls must first reject the missing selector under still-eligible phase22, then pass under phase23. Retain the exact old/new adapter and three-edit frame.

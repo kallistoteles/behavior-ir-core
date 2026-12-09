@@ -1,8 +1,0 @@
-   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
-    Finished `test` profile [optimized] target(s) in 52.55s
-     Running tests/journal_backend.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/journal_backend-1fa4cde79e113aa3)
-
-thread 'noncommitting_observation_envelopes_recover_without_claiming_acceptance' (4027378) panicked at crates/behavior-store/tests/journal_backend.rs:1109:71:
-called `Result::unwrap()` on an `Err` value: Error("missing field `bundle`", line: 0, column: 0)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: test failed, to rerun pass `-p behavior-store --test journal_backend`

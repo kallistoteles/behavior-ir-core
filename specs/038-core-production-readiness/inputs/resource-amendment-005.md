@@ -1,3 +1,0 @@
-# Prospective evidence capacity128MiB
-
-Only the owned retained-evidence/artifacts cap changes96→128MiB. Preserve phase17 original clocks/boot/predecessors,1CPU,8GiB memory/address/cache,1GiB temp,40-minute extended child, repair/attempt limits, free-volume floors and all native profiles. This is investigation evidence capacity, not a product publication limit or changed assurance. Earlier failures and successes retain their exact status; qualified lossless cleanup remains available. New mode production-evidence128 requires the hash-bound profile, v5 amendment and current allocation; four controls reject other resource changes even with a rebound digest, forged amendments and unknown modes.

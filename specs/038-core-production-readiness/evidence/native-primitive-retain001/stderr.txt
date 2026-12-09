@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native_primitive_retain.py", line 165, in <module>
-    size,h,_=fingerprint(archive)
-             ~~~~~~~~~~~^^^^^^^^^
-  File "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/native_primitive_retain.py", line 145, in fingerprint
-    path=guarded(path);st=path.lstat();assert stat.S_ISREG(st.st_mode)and st.st_uid==os.getuid()and st.st_size<=32*1024**2
-                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError

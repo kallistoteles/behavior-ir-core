@@ -1,1 +1,0 @@
-pub fn checker_step(x: i64) -> bool { (x as u64) < 0_u64 }

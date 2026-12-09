@@ -1,9 +1,0 @@
-# Current production-readiness assessment081
-
-**Not production ready.** The complete [079 requirement/success-criterion matrix](current-readiness-079.md) still applies to unchanged Native954/quality022. Both large-cell resident50/100ms targets remain missed; no new performance claim, task closure or mathematical source theorem is established. Fifteen tasks are complete and37 remain open.
-
-The [081 checkpoint](checkpoint-081.md) adds two concrete results: acquisition/inspection of the complete private admission graph, and diagnostic native agreement across202 existing module fixtures with a detected actual-source error mutation. Aeneas still rejects seven recursive mixed groups and five loop cases. Independent review retains an incomplete test-first/unit qualification gap in the new native diagnostic harness, so its successful finite comparison receives no product/proof authority. [Source-bound outcomes](evidence/admission-feasibility-081.json), [separate native reviews](evidence/native081-review001.md), [output-guard reviews](evidence/output081-review001.md).
-
-The private16-helper candidate is not the production implementation. Full decoding/admission/evaluation, dependency/frame preservation, source P1–P8, authority, durability, observation, lifecycle and independent release requirements remain. The next source work must preserve complete semantics while removing the observed translation blockers; no established flag fixes them all. [Toolchain investigation](toolchain-mixed-groups-081.md).
-
-Complete private IR/native streams and historical evidence are preserved. Restore retired raw paths from their exact metadata plans before historical consumers. Published parent blobs are retained even where qualified checkout copies are absent. Research publication uses an isolated index and preserves the active user HEAD/index; no deployment or main merge occurs. The retained isolated-publication push receipt identifies the actual remote commit.

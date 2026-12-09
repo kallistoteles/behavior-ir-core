@@ -1,8 +1,0 @@
-   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
-    Finished `test` profile [optimized] target(s) in 19.86s
-     Running tests/migration_response.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/migration_response-e6ad685c383c288b)
-
-thread 'exact_deep_builder_programs_and_migration_recover_without_wire_readmission' (253083) panicked at crates/behavior-store/tests/migration_response.rs:1178:72:
-called `Result::unwrap()` on an `Err` value: AdmissionResult { ok: false, behavior_version: None, errors: [AdmissionError { code: "MISSING_RETIREMENT", message: "the target schema no longer declares `Flag`; retire it explicitly (it must hold no entities when the migration is applied)", loc: None, related_locs: [] }], evaluation_order: [], items: {} }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: test failed, to rerun pass `-p behavior-store --test migration_response`

@@ -1,3 +1,0 @@
-# Prospective phase46 continuation
-
-Continue complete038 through actual complete admission acquisition, source correspondence and all existing product obligations. Extend cumulative eligibility345600→352800seconds with original clocks/boot/repair and every physical/per-run bound unchanged. Phase45 had expired after072 publication: the selector red is an explicitly labelled direct lightweight2s-CPU/256MiB/5s-wall bootstrap, failing before profile/tool setup, rather than a falsely admitted old-phase job. Require the exact three-selector inverse frame and six phase46 green controls before heavy work. No Native/F source/control mutation or cleanup during a live supervised tree.

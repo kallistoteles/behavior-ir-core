@@ -1,7 +1,0 @@
-# Fortieth bounded continuation
-
-Extend only cumulative engineering eligibility302400→309600 seconds from the unchanged original goal, UTC/monotonic samples, boot and repair identity. Exact phase39 predecessor bytes are bound. All CPU, memory, address, cache, temporary, evidence, free-volume and per-run limits remain unchanged. The previous window expired while publication065 completed; a real small bounded unknown-selector red was captured without inventing a supervised receipt. Six actual phase40 green controls must pass before new heavy jobs.
-
-Continue complete Core production readiness. First establish a red-capable short complete-operation latency loop using the frozen065 executable, then isolate commit/recovery phases with a separate exact-source diagnostic build. Preserve all original products, error/read order, authority and publication barriers. Restore exact production source only after each diagnostic process tree closes. Full native P1–P8/Safety, original-eight/product/lifecycle and independent release remain required. Ordinary compiler/library assumptions remain the existing boundary.
-
-Use only explicitly scoped cached index/tree Git operations; no normal commit, worktree refresh or unscoped status. The untraced065 normal-commit refresh is disclosed rather than counted as proven protected non-access. Historical065 packages retain their exact prior control sources; restore those archived versions into staging before old raw-only checks.

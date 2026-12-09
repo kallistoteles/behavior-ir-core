@@ -1,8 +1,0 @@
-{
-  "format": "core038.normalization-control-frame069.v1",
-  "before_sha256": "d7d1ff42ddfe084ef4d4e1923a37875d1f8ed8c9b22d58f54f935d455dce4e64",
-  "after_sha256": "26b2ef09bc9d283c03de18da7d89b37f61c4a08a58c0d00c06932acfb9f77eef",
-  "before_fragment": "'| .someValue, [a] => .ok (.boolean, [.keep])'",
-  "after_fragment": "'| .someValue, [a] =>\\n      let _source := a\\n      .ok (.boolean, [.keep])'",
-  "only_change": "Retain the deliberately unused source operand in the some-type mutant, so lint does not preempt the intended theorem rejection. Baseline/benign application source generation is identical."
-}

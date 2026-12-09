@@ -1,9 +1,0 @@
-# Exact prepared migration acknowledgement recovery
-
-A prepared migration whose actual atomic publication succeeded must be recognizable after a lost acknowledgement, journal reopen and later cooperating writers. The recognized result has already=true and exactly the original event/result identity. It must not publish again, move a parent or replace later work. Both existing legacy and trusted history formats are in scope; no historical format or assurance is strengthened.
-
-Recognition must rederive the original candidate at its exact historical parent and compare the complete expected publication/event, including canonical commit time, governance/evidence/context and physical products. Reuse the actual physical product constructor rather than a second partial comparison. Check the original event's actual lineage. A changed timestamp, different event or incorrect physical product must not become an exact retry. New first publications retain the captured-parent CAS behavior established by checkpoint033.
-
-The first native control uses real journal publication followed by an injected lost acknowledgement, reopen, an independent subsequent writer, two exact retries and changed-time rejection. Exercise genesis parents and parents after an earlier schema migration in both formats. Keep all original parent interleaving and complete ordinary product controls. This is a prerequisite for migration response recovery, not its implementation or P1–P8 closure.
-
-The native negative control constructs a structurally consistent real journal publication whose target snapshot passes actual target validation but contains an unrequested deposit. The complete expected-event comparison must reject it in both formats. Authenticated migration retry also exercises rewritten entity versions with explicit original evidence/context and the existing archived-evidence retry behavior; no new evidence policy is introduced.

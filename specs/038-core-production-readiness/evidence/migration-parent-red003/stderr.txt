@@ -1,8 +1,0 @@
-   Compiling behavior-store v0.16.0 (/data/repos/behavior-ir-core-033/crates/behavior-store)
-    Finished `test` profile [optimized] target(s) in 8.78s
-     Running tests/prepared_migration_parent.rs (/var/tmp/behavior-ir-core036-v2/w039/target/debug/deps/prepared_migration_parent-0be05fbb940aba79)
-
-thread 'prepared_migration_never_rebases_onto_a_cooperating_writer' (148093) panicked at crates/behavior-store/tests/prepared_migration_parent.rs:170:17:
-prepared migration silently rebased: trusted=false, head boundary=4, reads=4, result=Ok(Committed { record_id: "sha256:d8f5dda183600ac89da06f1adeb86dbaaabc825635cb42c2d3a52680e3e6355b", result_state: StateRef { state: "sha256:9e22420a74049a0e8ba1c4050f6f887be6819a1c2f3a31b216160c43ccd71b69", position: 2 }, already: false, evidence_trust: None }), original=HistoryRef { format: "behavior.history_ref.v1", store: "sha256:6711563dcce3f579e7724e90060cba25bba1853734a1672d5230671d880ddf1c", state: "sha256:66d2b3067bd6b30a56285fe70bcf1f027644847f043785997908c0698bb4e42f", position: 0, record: "sha256:6711563dcce3f579e7724e90060cba25bba1853734a1672d5230671d880ddf1c" }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-error: test failed, to rerun pass `-p behavior-store --test prepared_migration_parent`

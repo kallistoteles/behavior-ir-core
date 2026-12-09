@@ -1,3 +1,0 @@
-# Complete byte-view evidence
-
-[inputs.tar.xz](inputs.tar.xz) retains every new complete good/bad proof packet and selected new sources in standard tar/xz. [manifest.json.gz](manifest.json.gz) is the complete standard gzip JSON manifest, decoded SHA256 `b2b7f1ef6f74770ba69afad727ea84e6577e95977e6701e57b3f0664f4181b74`. The unchanged complete source/extraction/native-intake prerequisite remains in [heap-equality-001](../heap-equality-001/README.md), pinned and independently rechecked in [the result index](../byte-equality-001.json). This is archive reuse, not a proof delta. Concrete native adequacy and whole-Core production readiness remain open.

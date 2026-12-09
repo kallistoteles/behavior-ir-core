@@ -1,16 +1,0 @@
-[?25lApplied prepasses:  [--------------------------------------------------]  0/28 ⠋Applied prepasses:  [#-------------------------------------------------]  1/28 ⠙Applied prepasses:  [#####################-----------------------------] 12/28 ⠙Applied prepasses:  [##################################################] 28/28 ✔️
-[?25h[?25lTranslated globals:  [---------------------------------------------------] 0/0 ⠋Translated globals:  [---------------------------------------------------] 0/0 ✔️
-[?25h[?25lTranslated opaque functions:  [------------------------------------------] 0/2 ⠋Translated opaque functions:  [##########################################] 2/2 ✔️
-[?25h[?25lTranslated transparent functions:  [-------------------------------------] 0/5 ⠋Translated transparent functions:  [#######------------------------------] 1/5 ⠙Translated transparent functions:  [######################---------------] 3/5 ⠙Translated transparent functions:  [######################---------------] 3/5 ✔️
-[?25hFatal error: exception Aeneas.Errors.CFailure(_)
-Raised at Aeneas__Errors.craise_opt_span in file "aeneas/Errors.ml", line 127, characters 4-46
-Called from Aeneas__Translate.translate_function_to_pure in file "aeneas/Translate.ml", lines 298-303, characters 4-71
-Called from Aeneas__Translate.translate_crate_to_pure.process.(fun) in file "aeneas/Translate.ml", lines 489-490, characters 16-45
-Called from Aeneas__Parallel.run_with_backtrace in file "aeneas/Parallel.ml", line 14, characters 6-9
-Re-raised at Aeneas__Parallel.catch_reraise in file "aeneas/Parallel.ml", line 17, characters 31-65
-Called from Progress_engine__Renderer.Make.Reporters.apply_all in file "src/progress/engine/renderer.ml", line 507, characters 54-59
-Called from Stdlib__Fun.protect in file "fun.ml", line 34, characters 8-15
-Re-raised at Stdlib__Fun.protect in file "fun.ml", line 39, characters 6-52
-Called from Aeneas__Translate.translate_crate_to_pure in file "aeneas/Translate.ml", line 507, characters 22-62
-Called from Aeneas__Translate.translate_crate in file "aeneas/Translate.ml", line 2218, characters 31-71
-Called from Dune__exe__Main in file "aeneas/Main.ml", lines 765-766, characters 8-37

@@ -1,7 +1,0 @@
-# Retaining a newly constructed history hash
-
-Investigation after checkpoint036: determine whether the first ordinary history query after a successful commit repeats a pure hash just computed over the same complete event. Use existing validation-work counters, actual fresh backend record/head acquisition and a separate complete expected HistoryRef in both history formats. A counter failure is evidence of repeated work, not a latency measurement.
-
-If repeated work is observed, consider routing the initial action-event digest through Store's existing two-entry successful pure-result memo. The memo must still compare the complete freshly acquired event before reuse; no backend read, kind/position/parent/head check, error order, authority acquisition, publication or exact event identity may be omitted. Mutable host access keeps its existing invalidation. An unsuccessful hash is never retained. A memo entry computed before publication is only a pure value and grants no acceptance or continuation authority.
-
-No additional cache, persisted checked flag, public API, format or trust/finality change is authorized by this experiment. Existing corruption, changed-field, independent-writer, read-failure, serialization and noncanonical-float controls remain required. Source-level congruence and native tests do not establish whole native/P1–P8. Any performance conclusion requires distinct actual binaries, exact original artifacts and a complete endpoint measurement under a frozen comparison; no gain is assumed.

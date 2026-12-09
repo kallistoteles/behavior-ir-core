@@ -1,3 +1,0 @@
-# Prospective continuation phase20
-
-Extend the unchanged full production cumulative allocation by 7,200 seconds, from 158,400 to 165,600. Preserve original UTC/monotonic/boot/repair identities and all hash-bound predecessors. Evidence128 remains one CPU, 8 GiB memory/address/cache, 1 GiB temporary, 128 MiB evidence, fixed free-space floors and 2,400-second child wall. Earlier outcomes stay exact. Next work is a bounded cost diagnosis; any temporary native instrumentation must be retained and restored to the exact published source before product publication. Full native/P1–P8/Safety, original observations/performance/lifecycle and independent release remain required.
