@@ -24,7 +24,10 @@ from source_manifest import verify
 
 MIB = 1024**2
 assert not guarded(P / "active-tree.json").exists()
-allocation = select_allocation(F, "phase111")
+mode = sys.argv[1] if len(sys.argv) > 1 else 'journal'
+assert mode in ('journal', 'transition-handoff') and len(sys.argv) <= 3
+phase = sys.argv[2] if len(sys.argv) == 3 else 'phase111'
+allocation = select_allocation(F, phase)
 profile, profile_sha = select_profile(F, "core-work10g75-root6g-data3792-active")
 gate = GateRunner37(profile_path=profile, expected_sha=profile_sha, allocation_path=allocation)
 os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
@@ -37,9 +40,24 @@ known_ram = ('129-typed', '129-typed-checked', '129-typed-resumed', '129-endpoin
              '130-replay', '131-commit', '132-content', '132-content-retry', '133-recovery',
              '134-journal-fault', '136-codec-red', '136-codec-green')
 ram = {tag: Path('/dev/shm') / f'behavior-core{tag}-{os.getuid()}' for tag in known_ram}
-existing_ram = sum(footprints({tag: path for tag, path in ram.items() if guarded(path).exists()}).values())
+candidate_source = Path('/dev/shm/core038-transition138-source')
+source_index = E / 'transition138-source.json'
+source_overrides = {}
+if mode == 'transition-handoff':
+    rows = json.loads(read(source_index))['paths']
+    assert {row['path'] for row in rows} == {
+        'crates/behavior-store/src/' + name for name in ('lib.rs', 'store.rs', 'journal.rs', 'memory.rs')
+    }
+    source_overrides = {row['path']: row for row in rows}
+source_scopes = tuple(Path('/dev/shm') / name for name in (
+    'core038-transition138-source', 'core038-transition138-first', 'core038-transition138-check',
+    f'behavior-core137-recovery-{os.getuid()}', f'behavior-core138-recovery-{os.getuid()}',
+))
+extra_ram = {path.name: path for path in source_scopes if guarded(path).exists()}
+existing_ram = sum(footprints({tag: path for tag, path in (ram | extra_ram).items() if guarded(path).exists()}).values())
 charged = {**usage, "temporary": usage["temporary"] + existing_ram}
-projection = dict(temporary_growth=76 * MIB, evidence_growth=96 * 1024, data_growth=96 * 1024)
+receipt_budget = 40 * 1024
+projection = dict(temporary_growth=76 * MIB, evidence_growth=receipt_budget, data_growth=receipt_budget)
 admit(gate.limits, charged, free, **projection)
 
 old_path = E / 'recovery133/result.json'
@@ -59,8 +77,9 @@ publication = json.loads(read(publication_path))
 assert publication['branch_head_verified'] and publication['commit'] == '6f0c5a2c8b173e52b189d89f88bd48a338f7ca67'
 
 upstream = ram['133-recovery']
-w = guarded(Path('/dev/shm') / f'behavior-core137-recovery-{os.getuid()}')
-work = guarded(P / 'tmp/compose137')
+section = '137' if mode == 'journal' else '138'
+w = guarded(Path('/dev/shm') / f'behavior-core{section}-recovery-{os.getuid()}')
+work = guarded(P / f'tmp/compose{section}')
 w.mkdir(mode=0o700)
 work.mkdir(mode=0o700)
 stage = w / 'sources'
@@ -198,9 +217,15 @@ try:
             recorded, = (x for x in publication['files'] if x['path'] == rel)
             assert selected['sha256'] == recorded['sha256']
         path.parent.mkdir(parents=True, exist_ok=True)
+        if rel in source_overrides:
+            row = source_overrides[rel]
+            assert selected['sha256'] == row['baseline_sha256']
+            src = guarded(candidate_source / Path(rel).name)
+            item = checked_file(src, 4 * MIB)
+            assert all(item[key] == row[key] for key in ('sha256', 'bytes'))
         path.write_bytes(read(src))
         scope[rel] = checked_file(path, 4 * MIB)
-    assert {rel for rel, x in scope.items() if x['sha256'] != old['staged'][rel]['sha256']} == {replacement}
+    assert {rel for rel, x in scope.items() if x['sha256'] != old['staged'][rel]['sha256']} == {replacement} | set(source_overrides)
     with tarfile.open(archive, 'r:xz') as pack:
         for lib in ('behavior_core', 'behavior_verify'):
             ref = old['built_artifacts'][lib]
@@ -253,7 +278,7 @@ finally:
     for group in (artifacts, dependencies, scope):
         assert all(checked_file(Path(ref['path']), 32 * MIB) == ref for ref in group.values())
     check_models()
-    receipt = dict(format='core038.composed-journal137.v1', status=status, whole_product_complete=False,
+    receipt = dict(format='core038.composed-endpoint.v1', mode=mode, status=status, whole_product_complete=False,
                    controller=checked_file(Path(__file__), MIB), profile_sha256=profile_sha,
                    allocation=checked_file(allocation, MIB), source_manifest=manifest,
                    inputs=[checked_file(p, MIB) for p in (old_path, guard_path, publication_path, custody_path)],
@@ -263,8 +288,10 @@ finally:
     closed = work / 'result.json'
     closed.write_text(json.dumps(receipt, indent=2) + '\n')
     sync_retained([closed], [work])
-    path = E / 'compose137.json.gz'
+    path = E / f'compose{section}.json.gz'
+    blob = gzip.compress(read(closed), compresslevel=1, mtime=0)
+    assert len(blob) + 4096 <= receipt_budget
     with path.open('xb') as stream:
-        stream.write(gzip.compress(read(closed), compresslevel=1, mtime=0))
+        stream.write(blob)
     sync_retained([path], [E])
     print(status, len(output), peak, flush=True)
