@@ -1,6 +1,6 @@
 # Current production-readiness assessment
 
-**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This is the current assessment as of 2026-12-07; historical checkpoints describe their own sources and do not override it.
+**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-09. Historical checkpoints describe their own sources.
 
 Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json),1631 files. [Quality022](evidence/current-native-quality-022.json) completes the13 unchanged applicable canonical gates on that source:2000 Rust pass occurrences,42 Python checks and150 public-surface items. The34 preexisting ignored occurrences are retained as such. This is native quality evidence, not whole-source proof or release acceptance.
 
@@ -28,6 +28,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 
 [Checkpoint096](checkpoint-096.md): a separate53-object dependency SDK passes exact installed graph, native content/signatures and actual compiler probes. Explicit resource amendment009 and phase67 preserve historical records and all undeclared limits. Core/custom dependencies and the actual Aeneas executable remain unfinished. The preceding increment is [checkpoint095](checkpoint-095.md). The52-module library/model work from093 remains scoped; production source is unchanged.
 
+The current composed candidate is a reproducible 12-file patch against Native954. The source assembly and standalone checks pass. The candidate uses the ordered digest reuse tested in 129, together with the later borrowed Store lookup and the Stage 145 endpoint changes. The full candidate build, native equivalence checks and release qualification are open. [Composed source and verification](status-148-compose-release-source.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
@@ -43,8 +45,8 @@ Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21
 | FR-009 compatibility/trust | Existing contract retained | LegacySync remains the default; CompactNext is unactivated. No asynchronous/delegated finality or identity-domain change is adopted. |
 | FR-010 physical delivery | Native implementation/checks complete; P6 open | T017/T018 cover actual write/flush failures, recoverable accepted responses and exact retry without recommit. Whole-source observation/delivery composition remains required. |
 | FR-011 final quality/reproduction | Current native canonical gate passes; source/release validation open | Quality022 is current. Full source-proof/mutation gates and independent owned release reproduction must pass after all required changes. Preserve historical failed/stopped attempts. |
-| FR-012 complete performance/lifecycle | Open — measured miss | [Full endpoint079](https://github.com/kallistoteles/behavior-ir-core/blob/73038fab941c4628b331d8b0057f4a8a18b2907e/specs/038-core-production-readiness/checkpoint-079.md):256objects/history8 p50/p95=164.937/197.334ms; history128=157.935/185.229ms. Both miss50/100ms. Complete512 measured operations,32warmups,546 original pairs and five exact no-append fresh recoveries are diagnostic evidence; the final frozen lifecycle/invalidation/memory/storage/release matrix remains required. No096 speedup is claimed. |
-| FR-013 bounded resources/evidence | Current work admitted; restoration/orchestration qualification remains open | [Phase 84](evidence/allocation-phase84-admission001.json) extends cumulative eligibility by 7,200 s on the original clock with the active amendment013 physical profile. The scoped 119 replay applies limits to its controller and child processes and retains complete checked proof streams. [The custody ledger](evidence/decimal-custody119.json) records exact restoration for two retired 117 streams. The 3,600-file companion library remains pinned. Whole-orchestration qualification and T052 remain open. |
+| FR-012 complete performance/lifecycle | Open — measured miss | [Stage 145 diagnostic](status-145-frozen-ext4-diagnostic.md) measured 512 transitions after 32 warmups on the composed release endpoint. At 256 objects the 8-step history measured 127.79/179.73 ms p50/p95, and the 128-step history measured 99.79/126.62 ms. Both miss 50/100 ms. All eight original observations, 3,008 retained files and four fresh-process no-append restarts matched. The diagnostic used a separate bounded resource profile. The final lifecycle, invalidation, storage and release qualification remain required. |
+| FR-013 bounded resources/evidence | Native admission currently closed | [Stage 148 admission snapshot](evidence/endpoint148/admission.json) records free space below both canonical floors and expiry of the current cumulative native allocation. The assembled candidate and earlier native evidence are retained. Whole-orchestration qualification and T052 remain open. |
 | FR-014 final release | Open | Resolve every required row and acceptance criterion, then publish the final source-bound research result. No production deployment, main merge or silent trust/finality change is authorized. |
 
 ## Immediate implementation boundary
