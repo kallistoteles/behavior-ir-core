@@ -1,0 +1,157 @@
+{
+  "format": "core038.codec136-journal-native-suite.v1",
+  "mode": "green",
+  "probe_test": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/codec136/regression136.rs",
+    "bytes": 2416,
+    "sha256": "0ea8d2412c17951ff7546212912d10d38f66d1d91357eaf9743ef673f1e858b4"
+  },
+  "profile_sha256": "98dc3b75abf4751887f1fab481ac574507472c6239b4cdb7a4dfe2d9859a7439",
+  "endpoint": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/codec136-green/result.json",
+    "bytes": 32316,
+    "sha256": "87faba48d8b946192b211f294203745428fbb8c1dc668bce052c4bd8c79efbe1"
+  },
+  "controller": {
+    "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/inputs/codec136/test_codec136_green.py",
+    "bytes": 8441,
+    "sha256": "7603320882a814f13e6b07579540346b0e07e91c8bcf07294ef045f05f439625"
+  },
+  "commands": {
+    "build-journal_backend": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--test",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/sources/journal_backend.rs",
+        "--edition=2024",
+        "-Copt-level=1",
+        "-Ccodegen-units=1",
+        "-Coverflow-checks=yes",
+        "-Cdebug-assertions=yes",
+        "-Cstrip=symbols",
+        "-Ldependency=/dev/shm/behavior-core136-codec-green-1000",
+        "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/gcc",
+        "-o",
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/journal_backend",
+        "--extern",
+        "behavior_core=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libbehavior_core-99c2a20b1d1888a8.rlib",
+        "--extern",
+        "behavior_store=/dev/shm/behavior-core136-codec-green-1000/libbehavior_store.rlib",
+        "--extern",
+        "behavior_verify=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libbehavior_verify-1701f102adcfc17c.rlib",
+        "--extern",
+        "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/build-journal_backend.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/build-journal_backend.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "journal_backend": {
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/journal_backend",
+        "--test-threads=1"
+      ],
+      "exit_code": 0,
+      "stop_reason": null,
+      "group_empty": true,
+      "stdout": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/journal_backend.stdout",
+        "bytes": 1921,
+        "sha256": "7236b3e4969b5c9fa08172006a5d9d1a521f8495df3ad07652d1ccee27f57ca4"
+      },
+      "stderr": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/journal_backend.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "native_source_manifest": {
+    "bytes": 253482,
+    "path": "source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json",
+    "root_id": "work",
+    "sha256": "954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec"
+  },
+  "prospective": {
+    "usage": {
+      "cache": 11384980297,
+      "temporary": 1034960716,
+      "artifacts": 78750829,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 7462043648,
+      "data": 3976441856
+    },
+    "charged_tmpfs": 77077780,
+    "temporary_growth_bytes": 26214400,
+    "stop_sample_bytes": 23068672
+  },
+  "observed_temporary_peak_bytes": 17899933,
+  "test_profile": {
+    "opt_level": 1,
+    "debug_assertions": true,
+    "overflow_checks": true,
+    "codegen_units": 1
+  },
+  "inputs": {
+    "/data/repos/behavior-ir-core-033/crates/behavior-store/tests/journal_backend.rs": {
+      "path": "/data/repos/behavior-ir-core-033/crates/behavior-store/tests/journal_backend.rs",
+      "bytes": 60781,
+      "sha256": "887ce00aab2f1cbf3c1ff7ca311a925cbfee84889532c9804553aa06a526e3c6"
+    },
+    "/data/repos/behavior-ir-core-033/crates/behavior-store/tests/common.rs": {
+      "path": "/data/repos/behavior-ir-core-033/crates/behavior-store/tests/common.rs",
+      "bytes": 11961,
+      "sha256": "462d82ea0eaafbddc46906a40ff5d1755629d273a328cdb2ac45a9b72a4c4a16"
+    }
+  },
+  "dependency_inputs": {
+    "behavior_core": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libbehavior_core-99c2a20b1d1888a8.rlib",
+      "bytes": 15434666,
+      "sha256": "ac78aed7893a0c19854c1ae82de2fba5379446fa9f13feb0ad50e5776a801280"
+    },
+    "behavior_store": {
+      "path": "/dev/shm/behavior-core136-codec-green-1000/libbehavior_store.rlib",
+      "bytes": 13721722,
+      "sha256": "38ef838287b802e44c4f5d1af0edaaee22cb18b74e58eae01fb767591c6650b7"
+    },
+    "behavior_verify": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libbehavior_verify-1701f102adcfc17c.rlib",
+      "bytes": 10024332,
+      "sha256": "d6aeed32702717a0daf48c47c68e5b0bd2a39981331ad69b8551e53c1d433d45"
+    },
+    "serde_json": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+      "bytes": 2087392,
+      "sha256": "fb6f536b4a53822d4954af91679c2b51f191ede452261acf6e3c0a8a995c013a"
+    }
+  },
+  "streams": {
+    "journal_backend.stdout.txt": {
+      "path": "/data/repos/behavior-ir-core-033/specs/038-core-production-readiness/evidence/codec136-tests-green/journal_backend.stdout.txt",
+      "bytes": 1921,
+      "sha256": "7236b3e4969b5c9fa08172006a5d9d1a521f8495df3ad07652d1ccee27f57ca4"
+    }
+  },
+  "test_artifacts": {
+    "journal_backend": {
+      "path": "/var/tmp/behavior-ir-core036-v2/w039/tmp/codec136-tests-green/journal_backend",
+      "bytes": 11072336,
+      "sha256": "e2ea667df5b39339719ff4b27b32ea4c60058389de5467eda41f09efd5ad320b"
+    }
+  },
+  "whole_product_complete": false
+}

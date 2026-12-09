@@ -1,0 +1,55 @@
+{
+  "administrative_only": true,
+  "native_or_QA_workload_admitted": false,
+  "physical_admission_error": null,
+  "format": "core038.allocation-phase106-admission.v1",
+  "allocation": "inputs/allocation-phase106.json",
+  "engineering_cap_seconds": 784800,
+  "fixed_increment_seconds": 7200,
+  "additions": 13,
+  "expired_bridge_phases": [
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100,
+    101,
+    102,
+    103,
+    104,
+    105
+  ],
+  "active_latest_phase": 106,
+  "original_goal_clock_boot_repair_preserved": true,
+  "all_physical_and_per_run_limits_unchanged": true,
+  "actual_missing_selector_red": true,
+  "control_tests": 7,
+  "selector_frame_exact": true,
+  "source_capture": "/var/tmp/behavior-ir-core036-v2/w039/allocation-phase106-source001",
+  "prior_eligibility": "expired_no_new_native_job_admitted",
+  "before_sha256": "d828fde52d499709af43063cc4e8eacffec527ddc5bab042199e79e6884078ca",
+  "after_sha256": "79158cfa8797529b3f7bee416aa524cc71d54f9d760272d4c88f067e0403c436",
+  "preflight": {
+    "usage": {
+      "cache": 11384940191,
+      "temporary": 1108535386,
+      "artifacts": 89863417,
+      "shared_store": 0
+    },
+    "free": {
+      "root": 7455625216,
+      "data": 3976503296
+    },
+    "projection": {
+      "cache_growth": 4194304,
+      "temporary_growth": 1048576,
+      "evidence_growth": 65536,
+      "data_growth": 65536
+    },
+    "charged_owned_tmpfs": 62563371
+  },
+  "scope": "Explicit bounded administrative selector-control operation only; a recorded Root-floor refusal is not waived for any Native/QA/build/proof work. Only cumulative eligibility extends; full production goal, original clocks and selected amendment013 physical/perrun bounds stay unchanged. Actual seven-control missing-selector red precedes exact3frames; fresh green subprocess avoids stale in-process imported selectors. No clock/budget reset.",
+  "whole_product_complete": false
+}

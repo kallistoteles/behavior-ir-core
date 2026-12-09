@@ -292,6 +292,9 @@ impl JournalBackend {
             Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
             Err(e) => return Err(error(e)),
         }
+        // Programmatically constructed values can serialize at a depth that
+        // the strict journal reader rejects. Check compatibility before staging.
+        drop(behavior_core::canonical::strict_value(value).map_err(error)?);
         let temp = self.root.join(format!(
             "journal-stage-{}-{}.tmp",
             std::process::id(),
