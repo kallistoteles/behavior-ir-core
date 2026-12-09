@@ -1,0 +1,484 @@
+{
+  "format": "core038.endpoint150-hosted-native.v1",
+  "date": "2026-12-09",
+  "repository": "kallistoteles/behavior-ir-core",
+  "workflow": ".github/workflows/core-ci.yml",
+  "workflow_sha": "b4a518ab3dbfbc0c598bdeb4742a0a9e254e83b0",
+  "gate_script_sha": "8ea98e02903f8f9cd528a206b3a0cd064e479bd8",
+  "runner": "ubuntu-24.04",
+  "qualified_source_files": 1682,
+  "comparisons_against_ci_base": 13,
+  "verified_draft_pr": {
+    "draft": true,
+    "state": "open",
+    "head": "1cdf9fab7eca2e875fbcd97a9a14f1e48109ebe1",
+    "base": "38464d34e221d24aacef731201e3a048d5e5bdd2",
+    "merge_commit_sha": "4fc65ff9a0e9e87f2dd706d31808756647ec583b",
+    "changed_files": 13
+  },
+  "diagnostic": {
+    "id": 48393754365,
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "event": "pull_request",
+    "base": "38464d34e221d24aacef731201e3a048d5e5bdd2",
+    "head": "a5f58ee47ca6b5210fd4958ffdf728144ec5e0db",
+    "merge": "cda25e4fd7d22f3f16762d837b07857ca59bdca6",
+    "tree": "71b514c0598975b194712627c620f61805b0f81c",
+    "jobs": [
+      {
+        "name": "gates",
+        "id": 148624376301,
+        "status": "completed",
+        "conclusion": "success",
+        "application_step": {
+          "name": "Run nix develop -c scripts/gates.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        }
+      },
+      {
+        "name": "consumer",
+        "id": 148624377049,
+        "status": "completed",
+        "conclusion": "success",
+        "application_step": {
+          "name": "Run nix develop -c scripts/check-consumer.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        }
+      }
+    ],
+    "log_evidence": [
+      {
+        "id": 148624376301,
+        "total_lines": 1817,
+        "stages": [
+          "cargo fmt",
+          "clippy",
+          "cargo test",
+          "prepared state work",
+          "incremental validation work",
+          "cargo build",
+          "determinism check",
+          "boundary",
+          "public surface",
+          "external consumer",
+          "workflows",
+          "terms",
+          "script tests",
+          "OK"
+        ],
+        "test_result_groups": 259,
+        "rust_test_result_totals": {
+          "passed": 2000,
+          "failed": 0,
+          "ignored": 34
+        },
+        "groups_with_ignored": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            97,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            12,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            11,
+            0,
+            1
+          ],
+          [
+            21,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            55,
+            0,
+            5
+          ]
+        ],
+        "checkout_matching_lines": 3,
+        "diagnosticMarkers": [
+          "core149-deep-recovery construct-module",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery serialize-module",
+          "core149-deep-recovery wire-check",
+          "core149-deep-recovery create-root",
+          "core149-deep-recovery create-store",
+          "core149-deep-recovery prepare",
+          "core149-deep-recovery commit",
+          "core149-deep-recovery read-event",
+          "core149-deep-recovery rebuild",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery reopen",
+          "core149-deep-recovery corrupt-support-control",
+          "core149-deep-recovery restore-original-support",
+          "core149-deep-recovery construct-module",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery serialize-module",
+          "core149-deep-recovery wire-check",
+          "core149-deep-recovery create-root",
+          "core149-deep-recovery create-store",
+          "core149-deep-recovery prepare",
+          "core149-deep-recovery retain",
+          "core149-deep-recovery read-event",
+          "core149-deep-recovery rebuild",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery reopen",
+          "core149-deep-recovery corrupt-support-control",
+          "core149-deep-recovery restore-original-support",
+          "core149-deep-recovery construct-module",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery serialize-module",
+          "core149-deep-recovery wire-check",
+          "core149-deep-recovery create-root",
+          "core149-deep-recovery create-store",
+          "core149-deep-recovery prepare",
+          "core149-deep-recovery commit",
+          "core149-deep-recovery read-event",
+          "core149-deep-recovery rebuild",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery reopen",
+          "core149-deep-recovery corrupt-support-control",
+          "core149-deep-recovery restore-original-support",
+          "core149-deep-recovery rebuild-relocated",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery construct-module",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery serialize-module",
+          "core149-deep-recovery wire-check",
+          "core149-deep-recovery create-root",
+          "core149-deep-recovery create-store",
+          "core149-deep-recovery prepare",
+          "core149-deep-recovery retain",
+          "core149-deep-recovery read-event",
+          "core149-deep-recovery rebuild",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder",
+          "core149-deep-recovery reopen",
+          "core149-deep-recovery corrupt-support-control",
+          "core149-deep-recovery restore-original-support",
+          "core149-deep-recovery rebuild-relocated",
+          "core149-deep-recovery start-builder",
+          "core149-deep-recovery finish-builder"
+        ],
+        "journalTestGroup": []
+      },
+      {
+        "id": 148624377049,
+        "total_lines": 496,
+        "stages": [],
+        "test_result_groups": 31,
+        "rust_test_result_totals": {
+          "passed": 143,
+          "failed": 0,
+          "ignored": 0
+        },
+        "groups_with_ignored": [],
+        "checkout_matching_lines": 3,
+        "diagnosticMarkers": [],
+        "journalTestGroup": []
+      }
+    ]
+  },
+  "clean": {
+    "id": 48398532046,
+    "created_at": "2026-12-09T20:30:55Z",
+    "attempt": 1,
+    "event": "pull_request",
+    "pr": 41,
+    "draft": true,
+    "compared_files": 13,
+    "head": "1cdf9fab7eca2e875fbcd97a9a14f1e48109ebe1",
+    "base": "38464d34e221d24aacef731201e3a048d5e5bdd2",
+    "merge": "4fc65ff9a0e9e87f2dd706d31808756647ec583b",
+    "tree": "e6f419239ac9bcafd0fe2f4bb105157b8f82592d",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "head_sha": "1cdf9fab7eca2e875fbcd97a9a14f1e48109ebe1",
+    "updated_at": "2026-12-09T20:50:58Z",
+    "html_url": "https://github.com/kallistoteles/behavior-ir-core/actions/runs/48398532046",
+    "path": ".github/workflows/core-ci.yml",
+    "jobs": [
+      {
+        "name": "gates",
+        "id": 148641506590,
+        "status": "completed",
+        "conclusion": "success",
+        "application_step": {
+          "name": "Run nix develop -c scripts/gates.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        }
+      },
+      {
+        "name": "consumer",
+        "id": 148641507228,
+        "status": "completed",
+        "conclusion": "success",
+        "application_step": {
+          "name": "Run nix develop -c scripts/check-consumer.sh",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        }
+      }
+    ],
+    "log_evidence": [
+      {
+        "id": 148641506590,
+        "total_lines": 1745,
+        "stages": [
+          "cargo fmt",
+          "clippy",
+          "cargo test",
+          "prepared state work",
+          "incremental validation work",
+          "cargo build",
+          "determinism check",
+          "boundary",
+          "public surface",
+          "external consumer",
+          "workflows",
+          "terms",
+          "script tests",
+          "OK"
+        ],
+        "test_result_groups": 259,
+        "rust_test_result_totals": {
+          "passed": 2000,
+          "failed": 0,
+          "ignored": 34
+        },
+        "groups_with_ignored": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            97,
+            0,
+            5
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            12,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            1
+          ],
+          [
+            6,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ],
+          [
+            11,
+            0,
+            1
+          ],
+          [
+            21,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            3
+          ],
+          [
+            55,
+            0,
+            5
+          ]
+        ],
+        "checkout_matching_lines": 3,
+        "diagnosticMarkers": [],
+        "journalTestGroup": []
+      },
+      {
+        "id": 148641507228,
+        "total_lines": 495,
+        "stages": [],
+        "test_result_groups": 31,
+        "rust_test_result_totals": {
+          "passed": 143,
+          "failed": 0,
+          "ignored": 0
+        },
+        "groups_with_ignored": [],
+        "checkout_matching_lines": 3,
+        "diagnosticMarkers": [],
+        "journalTestGroup": []
+      }
+    ]
+  },
+  "diagnostic_only_path": "crates/behavior-store/tests/journal_backend.rs",
+  "restored_clean_test_blob": "a0cd730e3fad21161a49f3e22eca93effd410806",
+  "count_scope": "Occurrences in complete Cargo result summaries by job, including separate gate invocations",
+  "frozen_performance_run": false,
+  "production_acceptance": false
+}

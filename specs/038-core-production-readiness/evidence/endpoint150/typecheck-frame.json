@@ -1,0 +1,21 @@
+{
+  "format": "core038.endpoint150-typecheck-frame.v1",
+  "source": "crates/behavior-core/src/admit/typecheck.rs",
+  "before_sha256": "113887b8a7bea9d6f60afca58ce91ddf333996ead1595eea687d4bc73b3c54d8",
+  "after_sha256": "5412ae4fa7e1cff46ff1eefa1c7401bcedc00240abfc11a3bef8c769625d256a",
+  "normalized_byte_matches": {
+    "all code before dispatcher": "7e427d5a9deaebf3177183bc2ad6fa2ce4de27d655e7825ba91241356085135c",
+    "non-operator branches": "0e998d4af2b57cac998cd6f02f9995a80b836e725b792ea3556c2aa2a2d3887b",
+    "operand visitation and failure handling": "86c4c9994b64fa4306e53a90b95dbdfcf088497e714d28807f5bd82b0c1a11b8",
+    "typed node construction and conversions": "537f65ef723a788bd0441749fbb51df2d0526070a5eaf812a433295123353aef",
+    "remaining type checker": "c9a6697b1644a8e39a660d9372b983e458f60cffc68112f3ea39865b313b860f",
+    "set algebra refusal": "695d5fcdea58e227163f15be2e2f264a05db12f6e2d8b26ebc36e824be821744",
+    "Count and relational scope": "ccfb95071f3e9e10ec291b2d87fafca212f96a33eb6cbb3d1020879f700a38eb",
+    "nonlocal predicate refusal": "da7e5bb3058d97cff48ad9a54c10cc75a7962be9ff80167daf5b6e12be283689"
+  },
+  "rejected_controls": [
+    "reverse operands",
+    "changed Not arity"
+  ],
+  "native_execution": false
+}

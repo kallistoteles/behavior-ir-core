@@ -1,0 +1,169 @@
+diff --git a/crates/behavior-store/src/documents.rs b/crates/behavior-store/src/documents.rs
+--- a/crates/behavior-store/src/documents.rs
++++ b/crates/behavior-store/src/documents.rs
+@@ -945,6 +945,20 @@
+ impl TransitionRecord {
+     pub fn hash(&self) -> R<String> {
+         self.check_kind()?;
++        self.hash_after_kind_check()
++    }
++
++    /// Finalizes a locally built action with the very bundle checked here.
++    /// No claimed digest or detached validation can enter through this path.
++    pub(crate) fn hash_new_action(mut self, bundle: CommitBundle) -> R<(Self, String)> {
++        self.bundle_hash = bundle.hash()?;
++        self.bundle = Some(bundle);
++        self.check_kind_with_action_bundle(|_| Ok(()))?;
++        let hash = self.hash_after_kind_check()?;
++        Ok((self, hash))
++    }
++
++    fn hash_after_kind_check(&self) -> R<String> {
+         match self.format.as_str() {
+             TAG_TRANSITION_RECORD => hash_of(TAG_TRANSITION_RECORD, self),
+             TAG_TRANSITION_RECORD_V2 => hash_of(TAG_TRANSITION_RECORD_V2, self),
+@@ -957,6 +971,13 @@
+     /// The record is exactly one kind: an action record (no `kind`, a bundle, no migration) or a
+     /// migration record (`kind: "migration"`, a migration bundle, no commit bundle).
+     pub fn check_kind(&self) -> R<()> {
++        self.check_kind_with_action_bundle(|bundle| bundle.hash().map(|_| ()))
++    }
++
++    fn check_kind_with_action_bundle(
++        &self,
++        check_action_bundle: impl FnOnce(&CommitBundle) -> R<()>,
++    ) -> R<()> {
+         let valid = match (
+             self.format.as_str(),
+             self.kind.as_deref(),
+@@ -966,7 +987,7 @@
+             (TAG_TRANSITION_RECORD, None, Some(b), None) => b.format == TAG_COMMIT_BUNDLE,
+             (TAG_TRANSITION_RECORD, Some(KIND_MIGRATION), None, Some(m)) => m.format.is_none(),
+             (TAG_TRANSITION_RECORD_V2, Some("action"), Some(b), None) => {
+-                b.hash()?;
++                check_action_bundle(b)?;
+                 let h = b
+                     .evaluated_history
+                     .as_ref()
+diff --git a/crates/behavior-store/src/journal.rs b/crates/behavior-store/src/journal.rs
+--- a/crates/behavior-store/src/journal.rs
++++ b/crates/behavior-store/src/journal.rs
+@@ -634,6 +634,55 @@
+                 .unwrap();
+             let expected_record = reference.backend().record(1).unwrap().unwrap();
+             let expected_head = reference.backend().head().unwrap().unwrap();
++            let bundle = expected_record.bundle.as_ref().unwrap();
++            #[cfg(feature = "validation-work")]
++            behavior_core::eval::work::reset();
++            let bundle_hash = bundle.hash().unwrap();
++            let reference_hash = expected_record.hash().unwrap();
++            #[cfg(feature = "validation-work")]
++            let reference_hashes = behavior_core::eval::work::read().document_hash_calls;
++            assert_eq!(expected_record.bundle_hash, bundle_hash);
++            assert_eq!(expected.record_id, reference_hash);
++
++            let mut action = expected_record.clone();
++            action.bundle = None;
++            action.bundle_hash.clear();
++            #[cfg(feature = "validation-work")]
++            behavior_core::eval::work::reset();
++            let (new_record, new_hash) = action.clone().hash_new_action(bundle.clone()).unwrap();
++            #[cfg(feature = "validation-work")]
++            {
++                let actual_hashes = behavior_core::eval::work::read().document_hash_calls;
++                assert_eq!(
++                    reference_hashes - actual_hashes,
++                    if trusted { 2 } else { 0 },
++                    "only the repeated v2 bundle hash and its uncached candidate hash may disappear"
++                );
++            }
++            assert_eq!(new_hash, reference_hash);
++            assert_eq!(
++                behavior_core::canonical::canonical(&new_record).unwrap(),
++                behavior_core::canonical::canonical(&expected_record).unwrap()
++            );
++
++            let mut invalid_bundle = bundle.clone();
++            invalid_bundle.record["state"]["floating"] = json!(1.25);
++            assert_eq!(
++                action
++                    .clone()
++                    .hash_new_action(invalid_bundle.clone())
++                    .unwrap_err(),
++                invalid_bundle.hash().unwrap_err()
++            );
++            if trusted {
++                action.result_state.position += 1;
++                let mut invalid_event = expected_record.clone();
++                invalid_event.result_state.position += 1;
++                assert_eq!(
++                    action.hash_new_action(bundle.clone()).unwrap_err(),
++                    invalid_event.hash().unwrap_err()
++                );
++            }
+             let mut store = Store::create(root.backend(), &m, genesis).unwrap();
+             let original = candidate(&store, &m);
+             crate::memory::product_work::reset();
+diff --git a/crates/behavior-store/src/store.rs b/crates/behavior-store/src/store.rs
+--- a/crates/behavior-store/src/store.rs
++++ b/crates/behavior-store/src/store.rs
+@@ -227,18 +227,22 @@
+             return Ok(digest.clone());
+         }
+         let digest = record.hash()?;
++        self.remember_record_hash(&record, &digest);
++        Ok(digest)
++    }
++    fn remember_record_hash(&self, record: &Arc<TransitionRecord>, digest: &str) {
+         if let Ok(mut cached) = self.history_hashes.lock()
+             && !cached
+                 .iter()
+-                .any(|(value, _)| Arc::ptr_eq(value, &record) || value.as_ref() == record.as_ref())
++                .any(|(value, _)| Arc::ptr_eq(value, record) || value.as_ref() == record.as_ref())
+         {
+             if cached.len() == 2 {
+                 cached.remove(0);
+             }
+-            cached.push((record, digest.clone()));
+-        }
+-        Ok(digest)
+-    }
++            cached.push((Arc::clone(record), digest.to_owned()));
++        }
++    }
++    #[cfg(all(test, target_os = "linux"))]
+     pub(crate) fn hash_transition(&self, record: TransitionRecord) -> R<HashedTransition> {
+         let record = Arc::new(record);
+         let hash = self.retained_record_hash(Arc::clone(&record))?;
+@@ -2858,7 +2862,6 @@
+             state: acc.state_id()?,
+             position,
+         };
+-        let bundle_hash = archived_bundle.hash()?;
+         let record = TransitionRecord {
+             format: if v2 {
+                 crate::documents::TAG_TRANSITION_RECORD_V2
+@@ -2869,9 +2872,9 @@
+             position,
+             previous_record: head.last_record.clone(),
+             kind: if v2 { Some("action".into()) } else { None },
+-            bundle: Some(archived_bundle),
++            bundle: None,
+             migration: None,
+-            bundle_hash,
++            bundle_hash: String::new(),
+             evaluated_against: parent.clone(),
+             committed_on: parent.clone(),
+             result_state: result_state.clone(),
+@@ -2884,7 +2887,10 @@
+         };
+         // Retain only the pure digest of this complete immutable event. Later
+         // history queries still acquire and compare actual backend records.
+-        let record = self.hash_transition(record)?;
++        let (record, hash) = record.hash_new_action(archived_bundle)?;
++        let record = Arc::new(record);
++        self.remember_record_hash(&record, &hash);
++        let record = HashedTransition { record, hash };
+         let record_id = record.hash().to_owned();
+         let (n, d) = acc.normalize()?.to_hex();
+         let new_head = Head {
