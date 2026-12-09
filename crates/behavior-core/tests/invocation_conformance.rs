@@ -77,7 +77,10 @@ fn actions_and_reads_share_all_applicable_binding_outcomes_at_arities_zero_to_th
                     .0
                     .unwrap();
                 let record = invoke_with_snapshot(&module, &requested, &snapshot).unwrap();
-                let replay = replay_invocation(&module, &record.to_json_string());
+                let exact_text = record.to_json_string();
+                assert_eq!(exact_text, record.as_json().to_string());
+                assert_eq!(record.clone().to_json_string(), exact_text);
+                let replay = replay_invocation(&module, &exact_text);
                 assert!(replay.matches, "{capability}/{outcome}: {:?}", replay.diff);
                 results.push(record);
             }
