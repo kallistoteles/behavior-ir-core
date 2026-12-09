@@ -1,0 +1,64 @@
+{
+  "core": {
+    "bytes": 15800160,
+    "sha256": "2cf2e4bf95bd3e30002d6490ae017f52c5b0a17457c9a99218fd393760ed97b6"
+  },
+  "engine": {
+    "bytes": 99088,
+    "sha256": "bb8c80c53694927e215904120a4ad6addae4534fdf21f439db964a3cb2babda6"
+  },
+  "source": {
+    "bytes": 1061,
+    "sha256": "76067716768379bc8ca8cff751dc8a607f0236fe09ade9eaf4d5837477a7cdc1"
+  },
+  "result": {
+    "bytes": 2027,
+    "sha256": "495ba75e5251bbe9a9bcb8bebbfdb8dc5937ebf8def32884b9f946aba82ca307"
+  },
+  "build": [
+    "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--clearenv",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--ro-bind",
+    "/nix/store",
+    "/nix/store",
+    "--ro-bind",
+    "/dev/shm/core038-resident157/build",
+    "/dev/shm/core038-resident157/build",
+    "--ro-bind",
+    "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+    "/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+    "--bind",
+    "/dev/shm/core038-resident157/module-wire",
+    "/dev/shm/core038-resident157/module-wire",
+    "--chdir",
+    "/dev/shm/core038-resident157/module-wire",
+    "--setenv",
+    "TMPDIR",
+    "/dev/shm/core038-resident157/module-wire",
+    "--",
+    "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+    "--edition=2024",
+    "/dev/shm/core038-resident157/module-wire/probe.rs",
+    "-Copt-level=3",
+    "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+    "-Ldependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+    "-Ldependency=/dev/shm/core038-resident157/build",
+    "--extern",
+    "behavior_core=/dev/shm/core038-resident157/build/libbehavior_core.rlib",
+    "--extern",
+    "behavior_engine=/dev/shm/core038-resident157/build/libbehavior_engine.rlib",
+    "--extern",
+    "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+    "-o",
+    "/dev/shm/core038-resident157/module-wire/probe"
+  ],
+  "exit": 0,
+  "scope": "One canonical encoder in isolation; call counts and complete-operation savings are unmeasured"
+}

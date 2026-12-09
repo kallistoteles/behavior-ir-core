@@ -1,0 +1,112 @@
+{
+  "format": "core038.resident157-paired-recheck.v1",
+  "inputs": {
+    "bytes": 38966,
+    "sha256": "03492f79eca18105c6a69c1957d74853d752abf8252e530bd7d6cac336672f73"
+  },
+  "results": [
+    {
+      "case": "smoke",
+      "exact_files": 22,
+      "samples_per_arm": 2,
+      "reused": 2,
+      "arms": {
+        "control": {
+          "p50_ns": 48627724,
+          "p95_ns": 49733527,
+          "restart_ns": 1704744796,
+          "phase_p50_ns": {
+            "candidate_compute": 6106429,
+            "candidate_total": 10136090,
+            "provenance_check": 7216089,
+            "commit_recovery": 27175497,
+            "prepare": 19610295
+          }
+        },
+        "candidate": {
+          "p50_ns": 44019405,
+          "p95_ns": 45587419,
+          "restart_ns": 1615962017,
+          "phase_p50_ns": {
+            "candidate_compute": 4546510,
+            "candidate_total": 8429675,
+            "provenance_check": 5253112,
+            "commit_recovery": 25371469,
+            "prepare": 17800558
+          }
+        }
+      },
+      "median_delta_ns": 4608319
+    },
+    {
+      "case": "n256-h8",
+      "exact_files": 692,
+      "samples_per_arm": 128,
+      "reused": 136,
+      "arms": {
+        "candidate": {
+          "p50_ns": 54856000,
+          "p95_ns": 62712772,
+          "restart_ns": 15896211073,
+          "phase_p50_ns": {
+            "candidate_compute": 4588169,
+            "candidate_total": 8512929,
+            "provenance_check": 8157203,
+            "commit_recovery": 31851630,
+            "prepare": 21636871
+          }
+        },
+        "control": {
+          "p50_ns": 62120990,
+          "p95_ns": 68340726,
+          "restart_ns": 17612169464,
+          "phase_p50_ns": {
+            "candidate_compute": 6299870,
+            "candidate_total": 10509724,
+            "provenance_check": 10470093,
+            "commit_recovery": 35999350,
+            "prepare": 24401303
+          }
+        }
+      },
+      "median_delta_ns": 7264990
+    },
+    {
+      "case": "n256-h128",
+      "exact_files": 812,
+      "samples_per_arm": 128,
+      "reused": 136,
+      "arms": {
+        "control": {
+          "p50_ns": 59363965,
+          "p95_ns": 66418855,
+          "restart_ns": 31617549946,
+          "phase_p50_ns": {
+            "candidate_compute": 6056773,
+            "candidate_total": 10006502,
+            "provenance_check": 10179327,
+            "commit_recovery": 34493324,
+            "prepare": 23417959
+          }
+        },
+        "candidate": {
+          "p50_ns": 56994098,
+          "p95_ns": 63443671,
+          "restart_ns": 28684791780,
+          "phase_p50_ns": {
+            "candidate_compute": 4573110,
+            "candidate_total": 8483212,
+            "provenance_check": 8494214,
+            "commit_recovery": 33160571,
+            "prepare": 22125020
+          }
+        }
+      },
+      "median_delta_ns": 2369867
+    }
+  ],
+  "exact_files_per_arm": 1526,
+  "all_original_observations": true,
+  "fresh_recovery_no_append": true,
+  "production_acceptance": false
+}

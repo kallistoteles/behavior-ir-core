@@ -1,0 +1,21 @@
+{
+  "format": "core038.resident157-exact-reuse-profile.v1",
+  "scope": "Paired release test of exact canonical data reuse under the existing resident workload and recovery contract, on isolated tmpfs",
+  "base_commit": "f33237e534d4aabe1be0b1545be166e0d4b15e46",
+  "base_tree": "509cc333dcc3701d50bac67660ea50ba4a277c01",
+  "control_runtime_commit": "098fba198dbfb1331264a93811a4c5b46274654c",
+  "candidate_changes": ["borrow current record deserialization", "avoid a duplicate shallow candidate clone", "reuse exactly reconstructed evaluated identities"],
+  "pair_order": [["smoke","control","candidate"],["n256-h8","candidate","control"],["n256-h128","control","candidate"]],
+  "minimum_initial_tmpfs_bytes": 2147483648,
+  "maximum_owned_tmpfs_bytes": 786432000,
+  "compile_process_cpu_seconds": 200,
+  "compile_process_wall_seconds": 235,
+  "case_process_cpu_seconds": 300,
+  "case_process_wall_seconds": 390,
+  "process_address_space_bytes": 3221225472,
+  "individual_file_bytes": 67108864,
+  "source_data_equal_original_outputs": true,
+  "restart_must_not_append": true,
+  "production_acceptance": false,
+  "protected_artifact_access": false
+}
