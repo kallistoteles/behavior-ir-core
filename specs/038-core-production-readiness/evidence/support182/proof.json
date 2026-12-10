@@ -1,0 +1,137 @@
+{
+  "format": "core038.support182-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "Support": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Support.olean",
+        "Support.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Extracted": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Extracted.olean",
+        "Extracted.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Correct": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Correct.olean",
+        "Correct.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "9aa0be1f49dfd8002c85722071e349e82184ff47d81c789471a6b23d207b9b8c"
+    },
+    "Fixture": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Fixture.olean",
+        "Fixture.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Repository": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Repository.olean",
+        "Repository.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "RepoExtracted": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "RepoExtracted.olean",
+        "RepoExtracted.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "RepoCorrect": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "RepoCorrect.olean",
+        "RepoCorrect.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "f1d441bc280f693d51c03e9acd2e87b977ca851f224884b70ef559ee03b11eb7"
+    },
+    "Compose": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Compose.olean",
+        "Compose.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "5fc922a6d6c5710ff6613cf1f7fa7c4d896b4e53c92cd89df8a78a41e3ed5afc"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "86b8f8b3e45b0cd5fec0349fa6388516bb039726eba53db0679bce99d68210d9"
+    }
+  },
+  "checked_roots": 29,
+  "axioms": [
+    "'Correct.sameName' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.invalidIdNoWrite' depends on axioms: [propext]",
+    "'Correct.uncreatedNoWrite' depends on axioms: [propext]",
+    "'Correct.damagedNoWrite' depends on axioms: [propext]",
+    "'Correct.wrongKindNoWrite' depends on axioms: [propext]",
+    "'Correct.sameOriginalSyncs' depends on axioms: [propext]",
+    "'Correct.differentOriginalPreserved' depends on axioms: [propext]",
+    "'Correct.noAckWithoutSync' depends on axioms: [propext]",
+    "'Correct.publishBeforeLoss' depends on axioms: [propext]",
+    "'Correct.recoverOriginalAfterLoss' depends on axioms: [propext]",
+    "'Correct.readCompletesBarrier' depends on axioms: [propext]",
+    "'Correct.saveAckMeansDurable' depends on axioms: [propext]",
+    "'Correct.saveOnlyAtKey' depends on axioms: [propext]",
+    "'Correct.retainIdCannotChange' depends on axioms: [propext, Quot.sound]",
+    "'Correct.supportErrorStopsAttempts' depends on axioms: [propext, Quot.sound]",
+    "'Correct.attemptRequiresDurableOriginal' depends on axioms: [propext]",
+    "'Correct.observationDoesNotAttempt' depends on axioms: [propext, Quot.sound]",
+    "'Correct.supportFailureNoPendingRetry' depends on axioms: [propext]",
+    "'Correct.acceptedReplaySurvivesLaterWriter' depends on axioms: [propext]",
+    "'Correct.mismatchedSuccessorRefuses' depends on axioms: [propext]",
+    "'Correct.uncertainNoRebase' depends on axioms: [propext]",
+    "'Correct.noncommittingNeverPromotes' does not depend on any axioms",
+    "'Correct.sameIdRemainsReservedAfterFailure' depends on axioms: [propext, Quot.sound]",
+    "'Correct.successfulObservationKeepsExactOriginal' depends on axioms: [propext, Quot.sound]",
+    "'Compose.noPublishAfterSupportError' depends on axioms: [propext, Quot.sound]",
+    "'Compose.supportedPublication' depends on axioms: [propext]",
+    "'Compose.exactEventAndOriginal' depends on axioms: [propext]",
+    "'Compose.lostEventAckKeepsOriginal' depends on axioms: [propext]",
+    "'Compose.noCommitOnNoncommittingSupport' depends on axioms: [propext, Quot.sound]"
+  ],
+  "composition_roots": 5,
+  "expected_types_checked": true,
+  "adverse_orderings_rejected": 2
+}
