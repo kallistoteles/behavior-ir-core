@@ -1,0 +1,358 @@
+{
+  "format": "core038.allocator199.audit.v1",
+  "source": {
+    "commit": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+    "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c"
+  },
+  "trial_matrices": {
+    "tmpfs-forward": {
+      "glibc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 47834217,
+            "95": 55732584
+          },
+          "prepare_ns": {
+            "50": 16954096,
+            "95": 19815862
+          },
+          "commit_with_recovery_ns": {
+            "50": 29465728,
+            "95": 34670437
+          },
+          "delivery_ns": {
+            "50": 1341717,
+            "95": 1925712
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 2401000,
+          "system_ns": 3903000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 10866626533,
+        "memory": {
+          "VmRSS_bytes": 597549056,
+          "VmHWM_bytes": 599261184
+        },
+        "target_met": true,
+        "released_bytes": 86396928
+      },
+      "jemalloc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 35106752,
+            "95": 38420841
+          },
+          "prepare_ns": {
+            "50": 12857830,
+            "95": 13806576
+          },
+          "commit_with_recovery_ns": {
+            "50": 21570931,
+            "95": 23821719
+          },
+          "delivery_ns": {
+            "50": 626075,
+            "95": 715773
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 1090000,
+          "system_ns": 5391000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 9723541883,
+        "memory": {
+          "VmRSS_bytes": 521699328,
+          "VmHWM_bytes": 521699328
+        },
+        "target_met": true,
+        "released_bytes": 86392832
+      },
+      "mimalloc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 36061630,
+            "95": 38837566
+          },
+          "prepare_ns": {
+            "50": 13425637,
+            "95": 14477411
+          },
+          "commit_with_recovery_ns": {
+            "50": 21879435,
+            "95": 23922978
+          },
+          "delivery_ns": {
+            "50": 583406,
+            "95": 704336
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 1014000,
+          "system_ns": 4990000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 8685003862,
+        "memory": {
+          "VmRSS_bytes": 520269824,
+          "VmHWM_bytes": 520269824
+        },
+        "target_met": true,
+        "released_bytes": 86392832
+      }
+    },
+    "tmpfs-reverse": {
+      "mimalloc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 35133770,
+            "95": 38090636
+          },
+          "prepare_ns": {
+            "50": 13219292,
+            "95": 14119856
+          },
+          "commit_with_recovery_ns": {
+            "50": 21289982,
+            "95": 23439181
+          },
+          "delivery_ns": {
+            "50": 567526,
+            "95": 678335
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 0,
+          "system_ns": 6448000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 8933562553,
+        "memory": {
+          "VmRSS_bytes": 523362304,
+          "VmHWM_bytes": 523362304
+        },
+        "target_met": true,
+        "released_bytes": 86392832
+      },
+      "jemalloc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 35645738,
+            "95": 40132229
+          },
+          "prepare_ns": {
+            "50": 13005805,
+            "95": 14263383
+          },
+          "commit_with_recovery_ns": {
+            "50": 21986001,
+            "95": 24864118
+          },
+          "delivery_ns": {
+            "50": 636105,
+            "95": 773462
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 3523000,
+          "system_ns": 3531000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 9938695430,
+        "memory": {
+          "VmRSS_bytes": 521048064,
+          "VmHWM_bytes": 521060352
+        },
+        "target_met": true,
+        "released_bytes": 86392832
+      },
+      "glibc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 51101250,
+            "95": 56135403
+          },
+          "prepare_ns": {
+            "50": 18163598,
+            "95": 20002763
+          },
+          "commit_with_recovery_ns": {
+            "50": 31412791,
+            "95": 34656580
+          },
+          "delivery_ns": {
+            "50": 1555235,
+            "95": 2119357
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 0,
+          "system_ns": 6597000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 10851339016,
+        "memory": {
+          "VmRSS_bytes": 597602304,
+          "VmHWM_bytes": 599310336
+        },
+        "target_met": false,
+        "released_bytes": 86396928
+      }
+    },
+    "ext4-forward": {
+      "glibc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 76035213,
+            "95": 105250125
+          },
+          "prepare_ns": {
+            "50": 19404542,
+            "95": 21354385
+          },
+          "commit_with_recovery_ns": {
+            "50": 49937080,
+            "95": 72519189
+          },
+          "delivery_ns": {
+            "50": 5638579,
+            "95": 20400498
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 1033000,
+          "system_ns": 5552000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 10749006110,
+        "memory": {
+          "VmRSS_bytes": 601534464,
+          "VmHWM_bytes": 603283456
+        },
+        "target_met": false,
+        "released_bytes": 86396928
+      },
+      "jemalloc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 56819936,
+            "95": 71095164
+          },
+          "prepare_ns": {
+            "50": 13904245,
+            "95": 14295485
+          },
+          "commit_with_recovery_ns": {
+            "50": 38493722,
+            "95": 50607431
+          },
+          "delivery_ns": {
+            "50": 4363545,
+            "95": 5091115
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 1076000,
+          "system_ns": 5416000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 10101642612,
+        "memory": {
+          "VmRSS_bytes": 523100160,
+          "VmHWM_bytes": 523100160
+        },
+        "target_met": false,
+        "released_bytes": 86396928
+      }
+    },
+    "ext4-reverse": {
+      "jemalloc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 58089077,
+            "95": 74315277
+          },
+          "prepare_ns": {
+            "50": 13941846,
+            "95": 15322781
+          },
+          "commit_with_recovery_ns": {
+            "50": 39362747,
+            "95": 54831859
+          },
+          "delivery_ns": {
+            "50": 4748694,
+            "95": 7296277
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 1235000,
+          "system_ns": 4964000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 10050353056,
+        "memory": {
+          "VmRSS_bytes": 523038720,
+          "VmHWM_bytes": 524308480
+        },
+        "target_met": false,
+        "released_bytes": 86396928
+      },
+      "glibc": {
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 74427302,
+            "95": 79614547
+          },
+          "prepare_ns": {
+            "50": 19251350,
+            "95": 21061331
+          },
+          "commit_with_recovery_ns": {
+            "50": 49410253,
+            "95": 53089429
+          },
+          "delivery_ns": {
+            "50": 5543640,
+            "95": 6258147
+          }
+        },
+        "cpu_ns": {
+          "user_ns": 1026000,
+          "system_ns": 5138000
+        },
+        "files": 692,
+        "complete_observations": 136,
+        "no_append_restart": true,
+        "restart_ns": 10602442690,
+        "memory": {
+          "VmRSS_bytes": 601583616,
+          "VmHWM_bytes": 603344896
+        },
+        "target_met": false,
+        "released_bytes": 86396928
+      }
+    }
+  },
+  "production_acceptance": false
+}
