@@ -50,6 +50,8 @@ Stage 162 implements an opt-in Linux WAL transport inside the native Journal and
 
 Stage 163 reuses one exact facts decode per measured invocation in the file-backed Session. The source-bound native checks and the narrow reuse theorem pass. In the two tmpfs pairs, recovery verification saves about 0.5–0.7 ms and total medians stay near 42 ms. The candidate reaches 76.60 / 111.53 ms p50/p95 in the ext4 diagnostic. The candidate is retained as research evidence. [Decoded recovery facts](status-163-reuse-decoded-recovery-facts.md)
 
+Stage 164 links the reviewed 018 and 022 historical replay inventories to actual file-backed release library checks. It verifies all 468 named 018 checks and 58 required unsupported cases, the 022 runner, targeted and inherited cells, and all 18 protocol controls. The source-bound native suites pass 232 tests with one existing ignore. Coverage outside the replay matrices and the whole-source roots remain open. [Historical replay coverage](status-164-historical-replay-coverage.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

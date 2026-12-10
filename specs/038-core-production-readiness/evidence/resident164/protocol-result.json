@@ -1,0 +1,527 @@
+{
+  "format": "core038.resident164-replay-checker-protocol.v1",
+  "source_commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "legacy_parent": {
+    "commit": "f0d2a5102adcb0b491cac166f023fd87bb03e7a7",
+    "path": "scripts/determinism-check.sh",
+    "git_blob": "156f887752126b43a362f04eaaa17b66ee8cbeb7",
+    "bytes": 10974,
+    "sha256": "ee33eaa6178de1daeb759538f663ccc7896c2179cc45f8f8f8630c2534366a24"
+  },
+  "driver_reuse": {
+    "driver018": {
+      "bytes": 10698904,
+      "sha256": "970ac73d3571f1efe0f23110ea1243d922f87b8206a7d04cc4ac71beb12875e3"
+    },
+    "driver022": {
+      "bytes": 10735600,
+      "sha256": "88eebc0f5316af1fe5f56733beef5b08a161f6c96b12e84569862fb2eb638565"
+    }
+  },
+  "cargo_driver_only_shim": {
+    "bytes": 451,
+    "sha256": "a2b3f7f499bd64a3cadac7e33798d5d320a581bdc26293638280a4b5059bf771"
+  },
+  "path": [
+    "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin",
+    "/nix/store/qrazwqb4bpdk7g4ik40wgk671176y8q9-coreutils-full-9.12/bin",
+    "/nix/store/7m3ky1332i4rdnn3vlcias3y0kh9418m-diffutils-3.12/bin",
+    "/nix/store/3fpypqjc14mk3ijpibayff6kcyw4vaqn-gnugrep-3.12/bin",
+    "/nix/store/xk4m40bir79r77dpd4fhn07mqglby6mx-gnused-4.10/bin",
+    "/nix/store/f0jgqrblv8pzpqgi4ixr4wjm4dz2k9kc-gawk-5.4.1/bin",
+    "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin"
+  ],
+  "runs": {
+    "current-runner": {
+      "native_root": "/dev/shm/core038-resident164/protocol/current",
+      "argv": [
+        "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash",
+        "/dev/shm/core038-resident164/protocol/current/scripts/tests/test_replay_evidence_determinism.sh",
+        "--runner"
+      ],
+      "exit_code": 0,
+      "stock_receipt": {
+        "lane": "runner",
+        "baseline": false,
+        "sources_sha256": {
+          "scripts/tests/test_replay_evidence_determinism.sh": "ea13cc893c57e92c5d98f3f5851fdea0021751461c60b078f9283b2e65340f00",
+          "crates/behavior-store/examples/strict_profile_replay.rs": "c06c45d7542d3f4bb91d83bdbf53a209b4cb6ea4c73a2a300e541471026eb03c",
+          "crates/behavior-store/examples/replay_evidence_authority.rs": "8832d9e58d04cebe584c60fdda893694ca8745fcbd2a7b4d518f4da1d31cb133",
+          "scripts/check-replay-determinism.sh": "e4de0a9b7b8f754c309301d1b767035f628c77591e738dbc2bb9a76809b02911",
+          "scripts/check-replay-evidence-determinism.sh": "9d44179e8e6cf7c6fefb0cc50515000fcc7006940730d982f3cc30ed0d2bed8d",
+          "scripts/determinism-check.sh": "4d0a3e3de19f89b014bf64510cb5eaadf167147ff473fa18aeda217f68076a03"
+        },
+        "runs": [
+          {
+            "name": "runner-first",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "replay_evidence_authority"
+            ],
+            "status": 0
+          },
+          {
+            "name": "runner-second",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "replay_evidence_authority"
+            ],
+            "status": 0
+          },
+          {
+            "name": "runner-selected",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "replay_evidence_authority",
+              "--",
+              "--case",
+              "R022-01"
+            ],
+            "status": 0
+          },
+          {
+            "name": "runner-unknown",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "replay_evidence_authority",
+              "--",
+              "--case",
+              "unknown022"
+            ],
+            "status": 1
+          },
+          {
+            "name": "runner-missing-fixture",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "replay_evidence_authority",
+              "--",
+              "--fixture-root",
+              "/dev/shm/core038-resident164/protocol/current-runner/tmp.Nn9Hcy72Gs/runner-fixtures"
+            ],
+            "status": 1
+          },
+          {
+            "name": "runner-substituted-identity",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "replay_evidence_authority",
+              "--",
+              "--fixture-root",
+              "/dev/shm/core038-resident164/protocol/current-runner/tmp.Nn9Hcy72Gs/runner-fixtures"
+            ],
+            "status": 1
+          }
+        ]
+      },
+      "stdout": {
+        "bytes": 117,
+        "sha256": "fdb2eda95883faecdd7e87c0c8486de2ab9f2caa8f2068f6b1c427116c40f602"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "current-protocol": {
+      "native_root": "/dev/shm/core038-resident164/protocol/current",
+      "argv": [
+        "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash",
+        "/dev/shm/core038-resident164/protocol/current/scripts/tests/test_replay_evidence_determinism.sh",
+        "--protocol"
+      ],
+      "exit_code": 0,
+      "stock_receipt": {
+        "lane": "protocol",
+        "baseline": false,
+        "sources_sha256": {
+          "scripts/tests/test_replay_evidence_determinism.sh": "ea13cc893c57e92c5d98f3f5851fdea0021751461c60b078f9283b2e65340f00",
+          "crates/behavior-store/examples/strict_profile_replay.rs": "c06c45d7542d3f4bb91d83bdbf53a209b4cb6ea4c73a2a300e541471026eb03c",
+          "crates/behavior-store/examples/replay_evidence_authority.rs": "8832d9e58d04cebe584c60fdda893694ca8745fcbd2a7b4d518f4da1d31cb133",
+          "scripts/check-replay-determinism.sh": "e4de0a9b7b8f754c309301d1b767035f628c77591e738dbc2bb9a76809b02911",
+          "scripts/check-replay-evidence-determinism.sh": "9d44179e8e6cf7c6fefb0cc50515000fcc7006940730d982f3cc30ed0d2bed8d",
+          "scripts/determinism-check.sh": "4d0a3e3de19f89b014bf64510cb5eaadf167147ff473fa18aeda217f68076a03"
+        },
+        "runs": [
+          {
+            "name": "checker-ok",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 0
+          },
+          {
+            "name": "checker-consistent_failure",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-unequal_exits",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-changed_output",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-missing_case",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-extra_case",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-duplicate_case",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_identity",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_profile",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_coordinates",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_result",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_origin",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_boundary",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-wrong_match",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-changed_store",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-empty_diff",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-malformed_output",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-empty_output",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-noncanonical_output",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-changed-fixture",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current-protocol/tmp.OyRJEjWZwI/checker-checkout/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          },
+          {
+            "name": "checker-missing-fixture",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current-protocol/tmp.OyRJEjWZwI/checker-checkout/scripts/check-replay-evidence-determinism.sh"
+            ],
+            "status": 1
+          }
+        ]
+      },
+      "stdout": {
+        "bytes": 129,
+        "sha256": "290349c33869029424f48f4b3ae0e07a997dfe98ad18ee11043f70243d9c3ba3"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "current-hook": {
+      "native_root": "/dev/shm/core038-resident164/protocol/current",
+      "argv": [
+        "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash",
+        "/dev/shm/core038-resident164/protocol/current/scripts/tests/test_replay_evidence_determinism.sh",
+        "--hook"
+      ],
+      "exit_code": 0,
+      "stock_receipt": {
+        "lane": "hook",
+        "baseline": false,
+        "sources_sha256": {
+          "scripts/tests/test_replay_evidence_determinism.sh": "ea13cc893c57e92c5d98f3f5851fdea0021751461c60b078f9283b2e65340f00",
+          "crates/behavior-store/examples/strict_profile_replay.rs": "c06c45d7542d3f4bb91d83bdbf53a209b4cb6ea4c73a2a300e541471026eb03c",
+          "crates/behavior-store/examples/replay_evidence_authority.rs": "8832d9e58d04cebe584c60fdda893694ca8745fcbd2a7b4d518f4da1d31cb133",
+          "scripts/check-replay-determinism.sh": "e4de0a9b7b8f754c309301d1b767035f628c77591e738dbc2bb9a76809b02911",
+          "scripts/check-replay-evidence-determinism.sh": "9d44179e8e6cf7c6fefb0cc50515000fcc7006940730d982f3cc30ed0d2bed8d",
+          "scripts/determinism-check.sh": "4d0a3e3de19f89b014bf64510cb5eaadf167147ff473fa18aeda217f68076a03"
+        },
+        "runs": [
+          {
+            "name": "hook-ok",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current-hook/tmp.CB1COIwlN2/hook-checkout/scripts/determinism-check.sh",
+              "--core"
+            ],
+            "status": 0
+          },
+          {
+            "name": "hook-fail",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/current-hook/tmp.CB1COIwlN2/hook-checkout/scripts/determinism-check.sh",
+              "--core"
+            ],
+            "status": 1
+          }
+        ]
+      },
+      "stdout": {
+        "bytes": 103,
+        "sha256": "83e53312b4966cdcd87742ef301332af3dcba71bfde7dab14f47fc6f4ec3f278"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "legacy-runner": {
+      "native_root": "/dev/shm/core038-resident164/protocol/baseline",
+      "argv": [
+        "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash",
+        "/dev/shm/core038-resident164/protocol/baseline/scripts/tests/test_replay_evidence_determinism.sh",
+        "--runner",
+        "--baseline"
+      ],
+      "exit_code": 1,
+      "stock_receipt": {
+        "lane": "runner",
+        "baseline": true,
+        "sources_sha256": {
+          "scripts/tests/test_replay_evidence_determinism.sh": "ea13cc893c57e92c5d98f3f5851fdea0021751461c60b078f9283b2e65340f00",
+          "crates/behavior-store/examples/strict_profile_replay.rs": "c06c45d7542d3f4bb91d83bdbf53a209b4cb6ea4c73a2a300e541471026eb03c",
+          "crates/behavior-store/examples/replay_evidence_authority.rs": "8832d9e58d04cebe584c60fdda893694ca8745fcbd2a7b4d518f4da1d31cb133",
+          "scripts/check-replay-determinism.sh": "e4de0a9b7b8f754c309301d1b767035f628c77591e738dbc2bb9a76809b02911",
+          "scripts/check-replay-evidence-determinism.sh": "9d44179e8e6cf7c6fefb0cc50515000fcc7006940730d982f3cc30ed0d2bed8d",
+          "scripts/determinism-check.sh": "ee33eaa6178de1daeb759538f663ccc7896c2179cc45f8f8f8630c2534366a24"
+        },
+        "runs": [
+          {
+            "name": "runner-first",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "strict_profile_replay"
+            ],
+            "status": 0
+          },
+          {
+            "name": "runner-second",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/bin/cargo",
+              "run",
+              "-q",
+              "-p",
+              "behavior-store",
+              "--example",
+              "strict_profile_replay"
+            ],
+            "status": 0
+          }
+        ]
+      },
+      "stdout": {
+        "bytes": 41,
+        "sha256": "5a3538daaf46f06308a65f69a93720aaa2b1d7bcb7e98767955916dcf0d040a7"
+      },
+      "stderr": {
+        "bytes": 167,
+        "sha256": "cfca0d94eb40b5dce0af0d00d76e6e9387f70e2de209303d8efc910cee8f360f"
+      }
+    },
+    "legacy-protocol": {
+      "native_root": "/dev/shm/core038-resident164/protocol/baseline",
+      "argv": [
+        "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash",
+        "/dev/shm/core038-resident164/protocol/baseline/scripts/tests/test_replay_evidence_determinism.sh",
+        "--protocol",
+        "--baseline"
+      ],
+      "exit_code": 1,
+      "stock_receipt": {
+        "lane": "protocol",
+        "baseline": true,
+        "sources_sha256": {
+          "scripts/tests/test_replay_evidence_determinism.sh": "ea13cc893c57e92c5d98f3f5851fdea0021751461c60b078f9283b2e65340f00",
+          "crates/behavior-store/examples/strict_profile_replay.rs": "c06c45d7542d3f4bb91d83bdbf53a209b4cb6ea4c73a2a300e541471026eb03c",
+          "crates/behavior-store/examples/replay_evidence_authority.rs": "8832d9e58d04cebe584c60fdda893694ca8745fcbd2a7b4d518f4da1d31cb133",
+          "scripts/check-replay-determinism.sh": "e4de0a9b7b8f754c309301d1b767035f628c77591e738dbc2bb9a76809b02911",
+          "scripts/check-replay-evidence-determinism.sh": "9d44179e8e6cf7c6fefb0cc50515000fcc7006940730d982f3cc30ed0d2bed8d",
+          "scripts/determinism-check.sh": "ee33eaa6178de1daeb759538f663ccc7896c2179cc45f8f8f8630c2534366a24"
+        },
+        "runs": [
+          {
+            "name": "checker-existing018-positive",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/baseline/scripts/check-replay-determinism.sh"
+            ],
+            "status": 0
+          },
+          {
+            "name": "checker-required022-positive",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/baseline/scripts/check-replay-determinism.sh"
+            ],
+            "status": 1
+          }
+        ]
+      },
+      "stdout": {
+        "bytes": 44,
+        "sha256": "e160a774f055174fcbeb284525a95bed4a16f72a3b3890102d3f275855c41d83"
+      },
+      "stderr": {
+        "bytes": 157,
+        "sha256": "fd66dfc67a1cd701b58733ecdfbed508aa62d798f34ab8e4970087f507bbc560"
+      }
+    },
+    "legacy-hook": {
+      "native_root": "/dev/shm/core038-resident164/protocol/baseline",
+      "argv": [
+        "/nix/store/f2vx9dwv62pmwpz26nsv94kq5jb7b3gp-bash-interactive-5.3p20/bin/bash",
+        "/dev/shm/core038-resident164/protocol/baseline/scripts/tests/test_replay_evidence_determinism.sh",
+        "--hook",
+        "--baseline"
+      ],
+      "exit_code": 1,
+      "stock_receipt": {
+        "lane": "hook",
+        "baseline": true,
+        "sources_sha256": {
+          "scripts/tests/test_replay_evidence_determinism.sh": "ea13cc893c57e92c5d98f3f5851fdea0021751461c60b078f9283b2e65340f00",
+          "crates/behavior-store/examples/strict_profile_replay.rs": "c06c45d7542d3f4bb91d83bdbf53a209b4cb6ea4c73a2a300e541471026eb03c",
+          "crates/behavior-store/examples/replay_evidence_authority.rs": "8832d9e58d04cebe584c60fdda893694ca8745fcbd2a7b4d518f4da1d31cb133",
+          "scripts/check-replay-determinism.sh": "e4de0a9b7b8f754c309301d1b767035f628c77591e738dbc2bb9a76809b02911",
+          "scripts/check-replay-evidence-determinism.sh": "9d44179e8e6cf7c6fefb0cc50515000fcc7006940730d982f3cc30ed0d2bed8d",
+          "scripts/determinism-check.sh": "ee33eaa6178de1daeb759538f663ccc7896c2179cc45f8f8f8630c2534366a24"
+        },
+        "runs": [
+          {
+            "name": "hook-ok",
+            "command": [
+              "/dev/shm/core038-resident164/protocol/legacy-hook/tmp.AmHmNAc5JW/hook-checkout/scripts/determinism-check.sh",
+              "--core"
+            ],
+            "status": 0
+          }
+        ]
+      },
+      "stdout": {
+        "bytes": 46,
+        "sha256": "c7824e56c0ef7c513da1d0ec51b82aa0deba078057401342b5ed8cdd0d7f583a"
+      },
+      "stderr": {
+        "bytes": 169,
+        "sha256": "184de4113538df3e483bdb5d30cedd2d7bb8ea4d03b50c0fa923a1d040e42c62"
+      }
+    }
+  },
+  "production_acceptance": false
+}
