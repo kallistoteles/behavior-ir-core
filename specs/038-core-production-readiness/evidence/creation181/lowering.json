@@ -1,0 +1,385 @@
+{
+  "format": "core038.creation181-lowering.v1",
+  "production_acceptance": false,
+  "source": {
+    "format": "core038.creation181-source.v1",
+    "source": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+    "tree": "5f62f11a6a3b963be1ce3b8405a27ce98aee449e",
+    "parent": "29bc261f80842fdfe0000680573b19db0a382d52",
+    "evidence_head": "c0396f896e2c52ba9ef68bd352849cca82d7bd2a",
+    "source_files": {
+      "crates/behavior-store/src/journal.rs": {
+        "blob": "3d1b17b8a21ba97f8811e90dd6846b39e706e75d",
+        "bytes": 55892,
+        "sha256": "bacb20d3b9d550f800c6566b9def95d763a3174ae053a98d5aa099431277bb7d"
+      },
+      "crates/behavior-store/src/memory.rs": {
+        "blob": "dcb5581d70a904be2ccd515fbfde453c0c736fc1",
+        "bytes": 20033,
+        "sha256": "e4f0065e5afe2d5a6f79075869e6dc5e88bf6dc149e9ee6fbfcf4767bb4f435b"
+      },
+      "crates/behavior-store/src/store.rs": {
+        "blob": "a7bb90c31bb8009f77fee60300ff5703ec980c2d",
+        "bytes": 155552,
+        "sha256": "dd8ae881090591f3326e1dc5e3ea619f395f2b40d7d71494c6ecd83a8769a9bc"
+      },
+      "crates/behavior-store/src/store/initialization.rs": {
+        "blob": "8f5edd18659c7e1d502f568e199e35bac05d5320",
+        "bytes": 13928,
+        "sha256": "554a4c243575eff2f86fb964d9eadd220af9f1cc14594b36a8634df8f13462bd"
+      }
+    },
+    "fixture_files": {
+      "crates/behavior-store/tests/common.rs": {
+        "blob": "cd58a34a5df8e2a110b0ac707af4202ad68cd9e7",
+        "bytes": 11961,
+        "sha256": "462d82ea0eaafbddc46906a40ff5d1755629d273a328cdb2ac45a9b72a4c4a16"
+      },
+      "crates/behavior-store/tests/creation_contract.rs": {
+        "blob": "ae58ffe13203db5eedbe178d8a5fdfc453d0da2d",
+        "bytes": 21413,
+        "sha256": "609a6143e3b6c5359514a14adb66a83544ee99083ffc47b0ece06dfb0ecf3ba0"
+      },
+      "crates/behavior-store/tests/creation_recovery.rs": {
+        "blob": "81e58772ba3a147a1cc090706c46da16ab1d9d3d",
+        "bytes": 24264,
+        "sha256": "ff8a672cca090f2156eddd550faf68ad87aa2f4a4fc6cf47f33981517f58c7ec"
+      },
+      "crates/behavior-store/tests/journal_backend.rs": {
+        "blob": "a0cd730e3fad21161a49f3e22eca93effd410806",
+        "bytes": 60781,
+        "sha256": "887ce00aab2f1cbf3c1ff7ca311a925cbfee84889532c9804553aa06a526e3c6"
+      },
+      "crates/behavior-store/tests/support/creation_backend.rs": {
+        "blob": "d30077f60ac39efa44f5b8f9b00e00a76b3f763a",
+        "bytes": 15390,
+        "sha256": "e970c1ec5c4c3f3e17576febbac1010f759374db1d1262b7f3ea37e3aede80eb"
+      },
+      "crates/behavior-store/tests/support/history_backend.rs": {
+        "blob": "562c3417be089bafa34b35acc57f8d1923d32ea7",
+        "bytes": 3205,
+        "sha256": "a2c5aad73f99834e4ccb10172e585304b04ad1744accc7df752200df8a305a94"
+      },
+      "tests/fixtures/governance-v2/context-unbound.json": {
+        "blob": "2007cf62b6815abce5c440471751f84da137a31d",
+        "bytes": 135,
+        "sha256": "42d38b6b59af28739e435b90a21065f9bd707e0e46655cd88cd6acac45af7a55"
+      },
+      "tests/fixtures/governance-v2/context.json": {
+        "blob": "d80b3ced0602b2ebcc9b3eea13b0a837e2461b3d",
+        "bytes": 210,
+        "sha256": "87651a5b8b9d467de5a251a51a7e03cfa3871229b2e3e6efd5605afaa4ecccf5"
+      },
+      "tests/fixtures/governance-v2/evidence-policy-deny-all.json": {
+        "blob": "abc367b16f427316c963f58d67a703d71f3df906",
+        "bytes": 196,
+        "sha256": "f47b2a77a25377416e88a3402b0e2e202837eee2bdd5924a525a3fc2447fe5e2"
+      },
+      "tests/fixtures/governance-v2/evidence-policy-none.json": {
+        "blob": "0be99f8caac076f7b7b498c39eef3525e75490c0",
+        "bytes": 107,
+        "sha256": "d867c64b9746b89a319cd61596c50d03c6c2958943aac8bfbb886f15cb44482d"
+      },
+      "tests/fixtures/governance-v2/evidence-policy-verifier-0.10.json": {
+        "blob": "2331759d313d1efa5b0f90c0789144382d189b50",
+        "bytes": 351,
+        "sha256": "30d412e15bf52d7291562e18674a063bfc1d92d5c0293c33e972fe67cf7d25b2"
+      },
+      "tests/fixtures/governance-v2/evidence-policy-verifier-0.11.json": {
+        "blob": "5b64a00ce2c5cefb5c472f03dd6911f699d6b96f",
+        "bytes": 351,
+        "sha256": "5e4ff1bb4e8beb0aa0e1d11333b7e89738fb1bcd18dd813e1f5845aeebc1cc55"
+      },
+      "tests/fixtures/governance-v2/evidence-policy-verifier-0.8.json": {
+        "blob": "87ca99fbfa8c96f74cb32ecd945ef6e09459dc83",
+        "bytes": 352,
+        "sha256": "e5fccde87c1a04c6611b2d372168b35d9a4c980afe243947b061344e54516d6b"
+      },
+      "tests/fixtures/governance-v2/evidence-policy-verifier-0.9.json": {
+        "blob": "51512c5033cb36daa4c08583b49be06c295a6f73",
+        "bytes": 352,
+        "sha256": "31e78b718f86f4384817bd9e307e5a99aa6893b3e0d7abff723100bf300a8afb"
+      },
+      "tests/fixtures/governance-v2/evidence-policy.json": {
+        "blob": "892ebd56c4f76e8efadb8f23be16ca529a2f6d31",
+        "bytes": 352,
+        "sha256": "e988c4019a08f596f151b004a76210df7169a9160ecd2f273ed007e017a42927"
+      },
+      "tests/fixtures/governance-v2/history-verifier-0.10/action-backend/store.json": {
+        "blob": "97f09fb56eba12af27c294e4c15b7f4ae1220571",
+        "bytes": 12831,
+        "sha256": "85bf769d967ac8bb6de92a08e9672da7222e054730c77a95be70881a1a7bc09f"
+      },
+      "tests/fixtures/governance-v2/history-verifier-0.10/action.json": {
+        "blob": "01ad48b7b8aa8f15db071df82628e1df7d315819",
+        "bytes": 28668,
+        "sha256": "400c1201e76bcb68adbec8c159cef7e7ec4fcb140da391c68019b85d319279a1"
+      },
+      "tests/fixtures/governance-v2/history-verifier-0.10/manifest.json": {
+        "blob": "295681a78284741b88c478b577515ba0b0a98b69",
+        "bytes": 446,
+        "sha256": "310a4bb309260cf470c0a51e84d9aafd6ea9174f14ee25fcbf0547cb9548cdf3"
+      },
+      "tests/fixtures/governance-v2/history-verifier-0.10/migration-backend/store.json": {
+        "blob": "0aa25728ad3c1f48619e3968ff56fbe34d413dd1",
+        "bytes": 13954,
+        "sha256": "b539043053a000bf9c514bd10d88d16b7fc3f454a03d99df8fa570d25fb67467"
+      },
+      "tests/fixtures/governance-v2/history-verifier-0.10/migration.json": {
+        "blob": "f44663b5a6883b16ac11084fcee3fbb234f1e185",
+        "bytes": 29983,
+        "sha256": "7d44dd2132ec62bdabd8577fb20c9006f4ce2ac5ccaab34829e572a0e21e2651"
+      },
+      "tests/fixtures/governance-v2/identity-vectors.json": {
+        "blob": "a1f25b07f9dca5c3ae2dd3c92610f59c39ce4e63",
+        "bytes": 2423,
+        "sha256": "9044d282841362aac0d5e7f6b86f9676814b61b2e118ecbcd039ee61fcde6c76"
+      },
+      "tests/fixtures/governance-v2/legacy-required-history.json": {
+        "blob": "14ce8ef464bf42b47bd346de9b05537c257e32fd",
+        "bytes": 13544,
+        "sha256": "604b6742422d97928c6f860c21a709d8088ee685f14c11bb47f266b41fe84df5"
+      },
+      "tests/fixtures/governance-v2/policy-none.json": {
+        "blob": "24863bc001d102014baa2314ee8b33c93d24cce2",
+        "bytes": 278,
+        "sha256": "97fba30ccf70339c12c9a58095eba7c41149af1c68de22ced2f665f19ce508ad"
+      },
+      "tests/fixtures/governance-v2/policy-verifier-0.10.json": {
+        "blob": "3e251a6f1bd850b86d2686dbfd96863ce865808f",
+        "bytes": 732,
+        "sha256": "cdf7fbac4fcf5af6640027c6f55cb9d169dff0da221dafef3640c7cfc52bc148"
+      },
+      "tests/fixtures/governance-v2/policy-verifier-0.11.json": {
+        "blob": "b8aaef3ffb4c719ff16f763e672000da42dfcb3c",
+        "bytes": 732,
+        "sha256": "f0ae4bf896f32f6dd31e843454668e4d11e13c15ed79cd0e82d092033e40c2b4"
+      },
+      "tests/fixtures/governance-v2/policy-verifier-0.8.json": {
+        "blob": "317840e2b9fe2e4babe408a6cb004ae79a39057c",
+        "bytes": 732,
+        "sha256": "abc1ccadf26d21e35f352d4a0987667304151e08244504cab2bfe773d470332a"
+      },
+      "tests/fixtures/governance-v2/policy-verifier-0.9.json": {
+        "blob": "86ecf21feb8a6abe15bb71fed864d516387552fb",
+        "bytes": 732,
+        "sha256": "8ca600b390f32932377fd49e64da9ce649a56f493fddf86f8d7977dc4207991d"
+      },
+      "tests/fixtures/governance-v2/policy.json": {
+        "blob": "bc14b03add3a4d5d8622528f8cd8bee78fb1ef72",
+        "bytes": 732,
+        "sha256": "5da00209be4118655c5209da417550b86a69d31f1543728b008e2f10e324cc09"
+      },
+      "tests/fixtures/governance-v2/profile.json": {
+        "blob": "3a2e5ac7056efeb727e688a9e955c17a94a143e3",
+        "bytes": 190,
+        "sha256": "52b99151a9edcd20fe308a94861fda901861305eb243714557ff5e7f8d809f68"
+      },
+      "tests/fixtures/invocation/intents/extra_binding.json": {
+        "blob": "26755caadc2b1644620088e970e13b42e7252d4e",
+        "bytes": 181,
+        "sha256": "6545946f322edfd5c20a859c37d9423def851fb9e02681bb2f40f2417996534c"
+      },
+      "tests/fixtures/invocation/intents/missing_binding.json": {
+        "blob": "6a2ac4177c7974166aac2306fbf7b0f29e2623fe",
+        "bytes": 99,
+        "sha256": "b0de9f14cf3019eda8035a9cce62dd43f4f1e1568160c83c197869379cf4a924"
+      },
+      "tests/fixtures/invocation/intents/register_no_bindings.json": {
+        "blob": "3fb0a91eee04c8dec6cb7fcea507a3bacd20cc06",
+        "bytes": 130,
+        "sha256": "fa389cfd5c5e730f2adfb55d0b6ef70e118aa4e08d52d8956f0c1b418d3e8d5b"
+      },
+      "tests/fixtures/invocation/intents/summary_read.json": {
+        "blob": "93e19d470cff301e68ffb2cf80bd6ee61bb1a900",
+        "bytes": 141,
+        "sha256": "e4381320fe8133c4613691ccc55be114f75c05bf4195eb5104e4d25226ae2d20"
+      },
+      "tests/fixtures/invocation/intents/suspend_one.json": {
+        "blob": "5575d696e13be2eae033efa54be13666a1064ed6",
+        "bytes": 141,
+        "sha256": "a977a5c18f264a90317ca1d5426c69d2718ef534e4713f3a76b6bf6e2cef0b6b"
+      },
+      "tests/fixtures/invocation/intents/transfer_two.json": {
+        "blob": "fc6f7580804ac2e4aaf83c3e38e8bfdaafbe7df8",
+        "bytes": 176,
+        "sha256": "386d0234e2e8c67ccf45d30e4b2d6e16cf40a7cbf5a91a6704857eac00a453a3"
+      },
+      "tests/fixtures/invocation/intents/unknown_capability.json": {
+        "blob": "1c1f9af5416b279018d562f496cf1565bf543fdd",
+        "bytes": 139,
+        "sha256": "fb3e0b5e7bef011d32b907f06ff1008fb881c35cbe63800428d9f497f97be6c1"
+      },
+      "tests/fixtures/invocation/intents/unknown_identity.json": {
+        "blob": "72ad5853a1da0505024eefb72cb73414548fb987",
+        "bytes": 141,
+        "sha256": "e52baad90de761ddb60044e84ff43579e1e159b160e9314bd1e789b1312305d3"
+      },
+      "tests/fixtures/invocation/intents/with_context.json": {
+        "blob": "c5130365d88ef844c6f140264c18536562bd251f",
+        "bytes": 171,
+        "sha256": "bff24e009eeeb548c9c6848fddd61a233d6a1552dc0d23dc81fbcaec25a7558f"
+      },
+      "tests/fixtures/invocation/intents/with_metadata.json": {
+        "blob": "85241764408757d9a19e304fdd69d8bacc71f5d3",
+        "bytes": 176,
+        "sha256": "ad9e4eaadbf74759b24cb6eae74514e5c85420e17c6c50cd087e73f121262348"
+      },
+      "tests/fixtures/invocation/intents/with_state.json": {
+        "blob": "2f3f8ec99dd3dd5337a193dabd29aaaaaabd4b87",
+        "bytes": 206,
+        "sha256": "8fbebff620f12bbdecfd80146d43b9fcd8ee9af319e91ce523cee00ec28fe514"
+      },
+      "tests/fixtures/invocation/intents/with_targets.json": {
+        "blob": "5afae53bef7f21e6faee3df56230d46c90ad9a86",
+        "bytes": 169,
+        "sha256": "3eeb42bb3d86221b634ed237c361bc9644440937725f1864faaaf56b41010c84"
+      },
+      "tests/fixtures/invocation/intents/wrong_type.json": {
+        "blob": "95169973a7d48a91d1172d1d74bd940ad720eca7",
+        "bytes": 140,
+        "sha256": "ce15a1346f1fbd8b8c282f4e51af5ac32851ab7ba3f5eb8d8e96ac888f66cf72"
+      },
+      "tests/fixtures/invocation/invocations/check_standing.json": {
+        "blob": "bdb548fd5b53d0bda190f2ca8f5ec42227711b0f",
+        "bytes": 145,
+        "sha256": "52c62c4c05947803db95faad3d56e1e2200129603a7d7888f7b907334f53174c"
+      },
+      "tests/fixtures/invocation/invocations/customer_count.json": {
+        "blob": "080a7ca5b14599383768818a50c30e01473fcce4",
+        "bytes": 103,
+        "sha256": "90aa2d434348f930ea1d5d0e2f9971f241f1ffff3e85c384516f6d96b85b7f13"
+      },
+      "tests/fixtures/invocation/invocations/pair_total.json": {
+        "blob": "f948539f4b7dc9eaaf120f4b6064db69a22a7aaf",
+        "bytes": 168,
+        "sha256": "085909eee796369a9a8a40b11cf25fe74cd8e57b9122a5c739943054949b5a64"
+      },
+      "tests/fixtures/invocation/invocations/register.json": {
+        "blob": "a1549b391d96fe2202957cc617abc49fc746fde2",
+        "bytes": 136,
+        "sha256": "45c4d0d8b266f3fd45d1e418fb6891cf363a4681817cddbf276f04d28fcbac9b"
+      },
+      "tests/fixtures/invocation/invocations/settle3.json": {
+        "blob": "7142dcc1e975f3c60d5d0ad75e972430c37a0193",
+        "bytes": 199,
+        "sha256": "ef02fb2161b79205cc3394e6684cba8c1090f79b0d3de6def31e8bb4e97ddc9b"
+      },
+      "tests/fixtures/invocation/invocations/summary.json": {
+        "blob": "f29434a0357ad43a98de2d9e0c48ad35b1a94bc4",
+        "bytes": 147,
+        "sha256": "9be130dcd788d25c23fb409e251c3eef66a22cd7af86d7375c5e60553af855b9"
+      },
+      "tests/fixtures/invocation/invocations/summary_unknown.json": {
+        "blob": "31597c258bca95f156d101a5625cf88d3310f9c0",
+        "bytes": 147,
+        "sha256": "c0e24b9b7388491d368ba83b4c3cef3ffbe2ba26a46b4df9b73474723722911b"
+      },
+      "tests/fixtures/invocation/invocations/summary_wrongtype.json": {
+        "blob": "844506a73e16e671a3c40c36b086989c72ee382e",
+        "bytes": 146,
+        "sha256": "8fb33a831ea8ee5d09ead0bc2e0fb80740b7a8629c25d7336ea3e30a8b062a3c"
+      },
+      "tests/fixtures/invocation/invocations/suspend.json": {
+        "blob": "5c8b8a230c9064278643d04934925a92d07e49a1",
+        "bytes": 147,
+        "sha256": "3408e05ca8d061f811ab1fb5b9def1cd0041d833a1794d03acd14dda717e0f1f"
+      },
+      "tests/fixtures/invocation/invocations/suspend_unknown.json": {
+        "blob": "75b6e149def9fcfc9c00baee44338af289bd5c37",
+        "bytes": 147,
+        "sha256": "a662fbbace0a9e59b149525546e239cbcfa7a1d46656fd23c88bf256fa432b2a"
+      },
+      "tests/fixtures/invocation/invocations/suspend_wrongtype.json": {
+        "blob": "db5864505da1c47f85a8ca33172198bd3c43b182",
+        "bytes": 146,
+        "sha256": "2e7e9c3fe27dd5148052fa6d8febce993c14f23318d1599e0060d0e31f89772a"
+      },
+      "tests/fixtures/invocation/invocations/transfer.json": {
+        "blob": "724172ea9eb4dd60ef572af76ec5e6b8498abc67",
+        "bytes": 182,
+        "sha256": "e437c709406495e5692fe8181a7495d3f1d012a34ffee04e94c180932891f005"
+      },
+      "tests/fixtures/invocation/invocations/transfer_alias.json": {
+        "blob": "30b844d119ae65debdc8e4fd0cf374faaaaa9f30",
+        "bytes": 182,
+        "sha256": "f59cc20bc29f9516184f8ad58c95bef266b05a69bfa52cbc339ff03be68ff456"
+      },
+      "tests/fixtures/invocation/modules/ledger.json": {
+        "blob": "0210a57d9c663cee17d7a1bbb5f09dc494278631",
+        "bytes": 6800,
+        "sha256": "2a8e84e8c0085a6137b984d5efb42d929f5bc959376bbeb74dfecaa0aeb9c99c"
+      },
+      "tests/fixtures/invocation/snapshots/s1.json": {
+        "blob": "907ca49b30a59ab27e5038b0a18ca49f6ff8ce6d",
+        "bytes": 767,
+        "sha256": "c76056fc9cca8abcf2248663995e3a1de385ea6ed777d3ef41f191fe60a8249d"
+      },
+      "tests/fixtures/migration/modules/cultures_v1.json": {
+        "blob": "cb96efc16bb7d8fea608da835461b41d0e122e36",
+        "bytes": 3937,
+        "sha256": "3dc193630cedc49bb63d815012796a4e48cf7e037d5963c866d5bad4cdba171b"
+      },
+      "tests/fixtures/migration/modules/cultures_v2.json": {
+        "blob": "343be00213da2b9f94490e018f502cdb48ecd19f",
+        "bytes": 3814,
+        "sha256": "fbb08583ed02967f6ba3e8b8586b9d8385ba0c77752f712820f1bb3e85bbc9e8"
+      },
+      "tests/fixtures/migration/valid/cultures_v1_to_v2.json": {
+        "blob": "e65b488a841339ff8e4f156087d1ed04fc672384",
+        "bytes": 1591,
+        "sha256": "f9f14d7986ee7fffe5a907e31d84dbfe56523ffe5d473e110263a2e36879ed1c"
+      },
+      "tests/fixtures/soundness/module.json": {
+        "blob": "5afb05b8e28ef00f8c4b9984fc440b10c1eef5a7",
+        "bytes": 1446,
+        "sha256": "861d0f2e5fd908ea6818c4d5fb91771739c61d4b8ac96551da29a8f4b4f3a08b"
+      },
+      "tests/fixtures/wire/valid/accounts.json": {
+        "blob": "be6eda5e2908b4dac959d9653d62d98065a428f4",
+        "bytes": 8471,
+        "sha256": "4650b7120ad183e34afa88bd171c46cec42c06c4ad1cadceb2fc094e2eb17999"
+      },
+      "tests/fixtures/wire/valid/ledger.json": {
+        "blob": "931891afb4246ddbe3a5b212ffde9c7194bb915b",
+        "bytes": 3412,
+        "sha256": "afc1a226e3116d3ecf0262bb7eb74bdcffdb7990a641cd4fa30c6f15505122dc"
+      },
+      "tests/fixtures/governance-v2/authorizer.seed": {
+        "blob": "d6e147076834f4a832670a6b007f73224b2b22ad",
+        "bytes": 65,
+        "sha256": "bcfd16aef37fdff66b446fbecf630569be8ff6fc69c6304af17c2d7f15f1f394"
+      }
+    },
+    "initial_tmpfs_available_bytes": 4021514240
+  },
+  "backend": {
+    "currentMemory": {
+      "body_sha256": "fdd87f8b42b5403ab00f0ccf94e623331148bd7abb666ac7b2eca8e2e9ba8055",
+      "rule": "preserve"
+    },
+    "rewindMemory": {
+      "body_sha256": "172c686b1b8d47c1e2d5ec712d92c2576fb20972608afd5c9d730bf53637bd46",
+      "rule": "replace"
+    }
+  },
+  "public": {
+    "currentPublic": {
+      "body_sha256": "97ede0826bbcce6673d2fd8bf5c1cb4a9959c6f0f45dffa3a1dae2e4905b7bfc",
+      "rule": "requireForeignComplete"
+    },
+    "overwritePrimary": {
+      "body_sha256": "1c3607c3fa0532005df465011fcfea5a01815aab8f48968e825965c57c41ba1f",
+      "rule": "replaceWithEquivalent"
+    }
+  },
+  "whole_bodies": {
+    "journal": "262450f32d27ab6833e9d5f3b9e2cddb0396d67a5100bba7ae4f74e4e22f7639",
+    "locked_refresh": "272c161b9ce87c31ea623867d7042f8185a33b8fbed5383116a9dbf7af2710bd",
+    "recover": "3ee5f0ee245b88a27331a0065be2a004aa7389848c94865d9be4a503ecea2ca3",
+    "open": "6664f38e9396beb89db9d0a9861ee540e12931bf0929a980bbbb4ed2ef706acb",
+    "initial_seed_certificate": "79ecc07d025dd79930e53e817d174ec20a838fc905cf547ec2df93303a9ba9cc",
+    "exact_original": "4b350130ea16c7288aba33309de139b1b7a5192df83c798afbe18fff31eb4630"
+  },
+  "lowerer_sha256": "ccb27525f9496ee5a63a3138ff655fef097a88777f6da2250ecdb4e5a43aade8"
+}

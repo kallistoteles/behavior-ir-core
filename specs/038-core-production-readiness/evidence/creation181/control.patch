@@ -1,0 +1,10 @@
+--- a/crates/behavior-store/src/memory.rs
++++ b/crates/behavior-store/src/memory.rs
+@@ -398,6 +398,7 @@
+             }
+             // No assignment on equivalent retry: all later revisions, removals,
+             // migrations, indexes, head and history remain byte-for-byte intact.
++            *self = candidate;
+             return Ok(());
+         }
+         // Exclusive access makes this the single logical publication point.

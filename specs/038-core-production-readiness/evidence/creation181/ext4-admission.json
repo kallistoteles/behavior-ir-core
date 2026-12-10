@@ -1,0 +1,56 @@
+{
+  "format": "core038.creation181-ext4-admission.v1",
+  "profile": {
+    "bytes": 606,
+    "sha256": "b47b8360382f779869d6db60d75a3ccbdedc84da852e571cfc9ea886b0d81c52"
+  },
+  "mount": [
+    "/data",
+    "ext4",
+    "/dev/vdb",
+    "rw,relatime"
+  ],
+  "owned_directory": "/data/repos/core038-creation181-weaidwvw",
+  "command": [
+    "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--clearenv",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--ro-bind",
+    "/nix/store",
+    "/nix/store",
+    "--ro-bind",
+    "/dev/shm/core038-compose178/green/build/store-tests",
+    "/dev/shm/core038-compose178/green/build/store-tests",
+    "--bind",
+    "/data/repos/core038-creation181-weaidwvw",
+    "/journal-tests",
+    "--chdir",
+    "/journal-tests",
+    "--setenv",
+    "TMPDIR",
+    "/journal-tests",
+    "--setenv",
+    "TZ",
+    "UTC",
+    "--",
+    "/dev/shm/core038-compose178/green/build/store-tests",
+    "journal::tests::",
+    "--test-threads=1",
+    "--format",
+    "pretty"
+  ],
+  "root_free_bytes": 1001447424,
+  "data_free_bytes": 3826561024,
+  "binary": {
+    "bytes": 15694232,
+    "sha256": "a0a3fc42d7a8c756dda2d8d9a08d43543bf070292f88a5fbe85931c44924e8b7"
+  },
+  "worker_cpu": 0,
+  "production_acceptance": false
+}
