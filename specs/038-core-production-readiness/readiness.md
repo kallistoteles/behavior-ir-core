@@ -56,6 +56,8 @@ Stage 165 compiles the exact file-backed release candidate and independently che
 
 Stage 166 checks file-backed lifecycle behavior with the exact release libraries. The archived program change, competing Session and delivery error controls match their original products. A process abort after commit and before delivery recovers the exact original reply without an append. Substituted recovery evidence from the competing operation is rejected without output. The physical crash and remaining invalidation and release gates are open. [File-backed lifecycle checks](status-166-file-session-lifecycle.md)
 
+Stage 167 exercises the exact release profile and policy boundaries. A changed semantic profile forces cold-equivalent membership validation at the same history, and a same-state permissive origin cannot establish the stricter store. The receiving build recovers the older build’s exact original reply after full prefix establishment. Substitution of an admitted program with another profile is refused without output. This supplies scoped native evidence for FR-003, FR-005 and FR-008. The deployment authority, full actual-source and physical gates remain open. [Profile and policy invalidation](status-167-profile-policy-invalidation.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
