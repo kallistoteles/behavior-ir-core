@@ -1,0 +1,147 @@
+{
+  "format": "core038.staging177-source-lowering.v1",
+  "production_acceptance": false,
+  "source_files": {
+    "baseline": "2580a98942c379471e75239c46f3fce64296c556b41e27f471e3c2a11a7ed420",
+    "red": "ac52088045ef736e5eb02efc06d56f9fd78d00be89d7fbe4f9eee5a7ba89cc57",
+    "green": "bacb20d3b9d550f800c6566b9def95d763a3174ae053a98d5aa099431277bb7d"
+  },
+  "writer": {
+    "candidate": {
+      "early": [
+        "size",
+        "absentTarget",
+        "reader",
+        "beforeStaging",
+        "create"
+      ],
+      "body": [
+        "afterCreate",
+        "writeFirst",
+        "afterFirst",
+        "writeSecond",
+        "afterSecond",
+        "fileSync",
+        "afterFileSync",
+        "beforeRename",
+        "rename",
+        "afterRename",
+        "beforeDirectorySync",
+        "directorySync",
+        "afterDirectorySync"
+      ],
+      "body_sha256": "1323282cc266c69e0116693ab38ee73bd33dbb2ce63ab0326127ec0ef2e731a8"
+    },
+    "baseline": {
+      "early": [
+        "size",
+        "absentTarget",
+        "reader",
+        "beforeStaging"
+      ],
+      "body": [
+        "create",
+        "afterCreate",
+        "writeFirst",
+        "afterFirst",
+        "writeSecond",
+        "afterSecond",
+        "fileSync",
+        "afterFileSync",
+        "beforeRename",
+        "rename",
+        "afterRename",
+        "beforeDirectorySync",
+        "directorySync",
+        "afterDirectorySync"
+      ],
+      "body_sha256": "3efc930586a8e793e4cfdda5c524454870febbb536c68778c679a84cb08c6320"
+    },
+    "regression_only": {
+      "early": [
+        "size",
+        "absentTarget",
+        "reader",
+        "beforeStaging"
+      ],
+      "body": [
+        "create",
+        "afterCreate",
+        "writeFirst",
+        "afterFirst",
+        "writeSecond",
+        "afterSecond",
+        "fileSync",
+        "afterFileSync",
+        "beforeRename",
+        "rename",
+        "afterRename",
+        "beforeDirectorySync",
+        "directorySync",
+        "afterDirectorySync"
+      ],
+      "body_sha256": "3efc930586a8e793e4cfdda5c524454870febbb536c68778c679a84cb08c6320"
+    },
+    "lateFileSync": {
+      "early": [
+        "size",
+        "absentTarget",
+        "reader",
+        "beforeStaging",
+        "create"
+      ],
+      "body": [
+        "afterCreate",
+        "writeFirst",
+        "afterFirst",
+        "writeSecond",
+        "afterSecond",
+        "afterFileSync",
+        "beforeRename",
+        "rename",
+        "fileSync",
+        "afterRename",
+        "beforeDirectorySync",
+        "directorySync",
+        "afterDirectorySync"
+      ],
+      "body_sha256": "390cbb917d04b533093410cae575ba1f697f2ee82e125d08475fcb2160afd35c"
+    }
+  },
+  "reader": {
+    "steps": [
+      "openExisting",
+      "regular",
+      "bounded",
+      "utf8",
+      "decode",
+      "fileSync",
+      "directorySync",
+      "returnEntry"
+    ],
+    "body_sha256": "d4b533027000c4bec239e0a6c25ddd5474c5803a0c257d518ce55a47afd546f1"
+  },
+  "session_suffix": {
+    "actionSuffix": {
+      "steps": [
+        "retainOriginal",
+        "prepared",
+        "commit"
+      ],
+      "suffix_sha256": "f2f956dca985ba9b889623e86a5461884e093d0215c4cf6f76ec42c20626b4de",
+      "path": "crates/behavior-store/src/store/session.rs",
+      "file_sha256": "b0a00af9664c09d7ee734c3cd1198b21cf2df697536fe817f153f4e8120758f1"
+    },
+    "migrationSuffix": {
+      "steps": [
+        "retainOriginal",
+        "prepared",
+        "commit"
+      ],
+      "suffix_sha256": "33ccfee13f725dea7934a6d49183e184bcbc9187f963a8bb19aa29168bf6d13a",
+      "path": "crates/behavior-store/src/store/session/migration.rs",
+      "file_sha256": "5673a5e9fae68604a359e6ea240b0c4c539393604cfc2a493c40da0a4b53d177"
+    }
+  },
+  "extractor_sha256": "654b045b9bc9f425e4b4a8b99067b231835673e26c56ffde32ec19cbb44b95f4"
+}

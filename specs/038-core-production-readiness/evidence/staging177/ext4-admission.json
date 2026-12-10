@@ -1,0 +1,56 @@
+{
+  "format": "core038.staging177-ext4-admission.v1",
+  "profile": {
+    "bytes": 608,
+    "sha256": "06d7956a4c46a205697484b0fdf832b0c1aa4d9552b4d8921425a1276b735cad"
+  },
+  "mount": [
+    "/data",
+    "ext4",
+    "/dev/vdb",
+    "rw,relatime"
+  ],
+  "owned_directory": "/data/repos/core038-staging177-sl75ypgn",
+  "command": [
+    "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--clearenv",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--ro-bind",
+    "/nix/store",
+    "/nix/store",
+    "--ro-bind",
+    "/dev/shm/core038-staging177/green/build/store-tests",
+    "/dev/shm/core038-staging177/green/build/store-tests",
+    "--bind",
+    "/data/repos/core038-staging177-sl75ypgn",
+    "/journal-tests",
+    "--chdir",
+    "/journal-tests",
+    "--setenv",
+    "TMPDIR",
+    "/journal-tests",
+    "--setenv",
+    "TZ",
+    "UTC",
+    "--",
+    "/dev/shm/core038-staging177/green/build/store-tests",
+    "journal::tests::",
+    "--test-threads=1",
+    "--format",
+    "pretty"
+  ],
+  "root_free_bytes": 1012658176,
+  "data_free_bytes": 3826565120,
+  "binary": {
+    "bytes": 15663296,
+    "sha256": "86bf2a42ccefa17b9ed196a77187340f99c28c061474bee962adcec90a84b97e"
+  },
+  "worker_cpu": 2,
+  "production_acceptance": false
+}
