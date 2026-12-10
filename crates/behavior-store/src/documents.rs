@@ -947,6 +947,31 @@ pub struct TransitionRecord {
     pub ref_changes: Vec<RefChange>,
 }
 
+/// A kind check on an immutable record freshly acquired by replay.
+/// Only the v2 action branch computes an action bundle digest here.
+pub(crate) struct CheckedReplayRecord<'a> {
+    record: &'a TransitionRecord,
+    action_digest: Option<String>,
+}
+
+impl CheckedReplayRecord<'_> {
+    pub(crate) fn record(&self) -> &TransitionRecord {
+        self.record
+    }
+
+    pub(crate) fn action_digest(&self) -> Option<&str> {
+        self.action_digest.as_deref()
+    }
+
+    pub(crate) fn hash(&self) -> R<String> {
+        if self.action_digest.is_some() {
+            hash_of(self.record.hash_tag()?, self.record)
+        } else {
+            self.record.hash()
+        }
+    }
+}
+
 impl TransitionRecord {
     pub fn hash(&self) -> R<String> {
         self.check_kind()?;
@@ -998,6 +1023,21 @@ impl TransitionRecord {
     /// migration record (`kind: "migration"`, a migration bundle, no commit bundle).
     pub fn check_kind(&self) -> R<()> {
         self.check_kind_with_action_bundle(|bundle| bundle.hash().map(|_| ()))
+    }
+
+    pub(crate) fn check_for_replay(&self) -> R<CheckedReplayRecord<'_>> {
+        let mut action_digest = None;
+        self.check_kind_with_action_bundle(|bundle| {
+            let hash = bundle.hash()?;
+            if bundle.format == TAG_COMMIT_BUNDLE_V2 {
+                action_digest = Some(hash);
+            }
+            Ok(())
+        })?;
+        Ok(CheckedReplayRecord {
+            record: self,
+            action_digest,
+        })
     }
 
     fn check_kind_with_action_bundle(
