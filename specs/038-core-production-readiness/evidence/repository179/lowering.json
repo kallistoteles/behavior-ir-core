@@ -1,0 +1,93 @@
+{
+  "format": "core038.repository179-lowering.v1",
+  "source": {
+    "format": "core038.repository179-source.v1",
+    "source": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+    "tree": "5f62f11a6a3b963be1ce3b8405a27ce98aee449e",
+    "parent": "29bc261f80842fdfe0000680573b19db0a382d52",
+    "evidence_head": "b125129edd47d92700998ae9bca1697fdd6c5750",
+    "files": {
+      "crates/behavior-store/src/journal.rs": {
+        "blob": "3d1b17b8a21ba97f8811e90dd6846b39e706e75d",
+        "bytes": 55892,
+        "sha256": "bacb20d3b9d550f800c6566b9def95d763a3174ae053a98d5aa099431277bb7d"
+      },
+      "crates/behavior-store/src/memory.rs": {
+        "blob": "dcb5581d70a904be2ccd515fbfde453c0c736fc1",
+        "bytes": 20033,
+        "sha256": "e4f0065e5afe2d5a6f79075869e6dc5e88bf6dc149e9ee6fbfcf4767bb4f435b"
+      },
+      "crates/behavior-store/src/store/session.rs": {
+        "blob": "13375697c398c153facf4bc9576f10764578bc67",
+        "bytes": 39118,
+        "sha256": "b0a00af9664c09d7ee734c3cd1198b21cf2df697536fe817f153f4e8120758f1"
+      },
+      "crates/behavior-store/src/store/session/migration.rs": {
+        "blob": "b9dffcfd9997815a5fb5af901a3d258ec281a20a",
+        "bytes": 21308,
+        "sha256": "5673a5e9fae68604a359e6ea240b0c4c539393604cfc2a493c40da0a4b53d177"
+      }
+    },
+    "initial_tmpfs_available_bytes": 4156366848,
+    "initial_utc": "2026-12-10T06:00:10.706138+00:00"
+  },
+  "writes": {
+    "actual": {
+      "body_sha256": "344f61516685fe7affcd4b3629b2659c2370721b3acfab42be8adf6d629af11a",
+      "effects": [
+        "guard",
+        "publish",
+        "versions",
+        "removals",
+        "refs",
+        "record",
+        "head"
+      ]
+    },
+    "latePublish": {
+      "body_sha256": "0beac7575b552d3e10957f7dbaee36870c50b01e7eee57e9ea7b41c9e25b34c1",
+      "effects": [
+        "guard",
+        "versions",
+        "removals",
+        "refs",
+        "record",
+        "head",
+        "publish"
+      ]
+    }
+  },
+  "coordinator": {
+    "actual": {
+      "body_sha256": "272c161b9ce87c31ea623867d7042f8185a33b8fbed5383116a9dbf7af2710bd",
+      "refresh_order": "refreshThenCall"
+    },
+    "lateRefresh": {
+      "body_sha256": "6cd2d4e97b532f1f2b9beccf7f16399e954c714584f29a65598dcea7ef317474",
+      "refresh_order": "callThenRefresh"
+    }
+  },
+  "bodies": {
+    "os_lock": "a60b8de4bb3e194289feaeb80293aed7e56c97b56dc2ab5d4c23acd85db4c2d3",
+    "refresh": "03bdbc253d2f72556d3fc71069f392ed8613ee04a003d1fd4a569392d716c056",
+    "journal_commit": "52afb63b537d74a5aedfd3014c0d58737be4afd9448afff2ce18de906fb00eca",
+    "replay_commit": "5bd904560543ed85424ce9d6dc215c37a3cfa9e52191f12c03428911bfe9eb5e"
+  },
+  "guard": {
+    "body_sha256": "1661af124e2ec5613b43d0f4b6f6e7ba86bb639cf48dfc088b72486e4219099d",
+    "fields": [
+      "nextPosition",
+      "previousEvent",
+      "committedParent",
+      "evaluatedParent",
+      "resultHead",
+      "recordDigest",
+      "stateAccumulator",
+      "exactVersions",
+      "exactRemovals",
+      "exactReferences",
+      "schema"
+    ]
+  },
+  "extractor_sha256": "8bafcc918c008df7b3ca11ab1a8833e25e7310d694a9457758357f30c74d7c01"
+}

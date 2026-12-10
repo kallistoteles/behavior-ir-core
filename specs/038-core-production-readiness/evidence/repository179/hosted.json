@@ -1,0 +1,298 @@
+{
+  "format": "core038.repository179-hosted.v1",
+  "production_acceptance": false,
+  "checked": [
+    {
+      "name": "journal",
+      "run": 48480197009,
+      "pr": 43,
+      "draft": "a84509f104e7850a8027faddccf61cd03a423c42",
+      "merge": "7cae08cea9d86bb2d6f71f9dfbd72a3d14634a74",
+      "tree": "aa7bab1a1f9d7f880a08c341eb35a0ebb9e40733",
+      "parents": [
+        "29bc261f80842fdfe0000680573b19db0a382d52",
+        "a84509f104e7850a8027faddccf61cd03a423c42"
+      ],
+      "jobs": [
+        {
+          "id": 148925600125,
+          "name": "consumer",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout": "7cae08cea9d86bb2d6f71f9dfbd72a3d14634a74",
+          "stage_markers": [],
+          "rust_pass_occurrences": 143,
+          "rust_failed_occurrences": 0,
+          "rust_ignored_occurrences": 0,
+          "test_result_groups": 31,
+          "python_checks": 0,
+          "log_lines": 493,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run nix develop -c scripts/check-consumer.sh",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 148925600478,
+          "name": "gates",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout": "7cae08cea9d86bb2d6f71f9dfbd72a3d14634a74",
+          "stage_markers": [
+            "gates: cargo fmt",
+            "gates: clippy",
+            "gates: cargo test",
+            "gates: prepared state work",
+            "gates: incremental validation work",
+            "gates: cargo build",
+            "gates: determinism check",
+            "gates: boundary",
+            "gates: public surface",
+            "gates: external consumer",
+            "gates: workflows",
+            "gates: terms",
+            "gates: script tests",
+            "gates: OK"
+          ],
+          "rust_pass_occurrences": 2002,
+          "rust_failed_occurrences": 0,
+          "rust_ignored_occurrences": 34,
+          "test_result_groups": 259,
+          "python_checks": 42,
+          "log_lines": 1744,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run nix develop -c scripts/gates.sh",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        }
+      ],
+      "verified_checkout_tree": true
+    },
+    {
+      "name": "combined",
+      "run": 48482029418,
+      "pr": 44,
+      "draft": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+      "merge": "b97db7318eae4eecfe186bf52188d55c48987e5c",
+      "tree": "5f62f11a6a3b963be1ce3b8405a27ce98aee449e",
+      "parents": [
+        "29bc261f80842fdfe0000680573b19db0a382d52",
+        "1147eeb8f6c2615618512c0b2a0a41e537ac126b"
+      ],
+      "jobs": [
+        {
+          "id": 148931704667,
+          "name": "consumer",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout": "b97db7318eae4eecfe186bf52188d55c48987e5c",
+          "stage_markers": [],
+          "rust_pass_occurrences": 143,
+          "rust_failed_occurrences": 0,
+          "rust_ignored_occurrences": 0,
+          "test_result_groups": 31,
+          "python_checks": 0,
+          "log_lines": 494,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run nix develop -c scripts/check-consumer.sh",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        },
+        {
+          "id": 148931705120,
+          "name": "gates",
+          "status": "completed",
+          "conclusion": "success",
+          "checkout": "b97db7318eae4eecfe186bf52188d55c48987e5c",
+          "stage_markers": [
+            "gates: cargo fmt",
+            "gates: clippy",
+            "gates: cargo test",
+            "gates: prepared state work",
+            "gates: incremental validation work",
+            "gates: cargo build",
+            "gates: determinism check",
+            "gates: boundary",
+            "gates: public surface",
+            "gates: external consumer",
+            "gates: workflows",
+            "gates: terms",
+            "gates: script tests",
+            "gates: OK"
+          ],
+          "rust_pass_occurrences": 2003,
+          "rust_failed_occurrences": 0,
+          "rust_ignored_occurrences": 34,
+          "test_result_groups": 259,
+          "python_checks": 42,
+          "log_lines": 1744,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Run nix develop -c scripts/gates.sh",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            }
+          ]
+        }
+      ],
+      "verified_checkout_tree": true
+    }
+  ]
+}

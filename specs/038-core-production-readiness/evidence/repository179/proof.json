@@ -1,0 +1,81 @@
+{
+  "format": "core038.repository179-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "Repository": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Repository.olean",
+        "Repository.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Extracted": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Extracted.olean",
+        "Extracted.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Correct": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Correct.olean",
+        "Correct.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "f1d441bc280f693d51c03e9acd2e87b977ca851f224884b70ef559ee03b11eb7"
+    },
+    "Fixture": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Fixture.olean",
+        "Fixture.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "5f4182ad324701ea7799ab47f0c374e8e8b930f2c28eb5a3dbaf8b52396038e5"
+    }
+  },
+  "checked_roots": 14,
+  "axioms": [
+    "'Correct.success' depends on axioms: [propext]",
+    "'Correct.errorUnpublished' depends on axioms: [propext]",
+    "'Correct.lostPublicationAck' depends on axioms: [propext]",
+    "'Correct.moved' depends on axioms: [propext]",
+    "'Correct.invalid' depends on axioms: [propext]",
+    "'Correct.reconstructsExact' depends on axioms: [propext, Quot.sound]",
+    "'Correct.replaysExact' depends on axioms: [propext, Quot.sound]",
+    "'Correct.cachedPrefix' depends on axioms: [propext, Quot.sound]",
+    "'Correct.brokenPrefix' depends on axioms: [propext, Quot.sound]",
+    "'Correct.refreshRejected' depends on axioms: [propext]",
+    "'Correct.refreshThenPublish' depends on axioms: [propext]",
+    "'Correct.lostAckInvalidates' depends on axioms: [propext]",
+    "'Correct.competingWriter' depends on axioms: [propext, Quot.sound]",
+    "'Correct.freshAfterLostAck' depends on axioms: [propext, Quot.sound]"
+  ],
+  "expected_types_checked": true,
+  "adverse_orderings_rejected": 2
+}
