@@ -1,0 +1,23 @@
+{
+  "format": "core038.ext4-192-execution-profile.v1",
+  "scope": "Run the unchanged frozen matrix using the prebuilt PR 46 endpoint and a private ext4 journal on /data. Retain the original failed physical admission record.",
+  "work_parent": "/data/repos",
+  "device": "/dev/vdb",
+  "filesystem": "ext4",
+  "mountpoint": "/data",
+  "minimum_root_available_bytes": 943718400,
+  "minimum_data_available_bytes": 3221225472,
+  "minimum_runtime_tmpfs_bytes": 1610612736,
+  "maximum_scope_allocated_bytes": 402653184,
+  "individual_file_bytes": 33554432,
+  "max_controller_wall_seconds": 1800,
+  "case_process_cpu_seconds": 235,
+  "case_process_wall_seconds": 295,
+  "process_address_space_bytes": 3221225472,
+  "cpu_workers": 1,
+  "production_acceptance": false,
+  "qualifies_power_loss": false,
+  "protected_artifact_access": false,
+  "minimum_host_memory_bytes": 4294967296,
+  "reserve_rationale": "Build and controller files stay on tmpfs. The previous complete matrix used about 191 MiB on its scratch filesystem. The ext4 scope is capped at 384 MiB and retains 3 GiB of /data capacity. The root reserve stays above 900 MiB, with no writable root bind in the child."
+}

@@ -1,0 +1,49 @@
+{
+  "format": "core038.ext4-192-preflight.v1",
+  "source": {
+    "commit": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+    "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c"
+  },
+  "subject": {
+    "path": "/dev/shm/core038-qualify191/build/endpoint",
+    "bytes": 12829280,
+    "sha256": "e3f581591a3225653e351b93b41e31b4cfc6221cdb6c3076c4d95417495cfcbd"
+  },
+  "profile": {
+    "bytes": 1169,
+    "sha256": "10c59445ac1d17174ecd4b1a70c531b1af7c663611938e00fd10ea764407e7e6"
+  },
+  "controller": {
+    "bytes": 6041,
+    "sha256": "189a7ef06e80a0808b299a6b904d2b919f5a70d68804ca6e642e3c0e980ba631"
+  },
+  "unchanged_workload": {
+    "bytes": 8024,
+    "sha256": "953e703ada32f2c05bffefa1bd1366ca0f94d91df6f12d11e7d2fa1c33bf3b56"
+  },
+  "prior_preflight": {
+    "bytes": 1888,
+    "sha256": "eee63e4dc7476e3be9b86eb23b66b76751c081b5ecb5e159a1607ecbfb666ef2"
+  },
+  "configuration": "isolated ext4 execution using prebuilt binaries",
+  "production_acceptance": false,
+  "actual": {
+    "root_available_bytes": 959328256,
+    "data_available_bytes": 3826556928,
+    "tmpfs_available_bytes": 2585907200,
+    "mount": [
+      "/data",
+      "ext4",
+      "/dev/vdb",
+      "rw,relatime"
+    ],
+    "utc_ns": 1796940058524038930,
+    "worker_affinity": [
+      0
+    ],
+    "host_available_memory_bytes": 10885832704,
+    "reasons": [],
+    "admitted": true
+  },
+  "run_started": false
+}
