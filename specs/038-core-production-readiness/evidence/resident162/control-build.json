@@ -1,0 +1,89 @@
+{
+  "command": {
+    "elapsed_ns": 47658369921,
+    "exit_code": 0,
+    "rustc_argv": [
+      "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "--crate-name",
+      "candidate_endpoint079",
+      "--edition=2024",
+      "/dev/shm/core038-resident162/control-harness/main.rs",
+      "--error-format=json",
+      "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+      "--crate-type",
+      "bin",
+      "--emit=link",
+      "-C",
+      "opt-level=3",
+      "-C",
+      "embed-bitcode=no",
+      "-C",
+      "codegen-units=16",
+      "-C",
+      "overflow-checks=on",
+      "--check-cfg",
+      "cfg(docsrs,test)",
+      "--check-cfg",
+      "cfg(feature, values())",
+      "-C",
+      "strip=debuginfo",
+      "-L",
+      "dependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+      "--extern",
+      "behavior_engine=/dev/shm/core038-resident162/control-build/libbehavior_engine.rlib",
+      "--extern",
+      "behavior_models=/dev/shm/core038-resident162/control-build/libbehavior_models.rlib",
+      "--extern",
+      "serde=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde-181e2bbbfb2ab4e4.rlib",
+      "--extern",
+      "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+      "--extern",
+      "sha2=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libsha2-712c41dfb3dc9ff2.rlib",
+      "-C",
+      "target-cpu=x86-64",
+      "-Cmetadata=resident160_candidate_endpoint079",
+      "-Ldependency=/dev/shm/core038-resident162/control-build",
+      "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+      "-o",
+      "/dev/shm/core038-resident162/control-build/endpoint",
+      "-Ldependency=/dev/shm/core038-resident162/control-build",
+      "--extern",
+      "behavior_store=/dev/shm/core038-resident162/control-build/libbehavior_store.rlib",
+      "--extern",
+      "behavior_core=/dev/shm/core038-resident162/control-build/libbehavior_core.rlib"
+    ],
+    "env": {
+      "CARGO_MANIFEST_DIR": "/dev/shm/core038-resident162/control-harness",
+      "CARGO_PKG_VERSION": "0.0.0"
+    }
+  },
+  "artifacts": {
+    "candidate_endpoint079": {
+      "path": "/dev/shm/core038-resident162/control-build/endpoint",
+      "bytes": 12841992,
+      "sha256": "b71cc47835b82099a6cbd961458d4deb2b312951516e17c133c477247160cf39"
+    }
+  },
+  "binding": {
+    "main.rs": {
+      "bytes": 16378,
+      "sha256": "109d3b09321184c2a0e333f6ad8cf5a0e2c9f37778c23076411ce4384def174b"
+    },
+    "capture.rs": {
+      "bytes": 3995,
+      "sha256": "1595d6d787b289f564473bac619f5e1e2d87f45d0d12ffbdf7551a8fe8cb725a"
+    },
+    "observation.rs": {
+      "bytes": 2419,
+      "sha256": "db27c940e90635b76824842f74e117275957aa14cb6fd860efe9df1d23e9b0c9"
+    },
+    "ld8.rs": {
+      "bytes": 8017,
+      "sha256": "8647f281f054b91dbe542fa90146aee7ab5391f0eaff5e9003e9bda35cdd80f0"
+    }
+  },
+  "changed_harness": {
+    "bytes": 16385,
+    "sha256": "d445af9aa2b19936b1c6f0e8c59cee7ab876ed3a2330a8300f6bdf41468cd0cc"
+  }
+}

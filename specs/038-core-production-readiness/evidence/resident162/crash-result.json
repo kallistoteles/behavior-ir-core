@@ -1,0 +1,59 @@
+{
+  "format": "core038.resident162-native-process-crash.v1",
+  "filesystem": "ext4",
+  "source_commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "fixture_count": 27,
+  "fixture_blobs_verified": true,
+  "test_build": {
+    "bytes": 11692,
+    "sha256": "b4230977e09345bc4279895258f4cd19b837052395d3856f5231a8f81628f565"
+  },
+  "owned_directory": "/data/repos/core038-resident162-crash-07ekd5ig",
+  "runs": {
+    "wal": {
+      "passed": [
+        "checked_publication_orders_guard_callback_and_complete_cache_application",
+        "crash_matrix_exercises_every_declared_publication_boundary",
+        "crash_worker",
+        "existing_file_handle_rejects_sqlite_marker",
+        "file_and_wal_roots_cannot_mix_publications",
+        "migration_response_survives_real_process_exits",
+        "one_journal_publication_checks_its_complete_product_once",
+        "operation_response_survives_real_process_exits",
+        "operational_errors_preserve_uncertain_acceptance_and_exact_retry",
+        "publication_crash_boundaries",
+        "wal_crash_matrix_exercises_every_declared_publication_boundary",
+        "wal_operation_response_survives_real_process_exits"
+      ],
+      "log": {
+        "bytes": 1043,
+        "sha256": "df79102a4ae17e98ce15153fa5e85c9d0c792f36ac331d51ec96c91b7cd5dd3c"
+      },
+      "binary": {
+        "bytes": 18018160,
+        "sha256": "c4a1cb263ecee6a3cd79fb88e4720ac53527dea76b4c3ae5ad020613b0c21172"
+      }
+    },
+    "default": {
+      "passed": [
+        "checked_publication_orders_guard_callback_and_complete_cache_application",
+        "crash_matrix_exercises_every_declared_publication_boundary",
+        "crash_worker",
+        "existing_file_handle_rejects_sqlite_marker",
+        "migration_response_survives_real_process_exits",
+        "one_journal_publication_checks_its_complete_product_once",
+        "operation_response_survives_real_process_exits",
+        "operational_errors_preserve_uncertain_acceptance_and_exact_retry",
+        "publication_crash_boundaries"
+      ],
+      "log": {
+        "bytes": 799,
+        "sha256": "c544a8403ba2355f8ea9e611950d5ad6c1fbb8d64c1434c1083677a39824cf9f"
+      },
+      "binary": {
+        "bytes": 15714008,
+        "sha256": "1e0c127dd216563b8ebc45697f1b079110488937acff60c7cc8aa2d080e5c685"
+      }
+    }
+  }
+}

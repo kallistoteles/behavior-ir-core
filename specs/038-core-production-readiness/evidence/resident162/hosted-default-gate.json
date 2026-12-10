@@ -1,0 +1,97 @@
+{
+  "run": 48451101405,
+  "pr": {
+    "n": 41,
+    "head": "b2af109a19c10af4318663721822183882eabccd",
+    "base": "38464d34e221d24aacef731201e3a048d5e5bdd2",
+    "merge": "2b191b6b0fc2223bf2dcf3b0e91f92e35f3ef879",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "tree": "7f169b9de76b9d879df709bf1f1a4f894c337ee0",
+  "merge_tree_verified": true,
+  "jobs": [
+    {
+      "id": 148827216699,
+      "name": "gates",
+      "status": "in_progress",
+      "conclusion": null,
+      "steps": [
+        [
+          "Set up job",
+          "completed",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "completed",
+          "success"
+        ],
+        [
+          "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "completed",
+          "success"
+        ],
+        [
+          "Run nix develop -c scripts/gates.sh",
+          "in_progress",
+          null
+        ],
+        [
+          "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "pending",
+          null
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "pending",
+          null
+        ]
+      ]
+    },
+    {
+      "id": 148827217182,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        [
+          "Set up job",
+          "completed",
+          "success"
+        ],
+        [
+          "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "completed",
+          "success"
+        ],
+        [
+          "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "completed",
+          "success"
+        ],
+        [
+          "Run nix develop -c scripts/check-consumer.sh",
+          "completed",
+          "success"
+        ],
+        [
+          "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "completed",
+          "success"
+        ],
+        [
+          "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "completed",
+          "success"
+        ],
+        [
+          "Complete job",
+          "completed",
+          "success"
+        ]
+      ]
+    }
+  ]
+}

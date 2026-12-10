@@ -1,0 +1,38 @@
+{
+  "format": "core038.resident162-native-process-crash.v1",
+  "filesystem": "ext4",
+  "source_commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "fixture_count": 27,
+  "fixture_blobs_verified": true,
+  "test_build": {
+    "bytes": 8365,
+    "sha256": "1cdbb609f8eee72db394e08b548a1d62c1950e7c8dba974b42c9e47625b71be1"
+  },
+  "owned_directory": "/data/repos/core038-resident162-crash-_e5cxlud",
+  "runs": {
+    "wal": {
+      "passed": [
+        "checked_publication_orders_guard_callback_and_complete_cache_application",
+        "crash_matrix_exercises_every_declared_publication_boundary",
+        "crash_worker",
+        "existing_file_handle_rejects_sqlite_marker",
+        "file_and_wal_roots_cannot_mix_publications",
+        "migration_response_survives_real_process_exits",
+        "one_journal_publication_checks_its_complete_product_once",
+        "operation_response_survives_real_process_exits",
+        "operational_errors_preserve_uncertain_acceptance_and_exact_retry",
+        "publication_crash_boundaries",
+        "wal_crash_matrix_exercises_every_declared_publication_boundary",
+        "wal_operation_response_survives_real_process_exits"
+      ],
+      "log": {
+        "bytes": 1042,
+        "sha256": "4560626ef802ba01cc094516f010cb6b392198fa5dad83d31d8f2ec6cbd5a5e4"
+      },
+      "binary": {
+        "bytes": 18017776,
+        "sha256": "183c027d187c8442d0c143b947bde02b853de25b1b446be4a2cc954f95bf9047"
+      }
+    }
+  }
+}
