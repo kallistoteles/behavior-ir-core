@@ -1,0 +1,84 @@
+{
+  "allocations": {
+    "allocation-phase116.json": {
+      "cap_seconds": 856800,
+      "elapsed_monotonic_ns": 900716370012750,
+      "elapsed_utc_ns": 900716370013688,
+      "expired": true,
+      "same_boot": true
+    },
+    "allocation-phase46.json": {
+      "cap_seconds": 352800,
+      "elapsed_monotonic_ns": 900716370012750,
+      "elapsed_utc_ns": 900716370013688,
+      "expired": true,
+      "same_boot": true
+    }
+  },
+  "boot_id": "78a92ec4-f15a-4216-9d37-03ef843092da",
+  "clock_monotonic_ns": 3603981840178676,
+  "clock_utc_ns": 1796888394370013688,
+  "disk_shortfalls_exact_bytes": [
+    7599263744,
+    183197696
+  ],
+  "hardware": {
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+    "data_mount": {
+      "mount": "/data",
+      "options": "rw,relatime",
+      "source": "/dev/vdb",
+      "type": "ext4"
+    },
+    "kernel": "6.18.55",
+    "machine": "x86_64",
+    "root_mount": {
+      "mount": "/",
+      "options": "rw,relatime",
+      "source": "/dev/vda2",
+      "type": "ext4"
+    },
+    "tmpfs_mount": {
+      "mount": "/dev/shm",
+      "options": "rw,nosuid,nodev",
+      "source": "tmpfs",
+      "type": "tmpfs"
+    },
+    "worker_affinity": [
+      0
+    ]
+  },
+  "host_available_bytes": 12644048896,
+  "host_required_available_bytes": 4294967296,
+  "physical_admission_passed": false,
+  "physical_blockers": [
+    "space:root",
+    "space:data",
+    "allocation:allocation-phase46.json",
+    "allocation:allocation-phase116.json"
+  ],
+  "physical_run_started": false,
+  "recorded_utc": "2026-12-10T07:39:54.370014+00:00",
+  "storage": {
+    "/": {
+      "available_bytes": 990670848,
+      "required_bytes": 8589934592,
+      "shortfall_bytes": 7599263744
+    },
+    "/data": {
+      "available_bytes": 3826556928,
+      "required_bytes": 4009754624,
+      "shortfall_bytes": 183197696
+    }
+  }
+}
