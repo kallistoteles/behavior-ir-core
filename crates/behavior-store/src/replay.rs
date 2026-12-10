@@ -944,18 +944,25 @@ fn data_migration<B: Backend>(
             .get(t)
             .is_some_and(|d| current.declarations.get(t) != Some(d))
     };
-    let expected: BTreeSet<EntityKey> = content
-        .keys()
-        .filter(|k| changed(&k.entity))
-        .cloned()
-        .collect();
-    let written: BTreeSet<EntityKey> = rec.new_versions.iter().map(|v| v.key()).collect();
-    if expected != written {
+    let expected = content.keys().filter(|k| changed(&k.entity));
+    let mut written = BTreeMap::new();
+    for version in &rec.new_versions {
+        // Keep the first row for the candidate projection, as the original
+        // linear lookup did. The later validation still visits every row.
+        written
+            .entry((&version.entity, &version.id))
+            .or_insert(version);
+    }
+    if !expected
+        .clone()
+        .map(|key| (&key.entity, &key.id))
+        .eq(written.keys().copied())
+    {
         return Err((
             "changes",
             format!(
                 "new versions of the {} entities of changed types",
-                expected.len()
+                expected.count()
             ),
             format!("{} new versions", written.len()),
         ));
@@ -985,11 +992,7 @@ fn data_migration<B: Backend>(
         let mut writes = Vec::new();
         let mut entities = Vec::new();
         for old in content.values() {
-            let new = rec
-                .new_versions
-                .iter()
-                .find(|v| v.key() == old.key())
-                .unwrap_or(old);
+            let new = written.get(&(&old.entity, &old.id)).copied().unwrap_or(old);
             let before = old.value.as_object().ok_or((
                 "state",
                 "a typed source entity".into(),
