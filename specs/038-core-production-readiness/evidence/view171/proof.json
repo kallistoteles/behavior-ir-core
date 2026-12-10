@@ -1,0 +1,42 @@
+{
+  "format": "core038.view171-proof.v1",
+  "logical_roots": 6,
+  "fresh_expected_types": true,
+  "production_acceptance": false,
+  "commands": {
+    "model": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Overlay.olean",
+        "Overlay.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e9e9af3caa14e6ccbc8e1054338608160f7d43a5cf248c6ef3e9833fc04a4ae4"
+    },
+    "expected_types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wrong_precedence": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "WrongPrecedence.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "c7d7db0aba9a6cbbbd378f84a5b0ea841792746ffd25faa682c6abe916e5f4ed"
+    }
+  },
+  "axiom_audit": [
+    "'Overlay.rebuilt_lookup' depends on axioms: [propext]",
+    "'Overlay.absent_key_preserved' depends on axioms: [propext]",
+    "'Overlay.replacement_field_shadow' depends on axioms: [propext]",
+    "'Overlay.select_rebuilt' depends on axioms: [propext, Quot.sound]",
+    "'Overlay.incoming_rebuilt' depends on axioms: [propext, Quot.sound]",
+    "'Overlay.incoming_membership' depends on axioms: [propext]"
+  ]
+}

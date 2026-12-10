@@ -64,6 +64,8 @@ Stage 169 removes a redundant shallow JSON validation pass in an isolated Journa
 
 Stage 170 establishes the retained-child decision under explicit identity and ownership premises. Seven checked Lean roots cover selection, later-position cache misses and untouched rows. The verbatim Rust transfer bodies agree with an independent decision rule on all 16,384 finite inputs, and record and epoch mutations are caught. Complete P3 dependency and representation refinement, backend and release qualification are open. [Source-bound retained-child checks](status-170-retained-child-proof.md)
 
+Stage 171 relates the local row overlay to a complete rebuild. The actual fact providers match independently expected membership, Select order, inverse owner edges and lifetime facts across 38 full prefixes, with 26 eligible overlay comparisons. Six Lean roots cover lookup and projection laws. Parent-first precedence and omitted reference mutants are caught. Complete native dependency and deployment qualification remain open. [Overlay and membership checks](status-171-overlay-membership-reference.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
