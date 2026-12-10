@@ -54,6 +54,8 @@ Stage 164 links the reviewed 018 and 022 historical replay inventories to actual
 
 Stage 165 compiles the exact file-backed release candidate and independently checks the four resident cells and the specified smoke on isolated tmpfs. All 546 complete original observations and five new-process recoveries match. 4 of four resident cells meet the diagnostic latency targets. Physical admission fails both disk floors and the original-clock allocation. The final physical and lifecycle gates remain open. [Exact-source resident matrix](status-165-exact-source-resident-matrix.md)
 
+Stage 166 checks file-backed lifecycle behavior with the exact release libraries. The archived program change, competing Session and delivery error controls match their original products. A process abort after commit and before delivery recovers the exact original reply without an append. Substituted recovery evidence from the competing operation is rejected without output. The physical crash and remaining invalidation and release gates are open. [File-backed lifecycle checks](status-166-file-session-lifecycle.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
