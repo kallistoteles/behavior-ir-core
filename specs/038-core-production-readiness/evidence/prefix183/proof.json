@@ -1,0 +1,83 @@
+{
+  "format": "core038.prefix183-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "Prefix": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Prefix.olean",
+        "Prefix.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Extracted": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Extracted.olean",
+        "Extracted.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Correct": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Correct.olean",
+        "Correct.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "cd34f74eee157a98e01e2548014b2b493e96c3237434abc06d5989dc86f1de4d"
+    },
+    "Fixture": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Fixture.olean",
+        "Fixture.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "6fde892340b5fbf1890fd494697fe8a9f84d1a1b56dd878c15b45a8593a4c92f"
+    }
+  },
+  "checked_roots": 16,
+  "axioms": [
+    "'Correct.checkedLink' depends on axioms: [propext]",
+    "'Correct.foldedEndpoint' depends on axioms: [propext, Quot.sound]",
+    "'Correct.expectedTipExact' depends on axioms: [propext]",
+    "'Correct.behaviorSuccessRequiresIntegrity' depends on axioms: [propext, Quot.sound]",
+    "'Correct.readyRequiresEveryGuard' depends on axioms: [propext]",
+    "'Correct.legacyFailureCannotGrantReady' depends on axioms: [propext]",
+    "'Correct.originStillRequiredOnEmptyRange' depends on axioms: [propext]",
+    "'Correct.sameStateForkCannotGrantReady' depends on axioms: [propext]",
+    "'Correct.finalChangeCannotGrantReady' depends on axioms: [propext]",
+    "'Correct.fullSnapshotRejectsStateOnlyFork' depends on axioms: [propext]",
+    "'Correct.foldSuppliesEveryLink' depends on axioms: [propext]",
+    "'Correct.validatedHistoryWitness' depends on axioms: [propext]",
+    "'Correct.readyRequiresIntegrityAndEveryBehaviorCheck' depends on axioms: [propext, Quot.sound]",
+    "'Correct.requiredLegacyPackageMustBeFound' depends on axioms: [propext]",
+    "'Correct.legacyMatchesExactSummaries' depends on axioms: [propext]",
+    "'Correct.absentOptionalLegacyPackage' depends on axioms: [propext]"
+  ],
+  "expected_types_checked": true,
+  "adverse_orderings_rejected": 2
+}

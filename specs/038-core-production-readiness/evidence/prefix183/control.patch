@@ -1,0 +1,20 @@
+--- a/crates/behavior-store/src/store/session.rs
++++ b/crates/behavior-store/src/store/session.rs
+@@ -89,7 +89,7 @@
+             ));
+         }
+         if store.history_at(0)? != *expected.expected_origin
+-            || store.current_history()? != *expected.expected_head
++            || store.current_history()?.state_ref() != expected.expected_head.state_ref()
+         {
+             return Err(contract(
+                 "SESSION_HISTORY_MISMATCH",
+@@ -116,7 +116,7 @@
+         // Finish at the immutable current subject so Store's private validity
+         // cache is retained for that exact head, rather than the origin.
+         store.export_seed_at(program, expected.expected_head)?;
+-        if store.current_history()? != *expected.expected_head {
++        if store.current_history()?.state_ref() != expected.expected_head.state_ref() {
+             return Err(contract(
+                 "SESSION_HISTORY_MOVED",
+                 "the head changed during establishment",
