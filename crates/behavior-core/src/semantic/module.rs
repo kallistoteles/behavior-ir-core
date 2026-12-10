@@ -539,6 +539,8 @@ pub struct Module {
     pub(crate) hash: Hash,
     /// Derived immutable memo; never part of module serialization or identity.
     pub(crate) store_schema: std::sync::OnceLock<crate::schema::StoreSchema>,
+    /// Exact rendered wire for this immutable admitted module, including source metadata.
+    pub(crate) wire_json: std::sync::OnceLock<Arc<str>>,
 }
 
 impl Module {

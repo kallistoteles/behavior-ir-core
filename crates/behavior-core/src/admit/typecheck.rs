@@ -1863,6 +1863,7 @@ pub(crate) fn build_module(
             .collect(),
         hash: module_hash,
         store_schema: std::sync::OnceLock::new(),
+        wire_json: std::sync::OnceLock::new(),
     })
 }
 
