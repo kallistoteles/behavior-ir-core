@@ -401,39 +401,59 @@ pub fn reproduce_observed_with(
     reproduce_record(module, record, Some(provider), None, None).map(Reproduced::into_parts)
 }
 
-/// Invocation replay evaluates its resolved outer request under the profile
-/// selected by the immutable inner record. Existing typed decoding establishes
-/// agreement after canonical normalization, including invalid-input evidence.
-/// Exact record comparison prevents an envelope from substituting semantic
-/// inputs while keeping an otherwise authentic inner computation.
-pub(crate) fn reproduce_requested_with(
-    module: &Module,
-    record: &Json,
-    request: &Json,
-    provider: &dyn crate::EvaluationFacts,
-) -> Result<(DecisionRecord, crate::Observed), RecordError> {
-    reproduce_record_value(module, record, Some(provider), Some(request), None)
-        .map(Reproduced::into_parts)
+/// Facts decoded from one immutable recorded value for invocation replay.
+#[derive(Default)]
+pub(crate) struct ParsedRecordFacts<'a> {
+    source: Option<&'a Json>,
+    facts: crate::facts::Facts,
 }
 
-/// Reuse only an already matching execution. A mismatched parent/request/source
-/// takes ordinary replay; it must never evaluate recorded facts using an unrelated
-/// parent's inherited validity. Strict profile and full result checks stay below.
-pub(crate) fn reproduce_requested_retained(
+impl<'a> ParsedRecordFacts<'a> {
+    pub(crate) fn parse(record: &'a Json) -> Result<Self, crate::facts::FactsProblem> {
+        let source = record.get("facts");
+        let facts = match source {
+            Some(raw) => crate::facts::Facts::from_json(raw)?,
+            None => crate::facts::Facts::default(),
+        };
+        Ok(Self { source, facts })
+    }
+
+    pub(crate) fn facts(&self) -> &crate::facts::Facts {
+        &self.facts
+    }
+
+    fn matches(&self, raw: &Json) -> bool {
+        self.source.is_some_and(|source| std::ptr::eq(source, raw))
+    }
+}
+
+/// Reproduce the resolved outer request under the profile of the inner record.
+/// Typed normalization and the exact result comparison still run. A checked
+/// hint requires the same parent, module and request before it can be reused.
+pub(crate) fn reproduce_requested(
     module: &Module,
     record: &Json,
     request: &Json,
-    provider: &dyn crate::EvaluationFacts,
-    parent: &crate::eval::prepared::PreparedSnapshot,
-    hint: &crate::eval::prepared::CheckedEvaluation,
+    facts: &ParsedRecordFacts<'_>,
+    retained: Option<(
+        &crate::eval::prepared::PreparedSnapshot,
+        &crate::eval::prepared::CheckedEvaluation,
+    )>,
 ) -> Result<(DecisionRecord, crate::Observed), RecordError> {
-    let replay = PreparedReplay {
+    let replay = retained.map(|(parent, hint)| PreparedReplay {
         parent,
         hint: Some(hint),
         miss: PreparedMiss::Ordinary,
-    };
-    reproduce_record_value(module, record, Some(provider), Some(request), Some(&replay))
-        .map(Reproduced::into_parts)
+    });
+    reproduce_record_value(
+        module,
+        record,
+        Some(facts.facts()),
+        Some(request),
+        replay.as_ref(),
+        Some(facts),
+    )
+    .map(Reproduced::into_parts)
 }
 
 struct PreparedReplay<'a> {
@@ -483,7 +503,7 @@ pub fn reproduce_prepared_value(
         hint,
         miss: PreparedMiss::AtParent,
     };
-    reproduce_record_value(module, record, Some(provider), None, Some(&replay))
+    reproduce_record_value(module, record, Some(provider), None, Some(&replay), None)
         .and_then(Reproduced::into_checked)
 }
 
@@ -531,7 +551,7 @@ fn reproduce_record(
     REPLAY_TEXT_DECODES.with(|count| count.set(count.get() + 1));
     let stored: Json = crate::canonical::decode_strict(record)
         .map_err(|e| record_error(format!("record is not valid JSON: {e}")))?;
-    reproduce_decoded_record(module, &stored, provider, requested, prepared)
+    reproduce_decoded_record(module, &stored, provider, requested, prepared, None)
 }
 
 fn reproduce_record_value(
@@ -540,9 +560,12 @@ fn reproduce_record_value(
     provider: Option<&dyn crate::EvaluationFacts>,
     requested: Option<&Json>,
     prepared: Option<&PreparedReplay<'_>>,
+    parsed_facts: Option<&ParsedRecordFacts<'_>>,
 ) -> Result<Reproduced, RecordError> {
     match crate::canonical::borrow_strict_value(record) {
-        Some(stored) => reproduce_decoded_record(module, stored, provider, requested, prepared),
+        Some(stored) => {
+            reproduce_decoded_record(module, stored, provider, requested, prepared, parsed_facts)
+        }
         None => reproduce_record(module, &record.to_string(), provider, requested, prepared),
     }
 }
@@ -553,8 +576,9 @@ fn reproduce_decoded_record(
     provider: Option<&dyn crate::EvaluationFacts>,
     requested: Option<&Json>,
     prepared: Option<&PreparedReplay<'_>>,
+    parsed_facts: Option<&ParsedRecordFacts<'_>>,
 ) -> Result<Reproduced, RecordError> {
-    let execution = replay_profile(module, stored)?;
+    let execution = replay_profile(module, stored, parsed_facts)?;
     let version = module.behavior_version();
     if stored["behavior_version"] != json!(version) {
         return Err(record_error(format!(
@@ -646,14 +670,21 @@ enum RecordExecution {
     Archived,
 }
 
-fn replay_profile(module: &Module, stored: &Json) -> Result<RecordExecution, RecordError> {
+fn replay_profile(
+    module: &Module,
+    stored: &Json,
+    parsed_facts: Option<&ParsedRecordFacts<'_>>,
+) -> Result<RecordExecution, RecordError> {
     use crate::semantic::types::SemanticProfile;
     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
     match stored.get("record_version").and_then(Json::as_str) {
         Some(RECORD_VERSION_CURRENT) => {
             // The replay entry points already established the strict value
             // domain before passing this immutable record here.
-            DecisionRecord::validate_decoded(stored)?;
+            let facts_already_decoded = stored
+                .get("facts")
+                .is_some_and(|raw| parsed_facts.is_some_and(|facts| facts.matches(raw)));
+            validate_current_record(stored, facts_already_decoded)?;
             if command_module != stored.get("semantic_profile").is_some() {
                 return Err(record_error("record/module profile mismatch"));
             }
@@ -1140,6 +1171,13 @@ fn reject_null_fields(raw: &Json, fields: &[&str]) -> Result<(), RecordError> {
 }
 
 fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+    validate_current_record(raw, false)
+}
+
+fn validate_current_record(
+    raw: &Json,
+    facts_already_decoded: bool,
+) -> Result<crate::commands::CommandIntentBag, RecordError> {
     let record: Record08 =
         serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))?;
     if record.record_version != RECORD_VERSION_CURRENT
@@ -1285,7 +1323,7 @@ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
             &step.field,
         );
     }
-    validate_common_record(project_current_common(record))
+    validate_common_record(project_current_common(record), facts_already_decoded)
 }
 
 /// The current closed codec has already checked every common field and all
@@ -1376,11 +1414,12 @@ fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
     LEGACY_CLOSED_DECODES.with(|count| count.set(count.get() + 1));
     let record: Record07 =
         serde_json::from_value(raw.clone()).map_err(|e| record_error(e.to_string()))?;
-    validate_common_record(record)
+    validate_common_record(record, false)
 }
 
 fn validate_common_record(
     record: Record07,
+    facts_already_decoded: bool,
 ) -> Result<crate::commands::CommandIntentBag, RecordError> {
     if record.record_version != RECORD_VERSION_COMMANDS || record.semantic_profile != "0.8" {
         return Err(record_error("unsupported record/profile pair"));
@@ -1416,6 +1455,7 @@ fn validate_common_record(
     }
     if let Some(facts) = record.facts
         && record.result != "INVALID_INPUT"
+        && !facts_already_decoded
     {
         crate::facts::Facts::from_json(&facts).map_err(|e| record_error(e.message))?;
     }
@@ -1626,7 +1666,9 @@ mod decoded_projection_tests {
                 None,
                 None,
             ));
-            let actual = outcome(reproduce_record_value(&module, value, None, None, None));
+            let actual = outcome(reproduce_record_value(
+                &module, value, None, None, None, None,
+            ));
             assert_eq!(
                 actual, expected,
                 "complete codec/replay boundary case {index}"
@@ -1674,6 +1716,40 @@ mod decoded_projection_tests {
                 assert_eq!(actual, expected, "prepared codec/replay boundary");
             }
         }
+    }
+
+    #[test]
+    fn replay_facts_reuse_requires_the_same_validation_input() {
+        let root =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/commands");
+        let module =
+            crate::admit(&std::fs::read_to_string(root.join("modules/receipt.json")).unwrap())
+                .unwrap();
+        let mut raw = current(true, true);
+        raw["facts"] = json!({"universe":[{"entity":"Child","members":[{"id":"c0000"}]}]});
+        let parsed = ParsedRecordFacts::parse(&raw).unwrap();
+        assert!(parsed.matches(&raw["facts"]));
+        assert!(replay_profile(&module, &raw, Some(&parsed)).is_ok());
+        assert!(replay_profile(&module, &raw, None).is_ok());
+
+        let copy = raw.clone();
+        assert!(!parsed.matches(&copy["facts"]));
+        assert!(replay_profile(&module, &copy, Some(&parsed)).is_ok());
+        let mut duplicate = raw.clone();
+        duplicate["facts"]["universe"][0]["members"] = json!([{"id":"c0000"},{"id":"c0000"}]);
+        let error = |raw: &Json, parsed: Option<&ParsedRecordFacts<'_>>| {
+            replay_profile(&module, raw, parsed).err().unwrap()
+        };
+        assert_eq!(error(&duplicate, Some(&parsed)), error(&duplicate, None));
+        assert!(ParsedRecordFacts::parse(&duplicate).is_err());
+
+        let mut invalid_trace = raw.clone();
+        invalid_trace["trace"][0]["observations"] = json!(null);
+        let same_facts = ParsedRecordFacts::parse(&invalid_trace).unwrap();
+        assert_eq!(
+            error(&invalid_trace, Some(&same_facts)),
+            error(&invalid_trace, None),
+        );
     }
 
     #[test]

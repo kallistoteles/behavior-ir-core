@@ -1589,7 +1589,7 @@ fn reproduce_record_with_retained(
         // Reconstruct semantics before comparing their derived identities, so
         // a payload mismatch names the changed semantic field. The final
         // comparison also checks both inner and envelope record identities.
-        Facts::from_json(inner.get("facts").unwrap_or(&json!({}))).map_err(ReplayError::Facts)?
+        crate::record::ParsedRecordFacts::parse(inner).map_err(ReplayError::Facts)?
     } else {
         let mut existence = BTreeMap::new();
         for (index, fact) in facts.iter().enumerate() {
@@ -1615,7 +1615,7 @@ fn reproduce_record_with_retained(
                     .insert(fact.requested.clone(), json!({"id":fact.requested.id}));
             }
         }
-        Facts::default()
+        crate::record::ParsedRecordFacts::default()
     };
     let mut expected = match resolve(module, &requested, &resolver) {
         Ok(resolved) => {
@@ -1651,34 +1651,28 @@ fn reproduce_record_with_retained(
                 // accepting an authentic but unrelated inner computation.
                 // Typed decoding preserves legitimate normalization of values
                 // such as Money("100") to the canonical "100.00".
-                let reproduced = match retained {
-                    Some((parent, hint)) => crate::record::reproduce_requested_retained(
-                        module,
-                        inner,
-                        &request,
-                        &evaluation_facts,
-                        parent,
-                        hint,
-                    ),
-                    None => crate::record::reproduce_requested_with(
-                        module,
-                        inner,
-                        &request,
-                        &evaluation_facts,
-                    ),
-                };
+                let reproduced = crate::record::reproduce_requested(
+                    module,
+                    inner,
+                    &request,
+                    &evaluation_facts,
+                    retained,
+                );
                 Some(reproduced.map_err(ReplayError::Decision)?)
             } else {
                 None
             };
             match profile.as_ref() {
-                Some(profile) => {
-                    invoke_resolved_read_replay(module, resolved, &evaluation_facts, profile)?
-                }
+                Some(profile) => invoke_resolved_read_replay(
+                    module,
+                    resolved,
+                    evaluation_facts.facts(),
+                    profile,
+                )?,
                 None => invoke_resolved_version(
                     module,
                     resolved,
-                    &evaluation_facts,
+                    evaluation_facts.facts(),
                     None,
                     decision,
                     original,
