@@ -1,0 +1,40 @@
+{
+  "format": "core038.replayhash175-proof.v1",
+  "logical_roots": 4,
+  "fresh_expected_types": true,
+  "production_acceptance": false,
+  "commands": {
+    "model": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "ReplayHash.olean",
+        "ReplayHash.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "6c45997ddcb77adf57490e2ea347090a0114f1b3fc8d0c11ec1139653e7b30e0"
+    },
+    "expected_types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wrong_replay": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "WrongReplay.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "197dbde051160f13f1217d02e9f0e342abb21f60fceabbed4eafdf2249848427"
+    }
+  },
+  "axiom_audit": [
+    "'ReplayHash.verified_claim' depends on axioms: [propext]",
+    "'ReplayHash.reuse_exact_digest' does not depend on any axioms",
+    "'ReplayHash.successful_bundle_binds_candidate' depends on axioms: [propext]",
+    "'ReplayHash.independent_reads_exist' depends on axioms: [propext]"
+  ]
+}

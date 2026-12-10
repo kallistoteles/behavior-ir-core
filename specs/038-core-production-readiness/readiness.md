@@ -74,6 +74,9 @@ Stage 173 exercises the selected release's global Select count at its cap and af
 Stage 174 tests reuse of the exact JSON value already produced for the action-bundle hash. The isolated finalizer saves about 1.3–1.5 ms at the median. Both orderings preserve the full archived products, with opposite changes in complete-operation p50. The selected release is Stage 160. [Paired bundle-value trial](status-174-bundle-value-reuse.md)
 
 
+Stage 175 reuses a v2 action-bundle digest within the one immutable event acquired by the current replay pass. The 256-object cold recovery pairs improve by 12–15 percent with exact reports, independent read controls and original replies. Draft PR 42 contains the formatted change and a regression for a forged submitted digest. Stage 160 remains the selected release and physical qualification and whole-source P7/P8 remain open. [Cold replay digest reuse](status-175-replay-action-digest.md)
+
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

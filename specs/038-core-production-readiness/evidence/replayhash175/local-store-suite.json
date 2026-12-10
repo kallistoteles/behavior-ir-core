@@ -1,0 +1,109 @@
+{
+  "format": "core038.replayhash175-store-unit-suite.v1",
+  "source_commit": "480d633c3c7efd66dd86507ca86881a6d2e93e9f",
+  "production_acceptance": false,
+  "test_artifact": {
+    "bytes": 15711456,
+    "sha256": "369f2304315f8a4029ebcac5496b43b68e40693351be20b680201df7512c98ec"
+  },
+  "first_attempt": {
+    "bytes": 11555,
+    "sha256": "beef667150fe9519e8e7d0e1389bb957605839160ce3435d4eb7a90a7720aa34"
+  },
+  "runtime_inputs": {
+    "specs/029-incremental-global-validation/evaluation-profile.json": {
+      "git_blob": "dfc18dfe64a5f19c47d19bbf81e43a943e54b992",
+      "bytes": 72732,
+      "sha256": "385be83edf49a383011946ea041dd41ec12a8b031ba687e5b3d4c0fb292ff36a"
+    },
+    "specs/029-incremental-global-validation/benchmarks/corpus.json": {
+      "git_blob": "d20b580a0ac14a49fddcce165f215678c428541b",
+      "bytes": 6805,
+      "sha256": "383be70d1a6562a771015f4ddd33df33952e37b7dad59ffe4a1418234b9ecb6f"
+    },
+    "specs/029-incremental-global-validation/benchmarks/evaluate.py": {
+      "git_blob": "5f36f30c0b14beefa817ad4a4ca84250e780b144",
+      "bytes": 10103,
+      "sha256": "96a1e1ea97daed21dca7d51d9f90832372f2b26301db64dd93b37669d4dd8fb5"
+    },
+    "specs/029-incremental-global-validation/benchmarks/run.py": {
+      "git_blob": "130fff8873785dee482016868d1ad6e41f67f4ca",
+      "bytes": 3610,
+      "sha256": "9a59e9912c3025d84c778f9260341d327c3772e458e43d20355775065cfae0cb"
+    },
+    "specs/029-incremental-global-validation/benchmarks/test_evaluate.py": {
+      "git_blob": "214e1e6a4a12f85add52c1093d8d73ab3a5c14e1",
+      "bytes": 5575,
+      "sha256": "1dea7cf4967079df0e2a22a0b96126360af9990bbb383ec3d43ba0b7a2016897"
+    },
+    "specs/029-incremental-global-validation/benchmarks/test_run.py": {
+      "git_blob": "1e5b5836b0e17d8222f5f35a9d5a7fef1f07122b",
+      "bytes": 2242,
+      "sha256": "063c9287bde340b431ef7b2aab78aade9c7083e97189e9c7fae752c6c2f76735"
+    },
+    "crates/behavior-store/examples/global_validation_bench.rs": {
+      "git_blob": "dbac641069f7d3e311bd2e0d9f4d56454954e859",
+      "bytes": 930,
+      "sha256": "7881e340f0fdfce553b8968a7528de7d148f9eb33265775612efcc2f1d14560f"
+    },
+    "crates/behavior-store/tests/support/global_wire.rs": {
+      "git_blob": "3d0dae1bcb8387c3c224f0279924ee3896c9126f",
+      "bytes": 3378,
+      "sha256": "c12625a65b5abd4d15a55eb7c89279fab6f1543e1bae53ba0e2cb67590282f81"
+    },
+    "crates/behavior-store/tests/support/global_workload.rs": {
+      "git_blob": "cc77d73f2c5f6cfaaff6ad364ac8150cfa4f93a8",
+      "bytes": 5934,
+      "sha256": "eda0f4b11dbf4e870167ce87bc730c4dd28a89af09ffca6f659b3bf3fe32748d"
+    }
+  },
+  "argv": [
+    "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+    "--unshare-all",
+    "--die-with-parent",
+    "--new-session",
+    "--clearenv",
+    "--dev",
+    "/dev",
+    "--proc",
+    "/proc",
+    "--ro-bind",
+    "/nix/store",
+    "/nix/store",
+    "--ro-bind",
+    "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+    "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+    "--ro-bind",
+    "/dev/shm/core038-replayhash175/local-quality/sources",
+    "/dev/shm/core038-replayhash175/local-quality/sources",
+    "--bind",
+    "/dev/shm/core038-replayhash175/local-quality/store-unit-retry",
+    "/dev/shm/core038-replayhash175/local-quality/store-unit-retry",
+    "--chdir",
+    "/dev/shm/core038-replayhash175/local-quality/store-unit-retry",
+    "--setenv",
+    "PATH",
+    "/nix/store/15120b86w96z11g40jksih7vmr49pqzb-python3-3.13.15-env/bin",
+    "--setenv",
+    "PYTHONDONTWRITEBYTECODE",
+    "1",
+    "--setenv",
+    "TMPDIR",
+    "/dev/shm/core038-replayhash175/local-quality/store-unit-retry",
+    "--setenv",
+    "TZ",
+    "UTC",
+    "--",
+    "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+    "--test-threads=1",
+    "--format",
+    "pretty"
+  ],
+  "log": {
+    "bytes": 10950,
+    "sha256": "86c32ccab41d6a886d1f4c08d902c2b752a758ea7c5f8e03153ee81b7f333d3f"
+  },
+  "passed": 98,
+  "ignored": 5,
+  "elapsed_ns": 12803325926
+}

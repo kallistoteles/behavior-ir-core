@@ -1,0 +1,107 @@
+{
+  "format": "core038.replayhash175-formatted-draft-tests.v1",
+  "source": {
+    "bytes": 11894,
+    "sha256": "fab81eaf8ee02d35ea36bfc3bd2adb5a0a2577aa2e9acb1e4f6bc6a9af33273d"
+  },
+  "build": {
+    "bytes": 3015,
+    "sha256": "98fa4656274e1cc17ad1b248d676b807b27911b3f3e61a4cd60a2d7504b5f2ff"
+  },
+  "production_acceptance": false,
+  "regression": {
+    "passed": [
+      "replay::replay_digest_tests::archived_action_digest_is_derived_before_comparing_the_claim"
+    ],
+    "log": {
+      "bytes": 216,
+      "sha256": "19cec0b37e816e384de25decf7296723a9a9cb53d8c1d8633731e52990e19f12"
+    },
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+      "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+      "--bind",
+      "/dev/shm/core038-replayhash175/local-quality/digest-regression",
+      "/dev/shm/core038-replayhash175/local-quality/digest-regression",
+      "--chdir",
+      "/dev/shm/core038-replayhash175/local-quality/digest-regression",
+      "--setenv",
+      "TMPDIR",
+      "/dev/shm/core038-replayhash175/local-quality/digest-regression",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--",
+      "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+      "archived_action_digest_is_derived_before_comparing_the_claim",
+      "--test-threads=1",
+      "--format",
+      "pretty"
+    ],
+    "elapsed_ns": 448404101
+  },
+  "journal": {
+    "passed": [
+      "journal::tests::checked_publication_orders_guard_callback_and_complete_cache_application",
+      "journal::tests::crash_matrix_exercises_every_declared_publication_boundary",
+      "journal::tests::crash_worker",
+      "journal::tests::migration_response_survives_real_process_exits",
+      "journal::tests::one_journal_publication_checks_its_complete_product_once",
+      "journal::tests::operation_response_survives_real_process_exits",
+      "journal::tests::operational_errors_preserve_uncertain_acceptance_and_exact_retry",
+      "journal::tests::publication_crash_boundaries"
+    ],
+    "log": {
+      "bytes": 728,
+      "sha256": "5cb57e0aa7b8453790bdb31ed9f74f1522cd95cc4efb2a5f07c9e5913eed9114"
+    },
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+      "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+      "--bind",
+      "/dev/shm/core038-replayhash175/local-quality/journal-process-matrix",
+      "/dev/shm/core038-replayhash175/local-quality/journal-process-matrix",
+      "--chdir",
+      "/dev/shm/core038-replayhash175/local-quality/journal-process-matrix",
+      "--setenv",
+      "TMPDIR",
+      "/dev/shm/core038-replayhash175/local-quality/journal-process-matrix",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--",
+      "/dev/shm/core038-replayhash175/local-quality/build/store-tests",
+      "journal::tests::",
+      "--test-threads=1",
+      "--format",
+      "pretty"
+    ],
+    "elapsed_ns": 2775213745
+  }
+}
