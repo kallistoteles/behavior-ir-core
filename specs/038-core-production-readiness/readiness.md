@@ -66,6 +66,8 @@ Stage 170 establishes the retained-child decision under explicit identity and ow
 
 Stage 171 relates the local row overlay to a complete rebuild. The actual fact providers match independently expected membership, Select order, inverse owner edges and lifetime facts across 38 full prefixes, with 26 eligible overlay comparisons. Six Lean roots cover lookup and projection laws. Parent-first precedence and omitted reference mutants are caught. Complete native dependency and deployment qualification remain open. [Overlay and membership checks](status-171-overlay-membership-reference.md)
 
+Stage 172 checks the exact locality classifiers across 134 modules and 724 native evaluations. Nonlocal dependencies remain ineligible through suppressed branches and nested aliases. The controls reject incomplete operand scanning and loss of a derived body result. Four Lean roots establish provider independence under explicit local-primitive and binding premises. General evaluator refinement and physical qualification remain open. [Transitive locality](status-172-transitive-locality.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

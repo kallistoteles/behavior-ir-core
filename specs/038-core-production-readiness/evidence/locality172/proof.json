@@ -1,0 +1,40 @@
+{
+  "format": "core038.locality172-proof.v1",
+  "logical_roots": 4,
+  "fresh_expected_types": true,
+  "production_acceptance": false,
+  "commands": {
+    "model": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Locality.olean",
+        "Locality.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "249f05fae07f0bee64c7eba85f92d9af55065ee85242fc1bb0a1afd25a528b39"
+    },
+    "expected_types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "false_closure": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "FalseClosure.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "0f7e5487d5b2fa854d7bdd2b0ca1e8b71d2014fde91b0a922708d87d8ea92d4f"
+    }
+  },
+  "axiom_audit": [
+    "'Locality.provider_independent' depends on axioms: [propext, Quot.sound]",
+    "'Locality.no_outside_trace' depends on axioms: [propext]",
+    "'Locality.suppressed_still_nonlocal' does not depend on any axioms",
+    "'Locality.alias_requires_transitive_body' depends on axioms: [propext]"
+  ]
+}
