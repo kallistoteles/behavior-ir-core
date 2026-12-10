@@ -1,0 +1,133 @@
+{
+  "base": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+  "format": "core038.reference190-hosted.v1",
+  "head": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+  "jobs": [
+    {
+      "checkout_matches": [
+        "2026-12-10T08:41:13.1886638Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8cecab6f65bea4328bf6cc614f4ece8a196bdfc5:refs/remotes/pull/46/merge",
+        "2026-12-10T08:41:14.2307695Z  * [new ref]         8cecab6f65bea4328bf6cc614f4ece8a196bdfc5 -> pull/46/merge",
+        "2026-12-10T08:41:14.3402416Z 8cecab6f65bea4328bf6cc614f4ece8a196bdfc5"
+      ],
+      "conclusion": "success",
+      "failed": 0,
+      "id": 149015120613,
+      "ignored": 0,
+      "line_count": 491,
+      "name": "consumer",
+      "passed": 143,
+      "stages": [],
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run nix develop -c scripts/check-consumer.sh",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "checkout_matches": [
+        "2026-12-10T08:41:12.6892020Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +8cecab6f65bea4328bf6cc614f4ece8a196bdfc5:refs/remotes/pull/46/merge",
+        "2026-12-10T08:41:13.3948187Z  * [new ref]         8cecab6f65bea4328bf6cc614f4ece8a196bdfc5 -> pull/46/merge",
+        "2026-12-10T08:41:13.4955094Z 8cecab6f65bea4328bf6cc614f4ece8a196bdfc5"
+      ],
+      "conclusion": "success",
+      "failed": 0,
+      "id": 149015121085,
+      "ignored": 34,
+      "line_count": 1745,
+      "name": "gates",
+      "passed": 2004,
+      "stages": [
+        "gates: cargo fmt",
+        "gates: clippy",
+        "gates: cargo test",
+        "gates: prepared state work",
+        "gates: incremental validation work",
+        "gates: cargo build",
+        "gates: determinism check",
+        "gates: boundary",
+        "gates: public surface",
+        "gates: external consumer",
+        "gates: workflows",
+        "gates: terms",
+        "gates: script tests",
+        "gates: OK"
+      ],
+      "status": "completed",
+      "steps": [
+        {
+          "conclusion": "success",
+          "name": "Set up job",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Run nix develop -c scripts/gates.sh",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed"
+        },
+        {
+          "conclusion": "success",
+          "name": "Complete job",
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "merge": "8cecab6f65bea4328bf6cc614f4ece8a196bdfc5",
+  "pr": 46,
+  "run": 48506943359,
+  "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c",
+  "unchanged_workflow_and_scripts": true
+}

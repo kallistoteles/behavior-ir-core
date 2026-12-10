@@ -1,0 +1,184 @@
+{
+  "compared_passes": 6,
+  "fixture_derived": {
+    "deltas": [
+      [
+        [
+          "Customer",
+          "c1",
+          "Order",
+          "o1",
+          "buyer",
+          "add"
+        ],
+        [
+          "Customer",
+          "c1",
+          "Order",
+          "o1",
+          "customer",
+          "drop"
+        ]
+      ],
+      [],
+      []
+    ],
+    "edges": [
+      {
+        "edges": [
+          [
+            "Order",
+            "o1",
+            "customer"
+          ]
+        ],
+        "position": 0,
+        "target": "c1"
+      },
+      {
+        "edges": [],
+        "position": 0,
+        "target": "idle"
+      },
+      {
+        "edges": [
+          [
+            "Order",
+            "o1",
+            "buyer"
+          ]
+        ],
+        "position": 1,
+        "target": "c1"
+      },
+      {
+        "edges": [],
+        "position": 1,
+        "target": "idle"
+      },
+      {
+        "edges": [
+          [
+            "Order",
+            "o1",
+            "buyer"
+          ]
+        ],
+        "position": 2,
+        "target": "c1"
+      },
+      {
+        "edges": [],
+        "position": 2,
+        "target": "idle"
+      },
+      {
+        "edges": [
+          [
+            "Order",
+            "o1",
+            "buyer"
+          ]
+        ],
+        "position": 3,
+        "target": "c1"
+      },
+      {
+        "edges": [],
+        "position": 3,
+        "target": "idle"
+      }
+    ],
+    "history": [
+      {
+        "position": 0,
+        "record": "sha256:42d7612d45645396628c385207eaada5d0acf8c8a647b0d38683e7ff0d93bd8d",
+        "state": "sha256:405700c3b898a09fa4a8db7517cf0df4e42e8d54f36ede11bd6c76f43e8d7526"
+      },
+      {
+        "position": 1,
+        "record": "sha256:97539e3cb30aea287d44d1269c958002717f85a21ab51012ea7ca753175daaf6",
+        "state": "sha256:242fd1514f416cb1fafadf692155b5d2130105188ca421a355f2ce8defb63946"
+      },
+      {
+        "position": 2,
+        "record": "sha256:885bec559d6b1bb49652f4a8b95830497255694c26a791f2bafa14ba595a1d97",
+        "state": "sha256:8012552efa3c552860ac47f1a509beb9abd7df8a955f575ca77a30655ab9b3cf"
+      },
+      {
+        "position": 3,
+        "record": "sha256:88ae34f50ee7aa5041876ab6584af78be7f05bb2a4a794b43e87f504479dc4ed",
+        "state": "sha256:b23de5b5ddcea396fb3076291c4c508010d9c9c346027a986ebea2a6678f522c"
+      }
+    ],
+    "index_reports": [
+      {
+        "checked": 0,
+        "from": 0,
+        "to": 0
+      },
+      {
+        "checked": 1,
+        "from": 0,
+        "to": 1
+      },
+      {
+        "checked": 2,
+        "from": 0,
+        "to": 2
+      },
+      {
+        "checked": 3,
+        "from": 0,
+        "to": 3
+      },
+      {
+        "checked": 0,
+        "from": 1,
+        "to": 1
+      },
+      {
+        "checked": 1,
+        "from": 1,
+        "to": 2
+      },
+      {
+        "checked": 2,
+        "from": 1,
+        "to": 3
+      },
+      {
+        "checked": 0,
+        "from": 2,
+        "to": 2
+      },
+      {
+        "checked": 1,
+        "from": 2,
+        "to": 3
+      },
+      {
+        "checked": 0,
+        "from": 3,
+        "to": 3
+      }
+    ]
+  },
+  "format": "core038.reference190-independent.v1",
+  "journal_documents": {
+    "0": "296fa9b84b25454c99aabddb02d7aec00d0b0ad839b4b343cee1f3a5b6e69b0b",
+    "1": "996d0c4da086b61e968867be08cc8f7489022839d6af6db327a860198ae1d4d2",
+    "2": "af4dbeaa41bafbabb92f4dab523faf46106453ef93cc76106ecf8c8d9be263ad",
+    "3": "2fe9dde0b8a86dacaeb3d05f4c870f7e89dfbae60b03e0ab0f064e7d633c1f5c"
+  },
+  "journal_end": {
+    "position": 3,
+    "record": "sha256:88ae34f50ee7aa5041876ab6584af78be7f05bb2a4a794b43e87f504479dc4ed",
+    "state": "sha256:b23de5b5ddcea396fb3076291c4c508010d9c9c346027a986ebea2a6678f522c"
+  },
+  "lean_roots": 17,
+  "native_controls": 3,
+  "production_acceptance": false,
+  "replay_windows": 60,
+  "source_fixture_pins": 13
+}

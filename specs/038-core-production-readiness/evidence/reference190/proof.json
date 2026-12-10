@@ -1,0 +1,94 @@
+{
+  "format": "core038.reference190-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "Reference": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Reference.olean",
+        "Reference.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Correct": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Correct.olean",
+        "Correct.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "752e028b771c23d231c4e02aa7e8766068d61dae980b78a08799ca4144573fa2"
+    },
+    "Intervals": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Intervals.olean",
+        "Intervals.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "IntervalProof": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "IntervalProof.olean",
+        "IntervalProof.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "1e8981f071b181592eb5d576dd1f0fb60e35ad8c1a399754ae4c6e654a66694e"
+    },
+    "Composition": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Composition.olean",
+        "Composition.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "6e37addfb4ea44299bd1d35d7503985b94e92b09600faf5daa927581ef864f78"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "b418e0fbc638f2645af8980240a94797d35f93e055c9f2e5ecf35401fc414afb"
+    }
+  },
+  "checked_roots": 17,
+  "axioms": [
+    "'Correct.applyDelta' depends on axioms: [propext]",
+    "'Correct.keepIff' depends on axioms: [propext]",
+    "'Correct.addIff' depends on axioms: [propext]",
+    "'Correct.dropIff' depends on axioms: [propext]",
+    "'Correct.advanceExact' depends on axioms: [propext, Quot.sound]",
+    "'Correct.frame' depends on axioms: [propext]",
+    "'Correct.absentTargetUnchanged' depends on axioms: [propext, Quot.sound]",
+    "'Correct.sparseChecks' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.completeFold' depends on axioms: [propext, Quot.sound]",
+    "'Correct.completeReplay' depends on axioms: [propext, Quot.sound]",
+    "'Correct.newlyCreated' depends on axioms: [propext]",
+    "'Correct.retired' depends on axioms: [propext]",
+    "'Correct.renameCustomer' depends on axioms: [propext]",
+    "'Composition.historical' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Composition.singleOwner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Composition.scopedOwner' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Composition.otherOwner' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "expected_types_checked": true,
+  "adverse_projections_rejected": 2
+}

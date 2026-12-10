@@ -1,0 +1,11 @@
+--- a/crates/behavior-store/src/replay.rs
++++ b/crates/behavior-store/src/replay.rs
+@@ -1559,7 +1559,7 @@
+                 );
+             };
+             let before = references_of(module, &v.entity, &old.value);
+-            let after = references_of(after_module, &v.entity, &v.value);
++            let after = references_of(module, &v.entity, &v.value);
+             for (f, t) in &before {
+                 if !after.contains(&(f.clone(), t.clone())) {
+                     expected.push(change(t.clone(), v.key(), f.clone(), "drop"));
