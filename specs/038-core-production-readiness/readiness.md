@@ -58,6 +58,8 @@ Stage 166 checks file-backed lifecycle behavior with the exact release libraries
 
 Stage 167 exercises the exact release profile and policy boundaries. A changed semantic profile forces cold-equivalent membership validation at the same history, and a same-state permissive origin cannot establish the stricter store. The receiving build recovers the older build’s exact original reply after full prefix establishment. Substitution of an admitted program with another profile is refused without output. This supplies scoped native evidence for FR-003, FR-005 and FR-008. The deployment authority, full actual-source and physical gates remain open. [Profile and policy invalidation](status-167-profile-policy-invalidation.md)
 
+Stage 168 keeps one resident Session through creates, removals and changed query membership across all eight LD8 actions. At two and 256 starting objects, 48 complete original observations match a per-request fresh reference Store and all post-states match an independent fixture model. Six exact replies recover without appending history. A wrong state is rejected even when both captured arms agree. Full language, source correspondence and physical qualification remain open. [Query membership lifecycle](status-168-membership-lifecycle.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
