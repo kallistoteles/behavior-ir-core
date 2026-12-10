@@ -1,0 +1,57 @@
+{
+  "commit": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+  "format": "core038.replay-state188-hosted.v1",
+  "jobs": {
+    "consumer": {
+      "checkout": "3d40573a280437fe8cf2075983de246437e523b9",
+      "conclusion": "success",
+      "failed": 0,
+      "first": "2026-12-10T07:57:57.6292093Z Cu",
+      "id": 148992375514,
+      "ignored": 0,
+      "last": "2026-12-10T08:00:07.3596228Z ##[",
+      "lines": 491,
+      "passing": 143,
+      "python": 0,
+      "stage_markers": [],
+      "status": "completed"
+    },
+    "gates": {
+      "checkout": "3d40573a280437fe8cf2075983de246437e523b9",
+      "conclusion": "success",
+      "failed": 0,
+      "first": "2026-12-10T07:57:58.0670775Z Cu",
+      "id": 148992374889,
+      "ignored": 34,
+      "last": "2026-12-10T08:24:06.3610644Z ##[",
+      "lines": 1743,
+      "passing": 2003,
+      "python": 42,
+      "stage_markers": [
+        "gates: cargo fmt",
+        "gates: clippy",
+        "gates: cargo test",
+        "gates: prepared state work",
+        "gates: incremental validation work",
+        "gates: cargo build",
+        "gates: determinism check",
+        "gates: boundary",
+        "gates: public surface",
+        "gates: external consumer",
+        "gates: workflows",
+        "gates: terms",
+        "gates: script tests",
+        "gates: OK"
+      ],
+      "status": "completed"
+    }
+  },
+  "merge": "3d40573a280437fe8cf2075983de246437e523b9",
+  "parents": [
+    "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+    "d64cefd0d9427bb6d46ca90fc6c362561366becf"
+  ],
+  "pr": 45,
+  "run": 48500211639,
+  "tree": "9591a1a0e869d5052fe00a4c86d2b4d716fadec5"
+}

@@ -1,0 +1,13 @@
+--- a/crates/behavior-store/src/replay.rs
++++ b/crates/behavior-store/src/replay.rs
+@@ -666,8 +666,9 @@
+                     format!("old {}", w.old),
+                 );
+             }
+-            let v = new_values.entry(key).or_insert_with(|| old.value.clone());
++            let mut v = old.value.clone();
+             v[&w.field] = w.new.clone();
++            new_values.insert(key, v);
+         }
+         let mut expected_versions = Vec::new();
+         for (key, value) in new_values {

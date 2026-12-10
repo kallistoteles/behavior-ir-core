@@ -1,0 +1,119 @@
+{
+  "comparison_baseline": {
+    "commit": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+    "pull_request": 44,
+    "tree": "5f62f11a6a3b963be1ce3b8405a27ce98aee449e"
+  },
+  "format": "core038.replay-state188-qualification-subject.v1",
+  "paired_cold_evidence_research_commit": "153c6a685249876e041b24a6219a4d109dc6531b",
+  "physical_release_qualified": false,
+  "production_accepted": false,
+  "qualification_candidate": {
+    "base": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+    "baseTree": "5f62f11a6a3b963be1ce3b8405a27ce98aee449e",
+    "branch": "research/038-cold-replay-validated-event-20261210",
+    "commit": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+    "files": [
+      {
+        "bytes": 63311,
+        "path": "crates/behavior-store/src/replay.rs",
+        "sha": "e66f191a96cfa104809c58b4de06b70c80cc2d0e",
+        "sha256": "090a1370736a4433ba0f00ad2574bf15b216385a1fbee9e3e525c67ae76d271e"
+      },
+      {
+        "bytes": 7538,
+        "path": "crates/behavior-store/src/lib.rs",
+        "sha": "c3a2c473c95e60346a990020d1bbcf7eeaebac33",
+        "sha256": "7d259a3ded272b40a3ef58e527bd2c6a579c8c5aeab5c5cc958c0daaf186e73e"
+      },
+      {
+        "bytes": 20208,
+        "path": "crates/behavior-store/src/memory.rs",
+        "sha": "09a807ed42af26d380ba60c6b51bcf86069727a9",
+        "sha256": "ad4767e04672d5a1a20e40cf67e058fd6bb9727fa930a714c54d921be8156745"
+      },
+      {
+        "bytes": 56003,
+        "path": "crates/behavior-store/src/journal.rs",
+        "sha": "6bb20626e9f97d73601d6af6fb90ce3ebb448ece",
+        "sha256": "6d2ac16f328f183f7ed46a2e877efa4ce656d3985e7acf31d5dcac8a3e3c736f"
+      }
+    ],
+    "pr": {
+      "base_sha": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+      "draft": true,
+      "head_sha": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+      "number": 45,
+      "url": "https://github.com/kallistoteles/behavior-ir-core/pull/45"
+    },
+    "repo": "kallistoteles/behavior-ir-core",
+    "target": "research/038-journal-replay-qualification-20261210",
+    "tree": "9591a1a0e869d5052fe00a4c86d2b4d716fadec5"
+  },
+  "repository_check": {
+    "commit": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+    "format": "core038.replay-state188-hosted.v1",
+    "jobs": {
+      "consumer": {
+        "checkout": "3d40573a280437fe8cf2075983de246437e523b9",
+        "conclusion": "success",
+        "failed": 0,
+        "first": "2026-12-10T07:57:57.6292093Z Cu",
+        "id": 148992375514,
+        "ignored": 0,
+        "last": "2026-12-10T08:00:07.3596228Z ##[",
+        "lines": 491,
+        "passing": 143,
+        "python": 0,
+        "stage_markers": [],
+        "status": "completed"
+      },
+      "gates": {
+        "checkout": "3d40573a280437fe8cf2075983de246437e523b9",
+        "conclusion": "success",
+        "failed": 0,
+        "first": "2026-12-10T07:57:58.0670775Z Cu",
+        "id": 148992374889,
+        "ignored": 34,
+        "last": "2026-12-10T08:24:06.3610644Z ##[",
+        "lines": 1743,
+        "passing": 2003,
+        "python": 42,
+        "stage_markers": [
+          "gates: cargo fmt",
+          "gates: clippy",
+          "gates: cargo test",
+          "gates: prepared state work",
+          "gates: incremental validation work",
+          "gates: cargo build",
+          "gates: determinism check",
+          "gates: boundary",
+          "gates: public surface",
+          "gates: external consumer",
+          "gates: workflows",
+          "gates: terms",
+          "gates: script tests",
+          "gates: OK"
+        ],
+        "status": "completed"
+      }
+    },
+    "merge": "3d40573a280437fe8cf2075983de246437e523b9",
+    "parents": [
+      "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+      "d64cefd0d9427bb6d46ca90fc6c362561366becf"
+    ],
+    "pr": 45,
+    "run": 48500211639,
+    "tree": "9591a1a0e869d5052fe00a4c86d2b4d716fadec5"
+  },
+  "tmpfs_exact_resident_evidence": {
+    "case_count": 4,
+    "fresh_recoveries": 5,
+    "observation_pairs": 546,
+    "product_files": 3029,
+    "report": "https://github.com/kallistoteles/behavior-ir-core/blob/d68887f6055270a68b704716d5fd52a004f01e7c/specs/038-core-production-readiness/status-187-draft-source-and-resident-qualification.md",
+    "research_commit": "d68887f6055270a68b704716d5fd52a004f01e7c",
+    "workloads_met": 4
+  }
+}

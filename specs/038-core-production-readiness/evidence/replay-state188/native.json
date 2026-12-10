@@ -1,0 +1,361 @@
+{
+  "format": "core038.replay-state188-native.v1",
+  "production_acceptance": false,
+  "source_binding": {
+    "bytes": 4114,
+    "sha256": "af158c1930a2d9843b7b50cece1fc6a7eb6e0d38ee92d368b4c15879fa1c5e86"
+  },
+  "arms": {
+    "baseline": {
+      "store": {
+        "bytes": 13869154,
+        "sha256": "b6081847fd9c3bd4bb44a8a747daea58b38793fa021c38a5265c09ed8184a394"
+      },
+      "build": {
+        "elapsed_ns": 26158576873,
+        "exit_code": 0,
+        "rustc_argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--crate-name",
+          "baseline",
+          "--edition=2024",
+          "--test",
+          "/dev/shm/core038-replay-state188/test-input/crates/behavior-store/tests/state_replay_projection.rs",
+          "-C",
+          "opt-level=1",
+          "-C",
+          "overflow-checks=on",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/dev/shm/core038-compose178/registry",
+          "-Ldependency=/dev/shm/core038-compose178/build",
+          "--extern",
+          "behavior_store=/dev/shm/core038-compose178/build/libbehavior_store.rlib",
+          "-o",
+          "/dev/shm/core038-replay-state188/native-build/baseline/tests",
+          "--extern",
+          "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+          "--extern",
+          "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+          "--extern",
+          "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib"
+        ],
+        "env": {
+          "CARGO_MANIFEST_DIR": "/dev/shm/core038-replay-state188/test-input/crates/behavior-store"
+        }
+      },
+      "control_build": null,
+      "run": {
+        "artifact": {
+          "path": "/dev/shm/core038-replay-state188/native-build/baseline/tests",
+          "bytes": 17361048,
+          "sha256": "13003e3d7cc5d7bdd0b5c48baa7fda7a5a9e3f8c086353f56668160f6caac3d9"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-replay-state188/native-build/baseline/tests",
+          "/dev/shm/core038-replay-state188/native-build/baseline/tests",
+          "--ro-bind",
+          "/dev/shm/core038-replay-state188/test-input",
+          "/dev/shm/core038-replay-state188/test-input",
+          "--bind",
+          "/dev/shm/core038-replay-state188/runs/baseline",
+          "/dev/shm/core038-replay-state188/runs/baseline",
+          "--chdir",
+          "/dev/shm/core038-replay-state188/runs/baseline",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-replay-state188/runs/baseline",
+          "--",
+          "/dev/shm/core038-replay-state188/native-build/baseline/tests",
+          "--nocapture",
+          "--test-threads=1",
+          "--format",
+          "pretty"
+        ],
+        "exit": 0,
+        "log": {
+          "bytes": 2095,
+          "sha256": "ff4251e15aa09902dd6a4cc4412d04ff9468c9a789e043b1cc088b7a545ae7e3"
+        },
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0,
+        "names": []
+      }
+    },
+    "draft": {
+      "store": {
+        "bytes": 13905630,
+        "sha256": "39e7ca17ffbd7389219ba5b11a7b7a43bc92a650b15ebc8498fe717b92229e18"
+      },
+      "build": {
+        "elapsed_ns": 26898938283,
+        "exit_code": 0,
+        "rustc_argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--crate-name",
+          "draft",
+          "--edition=2024",
+          "--test",
+          "/dev/shm/core038-replay-state188/test-input/crates/behavior-store/tests/state_replay_projection.rs",
+          "-C",
+          "opt-level=1",
+          "-C",
+          "overflow-checks=on",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/dev/shm/core038-compose178/registry",
+          "-Ldependency=/dev/shm/core038-compose178/build",
+          "--extern",
+          "behavior_store=/dev/shm/core038-replay-state188/native-build/draft/libbehavior_store.rlib",
+          "-o",
+          "/dev/shm/core038-replay-state188/native-build/draft/tests",
+          "--extern",
+          "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+          "--extern",
+          "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+          "--extern",
+          "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib"
+        ],
+        "env": {
+          "CARGO_MANIFEST_DIR": "/dev/shm/core038-replay-state188/test-input/crates/behavior-store"
+        }
+      },
+      "control_build": null,
+      "run": {
+        "artifact": {
+          "path": "/dev/shm/core038-replay-state188/native-build/draft/tests",
+          "bytes": 17383664,
+          "sha256": "eef7304766cd9295d7410e6a0f581c1d4bad88ab1f125ea14cd0839830f917cc"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-replay-state188/native-build/draft/tests",
+          "/dev/shm/core038-replay-state188/native-build/draft/tests",
+          "--ro-bind",
+          "/dev/shm/core038-replay-state188/test-input",
+          "/dev/shm/core038-replay-state188/test-input",
+          "--bind",
+          "/dev/shm/core038-replay-state188/runs/draft",
+          "/dev/shm/core038-replay-state188/runs/draft",
+          "--chdir",
+          "/dev/shm/core038-replay-state188/runs/draft",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-replay-state188/runs/draft",
+          "--",
+          "/dev/shm/core038-replay-state188/native-build/draft/tests",
+          "--nocapture",
+          "--test-threads=1",
+          "--format",
+          "pretty"
+        ],
+        "exit": 0,
+        "log": {
+          "bytes": 2095,
+          "sha256": "24cb03099a6919bbcf2fbb6cbca192d02b5646a6248cb7687a0e51bdb41949f4"
+        },
+        "passed": 3,
+        "failed": 0,
+        "ignored": 0,
+        "names": []
+      }
+    },
+    "control": {
+      "store": {
+        "bytes": 13905068,
+        "sha256": "405e9336ddc39056a38f045d15ee49570f3f3b096165a97ef04cd3fb34c41953"
+      },
+      "build": {
+        "elapsed_ns": 27213555429,
+        "exit_code": 0,
+        "rustc_argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--crate-name",
+          "control",
+          "--edition=2024",
+          "--test",
+          "/dev/shm/core038-replay-state188/test-input/crates/behavior-store/tests/state_replay_projection.rs",
+          "-C",
+          "opt-level=1",
+          "-C",
+          "overflow-checks=on",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/dev/shm/core038-compose178/registry",
+          "-Ldependency=/dev/shm/core038-compose178/build",
+          "--extern",
+          "behavior_store=/dev/shm/core038-replay-state188/native-build/control/libbehavior_store.rlib",
+          "-o",
+          "/dev/shm/core038-replay-state188/native-build/control/tests",
+          "--extern",
+          "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+          "--extern",
+          "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+          "--extern",
+          "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib"
+        ],
+        "env": {
+          "CARGO_MANIFEST_DIR": "/dev/shm/core038-replay-state188/test-input/crates/behavior-store"
+        }
+      },
+      "control_build": {
+        "elapsed_ns": 46585309076,
+        "exit_code": 0,
+        "rustc_argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--crate-name",
+          "behavior_store",
+          "--edition=2024",
+          "/dev/shm/core038-replay-state188/control-source/crates/behavior-store/src/lib.rs",
+          "--error-format=json",
+          "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+          "--crate-type",
+          "lib",
+          "--emit=link",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "embed-bitcode=no",
+          "-C",
+          "codegen-units=16",
+          "--deny=clippy::unwrap_used",
+          "--warn=unexpected_cfgs",
+          "--deny=clippy::expect_used",
+          "--check-cfg",
+          "cfg(core038_analysis)",
+          "-C",
+          "overflow-checks=on",
+          "--check-cfg",
+          "cfg(docsrs,test)",
+          "--check-cfg",
+          "cfg(feature, values(\"validation-work\"))",
+          "-C",
+          "strip=debuginfo",
+          "-L",
+          "dependency=/dev/shm/core038-compose178/registry",
+          "--extern",
+          "behavior_core=/dev/shm/core038-replay-state188/native-build/control-store/libbehavior_core.rlib",
+          "--extern",
+          "behavior_verify=/dev/shm/core038-replay-state188/native-build/control-store/libbehavior_verify.rlib",
+          "--extern",
+          "num_bigint=/dev/shm/core038-compose178/registry/libnum_bigint-cf253e64613f2791.rmeta",
+          "--extern",
+          "num_integer=/dev/shm/core038-compose178/registry/libnum_integer-af4d79c76361cc47.rmeta",
+          "--extern",
+          "num_traits=/dev/shm/core038-compose178/registry/libnum_traits-03635127edd66d6b.rmeta",
+          "--extern",
+          "serde=/dev/shm/core038-compose178/registry/libserde-181e2bbbfb2ab4e4.rmeta",
+          "--extern",
+          "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+          "--extern",
+          "sha2=/dev/shm/core038-compose178/registry/libsha2-712c41dfb3dc9ff2.rmeta",
+          "--extern",
+          "thiserror=/dev/shm/core038-compose178/registry/libthiserror-95163b2631cd35c7.rmeta",
+          "-C",
+          "target-cpu=x86-64",
+          "-Cmetadata=replay_state188_control",
+          "-Ldependency=/dev/shm/core038-replay-state188/native-build/control-store",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-o",
+          "/dev/shm/core038-replay-state188/native-build/control-store/libbehavior_store.rlib",
+          "-Ldependency=/dev/shm/core038-replay-state188/native-build/control-store"
+        ],
+        "env": {
+          "CARGO_MANIFEST_DIR": "/dev/shm/core038-replay-state188/control-source/crates/behavior-store",
+          "CARGO_PKG_VERSION": "0.16.0"
+        }
+      },
+      "run": {
+        "artifact": {
+          "path": "/dev/shm/core038-replay-state188/native-build/control/tests",
+          "bytes": 17384928,
+          "sha256": "0ec595e99b4de0e3ab1d1fa3af53fd0ea36a7bc1ef8a05f6c09918e35bb8c982"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-replay-state188/native-build/control/tests",
+          "/dev/shm/core038-replay-state188/native-build/control/tests",
+          "--ro-bind",
+          "/dev/shm/core038-replay-state188/test-input",
+          "/dev/shm/core038-replay-state188/test-input",
+          "--bind",
+          "/dev/shm/core038-replay-state188/runs/control",
+          "/dev/shm/core038-replay-state188/runs/control",
+          "--chdir",
+          "/dev/shm/core038-replay-state188/runs/control",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-replay-state188/runs/control",
+          "--",
+          "/dev/shm/core038-replay-state188/native-build/control/tests",
+          "--nocapture",
+          "--test-threads=1",
+          "--format",
+          "pretty"
+        ],
+        "exit": 101,
+        "log": {
+          "bytes": 4056,
+          "sha256": "e7342ddf71e27e4472e97211ca7b56cb607cd1f4a0b5e0f787e383bdde442519"
+        },
+        "passed": 0,
+        "failed": 3,
+        "ignored": 0,
+        "names": []
+      }
+    }
+  },
+  "patch": {
+    "bytes": 495,
+    "sha256": "ef35a471c56b4d72bc05e3569e400cf3c7763c6109846b94ca7e5d57cd29cb07"
+  },
+  "exact_event_hashes": [
+    "sha256:b5b53e70540fbdd9622f95f2e346c1851735e3eb93422bab0f90d926b01782b8 sha256:ced95abeafc8354d7e25dbc5a7821487d8737242580985c8064b786bcc8746d1 sha256:fbc163b67ad84351410abb9d37263f738523844f12dbf995bf2703a90db22781",
+    "sha256:c959a773f9b9f69fac71774b70cd7b16dd398453c7e15c255f5a11db846bb05e sha256:b6787ca0fc984c4e82b1f0a558f8527704787073b0fed92934215329a2bc455e sha256:88d2a18c8078e9bb1be28811b1224ef2e402d79f566d0169eb2ba1fa87d7f796",
+    "sha256:c959a773f9b9f69fac71774b70cd7b16dd398453c7e15c255f5a11db846bb05e sha256:b6787ca0fc984c4e82b1f0a558f8527704787073b0fed92934215329a2bc455e sha256:88d2a18c8078e9bb1be28811b1224ef2e402d79f566d0169eb2ba1fa87d7f796"
+  ]
+}
