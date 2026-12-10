@@ -1,0 +1,83 @@
+{
+  "format": "core038.index180-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "Intervals": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Intervals.olean",
+        "Intervals.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Extracted": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Extracted.olean",
+        "Extracted.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Correct": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Correct.olean",
+        "Correct.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "1e8981f071b181592eb5d576dd1f0fb60e35ad8c1a399754ae4c6e654a66694e"
+    },
+    "Fixture": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Fixture.olean",
+        "Fixture.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "41c15ab8ab2d89475bf6927b37007cad4f137395237da59d197eb387ed8872f8"
+    }
+  },
+  "checked_roots": 16,
+  "axioms": [
+    "'Correct.appendOpen' depends on axioms: [propext, Quot.sound]",
+    "'Correct.markOpen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.emptyLocator' depends on axioms: [propext, Quot.sound]",
+    "'Correct.appendLocator' depends on axioms: [propext, Quot.sound]",
+    "'Correct.dropLocator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.appendPast' depends on axioms: [propext]",
+    "'Correct.markPast' depends on axioms: [propext]",
+    "'Correct.noStaleAtEnd' depends on axioms: [propext]",
+    "'Correct.currentOpen' depends on axioms: [propext, Quot.sound]",
+    "'Correct.currentOwner' depends on axioms: [propext, Quot.sound]",
+    "'Correct.findOpen' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.refClosePast' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.reviseKeepsLocator' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.refCloseAtEnd' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'Correct.reviseKeepsPast' depends on axioms: [propext]",
+    "'Correct.revisedCurrent' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ],
+  "expected_types_checked": true,
+  "adverse_orderings_rejected": 2
+}

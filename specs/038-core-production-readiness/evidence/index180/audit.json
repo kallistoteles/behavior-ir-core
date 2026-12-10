@@ -1,0 +1,21 @@
+{
+  "format": "core038.index180-independent-audit.v1",
+  "verified": true,
+  "production_acceptance": false,
+  "exact_source": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+  "checked_lean_roots": 16,
+  "semantic_negative_controls": 2,
+  "native_cases_per_backend": 45,
+  "tested_backends": [
+    "memory",
+    "journal"
+  ],
+  "mutant_failure_cases": [
+    "reference_index_consistency",
+    "query_index_consistency"
+  ],
+  "failure_details": {
+    "reference_index_consistency": "\"DANGLING_REFERENCE: removing Customer#c2 leaves references to it: Account#n1.owner\"",
+    "query_index_consistency": "\"keys_by_field_at(Employee.personnel_number = \\\"N1\\\", 7) = [EntityKey { entity: \\\"Employee\\\", id: \\\"e1\\\" }], a scan gives []\""
+  }
+}

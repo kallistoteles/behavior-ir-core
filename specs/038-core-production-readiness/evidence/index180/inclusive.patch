@@ -1,0 +1,20 @@
+--- a/crates/behavior-store/src/memory.rs
++++ b/crates/behavior-store/src/memory.rs
+@@ -482,7 +482,7 @@
+             .get(&(entity_type.to_string(), field.to_string(), v))
+             .into_iter()
+             .flatten()
+-            .filter(|e| e.added_at <= position && e.dropped_at.is_none_or(|d| d > position))
++            .filter(|e| e.added_at <= position && e.dropped_at.is_none_or(|d| d >= position))
+             .map(|e| e.key.clone())
+             .filter(|k| self.exists_at(k, position))
+             .collect();
+@@ -501,7 +501,7 @@
+             .get(target)
+             .into_iter()
+             .flatten()
+-            .filter(|e| e.added_at <= position && e.dropped_at.is_none_or(|d| d > position))
++            .filter(|e| e.added_at <= position && e.dropped_at.is_none_or(|d| d >= position))
+             .map(|e| RefEdge {
+                 entity: e.source.entity.clone(),
+                 id: e.source.id.clone(),

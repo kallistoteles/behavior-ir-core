@@ -1,0 +1,964 @@
+{
+  "format": "core038.index180-native-v1",
+  "production_acceptance": false,
+  "source": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+  "profile": {
+    "bytes": 678,
+    "sha256": "e6de79eb1a919a36ab2c7826b84ffbdf9c14d7e8ec73a584c731077a72760436"
+  },
+  "test_driver": {
+    "bytes": 1153,
+    "sha256": "d3fd9c7ca49b316a933866dd78bf44b2b93342b08720e03ab7a24d0492dd6c22"
+  },
+  "changed": "crates/behavior-store/src/memory.rs",
+  "patch": {
+    "bytes": 936,
+    "sha256": "33dd97dd75f2e0365bf2b00a2cfd1e87de119e25d3651460761155b1887859ed"
+  },
+  "mutant": {
+    "bytes": 20035,
+    "sha256": "fd4383a44ce599b716417879df86182086aa7edfcbbd496016de32be8a94eff8"
+  },
+  "first_attempt_logs": {
+    "exact-memory": {
+      "bytes": 1767,
+      "sha256": "90fb106393cc663189de8ea72cf4d9b14ed75814bdfeee606a5a8de04aae76e8"
+    },
+    "exact-journal": {
+      "bytes": 1767,
+      "sha256": "90fb106393cc663189de8ea72cf4d9b14ed75814bdfeee606a5a8de04aae76e8"
+    },
+    "inclusive-memory": {
+      "bytes": 1974,
+      "sha256": "945dbcc9340429a76e029aca7568c4b9745a413f8298faf4e7d17dfda42fd7f5"
+    },
+    "inclusive-journal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "initial_launcher_interrupted": "Owned-space scan raced a standard case-directory cleanup in the Journal control.",
+  "recovery": "Bounded rescan of files that disappear in the live test's owned runtime directory. Reused both exact executables.",
+  "subjects": {
+    "exact": {
+      "store": {
+        "path": "/dev/shm/core038-compose178/build/libbehavior_store.rlib",
+        "bytes": 13869154,
+        "sha256": "b6081847fd9c3bd4bb44a8a747daea58b38793fa021c38a5265c09ed8184a394"
+      },
+      "memory": {
+        "program": {
+          "path": "/dev/shm/core038-index180/native-build/exact/conformance",
+          "bytes": 17819600,
+          "sha256": "c41c6e18fa04955426a364f44ce4e2dd5863ec978e5aec18aa44cd5a12194a02"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-index180/native-build/exact/conformance",
+          "/dev/shm/core038-index180/native-build/exact/conformance",
+          "--bind",
+          "/dev/shm/core038-index180/runs/exact-recheck-memory",
+          "/dev/shm/core038-index180/runs/exact-recheck-memory",
+          "--chdir",
+          "/dev/shm/core038-index180/runs/exact-recheck-memory",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-index180/runs/exact-recheck-memory",
+          "--",
+          "/dev/shm/core038-index180/native-build/exact/conformance",
+          "memory"
+        ],
+        "log": {
+          "bytes": 1767,
+          "sha256": "90fb106393cc663189de8ea72cf4d9b14ed75814bdfeee606a5a8de04aae76e8"
+        },
+        "cases": {
+          "create_and_open": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "commit_new_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "conflict_on_outdated_parent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_partial_application": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "crash_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "snapshot_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "store_binding": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "derived_dependencies": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "load_at_past_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "history_between_states": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "idempotent_resubmission": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_op_transition": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_is_content": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_policy": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "replay_detects_tamper": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "observed_read_set": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "create_and_remove_entity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_never_reused": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "removed_entity_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "referential_integrity_on_resulting_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "reference_index_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "concurrent_creation_same_identity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "existence_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_index_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "module_invariant_preserved": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "migration_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "schema_history_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "command_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_complete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_invalid_seed_no_publish": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_incomplete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_before_publication_failure": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_lost_ack_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_equivalent_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_conflicting_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_advanced_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_migrated_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_equivalent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_conflicting": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_publication_read_interleaving": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_recovery_read_failure": {
+            "pass": true,
+            "detail": "\"\""
+          }
+        },
+        "failures": []
+      },
+      "journal": {
+        "program": {
+          "path": "/dev/shm/core038-index180/native-build/exact/conformance",
+          "bytes": 17819600,
+          "sha256": "c41c6e18fa04955426a364f44ce4e2dd5863ec978e5aec18aa44cd5a12194a02"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-index180/native-build/exact/conformance",
+          "/dev/shm/core038-index180/native-build/exact/conformance",
+          "--bind",
+          "/dev/shm/core038-index180/runs/exact-recheck-journal",
+          "/dev/shm/core038-index180/runs/exact-recheck-journal",
+          "--chdir",
+          "/dev/shm/core038-index180/runs/exact-recheck-journal",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-index180/runs/exact-recheck-journal",
+          "--",
+          "/dev/shm/core038-index180/native-build/exact/conformance",
+          "journal"
+        ],
+        "log": {
+          "bytes": 1767,
+          "sha256": "90fb106393cc663189de8ea72cf4d9b14ed75814bdfeee606a5a8de04aae76e8"
+        },
+        "cases": {
+          "create_and_open": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "commit_new_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "conflict_on_outdated_parent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_partial_application": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "crash_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "snapshot_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "store_binding": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "derived_dependencies": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "load_at_past_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "history_between_states": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "idempotent_resubmission": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_op_transition": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_is_content": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_policy": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "replay_detects_tamper": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "observed_read_set": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "create_and_remove_entity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_never_reused": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "removed_entity_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "referential_integrity_on_resulting_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "reference_index_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "concurrent_creation_same_identity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "existence_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_index_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "module_invariant_preserved": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "migration_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "schema_history_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "command_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_complete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_invalid_seed_no_publish": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_incomplete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_before_publication_failure": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_lost_ack_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_equivalent_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_conflicting_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_advanced_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_migrated_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_equivalent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_conflicting": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_publication_read_interleaving": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_recovery_read_failure": {
+            "pass": true,
+            "detail": "\"\""
+          }
+        },
+        "failures": []
+      }
+    },
+    "inclusive": {
+      "store": {
+        "path": "/dev/shm/core038-index180/native-build/inclusive/libbehavior_store.rlib",
+        "bytes": 13869722,
+        "sha256": "6a2fcfebcb6d923b1bba5b7a05b46d7a7f5cc76e0f2c06533de9851133e876bd"
+      },
+      "memory": {
+        "program": {
+          "path": "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "bytes": 17829920,
+          "sha256": "5bc6ddebb23cacf28908fd65c0278d0a4e7c70f81f3a8c2ba8fa4ec59e848bc3"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "--bind",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-memory",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-memory",
+          "--chdir",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-memory",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-memory",
+          "--",
+          "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "memory"
+        ],
+        "log": {
+          "bytes": 1974,
+          "sha256": "945dbcc9340429a76e029aca7568c4b9745a413f8298faf4e7d17dfda42fd7f5"
+        },
+        "cases": {
+          "create_and_open": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "commit_new_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "conflict_on_outdated_parent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_partial_application": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "crash_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "snapshot_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "store_binding": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "derived_dependencies": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "load_at_past_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "history_between_states": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "idempotent_resubmission": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_op_transition": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_is_content": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_policy": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "replay_detects_tamper": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "observed_read_set": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "create_and_remove_entity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_never_reused": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "removed_entity_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "referential_integrity_on_resulting_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "reference_index_consistency": {
+            "pass": false,
+            "detail": "\"DANGLING_REFERENCE: removing Customer#c2 leaves references to it: Account#n1.owner\""
+          },
+          "concurrent_creation_same_identity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "existence_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_index_consistency": {
+            "pass": false,
+            "detail": "\"keys_by_field_at(Employee.personnel_number = \\\"N1\\\", 7) = [EntityKey { entity: \\\"Employee\\\", id: \\\"e1\\\" }], a scan gives []\""
+          },
+          "query_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "module_invariant_preserved": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "migration_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "schema_history_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "command_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_complete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_invalid_seed_no_publish": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_incomplete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_before_publication_failure": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_lost_ack_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_equivalent_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_conflicting_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_advanced_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_migrated_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_equivalent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_conflicting": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_publication_read_interleaving": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_recovery_read_failure": {
+            "pass": true,
+            "detail": "\"\""
+          }
+        },
+        "failures": [
+          "reference_index_consistency",
+          "query_index_consistency"
+        ]
+      },
+      "journal": {
+        "program": {
+          "path": "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "bytes": 17829920,
+          "sha256": "5bc6ddebb23cacf28908fd65c0278d0a4e7c70f81f3a8c2ba8fa4ec59e848bc3"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "--bind",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-journal",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-journal",
+          "--chdir",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-journal",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-index180/runs/inclusive-recheck-journal",
+          "--",
+          "/dev/shm/core038-index180/native-build/inclusive/conformance",
+          "journal"
+        ],
+        "log": {
+          "bytes": 1974,
+          "sha256": "945dbcc9340429a76e029aca7568c4b9745a413f8298faf4e7d17dfda42fd7f5"
+        },
+        "cases": {
+          "create_and_open": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "commit_new_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "conflict_on_outdated_parent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_partial_application": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "crash_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "snapshot_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "store_binding": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "derived_dependencies": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "load_at_past_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "history_between_states": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "idempotent_resubmission": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "no_op_transition": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_is_content": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_policy": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "evidence_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "replay_detects_tamper": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "observed_read_set": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "create_and_remove_entity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "identity_never_reused": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "removed_entity_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "referential_integrity_on_resulting_state": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "reference_index_consistency": {
+            "pass": false,
+            "detail": "\"DANGLING_REFERENCE: removing Customer#c2 leaves references to it: Account#n1.owner\""
+          },
+          "concurrent_creation_same_identity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "existence_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_snapshot": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "query_index_consistency": {
+            "pass": false,
+            "detail": "\"keys_by_field_at(Employee.personnel_number = \\\"N1\\\", 7) = [EntityKey { entity: \\\"Employee\\\", id: \\\"e1\\\" }], a scan gives []\""
+          },
+          "query_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "module_invariant_preserved": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "migration_atomicity": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "schema_history_consistency": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "command_history": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_complete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_invalid_seed_no_publish": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_incomplete_product": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_before_publication_failure": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_lost_ack_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_equivalent_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_conflicting_retry": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_advanced_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_migrated_recovery": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_equivalent": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_competing_conflicting": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_order_independence": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_publication_read_interleaving": {
+            "pass": true,
+            "detail": "\"\""
+          },
+          "creation_recovery_read_failure": {
+            "pass": true,
+            "detail": "\"\""
+          }
+        },
+        "failures": [
+          "reference_index_consistency",
+          "query_index_consistency"
+        ]
+      }
+    }
+  }
+}
