@@ -69,7 +69,13 @@ impl Write for Budget {
         Ok(())
     }
 }
-fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {
+fn eligible(pre_codec_content: Option<&Json>, candidate: &GovernanceCandidate) -> bool {
+    if pre_codec_content.is_none()
+        && let Some(bytes) = candidate.memo_encoded_len()
+    {
+        return bytes <= MAX_ENCODED_BYTES;
+    }
+    let content = pre_codec_content.unwrap_or_else(|| candidate.content());
     let mut budget = Budget(0);
     serde_json::to_writer(&mut budget, content).is_ok()
         && serde_json::to_writer(&mut budget, candidate.as_json_ref()).is_ok()
@@ -121,12 +127,7 @@ pub(super) fn normalize(
     let (candidate, pre_codec_content) = compute(Json::Object(header))?;
     let candidate = Arc::new(candidate);
     if let Some(memo) = memo
-        && eligible(
-            pre_codec_content
-                .as_ref()
-                .unwrap_or_else(|| candidate.content()),
-            &candidate,
-        )
+        && eligible(pre_codec_content.as_ref(), &candidate)
     {
         let entry = Entry {
             pre_codec_content,

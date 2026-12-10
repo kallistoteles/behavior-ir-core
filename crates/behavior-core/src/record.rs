@@ -46,6 +46,19 @@ impl DecisionRecord {
         Self::from_decoded(json)
     }
 
+    /// Check the same value and errors as from_value without taking a copy.
+    #[doc(hidden)]
+    pub fn validate_value(value: &Json) -> Result<(), RecordError> {
+        if let Some(strict) = crate::canonical::borrow_strict_value(value) {
+            Self::validate_decoded(strict)?;
+        } else {
+            let strict = crate::canonical::decode_strict(&value.to_string())
+                .map_err(|error| record_error(error.to_string()))?;
+            Self::validate_decoded(&strict)?;
+        }
+        Ok(())
+    }
+
     fn from_decoded(json: Json) -> Result<Self, RecordError> {
         let commands = Self::validate_decoded(&json)?;
         Ok(Self {

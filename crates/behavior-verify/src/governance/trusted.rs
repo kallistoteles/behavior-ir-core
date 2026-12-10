@@ -55,6 +55,7 @@ enum CandidateHash<'a> {
 pub struct GovernanceCandidate {
     claim: Json,
     identity: String,
+    memo_encoded_len: Option<usize>,
 }
 impl GovernanceCandidate {
     pub fn from_json(text: &str) -> R<Self> {
@@ -95,17 +96,30 @@ impl GovernanceCandidate {
     fn from_shallow_content(content: Json) -> Result<Self, CandidateConstructionError> {
         // The enclosing claim adds one object and two ordinary strings.
         // The exact value used for the hash becomes the claim's content.
-        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &content)?;
+        let (identity, content_len) =
+            behavior_core::canonical::tagged_hash_with_len(TAG_CANDIDATE_TRANSITION_V2, &content)?;
         let mut claim = serde_json::json!({
             "format": "behavior.governance_candidate.v2",
             "content": null,
             "transition_hash": identity,
         });
+        // Replace the JSON null token with the exact encoding used for hashing.
+        // Charge both the original content and the full claim under the memo's old limit.
+        let memo_encoded_len = if content.get("hash").is_none() {
+            content_len.checked_mul(2).and_then(|payload| {
+                let wrapper = serde_json::to_string(&claim)
+                    .ok()?
+                    .len()
+                    .checked_sub("null".len())?;
+                payload.checked_add(wrapper)
+            })
+        } else {
+            None
+        };
         claim["content"] = content;
-        Ok(Self::from_decoded(
-            claim,
-            CandidateHash::Constructed(identity),
-        )?)
+        let mut result = Self::from_decoded(claim, CandidateHash::Constructed(identity))?;
+        result.memo_encoded_len = memo_encoded_len;
+        Ok(result)
     }
 
     fn from_other_content(content: &Json) -> Result<Self, CandidateConstructionError> {
@@ -277,7 +291,7 @@ impl GovernanceCandidate {
                 Some("0.7" | "0.8") => {
                     // Version selects the closed codec, including non-command
                     // current records. A command marker is not a codec gate.
-                    behavior_core::DecisionRecord::from_value(record.clone()).map_err(|e| {
+                    behavior_core::DecisionRecord::validate_value(record).map_err(|e| {
                         TrustedError {
                             code: "INVALID_CANDIDATE",
                             message: e.to_string(),
@@ -435,7 +449,11 @@ impl GovernanceCandidate {
         if identity != body.transition_hash {
             return fail("HASH_MISMATCH", "candidate content identity differs");
         }
-        Ok(Self { claim, identity })
+        Ok(Self {
+            claim,
+            identity,
+            memo_encoded_len: None,
+        })
     }
     pub fn as_json(&self) -> Json {
         self.claim.clone()
@@ -443,6 +461,11 @@ impl GovernanceCandidate {
     #[doc(hidden)]
     pub fn as_json_ref(&self) -> &Json {
         &self.claim
+    }
+    /// Exact combined encoded size for the memo when the owned content was moved unchanged.
+    #[doc(hidden)]
+    pub fn memo_encoded_len(&self) -> Option<usize> {
+        self.memo_encoded_len
     }
     pub fn hash(&self) -> &str {
         &self.identity

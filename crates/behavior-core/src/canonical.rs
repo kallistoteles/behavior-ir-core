@@ -187,6 +187,13 @@ pub fn canonical<T: Serialize>(t: &T) -> Result<String, CanonicalError> {
 /// Nested hash fields remain content. This is the legacy governance algorithm.
 /// The complete supplied value must be canonicalizable, including excluded metadata.
 pub fn tagged_hash(tag: &str, doc: &Value) -> Result<String, CanonicalError> {
+    tagged_hash_with_len(tag, doc).map(|(hash, _)| hash)
+}
+
+/// Return the tagged identity and encoded size of its JSON input.
+/// The size excludes a top-level hash field when the algorithm omits it.
+#[doc(hidden)]
+pub fn tagged_hash_with_len(tag: &str, doc: &Value) -> Result<(String, usize), CanonicalError> {
     let text = if doc.get("hash").is_some() {
         check_canonical_value(doc)?;
         let mut value = doc.clone();
@@ -197,7 +204,7 @@ pub fn tagged_hash(tag: &str, doc: &Value) -> Result<String, CanonicalError> {
     } else {
         to_canonical_string(doc)?
     };
-    Ok(tagged_hash_canonical_text(tag, &text))
+    Ok((tagged_hash_canonical_text(tag, &text), text.len()))
 }
 
 /// Internal reuse of bytes already produced by the canonical serializer.
