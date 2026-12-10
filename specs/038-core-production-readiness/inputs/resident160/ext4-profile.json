@@ -1,0 +1,17 @@
+{
+  "format": "core038.resident160-data-ext4-smoke.v1",
+  "scope": "Two exact resident transitions and one no-append restart on the local /data ext4 volume. Reuse the already compiled Stage 160 binary. The existing frozen production resource profile and latency acceptance remain separate.",
+  "mount": "/data",
+  "scratch_parent": "/data/repos",
+  "filesystem": "ext4",
+  "workload": [256, 8, 0, 2],
+  "maximum_owned_ext4_bytes": 16777216,
+  "minimum_root_free_bytes": 1073741824,
+  "minimum_data_free_bytes": 3942645760,
+  "case_process_cpu_seconds": 60,
+  "case_process_wall_seconds": 90,
+  "process_address_space_bytes": 2147483648,
+  "individual_file_bytes": 16777216,
+  "production_acceptance": false,
+  "storage_cleanup_authority": "No shared or historical directory will be changed"
+}

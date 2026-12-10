@@ -1,0 +1,19 @@
+{
+  "format": "core038.resident160-governance-wire-profile.v1",
+  "scope": "Paired release test of borrowed decision validation and exact memo byte accounting on isolated tmpfs under the existing resident workload and recovery contract",
+  "base_commit": "dcf65bdaae4199ce6d7ee0a0db000675ff6ae6ed",
+  "base_tree": "d46a4e0be82b2ec2f8fb80bdee381c30f3cf1cd8",
+  "pair_order": [["smoke","control","candidate"],["n256-h8","control","candidate"],["n256-h128","candidate","control"]],
+  "minimum_initial_tmpfs_bytes": 2147483648,
+  "maximum_owned_tmpfs_bytes": 838860800,
+  "compile_process_cpu_seconds": 200,
+  "compile_process_wall_seconds": 235,
+  "case_process_cpu_seconds": 300,
+  "case_process_wall_seconds": 390,
+  "process_address_space_bytes": 3221225472,
+  "individual_file_bytes": 67108864,
+  "source_data_equal_original_outputs": true,
+  "restart_must_not_append": true,
+  "production_acceptance": false,
+  "protected_artifact_access": false
+}

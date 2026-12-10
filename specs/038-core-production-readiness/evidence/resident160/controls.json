@@ -1,0 +1,89 @@
+{
+  "format": "core038.resident160-governance-wire-controls.v1",
+  "libraries": {
+    "control": {
+      "verify": {
+        "bytes": 9928148,
+        "sha256": "197c5b6399387eb72ab8c99f2941c306709b1fdda6f70ea2c9e407c0bf39cd30"
+      },
+      "core": {
+        "bytes": 15855612,
+        "sha256": "19b07150db303aa46a0a4515fd0d007ba7976087207b32abd56f8745d3624382"
+      }
+    },
+    "candidate": {
+      "verify": {
+        "bytes": 9910412,
+        "sha256": "03de226ee119f9e1d415978368bf70eb02fabe5ff38a55e9c5e204fd5c693a92"
+      },
+      "core": {
+        "bytes": 15861224,
+        "sha256": "963f7a72bbaeb643280e85127d0c10068736df4f7a45e404e66fa8526200314f"
+      }
+    }
+  },
+  "fixtures": [
+    {
+      "case": "n256-h8",
+      "sample": 1,
+      "fixture": {
+        "bytes": 120751,
+        "sha256": "2064bb95c950b0c3d229bd134c4946751e2964d540ecf06cc7f5345f30c7d8f6"
+      },
+      "outputs": {
+        "bytes": 8516,
+        "sha256": "3f328cf9d88d030384efa543014f20de5b0ef1d92b106cfd7bf3354b656ba5e9"
+      },
+      "candidates": 25,
+      "decisions": 78
+    },
+    {
+      "case": "n256-h8",
+      "sample": 2,
+      "fixture": {
+        "bytes": 121163,
+        "sha256": "6798e31a47611f2bc949496ac5d08674f55d821c6c6ec35aa37a577a82a90f92"
+      },
+      "outputs": {
+        "bytes": 8516,
+        "sha256": "efc44d0a8f67bf0d372d4d87e3544e10ce079f53880feb345765ee2bd0ecf06f"
+      },
+      "candidates": 25,
+      "decisions": 78
+    },
+    {
+      "case": "n256-h128",
+      "sample": 1,
+      "fixture": {
+        "bytes": 120772,
+        "sha256": "28428ad7328610f4d62980bc54c99f6c6c8387c7158bb844b3319e5ffa6cf9d0"
+      },
+      "outputs": {
+        "bytes": 8516,
+        "sha256": "dc8dc7264b939227d4fc2df01de289a7bfc95a04aa7df712daa6acad6a210340"
+      },
+      "candidates": 25,
+      "decisions": 78
+    },
+    {
+      "case": "n256-h128",
+      "sample": 2,
+      "fixture": {
+        "bytes": 121179,
+        "sha256": "c689b00916f388e61fd4fb4511af7780ea1044a9ddd62f2689aa4eb2baff747f"
+      },
+      "outputs": {
+        "bytes": 8516,
+        "sha256": "7bc39765412abfa716fec36f0d3bb17dc6425741ffd45e1541cc99588e522f54"
+      },
+      "candidates": 25,
+      "decisions": 78
+    }
+  ],
+  "exact_production_budget_predicate": {
+    "bytes": 863,
+    "sha256": "db106cd0e684ca2b329d42926edcf7719192ccd1afd8dd37ef2b6f1abdd49d9a"
+  },
+  "same_candidate_ids_encodings_cutoff_and_errors": true,
+  "borrowed_and_owned_decision_errors_match": true
+}

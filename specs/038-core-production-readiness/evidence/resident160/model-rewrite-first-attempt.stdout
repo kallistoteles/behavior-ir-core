@@ -1,0 +1,10 @@
+ExactCharge.lean:16:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  opening.length + (nullBytes.length + closing.length)
+in the target expression
+  2 * payload.length + (opening.length + nullBytes.length + closing.length - nullBytes.length) =
+    payload.length + (opening.length + payload.length + closing.length)
+
+payload opening closing : List UInt8
+size : opening.length + (nullBytes.length + closing.length) = opening.length + closing.length + nullBytes.length
+⊢ 2 * payload.length + (opening.length + nullBytes.length + closing.length - nullBytes.length) =
+    payload.length + (opening.length + payload.length + closing.length)
