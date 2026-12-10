@@ -1,0 +1,27 @@
+--- a/crates/behavior-store/src/journal.rs
++++ b/crates/behavior-store/src/journal.rs
+@@ -352,11 +352,20 @@
+         entry: &T,
+     ) -> Result<(), BackendError> {
+         let value = serde_json::to_value(entry).map_err(error)?;
+-        let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;
++        let reader_compatible = behavior_core::canonical::reusable_strict_value_inside(&value, 0);
++        let bytes = if reader_compatible {
++            // The shallow reader predicate also excludes floating-point values.
++            serde_json::to_string(&value)
++                .map_err(|e| error(behavior_core::canonical::CanonicalError::Serialize(e.to_string())))?
++        } else {
++            behavior_core::canonical::to_canonical_string(&value).map_err(error)?
++        };
+         self.publish_bytes(filename, &bytes, || {
+-            // Check the original reader's compatibility after the size and
+-            // destination checks and before staging anything.
+-            drop(behavior_core::canonical::strict_value(value).map_err(error)?);
++            // Deeper values still use the original strict text codec after
++            // the size and destination checks and before staging anything.
++            if !reader_compatible {
++                behavior_core::canonical::decode_strict(&bytes).map_err(error)?;
++            }
+             Ok(())
+         })
+     }

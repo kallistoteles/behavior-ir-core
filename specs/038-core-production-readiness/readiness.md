@@ -60,6 +60,8 @@ Stage 167 exercises the exact release profile and policy boundaries. A changed s
 
 Stage 168 keeps one resident Session through creates, removals and changed query membership across all eight LD8 actions. At two and 256 starting objects, 48 complete original observations match a per-request fresh reference Store and all post-states match an independent fixture model. Six exact replies recover without appending history. A wrong state is rejected even when both captured arms agree. Full language, source correspondence and physical qualification remain open. [Query membership lifecycle](status-168-membership-lifecycle.md)
 
+Stage 169 removes a redundant shallow JSON validation pass in an isolated Journal trial. The native controls, full observations, archived products and fresh recovery match. Isolated support publication saves approximately 0.8 ms, while the paired end-to-end median increases from 45.64 to 48.35 ms. The release choice stays on the existing encoder. [One-pass Journal trial](status-169-one-pass-journal-encoding.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
