@@ -1,0 +1,10 @@
+WireMemoAudit.lean:29:23: error: Tactic `contradiction` failed
+
+case mk
+validCache : Program := { behavior := true, metadata := false }
+behavior✝ metadata✝ : Bool
+⊢ let changed := { behavior := true, metadata := true };
+  ¬valid render changed (encode render { behavior := behavior✝, metadata := metadata✝ } none).snd
+'expected_root' does not depend on any axioms
+'same_behavior_distinct_wire' does not depend on any axioms
+'stale_metadata_memo_not_valid' depends on axioms: [sorryAx]

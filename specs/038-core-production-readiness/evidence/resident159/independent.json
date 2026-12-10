@@ -1,0 +1,226 @@
+{
+  "format": "core038.resident159-pair-recheck.v1",
+  "source_report": {
+    "bytes": 37898,
+    "sha256": "aebb4a58ae23332d16abcccd5eb41b32dfda6ed69c10b35da31c1d28e24a87ec"
+  },
+  "source_status": "incomplete",
+  "retained_files_per_release": 714,
+  "all_eight_original_observations": true,
+  "exact_fresh_process_recovery_no_append": true,
+  "production_acceptance": false,
+  "cases": [
+    {
+      "key": "smoke",
+      "samples_per_arm": 2,
+      "exact_archived_files": 22,
+      "measurements": {
+        "control": {
+          "p50_ns": 43702703,
+          "p95_ns": 44823426,
+          "restart_ns": 1571870305,
+          "phase_p50": {
+            "candidate_compute": {
+              "p50_calls": 1,
+              "p50_ns": 3669379
+            },
+            "candidate_budget": {
+              "p50_calls": 1,
+              "p50_ns": 666010
+            },
+            "candidate_memo": {
+              "p50_calls": 4,
+              "p50_ns": 6250241
+            },
+            "candidate_total": {
+              "p50_calls": 4,
+              "p50_ns": 6300905
+            },
+            "bundle": {
+              "p50_calls": 1,
+              "p50_ns": 6044109
+            },
+            "prepare": {
+              "p50_calls": 1,
+              "p50_ns": 16395023
+            },
+            "commit_recovery": {
+              "p50_calls": 1,
+              "p50_ns": 26280474
+            },
+            "snapshot": {
+              "p50_calls": 2,
+              "p50_ns": 1117938
+            },
+            "provenance_check": {
+              "p50_calls": 1,
+              "p50_ns": 5404216
+            },
+            "invoke_resolved": {
+              "p50_calls": 1,
+              "p50_ns": 6974477
+            }
+          }
+        },
+        "candidate": {
+          "p50_ns": 42252781,
+          "p95_ns": 44174294,
+          "restart_ns": 1574206366,
+          "phase_p50": {
+            "candidate_compute": {
+              "p50_calls": 1,
+              "p50_ns": 3795636
+            },
+            "candidate_budget": {
+              "p50_calls": 1,
+              "p50_ns": 683528
+            },
+            "candidate_memo": {
+              "p50_calls": 4,
+              "p50_ns": 6619262
+            },
+            "candidate_total": {
+              "p50_calls": 4,
+              "p50_ns": 6673037
+            },
+            "bundle": {
+              "p50_calls": 1,
+              "p50_ns": 6337483
+            },
+            "prepare": {
+              "p50_calls": 1,
+              "p50_ns": 15975027
+            },
+            "commit_recovery": {
+              "p50_calls": 1,
+              "p50_ns": 25274089
+            },
+            "snapshot": {
+              "p50_calls": 2,
+              "p50_ns": 72411
+            },
+            "provenance_check": {
+              "p50_calls": 1,
+              "p50_ns": 5101617
+            },
+            "invoke_resolved": {
+              "p50_calls": 1,
+              "p50_ns": 6790116
+            }
+          }
+        }
+      },
+      "median_saved_ns": 1449922,
+      "memo_calls_per_measured_op": [
+        7
+      ],
+      "memo_renders_including_warmup": 0
+    },
+    {
+      "key": "n256-h8",
+      "samples_per_arm": 128,
+      "exact_archived_files": 692,
+      "measurements": {
+        "candidate": {
+          "p50_ns": 53415070,
+          "p95_ns": 58936538,
+          "restart_ns": 15207677427,
+          "phase_p50": {
+            "candidate_compute": {
+              "p50_calls": 1,
+              "p50_ns": 3837705
+            },
+            "candidate_budget": {
+              "p50_calls": 1,
+              "p50_ns": 694237
+            },
+            "candidate_memo": {
+              "p50_calls": 4,
+              "p50_ns": 6613756
+            },
+            "candidate_total": {
+              "p50_calls": 4,
+              "p50_ns": 6671324
+            },
+            "bundle": {
+              "p50_calls": 1,
+              "p50_ns": 6286042
+            },
+            "prepare": {
+              "p50_calls": 1,
+              "p50_ns": 19750362
+            },
+            "commit_recovery": {
+              "p50_calls": 1,
+              "p50_ns": 31997809
+            },
+            "snapshot": {
+              "p50_calls": 2,
+              "p50_ns": 78722
+            },
+            "provenance_check": {
+              "p50_calls": 1,
+              "p50_ns": 7977703
+            },
+            "invoke_resolved": {
+              "p50_calls": 1,
+              "p50_ns": 10118955
+            }
+          }
+        },
+        "control": {
+          "p50_ns": 56257456,
+          "p95_ns": 60375439,
+          "restart_ns": 15134111681,
+          "phase_p50": {
+            "candidate_compute": {
+              "p50_calls": 1,
+              "p50_ns": 3742462
+            },
+            "candidate_budget": {
+              "p50_calls": 1,
+              "p50_ns": 681410
+            },
+            "candidate_memo": {
+              "p50_calls": 4,
+              "p50_ns": 6505637
+            },
+            "candidate_total": {
+              "p50_calls": 4,
+              "p50_ns": 6559890
+            },
+            "bundle": {
+              "p50_calls": 1,
+              "p50_ns": 6136082
+            },
+            "prepare": {
+              "p50_calls": 1,
+              "p50_ns": 21010264
+            },
+            "commit_recovery": {
+              "p50_calls": 1,
+              "p50_ns": 33489435
+            },
+            "snapshot": {
+              "p50_calls": 2,
+              "p50_ns": 1570597
+            },
+            "provenance_check": {
+              "p50_calls": 1,
+              "p50_ns": 8198249
+            },
+            "invoke_resolved": {
+              "p50_calls": 1,
+              "p50_ns": 10218323
+            }
+          }
+        }
+      },
+      "median_saved_ns": 2842386,
+      "memo_calls_per_measured_op": [
+        7
+      ],
+      "memo_renders_including_warmup": 0
+    }
+  ]
+}

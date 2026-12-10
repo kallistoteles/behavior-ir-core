@@ -1,0 +1,38 @@
+--- a/crates/behavior-core/src/semantic/module.rs
++++ b/crates/behavior-core/src/semantic/module.rs
+@@ -539,6 +539,8 @@
+     pub(crate) hash: Hash,
+     /// Derived immutable memo; never part of module serialization or identity.
+     pub(crate) store_schema: std::sync::OnceLock<crate::schema::StoreSchema>,
++    /// Exact rendered wire for this immutable admitted module, including source metadata.
++    pub(crate) wire_json: std::sync::OnceLock<Arc<str>>,
+ }
+ 
+ impl Module {
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -1863,6 +1863,7 @@
+             .collect(),
+         hash: module_hash,
+         store_schema: std::sync::OnceLock::new(),
++        wire_json: std::sync::OnceLock::new(),
+     })
+ }
+ 
+--- a/crates/behavior-core/src/serialize.rs
++++ b/crates/behavior-core/src/serialize.rs
+@@ -561,5 +561,12 @@
+ /// Canonical wire JSON of an admitted module.
+ pub fn to_wire_json(m: &Module) -> String {
+     // Values are strings, booleans, integers, and nulls only; canonicalization cannot fail.
+-    canonical::to_canonical_string(&to_wire_value(m)).unwrap_or_default()
+-}
++    m.wire_json
++        .get_or_init(|| {
++            canonical::to_canonical_string(&to_wire_value(m))
++                .unwrap_or_default()
++                .into()
++        })
++        .as_ref()
++        .to_owned()
++}

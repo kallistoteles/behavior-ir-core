@@ -40,11 +40,13 @@ Stage 157 borrows the exact rendered invocation and identities when native recon
 
 Stage 158 moves exact shallow candidate content into the governance claim and preserves the original memo key for strict-codec fallback. The full-transition medians changed from 57.91 to 54.77 ms at eight starting steps, from 59.45 to 59.84 ms in the first 128-step pair and from 58.83 to 56.03 ms in the reversed pair. Exact original observations and fresh recovery matched throughout. All three large candidate medians remain above 50 ms on isolated tmpfs. [Owned governance candidate](status-158-owned-governance.md)
 
+Stage 159 retains the exact rendered program on its admitted module. Paired tmpfs medians changed from 56.26 to 53.42 ms with eight starting steps and from 54.58 to 53.65 ms with 128. The candidate served seven wire requests per measured transition from the retained bytes. Native metadata, concurrent first-use and original observation checks pass. The current candidate inventory is refreshed. [Exact module rendering](status-159-exact-module-wire.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
 | --- | --- | --- |
-| FR-001 complete language/action coverage | Open | The refreshed inventory binds all 15 tracked families and formats 0.4–0.8 to the exact Stage 157 draft tree. Complete result, error, identity and Safety comparisons with applicable actual-source evidence are still required for T016 and T047. [Candidate inventory](evidence/resident157/coverage-candidate-summary.json) |
+| FR-001 complete language/action coverage | Open | The refreshed inventory binds all 15 tracked families and formats 0.4–0.8 to the exact Stage 159 candidate tree. Complete result, error, identity and Safety comparisons with applicable actual-source evidence are still required for T016 and T047. [Candidate inventory](evidence/resident159/coverage-candidate-summary.json) |
 | FR-002 exact semantics and observations | Open | Native compatibility and full original-result comparisons pass within their recorded scopes. General first-error, bounded arithmetic, simultaneous effects, canonical command multiplicities and all eight observations still require actual-source composition. |
 | FR-003 justified reuse authority | Open | Native retained snapshots/prepared evaluation and dependency reuse exist. Complete release/program/history/dependency authority and source-bound P3 remain open. |
 | FR-004 actual-source P1–P8 | Open | The narrow normalized037 result and later helper/model laws remain valid within their stated premises. Complete admission translation090 fails; The full Iterator matrix diagnostics do not establish native refinement; Map step091 has eight scoped equations and private model092 has three Type0 equations. General normalization, execution, views, Session, repository, observations, history and composition remain required. See [correspondence](contracts/correspondence.md). |

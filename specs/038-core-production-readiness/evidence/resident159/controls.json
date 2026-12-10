@@ -1,0 +1,66 @@
+{
+  "format": "core038.resident159-exact-wire-controls.v1",
+  "fixtures": [
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/wire/valid/ledger.json",
+      "bytes": 3412,
+      "sha256": "afc1a226e3116d3ecf0262bb7eb74bdcffdb7990a641cd4fa30c6f15505122dc"
+    },
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/wire/valid/accounts.json",
+      "bytes": 8471,
+      "sha256": "4650b7120ad183e34afa88bd171c46cec42c06c4ad1cadceb2fc094e2eb17999"
+    },
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/wire/valid/orders.json",
+      "bytes": 27290,
+      "sha256": "439dd291ad20ee88a19107963be2cd0f5dc5be09161e3758c7d99f0f4defaee7"
+    },
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/migration/modules/cultures_v1.json",
+      "bytes": 3937,
+      "sha256": "3dc193630cedc49bb63d815012796a4e48cf7e037d5963c866d5bad4cdba171b"
+    },
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/migration/modules/cultures_v2.json",
+      "bytes": 3814,
+      "sha256": "fbb08583ed02967f6ba3e8b8586b9d8385ba0c77752f712820f1bb3e85bbc9e8"
+    },
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/reads/modules/lab.json",
+      "bytes": 10493,
+      "sha256": "876f4e693dde07c947909dc41a97bfe47a315040284a769b232064387b504435"
+    },
+    {
+      "path": "/dev/shm/core038-resident158/sources/tests/fixtures/commands/modules/receipt.json",
+      "bytes": 1295,
+      "sha256": "a5962d71c3cc5b0e8434fd6a5455cc3e096653ee6cf5f3cc755e21db7756f642"
+    }
+  ],
+  "arms": {
+    "control": {
+      "output": {
+        "bytes": 144926,
+        "sha256": "f47fe294b853f8a0391d88388d446a07fd152af35e1bff9f036dcb40e68266cb"
+      },
+      "core": {
+        "bytes": 15800160,
+        "sha256": "2cf2e4bf95bd3e30002d6490ae017f52c5b0a17457c9a99218fd393760ed97b6"
+      }
+    },
+    "candidate": {
+      "output": {
+        "bytes": 144926,
+        "sha256": "f47fe294b853f8a0391d88388d446a07fd152af35e1bff9f036dcb40e68266cb"
+      },
+      "core": {
+        "bytes": 15855612,
+        "sha256": "19b07150db303aa46a0a4515fd0d007ba7976087207b32abd56f8745d3624382"
+      }
+    }
+  },
+  "same_behavior_changed_metadata_keeps_distinct_wire": true,
+  "actual_cold_scope_calls": 16,
+  "actual_cold_scope_renders": 1,
+  "independent_cold_and_warm_clones_preserve_full_rendering": true
+}
