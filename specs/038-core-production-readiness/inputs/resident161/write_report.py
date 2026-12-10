@@ -37,6 +37,14 @@ def main():
     [a, b, c, d] = summary["quantiles"]
     assert [row["arm"] for row in (a, b, c, d)] == ["files", "wal", "wal", "files"]
     samples = lambda row: ms(row["latency"]["total_ns"]["p50"])
+    cleanup = ""
+    receipt = HERE / "reclamation.json"
+    if receipt.is_file():
+        reclaimed = json.loads(data(receipt))
+        assert reclaimed["archive"] == archive["archive"] and reclaimed["removed_files"] == archive["record_count"]
+        megabytes = reclaimed["observed_net_reclaimed_bytes"] / 1e6
+        cleanup = (f"\nAfter verifying the published archive byte for byte, the closed probe directory was reclaimed. "
+                   f"The data volume regained {megabytes:.2f} MB. [Reclamation receipt](evidence/resident161/reclamation.json)\n")
     result = f"""# Durable WAL publication with separate recovery support
 
 On the local ext4 data volume, the median for the two durable writes fell from **{samples(a)} to {samples(b)} ms** in the first pair and from **{samples(d)} to {samples(c)} ms** in the reverse pair. The WAL path committed original recovery support first and published the event in a separate transaction. The experiment replayed exact, previously validated 256-object Stage 160 products at the storage seam. Core evaluation and response delivery were outside the interval. [Measurements](evidence/resident161/result.json.gz) · [Independent recheck](evidence/resident161/independent.json)
@@ -62,6 +70,7 @@ The integration seam is Journal's durable document storage. Keep Session's origi
 Expose the alternate storage format explicitly on a fresh owned root. Validate the format marker before opening, refuse mixed formats and keep the existing file reader for existing roots. Verify writer connection settings, retain the shared action and migration operation ID namespace and charge the database and WAL to the same storage ceiling. Test original initialization, all recovery kinds, exact-parent conflicts, uncertain acknowledgments, profile and historical program changes, checkpoint pressure and full end-to-end comparisons before qualification. The full ext4 latency distribution, Rust integration, source correspondence and deployment qualification remain open. [Production storage contract](contracts/journal.md) · [Recovery contract](contracts/recovery.md)
 
 The verified archive preserves the exact bytes and modes of {archive['record_count']} closed storage files. Its restoration manifest binds every entry. [Closed storage archive](evidence/resident161/closed-storage.tar.xz) · [Archive manifest](evidence/resident161/archive-manifest.json)
+{cleanup}
 
 {hosted['sentence']} [Stage 160 CI](https://github.com/kallistoteles/behavior-ir-core/actions/runs/48445042434) · [Hosted binding](evidence/resident161/hosted-status.json)
 

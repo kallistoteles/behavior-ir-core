@@ -29,6 +29,9 @@ Expose the alternate storage format explicitly on a fresh owned root. Validate t
 
 The verified archive preserves the exact bytes and modes of 212 closed storage files. Its restoration manifest binds every entry. [Closed storage archive](evidence/resident161/closed-storage.tar.xz) · [Archive manifest](evidence/resident161/archive-manifest.json)
 
+After verifying the published archive byte for byte, the closed probe directory was reclaimed. The data volume regained 87.52 MB. [Reclamation receipt](evidence/resident161/reclamation.json)
+
+
 The Stage 160 external consumer passed. Its repository gate remains in progress. [Stage 160 CI](https://github.com/kallistoteles/behavior-ir-core/actions/runs/48445042434) · [Hosted binding](evidence/resident161/hosted-status.json)
 
 The production-readiness ledger remains at **15 of 52 tasks complete**. [Readiness ledger](readiness.md)
