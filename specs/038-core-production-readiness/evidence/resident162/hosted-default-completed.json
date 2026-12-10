@@ -1,0 +1,66 @@
+{
+  "format": "core038.resident162-hosted-default-completed.v1",
+  "run": 48451101405,
+  "head": "b2af109a19c10af4318663721822183882eabccd",
+  "merge": "2b191b6b0fc2223bf2dcf3b0e91f92e35f3ef879",
+  "tree": "7f169b9de76b9d879df709bf1f1a4f894c337ee0",
+  "scope": "Default repository gates and independent consumer. WAL feature exercised by the separate native enabled tests.",
+  "gates": [
+    "cargo fmt",
+    "clippy",
+    "cargo test",
+    "prepared state work",
+    "incremental validation work",
+    "cargo build",
+    "determinism check",
+    "boundary",
+    "public surface",
+    "external consumer",
+    "workflows",
+    "terms",
+    "script tests"
+  ],
+  "checks": [
+    {
+      "id": 148827216699,
+      "name": "gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 148827217182,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "repository": {
+    "passed_rust_occurrences": 2002,
+    "ignored_rust_occurrences": 34,
+    "failed_rust_occurrences": 0
+  },
+  "consumer": {
+    "passed_rust_occurrences": 143,
+    "ignored_rust_occurrences": 0,
+    "failed_rust_occurrences": 0
+  },
+  "log_excerpt": [
+    "2026-12-10T01:46:17.7361777Z 2b191b6b0fc2223bf2dcf3b0e91f92e35f3ef879",
+    "2026-12-10T01:46:53.9080075Z gates: cargo fmt",
+    "2026-12-10T01:46:56.0507263Z gates: clippy",
+    "2026-12-10T01:47:28.9095882Z gates: cargo test",
+    "2026-12-10T02:12:19.1155323Z gates: prepared state work",
+    "2026-12-10T02:12:33.3804353Z gates: incremental validation work",
+    "2026-12-10T02:13:28.7182635Z gates: cargo build",
+    "2026-12-10T02:13:29.1427957Z gates: determinism check",
+    "2026-12-10T02:15:44.1822146Z gates: boundary",
+    "2026-12-10T02:15:49.6942666Z gates: public surface",
+    "2026-12-10T02:15:49.7311592Z gates: external consumer",
+    "2026-12-10T02:16:58.6390776Z gates: workflows",
+    "2026-12-10T02:16:58.7072863Z gates: terms",
+    "2026-12-10T02:16:58.7175050Z gates: script tests",
+    "2026-12-10T02:18:35.7229447Z gates: OK",
+    "2026-12-10T01:46:19.4225799Z 2b191b6b0fc2223bf2dcf3b0e91f92e35f3ef879",
+    "2026-12-10T01:48:15.9245257Z check-consumer: OK"
+  ]
+}
