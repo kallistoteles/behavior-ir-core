@@ -1,0 +1,349 @@
+--- a/crates/behavior-store/src/documents.rs
++++ b/crates/behavior-store/src/documents.rs
+@@ -225,6 +225,7 @@
+ 
+ /// The domain-tagged hash of a serializable document.
+ pub fn hash_of<T: Serialize>(tag: &str, doc: &T) -> R<String> {
++        let _trace = crate::trace194::time("document_hash");
+     let value = document_hash_input(doc)?;
+     document_hash(tag, &value).map_err(|e| StoreError::BundleInvalid(e.to_string()))
+ }
+@@ -719,6 +720,7 @@
+     pub(crate) fn governance_candidate_shared(
+         &self,
+     ) -> R<std::sync::Arc<behavior_verify::governance::trusted::GovernanceCandidate>> {
++        let _trace = crate::trace194::time("candidate_total");
+         if self.format != TAG_COMMIT_BUNDLE_V2 {
+             return Err(StoreError::Contract {
+                 code: "HISTORY_FORMAT_UPGRADE_REQUIRED",
+--- a/crates/behavior-store/src/documents/candidate_memo.rs
++++ b/crates/behavior-store/src/documents/candidate_memo.rs
+@@ -70,6 +70,7 @@
+     }
+ }
+ fn eligible(pre_codec_content: Option<&Json>, candidate: &GovernanceCandidate) -> bool {
++        let _trace = crate::trace194::time("candidate_budget");
+     if pre_codec_content.is_none()
+         && let Some(bytes) = candidate.memo_encoded_len()
+     {
+@@ -81,6 +82,7 @@
+         && serde_json::to_writer(&mut budget, candidate.as_json_ref()).is_ok()
+ }
+ fn compute(content: Json) -> R<(GovernanceCandidate, Option<Json>)> {
++        let _trace = crate::trace194::time("candidate_compute");
+     #[cfg(all(test, feature = "validation-work"))]
+     NORMALIZATION_WORK.with(|count| count.set(count.get().saturating_add(1)));
+     #[cfg(feature = "validation-work")]
+@@ -99,6 +101,7 @@
+     record: &Json,
+     read_facts: &Json,
+ ) -> R<Arc<GovernanceCandidate>> {
++        let _trace = crate::trace194::time("candidate_memo");
+     let memo = ACTIVE.with(|active| active.borrow().clone());
+     let hit = memo.as_ref().and_then(|memo| {
+         let memo = memo.lock().ok()?;
+--- a/crates/behavior-store/src/journal.rs
++++ b/crates/behavior-store/src/journal.rs
+@@ -205,6 +205,7 @@
+         Ok(backend)
+     }
+     fn lock(&self) -> Result<File, BackendError> {
++        let _trace = crate::trace194::time("journal_lock");
+         let file = OpenOptions::new()
+             .read(true)
+             .write(true)
+@@ -259,6 +260,7 @@
+         Ok(Some(entry))
+     }
+     fn refresh(&self, cache: &mut InMemoryBackend) -> Result<(), BackendError> {
++        let _trace = crate::trace194::time("journal_refresh");
+         if cache.head()?.is_none() {
+             match self.read_entry(0)? {
+                 Some(Entry::Creation {
+@@ -321,6 +323,7 @@
+         input: CommitRecord<'_>,
+         head: &Head,
+     ) -> Result<CasOutcome, BackendError> {
++        let _trace = crate::trace194::time("journal_commit");
+         self.with_cache(|cache| {
+             cache.commit_with_publication(expected, versions, removals, refs, input, head, || {
+                 self.publish_transition(input, head)?;
+@@ -331,6 +334,7 @@
+         })
+     }
+     fn publish_transition(&self, input: CommitRecord<'_>, head: &Head) -> Result<(), BackendError> {
++        let _trace = crate::trace194::time("journal_event");
+         let filename = name(input.record().position);
+         if let CommitRecord::Hashed(record) = input
+             && let Some(text) = record.journal_text()
+@@ -351,12 +355,13 @@
+         filename: &str,
+         entry: &T,
+     ) -> Result<(), BackendError> {
+-        let value = serde_json::to_value(entry).map_err(error)?;
+-        let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;
++        let _trace = crate::trace194::time("journal_general_publication");
++        let value = { let _trace = crate::trace194::time("journal_serde"); serde_json::to_value(entry).map_err(error)? };
++        let bytes = { let _trace = crate::trace194::time("journal_canonical"); behavior_core::canonical::to_canonical_string(&value).map_err(error)? };
+         self.publish_bytes(filename, &bytes, || {
+             // Check the original reader's compatibility after the size and
+             // destination checks and before staging anything.
+-            drop(behavior_core::canonical::strict_value(value).map_err(error)?);
++            { let _trace = crate::trace194::time("journal_reader_guard"); drop(behavior_core::canonical::strict_value(value).map_err(error)?) };
+             Ok(())
+         })
+     }
+@@ -367,6 +372,7 @@
+         bytes: &str,
+         validate_reader: impl FnOnce() -> Result<(), BackendError>,
+     ) -> Result<(), BackendError> {
++        let _trace = crate::trace194::time("journal_publish_bytes");
+         if bytes.len() as u64 > MAX_ENTRY_BYTES {
+             return Err(error("journal entry exceeds 32MiB"));
+         }
+@@ -398,13 +404,13 @@
+             boundary("after-partial-write", filename)?;
+             file.write_all(&bytes.as_bytes()[split..]).map_err(error)?;
+             boundary("after-complete-write", filename)?;
+-            file.sync_all().map_err(error)?;
++            { let _trace = crate::trace194::time("journal_file_sync"); file.sync_all().map_err(error)? };
+             boundary("after-file-sync", filename)?;
+             boundary("before-rename", filename)?;
+             std::fs::rename(&temp, &destination).map_err(error)?;
+             boundary("after-rename", filename)?;
+             boundary("before-directory-sync", filename)?;
+-            self.directory.sync_all().map_err(error)?;
++            { let _trace = crate::trace194::time("journal_directory_sync"); self.directory.sync_all().map_err(error)? };
+             boundary("after-directory-sync", filename)
+         })();
+         drop(file);
+@@ -427,6 +433,7 @@
+         id: &str,
+         record: &crate::recovery::RecoveryRecord,
+     ) -> Result<(), BackendError> {
++        let _trace = crate::trace194::time("journal_support");
+         crate::recovery::validate_id(id)?;
+         self.with_cache(|cache| {
+             if cache.genesis()?.is_none() {
+--- a/crates/behavior-store/src/lib.rs
++++ b/crates/behavior-store/src/lib.rs
+@@ -168,3 +168,49 @@
+         )
+     }
+ }
++
++/// Private diagnostic for inclusive timings in the exact resident operation.
++#[doc(hidden)]
++pub mod trace194 {
++    use std::{cell::RefCell, collections::BTreeMap, time::Instant};
++
++    type Timings = BTreeMap<&'static str, (u64, u64)>;
++    thread_local! {
++        static ACTIVE: RefCell<Option<Timings>> = const { RefCell::new(None) };
++    }
++
++    pub struct Span {
++        phase: &'static str,
++        started: Instant,
++    }
++
++    pub fn begin() {
++        ACTIVE.with(|active| {
++            assert!(active.borrow_mut().replace(BTreeMap::new()).is_none());
++        });
++    }
++
++    pub fn finish() -> Timings {
++        ACTIVE.with(|active| active.borrow_mut().take().expect("active trace"))
++    }
++
++    pub(crate) fn time(phase: &'static str) -> Option<Span> {
++        ACTIVE.with(|active| active.borrow().is_some()).then(|| Span {
++            phase,
++            started: Instant::now(),
++        })
++    }
++
++    impl Drop for Span {
++        fn drop(&mut self) {
++            let duration = u64::try_from(self.started.elapsed().as_nanos()).expect("bounded time");
++            ACTIVE.with(|active| {
++                if let Some(timings) = active.borrow_mut().as_mut() {
++                    let (count, nanos) = timings.entry(self.phase).or_default();
++                    *count += 1;
++                    *nanos += duration;
++                }
++            });
++        }
++    }
++}
+--- a/crates/behavior-store/src/recovery.rs
++++ b/crates/behavior-store/src/recovery.rs
+@@ -49,6 +49,7 @@
+             &behavior_core::eval::prepared::CheckedEvaluation,
+         )>,
+     ) -> crate::documents::R<Self> {
++        let _trace = crate::trace194::time("provenance_check");
+         let invalid = || crate::documents::StoreError::Contract {
+             code: "SESSION_OPERATION_PROVENANCE_INVALID",
+             message: "original program/diagnostics cannot be restored exactly".into(),
+--- a/crates/behavior-store/src/store.rs
++++ b/crates/behavior-store/src/store.rs
+@@ -1382,6 +1382,7 @@
+ 
+     /// The store's schema at `position`, which `module` must declare exactly (FR-005).
+     fn bind_schema(&self, module: &Module, position: u64) -> R<SchemaRef> {
++        let _trace = crate::trace194::time("bind_schema");
+         let at = self.schema_at_position(position)?;
+         let m = schema(module);
+         if m.hash != at.hash {
+@@ -1397,6 +1398,7 @@
+         at: &StateRef,
+         schema: &SchemaRef,
+     ) -> R<SnapshotIdentity> {
++        let _trace = crate::trace194::time("snapshot_identity");
+         let record = if at.position == 0 {
+             self.store_id.clone()
+         } else {
+@@ -1447,6 +1449,7 @@
+         at: &StateRef,
+         schema: &SchemaRef,
+     ) -> R<Arc<SeedFacts>> {
++        let _trace = crate::trace194::time("snapshot");
+         let identity = self.snapshot_identity(module, at, schema)?;
+         #[cfg(test)]
+         if incremental::reference_enabled() {
+@@ -1504,6 +1507,7 @@
+         parent: &crate::documents::HistoryRef,
+         original: &behavior_core::invocation::InvocationRecord,
+     ) -> R<(String, crate::recovery::RecoveryProvenance)> {
++        let _trace = crate::trace194::time("provenance");
+         let observation = original.to_json_string();
+         let behavior = behavior_core::serialize::to_wire_json(module);
+         let retained = self.validated.lock().ok().and_then(|cache| {
+@@ -1545,6 +1549,7 @@
+ 
+     /// Reference implementation: always materializes and checks the complete universe.
+     fn validate_snapshot_full(&self, module: &Module, position: u64) -> R<SeedFacts> {
++        let _trace = crate::trace194::time("snapshot_full");
+         let mut keys = BTreeSet::new();
+         let mut versions = Vec::new();
+         let mut references = Vec::new();
+@@ -2128,6 +2133,7 @@
+         evidence: Option<Evidence>,
+         evaluated_hash: Option<&str>,
+     ) -> R<CommitBundle> {
++        let _trace = crate::trace194::time("bundle");
+         #[cfg(test)]
+         replay_tests::note_bundle();
+         let mut touched = BTreeMap::new();
+@@ -2294,6 +2300,7 @@
+         at: Option<&StateRef>,
+         mode: ExecutionMode<'_>,
+     ) -> R<Invocation> {
++        let _trace = crate::trace194::time("invoke");
+         let _document_scope = self.document_scope();
+         use behavior_core::invocation::{capability_params, invoke_resolved, refusal_record};
+         let head = self.head()?;
+@@ -2369,7 +2376,7 @@
+             backend: &self.backend,
+             position: at.position,
+         };
+-        let (record, observed) = match mode {
++        let (record, observed) = { let _trace = crate::trace194::time("invoke_resolved"); match mode {
+             ExecutionMode::Fresh => {
+                 if let Some((prepared, _)) = self.prepared_for(&snapshot) {
+                     let (record, observed, checked) =
+@@ -2394,7 +2401,7 @@
+                 )
+                 .map_err(|error| invalid(error.to_string()))?
+             }
+-        };
++        } };
+         // Only fresh invocation can construct commit authority. Replay still
+         // establishes the same historical snapshot/bindings/facts and record.
+         let bundle = if matches!(mode, ExecutionMode::Fresh)
+@@ -2448,6 +2455,7 @@
+         bundle: &CommitBundle,
+         context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,
+     ) -> R<Committed> {
++        let _trace = crate::trace194::time("store_commit");
+         let _document_scope = self.document_scope();
+         let v2 = self.genesis.evidence_policy.as_trusted().is_some();
+         if v2 != (bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2) {
+@@ -3463,6 +3471,7 @@
+         Vec<WriteEntry>,
+         Json,
+     )> {
++        let _trace = crate::trace194::time("rederive");
+         if schema(module).hash != at_schema.hash {
+             return Err(schema_mismatch(at_schema, &schema(module)));
+         }
+@@ -3880,6 +3889,7 @@
+     context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,
+     time: &str,
+ ) -> R<Option<String>> {
++        let _trace = crate::trace194::time("decision_evidence");
+     let behavior = module.behavior_version();
+     if record["behavior_version"] != behavior
+         || candidate.subject() != json!({"behavior_hash":behavior})
+--- a/crates/behavior-store/src/store/incremental/mod.rs
++++ b/crates/behavior-store/src/store/incremental/mod.rs
+@@ -37,6 +37,7 @@
+         // required record hash. These are native results, never bundle claims.
+         known_hashes: Option<(&str, &str)>,
+     ) -> R<Option<Pending>> {
++        let _trace = crate::trace194::time("local_child");
+         // Unsupported modules receive no carry evidence. Preserve the original
+         // early reference fallback before parsing/hashing or rereading a parent
+         // whose validity cannot be promoted. The union retains 015 locality.
+@@ -170,6 +171,7 @@
+         removals: &[EntityKey],
+         references: &[RefChange],
+     ) {
++        let _trace = crate::trace194::time("carry_child");
+         let cache = self.validated.get_mut().unwrap_or_else(|p| p.into_inner());
+         let Some(p) = pending else { return };
+         if !removals.is_empty()
+--- a/crates/behavior-store/src/store/session.rs
++++ b/crates/behavior-store/src/store/session.rs
+@@ -157,6 +157,7 @@
+         MigrationSession::prepare(self, target, migration, commit_time)
+     }
+     fn require_current(&mut self) -> R<()> {
++        let _trace = crate::trace194::time("require_current");
+         match self.store.current_history() {
+             Ok(actual) if actual == self.history => Ok(()),
+             Ok(_) => {
+@@ -188,6 +189,7 @@
+         commit_time: &str,
+         evidence: Option<Evidence>,
+     ) -> R<&InvocationRecord> {
++        let _trace = crate::trace194::time("prepare");
+         let _document_scope = self.store.document_scope();
+         let parent = self.begin_prepare()?;
+         let invocation = self.store.invoke(
+@@ -367,6 +369,7 @@
+         Ok(self.accepted(&parent, publication))
+     }
+     fn accepted(&mut self, parent: &HistoryRef, publication: Committed) -> Confirmed {
++        let _trace = crate::trace194::time("confirm");
+         let history = HistoryRef {
+             format: "behavior.history_ref.v1".into(),
+             store: parent.store.clone(),
+@@ -442,6 +445,7 @@
+     /// a fresh message/sink: a failed sink may retain a partial prefix. Flush
+     /// acknowledges the supplied sink, not filesystem durability or business I/O.
+     pub fn deliver<W: Write>(&mut self, out: &mut W) -> Result<Confirmed, DeliveryError> {
++        let _trace = crate::trace194::time("deliver");
+         let fail = |confirmed: Option<Confirmed>, source: io::Error| DeliveryError {
+             confirmed: confirmed.map(Box::new),
+             source,
+@@ -574,6 +578,7 @@
+     /// any Store attempt. On support error, repeat this method with the same ID.
+     /// Once Store was attempted, use retry_pending for that exact original.
+     pub fn commit_with_recovery(&mut self, operation_id: &str) -> R<Confirmed> {
++        let _trace = crate::trace194::time("commit_recovery");
+         let _document_scope = self.store.document_scope();
+         crate::recovery::validate_id(operation_id)
+             .map_err(|error| contract("SESSION_OPERATION_ID_INVALID", error.0))?;

@@ -1,0 +1,386 @@
+{
+  "format": "core038.attribution194-build.v1",
+  "source": {
+    "commit": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+    "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c"
+  },
+  "changed": {
+    "crates/behavior-store/src/documents.rs": {
+      "original": {
+        "blob": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+        "bytes": 41686,
+        "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+      },
+      "instrumented": {
+        "bytes": 41810,
+        "sha256": "b26fc0b7e64087f425249333955cbb515bf76a900f05bab8d7cd77df18daa3e9"
+      }
+    },
+    "crates/behavior-store/src/documents/candidate_memo.rs": {
+      "original": {
+        "blob": "b8b7705d1b44114bb00d1b49b69003675cda3b3b",
+        "bytes": 5564,
+        "sha256": "b5d61b286284d713adfc648f1e467d59d910dfb88d411dd8af0dc3337e979af7"
+      },
+      "instrumented": {
+        "bytes": 5755,
+        "sha256": "ffdb1b9b7bc6c4efc18b24d7ca596599817b64b16334e7b52b7378c253972546"
+      }
+    },
+    "crates/behavior-store/src/journal.rs": {
+      "original": {
+        "blob": "6bb20626e9f97d73601d6af6fb90ce3ebb448ece",
+        "bytes": 56003,
+        "sha256": "6d2ac16f328f183f7ed46a2e877efa4ce656d3985e7acf31d5dcac8a3e3c736f"
+      },
+      "instrumented": {
+        "bytes": 56765,
+        "sha256": "f5b432a5cd3d8556936abb05b0015874bbe80771af7b70f98b1b22e2b3e61f1a"
+      }
+    },
+    "crates/behavior-store/src/lib.rs": {
+      "original": {
+        "blob": "c3a2c473c95e60346a990020d1bbcf7eeaebac33",
+        "bytes": 7538,
+        "sha256": "7d259a3ded272b40a3ef58e527bd2c6a579c8c5aeab5c5cc958c0daaf186e73e"
+      },
+      "instrumented": {
+        "bytes": 8906,
+        "sha256": "0666e20859407ccc2bda8fae9ad3e3f9762645ea1376adb899aa3bdbb3f5c54e"
+      }
+    },
+    "crates/behavior-store/src/recovery.rs": {
+      "original": {
+        "blob": "0f5fd3da0c57c329b3373c1bf0ff224f17d45786",
+        "bytes": 8131,
+        "sha256": "f8580e4ad159e3bb31f05c4280e51ac2ffd9741dd3dbf2fc44a9a74a5b19f38e"
+      },
+      "instrumented": {
+        "bytes": 8195,
+        "sha256": "df7b82e85a3011229f97ff340eb45b1124d0665a7ef5537927b162e7487c84be"
+      }
+    },
+    "crates/behavior-store/src/store.rs": {
+      "original": {
+        "blob": "a7bb90c31bb8009f77fee60300ff5703ec980c2d",
+        "bytes": 155552,
+        "sha256": "dd8ae881090591f3326e1dc5e3ea619f395f2b40d7d71494c6ecd83a8769a9bc"
+      },
+      "instrumented": {
+        "bytes": 156199,
+        "sha256": "de495b7fc3570fe55d2f3d9e73f218634f2b65c639137f782e8a8c8cbd9194b5"
+      }
+    },
+    "crates/behavior-store/src/store/incremental/mod.rs": {
+      "original": {
+        "blob": "df0f1fbfcf49474d4e56e8ee05f67e26ed5a97ba",
+        "bytes": 11114,
+        "sha256": "523f2b5f405bd77f93948ffd59ecdb8c9094341e9c534fec15bee230ab1ee677"
+      },
+      "instrumented": {
+        "bytes": 11232,
+        "sha256": "d73b153038b983b1c10cbc6d1a39682de9c0e6f931d70480eba1d1bce83eeccd"
+      }
+    },
+    "crates/behavior-store/src/store/session.rs": {
+      "original": {
+        "blob": "13375697c398c153facf4bc9576f10764578bc67",
+        "bytes": 39118,
+        "sha256": "b0a00af9664c09d7ee734c3cd1198b21cf2df697536fe817f153f4e8120758f1"
+      },
+      "instrumented": {
+        "bytes": 39409,
+        "sha256": "fb0e26d447d3b4a28abfb90d04eae6bb0c9f5d5c4d4696d86bd8dbb6eb3c962c"
+      }
+    }
+  },
+  "patch": {
+    "bytes": 15417,
+    "sha256": "721492950b3e3577be60bcd85f08fed84b6bbdc49224c41d9f1c7ebe0e92b558"
+  },
+  "trace": {
+    "bytes": 1367,
+    "sha256": "ea3130c8a2bbc0a91cfbc7f9cd432cd76687e05f4cbe9242687937b93588ed28"
+  },
+  "harness": {
+    "main.rs": {
+      "bytes": 15967,
+      "sha256": "503e11e475c779389239fcde25af499f141c68aadb919b982fda0ae87a3e2131"
+    },
+    "capture.rs": {
+      "bytes": 3995,
+      "sha256": "1595d6d787b289f564473bac619f5e1e2d87f45d0d12ffbdf7551a8fe8cb725a"
+    },
+    "observation.rs": {
+      "bytes": 2419,
+      "sha256": "db27c940e90635b76824842f74e117275957aa14cb6fd860efe9df1d23e9b0c9"
+    },
+    "ld8.rs": {
+      "bytes": 8017,
+      "sha256": "8647f281f054b91dbe542fa90146aee7ab5391f0eaff5e9003e9bda35cdd80f0"
+    }
+  },
+  "commands": {
+    "behavior_store": {
+      "elapsed_ns": 43973562649,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_store",
+        "--edition=2024",
+        "/dev/shm/core038-attribution194/sources/crates/behavior-store/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values(\"validation-work\"))",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_core=/dev/shm/core038-attribution194/build/libbehavior_core.rlib",
+        "--extern",
+        "behavior_verify=/dev/shm/core038-attribution194/build/libbehavior_verify.rlib",
+        "--extern",
+        "num_bigint=/dev/shm/core038-compose178/registry/libnum_bigint-cf253e64613f2791.rmeta",
+        "--extern",
+        "num_integer=/dev/shm/core038-compose178/registry/libnum_integer-af4d79c76361cc47.rmeta",
+        "--extern",
+        "num_traits=/dev/shm/core038-compose178/registry/libnum_traits-03635127edd66d6b.rmeta",
+        "--extern",
+        "serde=/dev/shm/core038-compose178/registry/libserde-181e2bbbfb2ab4e4.rmeta",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "--extern",
+        "sha2=/dev/shm/core038-compose178/registry/libsha2-712c41dfb3dc9ff2.rmeta",
+        "--extern",
+        "thiserror=/dev/shm/core038-compose178/registry/libthiserror-95163b2631cd35c7.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=attribution194_behavior_store",
+        "-Ldependency=/dev/shm/core038-attribution194/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-attribution194/build/libbehavior_store.rlib",
+        "-Ldependency=/dev/shm/core038-attribution194/build"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-attribution194/sources/crates/behavior-store",
+        "CARGO_PKG_VERSION": "0.16.0"
+      }
+    },
+    "behavior_engine": {
+      "elapsed_ns": 712752860,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_engine",
+        "--edition=2024",
+        "/dev/shm/core038-attribution194/sources/crates/behavior-engine/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values())",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_core=/dev/shm/core038-attribution194/build/libbehavior_core.rlib",
+        "--extern",
+        "behavior_store=/dev/shm/core038-attribution194/build/libbehavior_store.rlib",
+        "--extern",
+        "behavior_verify=/dev/shm/core038-attribution194/build/libbehavior_verify.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=attribution194_behavior_engine",
+        "-Ldependency=/dev/shm/core038-attribution194/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-attribution194/build/libbehavior_engine.rlib",
+        "-Ldependency=/dev/shm/core038-attribution194/build"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-attribution194/sources/crates/behavior-engine",
+        "CARGO_PKG_VERSION": "0.16.0"
+      }
+    },
+    "behavior_models": {
+      "elapsed_ns": 72331917131,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_models",
+        "--edition=2024",
+        "/dev/shm/core038-endpoint145-build/model-source/crates/behavior-models/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values())",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_engine=/dev/shm/core038-attribution194/build/libbehavior_engine.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "--extern",
+        "thiserror=/dev/shm/core038-compose178/registry/libthiserror-95163b2631cd35c7.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=attribution194_behavior_models",
+        "-Ldependency=/dev/shm/core038-attribution194/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-attribution194/build/libbehavior_models.rlib",
+        "-Ldependency=/dev/shm/core038-attribution194/build"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-endpoint145-build/model-source/crates/behavior-models",
+        "CARGO_PKG_VERSION": "0.16.0",
+        "BEHAVIOR_CORE_RELEASE_COMMIT": "63a8c164523275e06ac1d7dc5330db4a899c9d99",
+        "BEHAVIOR_CORE_RELEASE_VERSION": "0.16.0"
+      }
+    },
+    "candidate_endpoint079": {
+      "elapsed_ns": 45437546051,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "candidate_endpoint079",
+        "--edition=2024",
+        "/dev/shm/core038-attribution194/harness/main.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "bin",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values())",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_engine=/dev/shm/core038-attribution194/build/libbehavior_engine.rlib",
+        "--extern",
+        "behavior_models=/dev/shm/core038-attribution194/build/libbehavior_models.rlib",
+        "--extern",
+        "serde=/dev/shm/core038-compose178/registry/libserde-181e2bbbfb2ab4e4.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib",
+        "--extern",
+        "sha2=/dev/shm/core038-compose178/registry/libsha2-712c41dfb3dc9ff2.rlib",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=attribution194_candidate_endpoint079",
+        "-Ldependency=/dev/shm/core038-attribution194/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-attribution194/build/endpoint",
+        "-Ldependency=/dev/shm/core038-attribution194/build",
+        "--extern",
+        "behavior_store=/dev/shm/core038-attribution194/build/libbehavior_store.rlib",
+        "--extern",
+        "behavior_core=/dev/shm/core038-attribution194/build/libbehavior_core.rlib"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-attribution194/harness",
+        "CARGO_PKG_VERSION": "0.0.0"
+      }
+    }
+  },
+  "artifacts": {
+    "behavior_store": {
+      "path": "/dev/shm/core038-attribution194/build/libbehavior_store.rlib",
+      "bytes": 13999216,
+      "sha256": "b6488caace37080bd2b15454241132eab2e2c91bcdf234562d32a0f09e062ec5"
+    },
+    "behavior_engine": {
+      "path": "/dev/shm/core038-attribution194/build/libbehavior_engine.rlib",
+      "bytes": 99158,
+      "sha256": "34555a05cc92d16fcefc46592b1a3ae17a474e642a306276d00ee10a0a35674f"
+    },
+    "behavior_models": {
+      "path": "/dev/shm/core038-attribution194/build/libbehavior_models.rlib",
+      "bytes": 9405308,
+      "sha256": "07c2128ea8bc1403f71fecc18cd5c7ac87219504c8eeb8495be7606a6b7da335"
+    },
+    "candidate_endpoint079": {
+      "path": "/dev/shm/core038-attribution194/build/endpoint",
+      "bytes": 12862496,
+      "sha256": "1af8174c234daddc3e83e69c7b423a8d427db3d379e83919aa1cb724513abdf9"
+    }
+  }
+}
