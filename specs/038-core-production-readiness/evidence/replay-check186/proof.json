@@ -1,0 +1,65 @@
+{
+  "format": "core038.replay-check186-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "Replay": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Replay.olean",
+        "Replay.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Correct": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Correct.olean",
+        "Correct.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "d5b46b28d2c308e4470d824c5de76af624d0a98b94abc6f3869d78120e99748c"
+    },
+    "Fixture": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Fixture.olean",
+        "Fixture.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "6c8a1f2682b34cba9f739089a87e2b9d0d3f188cf0ed1233c3f966263d896c7a"
+    }
+  },
+  "checked_roots": 8,
+  "axioms": [
+    "'Correct.retain_only_after_success' depends on axioms: [propext]",
+    "'Correct.read_failure_preserved' does not depend on any axioms",
+    "'Correct.absent_saved_is_original' does not depend on any axioms",
+    "'Correct.independent_owner_is_original' depends on axioms: [propext]",
+    "'Correct.equal_owner_reuses_exact_result' depends on axioms: [propext]",
+    "'Correct.fresh_read_preserves_validation' depends on axioms: [propext]",
+    "'Correct.preserves_state_checks' depends on axioms: [propext]",
+    "'Correct.state_failure_after_cache_hit' depends on axioms: [propext]"
+  ],
+  "expected_types_checked": true,
+  "adverse_orderings_rejected": 2
+}
