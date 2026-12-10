@@ -62,6 +62,8 @@ Stage 168 keeps one resident Session through creates, removals and changed query
 
 Stage 169 removes a redundant shallow JSON validation pass in an isolated Journal trial. The native controls, full observations, archived products and fresh recovery match. Isolated support publication saves approximately 0.8 ms, while the paired end-to-end median increases from 45.64 to 48.35 ms. The release choice stays on the existing encoder. [One-pass Journal trial](status-169-one-pass-journal-encoding.md)
 
+Stage 170 establishes the retained-child decision under explicit identity and ownership premises. Seven checked Lean roots cover selection, later-position cache misses and untouched rows. The verbatim Rust transfer bodies agree with an independent decision rule on all 16,384 finite inputs, and record and epoch mutations are caught. Complete P3 dependency and representation refinement, backend and release qualification are open. [Source-bound retained-child checks](status-170-retained-child-proof.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

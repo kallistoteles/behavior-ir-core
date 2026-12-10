@@ -1,0 +1,170 @@
+{
+  "format": "core038.carry170-result.v1",
+  "scope": "Extracted guard decision and verbatim native transfer bodies with explicit stand-in data and ownership fields",
+  "production_acceptance": false,
+  "cases": 16384,
+  "decisions": {
+    "discarded": 8174,
+    "installed": 18,
+    "kept": 8192
+  },
+  "commands": {
+    "lean-generated": {
+      "argv": [
+        "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+        "-j",
+        "1",
+        "-s",
+        "8192",
+        "-M",
+        "1024",
+        "-DwarningAsError=true",
+        "-o",
+        "NativeCarry.olean",
+        "NativeCarry.lean"
+      ],
+      "status": 0,
+      "duration_ns": 605634703,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean-contract": {
+      "argv": [
+        "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+        "-j",
+        "1",
+        "-s",
+        "8192",
+        "-M",
+        "1024",
+        "-DwarningAsError=true",
+        "-o",
+        "Contract.olean",
+        "Contract.lean"
+      ],
+      "status": 0,
+      "duration_ns": 4395610169,
+      "stdout": "900acd39d2d71e50b8730db8dd77be267e74b03fd8bba3c802840af70ef27842",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean-check": {
+      "argv": [
+        "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+        "-j",
+        "1",
+        "-s",
+        "8192",
+        "-M",
+        "1024",
+        "-DwarningAsError=true",
+        "Check.lean"
+      ],
+      "status": 0,
+      "duration_ns": 444667920,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean-negative": {
+      "argv": [
+        "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+        "-j",
+        "1",
+        "-s",
+        "8192",
+        "-M",
+        "1024",
+        "-DwarningAsError=true",
+        "FalseClaims.lean"
+      ],
+      "status": 1,
+      "duration_ns": 434631074,
+      "stdout": "fdfbfa5725ca548692ad5b36b318207cc9bb79967fa3cc157d30b5a2cf0fb281",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "overflow-checks=yes",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "native.rs",
+        "-o",
+        "/dev/shm/core038-carry170/native"
+      ],
+      "status": 0,
+      "duration_ns": 4273424833,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "1394b1be25a59169ab2de234a8f7a4aee0209bdc5a2f7ab84560e2baf985af02"
+    },
+    "native": {
+      "argv": [
+        "/dev/shm/core038-carry170/native"
+      ],
+      "status": 0,
+      "duration_ns": 46936220,
+      "stdout": "ffdb822bc49f602d660c2db0bcf8f991c768d3448056648b98d1231a6d0a15e2",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "mutation_record-build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "overflow-checks=yes",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "--cfg",
+        "mutation_record",
+        "native.rs",
+        "-o",
+        "/dev/shm/core038-carry170/mutation_record"
+      ],
+      "status": 0,
+      "duration_ns": 4276925884,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "d554cc8c3689876d466ca7a6810b669f5e9957a73d43617e340c7d6a98b13bc2"
+    },
+    "mutation_record": {
+      "argv": [
+        "/dev/shm/core038-carry170/mutation_record"
+      ],
+      "status": 1,
+      "duration_ns": 14899351,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "f24823ff7ea197cb58fef65cd3153ebf8e215375ec66db1148f853bd079f4d6c"
+    },
+    "mutation_epoch-build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=2",
+        "-C",
+        "overflow-checks=yes",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "--cfg",
+        "mutation_epoch",
+        "native.rs",
+        "-o",
+        "/dev/shm/core038-carry170/mutation_epoch"
+      ],
+      "status": 0,
+      "duration_ns": 4299016979,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "1394b1be25a59169ab2de234a8f7a4aee0209bdc5a2f7ab84560e2baf985af02"
+    },
+    "mutation_epoch": {
+      "argv": [
+        "/dev/shm/core038-carry170/mutation_epoch"
+      ],
+      "status": 1,
+      "duration_ns": 27599466,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "65cbcd7db6770b17ce891a14f274c098dc2be70c4c4f09191f4bc69aae6a982b"
+    }
+  }
+}
