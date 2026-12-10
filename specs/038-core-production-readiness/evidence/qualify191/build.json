@@ -1,0 +1,812 @@
+{
+  "format": "core038.qualify191-build.v1",
+  "production_acceptance": false,
+  "source": {
+    "commit": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+    "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c"
+  },
+  "parent": {
+    "commit": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+    "tree": "9591a1a0e869d5052fe00a4c86d2b4d716fadec5"
+  },
+  "native_inputs": {
+    "Cargo.lock": {
+      "blob": "0780a992ef05e514726501f423bc802c7a889b7b",
+      "bytes": 28167,
+      "sha256": "9c0a8fdf3ec777f8fbf11dc8320199297553a94ba1b5dcf7949804fbe09af454"
+    },
+    "Cargo.toml": {
+      "blob": "e38fe6826fc215d3a7197a464488d3140b198cc8",
+      "bytes": 685,
+      "sha256": "50aff76d1b4c0c87f643d9c06ebbf18f7cd11a1893089447ec4c68517066e8c6"
+    },
+    "crates/behavior-core/Cargo.toml": {
+      "blob": "e19fb6b4bb85ecfe6e6cc521ecf8e4f996743c0d",
+      "bytes": 436,
+      "sha256": "455614d48e0d7a02c38bdb101053e06aefc8206953d95025b671f14eaa9e334b"
+    },
+    "crates/behavior-core/src/admit/bounds.rs": {
+      "blob": "b505a6737082f989cf2fac7de427c9e2e2aeb112",
+      "bytes": 18196,
+      "sha256": "efb08835921ed257334d4b0caa00f0155de5b036af66614ea7df36ed3cb1641c"
+    },
+    "crates/behavior-core/src/admit/graph.rs": {
+      "blob": "d00f037f1e6ad1fa21f9b3060d4b91e24b1f7652",
+      "bytes": 4950,
+      "sha256": "6fdfbdc2a3a5fa7e9e9a63607d5507dd1de4a0718f3eb6e21a2b2fb011edb1ac"
+    },
+    "crates/behavior-core/src/admit/hash.rs": {
+      "blob": "7fe45f210e24083471b5c95f611bb3dc5dea2820",
+      "bytes": 22267,
+      "sha256": "d10f43b8f8263890b92bd546ceead336f3e6ed91dda4b752daf7b64fc385cd09"
+    },
+    "crates/behavior-core/src/admit/mod.rs": {
+      "blob": "5ece69c2e036998c3dd90ba6451a55d48142228d",
+      "bytes": 7540,
+      "sha256": "4573b1951654a7c48f7584fea2cd0e1354f7b546980578096df4f8209a3bbb64"
+    },
+    "crates/behavior-core/src/admit/resolve.rs": {
+      "blob": "b55966620c9191b39d1698caff7abc6d47466106",
+      "bytes": 21926,
+      "sha256": "a76c6346ab30b9e3a3d3c8fe026525e823e25b79b71f10f321aff91836dbaf08"
+    },
+    "crates/behavior-core/src/admit/typecheck.rs": {
+      "blob": "43ad224f9183b78d5c2c57aff9142eb8ebac0e6b",
+      "bytes": 84056,
+      "sha256": "4bdc07df5124ccae8dec1617f5025c6a1c38ee2d66a78a39725b4b126657e9b8"
+    },
+    "crates/behavior-core/src/builder.rs": {
+      "blob": "261ec2bfc3bfd077b4f9da5a2840c0bb6b9aedee",
+      "bytes": 50389,
+      "sha256": "c2369dc1fabbdf1751dadb731eb6eb1d40d93d76a43edb73eee28e6c4db38fe9"
+    },
+    "crates/behavior-core/src/canonical.rs": {
+      "blob": "e808ce1b1c0d3d7d150a8dad449a5852e059b6c9",
+      "bytes": 9883,
+      "sha256": "2f7ee065e67887d309c34ed7664576a19a9a872afc06cac247235c978d375022"
+    },
+    "crates/behavior-core/src/commands.rs": {
+      "blob": "67a15a55d2f3bd6f08abcfeb95018ed566e5ff6c",
+      "bytes": 23689,
+      "sha256": "020496ea5abd6cc86d938998393ea47e5d0c8ce616b14e1970d740a60e36ab61"
+    },
+    "crates/behavior-core/src/decimal.rs": {
+      "blob": "3810b7f3a2aa445b5f28da472acf054dfdb556ca",
+      "bytes": 5492,
+      "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+    },
+    "crates/behavior-core/src/eval.rs": {
+      "blob": "8c6490d4e1ca510457fd1df0ca4f104541e15842",
+      "bytes": 170716,
+      "sha256": "32fb860ca10bd48bc605f49e3a99cdc9e40adbdf80b34602205b884a1491b82c"
+    },
+    "crates/behavior-core/src/eval/prepared.rs": {
+      "blob": "f5b6b88fbda7c340e74059adcb83bebb7a30a828",
+      "bytes": 19643,
+      "sha256": "9fab02161b450361788f5d24f99a07dad671ab09770e57f1a48042f7fc3b6290"
+    },
+    "crates/behavior-core/src/eval/prepared_tests.rs": {
+      "blob": "0e8ce02bb4c0049a1952875a0ebd9a455c7635af",
+      "bytes": 24761,
+      "sha256": "6b7807fab44f1a06cd2eba06a93f3a39f2410b528a68d0408312fb7435d12762"
+    },
+    "crates/behavior-core/src/eval/work.rs": {
+      "blob": "6694c0d0b2951acd0ddd500e2865673913a8c831",
+      "bytes": 1989,
+      "sha256": "e85e2b8f821dc72cb7c9e31672909fe6e76f50e40a19c9b69d628d6f2f35f80b"
+    },
+    "crates/behavior-core/src/exact.rs": {
+      "blob": "0aa8c3f219bcda71dfc193b5d6d0df05fb44f875",
+      "bytes": 9378,
+      "sha256": "881a9aeec5992cac298ec45a58f0a8d080074187f1be3eb40be04e5406e80fdd"
+    },
+    "crates/behavior-core/src/facts.rs": {
+      "blob": "0764ab2fcbeb593ef5be51bf20be4bce7c452bf0",
+      "bytes": 26194,
+      "sha256": "388a46dd2821c605b43bec597bde7c6072a5df5ec393a90325042a68763c0d48"
+    },
+    "crates/behavior-core/src/incremental_proof/delta.rs": {
+      "blob": "138f9a79a90b4693230c44459176865b912cb602",
+      "bytes": 1873,
+      "sha256": "314b469a6a754ddf0fe1b9a99ff21ea4679fe134abfcbdb70b4a64fe266b727f"
+    },
+    "crates/behavior-core/src/incremental_proof/mod.rs": {
+      "blob": "7bbcbd9b1fe8e2088d43f7dad2c3f8dde5be420a",
+      "bytes": 12904,
+      "sha256": "c93618fdffeb88bb45c192e31ae2b431986f99d45864177373d2993ccc64a24d"
+    },
+    "crates/behavior-core/src/incremental_proof/operator_inventory.rs": {
+      "blob": "f68ffd20e08992d99a48284f982828f34af35c4a",
+      "bytes": 2320,
+      "sha256": "66333958fea6966182d1e1d594a4c9da3c42a28bda3a45fd152e8476d07aa0b3"
+    },
+    "crates/behavior-core/src/intent.rs": {
+      "blob": "942a50b98a4456d02859c3e4803a54bd6912a4ee",
+      "bytes": 10537,
+      "sha256": "9bb7410c0878e1915e483b70ab7a91dcbc69e930a7c740f8c05ce02052381300"
+    },
+    "crates/behavior-core/src/invocation.rs": {
+      "blob": "0872a172fd0e2d82eedeae4e1dd5987634ef2ddf",
+      "bytes": 61610,
+      "sha256": "084682ffb0248abe004b7b3f4082c64a665edc201129b4f6974e815c610000a5"
+    },
+    "crates/behavior-core/src/invocation/replay.rs": {
+      "blob": "3e5b9010312319782cae2a3763d7f260646a201a",
+      "bytes": 29747,
+      "sha256": "da7f09f034bbc2ef6d69fdafe2ce06196ec6936a897e6656df062fa2fc1011c7"
+    },
+    "crates/behavior-core/src/lib.rs": {
+      "blob": "a555cba8b66e36e40c4ceb922b278979a2a893ee",
+      "bytes": 2424,
+      "sha256": "0af812796693f55661f89bf0c59a96bc618d76d665a2a1950190a7acba223698"
+    },
+    "crates/behavior-core/src/migration/admit.rs": {
+      "blob": "7a70effc2c929376db15c8adf7deb6ee4facf165",
+      "bytes": 23913,
+      "sha256": "a3b422b71e37476f7d6e461e5f8b2c6ae6764afe0a029c2a21542ed8c8703dca"
+    },
+    "crates/behavior-core/src/migration/apply.rs": {
+      "blob": "4b634cea210cb57afd0ccef711677cb95b801235",
+      "bytes": 20913,
+      "sha256": "aad968ee1074749a94598e43b8cdcd745b3560486a898dc7829454d709b195ea"
+    },
+    "crates/behavior-core/src/migration/mod.rs": {
+      "blob": "069ff98c8a9028bcdbe250b4f4cc661fd7109d7e",
+      "bytes": 5768,
+      "sha256": "4a864638e4d8e0405f62911d1cfd7f70672bbccb59bb6b89159c412bee1a89ed"
+    },
+    "crates/behavior-core/src/migration/wire.rs": {
+      "blob": "6324a451390809c921bc5effbdb8d386aa0fbcb4",
+      "bytes": 5961,
+      "sha256": "9ce7242251988c7222ee8d8a948462c311db7094024b2dc711de4ce1f571215e"
+    },
+    "crates/behavior-core/src/pretty.rs": {
+      "blob": "c731a67f3276bcac1fbca60c719f8a607b254124",
+      "bytes": 8127,
+      "sha256": "3df4602f0d571327eebd8fe144cbf23753cb92a0de47f8fbdb01227b6a934aa9"
+    },
+    "crates/behavior-core/src/read.rs": {
+      "blob": "c08b182bf86f66defc797dd3c5dd0453a51a4505",
+      "bytes": 38338,
+      "sha256": "260e3b4afa6ff9f3d778eaae27a9d365b2d0fe8f5b359ecfbcf70b3361be15af"
+    },
+    "crates/behavior-core/src/read/replay_tests.rs": {
+      "blob": "ebc57f25f9e7555fb35dbfc3d2674169478a67e7",
+      "bytes": 8035,
+      "sha256": "1d990811574fd356ebc41b9012c6e1cf3892669220a0c07d3801bd0c896d5524"
+    },
+    "crates/behavior-core/src/record.rs": {
+      "blob": "dccffec9e97f50499b9c57ab3070e9ccc307d08f",
+      "bytes": 69618,
+      "sha256": "4f839a53c2f53ed016c7b32094f094c760ec355ec2f0bd2e02594c9e46fa16e5"
+    },
+    "crates/behavior-core/src/schema.rs": {
+      "blob": "07f48a2037e8fbad11c17f58d49fc89cb6c16b78",
+      "bytes": 2243,
+      "sha256": "393e19206651fc6d34af5968bceab21109eb0cf2df1e1e09114080d7ea2c7918"
+    },
+    "crates/behavior-core/src/semantic/expr.rs": {
+      "blob": "4a8309fe693188a7c2ea28652d6e52e4010d2b90",
+      "bytes": 7329,
+      "sha256": "e84d6b965c20e49330ad6ef719ee86a85143901b338a6079b4387bcce1311da7"
+    },
+    "crates/behavior-core/src/semantic/mod.rs": {
+      "blob": "2a0f132e61e3537f0e0cbf4fdbb5675563ccb9a2",
+      "bytes": 561,
+      "sha256": "20c8154f68fff6f4bedf6ee892714667a7f8f8f64f624fa7fa0d5f943c00e953"
+    },
+    "crates/behavior-core/src/semantic/module.rs": {
+      "blob": "81324020f21ce1f45e5b5e3d1865a14957fbfd5c",
+      "bytes": 18202,
+      "sha256": "9bccc468fd8f2a687ba8c4e4e514853b733f03a1356d2636c0353dc547ab583b"
+    },
+    "crates/behavior-core/src/semantic/types.rs": {
+      "blob": "0f301923064fc2f7cc795dfedad58f2a3044f4cf",
+      "bytes": 22565,
+      "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+    },
+    "crates/behavior-core/src/semantic/value.rs": {
+      "blob": "986d2d9e0c84b1679f97cbdd6d259586a612700f",
+      "bytes": 4202,
+      "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+    },
+    "crates/behavior-core/src/serialize.rs": {
+      "blob": "a94e5e31df343e4333bab39332b5867d04bdb4e4",
+      "bytes": 21305,
+      "sha256": "2a9f58aeb70bed8ae19d6f6a4539460cbdc67ea6f83938e7d59c421da9a6b706"
+    },
+    "crates/behavior-core/src/testing.rs": {
+      "blob": "24dbbf46a780375e4d9566ba17eba9d8c0af2a79",
+      "bytes": 5113,
+      "sha256": "6b1d024a87321c28e9e17cfd12d015a372a567f8eabc52d093b8094f0402b247"
+    },
+    "crates/behavior-core/src/wire.rs": {
+      "blob": "881631954bcfb838ba6d9a22691aa6df0e905653",
+      "bytes": 51134,
+      "sha256": "56c7b0ec3dfd01b65bb6e0c6ca802f5d74418bd2fb371fb318f3a71b40f5aed3"
+    },
+    "crates/behavior-engine/Cargo.toml": {
+      "blob": "457e2c30e618637a4e5c598cc93016410104cffa",
+      "bytes": 326,
+      "sha256": "48494fc7860ea4d86d7a4ecd8aa6ad783560afb735868fa45a4128a3d7d73db2"
+    },
+    "crates/behavior-engine/src/lib.rs": {
+      "blob": "4ce699591c34a4fc0350e8211fdc2bc88328e2da",
+      "bytes": 10461,
+      "sha256": "1069630bb970ecf5ded5f386da85966a95fba1ecc61af719ec63978f23cfa452"
+    },
+    "crates/behavior-store/Cargo.toml": {
+      "blob": "8448ca1aad1d3d72b0d631ca514f32df0e034206",
+      "bytes": 492,
+      "sha256": "71f59decbe64ae643a7de648087bd0d644e7acf68c73f20e73490da557e25af4"
+    },
+    "crates/behavior-store/src/commands.rs": {
+      "blob": "b3aa1b475a544aef08c152d79c77cb6bf46f9318",
+      "bytes": 10537,
+      "sha256": "4f95097fd63133086b9c246bfc8833a43f6cff50f3f30e854d7032b49aa0b0a1"
+    },
+    "crates/behavior-store/src/conformance.rs": {
+      "blob": "660608e91a1c24de3fdf8b4cefb0dda30bf9b781",
+      "bytes": 71321,
+      "sha256": "00a42691289bcc0cdf6e5a18c0a5d654827ededa6790be25ecb665b79c242df8"
+    },
+    "crates/behavior-store/src/conformance/creation.rs": {
+      "blob": "041f8892177c7f7b3f1266647a79db1e053d69e5",
+      "bytes": 56218,
+      "sha256": "d64efacc6b62a28c3344c8bdcb7c7633314a3084a72873b72ed98b4ca7cd5062"
+    },
+    "crates/behavior-store/src/conformance/query_bundle_evidence_tests.rs": {
+      "blob": "5d9cba90234e98fd0163712a9564c29940768a47",
+      "bytes": 18226,
+      "sha256": "3f88c13ca68628a15780b0ba6c1111aa8a6b6d3b65595a8bb53a3e6aaeaa1ab3"
+    },
+    "crates/behavior-store/src/documents.rs": {
+      "blob": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+      "bytes": 41686,
+      "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+    },
+    "crates/behavior-store/src/documents/candidate_memo.rs": {
+      "blob": "b8b7705d1b44114bb00d1b49b69003675cda3b3b",
+      "bytes": 5564,
+      "sha256": "b5d61b286284d713adfc648f1e467d59d910dfb88d411dd8af0dc3337e979af7"
+    },
+    "crates/behavior-store/src/journal.rs": {
+      "blob": "6bb20626e9f97d73601d6af6fb90ce3ebb448ece",
+      "bytes": 56003,
+      "sha256": "6d2ac16f328f183f7ed46a2e877efa4ce656d3985e7acf31d5dcac8a3e3c736f"
+    },
+    "crates/behavior-store/src/lib.rs": {
+      "blob": "c3a2c473c95e60346a990020d1bbcf7eeaebac33",
+      "bytes": 7538,
+      "sha256": "7d259a3ded272b40a3ef58e527bd2c6a579c8c5aeab5c5cc958c0daaf186e73e"
+    },
+    "crates/behavior-store/src/memory.rs": {
+      "blob": "09a807ed42af26d380ba60c6b51bcf86069727a9",
+      "bytes": 20208,
+      "sha256": "ad4767e04672d5a1a20e40cf67e058fd6bb9727fa930a714c54d921be8156745"
+    },
+    "crates/behavior-store/src/muhash.rs": {
+      "blob": "b6f4990edd0620f9b3c396582d27109184843eea",
+      "bytes": 3720,
+      "sha256": "91e9e4716e414001aea08d56cdc64308f4ec6da6d281e9e429ca8f5ab60be344"
+    },
+    "crates/behavior-store/src/recovery.rs": {
+      "blob": "0f5fd3da0c57c329b3373c1bf0ff224f17d45786",
+      "bytes": 8131,
+      "sha256": "f8580e4ad159e3bb31f05c4280e51ac2ffd9741dd3dbf2fc44a9a74a5b19f38e"
+    },
+    "crates/behavior-store/src/replay.rs": {
+      "blob": "eb30e8fa16d2f18caedd7e6287822ae59ae895f1",
+      "bytes": 63495,
+      "sha256": "d7800bef7f141ec66d40e249c21f9b9b99b26b01fb83c744ee602eaad1df3d9a"
+    },
+    "crates/behavior-store/src/store.rs": {
+      "blob": "a7bb90c31bb8009f77fee60300ff5703ec980c2d",
+      "bytes": 155552,
+      "sha256": "dd8ae881090591f3326e1dc5e3ea619f395f2b40d7d71494c6ecd83a8769a9bc"
+    },
+    "crates/behavior-store/src/store/creation_tests.rs": {
+      "blob": "990563604b7306cb9705ed23c24169a140ae24c7",
+      "bytes": 10354,
+      "sha256": "cbf692366d84c28ed7879378775b8bcb215c645d0ddd13bcba56dbb73cf5a08a"
+    },
+    "crates/behavior-store/src/store/incremental/candidate.rs": {
+      "blob": "bd2cbac7490220764c6158750c2d8a2d6368469d",
+      "bytes": 2159,
+      "sha256": "68c25ad280c5baf2bd975e47790e6db8ca076d1a3af7104397c569411089ec51"
+    },
+    "crates/behavior-store/src/store/incremental/dependency.rs": {
+      "blob": "224be1304fe99d544479b78f15473313ab8da33f",
+      "bytes": 3336,
+      "sha256": "a29cfbb4a764b15921968e10d2bd92b04ecacbd8ae26bc3713333a7259418c48"
+    },
+    "crates/behavior-store/src/store/incremental/dependency/tests.rs": {
+      "blob": "3c64dfa1b90b0e0484b4bd03b3ad8c8bfd8385a2",
+      "bytes": 8521,
+      "sha256": "4665f8291fb8e0d5371a96cce3a010e7ba6881731ba6073aa2b4a55aa130aa52"
+    },
+    "crates/behavior-store/src/store/incremental/global_fixtures.rs": {
+      "blob": "1047b549ff20deea0b17c5437230a66f0699cde7",
+      "bytes": 3379,
+      "sha256": "e4029b58b2c1bd2a44cd9ff1fa469aa74ad8542a5632e909a2909a76b133d072"
+    },
+    "crates/behavior-store/src/store/incremental/global_tests.rs": {
+      "blob": "70ffbedb6639131c0f3079fa579ed3ce778dcc21",
+      "bytes": 3475,
+      "sha256": "6a889de87b2cd27976e8c0a82d1ba05270c310f866289769a00876dd177d1963"
+    },
+    "crates/behavior-store/src/store/incremental/mod.rs": {
+      "blob": "df0f1fbfcf49474d4e56e8ee05f67e26ed5a97ba",
+      "bytes": 11114,
+      "sha256": "523f2b5f405bd77f93948ffd59ecdb8c9094341e9c534fec15bee230ab1ee677"
+    },
+    "crates/behavior-store/src/store/incremental/research031_tests.rs": {
+      "blob": "857f77b908fea3c0b194b49c214ce2cf617b9f04",
+      "bytes": 7739,
+      "sha256": "64916a5b1cd4ea9ec8b7aaccc1397f26e4c92def48b9328d3d4efcb1cfa3cded"
+    },
+    "crates/behavior-store/src/store/incremental/research032_tests.rs": {
+      "blob": "98f6c2cb7fb8de51812a14106a63c2f5f4c48fb9",
+      "bytes": 4972,
+      "sha256": "7909aff1bd41602172850f8f993e51f3f0074347ae99d5a21b344c5e4f00f40d"
+    },
+    "crates/behavior-store/src/store/incremental/tests.rs": {
+      "blob": "e71ad06681ec570741e165a48958acb69bb67f2e",
+      "bytes": 30866,
+      "sha256": "fa96213bc9257505052e318232c832247e8e452e9e9c1459eb25ce78a1ba3a19"
+    },
+    "crates/behavior-store/src/store/incremental/workload_tests.rs": {
+      "blob": "b4cfafc5136c8efadcd3c87274260404687147bc",
+      "bytes": 40341,
+      "sha256": "946eeba39aca39fb73ed1693da1c17e280ed36e3e10c88ef18e9145af74d90af"
+    },
+    "crates/behavior-store/src/store/initialization.rs": {
+      "blob": "8f5edd18659c7e1d502f568e199e35bac05d5320",
+      "bytes": 13928,
+      "sha256": "554a4c243575eff2f86fb964d9eadd220af9f1cc14594b36a8634df8f13462bd"
+    },
+    "crates/behavior-store/src/store/local_validation.rs": {
+      "blob": "247c9354b3d1182b360540dc3495eec3f23e0080",
+      "bytes": 6373,
+      "sha256": "f91505671c224500e4873c0f7874350f89a619c24f2e5cfb723e5a9882268e9f"
+    },
+    "crates/behavior-store/src/store/replay_evidence.rs": {
+      "blob": "11fc96602582220766c0b74a3596153d8c9f8e68",
+      "bytes": 7061,
+      "sha256": "c7383624aa83155d9af786923525452d667f3711e64d43eeefbbea24ad38d640"
+    },
+    "crates/behavior-store/src/store/replay_tests.rs": {
+      "blob": "5b56db6cb6a66bb8861ed189e9b1df9a6c4b9a98",
+      "bytes": 15811,
+      "sha256": "033258357a075b819d488d0c46981cf2826082381c9db9ebf2dcd66e7cc73380"
+    },
+    "crates/behavior-store/src/store/session.rs": {
+      "blob": "13375697c398c153facf4bc9576f10764578bc67",
+      "bytes": 39118,
+      "sha256": "b0a00af9664c09d7ee734c3cd1198b21cf2df697536fe817f153f4e8120758f1"
+    },
+    "crates/behavior-store/src/store/session/migration.rs": {
+      "blob": "b9dffcfd9997815a5fb5af901a3d258ec281a20a",
+      "bytes": 21308,
+      "sha256": "5673a5e9fae68604a359e6ea240b0c4c539393604cfc2a493c40da0a4b53d177"
+    },
+    "crates/behavior-verify/Cargo.toml": {
+      "blob": "19fbac4788fca2bad729c6ac4da69ed8008e435c",
+      "bytes": 377,
+      "sha256": "e4830da7c8c07a5e7ef88c30805e8b9c2ddc613407266a3e05738200d2c7a8d6"
+    },
+    "crates/behavior-verify/src/cache.rs": {
+      "blob": "e92900b8fe1f382b2ca408ce62f63f5a97ec6d8c",
+      "bytes": 2313,
+      "sha256": "3acb3b217bacab99a110e563cd6e566bc44d49615841712245a8e247f9d5dbb4"
+    },
+    "crates/behavior-verify/src/checks.rs": {
+      "blob": "34601d55046f80c39f1f50f7b60c34c8c7bb74b2",
+      "bytes": 50773,
+      "sha256": "f35f66178c44a024dcc4c98024570b5e8e111ee5097d1c1921bf4eee205be98e"
+    },
+    "crates/behavior-verify/src/confirm.rs": {
+      "blob": "1488b010a4056734dd10d56d14ea839369572a3c",
+      "bytes": 16693,
+      "sha256": "92cc38598b84f12c89d37c3833379b378d58e9882a8cfc12dd4728feb5eb179e"
+    },
+    "crates/behavior-verify/src/encode.rs": {
+      "blob": "f72760598d49fb6b668c7aaee36d2d7d7466ff91",
+      "bytes": 74249,
+      "sha256": "3c930f6b828508c1daf9c53533fc48598e0977979239c143a3feb40a0eef0924"
+    },
+    "crates/behavior-verify/src/encode/count_congruence.rs": {
+      "blob": "d5e4c6abdfd6eee7c456350824c989845fbf9bc1",
+      "bytes": 22419,
+      "sha256": "6712f2d18cfa7ff77a091ca650c55d84fa4c3f2796026220eab3fd9f46d383da"
+    },
+    "crates/behavior-verify/src/encode/ref_world.rs": {
+      "blob": "0f3a81300f82a829d317f4a194970bea3a238d61",
+      "bytes": 15269,
+      "sha256": "acb453834538b58449e22aba179ae808c2b428bcd0712a7a5252ad86f601e8c7"
+    },
+    "crates/behavior-verify/src/encode/relational.rs": {
+      "blob": "e61bf06646f51e5afa5269027a1f273c698d47c1",
+      "bytes": 43020,
+      "sha256": "6cae8cbf7f239f0f4388b2bd2d21b41c9ebff340ca452ad0083061acfa8d35e5"
+    },
+    "crates/behavior-verify/src/governance.rs": {
+      "blob": "d0b52b9694b40264167ee4b8bbc51e3dc9bda86c",
+      "bytes": 26070,
+      "sha256": "e5ed6d37d50f2e45612198e023f62e9635d65c544ab46127794fe8b6c59fea02"
+    },
+    "crates/behavior-verify/src/governance/semantic_proof.rs": {
+      "blob": "c4b4c1e548a9fe2ba6423b12ffdc8a3cf6ff2e76",
+      "bytes": 18139,
+      "sha256": "0ee452f6be2d955874560386363be53e95af168d03a1aa793082827e6870e89d"
+    },
+    "crates/behavior-verify/src/governance/trusted.rs": {
+      "blob": "7cfc133c2ba923d0ff4a3c523ccf95e0844ecc99",
+      "bytes": 100701,
+      "sha256": "fc565f2a72d1f5a8ebd570b1d47100094343f144779d95155d34874c461b447d"
+    },
+    "crates/behavior-verify/src/governance/trusted/bundle_evidence.rs": {
+      "blob": "059a7d5030d9b602380acb3c051d0646e44678fe",
+      "bytes": 20492,
+      "sha256": "4425c56350ec5b316f64e77ab16b76359d8823e7eb3cf7bb23fe3b953f197def"
+    },
+    "crates/behavior-verify/src/hashing.rs": {
+      "blob": "114f442dd3eb384b4843bd1d606097ece3ece9a6",
+      "bytes": 3707,
+      "sha256": "14d6275a94e0ab14e33660696bbecd47067def14708355117769d459ae2c8b35"
+    },
+    "crates/behavior-verify/src/lib.rs": {
+      "blob": "911e2e7d19b7da76714e75c63f6dbe9b771f082c",
+      "bytes": 10278,
+      "sha256": "dc0770261b984206eb5e5d9beef3bd96fcdb1430c5752cb844d324505f503084"
+    },
+    "crates/behavior-verify/src/migration.rs": {
+      "blob": "efff4e9afd143ab6f8f59c4b45cfed759a1ecee3",
+      "bytes": 38101,
+      "sha256": "f941a1b897f297a74572490f0ce8d760263992123883f7b8c76715d8a341b6f9"
+    },
+    "crates/behavior-verify/src/reads.rs": {
+      "blob": "abe64883f94cd46ee09427741843c81cb5f19a27",
+      "bytes": 21655,
+      "sha256": "f78171ab6531329ce61822efcf3061fac5ec69b59142f5cbb677b52893d37e9c"
+    },
+    "crates/behavior-verify/src/smt.rs": {
+      "blob": "fb9d37831dd06ffcda28e8582ba9b925c37b0cfd",
+      "bytes": 9176,
+      "sha256": "96e4c4b77e4d275b1c7a165e1ee9b56a79c6e88f9de4aaf5f3e4818d852f0005"
+    },
+    "crates/behavior-verify/src/solver.rs": {
+      "blob": "d34056e1413ba6f968272d8d47be772a82e24d84",
+      "bytes": 13410,
+      "sha256": "8c0a606540bd8f9c220d2178f599f062eb1bd36dc68b12085cd251994ebeff61"
+    },
+    "tests/fixtures/commands/modules/receipt.json": {
+      "blob": "f5858a3ec974fc025af6e69c996fbd1d5acaedd0",
+      "bytes": 1295,
+      "sha256": "a5962d71c3cc5b0e8434fd6a5455cc3e096653ee6cf5f3cc755e21db7756f642"
+    },
+    "tests/fixtures/migration/modules/cultures_v1.json": {
+      "blob": "cb96efc16bb7d8fea608da835461b41d0e122e36",
+      "bytes": 3937,
+      "sha256": "3dc193630cedc49bb63d815012796a4e48cf7e037d5963c866d5bad4cdba171b"
+    },
+    "tests/fixtures/migration/modules/cultures_v2.json": {
+      "blob": "343be00213da2b9f94490e018f502cdb48ecd19f",
+      "bytes": 3814,
+      "sha256": "fbb08583ed02967f6ba3e8b8586b9d8385ba0c77752f712820f1bb3e85bbc9e8"
+    },
+    "tests/fixtures/migration/valid/cultures_v1_to_v2.json": {
+      "blob": "e65b488a841339ff8e4f156087d1ed04fc672384",
+      "bytes": 1591,
+      "sha256": "f9f14d7986ee7fffe5a907e31d84dbfe56523ffe5d473e110263a2e36879ed1c"
+    },
+    "tests/fixtures/reads/modules/lab.json": {
+      "blob": "c45d435a895a4423b28b6cd92addb86d32eb4bb0",
+      "bytes": 10493,
+      "sha256": "876f4e693dde07c947909dc41a97bfe47a315040284a769b232064387b504435"
+    },
+    "tests/fixtures/wire/valid/accounts.json": {
+      "blob": "be6eda5e2908b4dac959d9653d62d98065a428f4",
+      "bytes": 8471,
+      "sha256": "4650b7120ad183e34afa88bd171c46cec42c06c4ad1cadceb2fc094e2eb17999"
+    },
+    "tests/fixtures/wire/valid/ledger.json": {
+      "blob": "931891afb4246ddbe3a5b212ffde9c7194bb915b",
+      "bytes": 3412,
+      "sha256": "afc1a226e3116d3ecf0262bb7eb74bdcffdb7990a641cd4fa30c6f15505122dc"
+    },
+    "tests/fixtures/wire/valid/orders.json": {
+      "blob": "87e5a5fd4462daddd44d40ae553ade2a224d077b",
+      "bytes": 27290,
+      "sha256": "439dd291ad20ee88a19107963be2cd0f5dc5be09161e3758c7d99f0f4defaee7"
+    }
+  },
+  "profile": {
+    "bytes": 653,
+    "sha256": "283788163c06ca5da4a9488bcda5050592506189d585eeddcc826b238458aa23"
+  },
+  "source_store": {
+    "artifact": {
+      "path": "/dev/shm/core038-migration-index189/native-build/indexed-store/libbehavior_store.rlib",
+      "bytes": 13907680,
+      "sha256": "d1eef4d70e66a7e4e42d4b8e40b55f9d589cc0f89a9b835d5fe01102ca58fb24"
+    },
+    "compile": {
+      "elapsed_ns": 44819130820,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_store",
+        "--edition=2024",
+        "/dev/shm/core038-migration-index189/indexed-source/crates/behavior-store/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values(\"validation-work\"))",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_core=/dev/shm/core038-migration-index189/native-build/indexed-store/libbehavior_core.rlib",
+        "--extern",
+        "behavior_verify=/dev/shm/core038-migration-index189/native-build/indexed-store/libbehavior_verify.rlib",
+        "--extern",
+        "num_bigint=/dev/shm/core038-compose178/registry/libnum_bigint-cf253e64613f2791.rmeta",
+        "--extern",
+        "num_integer=/dev/shm/core038-compose178/registry/libnum_integer-af4d79c76361cc47.rmeta",
+        "--extern",
+        "num_traits=/dev/shm/core038-compose178/registry/libnum_traits-03635127edd66d6b.rmeta",
+        "--extern",
+        "serde=/dev/shm/core038-compose178/registry/libserde-181e2bbbfb2ab4e4.rmeta",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "--extern",
+        "sha2=/dev/shm/core038-compose178/registry/libsha2-712c41dfb3dc9ff2.rmeta",
+        "--extern",
+        "thiserror=/dev/shm/core038-compose178/registry/libthiserror-95163b2631cd35c7.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=migration_index189_indexed",
+        "-Ldependency=/dev/shm/core038-migration-index189/native-build/indexed-store",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-migration-index189/native-build/indexed-store/libbehavior_store.rlib",
+        "-Ldependency=/dev/shm/core038-migration-index189/native-build/indexed-store"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-migration-index189/indexed-source/crates/behavior-store",
+        "CARGO_PKG_VERSION": "0.16.0"
+      }
+    },
+    "patch": {
+      "bytes": 1817,
+      "sha256": "3f0d124c49781c559dd31135d976a99c6bc0133711d628fcc5d08909bdad3145"
+    }
+  },
+  "artifacts": {
+    "behavior_core": {
+      "path": "/dev/shm/core038-qualify191/build/libbehavior_core.rlib",
+      "bytes": 15813928,
+      "sha256": "d8a1844b68799aa3189e91ff5b6cd5f6b58a17766ecfd65c5791b77f98aee1fe"
+    },
+    "behavior_verify": {
+      "path": "/dev/shm/core038-qualify191/build/libbehavior_verify.rlib",
+      "bytes": 9910320,
+      "sha256": "9e8cf133fb5a7f2e535b326aa8c3aed762ec823e9cfb046ef36148445b7a52cf"
+    },
+    "behavior_store": {
+      "path": "/dev/shm/core038-qualify191/build/libbehavior_store.rlib",
+      "bytes": 13907680,
+      "sha256": "d1eef4d70e66a7e4e42d4b8e40b55f9d589cc0f89a9b835d5fe01102ca58fb24"
+    },
+    "behavior_engine": {
+      "path": "/dev/shm/core038-qualify191/build/libbehavior_engine.rlib",
+      "bytes": 99174,
+      "sha256": "2f6b8005656713f02217f226c94736e38ace051925201039ea7516ed3fd4227d"
+    },
+    "behavior_models": {
+      "path": "/dev/shm/core038-qualify191/build/libbehavior_models.rlib",
+      "bytes": 9404186,
+      "sha256": "5d4bb8606c2ee217d7b67aaad501c65ab3d645cdcc1c60cb8867b82a8ca2f158"
+    },
+    "candidate_endpoint079": {
+      "path": "/dev/shm/core038-qualify191/build/endpoint",
+      "bytes": 12829280,
+      "sha256": "e3f581591a3225653e351b93b41e31b4cfc6221cdb6c3076c4d95417495cfcbd"
+    }
+  },
+  "commands": {
+    "behavior_engine": {
+      "elapsed_ns": 705820169,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_engine",
+        "--edition=2024",
+        "/dev/shm/core038-migration-index189/indexed-source/crates/behavior-engine/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values())",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_core=/dev/shm/core038-qualify191/build/libbehavior_core.rlib",
+        "--extern",
+        "behavior_store=/dev/shm/core038-qualify191/build/libbehavior_store.rlib",
+        "--extern",
+        "behavior_verify=/dev/shm/core038-qualify191/build/libbehavior_verify.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=qualify191_behavior_engine",
+        "-Ldependency=/dev/shm/core038-qualify191/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-qualify191/build/libbehavior_engine.rlib",
+        "-Ldependency=/dev/shm/core038-qualify191/build"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-migration-index189/indexed-source/crates/behavior-engine",
+        "CARGO_PKG_VERSION": "0.16.0"
+      }
+    },
+    "behavior_models": {
+      "elapsed_ns": 73711580856,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_models",
+        "--edition=2024",
+        "/dev/shm/core038-endpoint145-build/model-source/crates/behavior-models/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values())",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_engine=/dev/shm/core038-qualify191/build/libbehavior_engine.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "--extern",
+        "thiserror=/dev/shm/core038-compose178/registry/libthiserror-95163b2631cd35c7.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=qualify191_behavior_models",
+        "-Ldependency=/dev/shm/core038-qualify191/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-qualify191/build/libbehavior_models.rlib",
+        "-Ldependency=/dev/shm/core038-qualify191/build"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-endpoint145-build/model-source/crates/behavior-models",
+        "CARGO_PKG_VERSION": "0.16.0",
+        "BEHAVIOR_CORE_RELEASE_COMMIT": "63a8c164523275e06ac1d7dc5330db4a899c9d99",
+        "BEHAVIOR_CORE_RELEASE_VERSION": "0.16.0"
+      }
+    },
+    "candidate_endpoint079": {
+      "elapsed_ns": 46362295506,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "candidate_endpoint079",
+        "--edition=2024",
+        "/dev/shm/core038-compose178/harness/main.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "bin",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values())",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_engine=/dev/shm/core038-qualify191/build/libbehavior_engine.rlib",
+        "--extern",
+        "behavior_models=/dev/shm/core038-qualify191/build/libbehavior_models.rlib",
+        "--extern",
+        "serde=/dev/shm/core038-compose178/registry/libserde-181e2bbbfb2ab4e4.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib",
+        "--extern",
+        "sha2=/dev/shm/core038-compose178/registry/libsha2-712c41dfb3dc9ff2.rlib",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=qualify191_candidate_endpoint079",
+        "-Ldependency=/dev/shm/core038-qualify191/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-qualify191/build/endpoint",
+        "-Ldependency=/dev/shm/core038-qualify191/build",
+        "--extern",
+        "behavior_store=/dev/shm/core038-qualify191/build/libbehavior_store.rlib",
+        "--extern",
+        "behavior_core=/dev/shm/core038-qualify191/build/libbehavior_core.rlib"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-compose178/harness",
+        "CARGO_PKG_VERSION": "0.0.0"
+      }
+    }
+  }
+}
