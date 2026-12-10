@@ -1,0 +1,153 @@
+{
+  "native_commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "tested_source": {
+    "crates/behavior-core/src/record.rs": {
+      "bytes": 72126,
+      "sha256": "e7c598eb1ba9c94b080e2184d7af224f7a8dcbb36930e2a3a7eff4d13534d1f7"
+    },
+    "crates/behavior-core/src/invocation.rs": {
+      "bytes": 61326,
+      "sha256": "407b2c7c19844822fcf05290571e8d19ce4e90f3f55fa2b2ced2f00fc8cd669d"
+    }
+  },
+  "fixtures": {
+    "crates/behavior-core/tests/support/commands.rs": {
+      "git_blob": "0c6f66af4d672eef02e1974abf925cae1888f72e",
+      "bytes": 5616,
+      "sha256": "e508466ec88b96f43208f6b87c3269985ac5e64cd7ebbd95e0d8855e82aed116"
+    },
+    "tests/fixtures/commands/invocations/receipt.json": {
+      "git_blob": "c49aa22ed32c2efe71f8d2575051e024ac885c8e",
+      "bytes": 151,
+      "sha256": "e01bdc1a1ba29500e04492bdde1f715a42b81416e7fa3fd840d68fdd3084b746"
+    },
+    "tests/fixtures/commands/modules/receipt.json": {
+      "git_blob": "f5858a3ec974fc025af6e69c996fbd1d5acaedd0",
+      "bytes": 1295,
+      "sha256": "a5962d71c3cc5b0e8434fd6a5455cc3e096653ee6cf5f3cc755e21db7756f642"
+    },
+    "tests/fixtures/commands/records/receipt.invocation.json": {
+      "git_blob": "1220f01b820ef0c5399abdc46609291aaf199979",
+      "bytes": 2045,
+      "sha256": "94d1f84a1d8fbda9af7adf5b4b99922ccce6c975b53c09d7ddceb39e82481acc"
+    },
+    "tests/fixtures/commands/snapshots/receipt.json": {
+      "git_blob": "62e2cf60c12a2d98edc4b3a1cfb05b02052e0182",
+      "bytes": 98,
+      "sha256": "7b17fef18f54e55ddecb97e0ed923de558613c6a73b3255bad7841a5bd47d23f"
+    },
+    "tests/fixtures/replay/018/records/M08-H-D.invocation.json": {
+      "git_blob": "37481174b4e41e2667f50f16d85845012ff50186",
+      "bytes": 1552,
+      "sha256": "22b495059ea409b743832de04138078bef829444461738e61c18cd61ea54200f"
+    },
+    "tests/fixtures/replay/018/rows/M08-H-D/module.json": {
+      "git_blob": "07b61ea45e010e2702d0d24bcd6356f9e572b42b",
+      "bytes": 1062,
+      "sha256": "c42377ba7ea8dd4087fa7368c00ab1f7ebcce1e2c9f48c9705d1246a565d25b0"
+    },
+    "tests/fixtures/soundness/module.json": {
+      "git_blob": "5afb05b8e28ef00f8c4b9984fc440b10c1eef5a7",
+      "bytes": 1446,
+      "sha256": "861d0f2e5fd908ea6818c4d5fb91771739c61d4b8ac96551da29a8f4b4f3a08b"
+    }
+  },
+  "compile": {
+    "elapsed_ns": 19262450399,
+    "exit_code": 0,
+    "rustc_argv": [
+      "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+      "--crate-name",
+      "behavior_core",
+      "--edition=2024",
+      "/dev/shm/core038-resident163/test-sources/crates/behavior-core/src/lib.rs",
+      "--error-format=json",
+      "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+      "--test",
+      "--emit=link",
+      "-C",
+      "opt-level=0",
+      "-C",
+      "embed-bitcode=no",
+      "-C",
+      "codegen-units=16",
+      "--deny=clippy::unwrap_used",
+      "--warn=unexpected_cfgs",
+      "--deny=clippy::expect_used",
+      "--check-cfg",
+      "cfg(core038_analysis)",
+      "-C",
+      "overflow-checks=on",
+      "--check-cfg",
+      "cfg(docsrs,test)",
+      "--check-cfg",
+      "cfg(feature, values(\"validation-work\"))",
+      "-C",
+      "strip=debuginfo",
+      "-L",
+      "dependency=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps",
+      "--extern",
+      "num_bigint=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_bigint-cf253e64613f2791.rlib",
+      "--extern",
+      "num_integer=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_integer-af4d79c76361cc47.rlib",
+      "--extern",
+      "num_rational=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_rational-b35c9123c2472056.rlib",
+      "--extern",
+      "num_traits=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libnum_traits-03635127edd66d6b.rlib",
+      "--extern",
+      "rust_decimal=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/librust_decimal-d63f9af4724380b5.rlib",
+      "--extern",
+      "serde=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde-181e2bbbfb2ab4e4.rlib",
+      "--extern",
+      "serde_json=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libserde_json-30d4ecabb5419899.rlib",
+      "--extern",
+      "sha2=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libsha2-712c41dfb3dc9ff2.rlib",
+      "--extern",
+      "thiserror=/var/tmp/behavior-ir-core036-v2/w039/target/release/deps/libthiserror-95163b2631cd35c7.rlib",
+      "-C",
+      "target-cpu=x86-64",
+      "-Cmetadata=resident163_core_tests",
+      "-Ldependency=/dev/shm/core038-resident163/test-build",
+      "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+      "-o",
+      "/dev/shm/core038-resident163/test-build/test-core",
+      "--extern",
+      "proptest=/dev/shm/core038-resident163/test-build/libproptest-3c16d4f8f41037f7.rlib",
+      "--extern",
+      "pretty_assertions=/dev/shm/core038-resident163/test-build/libpretty_assertions-de8ec19e87a75f21.rlib",
+      "--cfg",
+      "feature=\"validation-work\""
+    ],
+    "env": {
+      "CARGO_PKG_VERSION": "0.16.0",
+      "CARGO_MANIFEST_DIR": "/dev/shm/core038-resident163/test-sources/crates/behavior-core"
+    }
+  },
+  "binary": {
+    "bytes": 15985704,
+    "sha256": "778f4ee832c7f7cda535a0068a94241764ee7642c8857397558a2b42ace9982e"
+  },
+  "tests": {
+    "record::decoded_projection_tests": {
+      "passed": 6,
+      "log": {
+        "bytes": 738,
+        "sha256": "599d87246eee6c9dad240602666b18aceaaaaf35a9e68e2ef325640707d5366f"
+      }
+    },
+    "eval::prepared_tests::retained_invocation": {
+      "passed": 1,
+      "log": {
+        "bytes": 214,
+        "sha256": "4ddc6a0a36e4589024ebdd12165249edf952d0483a1cf98507dcc08108f8c080"
+      }
+    },
+    "invocation::replay::tests": {
+      "passed": 7,
+      "log": {
+        "bytes": 703,
+        "sha256": "a8373699ed384be2af38551b2cffc654d55cc4fdb7ee16d9aeb07081980ed73e"
+      }
+    }
+  }
+}

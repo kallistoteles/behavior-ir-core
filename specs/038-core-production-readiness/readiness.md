@@ -48,6 +48,8 @@ Stage 161 tests a SQLite WAL transport at the Journal storage seam with separate
 
 Stage 162 implements an opt-in Linux WAL transport inside the native Journal and Session. At 256 objects with eight starting steps, the 32 measured ext4 operations changed from 69.04/93.13 ms p50/p95 with files to 89.87/131.30 ms with WAL. Both arms preserve the archived canonical documents and recover the same response in a fresh process. The enabled and default Journal suites passed, including a real SQLite process-exit matrix. The cross-scale and production durability gates remain open. [Native WAL implementation and exact comparison](status-162-native-wal-journal.md)
 
+Stage 163 reuses one exact facts decode per measured invocation in the file-backed Session. The source-bound native checks and the narrow reuse theorem pass. In the two tmpfs pairs, recovery verification saves about 0.5–0.7 ms and total medians stay near 42 ms. The candidate reaches 76.60 / 111.53 ms p50/p95 in the ext4 diagnostic. The candidate is retained as research evidence. [Decoded recovery facts](status-163-reuse-decoded-recovery-facts.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

@@ -1,0 +1,286 @@
+{
+  "format": "core038.resident163-ext4-result.v1",
+  "base": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "filesystem": [
+    "/data",
+    "ext4",
+    "/dev/vdb"
+  ],
+  "status": "passed_diagnostic",
+  "profile": {
+    "bytes": 838,
+    "sha256": "6fdd37815e639971a732285b644e24fb91bcb774f346ae30affea408d9b70b36"
+  },
+  "build": {
+    "bytes": 33399,
+    "sha256": "d511b518266672554d50afdcd86182c25ceba7a78d77d30c5b83a6adedefaf29"
+  },
+  "harness": {
+    "bytes": 16688,
+    "sha256": "059f6f9d44fce9ab15ecc95b8dacde37addb5f6149b388c8a67de8f20bce36f6"
+  },
+  "production_acceptance": false,
+  "previous_file_control": {
+    "p50_ns": 69036382,
+    "p95_ns": 93131374,
+    "phase_p50_ns": {
+      "decode_ns": 45214,
+      "prepare_ns": 17461712,
+      "commit_with_recovery_ns": 46102146,
+      "delivery_ns": 5006384,
+      "audit_ns": 196658905,
+      "reference_ns": 139219635,
+      "product_plus_audit_ns": 267854659
+    },
+    "history_acquisition_ns": 646933343,
+    "establishment_ns": 852228109,
+    "cold_process_restart_ns": 5063576353,
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 917926872,
+        "including_audits_ns": 1133550890,
+        "operations": 1
+      },
+      {
+        "establishment_plus_native_operations_ns": 1474301287,
+        "including_audits_ns": 3031222467,
+        "operations": 8
+      },
+      {
+        "establishment_plus_native_operations_ns": 3193310564,
+        "including_audits_ns": 9460512469,
+        "operations": 32
+      }
+    ],
+    "end": {
+      "format": "behavior.history_ref.v1",
+      "position": 48,
+      "record": "sha256:4dfb69281e3076758eccdb73fbb627096b6c80f5d496350b7532ff362d3fb621",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "raw_timing": {
+      "bytes": 67032,
+      "sha256": "f2912391badffd881548307fe6bccce1ded79caf70c58db14f66980ab679a6ca"
+    },
+    "raw_restart": {
+      "bytes": 542,
+      "sha256": "fcb324953003f5fa726f05b2e669d378e3efda0d252fd20d9b17133dcc2004cd"
+    },
+    "no_append": true
+  },
+  "original_artifact_manifest": {
+    "bytes": 103263,
+    "sha256": "590dc3bf3ea5c180cff95bff9f626660ef53175be727111bc753c1d8b8cc9230"
+  },
+  "owned_directory": "/data/repos/core038-resident163-native-b4w6pmwq",
+  "before_root_free_bytes": 1060139008,
+  "before_data_free_bytes": 3852890112,
+  "run": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-resident163/build/endpoint",
+      "/dev/shm/core038-resident163/build/endpoint",
+      "--bind",
+      "/data/repos/core038-resident163-native-b4w6pmwq/candidate",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--chdir",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "TMPDIR",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "CORE141_PATH",
+      "handoff",
+      "--",
+      "/dev/shm/core038-resident163/build/endpoint",
+      "run",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/n256-h8-native32",
+      "256",
+      "8",
+      "8",
+      "32"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_ns": 19942432872,
+    "peak_observed_owned_bytes": 26173440,
+    "sampled_endpoint_memory": {
+      "VmRSS_bytes": 235659264,
+      "VmHWM_bytes": 237506560
+    },
+    "stdout": {
+      "bytes": 520,
+      "sha256": "ea8f29c896c5a34e965d0b7184a6bcd44f05779b87399ca2977353cb557bb355"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "restart": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/dev/shm/core038-resident163/build/endpoint",
+      "/dev/shm/core038-resident163/build/endpoint",
+      "--bind",
+      "/data/repos/core038-resident163-native-b4w6pmwq/candidate",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--chdir",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "TMPDIR",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp",
+      "--setenv",
+      "CORE141_PATH",
+      "handoff",
+      "--",
+      "/dev/shm/core038-resident163/build/endpoint",
+      "restart",
+      "/var/tmp/behavior-ir-core036-v2/w039/tmp/n256-h8-native32"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "elapsed_ns": 5794984428,
+    "peak_observed_owned_bytes": 26292224,
+    "sampled_endpoint_memory": {
+      "VmRSS_bytes": 88522752,
+      "VmHWM_bytes": 88596480
+    },
+    "stdout": {
+      "bytes": 543,
+      "sha256": "87d891c5e459e5927125373b6d4bd373119dbc990acf319ff0966627a2ae59cc"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "timing": {
+    "p50_ns": 76601196,
+    "p95_ns": 111526871,
+    "phase_p50_ns": {
+      "decode_ns": 39427,
+      "prepare_ns": 16369661,
+      "commit_with_recovery_ns": 52330315,
+      "delivery_ns": 5340386,
+      "audit_ns": 195601377,
+      "reference_ns": 138422690,
+      "product_plus_audit_ns": 272417504
+    },
+    "history_acquisition_ns": 630823810,
+    "establishment_ns": 846161127,
+    "cold_process_restart_ns": 5053295036,
+    "amortization": [
+      {
+        "establishment_plus_native_operations_ns": 909353643,
+        "including_audits_ns": 1110637043,
+        "operations": 1
+      },
+      {
+        "establishment_plus_native_operations_ns": 1487204287,
+        "including_audits_ns": 3050621137,
+        "operations": 8
+      },
+      {
+        "establishment_plus_native_operations_ns": 3391748143,
+        "including_audits_ns": 9671810171,
+        "operations": 32
+      }
+    ],
+    "end": {
+      "format": "behavior.history_ref.v1",
+      "position": 48,
+      "record": "sha256:4dfb69281e3076758eccdb73fbb627096b6c80f5d496350b7532ff362d3fb621",
+      "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+      "store": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7"
+    },
+    "raw_timing": {
+      "bytes": 67050,
+      "sha256": "02024dd656d38355532d94b95596624d57f729d08fa9d796ab8a5e11306d3ae7"
+    },
+    "raw_restart": {
+      "bytes": 542,
+      "sha256": "31679b40025992f4be9099260f415ddeb0dffd59e7ac27f122435cf24ee44c74"
+    },
+    "no_append": true
+  },
+  "archived_file_count": 210,
+  "per_operation_facts_reuses": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "diagnostic_trace": {
+    "bytes": 40029,
+    "sha256": "2b2306314ea677ec9ee1242135f1d65f326d7e9faaf0fde84999a49aa11857af"
+  },
+  "owned_bytes": 26296320
+}
