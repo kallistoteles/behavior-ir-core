@@ -1,0 +1,210 @@
+{
+  "binding": {
+    "initializer_false": true,
+    "preflight_and_profile_checks_retained": true,
+    "success_exact_owner": true
+  },
+  "endpoint": [
+    {
+      "candidate": {
+        "exact_operations": 136,
+        "fresh_exact_recovery": true,
+        "head": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+        "p50_ns": 46923858,
+        "p95_ns": 50175735,
+        "phase_p50_ns": {
+          "audit_ns": 179457239,
+          "commit_with_recovery_ns": 28896364,
+          "delivery_ns": 1392134,
+          "prepare_ns": 16844034,
+          "reference_ns": 131174108
+        },
+        "products": 692
+      },
+      "original": {
+        "exact_operations": 136,
+        "fresh_exact_recovery": true,
+        "head": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+        "p50_ns": 45700510,
+        "p95_ns": 48791526,
+        "phase_p50_ns": {
+          "audit_ns": 171452120,
+          "commit_with_recovery_ns": 28559085,
+          "delivery_ns": 1304926,
+          "prepare_ns": 15794135,
+          "reference_ns": 125654284
+        },
+        "products": 692
+      }
+    },
+    {
+      "candidate": {
+        "exact_operations": 136,
+        "fresh_exact_recovery": true,
+        "head": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+        "p50_ns": 46591090,
+        "p95_ns": 51457952,
+        "phase_p50_ns": {
+          "audit_ns": 177558866,
+          "commit_with_recovery_ns": 28326803,
+          "delivery_ns": 1382059,
+          "prepare_ns": 16638813,
+          "reference_ns": 128808743
+        },
+        "products": 692
+      },
+      "original": {
+        "exact_operations": 136,
+        "fresh_exact_recovery": true,
+        "head": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+        "p50_ns": 45909079,
+        "p95_ns": 55876852,
+        "phase_p50_ns": {
+          "audit_ns": 174621945,
+          "commit_with_recovery_ns": 28770984,
+          "delivery_ns": 1335386,
+          "prepare_ns": 15953540,
+          "reference_ns": 126041336
+        },
+        "products": 692
+      }
+    }
+  ],
+  "format": "core038.replay-validation195-independent.v1",
+  "kernel_roots": 5,
+  "native": {
+    "green": 49,
+    "red": 48
+  },
+  "probe": [
+    {
+      "arm": "original",
+      "data": [
+        {
+          "action": "finish",
+          "again_ns": {
+            "p50": 1646995,
+            "p95": 2829822
+          },
+          "bytes": 103448,
+          "first_ns": {
+            "p50": 1684244,
+            "p95": 2839512
+          },
+          "samples": 48
+        },
+        {
+          "action": "activate",
+          "again_ns": {
+            "p50": 1662344,
+            "p95": 2456147
+          },
+          "bytes": 103751,
+          "first_ns": {
+            "p50": 1693559,
+            "p95": 2878529
+          },
+          "samples": 48
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "data": [
+        {
+          "action": "finish",
+          "again_ns": {
+            "p50": 291638,
+            "p95": 489531
+          },
+          "bytes": 103448,
+          "first_ns": {
+            "p50": 1677443,
+            "p95": 2709390
+          },
+          "samples": 48
+        },
+        {
+          "action": "activate",
+          "again_ns": {
+            "p50": 301883,
+            "p95": 486084
+          },
+          "bytes": 103751,
+          "first_ns": {
+            "p50": 1690039,
+            "p95": 2789890
+          },
+          "samples": 48
+        }
+      ]
+    },
+    {
+      "arm": "candidate",
+      "data": [
+        {
+          "action": "finish",
+          "again_ns": {
+            "p50": 296300,
+            "p95": 490106
+          },
+          "bytes": 103448,
+          "first_ns": {
+            "p50": 1663274,
+            "p95": 2916148
+          },
+          "samples": 48
+        },
+        {
+          "action": "activate",
+          "again_ns": {
+            "p50": 305835,
+            "p95": 507077
+          },
+          "bytes": 103751,
+          "first_ns": {
+            "p50": 1681995,
+            "p95": 2733182
+          },
+          "samples": 48
+        }
+      ]
+    },
+    {
+      "arm": "original",
+      "data": [
+        {
+          "action": "finish",
+          "again_ns": {
+            "p50": 1634929,
+            "p95": 2872972
+          },
+          "bytes": 103448,
+          "first_ns": {
+            "p50": 1663868,
+            "p95": 2593329
+          },
+          "samples": 48
+        },
+        {
+          "action": "activate",
+          "again_ns": {
+            "p50": 1637267,
+            "p95": 1683706
+          },
+          "bytes": 103751,
+          "first_ns": {
+            "p50": 1679235,
+            "p95": 1784290
+          },
+          "samples": 48
+        }
+      ]
+    }
+  ],
+  "production_acceptance": false,
+  "source": {
+    "commit": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+    "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c"
+  }
+}

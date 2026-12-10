@@ -1,0 +1,42 @@
+{
+  "format": "core038.replay-validation195-proof.v1",
+  "production_acceptance": false,
+  "commands": {
+    "ClosedReuse": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "ClosedReuse.olean",
+        "ClosedReuse.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "b900d094462db8492f61ef6f29678f60e09a370b36fa05fd75921285b0fc6deb"
+    },
+    "expected-types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "negative": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Wrong.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "7257ee182edf1f9b9e6971a192fcdca6b1897c0f2dae27f0408c023ec7b01add"
+    }
+  },
+  "checked_roots": 5,
+  "axioms": [
+    "'ClosedReuse.reusedCheck' depends on axioms: [propext]",
+    "'ClosedReuse.rememberExact' does not depend on any axioms",
+    "'ClosedReuse.unequalFallsBack' depends on axioms: [propext]",
+    "'ClosedReuse.freshOwner' depends on axioms: [propext]",
+    "'ClosedReuse.continueExactly' depends on axioms: [propext]"
+  ],
+  "expected_types_checked": true,
+  "adverse_projections_rejected": 2
+}

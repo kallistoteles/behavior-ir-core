@@ -1,0 +1,187 @@
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -14,6 +14,7 @@
+ 
+ #[cfg(test)]
+ thread_local! {
++    pub(crate) static REPLAY_CURRENT_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+     pub(crate) static REPLAY_TEXT_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+ }
+ 
+@@ -554,7 +555,7 @@
+     requested: Option<&Json>,
+     prepared: Option<&PreparedReplay<'_>>,
+ ) -> Result<Reproduced, RecordError> {
+-    let execution = replay_profile(module, stored)?;
++    let execution = replay_profile(module, stored, prepared.and_then(|replay| replay.hint))?;
+     let version = module.behavior_version();
+     if stored["behavior_version"] != json!(version) {
+         return Err(record_error(format!(
+@@ -632,7 +633,16 @@
+             crate::eval::evaluate_archived(module, &request_text, provider),
+         ),
+     };
+-    match record_difference(stored, replayed.record().as_json()) {
++    let actual_record = replayed.record().as_json();
++    if stored == actual_record {
++        if let Reproduced::Checked(checked) = &replayed {
++            // Profile selection already validated these exact bytes or reused
++            // that same pure result. Request and parent checks ran separately.
++            checked.remember_current_record_validation();
++        }
++        return Ok(replayed);
++    }
++    match first_difference("", stored, actual_record) {
+         None => Ok(replayed),
+         Some(d) => Err(record_error(d)),
+     }
+@@ -646,14 +656,22 @@
+     Archived,
+ }
+ 
+-fn replay_profile(module: &Module, stored: &Json) -> Result<RecordExecution, RecordError> {
++fn replay_profile(
++    module: &Module,
++    stored: &Json,
++    checked: Option<&crate::eval::prepared::CheckedEvaluation>,
++) -> Result<RecordExecution, RecordError> {
+     use crate::semantic::types::SemanticProfile;
+     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
+     match stored.get("record_version").and_then(Json::as_str) {
+         Some(RECORD_VERSION_CURRENT) => {
+             // The replay entry points already established the strict value
+             // domain before passing this immutable record here.
+-            DecisionRecord::validate_decoded(stored)?;
++            if !checked.is_some_and(|checked| checked.has_validated_current_record(stored)) {
++                #[cfg(test)]
++                REPLAY_CURRENT_DECODES.with(|count| count.set(count.get() + 1));
++                DecisionRecord::validate_decoded(stored)?;
++            }
+             if command_module != stored.get("semantic_profile").is_some() {
+                 return Err(record_error("record/module profile mismatch"));
+             }
+--- a/crates/behavior-core/src/eval/prepared.rs
++++ b/crates/behavior-core/src/eval/prepared.rs
+@@ -1,7 +1,10 @@
+ //! Ephemeral evidence of an independently checked complete parent. No serialized
+ //! value, caller assertion, or record parser can construct this authority.
+ use super::*;
+-use std::sync::Arc;
++use std::sync::{
++    Arc,
++    atomic::{AtomicBool, Ordering},
++};
+ 
+ #[cfg(test)]
+ thread_local! {
+@@ -50,6 +53,7 @@
+ struct CheckedResult {
+     record: DecisionRecord,
+     observed: Observed,
++    validated_current_record: AtomicBool,
+     request: Option<Json>,
+     module: String,
+     epoch: Arc<()>,
+@@ -186,6 +190,7 @@
+             result: Arc::new(CheckedResult {
+                 record,
+                 observed,
++                validated_current_record: AtomicBool::new(false),
+                 request: remembered,
+                 module: identity,
+                 epoch: Arc::clone(&self.epoch),
+@@ -254,6 +259,17 @@
+ impl CheckedEvaluation {
+     pub fn record(&self) -> &DecisionRecord {
+         &self.result.record
++    }
++    // This bit records only the pure closed-record validation. The record in
++    // this Arc is immutable, and a relaxed read of false just repeats the check.
++    pub(crate) fn has_validated_current_record(&self, supplied: &Json) -> bool {
++        self.result.validated_current_record.load(Ordering::Relaxed)
++            && self.result.record.as_json() == supplied
++    }
++    pub(crate) fn remember_current_record_validation(&self) {
++        self.result
++            .validated_current_record
++            .store(true, Ordering::Relaxed);
+     }
+     pub fn observed(&self) -> &Observed {
+         &self.result.observed
+--- a/crates/behavior-core/src/eval/prepared_tests.rs
++++ b/crates/behavior-core/src/eval/prepared_tests.rs
+@@ -576,3 +576,74 @@
+     }
+     work::reset();
+ }
++
++#[test]
++fn repeated_prepared_reproduction_checks_the_closed_record_once() {
++    use crate::record::{DecisionRecord, REPLAY_CURRENT_DECODES, reproduce_prepared_value};
++
++    let module = module();
++    let facts = facts();
++    let parent = PreparedSnapshot::new(&module, &facts).unwrap().unwrap();
++    let hint = parent.evaluate(&module, &request(), &facts);
++    let original = hint.record().as_json();
++    assert_eq!(original["result"], "ALLOW");
++    assert_eq!(original["record_version"], "0.8");
++    // The independent public decoder must accept this exact original input.
++    assert_eq!(
++        DecisionRecord::from_value(original.clone())
++            .unwrap()
++            .as_json(),
++        original
++    );
++
++    let count = || REPLAY_CURRENT_DECODES.with(std::cell::Cell::get);
++    REPLAY_CURRENT_DECODES.with(|counter| counter.set(0));
++    for _ in 0..2 {
++        let checked =
++            reproduce_prepared_value(&module, original, &facts, &parent, Some(&hint)).unwrap();
++        assert_eq!(checked.record().as_json(), original);
++        assert_eq!(checked.record().diagnostics(), hint.record().diagnostics());
++        assert_eq!(checked.observed().facts, hint.observed().facts);
++        assert_eq!(checked.observed().fields, hint.observed().fields);
++    }
++    assert_eq!(
++        count(),
++        1,
++        "two consumers at the same live checked owner must share closed validation"
++    );
++
++    // An individually valid changed record must go through the ordinary
++    // comparison and report the changed value at the same path.
++    let mut different = original.clone();
++    different["action"]["hash"] = json!(format!("sha256:{}", "0".repeat(64)));
++    DecisionRecord::from_value(different.clone()).unwrap();
++    let with_hint =
++        reproduce_prepared_value(&module, &different, &facts, &parent, Some(&hint)).unwrap_err();
++    assert_eq!(count(), 2);
++    let ordinary =
++        reproduce_prepared_value(&module, &different, &facts, &parent, None).unwrap_err();
++    assert_eq!(with_hint, ordinary);
++    assert_eq!(count(), 3);
++
++    // A malformed same-profile record must keep the original closed error.
++    let mut malformed = original.clone();
++    malformed["validation_profile"] = json!("unsupported");
++    let expected_error = DecisionRecord::from_value(malformed.clone()).unwrap_err();
++    assert_eq!(
++        reproduce_prepared_value(&module, &malformed, &facts, &parent, Some(&hint)).unwrap_err(),
++        expected_error
++    );
++    assert_eq!(count(), 4);
++
++    // An independently computed equal decision does not inherit the cache.
++    let fresh = parent.evaluate(&module, &request(), &facts);
++    assert_eq!(fresh.record().as_json(), original);
++    assert_eq!(
++        reproduce_prepared_value(&module, original, &facts, &parent, Some(&fresh))
++            .unwrap()
++            .record()
++            .as_json(),
++        original
++    );
++    assert_eq!(count(), 5);
++}
