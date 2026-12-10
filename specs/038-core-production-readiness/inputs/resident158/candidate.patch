@@ -1,0 +1,197 @@
+--- a/crates/behavior-verify/src/governance/trusted.rs
++++ b/crates/behavior-verify/src/governance/trusted.rs
+@@ -45,6 +45,12 @@
+     #[serde(rename = "content")]
+     _content: serde::de::IgnoredAny,
+ }
++enum CandidateHash<'a> {
++    Compute,
++    Constructed(String),
++    BeforeStrictCodec(&'a Json, String),
++}
++
+ #[derive(Debug, Clone)]
+ pub struct GovernanceCandidate {
+     claim: Json,
+@@ -53,38 +59,67 @@
+ impl GovernanceCandidate {
+     pub fn from_json(text: &str) -> R<Self> {
+         let claim = legacy_reduction(text)?;
+-        Self::from_decoded(claim, None)
++        Self::from_decoded(claim, CandidateHash::Compute)
+     }
+ 
+     /// Validate a materialized claim with the same results and errors as its
+     /// serialized form. Live authority and commitment remain separate checks.
+     pub fn from_value(value: Json) -> R<Self> {
+-        Self::from_decoded(Self::strict_claim(value)?, None)
++        Self::from_decoded(Self::strict_claim(value)?, CandidateHash::Compute)
+     }
+ 
+     /// Construct a claim from exact transition content using the same preliminary
+     /// identity calculation and error messages as Store normalization.
+     #[doc(hidden)]
+     pub fn from_transition_content(content: &Json) -> Result<Self, CandidateConstructionError> {
++        if behavior_core::canonical::reusable_strict_value_inside(content, 1) {
++            Self::from_shallow_content(content.clone())
++        } else {
++            Self::from_other_content(content)
++        }
++    }
++
++    /// Build a candidate from owned content. A returned input supplies the exact
++    /// pre-codec memo key. Shallow input is moved directly into the claim.
++    #[doc(hidden)]
++    pub fn from_owned_transition_content(
++        content: Json,
++    ) -> Result<(Self, Option<Json>), CandidateConstructionError> {
++        if behavior_core::canonical::reusable_strict_value_inside(&content, 1) {
++            Ok((Self::from_shallow_content(content)?, None))
++        } else {
++            Ok((Self::from_other_content(&content)?, Some(content)))
++        }
++    }
++
++    fn from_shallow_content(content: Json) -> Result<Self, CandidateConstructionError> {
+         // The enclosing claim adds one object and two ordinary strings.
+-        // On this path the source already has the strict materialized shape.
+-        let shallow = behavior_core::canonical::reusable_strict_value_inside(content, 1);
+-        let copied = (!shallow)
+-            .then(|| serde_json::to_value(content))
+-            .transpose()?;
+-        let hash_input = copied.as_ref().unwrap_or(content);
+-        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, hash_input)?;
++        // The exact value used for the hash becomes the claim's content.
++        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &content)?;
++        let mut claim = serde_json::json!({
++            "format": "behavior.governance_candidate.v2",
++            "content": null,
++            "transition_hash": identity,
++        });
++        claim["content"] = content;
++        Ok(Self::from_decoded(
++            claim,
++            CandidateHash::Constructed(identity),
++        )?)
++    }
++
++    fn from_other_content(content: &Json) -> Result<Self, CandidateConstructionError> {
++        let hash_input = serde_json::to_value(content)?;
++        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &hash_input)?;
+         let claim = serde_json::json!({
+             "format": "behavior.governance_candidate.v2",
+             "content": content,
+             "transition_hash": identity,
+         });
+-        let claim = if shallow {
+-            claim
+-        } else {
+-            Self::strict_claim(claim)?
+-        };
+-        Ok(Self::from_decoded(claim, Some((hash_input, identity)))?)
++        Ok(Self::from_decoded(
++            Self::strict_claim(claim)?,
++            CandidateHash::BeforeStrictCodec(&hash_input, identity),
++        )?)
+     }
+ 
+     fn strict_claim(value: Json) -> R<Json> {
+@@ -94,7 +129,7 @@
+         })
+     }
+ 
+-    fn from_decoded(claim: Json, hashed_content: Option<(&Json, String)>) -> R<Self> {
++    fn from_decoded(claim: Json, hashed_content: CandidateHash<'_>) -> R<Self> {
+         // Decode the same closed three-field envelope without materializing
+         // its complete content again. All content validation and identity
+         // checks below still run against the original immutable value.
+@@ -389,7 +424,8 @@
+             }
+         }
+         let identity = match hashed_content {
+-            Some((hashed, identity))
++            CandidateHash::Constructed(identity) => identity,
++            CandidateHash::BeforeStrictCodec(hashed, identity)
+                 if behavior_core::canonical::same_json_order(content, hashed) =>
+             {
+                 identity
+@@ -403,6 +439,10 @@
+     }
+     pub fn as_json(&self) -> Json {
+         self.claim.clone()
++    }
++    #[doc(hidden)]
++    pub fn as_json_ref(&self) -> &Json {
++        &self.claim
+     }
+     pub fn hash(&self) -> &str {
+         &self.identity
+--- a/crates/behavior-store/src/documents/candidate_memo.rs
++++ b/crates/behavior-store/src/documents/candidate_memo.rs
+@@ -26,7 +26,7 @@
+ const MAX_ENTRIES: usize = 2;
+ const MAX_ENCODED_BYTES: usize = 1024 * 1024;
+ struct Entry {
+-    content: Json,
++    pre_codec_content: Option<Json>,
+     candidate: Arc<GovernanceCandidate>,
+ }
+ #[derive(Default)]
+@@ -72,9 +72,9 @@
+ fn eligible(content: &Json, candidate: &GovernanceCandidate) -> bool {
+     let mut budget = Budget(0);
+     serde_json::to_writer(&mut budget, content).is_ok()
+-        && serde_json::to_writer(&mut budget, &candidate.as_json()).is_ok()
++        && serde_json::to_writer(&mut budget, candidate.as_json_ref()).is_ok()
+ }
+-fn compute(content: &Json) -> R<Arc<GovernanceCandidate>> {
++fn compute(content: Json) -> R<(GovernanceCandidate, Option<Json>)> {
+     #[cfg(all(test, feature = "validation-work"))]
+     NORMALIZATION_WORK.with(|count| count.set(count.get().saturating_add(1)));
+     #[cfg(feature = "validation-work")]
+@@ -82,8 +82,7 @@
+         work.document_hash_calls += 1;
+         work.hash_document_json_bytes += content.to_string().len();
+     });
+-    GovernanceCandidate::from_transition_content(content)
+-        .map(Arc::new)
++    GovernanceCandidate::from_owned_transition_content(content)
+         .map_err(|error| StoreError::BundleInvalid(error.to_string()))
+ }
+ /// Called only after the original format/history/state/store prechecks.
+@@ -98,7 +97,11 @@
+     let hit = memo.as_ref().and_then(|memo| {
+         let memo = memo.lock().ok()?;
+         memo.entries.iter().find_map(|entry| {
+-            let content = entry.content.as_object()?;
++            let content = entry
++                .pre_codec_content
++                .as_ref()
++                .unwrap_or_else(|| entry.candidate.content())
++                .as_object()?;
+             (content.len() == header.len()
+                 && content.get("record") == Some(record)
+                 && content.get("read_facts") == Some(read_facts)
+@@ -115,13 +118,18 @@
+ 
+     header.insert("record".into(), serde_json::json!(record));
+     header.insert("read_facts".into(), serde_json::json!(read_facts));
+-    let content = Json::Object(header);
+-    let candidate = compute(&content)?;
++    let (candidate, pre_codec_content) = compute(Json::Object(header))?;
++    let candidate = Arc::new(candidate);
+     if let Some(memo) = memo
+-        && eligible(&content, &candidate)
++        && eligible(
++            pre_codec_content
++                .as_ref()
++                .unwrap_or_else(|| candidate.content()),
++            &candidate,
++        )
+     {
+         let entry = Entry {
+-            content,
++            pre_codec_content,
+             candidate: Arc::clone(&candidate),
+         };
+         if let Ok(mut memo) = memo.lock() {

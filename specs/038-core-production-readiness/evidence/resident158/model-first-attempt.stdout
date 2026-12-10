@@ -1,0 +1,13 @@
+OwnedClaim.lean:36:56: error: unsolved goals
+Verdict : Sort u_1
+Content Identity : Type
+render : Content → Content
+hash : Content → Identity
+verify : Claim Content Identity → Verdict
+contentBytes : Content → Nat
+claimBytes : Claim Content Identity → Nat
+content : Content
+sameRendering : render content = content
+⊢ (standalone hash content).content = content ∧
+    budget contentBytes claimBytes (standalone hash content).content (standalone hash content) =
+      budget contentBytes claimBytes content (standalone hash content)
