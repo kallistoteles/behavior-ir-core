@@ -1,0 +1,70 @@
+{
+  "format": "core038.resident162-file-barrier-accounting.v1",
+  "scope": "Per-sample arithmetic on measured non-overlapping spans. No modified execution or achievable speedup is measured.",
+  "inputs": [
+    {
+      "archive_entry": "checked-native-ext4-n256-h8-native32.files.result.json",
+      "sha256": "f2912391badffd881548307fe6bccce1ded79caf70c58db14f66980ab679a6ca"
+    },
+    {
+      "archive_entry": "checked-native-ext4-n256-h8-native32.files.resident-trace.json",
+      "sha256": "b6e6f034acb99972976e0cda6ce8d18a09e2094fbcfba259812acba982975327"
+    }
+  ],
+  "quantiles": [
+    "p50",
+    "p95"
+  ],
+  "sample_count": 32,
+  "product_ns": [
+    69036382,
+    93131374
+  ],
+  "journal_file_plus_directory_barriers_ns": [
+    13329885,
+    31462122
+  ],
+  "product_minus_journal_barriers_ns": [
+    54887725,
+    60885621
+  ],
+  "product_minus_barriers_and_delivery_ns": [
+    49629459,
+    53197133
+  ],
+  "aligned_product_minus_journal_barriers_ns": [
+    50742238,
+    53187216,
+    51040397,
+    51434947,
+    51245182,
+    60885621,
+    52225848,
+    63807247,
+    54682983,
+    53321580,
+    52452603,
+    55012112,
+    54821283,
+    53525891,
+    54887725,
+    55030174,
+    53661159,
+    54977474,
+    54369977,
+    54856269,
+    54229315,
+    55658947,
+    55596760,
+    56751036,
+    56834221,
+    59161258,
+    57694193,
+    56323079,
+    56290521,
+    57004330,
+    58200001,
+    57532035
+  ],
+  "production_acceptance": false
+}

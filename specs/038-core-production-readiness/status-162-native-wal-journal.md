@@ -36,6 +36,8 @@ The first SQLite probe resolved `hashbrown` 0.17.2 for the statement cache. The 
 
 The longer native diagnostic reached 89.87 ms p50 and 131.30 ms p95 against the 50 and 100 ms targets. Keep the file-backed Journal for release evaluation and retain WAL as an opt-in research candidate. The two WAL transactions took less time than the file publication barriers in the paired run. Repeated SQLite reads added substantial time to the Session path. Cold restart also took longer in the WAL arms.
 
+On the 32 file-backed operations, subtracting both support and event sync intervals from each original sample leaves 54.89 ms p50 and 60.89 ms p95. This diagnostic treats those four barriers as free and still exceeds the median target. The remaining work includes Session preparation, recovery support, commit validation and response delivery. [Per-sample accounting](evidence/resident162/file-barrier-residual.json)
+
 WAL genesis and migration process-exit coverage, production storage rollout, power-loss durability, full action coverage on WAL, canonical cross-scale latency, and independent production acceptance remain open. The canonical production gate and 52-item readiness ledger retain their existing criteria. Stage 160's completed hosted gate covered its own native draft tree. The Stage 162 default hosted gate is tracked against the new native tree separately.
 
 [Native source](https://github.com/kallistoteles/behavior-ir-core/commit/b2af109a19c10af4318663721822183882eabccd) · [Draft PR 41](https://github.com/kallistoteles/behavior-ir-core/pull/41) · [Hosted default gate](https://github.com/kallistoteles/behavior-ir-core/actions/runs/48451101405) · [Reproduction archive](evidence/resident162/exact-evidence.tar.gz)
