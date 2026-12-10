@@ -383,14 +383,15 @@ impl JournalBackend {
             NEXT.fetch_add(1, Ordering::Relaxed)
         ));
         boundary("before-staging", filename)?;
-        let save = || -> Result<(), BackendError> {
-            let mut file = OpenOptions::new()
-                .write(true)
-                .create_new(true)
-                .mode(0o600)
-                .custom_flags(O_NOFOLLOW)
-                .open(&temp)
-                .map_err(error)?;
+        // Cleanup is armed only once this attempt owns the staging name.
+        let mut file = OpenOptions::new()
+            .write(true)
+            .create_new(true)
+            .mode(0o600)
+            .custom_flags(O_NOFOLLOW)
+            .open(&temp)
+            .map_err(error)?;
+        let result = (|| {
             boundary("after-temp-create", filename)?;
             let split = bytes.len() / 2;
             file.write_all(&bytes.as_bytes()[..split]).map_err(error)?;
@@ -405,8 +406,8 @@ impl JournalBackend {
             boundary("before-directory-sync", filename)?;
             self.directory.sync_all().map_err(error)?;
             boundary("after-directory-sync", filename)
-        };
-        let result = save();
+        })();
+        drop(file);
         if result.is_err() {
             let _ = std::fs::remove_file(&temp);
         }
@@ -618,7 +619,7 @@ mod tests {
     fn module() -> Module {
         behavior_core::admit(crate::conformance::LEDGER_WIRE).unwrap()
     }
-    fn create(root: &Path, m: &Module) -> Store<JournalBackend> {
+    fn ledger_genesis(m: &Module) -> Genesis {
         let seed = ["a1", "a2"]
             .into_iter()
             .map(|id| SeedEntity {
@@ -626,12 +627,10 @@ mod tests {
                 value: json!({"id":id,"active":true,"balance":"10.00"}),
             })
             .collect();
-        Store::create(
-            JournalBackend::open(root).unwrap(),
-            m,
-            crate::store::genesis_for(m, EvidencePolicy::none(), seed),
-        )
-        .unwrap()
+        crate::store::genesis_for(m, EvidencePolicy::none(), seed)
+    }
+    fn create(root: &Path, m: &Module) -> Store<JournalBackend> {
+        Store::create(JournalBackend::open(root).unwrap(), m, ledger_genesis(m)).unwrap()
     }
     fn candidate(store: &Store<JournalBackend>, m: &Module) -> CommitBundle {
         store
@@ -891,6 +890,35 @@ mod tests {
         let mode = std::env::var("BEHAVIOR_JOURNAL_TEST_MODE").unwrap();
         if mode == "creation" {
             create(Path::new(&root), &m);
+        } else if mode == "staging-name-collision" {
+            let root = Path::new(&root);
+            let staged_path = root.join(format!(
+                "journal-stage-{}-{}.tmp",
+                std::process::id(),
+                NEXT.load(Ordering::Relaxed)
+            ));
+            let earlier = b"earlier private staging bytes";
+            std::fs::write(&staged_path, earlier).unwrap();
+
+            let failed = Store::create(JournalBackend::open(root).unwrap(), &m, ledger_genesis(&m));
+            assert!(
+                matches!(failed, Err(crate::documents::StoreError::Backend(_))),
+                "opening a preexisting stage must fail"
+            );
+            assert!(!root.join(name(0)).exists());
+            assert_eq!(
+                std::fs::read(&staged_path).ok().as_deref(),
+                Some(earlier.as_slice()),
+                "failed exclusive creation removed previously owned staging bytes"
+            );
+
+            let retried = create(root, &m);
+            assert_eq!(retried.current().unwrap().position, 0);
+            assert_eq!(std::fs::read(&staged_path).unwrap(), earlier);
+            assert_eq!(
+                create(root, &m).current_history().unwrap(),
+                retried.current_history().unwrap()
+            );
         } else if mode == "migration-session" {
             use crate::store::session::{Establishment, Session};
             let (target, migration) = migration_fixture(&m);
@@ -1259,6 +1287,23 @@ mod tests {
                 }
             }
         }
+    }
+
+    #[test]
+    fn staging_name_collision_preserves_earlier_bytes_and_allows_exact_retry() {
+        let root = Root::new();
+        let child = std::process::Command::new(std::env::current_exe().unwrap())
+            .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
+            .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
+            .env("BEHAVIOR_JOURNAL_TEST_MODE", "staging-name-collision")
+            .output()
+            .unwrap();
+        assert!(
+            child.status.success(),
+            "{} {}",
+            String::from_utf8_lossy(&child.stdout),
+            String::from_utf8_lossy(&child.stderr)
+        );
     }
 
     #[test]
