@@ -1,0 +1,13 @@
+--- a/crates/behavior-store/src/replay.rs
++++ b/crates/behavior-store/src/replay.rs
+@@ -1001,7 +1001,9 @@
+                 "not a product".into(),
+             ))?;
+             for field in before.keys().chain(after.keys()).collect::<BTreeSet<_>>() {
+-                if before.get(field) != after.get(field) {
++                if before.get(field).unwrap_or(&Json::Null)
++                    != after.get(field).unwrap_or(&Json::Null)
++                {
+                     writes.push(crate::documents::WriteEntry {
+                         entity: old.entity.clone(),
+                         id: old.id.clone(),
