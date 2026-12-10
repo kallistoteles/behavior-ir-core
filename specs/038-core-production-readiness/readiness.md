@@ -71,6 +71,9 @@ Stage 172 checks the exact locality classifiers across 134 modules and 724 nativ
 Stage 173 exercises the selected release's global Select count at its cap and after membership changes. All 24 original products match the reference, which also reproduces each inner decision with ordinary StoreFacts. The independent audit checks the exact parent membership, six refusals and six fresh-process recovered replies. Five Lean roots and compiled controls support the scoped count law. Full evaluator refinement and physical qualification remain open. [Exact global count boundary](status-173-global-count-boundary.md)
 
 
+Stage 174 tests reuse of the exact JSON value already produced for the action-bundle hash. The isolated finalizer saves about 1.3–1.5 ms at the median. Both orderings preserve the full archived products, with opposite changes in complete-operation p50. The selected release is Stage 160. [Paired bundle-value trial](status-174-bundle-value-reuse.md)
+
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

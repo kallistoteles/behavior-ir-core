@@ -1,0 +1,83 @@
+--- a/crates/behavior-store/src/documents.rs
++++ b/crates/behavior-store/src/documents.rs
+@@ -232,11 +232,16 @@
+ fn document_hash_input<T: Serialize>(doc: &T) -> R<Json> {
+     let value = serde_json::to_value(doc).map_err(|e| StoreError::BundleInvalid(e.to_string()))?;
+     #[cfg(feature = "validation-work")]
++    note_document_hash_input(&value);
++    Ok(value)
++}
++
++#[cfg(feature = "validation-work")]
++fn note_document_hash_input(value: &Json) {
+     behavior_core::eval::work::note(|w| {
+         w.document_hash_calls += 1;
+         w.hash_document_json_bytes += value.to_string().len();
+     });
+-    Ok(value)
+ }
+ 
+ /// Decodes a document strictly (unknown fields are refused).
+@@ -775,6 +780,10 @@
+         Ok(bundle)
+     }
+     pub fn hash(&self) -> R<String> {
++        hash_of(self.hash_tag()?, self)
++    }
++
++    fn hash_tag(&self) -> R<&'static str> {
+         match self.format.as_str() {
+             TAG_COMMIT_BUNDLE => {
+                 if self.evaluated_history.is_some()
+@@ -788,7 +797,7 @@
+                         "legacy bundle contains v2 semantics".into(),
+                     ));
+                 }
+-                hash_of(TAG_COMMIT_BUNDLE, self)
++                Ok(TAG_COMMIT_BUNDLE)
+             }
+             TAG_COMMIT_BUNDLE_V2 => {
+                 if self.governance_candidate_shared()?.hash() != self.transition_hash {
+@@ -805,7 +814,7 @@
+                         "v2 bundle cannot contain structural legacy evidence".into(),
+                     ));
+                 }
+-                hash_of(TAG_COMMIT_BUNDLE_V2, self)
++                Ok(TAG_COMMIT_BUNDLE_V2)
+             }
+             _ => Err(StoreError::BundleInvalid(
+                 "unknown commit bundle format".into(),
+@@ -960,11 +969,31 @@
+         mut self,
+         bundle: CommitBundle,
+     ) -> R<(Self, String, Option<String>)> {
+-        self.bundle_hash = bundle.hash()?;
++        let bundle_tag = bundle.hash_tag()?;
++        let bundle_value = document_hash_input(&bundle)?;
++        self.bundle_hash = document_hash(bundle_tag, &bundle_value)
++            .map_err(|error| StoreError::BundleInvalid(error.to_string()))?;
+         self.bundle = Some(bundle);
+         self.check_kind_with_action_bundle(|_| Ok(()))?;
+         let tag = self.hash_tag()?;
+-        let value = document_hash_input(&self)?;
++
++        // Keep the derived serializer's original bundle field and field order
++        // while avoiding a second conversion of the decision and its facts.
++        let Some(bundle) = &mut self.bundle else {
++            unreachable!("the new action has its bundle");
++        };
++        let decision = std::mem::take(&mut bundle.record);
++        let facts = std::mem::take(&mut bundle.read_facts);
++        let mut value = serde_json::to_value(&self)
++            .map_err(|error| StoreError::BundleInvalid(error.to_string()))?;
++        let Some(bundle) = &mut self.bundle else {
++            unreachable!("serialization borrows the unchanged action");
++        };
++        bundle.record = decision;
++        bundle.read_facts = facts;
++        value["bundle"] = bundle_value;
++        #[cfg(feature = "validation-work")]
++        note_document_hash_input(&value);
+         // A claimed top-level hash, if introduced in a new shape, would not
+         // be part of the preimage. Use the complete ordinary encoding there.
+         if value.get("hash").is_some() {

@@ -1,0 +1,89 @@
+{
+  "format": "core038.bundletree174-independent-audit.v1",
+  "verified": true,
+  "production_acceptance": false,
+  "first_endpoint_pair": {
+    "baseline": {
+      "products": 692,
+      "journal_events": 144,
+      "complete_observations": 136,
+      "p50_ns": 44996764,
+      "p95_ns": 54686747,
+      "phase_medians_ns": {
+        "commit_with_recovery_ns": 28107329,
+        "prepare_ns": 15649790,
+        "delivery_ns": 1298964
+      },
+      "fresh_recovery_ns": 14116837382,
+      "archive_unchanged": true
+    },
+    "candidate": {
+      "products": 692,
+      "journal_events": 144,
+      "complete_observations": 136,
+      "p50_ns": 49216532,
+      "p95_ns": 57872363,
+      "phase_medians_ns": {
+        "commit_with_recovery_ns": 30054772,
+        "prepare_ns": 17519297,
+        "delivery_ns": 1518370
+      },
+      "fresh_recovery_ns": 14842470025,
+      "archive_unchanged": true
+    }
+  },
+  "reverse_endpoint_pair": {
+    "candidate": {
+      "products": 692,
+      "journal_events": 144,
+      "complete_observations": 136,
+      "p50_ns": 48334920,
+      "p95_ns": 55791363,
+      "phase_medians_ns": {
+        "commit_with_recovery_ns": 29553113,
+        "prepare_ns": 17111707,
+        "delivery_ns": 1452597
+      },
+      "fresh_recovery_ns": 14349677420,
+      "archive_unchanged": true
+    },
+    "baseline": {
+      "products": 692,
+      "journal_events": 144,
+      "complete_observations": 136,
+      "p50_ns": 50043385,
+      "p95_ns": 55365718,
+      "phase_medians_ns": {
+        "commit_with_recovery_ns": 31089150,
+        "prepare_ns": 17371456,
+        "delivery_ns": 1446471
+      },
+      "fresh_recovery_ns": 14386574161,
+      "archive_unchanged": true
+    }
+  },
+  "isolated_native_finalizer": [
+    {
+      "arm": "baseline",
+      "p50_ns": 9131893,
+      "p95_ns": 17605553
+    },
+    {
+      "arm": "candidate",
+      "p50_ns": 7877806,
+      "p95_ns": 17131484
+    },
+    {
+      "arm": "candidate",
+      "p50_ns": 7848401,
+      "p95_ns": 15891364
+    },
+    {
+      "arm": "baseline",
+      "p50_ns": 9308264,
+      "p95_ns": 18579759
+    }
+  ],
+  "compiled_omission_rejected": true,
+  "control_cases_exact": 14
+}

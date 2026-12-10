@@ -1,0 +1,39 @@
+{
+  "format": "core038.bundletree174-proof.v1",
+  "logical_roots": 3,
+  "fresh_expected_types": true,
+  "production_acceptance": false,
+  "commands": {
+    "model": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "BundleTree.olean",
+        "BundleTree.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "1ec56be8d371df74e3fd7916a47e98b80e364fe52c278d763bb2e0944825f4e2"
+    },
+    "expected_types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wrong_tree": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "WrongTree.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "2580c4b6add280cef446803fcabd4a7ae2ac5a4143e501740fe6216423eb59f5"
+    }
+  },
+  "axiom_audit": [
+    "'BundleTree.replace_at_original_slot' depends on axioms: [propext]",
+    "'BundleTree.keys_and_values_unchanged' depends on axioms: [propext]",
+    "'BundleTree.error_and_artifact_unchanged' depends on axioms: [propext]"
+  ]
+}
