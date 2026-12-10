@@ -44,6 +44,8 @@ Stage 159 retains the exact rendered program on its admitted module. Paired tmpf
 
 Stage 160 reuses the exact hash input length for the existing governance memo charge, and passes decisions to the same Core validator by reference. Paired tmpfs medians changed from 52.09 to 48.75 ms at eight starting steps and from 51.10 to 47.42 ms at 128. Original observations and restart recovery match throughout. Two exact ext4 observations took 73.39 and 104.74 ms. The candidate source inventory is refreshed. [Governance validation and budget](status-160-exact-governance-charge.md)
 
+Stage 161 tests a SQLite WAL transport at the Journal storage seam with separate FULL-synchronous support and event commits. In paired ext4 runs, physical publication medians changed from 47.51 to 5.36 ms and from 39.68 to 4.93 ms. All stored bytes, real process-exit controls and the competing-writer outcome match the stated scope. Native integration and complete ext4 qualification remain open. [Durable WAL storage](status-161-durable-wal-storage.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

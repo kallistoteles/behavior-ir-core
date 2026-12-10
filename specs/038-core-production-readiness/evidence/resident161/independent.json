@@ -1,0 +1,126 @@
+{
+  "format": "core038.resident161-stored-recheck.v1",
+  "result": {
+    "bytes": 49981,
+    "sha256": "8cc1629dee30c97e164a4894e3febad642bd9934171da43386188c267a147f09"
+  },
+  "bound_archive_files": 89,
+  "stored_exact_reopen": true,
+  "quantiles": [
+    {
+      "sequence": 0,
+      "arm": "files",
+      "latency": {
+        "support_ns": {
+          "p50": 25924383,
+          "p95": 54695414
+        },
+        "event_ns": {
+          "p50": 18399640,
+          "p95": 49552896
+        },
+        "total_ns": {
+          "p50": 47514604,
+          "p95": 99414484
+        }
+      },
+      "establishment_ns": 142308809,
+      "close_ns": 39201
+    },
+    {
+      "sequence": 0,
+      "arm": "wal",
+      "latency": {
+        "support_ns": {
+          "p50": 2904610,
+          "p95": 31955346
+        },
+        "event_ns": {
+          "p50": 2440520,
+          "p95": 3955074
+        },
+        "total_ns": {
+          "p50": 5359041,
+          "p95": 35595694
+        }
+      },
+      "establishment_ns": 89849279,
+      "close_ns": 16444955
+    },
+    {
+      "sequence": 1,
+      "arm": "wal",
+      "latency": {
+        "support_ns": {
+          "p50": 2785590,
+          "p95": 20551928
+        },
+        "event_ns": {
+          "p50": 2153285,
+          "p95": 3378553
+        },
+        "total_ns": {
+          "p50": 4927152,
+          "p95": 23930481
+        }
+      },
+      "establishment_ns": 66466075,
+      "close_ns": 28735514
+    },
+    {
+      "sequence": 1,
+      "arm": "files",
+      "latency": {
+        "support_ns": {
+          "p50": 19958366,
+          "p95": 42156123
+        },
+        "event_ns": {
+          "p50": 18998610,
+          "p95": 37498309
+        },
+        "total_ns": {
+          "p50": 39679723,
+          "p95": 75969179
+        }
+      },
+      "establishment_ns": 145139444,
+      "close_ns": 48591
+    }
+  ],
+  "trace": {
+    "files.support": {
+      "syncs": 2,
+      "renames": 1,
+      "calls": [
+        "1796865244.042734 fsync(5</data/repos/core038-resident161-storage-qhm1vyew/trace/files/stage-operation-operation-0000.json>) = 0 <0.003489>",
+        "1796865244.046484 rename(\"/data/repos/core038-resident161-storage-qhm1vyew/trace/files/stage-operation-operation-0000.json\", \"/data/repos/core038-resident161-storage-qhm1vyew/trace/files/operation-operation-0000.json\") = 0 <0.000241>",
+        "1796865244.046901 fsync(4</data/repos/core038-resident161-storage-qhm1vyew/trace/files>) = 0 <0.002565>"
+      ]
+    },
+    "files.event": {
+      "syncs": 2,
+      "renames": 1,
+      "calls": [
+        "1796865244.051427 fsync(5</data/repos/core038-resident161-storage-qhm1vyew/trace/files/stage-journal-00000000000000000009.json>) = 0 <0.027892>",
+        "1796865244.079643 rename(\"/data/repos/core038-resident161-storage-qhm1vyew/trace/files/stage-journal-00000000000000000009.json\", \"/data/repos/core038-resident161-storage-qhm1vyew/trace/files/journal-00000000000000000009.json\") = 0 <0.000174>",
+        "1796865244.079984 fsync(4</data/repos/core038-resident161-storage-qhm1vyew/trace/files>) = 0 <0.002326>"
+      ]
+    },
+    "wal.support": {
+      "syncs": 1,
+      "renames": 0,
+      "calls": [
+        "1796865244.222623 fdatasync(4</data/repos/core038-resident161-storage-qhm1vyew/trace/wal/core.sqlite-wal>) = 0 <0.003184>"
+      ]
+    },
+    "wal.event": {
+      "syncs": 1,
+      "renames": 0,
+      "calls": [
+        "1796865244.231166 fdatasync(4</data/repos/core038-resident161-storage-qhm1vyew/trace/wal/core.sqlite-wal>) = 0 <0.014452>"
+      ]
+    }
+  },
+  "production_acceptance": false
+}

@@ -1,0 +1,69 @@
+{
+  "format": "core038.resident161-native-seam.v1",
+  "commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "tree": "245551cf376c2b726c70d86e11f6d8e5dde37e5a",
+  "sources": [
+    {
+      "path": "crates/behavior-store/src/journal.rs",
+      "commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+      "bytes": 53916,
+      "git_blob": "e34237b4c6686b9f9cd0d2674dd11caefdd19a58",
+      "sha256": "2580a98942c379471e75239c46f3fce64296c556b41e27f471e3c2a11a7ed420",
+      "anchors": {
+        "pub struct JournalBackend": 40,
+        "fn read_document": 229,
+        "fn refresh(": 261,
+        "fn with_cache": 302,
+        "fn commit_record(": 315,
+        "fn publish_bytes(": 364,
+        "fn save_operation(": 424,
+        "fn save_migration_operation(": 453
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/store/session.rs",
+      "commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+      "bytes": 39118,
+      "git_blob": "13375697c398c153facf4bc9576f10764578bc67",
+      "sha256": "b0a00af9664c09d7ee734c3cd1198b21cf2df697536fe817f153f4e8120758f1",
+      "anchors": {
+        "pub fn retain_observation(": 508,
+        "pub fn commit_with_recovery(": 576,
+        "pub fn recover(": 643
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/memory.rs",
+      "commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+      "bytes": 20033,
+      "git_blob": "dcb5581d70a904be2ccd515fbfde453c0c736fc1",
+      "sha256": "e4f0065e5afe2d5a6f79075869e6dc5e88bf6dc149e9ee6fbfcf4767bb4f435b",
+      "anchors": {
+        "fn check_commit_product(": 108,
+        "fn commit_with_publication(": 181
+      }
+    },
+    {
+      "path": "crates/behavior-store/src/recovery.rs",
+      "commit": "29bc261f80842fdfe0000680573b19db0a382d52",
+      "bytes": 8131,
+      "git_blob": "0f5fd3da0c57c329b3373c1bf0ff224f17d45786",
+      "sha256": "f8580e4ad159e3bb31f05c4280e51ac2ffd9741dd3dbf2fc44a9a74a5b19f38e",
+      "anchors": {
+        "pub trait RecoveryBackend": 116,
+        "pub trait MigrationRecoveryBackend": 175
+      }
+    },
+    {
+      "path": "specs/038-core-production-readiness/contracts/recovery.md",
+      "commit": "d841ba2f0861d1bdb818acae933f823ef88737de",
+      "bytes": 6269,
+      "git_blob": "75671a0252237528ad9da5070a17a265064adbd6",
+      "sha256": "1751f069ca1184a3dd62492aaa796da35b1dafc1d22faa440252b9e4175abfbf",
+      "anchors": {
+        "Session::commit_with_recovery binds one operation ID": 5,
+        "Operation data exists durably": 9
+      }
+    }
+  ]
+}
