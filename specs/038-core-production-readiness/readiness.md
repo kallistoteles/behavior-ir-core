@@ -68,6 +68,9 @@ Stage 171 relates the local row overlay to a complete rebuild. The actual fact p
 
 Stage 172 checks the exact locality classifiers across 134 modules and 724 native evaluations. Nonlocal dependencies remain ineligible through suppressed branches and nested aliases. The controls reject incomplete operand scanning and loss of a derived body result. Four Lean roots establish provider independence under explicit local-primitive and binding premises. General evaluator refinement and physical qualification remain open. [Transitive locality](status-172-transitive-locality.md)
 
+Stage 173 exercises the selected release's global Select count at its cap and after membership changes. All 24 original products match the reference, which also reproduces each inner decision with ordinary StoreFacts. The independent audit checks the exact parent membership, six refusals and six fresh-process recovered replies. Five Lean roots and compiled controls support the scoped count law. Full evaluator refinement and physical qualification remain open. [Exact global count boundary](status-173-global-count-boundary.md)
+
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |

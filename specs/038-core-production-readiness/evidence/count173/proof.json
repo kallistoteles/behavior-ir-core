@@ -1,0 +1,41 @@
+{
+  "format": "core038.count173-proof.v1",
+  "logical_roots": 5,
+  "fresh_expected_types": true,
+  "production_acceptance": false,
+  "commands": {
+    "model": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "-o",
+        "Cardinality.olean",
+        "Cardinality.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "9a9c29ff36fbe7f69be60ff4dd0a4c52b21155ec65787db2836ee32930fac30c"
+    },
+    "expected_types": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "Check.lean"
+      ],
+      "exit": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "wrong_count": {
+      "tool": "/nix/store/7m5ds60a41w276hsx3rybv76x3609l6k-lean4-4.30.0/bin/lean",
+      "arguments": [
+        "WrongCount.lean"
+      ],
+      "exit": 1,
+      "log_sha256": "01e8c3a87197402bd1cb18d29baff7e65081c7451c57d0490dcea376578eb6cb"
+    }
+  },
+  "axiom_audit": [
+    "'Cardinality.disjoint_rebuild' depends on axioms: [propext]",
+    "'Cardinality.exact_child_count' depends on axioms: [propext]",
+    "'Cardinality.checked_result' depends on axioms: [propext, Quot.sound]",
+    "'Cardinality.same_key_is_no_growth' depends on axioms: [propext]",
+    "'Cardinality.equality_and_one_above' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  ]
+}

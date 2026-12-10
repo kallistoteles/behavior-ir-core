@@ -1,0 +1,138 @@
+{
+  "format": "core038.count173-primitive.v1",
+  "production_acceptance": false,
+  "source": "29bc261f80842fdfe0000680573b19db0a382d52",
+  "source_inputs": {
+    "crates/behavior-core/src/eval/prepared.rs": {
+      "git_blob": "f5b6b88fbda7c340e74059adcb83bebb7a30a828",
+      "bytes": 19643,
+      "sha256": "9fab02161b450361788f5d24f99a07dad671ab09770e57f1a48042f7fc3b6290"
+    },
+    "crates/behavior-core/src/eval.rs": {
+      "git_blob": "8c6490d4e1ca510457fd1df0ca4f104541e15842",
+      "bytes": 170716,
+      "sha256": "32fb860ca10bd48bc605f49e3a99cdc9e40adbdf80b34602205b884a1491b82c"
+    }
+  },
+  "body": {
+    "bytes": 510,
+    "sha256": "866ae3fae4053972a2167efe7f737e273b59e3f63f301d43e35737b728c73d9d"
+  },
+  "native_inputs": {
+    "cases": 24576,
+    "accepted_child": 1458,
+    "overlap_fallback": 6734
+  },
+  "runs": {
+    "original-build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-Copt-level=2",
+        "-Coverflow-checks=yes",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "primitive.rs",
+        "-o",
+        "/dev/shm/core038-count173/primitive/original"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "original": {
+      "argv": [
+        "/dev/shm/core038-count173/primitive/original"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 54,
+        "sha256": "6a56beff028ce2a983e022665926ec2978f7ae84a122099591c3b33938ee12e8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "no_collision_test-build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-Copt-level=2",
+        "-Coverflow-checks=yes",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "--cfg",
+        "no_collision_test",
+        "primitive.rs",
+        "-o",
+        "/dev/shm/core038-count173/primitive/no_collision_test"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 317,
+        "sha256": "c5fe6409cb9e6a413262044d0b0784105ae3d25febc7299b2822e86178f3f670"
+      }
+    },
+    "no_collision_test": {
+      "argv": [
+        "/dev/shm/core038-count173/primitive/no_collision_test"
+      ],
+      "exit": 101,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 223,
+        "sha256": "93567121aed326db98960c00f05fa0cb1490d2527a0068ab260bfab3a23ecb8a"
+      }
+    },
+    "no_type_filter-build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-Copt-level=2",
+        "-Coverflow-checks=yes",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "--cfg",
+        "no_type_filter",
+        "primitive.rs",
+        "-o",
+        "/dev/shm/core038-count173/primitive/no_type_filter"
+      ],
+      "exit": 0,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 306,
+        "sha256": "955a618d03ef8c9972003dafc748c5ea8f4b838e48bc276d41f668cbc1f8f4de"
+      }
+    },
+    "no_type_filter": {
+      "argv": [
+        "/dev/shm/core038-count173/primitive/no_type_filter"
+      ],
+      "exit": 101,
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 225,
+        "sha256": "384b98c813938960bbfe56396ab978d4b84cdac9291ccde27466066494e41e2c"
+      }
+    }
+  },
+  "outer_removal_guard_and_member_observation_pinned": true
+}
