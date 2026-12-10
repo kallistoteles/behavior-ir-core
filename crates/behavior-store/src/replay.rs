@@ -4,6 +4,7 @@
 //! trusted.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{Arc, Weak};
 
 use behavior_core::migration::{Migration, SourceEntity, apply_migration};
 use behavior_core::semantic::module::Module;
@@ -24,7 +25,7 @@ fn backend_err(e: BackendError) -> StoreError {
 impl<B: Backend> Store<B> {
     /// The transition records from state `from` to state `to`, in order.
     pub fn transitions(&self, from: &StateRef, to: &StateRef) -> R<Vec<TransitionRecord>> {
-        validate_range(self, from, to)?;
+        validate_range(self, from, to, None)?;
         let mut out = Vec::new();
         for pos in positions(from.position, to.position) {
             let r = self
@@ -50,9 +51,47 @@ fn positions(from: u64, to: u64) -> impl Iterator<Item = u64> {
         .flat_map(move |first| first..=to)
 }
 
+// Keep only a bounded set of successful v2 action checks in one replay call.
+// Weak owners neither extend an archive record's lifetime nor admit equal
+// positions, submitted hashes, or freshly constructed copies as cache hits.
+const REPLAY_ACTION_CHECK_LIMIT: usize = 1024;
+
+struct ValidatedReplayAction {
+    record: Weak<TransitionRecord>,
+    hash: String,
+}
+
+impl ValidatedReplayAction {
+    fn into_hash_for(self, actual: &Arc<TransitionRecord>) -> Option<String> {
+        self.record
+            .upgrade()
+            .filter(|validated| Arc::ptr_eq(validated, actual))
+            .map(|_| self.hash)
+    }
+}
+
+enum ReplayActionCheck<'a> {
+    ReusedHash(String),
+    Fresh(CheckedReplayRecord<'a>),
+}
+
+impl ReplayActionCheck<'_> {
+    fn hash(self) -> R<String> {
+        match self {
+            Self::ReusedHash(hash) => Ok(hash),
+            Self::Fresh(checked) => checked.hash(),
+        }
+    }
+}
+
 // Shared semantic-history validation, including empty ranges and original
 // immutable governance. A backend's cached head cannot authenticate its own data.
-fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) -> R<()> {
+fn validate_range<B: Backend>(
+    store: &Store<B>,
+    from: &StateRef,
+    to: &StateRef,
+    mut actions: Option<&mut BTreeMap<u64, ValidatedReplayAction>>,
+) -> R<()> {
     let head = store
         .backend()
         .head()
@@ -75,11 +114,16 @@ fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) 
     }
     let mut parent = store.history_with_head(0, &head)?;
     for position in 1..=to.position {
-        let event = store
-            .backend()
-            .record(position)
-            .map_err(backend_err)?
-            .ok_or_else(|| StoreError::Backend(format!("record {position} missing")))?;
+        let event = if actions.is_some() {
+            store.backend().record_for_data_replay(position)
+        } else {
+            store
+                .backend()
+                .record(position)
+                .map(|event| event.map(Arc::new))
+        }
+        .map_err(backend_err)?
+        .ok_or_else(|| StoreError::Backend(format!("record {position} missing")))?;
         let checked = event
             .check_for_replay()
             .map_err(|e| StoreError::HistoryInvalid {
@@ -110,22 +154,36 @@ fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) 
             kind: "record",
             message: e.to_string(),
         })?;
+        let hash = checked.hash().map_err(|e| StoreError::HistoryInvalid {
+            position,
+            kind: "chain",
+            message: e.to_string(),
+        })?;
         parent = crate::documents::HistoryRef {
             format: "behavior.history_ref.v1".into(),
             store: parent.store,
             state: event.result_state.state.clone(),
             position,
-            record: checked.hash().map_err(|e| StoreError::HistoryInvalid {
-                position,
-                kind: "chain",
-                message: e.to_string(),
-            })?,
+            record: hash,
         };
         parent.validate().map_err(|e| StoreError::HistoryInvalid {
             position,
             kind: "state",
             message: e.to_string(),
         })?;
+        if checked.action_digest().is_some()
+            && position > from.position
+            && let Some(actions) = actions.as_deref_mut()
+            && actions.len() < REPLAY_ACTION_CHECK_LIMIT
+        {
+            actions.insert(
+                position,
+                ValidatedReplayAction {
+                    record: Arc::downgrade(&event),
+                    hash: parent.record.clone(),
+                },
+            );
+        }
     }
     let start = store.history_with_head(from.position, &head)?;
     let end = store.history_with_head(to.position, &head)?;
@@ -420,7 +478,8 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
     };
     let fail =
         |rep: Report, pos: u64, kind: &str, e: String| rep.diverged(pos, kind, String::new(), e);
-    let integrity = validate_range(store, from, to);
+    let mut actions = BTreeMap::new();
+    let integrity = validate_range(store, from, to, Some(&mut actions));
     if let Err(e) = &integrity
         && !matches!(e,StoreError::HistoryInvalid {position,..} if *position>from.position && *position<=to.position)
     {
@@ -465,7 +524,7 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
         Err(e) => return fail(rep, from.position, "chain", e.to_string()),
     };
     for pos in positions(from.position, to.position) {
-        let rec = match store.backend().record(pos) {
+        let rec = match store.backend().record_for_data_replay(pos) {
             Ok(Some(r)) => r,
             Ok(None) => {
                 return rep.diverged(pos, "chain", format!("record {pos}"), "missing".into());
@@ -491,20 +550,35 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
                 format!("{:?}", rec.committed_on),
             );
         }
-        let checked = match rec.check_for_replay() {
-            Ok(checked) => checked,
-            Err(e) => {
-                return rep.diverged(pos, "record", "a well-formed record".into(), e.to_string());
+        let reused = actions
+            .remove(&pos)
+            .and_then(|validated| validated.into_hash_for(&rec));
+        let check = if let Some(hash) = reused {
+            // The same immutable v2 action passed kind, archive, candidate and
+            // digest checks under this Store's immutable genesis and identity.
+            ReplayActionCheck::ReusedHash(hash)
+        } else {
+            let checked = match rec.check_for_replay() {
+                Ok(checked) => checked,
+                Err(e) => {
+                    return rep.diverged(
+                        pos,
+                        "record",
+                        "a well-formed record".into(),
+                        e.to_string(),
+                    );
+                }
+            };
+            if let Err(e) = validate_archived_event(store, &checked) {
+                return rep.diverged(
+                    pos,
+                    "record",
+                    "a valid complete archived bundle/policy".into(),
+                    e.to_string(),
+                );
             }
+            ReplayActionCheck::Fresh(checked)
         };
-        if let Err(e) = validate_archived_event(store, &checked) {
-            return rep.diverged(
-                pos,
-                "record",
-                "a valid complete archived bundle/policy".into(),
-                e.to_string(),
-            );
-        }
         if rec.is_migration() {
             if let Err((kind, expected, found)) =
                 data_migration(store, &rec, pos, &mut content, &mut acc, &mut history)
@@ -543,28 +617,30 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
                 "no commit bundle".into(),
             );
         };
-        let (bundle_digest, transition) = match checked.action_digest() {
-            // The v2 bundle hash already compared the candidate identity
-            // against this exact bundle's transition_hash.
-            Some(hash) => (Ok(hash.to_owned()), Ok(bundle.transition_hash.clone())),
-            None => {
-                let transition = if bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2 {
-                    bundle.governance_candidate().map(|c| c.hash().to_string())
-                } else {
-                    transition_hash(&bundle.record)
-                };
-                (bundle.hash(), transition)
-            }
-        };
-        match (bundle_digest, transition) {
-            (Ok(bh), Ok(th)) if bh == rec.bundle_hash && th == bundle.transition_hash => {}
-            _ => {
-                return rep.diverged(
-                    pos,
-                    "record",
-                    "hashes matching the bundle".into(),
-                    "altered bundle or record".into(),
-                );
+        if let ReplayActionCheck::Fresh(checked) = &check {
+            let (bundle_digest, transition) = match checked.action_digest() {
+                // The v2 bundle hash already compared the candidate identity
+                // against this exact bundle's transition_hash.
+                Some(hash) => (Ok(hash.to_owned()), Ok(bundle.transition_hash.clone())),
+                None => {
+                    let transition = if bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2 {
+                        bundle.governance_candidate().map(|c| c.hash().to_string())
+                    } else {
+                        transition_hash(&bundle.record)
+                    };
+                    (bundle.hash(), transition)
+                }
+            };
+            match (bundle_digest, transition) {
+                (Ok(bh), Ok(th)) if bh == rec.bundle_hash && th == bundle.transition_hash => {}
+                _ => {
+                    return rep.diverged(
+                        pos,
+                        "record",
+                        "hashes matching the bundle".into(),
+                        "altered bundle or record".into(),
+                    );
+                }
             }
         }
         // Apply the write set.
@@ -751,7 +827,7 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
                 format!("{:?}", rec.result_state),
             );
         }
-        link = match checked.hash() {
+        link = match check.hash() {
             Ok(h) => h,
             Err(e) => return fail(rep, pos, "chain", e.to_string()),
         };
