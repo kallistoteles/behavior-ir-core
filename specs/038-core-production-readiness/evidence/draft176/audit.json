@@ -1,0 +1,134 @@
+{
+  "format": "core038.draft176-independent-release-matrix.v1",
+  "production_acceptance": false,
+  "verified": true,
+  "exact_draft": {
+    "commit": "480d633c3c7efd66dd86507ca86881a6d2e93e9f",
+    "tree": "adf2bf2d5542c0a2f5fa4db5869fd8dfc46ff367"
+  },
+  "scope": "Two separate native runs with matched original workloads",
+  "cases": {
+    "smoke": {
+      "exact_operations": 2,
+      "exact_links": 10,
+      "recovered": 58861655,
+      "head": "sha256:ac2de9f7e10aed44f2d581d1e1578635fc0ea40641446f8e8c7aa19c15ce87bf",
+      "matched_archived_products": 21,
+      "draft_ns": {
+        "p50": 7017599,
+        "p95": 7062641,
+        "establishment": 39813694,
+        "recovery": 58861655
+      },
+      "stage160_ns": {
+        "p50": 6826672,
+        "p95": 7018124,
+        "establishment": 38353880,
+        "recovery": 62742076
+      },
+      "diagnostic_target_met": null
+    },
+    "n2-h8": {
+      "exact_operations": 136,
+      "exact_links": 144,
+      "recovered": 671880229,
+      "head": "sha256:cc25eb83ab3e7beb1b0acfc78c12a511cdce112afa276919c81edc123e2b7814",
+      "matched_archived_products": 692,
+      "draft_ns": {
+        "p50": 6524333,
+        "p95": 7019867,
+        "establishment": 34665922,
+        "recovery": 671880229
+      },
+      "stage160_ns": {
+        "p50": 6609272,
+        "p95": 7515682,
+        "establishment": 38045459,
+        "recovery": 728475506
+      },
+      "diagnostic_target_met": true
+    },
+    "n256-h8": {
+      "exact_operations": 136,
+      "exact_links": 144,
+      "recovered": 12676839485,
+      "head": "sha256:7b30cd9fd7cf2f3af7965fe41699499b673a83ea43fa4db6c23eb916c4b3491d",
+      "matched_archived_products": 692,
+      "draft_ns": {
+        "p50": 47953358,
+        "p95": 55508650,
+        "establishment": 718333954,
+        "recovery": 12676839485
+      },
+      "stage160_ns": {
+        "p50": 47687151,
+        "p95": 56298996,
+        "establishment": 819638481,
+        "recovery": 14295521796
+      },
+      "diagnostic_target_met": true
+    },
+    "n2-h128": {
+      "exact_operations": 136,
+      "exact_links": 264,
+      "recovered": 1215852360,
+      "head": "sha256:b8c5357c0e930dd4150fbf626d90bd8066ec932c25e88e5c60e1b843e4a389c3",
+      "matched_archived_products": 812,
+      "draft_ns": {
+        "p50": 6640811,
+        "p95": 7669504,
+        "establishment": 537160951,
+        "recovery": 1215852360
+      },
+      "stage160_ns": {
+        "p50": 6363915,
+        "p95": 7238002,
+        "establishment": 575898696,
+        "recovery": 1319789026
+      },
+      "diagnostic_target_met": true
+    },
+    "n256-h128": {
+      "exact_operations": 136,
+      "exact_links": 264,
+      "recovered": 23036069152,
+      "head": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+      "matched_archived_products": 812,
+      "draft_ns": {
+        "p50": 52495264,
+        "p95": 61875489,
+        "establishment": 8969784346,
+        "recovery": 23036069152
+      },
+      "stage160_ns": {
+        "p50": 49994083,
+        "p95": 58026379,
+        "establishment": 10722490194,
+        "recovery": 26766050388
+      },
+      "diagnostic_target_met": false
+    }
+  },
+  "paired_confirmation": {
+    "stage160": {
+      "exact_operations": 136,
+      "exact_links": 264,
+      "recovered": 26194327264,
+      "head": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+      "p50": 51395127,
+      "p95": 58759436,
+      "files": 812,
+      "diagnostic_target_met": false
+    },
+    "draft": {
+      "exact_operations": 136,
+      "exact_links": 264,
+      "recovered": 23001412052,
+      "head": "sha256:013cad4ae4f31f2acfc9db16bb97243014c55f014be18b0db84d77fbc0b8d928",
+      "p50": 50709416,
+      "p95": 58294231,
+      "files": 812,
+      "diagnostic_target_met": false
+    }
+  }
+}

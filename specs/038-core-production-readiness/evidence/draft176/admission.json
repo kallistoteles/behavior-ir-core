@@ -1,0 +1,80 @@
+{
+  "recorded_utc": "2026-12-10T05:03:34.918782+00:00",
+  "clock_utc_ns": 1796879014918781796,
+  "clock_monotonic_ns": 3594602388946548,
+  "boot_id": "78a92ec4-f15a-4216-9d37-03ef843092da",
+  "hardware": {
+    "kernel": "6.18.55",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+    "available_affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "worker_affinity": [
+      0
+    ],
+    "root_mount": {
+      "mount": "/",
+      "type": "ext4",
+      "source": "/dev/vda2",
+      "options": "rw,relatime"
+    },
+    "data_mount": {
+      "mount": "/data",
+      "type": "ext4",
+      "source": "/dev/vdb",
+      "options": "rw,relatime"
+    },
+    "tmpfs_mount": {
+      "mount": "/dev/shm",
+      "type": "tmpfs",
+      "source": "tmpfs",
+      "options": "rw,nosuid,nodev"
+    }
+  },
+  "storage": {
+    "/": {
+      "available_bytes": 1017470976,
+      "required_bytes": 8589934592,
+      "shortfall_bytes": 7572463616
+    },
+    "/data": {
+      "available_bytes": 3826569216,
+      "required_bytes": 4009754624,
+      "shortfall_bytes": 183185408
+    }
+  },
+  "allocations": {
+    "allocation-phase46.json": {
+      "same_boot": true,
+      "elapsed_utc_ns": 891336918781796,
+      "elapsed_monotonic_ns": 891336918780622,
+      "cap_seconds": 352800,
+      "expired": true
+    },
+    "allocation-phase116.json": {
+      "same_boot": true,
+      "elapsed_utc_ns": 891336918781796,
+      "elapsed_monotonic_ns": 891336918780622,
+      "cap_seconds": 856800,
+      "expired": true
+    }
+  },
+  "host_available_bytes": 14020132864,
+  "host_required_available_bytes": 4294967296,
+  "physical_admission_passed": false,
+  "physical_run_started": false,
+  "physical_blockers": [
+    "space:root",
+    "space:data",
+    "allocation:allocation-phase46.json",
+    "allocation:allocation-phase116.json"
+  ]
+}
