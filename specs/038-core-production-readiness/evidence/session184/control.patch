@@ -1,0 +1,25 @@
+--- a/crates/behavior-store/src/store/session.rs
++++ b/crates/behavior-store/src/store/session.rs
+@@ -430,7 +430,7 @@
+             .and_then(|()| out.flush())
+             .map_err(fail)?;
+         self.status = SessionStatus::Quarantined;
+-        if self.require_current().is_ok() {
++        {
+             self.observation_parent = None;
+             self.observation_recovery_id = None;
+             self.status = SessionStatus::Ready;
+@@ -488,12 +488,7 @@
+             .and_then(|()| out.flush())
+             .map_err(|source| fail(Some(confirmed.clone()), source))?;
+         self.status = SessionStatus::Quarantined;
+-        if confirmed.continuation_current
+-            && self
+-                .store
+-                .current_history()
+-                .is_ok_and(|actual| actual == self.history)
+-        {
++        if confirmed.continuation_current {
+             self.pending = None;
+             self.status = SessionStatus::Ready;
+         }

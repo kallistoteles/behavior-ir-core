@@ -1,0 +1,518 @@
+{
+  "format": "core038.session184-native.v1",
+  "production_acceptance": false,
+  "source": "1147eeb8f6c2615618512c0b2a0a41e537ac126b",
+  "tree": "5f62f11a6a3b963be1ce3b8405a27ce98aee449e",
+  "profile": {
+    "bytes": 682,
+    "sha256": "79dd426d4ee25b4b5c12c82270994ba7f391efc95dd7cce507a5d5bff318b71e"
+  },
+  "fixture_binding": {
+    "bytes": 16950,
+    "sha256": "8fe78dfa839e3e2ed8666d71b6562c3f6d0bf9d776be9dbcde8607438b550b84"
+  },
+  "exact_store": {
+    "bytes": 13869154,
+    "sha256": "b6081847fd9c3bd4bb44a8a747daea58b38793fa021c38a5265c09ed8184a394"
+  },
+  "targets": {
+    "session_flush_race": {
+      "build": {
+        "elapsed_ns": 42456143116,
+        "exit_code": 0,
+        "rustc_argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--crate-name",
+          "session_flush_race",
+          "--edition=2024",
+          "--test",
+          "/dev/shm/core038-session184/test-input/crates/behavior-store/tests/session_flush_race.rs",
+          "-C",
+          "opt-level=1",
+          "-C",
+          "overflow-checks=on",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/dev/shm/core038-compose178/registry",
+          "-Ldependency=/dev/shm/core038-compose178/build",
+          "--extern",
+          "behavior_store=/dev/shm/core038-compose178/build/libbehavior_store.rlib",
+          "-o",
+          "/dev/shm/core038-session184/native-build/session_flush_race/tests",
+          "--extern",
+          "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+          "--extern",
+          "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+          "--extern",
+          "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib"
+        ],
+        "env": {
+          "CARGO_MANIFEST_DIR": "/dev/shm/core038-session184/test-input/crates/behavior-store"
+        }
+      },
+      "run": {
+        "artifact": {
+          "path": "/dev/shm/core038-session184/native-build/session_flush_race/tests",
+          "bytes": 18457896,
+          "sha256": "36f898c50a91b2bd7f33775252276f72805ff3272d12266d6d0ad99013fc97ae"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-session184/native-build/session_flush_race/tests",
+          "/dev/shm/core038-session184/native-build/session_flush_race/tests",
+          "--ro-bind",
+          "/dev/shm/core038-session184/test-input",
+          "/dev/shm/core038-session184/test-input",
+          "--bind",
+          "/dev/shm/core038-session184/runs/session_flush_race",
+          "/dev/shm/core038-session184/runs/session_flush_race",
+          "--chdir",
+          "/dev/shm/core038-session184/runs/session_flush_race",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-session184/runs/session_flush_race",
+          "--",
+          "/dev/shm/core038-session184/native-build/session_flush_race/tests",
+          "--test-threads=1",
+          "--format",
+          "pretty"
+        ],
+        "exit": 0,
+        "log": {
+          "bytes": 2035,
+          "sha256": "a2cb2606fc8534a6506d6d91865b2df52c272e3abbc8bfed0fdd8c65809bfe98"
+        },
+        "passed": 24,
+        "failed": 0,
+        "ignored": 0,
+        "names": [
+          [
+            "allowed_actions_and_noncommitting_support_keep_separate_authority_in_one_namespace",
+            "ok"
+          ],
+          [
+            "borrowed_establishment_rejects_wrong_full_head_without_losing_store",
+            "ok"
+          ],
+          [
+            "changed_parent_before_first_commit_never_publishes_the_prepared_candidate",
+            "ok"
+          ],
+          [
+            "committed_flush_does_not_resume_a_displaced_session",
+            "ok"
+          ],
+          [
+            "delivery_failures_preserve_commit_and_resend_without_recommit",
+            "ok"
+          ],
+          [
+            "empty_prefix_checks_origin_program_and_current_program_validity",
+            "ok"
+          ],
+          [
+            "establishment_rejects_another_valid_branch_with_the_same_state_and_position",
+            "ok"
+          ],
+          [
+            "later_writer_does_not_hide_original_acceptance_or_allow_stale_continuation",
+            "ok"
+          ],
+          [
+            "legacy_authorized_migration_needs_external_support_without_changing_its_identity",
+            "ok"
+          ],
+          [
+            "live_observation_delivery_never_continues_from_a_parent_advanced_by_another_writer",
+            "ok"
+          ],
+          [
+            "noncommitting_flush_does_not_resume_a_displaced_session",
+            "ok"
+          ],
+          [
+            "noncommitting_support_uncertainty_freezes_original_without_acceptance",
+            "ok"
+          ],
+          [
+            "nonempty_establishment_requires_actual_historical_module",
+            "ok"
+          ],
+          [
+            "partial_output_can_be_retried_on_a_fresh_sink_without_another_commit",
+            "ok"
+          ],
+          [
+            "prepare_is_read_only_and_exact_commit_then_delivery_enables_next_step",
+            "ok"
+          ],
+          [
+            "prewrite_error_and_lost_ack_retry_exact_original_once",
+            "ok"
+          ],
+          [
+            "refusal_matches_original_and_keeps_established_parent",
+            "ok"
+          ],
+          [
+            "required_trusted_authority_is_not_bypassed_by_session",
+            "ok"
+          ],
+          [
+            "signed_candidate_rejects_other_payload_and_preserves_duplicate_occurrences",
+            "ok"
+          ],
+          [
+            "signed_support_recovers_the_original_context_and_duplicate_commands",
+            "ok"
+          ],
+          [
+            "trusted_original_is_frozen_across_prewrite_and_lost_ack_recovery",
+            "ok"
+          ],
+          [
+            "uncertain_support_publication_blocks_all_commits_until_the_same_record_is_durable",
+            "ok"
+          ],
+          [
+            "unsigned_legacy_migration_under_none_policy_needs_no_invented_evidence",
+            "ok"
+          ],
+          [
+            "wrong_event_key_or_corrupt_legacy_support_cannot_establish_authority",
+            "ok"
+          ]
+        ]
+      }
+    },
+    "migration_response": {
+      "build": {
+        "elapsed_ns": 35366822707,
+        "exit_code": 0,
+        "rustc_argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--crate-name",
+          "migration_response",
+          "--edition=2024",
+          "--test",
+          "/dev/shm/core038-session184/test-input/crates/behavior-store/tests/migration_response.rs",
+          "-C",
+          "opt-level=1",
+          "-C",
+          "overflow-checks=on",
+          "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-Ldependency=/dev/shm/core038-compose178/registry",
+          "-Ldependency=/dev/shm/core038-compose178/build",
+          "--extern",
+          "behavior_store=/dev/shm/core038-compose178/build/libbehavior_store.rlib",
+          "-o",
+          "/dev/shm/core038-session184/native-build/migration_response/tests",
+          "--extern",
+          "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+          "--extern",
+          "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+          "--extern",
+          "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib"
+        ],
+        "env": {
+          "CARGO_MANIFEST_DIR": "/dev/shm/core038-session184/test-input/crates/behavior-store"
+        }
+      },
+      "run": {
+        "artifact": {
+          "path": "/dev/shm/core038-session184/native-build/migration_response/tests",
+          "bytes": 18817048,
+          "sha256": "17ddfd6db9f4319ee27f9e75dee6ffb1b8ab9ac39743307b0887870e65f936f4"
+        },
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/dev/shm/core038-session184/native-build/migration_response/tests",
+          "/dev/shm/core038-session184/native-build/migration_response/tests",
+          "--ro-bind",
+          "/dev/shm/core038-session184/test-input",
+          "/dev/shm/core038-session184/test-input",
+          "--bind",
+          "/dev/shm/core038-session184/runs/migration_response",
+          "/dev/shm/core038-session184/runs/migration_response",
+          "--chdir",
+          "/dev/shm/core038-session184/runs/migration_response",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "TMPDIR",
+          "/dev/shm/core038-session184/runs/migration_response",
+          "--",
+          "/dev/shm/core038-session184/native-build/migration_response/tests",
+          "--test-threads=1",
+          "--format",
+          "pretty"
+        ],
+        "exit": 0,
+        "log": {
+          "bytes": 1272,
+          "sha256": "c90ba20f3df9300ae764a818aaf9b56aebc6f88516731b91fb6c9a7c72476f39"
+        },
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0,
+        "names": [
+          [
+            "a_recomputed_checksum_cannot_replace_core_or_actual_event_checks",
+            "ok"
+          ],
+          [
+            "accepted_migration_retains_recovers_and_delivers_the_exact_original_core_response",
+            "ok"
+          ],
+          [
+            "altered_original_migration_support_cannot_relabel_time_or_source_metadata",
+            "ok"
+          ],
+          [
+            "authenticated_rewritten_migration_recovers_original_evidence_context_and_response",
+            "ok"
+          ],
+          [
+            "commit_acknowledgement_recovery_and_failed_delivery_never_recommit",
+            "ok"
+          ],
+          [
+            "continuation_requires_the_exact_target_including_source_metadata",
+            "ok"
+          ],
+          [
+            "exact_deep_builder_programs_and_migration_recover_without_wire_readmission",
+            "ok"
+          ],
+          [
+            "old_and_migration_support_share_one_immutable_id_namespace",
+            "ok"
+          ],
+          [
+            "old_migration_responses_after_later_writers_never_promote_the_old_parent",
+            "ok"
+          ],
+          [
+            "published_support_can_recover_an_unaccepted_original_after_reopen",
+            "ok"
+          ],
+          [
+            "refused_delivery_errors_preserve_original_without_creating_acceptance",
+            "ok"
+          ],
+          [
+            "refused_migration_recovers_its_complete_response_without_an_event_or_receipt",
+            "ok"
+          ],
+          [
+            "support_acknowledgement_errors_freeze_original_id_and_precede_any_commit",
+            "ok"
+          ],
+          [
+            "unaccepted_original_cannot_rebase_over_an_independent_writer",
+            "ok"
+          ]
+        ]
+      }
+    }
+  },
+  "control": {
+    "store_path": "/dev/shm/core038-session184/native-build/control-store/libbehavior_store.rlib",
+    "store": {
+      "bytes": 13866286,
+      "sha256": "2cb4c18c8c5ed8f7ad0e80cfe24efbe53c1617ff922e030055d400b42bf697dc"
+    },
+    "library_build": {
+      "elapsed_ns": 45038240617,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "behavior_store",
+        "--edition=2024",
+        "/dev/shm/core038-session184/control-source/crates/behavior-store/src/lib.rs",
+        "--error-format=json",
+        "--json=diagnostic-rendered-ansi,artifacts,future-incompat",
+        "--crate-type",
+        "lib",
+        "--emit=link",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "embed-bitcode=no",
+        "-C",
+        "codegen-units=16",
+        "--deny=clippy::unwrap_used",
+        "--warn=unexpected_cfgs",
+        "--deny=clippy::expect_used",
+        "--check-cfg",
+        "cfg(core038_analysis)",
+        "-C",
+        "overflow-checks=on",
+        "--check-cfg",
+        "cfg(docsrs,test)",
+        "--check-cfg",
+        "cfg(feature, values(\"validation-work\"))",
+        "-C",
+        "strip=debuginfo",
+        "-L",
+        "dependency=/dev/shm/core038-compose178/registry",
+        "--extern",
+        "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+        "--extern",
+        "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+        "--extern",
+        "num_bigint=/dev/shm/core038-compose178/registry/libnum_bigint-cf253e64613f2791.rmeta",
+        "--extern",
+        "num_integer=/dev/shm/core038-compose178/registry/libnum_integer-af4d79c76361cc47.rmeta",
+        "--extern",
+        "num_traits=/dev/shm/core038-compose178/registry/libnum_traits-03635127edd66d6b.rmeta",
+        "--extern",
+        "serde=/dev/shm/core038-compose178/registry/libserde-181e2bbbfb2ab4e4.rmeta",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rmeta",
+        "--extern",
+        "sha2=/dev/shm/core038-compose178/registry/libsha2-712c41dfb3dc9ff2.rmeta",
+        "--extern",
+        "thiserror=/dev/shm/core038-compose178/registry/libthiserror-95163b2631cd35c7.rmeta",
+        "-C",
+        "target-cpu=x86-64",
+        "-Cmetadata=session184_ack_control",
+        "-Ldependency=/dev/shm/core038-compose178/build",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-o",
+        "/dev/shm/core038-session184/native-build/control-store/libbehavior_store.rlib",
+        "-Ldependency=/dev/shm/core038-compose178/build"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-session184/control-source/crates/behavior-store",
+        "CARGO_PKG_VERSION": "0.16.0"
+      }
+    },
+    "test_build": {
+      "elapsed_ns": 43005793160,
+      "exit_code": 0,
+      "rustc_argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--crate-name",
+        "control",
+        "--edition=2024",
+        "--test",
+        "/dev/shm/core038-session184/test-input/crates/behavior-store/tests/session_flush_race.rs",
+        "-C",
+        "opt-level=1",
+        "-C",
+        "overflow-checks=on",
+        "-Clinker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-Ldependency=/dev/shm/core038-compose178/registry",
+        "-Ldependency=/dev/shm/core038-compose178/build",
+        "--extern",
+        "behavior_store=/dev/shm/core038-session184/native-build/control/libbehavior_store.rlib",
+        "-o",
+        "/dev/shm/core038-session184/native-build/control/tests",
+        "--extern",
+        "behavior_core=/dev/shm/core038-compose178/build/libbehavior_core.rlib",
+        "--extern",
+        "behavior_verify=/dev/shm/core038-compose178/build/libbehavior_verify.rlib",
+        "--extern",
+        "serde_json=/dev/shm/core038-compose178/registry/libserde_json-30d4ecabb5419899.rlib"
+      ],
+      "env": {
+        "CARGO_MANIFEST_DIR": "/dev/shm/core038-session184/test-input/crates/behavior-store"
+      }
+    },
+    "patch": {
+      "bytes": 960,
+      "sha256": "6fa62294fbd896d41ae330c7056f7492bd02d71dacf44150185f779400353743"
+    },
+    "run": {
+      "artifact": {
+        "path": "/dev/shm/core038-session184/native-build/control/tests",
+        "bytes": 18423928,
+        "sha256": "e14377efd780531e33370c66c13c015c62d2732e3ad43243bdd45530355d0ea2"
+      },
+      "argv": [
+        "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--ro-bind",
+        "/dev/shm/core038-session184/native-build/control/tests",
+        "/dev/shm/core038-session184/native-build/control/tests",
+        "--ro-bind",
+        "/dev/shm/core038-session184/test-input",
+        "/dev/shm/core038-session184/test-input",
+        "--bind",
+        "/dev/shm/core038-session184/runs/control",
+        "/dev/shm/core038-session184/runs/control",
+        "--chdir",
+        "/dev/shm/core038-session184/runs/control",
+        "--setenv",
+        "TZ",
+        "UTC",
+        "--setenv",
+        "TMPDIR",
+        "/dev/shm/core038-session184/runs/control",
+        "--",
+        "/dev/shm/core038-session184/native-build/control/tests",
+        "flush_does_not_resume_a_displaced_session",
+        "--test-threads=1",
+        "--format",
+        "pretty"
+      ],
+      "exit": 101,
+      "log": {
+        "bytes": 1301,
+        "sha256": "1f70636ed3a52129ff28cc5a33f0a8288944798b5575be276e73809ee2709753"
+      },
+      "passed": 0,
+      "failed": 2,
+      "ignored": 0,
+      "names": [
+        [
+          "committed_flush_does_not_resume_a_displaced_session",
+          "FAILED"
+        ],
+        [
+          "noncommitting_flush_does_not_resume_a_displaced_session",
+          "FAILED"
+        ]
+      ]
+    }
+  }
+}
