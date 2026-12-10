@@ -1,0 +1,46 @@
+{
+  "format": "core038.physical193-wal-seam-profile.v1",
+  "scope": "Two ordered durable writes with full exact PR 46 bytes from the completed ext4 case. CPU evaluation and delivery are outside the measured interval.",
+  "stage160_candidate": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+  "object_count": 256,
+  "initial_history": 8,
+  "warmup": 8,
+  "samples": 32,
+  "orders": [
+    [
+      "files",
+      "wal"
+    ],
+    [
+      "wal",
+      "files"
+    ]
+  ],
+  "sqlite_version": "3.54.0",
+  "synchronous": "FULL",
+  "wal_autocheckpoint_pages": 1000,
+  "connection_timeout_seconds": 5,
+  "scratch_parent": "/data/repos",
+  "physical_mount": "/data",
+  "filesystem": "ext4",
+  "minimum_root_free_bytes": 943718400,
+  "minimum_data_free_bytes": 3221225472,
+  "maximum_owned_data_bytes": 134217728,
+  "maximum_file_bytes": 33554432,
+  "maximum_address_space_bytes": 1073741824,
+  "maximum_process_cpu_seconds": 180,
+  "maximum_run_wall_seconds": 180,
+  "production_acceptance": false,
+  "protected_artifact_access": false,
+  "stage192_products": {
+    "source": {
+      "commit": "e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf",
+      "tree": "0cfcf126d22de9cef499e00c0e22e8088f64f42c"
+    },
+    "publication": "bd0bc2bfec252958cb126191c2f4189063d239e6",
+    "manifest": {
+      "bytes": 103263,
+      "sha256": "590dc3bf3ea5c180cff95bff9f626660ef53175be727111bc753c1d8b8cc9230"
+    }
+  }
+}

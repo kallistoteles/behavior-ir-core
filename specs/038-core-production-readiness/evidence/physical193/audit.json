@@ -1,0 +1,126 @@
+{
+  "fault": {
+    "abrupt_exit_cases": 72,
+    "boundaries": [
+      "after-complete-write",
+      "after-directory-sync",
+      "after-file-sync",
+      "after-partial-write",
+      "after-rename",
+      "after-temp-create",
+      "before-directory-sync",
+      "before-rename",
+      "before-staging"
+    ],
+    "device_power_loss_qualified": false,
+    "rust_tests": 9
+  },
+  "format": "core038.physical193-independent.v1",
+  "production_acceptance": false,
+  "short": {
+    "full-pair-a": {
+      "meets": false,
+      "p50_ns": 60277369,
+      "p95_ns": 63370794
+    },
+    "full-pair-b": {
+      "meets": false,
+      "p50_ns": 57719064,
+      "p95_ns": 62889174
+    },
+    "reduced-population": {
+      "meets": true,
+      "p50_ns": 20912658,
+      "p95_ns": 21177953
+    },
+    "tmpfs-comparison": {
+      "meets": true,
+      "p50_ns": 39883067,
+      "p95_ns": 47100689
+    }
+  },
+  "trace": [
+    {
+      "both_publication_syncs_ns": 15232000,
+      "delivery_syncs_ns": 3820000,
+      "event_syncs_ns": 7751000,
+      "operation": 0,
+      "support_syncs_ns": 7481000,
+      "two_renames_ns": 160000
+    },
+    {
+      "both_publication_syncs_ns": 14604000,
+      "delivery_syncs_ns": 4071000,
+      "event_syncs_ns": 6812000,
+      "operation": 1,
+      "support_syncs_ns": 7792000,
+      "two_renames_ns": 115000
+    }
+  ],
+  "wal": [
+    {
+      "event_ns": {
+        "p50": 6738287,
+        "p95": 16975069
+      },
+      "measured": 32,
+      "mode": "files",
+      "support_ns": {
+        "p50": 7367374,
+        "p95": 27629570
+      },
+      "total_ns": {
+        "p50": 14008963,
+        "p95": 44604639
+      }
+    },
+    {
+      "event_ns": {
+        "p50": 2487080,
+        "p95": 3740843
+      },
+      "measured": 32,
+      "mode": "wal",
+      "support_ns": {
+        "p50": 2826983,
+        "p95": 39536567
+      },
+      "total_ns": {
+        "p50": 5317547,
+        "p95": 43277410
+      }
+    },
+    {
+      "event_ns": {
+        "p50": 2201461,
+        "p95": 3723766
+      },
+      "measured": 32,
+      "mode": "wal",
+      "support_ns": {
+        "p50": 2798809,
+        "p95": 20266503
+      },
+      "total_ns": {
+        "p50": 4985233,
+        "p95": 23990269
+      }
+    },
+    {
+      "event_ns": {
+        "p50": 6929690,
+        "p95": 7296338
+      },
+      "measured": 32,
+      "mode": "files",
+      "support_ns": {
+        "p50": 7717621,
+        "p95": 76445813
+      },
+      "total_ns": {
+        "p50": 14534592,
+        "p95": 83605671
+      }
+    }
+  ]
+}
