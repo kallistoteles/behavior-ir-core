@@ -52,6 +52,8 @@ Stage 163 reuses one exact facts decode per measured invocation in the file-back
 
 Stage 164 links the reviewed 018 and 022 historical replay inventories to actual file-backed release library checks. It verifies all 468 named 018 checks and 58 required unsupported cases, the 022 runner, targeted and inherited cells, and all 18 protocol controls. The source-bound native suites pass 232 tests with one existing ignore. Coverage outside the replay matrices and the whole-source roots remain open. [Historical replay coverage](status-164-historical-replay-coverage.md)
 
+Stage 165 compiles the exact file-backed release candidate and independently checks the four resident cells and the specified smoke on isolated tmpfs. All 546 complete original observations and five new-process recoveries match. 4 of four resident cells meet the diagnostic latency targets. Physical admission fails both disk floors and the original-clock allocation. The final physical and lifecycle gates remain open. [Exact-source resident matrix](status-165-exact-source-resident-matrix.md)
+
 ## Current requirement matrix
 
 | Requirement | Current state | Authoritative evidence / required completion |
