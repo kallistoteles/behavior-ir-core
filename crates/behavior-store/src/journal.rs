@@ -16,6 +16,16 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 
+#[cfg(feature = "journal-sqlite")]
+mod wal;
+
+enum Format {
+    Files,
+    #[cfg(feature = "journal-sqlite")]
+    Wal,
+}
+
+const WAL_DATABASE: &str = "journal.sqlite3";
 const MAX_ENTRY_BYTES: u64 = 32 * 1024 * 1024;
 const O_NOFOLLOW: i32 = 0o400000;
 static NEXT: AtomicU64 = AtomicU64::new(0);
@@ -41,6 +51,8 @@ pub struct JournalBackend {
     root: PathBuf,
     directory: File,
     cache: Mutex<InMemoryBackend>,
+    #[cfg(feature = "journal-sqlite")]
+    wal: Option<Mutex<wal::Wal>>,
 }
 fn error(value: impl std::fmt::Display) -> BackendError {
     BackendError(value.to_string())
@@ -132,6 +144,18 @@ impl JournalBackend {
     /// durability must already be established by the deployment host. Never
     /// replace/remove this directory or its lock inode while handles are live.
     pub fn open(root: &Path) -> Result<Self, BackendError> {
+        Self::open_as(root, Format::Files)
+    }
+
+    /// Open an owned SQLite WAL journal. The host supplies a preexisting,
+    /// already durable, private local root and keeps its ancestry and lock
+    /// inode exclusive. This format is selected explicitly for an empty root.
+    #[cfg(feature = "journal-sqlite")]
+    pub fn open_wal(root: &Path) -> Result<Self, BackendError> {
+        Self::open_as(root, Format::Wal)
+    }
+
+    fn open_as(root: &Path, format: Format) -> Result<Self, BackendError> {
         if !root.is_absolute() {
             return Err(error("journal root must be absolute"));
         }
@@ -154,18 +178,28 @@ impl JournalBackend {
             root: root.into(),
             directory: File::open(root).map_err(error)?,
             cache: Mutex::new(InMemoryBackend::new()),
+            #[cfg(feature = "journal-sqlite")]
+            wal: None,
+        };
+        #[cfg(not(feature = "journal-sqlite"))]
+        let _ = format;
+        #[cfg(feature = "journal-sqlite")]
+        let backend = if matches!(format, Format::Wal) {
+            let _lock = backend.lock()?;
+            let storage = wal::Wal::open(&backend.root, &backend.directory)?;
+            Self {
+                wal: Some(Mutex::new(storage)),
+                ..backend
+            }
+        } else {
+            backend
         };
         backend.with_cache(|cache| {
             let mut positions = std::collections::BTreeSet::new();
             let mut has_operation = false;
-            for entry in std::fs::read_dir(root).map_err(error)? {
-                let entry = entry.map_err(error)?;
-                let filename = entry.file_name();
-                let filename = filename
-                    .to_str()
-                    .ok_or_else(|| error("invalid journal filename"))?;
+            backend.visit_names(|filename| {
                 if filename == "writer.lock" {
-                    continue;
+                    return Ok(());
                 }
                 if let Some(id) = filename
                     .strip_prefix("operation-")
@@ -173,12 +207,11 @@ impl JournalBackend {
                 {
                     crate::recovery::validate_id(id)?;
                     has_operation = true;
-                    continue;
+                    return Ok(());
                 }
                 if filename.starts_with("journal-stage-") && filename.ends_with(".tmp") {
-                    // Private staging is never authoritative; preserve it for
-                    // host-directed bounded cleanup, never replay it as an event.
-                    continue;
+                    // Private staging is never authoritative.
+                    return Ok(());
                 }
                 let position = filename
                     .strip_prefix("journal-")
@@ -187,7 +220,8 @@ impl JournalBackend {
                     .filter(|p| name(*p) == filename)
                     .ok_or_else(|| error("unexpected journal directory entry"))?;
                 positions.insert(position);
-            }
+                Ok(())
+            })?;
             let count = u64::try_from(positions.len()).map_err(error)?;
             if has_operation && count == 0 {
                 return Err(error("retained operation has no published genesis"));
@@ -204,6 +238,41 @@ impl JournalBackend {
         })?;
         Ok(backend)
     }
+    fn visit_names(
+        &self,
+        mut visit: impl FnMut(&str) -> Result<(), BackendError>,
+    ) -> Result<(), BackendError> {
+        #[cfg(feature = "journal-sqlite")]
+        if let Some(wal) = &self.wal {
+            return wal.lock().map_err(error)?.visit_names(visit);
+        }
+        for entry in std::fs::read_dir(&self.root).map_err(error)? {
+            let name = entry.map_err(error)?.file_name();
+            visit(
+                name.to_str()
+                    .ok_or_else(|| error("invalid journal filename"))?,
+            )?;
+        }
+        Ok(())
+    }
+
+    fn check_format(&self) -> Result<(), BackendError> {
+        #[cfg(feature = "journal-sqlite")]
+        let wal = self.wal.is_some();
+        #[cfg(not(feature = "journal-sqlite"))]
+        let wal = false;
+        let other = if wal {
+            self.root.join(name(0))
+        } else {
+            self.root.join(WAL_DATABASE)
+        };
+        match std::fs::symlink_metadata(other) {
+            Ok(_) => Err(error("journal directory has another storage format")),
+            Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(e) => Err(error(e)),
+        }
+    }
+
     fn lock(&self) -> Result<File, BackendError> {
         let file = OpenOptions::new()
             .read(true)
@@ -230,6 +299,16 @@ impl JournalBackend {
         &self,
         filename: &str,
     ) -> Result<Option<T>, BackendError> {
+        #[cfg(feature = "journal-sqlite")]
+        if let Some(wal) = &self.wal {
+            let Some(bytes) = wal.lock().map_err(error)?.read(filename)? else {
+                return Ok(None);
+            };
+            let text = std::str::from_utf8(&bytes).map_err(error)?;
+            let entry = behavior_core::canonical::decode_closed(text).map_err(error)?;
+            wal::Wal::finish_visible_write(&self.root, &self.directory)?;
+            return Ok(Some(entry));
+        }
         let file = match OpenOptions::new()
             .read(true)
             .custom_flags(O_NOFOLLOW)
@@ -305,6 +384,7 @@ impl JournalBackend {
     ) -> Result<T, BackendError> {
         let mut cache = self.cache.lock().map_err(error)?;
         let _lock = self.lock()?;
+        self.check_format()?;
         let result = self.refresh(&mut cache).and_then(|()| f(&mut cache));
         if result.is_err() {
             *cache = InMemoryBackend::new();
@@ -369,6 +449,15 @@ impl JournalBackend {
     ) -> Result<(), BackendError> {
         if bytes.len() as u64 > MAX_ENTRY_BYTES {
             return Err(error("journal entry exceeds 32MiB"));
+        }
+        #[cfg(feature = "journal-sqlite")]
+        if let Some(wal) = &self.wal {
+            let mut wal = wal.lock().map_err(error)?;
+            if wal.contains(filename)? {
+                return Err(error("journal publication already exists"));
+            }
+            validate_reader()?;
+            return wal.publish(filename, bytes.as_bytes());
         }
         let destination = self.root.join(filename);
         match std::fs::symlink_metadata(&destination) {
@@ -573,6 +662,8 @@ mod tests {
         "before-directory-sync",
         "after-directory-sync",
     ];
+    #[cfg(feature = "journal-sqlite")]
+    const WAL_CRASH_STAGES: &[&str] = &["before-sqlite-commit", "after-sqlite-commit"];
 
     #[test]
     fn crash_matrix_exercises_every_declared_publication_boundary() {
@@ -591,6 +682,17 @@ mod tests {
             exercised, declared,
             "every publication boundary needs a real process exit"
         );
+    }
+
+    #[test]
+    #[cfg(feature = "journal-sqlite")]
+    fn wal_crash_matrix_exercises_every_declared_publication_boundary() {
+        let declared: std::collections::BTreeSet<_> = include_str!("journal/wal.rs")
+            .lines()
+            .filter_map(|line| line.trim().strip_prefix("boundary(\""))
+            .map(|line| line.split('"').next().unwrap())
+            .collect();
+        assert_eq!(declared, WAL_CRASH_STAGES.iter().copied().collect());
     }
 
     const NOW: &str = "2026-10-05T12:00:00Z";
@@ -619,6 +721,9 @@ mod tests {
         behavior_core::admit(crate::conformance::LEDGER_WIRE).unwrap()
     }
     fn create(root: &Path, m: &Module) -> Store<JournalBackend> {
+        create_with_backend(JournalBackend::open(root).unwrap(), m)
+    }
+    fn create_with_backend(backend: JournalBackend, m: &Module) -> Store<JournalBackend> {
         let seed = ["a1", "a2"]
             .into_iter()
             .map(|id| SeedEntity {
@@ -627,7 +732,7 @@ mod tests {
             })
             .collect();
         Store::create(
-            JournalBackend::open(root).unwrap(),
+            backend,
             m,
             crate::store::genesis_for(m, EvidencePolicy::none(), seed),
         )
@@ -918,7 +1023,15 @@ mod tests {
                 .unwrap();
         } else if mode == "session" {
             use crate::store::session::{Establishment, Session};
-            let mut store = Store::open(JournalBackend::open(Path::new(&root)).unwrap()).unwrap();
+            #[cfg(feature = "journal-sqlite")]
+            let backend = if std::env::var("BEHAVIOR_JOURNAL_TEST_FORMAT").as_deref() == Ok("wal") {
+                JournalBackend::open_wal(Path::new(&root))
+            } else {
+                JournalBackend::open(Path::new(&root))
+            };
+            #[cfg(not(feature = "journal-sqlite"))]
+            let backend = JournalBackend::open(Path::new(&root));
+            let mut store = Store::open(backend.unwrap()).unwrap();
             let origin = store.history_at(0).unwrap();
             let head = store.current_history().unwrap();
             let modules = BTreeMap::new();
@@ -1122,25 +1235,100 @@ mod tests {
     }
     #[test]
     fn operation_response_survives_real_process_exits() {
+        exercise_operation_response(
+            JournalBackend::open,
+            "files",
+            CRASH_STAGES,
+            &[
+                "after-rename",
+                "before-directory-sync",
+                "after-directory-sync",
+            ],
+        );
+    }
+    #[test]
+    #[cfg(feature = "journal-sqlite")]
+    fn wal_operation_response_survives_real_process_exits() {
+        exercise_operation_response(
+            JournalBackend::open_wal,
+            "wal",
+            WAL_CRASH_STAGES,
+            &["after-sqlite-commit"],
+        );
+    }
+    #[test]
+    #[cfg(feature = "journal-sqlite")]
+    fn file_and_wal_roots_cannot_mix_publications() {
+        let file_root = Root::new();
+        let m = module();
+        let _file = create(&file_root.0, &m);
+        assert!(JournalBackend::open_wal(&file_root.0).is_err());
+        assert!(!file_root.0.join(WAL_DATABASE).exists());
+
+        let wal_root = Root::new();
+        let stale_file = wal_root.backend();
+        let _wal = create_with_backend(JournalBackend::open_wal(&wal_root.0).unwrap(), &m);
+        assert!(JournalBackend::open(&wal_root.0).is_err());
+        assert!(stale_file.head().is_err());
+        assert!(!wal_root.0.join(name(0)).exists());
+    }
+    #[test]
+    fn existing_file_handle_rejects_sqlite_marker() {
+        let root = Root::new();
+        let files = root.backend();
+        File::create(root.0.join(WAL_DATABASE)).unwrap();
+        assert!(files.head().is_err());
+        assert!(!root.0.join(name(0)).exists());
+    }
+    fn exercise_operation_response(
+        open: fn(&Path) -> Result<JournalBackend, BackendError>,
+        format: &str,
+        stages: &[&str],
+        visible_stages: &[&str],
+    ) {
         use crate::recovery::RecoveryBackend;
         use crate::store::session::{Establishment, Session, SessionStatus};
         let exe = std::env::current_exe().unwrap();
         let m = module();
+        let reference_root = Root::new();
+        let mut reference = create(&reference_root.0, &m);
+        let origin = reference.current_history().unwrap();
+        let original = reference
+            .invoke(&m, &request(), NOW, None, None)
+            .unwrap()
+            .record
+            .to_json_string();
+        let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+        let migrations = BTreeMap::new();
+        {
+            let mut session = Session::open(
+                &mut reference,
+                &m,
+                Establishment {
+                    expected_origin: &origin,
+                    expected_head: &origin,
+                    origin_program: &m,
+                    historical_modules: &modules,
+                    migrations: &migrations,
+                    legacy_migration_evidence: None,
+                },
+            )
+            .unwrap();
+            session.prepare(&request(), NOW, None).unwrap();
+            session.commit_with_recovery("original-request").unwrap();
+        }
+        let committed = reference.current_history().unwrap();
         for publication in ["operation", "transition"] {
-            for &stage in CRASH_STAGES {
+            for &stage in stages {
                 let root = Root::new();
-                let store = create(&root.0, &m);
-                let origin = store.current_history().unwrap();
-                let original = store
-                    .invoke(&m, &request(), NOW, None, None)
-                    .unwrap()
-                    .record
-                    .to_json_string();
+                let store = create_with_backend(open(&root.0).unwrap(), &m);
+                assert_eq!(store.current_history().unwrap(), origin);
                 drop(store);
                 let child = std::process::Command::new(&exe)
                     .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
                     .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
                     .env("BEHAVIOR_JOURNAL_TEST_MODE", "session")
+                    .env("BEHAVIOR_JOURNAL_TEST_FORMAT", format)
                     .env("BEHAVIOR_JOURNAL_TEST_STAGE", stage)
                     .env("BEHAVIOR_JOURNAL_TEST_PUBLICATION", publication)
                     .env("BEHAVIOR_JOURNAL_TEST_ACTION", "exit")
@@ -1153,14 +1341,9 @@ mod tests {
                     String::from_utf8_lossy(&child.stdout),
                     String::from_utf8_lossy(&child.stderr)
                 );
-                let visible = [
-                    "after-rename",
-                    "before-directory-sync",
-                    "after-directory-sync",
-                ]
-                .contains(&stage);
+                let visible = visible_stages.contains(&stage);
                 let published = publication == "transition" && visible;
-                let backend = root.backend();
+                let backend = open(&root.0).unwrap();
                 let support = backend
                     .load_operation("original-request")
                     .unwrap()
@@ -1171,13 +1354,15 @@ mod tests {
                     "{publication}/{stage}"
                 );
                 let mut store = Store::open(backend).unwrap();
-                let head = store.current_history().unwrap();
-                assert_eq!(head.position, u64::from(published), "{publication}/{stage}");
-                let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
-                let migrations = BTreeMap::new();
+                let expected_head = if published { &committed } else { &origin };
+                assert_eq!(
+                    &store.current_history().unwrap(),
+                    expected_head,
+                    "{publication}/{stage}"
+                );
                 let expected = Establishment {
                     expected_origin: &origin,
-                    expected_head: &head,
+                    expected_head,
                     origin_program: &m,
                     historical_modules: &modules,
                     migrations: &migrations,
@@ -1199,7 +1384,7 @@ mod tests {
                 session.deliver(&mut bytes).unwrap();
                 assert_eq!(bytes, original.as_bytes());
                 drop(session);
-                assert_eq!(store.current().unwrap().position, 1);
+                assert_eq!(store.current_history().unwrap(), committed);
                 assert!(store.backend().record(2).unwrap().is_none());
             }
         }
