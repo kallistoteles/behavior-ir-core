@@ -1,0 +1,187 @@
+{
+  "format": "core038.release-audit206-catalog.v1",
+  "merged": {
+    "commit": "395c6fc2296cce60b85f1c0f28ec9577437c5292",
+    "tree": "a19dacd632b25858d16155ab56d85928f1818a2f",
+    "matches_previous_catalog": true,
+    "catalog": {
+      "bytes": 214454,
+      "sha256": "f4094e29a13bc87029f9923046294077f8f5a1faee52b81bf0d32eb2b821e713"
+    }
+  },
+  "combined": {
+    "tree": "b760632c3e5698fda7a040a9da3500a9777db7dd",
+    "pr_heads": {
+      "47": "28a17486a3750456ec0a9f018c8ef0e536b295f7",
+      "48": "524f0f4207511466f71e3b9d528837f1835dc3a5"
+    },
+    "catalog": {
+      "bytes": 214410,
+      "sha256": "f4ccedc8c39585c0a8102bfc61a5ea36c299d48d2bfbbe12bda139f75fc9c2bf"
+    }
+  },
+  "source_inputs": 180,
+  "git_bound_inputs": 145,
+  "catalog_changes": {
+    "crates/behavior-store/src/journal.rs": {
+      "merged": "6bb20626e9f97d73601d6af6fb90ce3ebb448ece",
+      "combined": "c9f1f20a14ec059230541071080ea8a2e1e733ef"
+    },
+    "crates/behavior-store/tests/journal_backend.rs": {
+      "merged": "a0cd730e3fad21161a49f3e22eca93effd410806",
+      "combined": "d203b5e743bd457c16662a678f2c77185a6ff90d"
+    }
+  },
+  "all_tree_changes": [
+    "Cargo.lock",
+    "consumer/Cargo.lock",
+    "crates/behavior-store/Cargo.toml",
+    "crates/behavior-store/src/journal.rs",
+    "crates/behavior-store/tests/journal_backend.rs"
+  ],
+  "summary_merged": {
+    "callables": 1892,
+    "declarations": 609,
+    "enums": 105,
+    "families": 15,
+    "fields": 1757,
+    "rust_source_files": 71,
+    "schema_sites": 4454,
+    "schemas": 19,
+    "uppercase_literal_sites": 777,
+    "variants": 445
+  },
+  "summary_combined": {
+    "rust_source_files": 71,
+    "schemas": 19,
+    "declarations": 608,
+    "enums": 105,
+    "variants": 445,
+    "fields": 1757,
+    "callables": 1892,
+    "uppercase_literal_sites": 777,
+    "schema_sites": 4454,
+    "families": 15
+  },
+  "families": [
+    {
+      "id": "admission",
+      "roots": [
+        "P1"
+      ]
+    },
+    {
+      "id": "typed-values",
+      "roots": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "numeric",
+      "roots": [
+        "P1",
+        "P2"
+      ]
+    },
+    {
+      "id": "reference-evaluation",
+      "roots": [
+        "P2"
+      ]
+    },
+    {
+      "id": "lifecycle-and-validity",
+      "roots": [
+        "P2",
+        "P3"
+      ]
+    },
+    {
+      "id": "invocation",
+      "roots": [
+        "P1",
+        "P2",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "reads",
+      "roots": [
+        "P1",
+        "P2",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "migrations",
+      "roots": [
+        "P1",
+        "P2",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "commands",
+      "roots": [
+        "P1",
+        "P2",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "identities-and-observations",
+      "roots": [
+        "P1",
+        "P6",
+        "P7"
+      ]
+    },
+    {
+      "id": "reuse",
+      "roots": [
+        "P3"
+      ]
+    },
+    {
+      "id": "session-and-publication",
+      "roots": [
+        "P4",
+        "P5",
+        "P6",
+        "P8"
+      ]
+    },
+    {
+      "id": "history-replay",
+      "roots": [
+        "P7"
+      ]
+    },
+    {
+      "id": "governance-and-program-evidence",
+      "roots": [
+        "P1",
+        "P2",
+        "P4",
+        "P7"
+      ]
+    },
+    {
+      "id": "public-and-support-interfaces",
+      "roots": [
+        "P1",
+        "P8"
+      ]
+    }
+  ],
+  "scope": {
+    "key_omission_controls_passed": true,
+    "semantic_coverage_established": false,
+    "protected_parameter_artifact_access": false
+  }
+}
