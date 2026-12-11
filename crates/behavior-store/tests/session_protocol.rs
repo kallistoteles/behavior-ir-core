@@ -1219,3 +1219,107 @@ fn establishment_rejects_another_valid_branch_with_the_same_state_and_position()
         assert_eq!(session.history(), head);
     }
 }
+
+#[test]
+fn signed_recovery_requires_exact_current_source_to_retry_an_unaccepted_original() {
+    use behavior_store::documents::StoreError;
+
+    let source = commands::module(true, true);
+    let mut wire: serde_json::Value =
+        serde_json::from_str(&behavior_core::serialize::to_wire_json(&source)).unwrap();
+    wire["actions"][0]["loc"] = json!({"file":"relocated-receipt.beh","line":71});
+    let relocated = behavior_core::admit(&wire.to_string()).unwrap();
+    assert_eq!(relocated.behavior_version(), source.behavior_version());
+    assert_ne!(
+        behavior_core::serialize::to_wire_json(&relocated),
+        behavior_core::serialize::to_wire_json(&source),
+    );
+    let authority = Authority::new();
+    let modules = BTreeMap::from([(source.behavior_version(), source.clone())]);
+    let migrations = BTreeMap::new();
+
+    for fault in [Fault::BeforeWrite, Fault::AfterWrite] {
+        let (mut store, backend) = authorized_store(&source, &authority);
+        let origin = store.current_history().unwrap();
+        let (original, diagnostics) = {
+            let mut session = Session::open(
+                &mut store,
+                &source,
+                establishment(&origin, &origin, &source, &modules, &migrations),
+            )
+            .unwrap();
+            let observation = session
+                .prepare(&command_request("same"), commands::NOW, None)
+                .unwrap();
+            let original = observation.to_json_string();
+            let diagnostics = observation.diagnostics().clone();
+            let evidence = authority.sign(&source, &session.pending_candidate().unwrap());
+            session
+                .attach_authorization(&evidence, &authority.context)
+                .unwrap();
+            backend.fault.set(Some(fault));
+            assert!(session.commit_with_recovery("source-bound").is_err());
+            (original, diagnostics)
+        };
+        let head = store.current_history().unwrap();
+        drop(store);
+        let mut store = Store::open(backend.clone()).unwrap();
+        let attempts = backend.calls.get();
+
+        let recovered = Session::recover(
+            &mut store,
+            &relocated,
+            establishment(&origin, &head, &source, &modules, &migrations),
+            "source-bound",
+        );
+        if fault == Fault::BeforeWrite {
+            match recovered {
+                Err(StoreError::Contract {
+                    code: "SESSION_HISTORY_MOVED",
+                    ..
+                }) => {}
+                Err(error) => panic!("unexpected source-mismatch rejection: {error}"),
+                Ok(recovered) => panic!(
+                    "a relocated current source obtained retry authority: {:?}",
+                    recovered.status()
+                ),
+            }
+            assert_eq!(store.current_history().unwrap(), origin);
+            assert_eq!(backend.calls.get(), attempts);
+
+            let mut exact = Session::recover(
+                &mut store,
+                &source,
+                establishment(&origin, &head, &source, &modules, &migrations),
+                "source-bound",
+            )
+            .unwrap();
+            let accepted = exact.retry_pending().unwrap();
+            assert!(!accepted.publication.already);
+            assert_eq!(accepted.publication.evidence_trust, Some("authenticated"));
+            assert_eq!(exact.observation().unwrap().diagnostics(), &diagnostics);
+            let mut delivered = Vec::new();
+            exact.deliver(&mut delivered).unwrap();
+            assert_eq!(delivered, original.as_bytes());
+        } else {
+            let mut exact = recovered.unwrap();
+            let accepted = exact.confirmed().unwrap();
+            assert_eq!(accepted.history, head);
+            assert!(accepted.publication.already);
+            assert_eq!(accepted.publication.evidence_trust, Some("authenticated"));
+            assert_eq!(exact.observation().unwrap().diagnostics(), &diagnostics);
+            let mut delivered = Vec::new();
+            exact.deliver(&mut delivered).unwrap();
+            assert_eq!(delivered, original.as_bytes());
+            assert_eq!(backend.calls.get(), attempts);
+        }
+        let page = store
+            .commands_since(&commands::request(&origin, None, 256))
+            .unwrap();
+        assert_eq!(page.items().len(), 3);
+        assert_eq!(
+            store.current_history().unwrap().position,
+            origin.position + 1
+        );
+    }
+}
