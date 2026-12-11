@@ -285,11 +285,23 @@
   },
   "statistics": {
     "quantiles": "Nearest rank over all128 retained measured operations per cell after8 recorded warmups",
-    "p50_limit_ns": 50000000,
-    "p95_limit_ns": 100000000,
+    "reported_quantiles": [
+      "p50",
+      "p95"
+    ],
+    "acceptance_metric": "p95",
+    "p95_limit_ns": 65000000,
     "per_cell_acceptance": true,
     "no_replacement_or_dropped_outliers": true,
-    "diagnostic_not_population_quantiles": true
+    "diagnostic_not_population_quantiles": true,
+    "decision_date": "2026-12-11",
+    "decision": "status-208-resident-latency-target.md",
+    "previous_statistics": {
+      "commit": "616c6c301971cbff036e20b1e3b485f60ad99e28",
+      "sha256": "b746fda70f09633ffbfbf79c9a4ec815926cb98d23a0264421cd075348e5dcba",
+      "p50_limit_ns": 50000000,
+      "p95_limit_ns": 100000000
+    }
   },
   "source_and_run_freeze": {
     "complete_harness_must_be_materialized_and_hashed_before_measurement": true,

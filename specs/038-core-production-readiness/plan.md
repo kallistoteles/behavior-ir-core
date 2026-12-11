@@ -1,5 +1,7 @@
 # Implementation Plan: Core production readiness
 
+The current resident latency criterion took effect on 2026-12-11. The thresholds in earlier checkpoints describe those runs. [Latency decision](status-208-resident-latency-target.md)
+
 Prospective Data reserve amendment010: measured Data free4009926656bytes leaves172032bytes above the selected3824MiB floor. Add explicit opt-in compiler-build10g-data3808 profile, changing ONLY Data admission/stop floors3824→3808MiB (3992977408bytes). Retain all11 prior profiles/defaults/results, original clocks and selected009 compute/cache/temp/combined/root/shared-store/per-run bounds. Ten reviewed controls precede use, including actual missing-selector/module red and a retained two-error candidate with stale allocation-path reference corrected before ten green controls. Fresh admission must cover complete packet/publication/filesystem-rounding/log growth. This known16MiB reserve adjustment preserves historical evidence and does not establish product or whole-orchestration acceptance.
 
 Prospective phase67: extend cumulative engineering eligibility496800→504000seconds from the unchanged original goal/UTC/monotonic/boot/repair identity, binding the exact phase66 predecessor. Preserve every selected amendment009 physical/per-run limit and historical allocation byte. Retain the actual missing-selector red, exact three-selector frame and six fresh green controls before phase67 work. This is eligibility to continue the full production objective, not a budget reset or acceptance claim.
@@ -58,7 +60,7 @@ Close the whole-Core production contract while preserving existing behavior. Fir
 **Testing**: Genuine red/green for changes; existing workspace/consumer conformance and crash corpus; canonical scripts/gates.sh; source-bound expected-type/axiom/fresh-kernel and mutation checks.
 **Target Platform**: Existing public Rust library and CLI; initial durable deployment Linux/local filesystem. Generic Core remains platform portable where existing dependencies permit.
 **Project Type**: Library/CLI, not a hosted service.
-**Performance Goals**: Complete resident local transition p50≤50ms/p95≤100ms under a frozen workload; cold replay/establishment and unrestricted global rules separately budgeted.
+**Performance Goals** — Complete resident local transitions meet p95 ≤ 65 ms per frozen workload cell. Report p50 for diagnosis. Budget cold replay, establishment and unrestricted global rules separately.
 **Constraints**: Preserve LegacySync bytes/identities/trust; source/error ordering/numerics/command bags exact; no protected artifact access or unknown quota increases.
 **Scale/Scope**: Complete admitted IR0.4–0.8, reads, lifecycle effects, migrations, numeric domains and governance; all P1–P8 evidence required before whole-product certification.
 

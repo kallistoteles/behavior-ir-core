@@ -1,0 +1,137 @@
+{
+  "format": "core038.latency-target-reassessment.v1",
+  "decision_date": "2026-12-11",
+  "acceptance_metric": "p95",
+  "p95_limit_ns": 65000000,
+  "p50_reported_for_diagnosis": true,
+  "run_commit": "616c6c301971cbff036e20b1e3b485f60ad99e28",
+  "run_audit_sha256": "2d386104498ff76ff04630f8fb9d975c37f92da4c9bf2b27a394c531997187b8",
+  "source_subjects": {
+    "git": {
+      "tree": "a19dacd632b25858d16155ab56d85928f1818a2f",
+      "sha256": "8426347c7862c5a99e743132714f69fa65996a57d9c550ae372b8c11bc8ef3a6"
+    },
+    "combined": {
+      "tree": "b760632c3e5698fda7a040a9da3500a9777db7dd",
+      "sha256": "bb7e810d989aac200dd06ea63591834f80585b47875a1c6bdd161681c20529b5"
+    }
+  },
+  "excluded_smoke_trials": [
+    "01-smoke-git",
+    "02-smoke-combined"
+  ],
+  "measured_trials": [
+    {
+      "trial": "03-n2-h8-git",
+      "source": "merged",
+      "objects": 2,
+      "initial_history": 8,
+      "measured_operations": 128,
+      "p50_ns": 21497777,
+      "p95_ns": 23283541,
+      "p95_target_met": true,
+      "raw_result_sha256": "b0026ebc5a5d9749e266a94c1e07e6facbca6ffbe16be729f72ff3b0750d998c"
+    },
+    {
+      "trial": "04-n2-h8-combined",
+      "source": "combined",
+      "objects": 2,
+      "initial_history": 8,
+      "measured_operations": 128,
+      "p50_ns": 21050443,
+      "p95_ns": 23452944,
+      "p95_target_met": true,
+      "raw_result_sha256": "5472f0105ea32dfd195a1bd644636e7d9ff38d97879ec8d612cf6fc12b269e4f"
+    },
+    {
+      "trial": "05-n256-h8-combined",
+      "source": "combined",
+      "objects": 256,
+      "initial_history": 8,
+      "measured_operations": 128,
+      "p50_ns": 56292077,
+      "p95_ns": 64449280,
+      "p95_target_met": true,
+      "raw_result_sha256": "b8e3f5949e5668b3d4de2cff86c1f11505d438ded1f71854c1a42fe1c4468dd4"
+    },
+    {
+      "trial": "06-n256-h8-git",
+      "source": "merged",
+      "objects": 256,
+      "initial_history": 8,
+      "measured_operations": 128,
+      "p50_ns": 55066286,
+      "p95_ns": 66943439,
+      "p95_target_met": false,
+      "raw_result_sha256": "46a58f7a0273bfb2fdee19a467046347b7136ff923a2bf9ccbdf795d37931c49"
+    },
+    {
+      "trial": "07-n2-h128-combined",
+      "source": "combined",
+      "objects": 2,
+      "initial_history": 128,
+      "measured_operations": 128,
+      "p50_ns": 20755476,
+      "p95_ns": 22469695,
+      "p95_target_met": true,
+      "raw_result_sha256": "6495d8304410a51b6b3bcafffa1a11603b11812306d106e759ceb91398a23254"
+    },
+    {
+      "trial": "08-n2-h128-git",
+      "source": "merged",
+      "objects": 2,
+      "initial_history": 128,
+      "measured_operations": 128,
+      "p50_ns": 20811944,
+      "p95_ns": 23353886,
+      "p95_target_met": true,
+      "raw_result_sha256": "47b8eb40f4fb7155220411ece8d743f564bbdfc388e0cc056f6c910878eac1fe"
+    },
+    {
+      "trial": "09-n256-h128-git",
+      "source": "merged",
+      "objects": 256,
+      "initial_history": 128,
+      "measured_operations": 128,
+      "p50_ns": 53666936,
+      "p95_ns": 59063366,
+      "p95_target_met": true,
+      "raw_result_sha256": "35d40f4f4485e1f99eecc4ff13d2cb52f15ae4ed6ba6e90ac44904525fb30e66"
+    },
+    {
+      "trial": "10-n256-h128-combined",
+      "source": "combined",
+      "objects": 256,
+      "initial_history": 128,
+      "measured_operations": 128,
+      "p50_ns": 54585933,
+      "p95_ns": 58945346,
+      "p95_target_met": true,
+      "raw_result_sha256": "06e1bfd6510ff7a23f4b26e956e1ae2671c9a99ae6f0c1ee4e6eebcda73ea7b7"
+    },
+    {
+      "trial": "11-n256-h8-git",
+      "source": "merged",
+      "objects": 256,
+      "initial_history": 8,
+      "measured_operations": 128,
+      "p50_ns": 54124203,
+      "p95_ns": 63786676,
+      "p95_target_met": true,
+      "raw_result_sha256": "4e0301efeb0379416663e0443c5acf5d80873cc6dc121dcdce087eafa1fa89e9"
+    },
+    {
+      "trial": "12-n256-h8-combined",
+      "source": "combined",
+      "objects": 256,
+      "initial_history": 8,
+      "measured_operations": 128,
+      "p50_ns": 54281156,
+      "p95_ns": 60776998,
+      "p95_target_met": true,
+      "raw_result_sha256": "b80786ec1f9d9e5e45bfb746d27b7ddbfda320b893ff235ef72bdab5e905a1ac"
+    }
+  ],
+  "release_performance_qualified": false,
+  "production_qualified": false
+}
