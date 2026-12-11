@@ -93,6 +93,17 @@ pub trait Backend {
         self.record(position)
             .map(|record| record.map(std::sync::Arc::new))
     }
+    /// Internal history replay read. The default retains the original
+    /// `record` call, including an adapter's error behavior. The native
+    /// immutable backends can keep the exact owned record alive across reads.
+    #[doc(hidden)]
+    fn record_for_data_replay(
+        &self,
+        position: u64,
+    ) -> Result<Option<std::sync::Arc<TransitionRecord>>, BackendError> {
+        self.record(position)
+            .map(|record| record.map(std::sync::Arc::new))
+    }
     /// The position at which `key` was removed, if it was (feature 006). Set once, inside the
     /// commit that removes it, and never changed; versions of a removed entity are kept.
     fn removed_at(&self, key: &EntityKey) -> Result<Option<u64>, BackendError>;

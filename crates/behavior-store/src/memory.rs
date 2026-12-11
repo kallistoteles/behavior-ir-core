@@ -491,6 +491,12 @@ impl Backend for InMemoryBackend {
         Ok(Some(out))
     }
 
+    fn record_for_data_replay(
+        &self,
+        position: u64,
+    ) -> Result<Option<Arc<TransitionRecord>>, BackendError> {
+        self.record_shared(position)
+    }
     fn removed_at(&self, key: &EntityKey) -> Result<Option<u64>, BackendError> {
         Ok(self.removed.get(key).copied())
     }
