@@ -1,0 +1,134 @@
+{
+  "format": "core038.combined-recovery211.v1",
+  "source": {
+    "commit": "27d5e8d77c546c8b3469dd7f003073819849f528",
+    "tree": "b760632c3e5698fda7a040a9da3500a9777db7dd"
+  },
+  "environment": {
+    "kernel": "6.18.66",
+    "machine": "x86_64",
+    "mount": "/data /dev/vdb ext4 rw,relatime",
+    "guest_transport": "virtio",
+    "guest_block_path": "/dev/vdb",
+    "write_cache": "write back",
+    "fua": "0",
+    "logical_block_size": "512",
+    "physical_block_size": "512",
+    "loops_released": true,
+    "mapper_released": true,
+    "device_power_loss_qualified": false,
+    "kernel_driver": "/sys/bus/virtio/drivers/virtio_blk",
+    "recording_target": "log-writes       v1.1.0"
+  },
+  "signed_migration": {
+    "prefix_classification": {
+      "absent": 16,
+      "support-only": 16,
+      "accepted": 2
+    },
+    "incomplete_classification": {
+      "absent": 24,
+      "support-only": 24
+    },
+    "matched_images": 82,
+    "negative_controls": 6,
+    "derived": {
+      "record": "sha256:644782a18e50814417c64cb01aebece4391a738b831fc4d3efcb3dffef1ecf3d",
+      "state": "sha256:1bb3746cca08247833724ba62754ec6abd79f6719b7f088ff53c3895e6d8cc13",
+      "support_binding": "sha256:70652742d56f68f9a44dc3cf110f63cb1eaf1b662849f57301f21ad821cd1c31",
+      "schema": {
+        "declarations": {
+          "Child": "sha256:73060b26c3ef278d8bba04f4e372044b5cb6c64866a0bb53cab6d0c202d77f64",
+          "Parent": "sha256:25aa18fe087bfa895173fb2cc95e0d281975f7076a2e900341ad086a5f7aeaeb"
+        },
+        "hash": "sha256:032ac76d3ee13e5d6ee03639a97e8d18bcae0d312303dc4b1688ba6536369466",
+        "migration_record": "sha256:644782a18e50814417c64cb01aebece4391a738b831fc4d3efcb3dffef1ecf3d",
+        "since": 9
+      },
+      "original_authorization": "sha256:2e94b41cfb9b0181bba9755ddceff8a59f33ec44de61b450ce0753ea38acdba6",
+      "alternate_authorization": "sha256:f9d58629922744b2b4f0233a22085ed31e637b0bb1fdbeaf7d2e7542b40a3d09"
+    }
+  },
+  "creation": {
+    "legacy": {
+      "prefix_classification": {
+        "absent": 14,
+        "accepted": 2
+      },
+      "incomplete_classification": {
+        "absent": 20
+      },
+      "independent_image_matches": 36,
+      "flush_boundaries_with_markers": 6,
+      "reference_control": "REFUSED_INCOMPLETE_CREATION",
+      "derived": {
+        "genesis": "sha256:f362c63425398655c5ba2fb969dc8da1eca9a8c8a73b3bef5e71465308833289",
+        "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+        "typed_identities": 256,
+        "references": 128,
+        "publication": {
+          "bytes": 83047,
+          "sha256": "4b730eaff5ccccedc6612f905188e888f0c42bb1d2889c6c0dee9986e1b57d68"
+        }
+      }
+    },
+    "v2": {
+      "prefix_classification": {
+        "absent": 14,
+        "accepted": 2
+      },
+      "incomplete_classification": {
+        "absent": 20
+      },
+      "independent_image_matches": 36,
+      "flush_boundaries_with_markers": 6,
+      "reference_control": "REFUSED_INCOMPLETE_CREATION",
+      "derived": {
+        "genesis": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7",
+        "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+        "typed_identities": 256,
+        "references": 128,
+        "publication": {
+          "bytes": 83096,
+          "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+        }
+      }
+    }
+  },
+  "matched_images": 154,
+  "negative_controls": 8,
+  "captured_inputs": {
+    "signed": {
+      "base.ext4": {
+        "bytes": 33554432,
+        "sha256": "92794aab80138d0688838664f1e7d8810d9e7d406a2e54e8cbf796aa10c67b73"
+      },
+      "trace.log": {
+        "bytes": 2066944,
+        "sha256": "6b718695d65a69ef18bb20dd8c26a88b2e51816a6b422dacc191491ceabe1297"
+      }
+    },
+    "legacy": {
+      "base.ext4": {
+        "bytes": 33554432,
+        "sha256": "ecd116ab6cfb08d044463a060a82dd5791e6299ad7ce27be07fa796a7f0e704a"
+      },
+      "trace.log": {
+        "bytes": 288768,
+        "sha256": "a352c11e9c4335c3d305cad9aa3a9cb7520e7a60dd4c679e9611d37056083377"
+      }
+    },
+    "v2": {
+      "base.ext4": {
+        "bytes": 33554432,
+        "sha256": "7868e90b7e33e64c0f4885bce8b6b1bd9c42805cb7a256e91fe8066760a8989c"
+      },
+      "trace.log": {
+        "bytes": 289280,
+        "sha256": "f837aa66425a4b4ba6df3398d691fa4d450a6128618ea51d0a4e455174878a58"
+      }
+    }
+  },
+  "whole_p5_qualified": false,
+  "release_acceptance": false
+}
