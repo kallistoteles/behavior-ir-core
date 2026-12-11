@@ -8,6 +8,7 @@ use crate::documents::{EntityKey, EntityVersion, Genesis, Head, RefChange, Trans
 use crate::memory::CommitRecord;
 use crate::store::HashedTransition;
 use crate::{Backend, BackendError, CasOutcome, InMemoryBackend, RefEdge};
+use libc::{O_NOFOLLOW, O_NONBLOCK};
 use serde::{Deserialize, Serialize};
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
@@ -17,7 +18,6 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 const MAX_ENTRY_BYTES: u64 = 32 * 1024 * 1024;
-const O_NOFOLLOW: i32 = 0o400000;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Serialize, Deserialize)]
@@ -232,7 +232,8 @@ impl JournalBackend {
     ) -> Result<Option<T>, BackendError> {
         let file = match OpenOptions::new()
             .read(true)
-            .custom_flags(O_NOFOLLOW)
+            // Reach the file-type check even when a damaged journal has a FIFO.
+            .custom_flags(O_NOFOLLOW | O_NONBLOCK)
             .open(self.root.join(filename))
         {
             Ok(file) => file,
