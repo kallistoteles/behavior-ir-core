@@ -338,47 +338,37 @@ impl JournalBackend {
         {
             return self.publish_bytes(&filename, &bytes, || Ok(()));
         }
-        self.publish_checked_document(
-            &filename,
-            &Entry::Transition {
-                record: input.record(),
-                head: head.clone(),
-            },
-            |strict| {
-                let decoded: Entry<Box<TransitionRecord>> =
-                    serde_json::from_value(strict).map_err(error)?;
-                match decoded {
-                    Entry::Transition {
-                        record,
-                        head: decoded_head,
-                    } if record.as_ref() == input.record() && decoded_head == *head => Ok(()),
-                    _ => Err(error("journal transition differs after decoding")),
-                }
-            },
-        )
+        let bytes = behavior_core::canonical::canonical(&Entry::Transition {
+            record: input.record(),
+            head: head.clone(),
+        })
+        .map_err(error)?;
+        self.publish_bytes(&filename, &bytes, || {
+            // The closed reader must reconstruct the exact product before
+            // these bytes can become an authoritative journal publication.
+            let decoded: Entry<Box<TransitionRecord>> =
+                behavior_core::canonical::decode_closed(&bytes).map_err(error)?;
+            match decoded {
+                Entry::Transition {
+                    record,
+                    head: decoded_head,
+                } if record.as_ref() == input.record() && decoded_head == *head => Ok(()),
+                _ => Err(error("journal transition differs after decoding")),
+            }
+        })
     }
-
     fn publish_document<T: Serialize>(
         &self,
         filename: &str,
         entry: &T,
     ) -> Result<(), BackendError> {
-        self.publish_checked_document(filename, entry, |_| Ok(()))
-    }
-
-    fn publish_checked_document<T: Serialize>(
-        &self,
-        filename: &str,
-        entry: &T,
-        check_decoded: impl FnOnce(serde_json::Value) -> Result<(), BackendError>,
-    ) -> Result<(), BackendError> {
         let value = serde_json::to_value(entry).map_err(error)?;
         let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;
         self.publish_bytes(filename, &bytes, || {
-            // Use the reader's strict value domain before checking the typed
-            // product. The size and destination checks still run first.
-            let strict = behavior_core::canonical::strict_value(value).map_err(error)?;
-            check_decoded(strict)
+            // Check the original reader's compatibility after the size and
+            // destination checks and before staging anything.
+            drop(behavior_core::canonical::strict_value(value).map_err(error)?);
+            Ok(())
         })
     }
 
