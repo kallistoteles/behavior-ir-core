@@ -1,0 +1,32 @@
+{
+  "format": "core038.initial-reference-audit212.v1",
+  "source": {
+    "commit": "252595479a8ee3b5f398b4cda0e72c9e8778bbf3",
+    "tree": "ffa1f61296fc09d80fabf8d00813e72440d49fb6"
+  },
+  "baseline_tree": "b760632c3e5698fda7a040a9da3500a9777db7dd",
+  "native": {
+    "passed": 182,
+    "ignored": 5,
+    "red_controls": 2,
+    "clippy": "pass"
+  },
+  "proof": {
+    "kernel_roots": [
+      "InitialReferences.no_incoming_outside_seed",
+      "InitialReferences.checked_reference_relation",
+      "InitialReferences.missing_reference_refused",
+      "InitialReferences.reference_multiplicity_preserved",
+      "RustInitialReferences.endpoint_guard_exact"
+    ],
+    "negative_controls": 1,
+    "readonly_origins": true,
+    "standard_sort_permutation_premise": true
+  },
+  "scope": [
+    "position-zero reference endpoints",
+    "exact origin reference relation before Session readiness"
+  ],
+  "whole_p5_qualified": false,
+  "release_acceptance": false
+}
