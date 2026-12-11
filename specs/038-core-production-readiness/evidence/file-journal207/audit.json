@@ -1,0 +1,858 @@
+{
+  "format": "core038.file-journal207-audit.v1",
+  "production_qualification": false,
+  "restored_smoke_checkpoints": 2,
+  "subjects": {
+    "git": {
+      "tree": "a19dacd632b25858d16155ab56d85928f1818a2f",
+      "sha256": "8426347c7862c5a99e743132714f69fa65996a57d9c550ae372b8c11bc8ef3a6"
+    },
+    "combined": {
+      "tree": "b760632c3e5698fda7a040a9da3500a9777db7dd",
+      "sha256": "bb7e810d989aac200dd06ea63591834f80585b47875a1c6bdd161681c20529b5"
+    }
+  },
+  "mount": [
+    "/data",
+    "ext4",
+    "/dev/vdb",
+    "rw,relatime"
+  ],
+  "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+  "affinity": [
+    0
+  ],
+  "trials": [
+    {
+      "name": "01-smoke-git",
+      "config": [
+        2,
+        8,
+        0,
+        2
+      ],
+      "within_target": true,
+      "products": 21,
+      "observations": 2,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 57094337,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 19621830,
+          "95": 20346191
+        },
+        "prepare_ns": {
+          "50": 1002862,
+          "95": 1073484
+        },
+        "commit_with_recovery_ns": {
+          "50": 15239943,
+          "95": 16126099
+        },
+        "delivery_ns": {
+          "50": 3097572,
+          "95": 3341205
+        },
+        "audit_ns": {
+          "50": 63918411,
+          "95": 63958670
+        },
+        "reference_ns": {
+          "50": 63835718,
+          "95": 65009935
+        },
+        "product_plus_audit_ns": {
+          "50": 83580500,
+          "95": 84264602
+        }
+      },
+      "establishment_ns": 30783618,
+      "history_acquisition_ns": 120768643,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 50405448,
+          "including_audits_ns": 114364118,
+          "operations": 1
+        }
+      ],
+      "peak_sampled_memory": {}
+    },
+    {
+      "name": "02-smoke-combined",
+      "config": [
+        2,
+        8,
+        0,
+        2
+      ],
+      "within_target": true,
+      "products": 21,
+      "observations": 2,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 57811474,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 20803985,
+          "95": 22832315
+        },
+        "prepare_ns": {
+          "50": 1011869,
+          "95": 1118450
+        },
+        "commit_with_recovery_ns": {
+          "50": 16450425,
+          "95": 16800409
+        },
+        "delivery_ns": {
+          "50": 3314387,
+          "95": 4838783
+        },
+        "audit_ns": {
+          "50": 66576806,
+          "95": 67567874
+        },
+        "reference_ns": {
+          "50": 65084189,
+          "95": 65341439
+        },
+        "product_plus_audit_ns": {
+          "50": 88371859,
+          "95": 89409121
+        }
+      },
+      "establishment_ns": 30890221,
+      "history_acquisition_ns": 120963700,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 51694206,
+          "including_audits_ns": 119262080,
+          "operations": 1
+        }
+      ],
+      "peak_sampled_memory": {}
+    },
+    {
+      "name": "03-n2-h8-git",
+      "config": [
+        2,
+        8,
+        8,
+        128
+      ],
+      "within_target": true,
+      "products": 692,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 587680337,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 21497777,
+          "95": 23283541
+        },
+        "prepare_ns": {
+          "50": 1219450,
+          "95": 1314335
+        },
+        "commit_with_recovery_ns": {
+          "50": 16945888,
+          "95": 18573001
+        },
+        "delivery_ns": {
+          "50": 3177818,
+          "95": 3710022
+        },
+        "audit_ns": {
+          "50": 65527188,
+          "95": 69554816
+        },
+        "reference_ns": {
+          "50": 65509628,
+          "95": 69481489
+        },
+        "product_plus_audit_ns": {
+          "50": 87143857,
+          "95": 92165684
+        }
+      },
+      "establishment_ns": 30894499,
+      "history_acquisition_ns": 125377342,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 52143441,
+          "including_audits_ns": 117924224,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 199197384,
+          "including_audits_ns": 724078084,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 727615929,
+          "including_audits_ns": 2833423584,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 2792755590,
+          "including_audits_ns": 11229707588,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 26492928,
+        "VmRSS_bytes": 26492928
+      }
+    },
+    {
+      "name": "04-n2-h8-combined",
+      "config": [
+        2,
+        8,
+        8,
+        128
+      ],
+      "within_target": true,
+      "products": 692,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 579267050,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 21050443,
+          "95": 23452944
+        },
+        "prepare_ns": {
+          "50": 1181534,
+          "95": 1314736
+        },
+        "commit_with_recovery_ns": {
+          "50": 16556276,
+          "95": 18697273
+        },
+        "delivery_ns": {
+          "50": 3055937,
+          "95": 4451779
+        },
+        "audit_ns": {
+          "50": 64843468,
+          "95": 69250492
+        },
+        "reference_ns": {
+          "50": 64706913,
+          "95": 69223866
+        },
+        "product_plus_audit_ns": {
+          "50": 86031195,
+          "95": 92033851
+        }
+      },
+      "establishment_ns": 31076823,
+      "history_acquisition_ns": 124274162,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 51882535,
+          "including_audits_ns": 116971446,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 202255723,
+          "including_audits_ns": 751685574,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 735823370,
+          "including_audits_ns": 2866850551,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 2762547462,
+          "including_audits_ns": 11135632446,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 26718208,
+        "VmRSS_bytes": 26718208
+      }
+    },
+    {
+      "name": "05-n256-h8-combined",
+      "config": [
+        256,
+        8,
+        8,
+        128
+      ],
+      "within_target": false,
+      "products": 692,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 9289563103,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 56292077,
+          "95": 64449280
+        },
+        "prepare_ns": {
+          "50": 13191954,
+          "95": 13634442
+        },
+        "commit_with_recovery_ns": {
+          "50": 38160868,
+          "95": 42544873
+        },
+        "delivery_ns": {
+          "50": 4703411,
+          "95": 7727615
+        },
+        "audit_ns": {
+          "50": 174641626,
+          "95": 180774325
+        },
+        "reference_ns": {
+          "50": 122847506,
+          "95": 128054833
+        },
+        "product_plus_audit_ns": {
+          "50": 231081138,
+          "95": 241637193
+        }
+      },
+      "establishment_ns": 666913304,
+      "history_acquisition_ns": 571027533,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 722284713,
+          "including_audits_ns": 917566585,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 1121716470,
+          "including_audits_ns": 2541106851,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 2430430055,
+          "including_audits_ns": 7995776049,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 7940286423,
+          "including_audits_ns": 30338986925,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 518664192,
+        "VmRSS_bytes": 518664192
+      }
+    },
+    {
+      "name": "06-n256-h8-git",
+      "config": [
+        256,
+        8,
+        8,
+        128
+      ],
+      "within_target": false,
+      "products": 692,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 9298805061,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 55066286,
+          "95": 66943439
+        },
+        "prepare_ns": {
+          "50": 13280699,
+          "95": 13591557
+        },
+        "commit_with_recovery_ns": {
+          "50": 37338470,
+          "95": 45644362
+        },
+        "delivery_ns": {
+          "50": 4378236,
+          "95": 6286937
+        },
+        "audit_ns": {
+          "50": 171915764,
+          "95": 177088991
+        },
+        "reference_ns": {
+          "50": 122502682,
+          "95": 128934022
+        },
+        "product_plus_audit_ns": {
+          "50": 227060098,
+          "95": 242563211
+        }
+      },
+      "establishment_ns": 684796351,
+      "history_acquisition_ns": 575083074,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 744354073,
+          "including_audits_ns": 933521162,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 1157390625,
+          "including_audits_ns": 2565587303,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 2470436549,
+          "including_audits_ns": 8018473920,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 7910482906,
+          "including_audits_ns": 30017119088,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 524931072,
+        "VmRSS_bytes": 524808192
+      }
+    },
+    {
+      "name": "07-n2-h128-combined",
+      "config": [
+        2,
+        128,
+        8,
+        128
+      ],
+      "within_target": true,
+      "products": 812,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 1055826021,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 20755476,
+          "95": 22469695
+        },
+        "prepare_ns": {
+          "50": 1172353,
+          "95": 1274799
+        },
+        "commit_with_recovery_ns": {
+          "50": 16419586,
+          "95": 17824853
+        },
+        "delivery_ns": {
+          "50": 3114610,
+          "95": 3371378
+        },
+        "audit_ns": {
+          "50": 65305248,
+          "95": 68821346
+        },
+        "reference_ns": {
+          "50": 65469796,
+          "95": 72059192
+        },
+        "product_plus_audit_ns": {
+          "50": 85873820,
+          "95": 90229785
+        }
+      },
+      "establishment_ns": 478403371,
+      "history_acquisition_ns": 1981243317,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 499472085,
+          "including_audits_ns": 565215279,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 643117714,
+          "including_audits_ns": 1165208195,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 1137499774,
+          "including_audits_ns": 3257187407,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 3126287465,
+          "including_audits_ns": 11544832918,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 36044800,
+        "VmRSS_bytes": 36040704
+      }
+    },
+    {
+      "name": "08-n2-h128-git",
+      "config": [
+        2,
+        128,
+        8,
+        128
+      ],
+      "within_target": true,
+      "products": 812,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 1058419371,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 20811944,
+          "95": 23353886
+        },
+        "prepare_ns": {
+          "50": 1226254,
+          "95": 1374709
+        },
+        "commit_with_recovery_ns": {
+          "50": 16306110,
+          "95": 18852811
+        },
+        "delivery_ns": {
+          "50": 3041324,
+          "95": 4421765
+        },
+        "audit_ns": {
+          "50": 66197995,
+          "95": 74016737
+        },
+        "reference_ns": {
+          "50": 66031284,
+          "95": 71108025
+        },
+        "product_plus_audit_ns": {
+          "50": 87470162,
+          "95": 95217821
+        }
+      },
+      "establishment_ns": 482380338,
+      "history_acquisition_ns": 1986404285,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 503947443,
+          "including_audits_ns": 569222231,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 643096670,
+          "including_audits_ns": 1168856414,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 1141347662,
+          "including_audits_ns": 3241336897,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 3152286759,
+          "including_audits_ns": 11753426632,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 35880960,
+        "VmRSS_bytes": 35880960
+      }
+    },
+    {
+      "name": "09-n256-h128-git",
+      "config": [
+        256,
+        128,
+        8,
+        128
+      ],
+      "within_target": false,
+      "products": 812,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 16157346564,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 53666936,
+          "95": 59063366
+        },
+        "prepare_ns": {
+          "50": 12567320,
+          "95": 12902266
+        },
+        "commit_with_recovery_ns": {
+          "50": 36767892,
+          "95": 38505435
+        },
+        "delivery_ns": {
+          "50": 4263952,
+          "95": 7113817
+        },
+        "audit_ns": {
+          "50": 169069264,
+          "95": 174239673
+        },
+        "reference_ns": {
+          "50": 120640465,
+          "95": 123647585
+        },
+        "product_plus_audit_ns": {
+          "50": 223095871,
+          "95": 229761935
+        }
+      },
+      "establishment_ns": 8011503072,
+      "history_acquisition_ns": 8391230126,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 8065400576,
+          "including_audits_ns": 8249784727,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 8459189870,
+          "including_audits_ns": 9835499702,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 9757330869,
+          "including_audits_ns": 15222629631,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 14962388786,
+          "including_audits_ns": 36700812749,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 911605760,
+        "VmRSS_bytes": 911605760
+      }
+    },
+    {
+      "name": "10-n256-h128-combined",
+      "config": [
+        256,
+        128,
+        8,
+        128
+      ],
+      "within_target": false,
+      "products": 812,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 18098195852,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 54585933,
+          "95": 58945346
+        },
+        "prepare_ns": {
+          "50": 12944355,
+          "95": 13473469
+        },
+        "commit_with_recovery_ns": {
+          "50": 37309132,
+          "95": 40524038
+        },
+        "delivery_ns": {
+          "50": 4289743,
+          "95": 5143045
+        },
+        "audit_ns": {
+          "50": 171260801,
+          "95": 181144567
+        },
+        "reference_ns": {
+          "50": 122564007,
+          "95": 128299764
+        },
+        "product_plus_audit_ns": {
+          "50": 225859680,
+          "95": 238626180
+        }
+      },
+      "establishment_ns": 7965923890,
+      "history_acquisition_ns": 8389900399,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 8017334101,
+          "including_audits_ns": 8185050222,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 8396776374,
+          "including_audits_ns": 9755037105,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 9696579847,
+          "including_audits_ns": 15147195292,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 14999987126,
+          "including_audits_ns": 37034930621,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 912257024,
+        "VmRSS_bytes": 912257024
+      }
+    },
+    {
+      "name": "11-n256-h8-git",
+      "config": [
+        256,
+        8,
+        8,
+        128
+      ],
+      "within_target": false,
+      "products": 692,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 9899426336,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 54124203,
+          "95": 63786676
+        },
+        "prepare_ns": {
+          "50": 12392573,
+          "95": 12978160
+        },
+        "commit_with_recovery_ns": {
+          "50": 37321965,
+          "95": 46248746
+        },
+        "delivery_ns": {
+          "50": 4239966,
+          "95": 6894038
+        },
+        "audit_ns": {
+          "50": 175933976,
+          "95": 191142347
+        },
+        "reference_ns": {
+          "50": 122832699,
+          "95": 131290740
+        },
+        "product_plus_audit_ns": {
+          "50": 230905635,
+          "95": 251044158
+        }
+      },
+      "establishment_ns": 711642611,
+      "history_acquisition_ns": 574032862,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 765911574,
+          "including_audits_ns": 952599554,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 1150163167,
+          "including_audits_ns": 2597996047,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 2535232912,
+          "including_audits_ns": 8455645567,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 7809366220,
+          "including_audits_ns": 30644988452,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 518213632,
+        "VmRSS_bytes": 518021120
+      }
+    },
+    {
+      "name": "12-n256-h8-combined",
+      "config": [
+        256,
+        8,
+        8,
+        128
+      ],
+      "within_target": false,
+      "products": 692,
+      "observations": 136,
+      "recoveries_without_append": 1,
+      "cold_recovery_ns": 9760211270,
+      "phase_quantiles_ns": {
+        "complete_ns": {
+          "50": 54281156,
+          "95": 60776998
+        },
+        "prepare_ns": {
+          "50": 12266486,
+          "95": 14141480
+        },
+        "commit_with_recovery_ns": {
+          "50": 37044010,
+          "95": 43702916
+        },
+        "delivery_ns": {
+          "50": 4302045,
+          "95": 6798210
+        },
+        "audit_ns": {
+          "50": 174258300,
+          "95": 183987271
+        },
+        "reference_ns": {
+          "50": 122747898,
+          "95": 132348907
+        },
+        "product_plus_audit_ns": {
+          "50": 228960280,
+          "95": 243300199
+        }
+      },
+      "establishment_ns": 672729803,
+      "history_acquisition_ns": 559850392,
+      "amortization": [
+        {
+          "establishment_plus_native_operations_ns": 729645244,
+          "including_audits_ns": 913669122,
+          "operations": 1
+        },
+        {
+          "establishment_plus_native_operations_ns": 1102377369,
+          "including_audits_ns": 2489092121,
+          "operations": 8
+        },
+        {
+          "establishment_plus_native_operations_ns": 2411559653,
+          "including_audits_ns": 7940830289,
+          "operations": 32
+        },
+        {
+          "establishment_plus_native_operations_ns": 7718266881,
+          "including_audits_ns": 30101095923,
+          "operations": 128
+        }
+      ],
+      "peak_sampled_memory": {
+        "VmHWM_bytes": 517369856,
+        "VmRSS_bytes": 517369856
+      }
+    }
+  ],
+  "products_compared": 7442,
+  "original_observation_pairs": 1364,
+  "no_append_restarts": 12
+}
