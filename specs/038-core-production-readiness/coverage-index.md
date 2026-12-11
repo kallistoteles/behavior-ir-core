@@ -1,5 +1,13 @@
 # Core038 source and schema inventory
 
+## PR 46 release-candidate inventory
+
+The catalog covers 71 Rust source files, 19 schemas and 15 semantic and interface families at commit `e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf`. A fresh scan verified 180 pinned inputs and reproduced the complete archived catalog. The two invocation replay source identities are recorded individually. [Candidate catalog](coverage-release-candidate.json.gz) · [Verification receipt](evidence/replay-facts201/coverage-release-candidate.json) · [Exact source](https://github.com/kallistoteles/behavior-ir-core/tree/e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf)
+
+The catalog records source declarations and schema structure. Per-construct outcome comparisons, Safety evidence and P1–P8 correspondence remain open under T016 and T047. [Correspondence requirements](contracts/correspondence.md)
+
+## Research-branch inventory
+
 This catalogs current syntax and schema. It does not certify execution or establish per-construct test coverage. All native correspondence roots P1–P8 remain open. Test links are candidate regression evidence.
 
 The complete machine catalog is [coverage.json](coverage.json.gz). See [correspondence obligations](contracts/correspondence.md).

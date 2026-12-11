@@ -1,6 +1,6 @@
 # Current production-readiness assessment
 
-**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-10. Historical checkpoints describe their own sources.
+**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-11. Historical checkpoints describe their own sources.
 
 Production source is [Native954](evidence/source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json),1631 files. [Quality022](evidence/current-native-quality-022.json) completes the13 unchanged applicable canonical gates on that source:2000 Rust pass occurrences,42 Python checks and150 public-surface items. The34 preexisting ignored occurrences are retained as such. This is native quality evidence, not whole-source proof or release acceptance.
 
@@ -159,6 +159,8 @@ Stage 198 checks the required-authorization migration path on PR 46. Exact nativ
 Stage 199 tests separately linked allocators with the exact PR 46 Core and Store code. Across 10 runs the outputs and restarts match completely. jemalloc reduces local ext4 complete p50 by 16.34–19.22 ms at an eight-event parent with 256 objects. Both ext4 medians exceed the 50 ms target by 6.82–8.09 ms. Both p95s meet the 100 ms target. Full release qualification remains open. [Complete endpoint allocators](status-199-complete-endpoint-allocators.md)
 
 Stage 200 runs the actual Core endpoint on native SQLite WAL and the existing file Journal using the same allocator. The WAL median is 54.96–56.11 ms on local ext4 for the frozen 256-object, eight-event case. All original logical products and fresh responses match. Native process-exit controls pass at three Session boundaries. The full release and storage gates remain open. [Native WAL endpoint](status-200-native-wal-endpoint.md)
+
+Stage 201 checks the one-decode replay path on the native WAL prototype. Its complete local ext4 medians are 52.28 and 51.99 ms at 256 objects and eight starting events. All 2,810 products and six fresh recoveries match. The exact PR 46 source catalog was independently reproduced. Whole-source and release qualification remain open. [Replay facts study](status-201-reuse-decoded-replay-facts.md)
 
 ## Immediate implementation boundary
 

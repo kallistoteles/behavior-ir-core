@@ -1,0 +1,430 @@
+--- a/crates/behavior-core/src/eval/prepared_tests.rs
++++ b/crates/behavior-core/src/eval/prepared_tests.rs
+@@ -505,7 +505,13 @@
+     assert_eq!(expected.as_json(), original.as_json());
+     assert_eq!(expected.diagnostics(), original.diagnostics());
+     work::reset();
++    crate::facts::FACT_DECODES.with(|count| count.set(0));
+     let actual = InvocationRecord::from_replay_retained(&m, &text, &parent, &hint).unwrap();
++    assert_eq!(
++        crate::facts::FACT_DECODES.with(std::cell::Cell::get),
++        1,
++        "an unchanged invocation facts object should be decoded once",
++    );
+     assert_eq!(actual.as_json(), expected.as_json());
+     assert_eq!(actual.diagnostics(), expected.diagnostics());
+     assert_eq!(work::read().snapshot_rows, 0);
+@@ -555,6 +561,9 @@
+     malformed.push(bad);
+     let mut bad = original.as_json().clone();
+     bad["outcome"]["record"]["result"] = json!("DENY");
++    malformed.push(bad);
++    let mut bad = original.as_json().clone();
++    bad["outcome"]["record"]["facts"]["universe"] = json!([null]);
+     malformed.push(bad);
+     let mut bad = original.as_json().clone();
+     bad["outcome"]["record"]["record_version"] = json!("unknown");
+--- a/crates/behavior-core/src/facts.rs
++++ b/crates/behavior-core/src/facts.rs
+@@ -115,6 +115,29 @@
+     pub universe: BTreeMap<String, BTreeMap<String, Json>>,
+ }
+ 
++/// A successful facts decode tied to its exact, immutable JSON node.
++pub(crate) struct ParsedReplayFacts<'a> {
++    source: &'a Json,
++    facts: Facts,
++}
++
++impl<'a> ParsedReplayFacts<'a> {
++    pub(crate) fn parse(source: &'a Json) -> Result<Self, FactsProblem> {
++        Ok(Self {
++            source,
++            facts: Facts::from_json(source)?,
++        })
++    }
++
++    pub(crate) fn facts(&self) -> &Facts {
++        &self.facts
++    }
++
++    pub(crate) fn matches(&self, source: &Json) -> bool {
++        std::ptr::eq(self.source, source)
++    }
++}
++
+ fn key(entity: &str, id: &str) -> Key {
+     (entity.to_string(), id.to_string())
+ }
+@@ -285,6 +308,8 @@
+ 
+     /// Parses a `facts` section. A fact given twice is `INCONSISTENT_FACTS`.
+     pub fn from_json(v: &Json) -> Result<Facts, FactsProblem> {
++        #[cfg(test)]
++        FACT_DECODES.with(|count| count.set(count.get() + 1));
+         let root = object(v, "facts")?;
+         only_keys(
+             root,
+@@ -654,3 +679,8 @@
+     }
+     Ok(())
+ }
++
++#[cfg(test)]
++thread_local! {
++    pub(crate) static FACT_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
++}
+--- a/crates/behavior-core/src/invocation.rs
++++ b/crates/behavior-core/src/invocation.rs
+@@ -1,5 +1,5 @@
+ //! Unified capability documents and identity resolution (012).
+-use crate::facts::{BoundEntity, Facts, check_snapshot};
++use crate::facts::{BoundEntity, Facts, ParsedReplayFacts, check_snapshot};
+ use crate::record::ReplayError;
+ use crate::semantic::module::{Module, Param, ParamRole};
+ use crate::semantic::types::Type;
+@@ -1540,6 +1540,7 @@
+         values: BTreeMap::new(),
+         data_version: data_version.into(),
+     };
++    let empty_facts = json!({});
+     let evaluation_facts = if let Some(inner) = inner {
+         let record_kind = stored["outcome"]["record_kind"]
+             .as_str()
+@@ -1589,7 +1590,10 @@
+         // Reconstruct semantics before comparing their derived identities, so
+         // a payload mismatch names the changed semantic field. The final
+         // comparison also checks both inner and envelope record identities.
+-        Facts::from_json(inner.get("facts").unwrap_or(&json!({}))).map_err(ReplayError::Facts)?
++        Some(
++            ParsedReplayFacts::parse(inner.get("facts").unwrap_or(&empty_facts))
++                .map_err(ReplayError::Facts)?,
++        )
+     } else {
+         let mut existence = BTreeMap::new();
+         for (index, fact) in facts.iter().enumerate() {
+@@ -1615,13 +1619,13 @@
+                     .insert(fact.requested.clone(), json!({"id":fact.requested.id}));
+             }
+         }
+-        Facts::default()
++        None
+     };
+     let mut expected = match resolve(module, &requested, &resolver) {
+         Ok(resolved) => {
+-            if inner.is_none() {
+-                return Err("outcome: no pre-evaluation refusal was reproduced".into());
+-            }
++            let evaluation_facts = evaluation_facts
++                .as_ref()
++                .ok_or("outcome: no pre-evaluation refusal was reproduced")?;
+             if stored["kind"] != resolved.kind() {
+                 return Err("CONTRADICTORY_RECORD kind: differs from resolved capability".into());
+             }
+@@ -1656,7 +1660,7 @@
+                         module,
+                         inner,
+                         &request,
+-                        &evaluation_facts,
++                        evaluation_facts,
+                         parent,
+                         hint,
+                     ),
+@@ -1664,7 +1668,7 @@
+                         module,
+                         inner,
+                         &request,
+-                        &evaluation_facts,
++                        evaluation_facts,
+                     ),
+                 };
+                 Some(reproduced.map_err(ReplayError::Decision)?)
+@@ -1672,13 +1676,16 @@
+                 None
+             };
+             match profile.as_ref() {
+-                Some(profile) => {
+-                    invoke_resolved_read_replay(module, resolved, &evaluation_facts, profile)?
+-                }
++                Some(profile) => invoke_resolved_read_replay(
++                    module,
++                    resolved,
++                    evaluation_facts.facts(),
++                    profile,
++                )?,
+                 None => invoke_resolved_version(
+                     module,
+                     resolved,
+-                    &evaluation_facts,
++                    evaluation_facts.facts(),
+                     None,
+                     decision,
+                     original,
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -10,6 +10,7 @@
+ use serde::Serialize;
+ use serde_json::{Value as Json, json};
+ 
++use crate::facts::ParsedReplayFacts;
+ use crate::semantic::module::Module;
+ 
+ #[cfg(test)]
+@@ -410,10 +411,17 @@
+     module: &Module,
+     record: &Json,
+     request: &Json,
+-    provider: &dyn crate::EvaluationFacts,
++    facts: &ParsedReplayFacts<'_>,
+ ) -> Result<(DecisionRecord, crate::Observed), RecordError> {
+-    reproduce_record_value(module, record, Some(provider), Some(request), None)
+-        .map(Reproduced::into_parts)
++    reproduce_record_value(
++        module,
++        record,
++        Some(facts.facts()),
++        Some(request),
++        None,
++        Some(facts),
++    )
++    .map(Reproduced::into_parts)
+ }
+ 
+ /// Reuse only an already matching execution. A mismatched parent/request/source
+@@ -423,7 +431,7 @@
+     module: &Module,
+     record: &Json,
+     request: &Json,
+-    provider: &dyn crate::EvaluationFacts,
++    facts: &ParsedReplayFacts<'_>,
+     parent: &crate::eval::prepared::PreparedSnapshot,
+     hint: &crate::eval::prepared::CheckedEvaluation,
+ ) -> Result<(DecisionRecord, crate::Observed), RecordError> {
+@@ -432,8 +440,15 @@
+         hint: Some(hint),
+         miss: PreparedMiss::Ordinary,
+     };
+-    reproduce_record_value(module, record, Some(provider), Some(request), Some(&replay))
+-        .map(Reproduced::into_parts)
++    reproduce_record_value(
++        module,
++        record,
++        Some(facts.facts()),
++        Some(request),
++        Some(&replay),
++        Some(facts),
++    )
++    .map(Reproduced::into_parts)
+ }
+ 
+ struct PreparedReplay<'a> {
+@@ -483,7 +498,7 @@
+         hint,
+         miss: PreparedMiss::AtParent,
+     };
+-    reproduce_record_value(module, record, Some(provider), None, Some(&replay))
++    reproduce_record_value(module, record, Some(provider), None, Some(&replay), None)
+         .and_then(Reproduced::into_checked)
+ }
+ 
+@@ -531,7 +546,7 @@
+     REPLAY_TEXT_DECODES.with(|count| count.set(count.get() + 1));
+     let stored: Json = crate::canonical::decode_strict(record)
+         .map_err(|e| record_error(format!("record is not valid JSON: {e}")))?;
+-    reproduce_decoded_record(module, &stored, provider, requested, prepared)
++    reproduce_decoded_record(module, &stored, provider, requested, prepared, None)
+ }
+ 
+ fn reproduce_record_value(
+@@ -540,9 +555,12 @@
+     provider: Option<&dyn crate::EvaluationFacts>,
+     requested: Option<&Json>,
+     prepared: Option<&PreparedReplay<'_>>,
++    parsed_facts: Option<&ParsedReplayFacts<'_>>,
+ ) -> Result<Reproduced, RecordError> {
+     match crate::canonical::borrow_strict_value(record) {
+-        Some(stored) => reproduce_decoded_record(module, stored, provider, requested, prepared),
++        Some(stored) => {
++            reproduce_decoded_record(module, stored, provider, requested, prepared, parsed_facts)
++        }
+         None => reproduce_record(module, &record.to_string(), provider, requested, prepared),
+     }
+ }
+@@ -553,8 +571,9 @@
+     provider: Option<&dyn crate::EvaluationFacts>,
+     requested: Option<&Json>,
+     prepared: Option<&PreparedReplay<'_>>,
++    parsed_facts: Option<&ParsedReplayFacts<'_>>,
+ ) -> Result<Reproduced, RecordError> {
+-    let execution = replay_profile(module, stored)?;
++    let execution = replay_profile(module, stored, parsed_facts)?;
+     let version = module.behavior_version();
+     if stored["behavior_version"] != json!(version) {
+         return Err(record_error(format!(
+@@ -646,14 +665,18 @@
+     Archived,
+ }
+ 
+-fn replay_profile(module: &Module, stored: &Json) -> Result<RecordExecution, RecordError> {
++fn replay_profile(
++    module: &Module,
++    stored: &Json,
++    parsed_facts: Option<&ParsedReplayFacts<'_>>,
++) -> Result<RecordExecution, RecordError> {
+     use crate::semantic::types::SemanticProfile;
+     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
+     match stored.get("record_version").and_then(Json::as_str) {
+         Some(RECORD_VERSION_CURRENT) => {
+             // The replay entry points already established the strict value
+             // domain before passing this immutable record here.
+-            DecisionRecord::validate_decoded(stored)?;
++            validate_record08_with_facts(stored, parsed_facts)?;
+             if command_module != stored.get("semantic_profile").is_some() {
+                 return Err(record_error("record/module profile mismatch"));
+             }
+@@ -862,7 +885,7 @@
+     input: serde_json::Map<String, Json>,
+     context: serde_json::Map<String, Json>,
+     #[serde(default)]
+-    facts: Option<Json>,
++    facts: Option<serde::de::IgnoredAny>,
+     result: String,
+     reasons: Vec<SemanticReason>,
+     trace: Vec<CurrentTrace>,
+@@ -1140,6 +1163,13 @@
+ }
+ 
+ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
++    validate_record08_with_facts(raw, None)
++}
++
++fn validate_record08_with_facts(
++    raw: &Json,
++    parsed_facts: Option<&ParsedReplayFacts<'_>>,
++) -> Result<crate::commands::CommandIntentBag, RecordError> {
+     let record: Record08 =
+         serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))?;
+     if record.record_version != RECORD_VERSION_CURRENT
+@@ -1165,10 +1195,9 @@
+             ));
+         }
+     }
++    let facts = record.facts.as_ref().and_then(|_| raw.get("facts"));
+     if record.result != "INVALID_INPUT"
+-        && record
+-            .facts
+-            .as_ref()
++        && facts
+             .and_then(|facts| facts.get("universe"))
+             .and_then(Json::as_array)
+             .is_none()
+@@ -1285,7 +1314,7 @@
+             &step.field,
+         );
+     }
+-    validate_common_record(project_current_common(record))
++    validate_common_record(project_current_common(record), facts, parsed_facts)
+ }
+ 
+ /// The current closed codec has already checked every common field and all
+@@ -1305,7 +1334,7 @@
+         state,
+         input,
+         context,
+-        facts,
++        facts: _,
+         result,
+         reasons,
+         trace,
+@@ -1325,7 +1354,7 @@
+         state,
+         input,
+         context,
+-        facts,
++        facts: None,
+         result,
+         reasons,
+         trace: trace.into_iter().map(project_current_trace).collect(),
+@@ -1376,11 +1405,13 @@
+     LEGACY_CLOSED_DECODES.with(|count| count.set(count.get() + 1));
+     let record: Record07 =
+         serde_json::from_value(raw.clone()).map_err(|e| record_error(e.to_string()))?;
+-    validate_common_record(record)
++    validate_common_record(record, None, None)
+ }
+ 
+ fn validate_common_record(
+     record: Record07,
++    current_facts: Option<&Json>,
++    parsed_facts: Option<&ParsedReplayFacts<'_>>,
+ ) -> Result<crate::commands::CommandIntentBag, RecordError> {
+     if record.record_version != RECORD_VERSION_COMMANDS || record.semantic_profile != "0.8" {
+         return Err(record_error("unsupported record/profile pair"));
+@@ -1414,10 +1445,11 @@
+     {
+         return Err(record_error("a refused record exposes partial effects"));
+     }
+-    if let Some(facts) = record.facts
++    if let Some(facts) = current_facts.or(record.facts.as_ref())
+         && record.result != "INVALID_INPUT"
++        && !parsed_facts.is_some_and(|parsed| parsed.matches(facts))
+     {
+-        crate::facts::Facts::from_json(&facts).map_err(|e| record_error(e.message))?;
++        crate::facts::Facts::from_json(facts).map_err(|e| record_error(e.message))?;
+     }
+     for reason in record.reasons {
+         if reason.code.is_empty() {
+@@ -1529,6 +1561,30 @@
+                 "observations":[{"field":"phase","phase_state":"S'","value":"Terminal"}]}]);
+         }
+         raw
++    }
++
++    #[test]
++    fn replay_facts_reuse_requires_the_exact_successfully_decoded_node() {
++        let raw = current(true, true);
++        let copied = raw.clone();
++        let parsed = ParsedReplayFacts::parse(&raw["facts"]).unwrap();
++        assert_eq!(copied["facts"], raw["facts"]);
++        assert!(!parsed.matches(&copied["facts"]));
++
++        let mut malformed = raw.clone();
++        malformed["facts"]["universe"] = json!([null]);
++        let error = validate_record08(&malformed).unwrap_err();
++        assert!(ParsedReplayFacts::parse(&malformed["facts"]).is_err());
++        assert_eq!(
++            validate_record08_with_facts(&malformed, Some(&parsed)),
++            Err(error)
++        );
++
++        crate::facts::FACT_DECODES.with(|count| count.set(0));
++        assert!(validate_record08_with_facts(&raw, Some(&parsed)).is_ok());
++        assert_eq!(crate::facts::FACT_DECODES.with(std::cell::Cell::get), 0);
++        assert!(validate_record08_with_facts(&copied, Some(&parsed)).is_ok());
++        assert_eq!(crate::facts::FACT_DECODES.with(std::cell::Cell::get), 1);
+     }
+ 
+     #[test]
+@@ -1626,7 +1682,9 @@
+                 None,
+                 None,
+             ));
+-            let actual = outcome(reproduce_record_value(&module, value, None, None, None));
++            let actual = outcome(reproduce_record_value(
++                &module, value, None, None, None, None,
++            ));
+             assert_eq!(
+                 actual, expected,
+                 "complete codec/replay boundary case {index}"
+@@ -1799,9 +1857,8 @@
+             }
+         }
+         if record.result != "INVALID_INPUT"
+-            && record
+-                .facts
+-                .as_ref()
++            && raw
++                .get("facts")
+                 .and_then(|facts| facts.get("universe"))
+                 .and_then(Json::as_array)
+                 .is_none()
