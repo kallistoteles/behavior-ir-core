@@ -356,6 +356,14 @@ impl Backend for InMemoryBackend {
                 .or_default()
                 .push(v.clone());
         }
+        if seed_refs.iter().any(|change| {
+            !candidate.versions.contains_key(&change.source)
+                || !candidate.versions.contains_key(&change.target)
+        }) {
+            return Err(BackendError(
+                "an original reference endpoint is outside the seed".into(),
+            ));
+        }
         candidate.apply_refs(seed_refs, 0);
         // Generic opening supplies structural evidence only, never a validity
         // certificate. Reuse its authoritative history/content checks rather

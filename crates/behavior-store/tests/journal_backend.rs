@@ -49,6 +49,128 @@ fn absent_is_distinct_from_partial_or_untrusted_storage() {
     assert!(!missing.exists());
 }
 #[test]
+fn session_refuses_missing_initial_references() {
+    use behavior_store::StoreError;
+    use behavior_store::store::session::{Establishment, Session};
+    use std::collections::BTreeMap;
+
+    let root = Root::new();
+    let module = common::accounts();
+    let store = create(&root);
+    let origin = store.current_history().unwrap();
+    drop(store);
+    let path = root.0.join("journal-00000000000000000000.json");
+    let mut entry: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    assert!(!entry["refs"].as_array().unwrap().is_empty());
+    entry["refs"] = serde_json::json!([]);
+    let corrupt = serde_json::to_vec(&entry).unwrap();
+    std::fs::write(&path, &corrupt).unwrap();
+
+    let mut reopened = Store::open(root.backend()).unwrap();
+    assert_eq!(reopened.current_history().unwrap(), origin);
+    let result = Session::open(
+        &mut reopened,
+        &module,
+        Establishment {
+            expected_origin: &origin,
+            expected_head: &origin,
+            origin_program: &module,
+            historical_modules: &BTreeMap::new(),
+            migrations: &BTreeMap::new(),
+            legacy_migration_evidence: None,
+        },
+    );
+    let error = match result {
+        Ok(session) => panic!(
+            "a missing initial reference relation produced {:?}",
+            session.status()
+        ),
+        Err(error) => error,
+    };
+    assert!(
+        matches!(
+            error,
+            StoreError::Contract {
+                code: "STORE_INCOMPLETE",
+                ..
+            }
+        ),
+        "{error:?}"
+    );
+    assert_eq!(std::fs::read(&path).unwrap(), corrupt);
+    assert!(reopened.backend().record(1).unwrap().is_none());
+}
+
+#[test]
+fn journal_refuses_initial_references_outside_the_seed() {
+    let root = Root::new();
+    drop(create(&root));
+    let path = root.0.join("journal-00000000000000000000.json");
+    let original: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    let mut accepted = Vec::new();
+    for endpoint in ["source", "target"] {
+        let mut entry = original.clone();
+        let refs = entry["refs"].as_array_mut().unwrap();
+        let mut invalid = refs[0].clone();
+        invalid[endpoint]["id"] = serde_json::json!("absent");
+        refs.push(invalid);
+        let corrupt = serde_json::to_vec(&entry).unwrap();
+        std::fs::write(&path, &corrupt).unwrap();
+
+        if JournalBackend::open(&root.0).is_ok() {
+            accepted.push(endpoint);
+        }
+        assert_eq!(std::fs::read(&path).unwrap(), corrupt);
+    }
+    assert!(
+        accepted.is_empty(),
+        "Journal accepted absent endpoints: {accepted:?}"
+    );
+}
+
+#[test]
+fn nonregular_publications_are_refused_without_waiting_for_a_writer() {
+    fn make_fifo(path: &Path) {
+        use std::{ffi::CString, os::unix::ffi::OsStrExt};
+        let path = CString::new(path.as_os_str().as_bytes()).unwrap();
+        // SAFETY: path owns a valid NUL-terminated string for this call.
+        let result = unsafe { libc::mkfifo(path.as_ptr(), 0o600) };
+        assert_eq!(result, 0, "{}", std::io::Error::last_os_error());
+    }
+
+    fn assert_refused(
+        check: impl FnOnce() -> Result<(), behavior_store::BackendError> + Send + 'static,
+    ) {
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let reader = std::thread::spawn(move || sender.send(check()).unwrap());
+        let result = receiver
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .expect("Journal reader waited for a writer on a nonregular publication");
+        reader.join().unwrap();
+        assert_eq!(
+            result.unwrap_err().to_string(),
+            "journal publication is not a regular file"
+        );
+    }
+
+    let creation = Root::new();
+    make_fifo(&creation.0.join("journal-00000000000000000000.json"));
+    let path = creation.0.clone();
+    assert_refused(move || JournalBackend::open(&path).map(|_| ()));
+
+    let support = Root::new();
+    drop(create(&support));
+    make_fifo(&support.0.join("operation-damaged.json"));
+    let backend = support.backend();
+    assert_refused(move || {
+        use behavior_store::recovery::RecoveryBackend;
+        backend.load_operation("damaged").map(|_| ())
+    });
+}
+
+#[test]
 fn reopen_and_equivalent_create_preserve_original_lineage_and_exact_retry() {
     let root = Root::new();
     let m = common::accounts();
