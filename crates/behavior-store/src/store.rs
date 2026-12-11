@@ -227,18 +227,32 @@ impl<B: Backend> Store<B> {
             return Ok(digest.clone());
         }
         let digest = record.hash()?;
+        self.remember_record_hash(&record, &digest);
+        Ok(digest)
+    }
+    fn remember_record_hash(&self, record: &Arc<TransitionRecord>, digest: &str) {
         if let Ok(mut cached) = self.history_hashes.lock()
             && !cached
                 .iter()
-                .any(|(value, _)| Arc::ptr_eq(value, &record) || value.as_ref() == record.as_ref())
+                .any(|(value, _)| Arc::ptr_eq(value, record) || value.as_ref() == record.as_ref())
         {
             if cached.len() == 2 {
                 cached.remove(0);
             }
-            cached.push((record, digest.clone()));
+            cached.push((Arc::clone(record), digest.to_owned()));
         }
-        Ok(digest)
     }
+    #[cfg(all(test, target_os = "linux"))]
+    pub(crate) fn hash_transition(&self, record: TransitionRecord) -> R<HashedTransition> {
+        let record = Arc::new(record);
+        let hash = self.retained_record_hash(Arc::clone(&record))?;
+        Ok(HashedTransition {
+            record,
+            hash,
+            journal_text: None,
+        })
+    }
+
     pub(crate) fn history_with_head(
         &self,
         position: u64,
@@ -739,6 +753,35 @@ pub struct Committed {
     /// `Some("structural")` when a commit authorization was bound: a structural guarantee within
     /// the current trust boundary, not proof of who issued it (FR-023).
     pub evidence_trust: Option<&'static str>,
+}
+
+/// An immutable record paired with the result of its successful hash check.
+/// Only Store constructs this value. It conveys no authority to publish.
+#[doc(hidden)]
+pub struct HashedTransition {
+    record: Arc<TransitionRecord>,
+    hash: String,
+    #[cfg(target_os = "linux")]
+    journal_text: Option<String>,
+}
+
+impl HashedTransition {
+    pub fn record(&self) -> &TransitionRecord {
+        &self.record
+    }
+
+    pub fn hash(&self) -> &str {
+        &self.hash
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn journal_text(&self) -> Option<&str> {
+        self.journal_text.as_deref()
+    }
+
+    pub(crate) fn shared_record(&self) -> Arc<TransitionRecord> {
+        Arc::clone(&self.record)
+    }
 }
 
 /// Engine-owned store semantics over any [`Backend`]. The genesis and the store identity never
@@ -1459,9 +1502,9 @@ impl<B: Backend> Store<B> {
         &self,
         module: &Module,
         parent: &crate::documents::HistoryRef,
-        observation: &str,
-        diagnostics: &Json,
-    ) -> R<crate::recovery::RecoveryProvenance> {
+        original: &behavior_core::invocation::InvocationRecord,
+    ) -> R<(String, crate::recovery::RecoveryProvenance)> {
+        let observation = original.to_json_string();
         let behavior = behavior_core::serialize::to_wire_json(module);
         let retained = self.validated.lock().ok().and_then(|cache| {
             let cached = cache.as_ref()?;
@@ -1476,16 +1519,16 @@ impl<B: Backend> Store<B> {
                 cached.checked.clone()?,
             ))
         });
-        match retained {
-            Some((prepared, checked)) => crate::recovery::RecoveryProvenance::capture_retained(
-                module,
-                observation,
-                diagnostics,
-                &prepared,
-                &checked,
-            ),
-            None => crate::recovery::RecoveryProvenance::capture(module, observation, diagnostics),
-        }
+        let provenance = crate::recovery::RecoveryProvenance::capture(
+            module,
+            original,
+            &observation,
+            behavior,
+            retained
+                .as_ref()
+                .map(|(parent, hint)| (parent.as_ref(), hint)),
+        )?;
+        Ok((observation, provenance))
     }
 
     fn retain_checked(
@@ -2840,9 +2883,9 @@ impl<B: Backend> Store<B> {
             position,
             previous_record: head.last_record.clone(),
             kind: if v2 { Some("action".into()) } else { None },
-            bundle: Some(archived_bundle.clone()),
+            bundle: None,
             migration: None,
-            bundle_hash: archived_bundle.hash()?,
+            bundle_hash: String::new(),
             evaluated_against: parent.clone(),
             committed_on: parent.clone(),
             result_state: result_state.clone(),
@@ -2855,7 +2898,16 @@ impl<B: Backend> Store<B> {
         };
         // Retain only the pure digest of this complete immutable event. Later
         // history queries still acquire and compare actual backend records.
-        let record_id = self.retained_record_hash(Arc::new(record.clone()))?;
+        let (record, hash, _journal_text) = record.hash_new_action(archived_bundle)?;
+        let record = Arc::new(record);
+        self.remember_record_hash(&record, &hash);
+        let record = HashedTransition {
+            record,
+            hash,
+            #[cfg(target_os = "linux")]
+            journal_text: _journal_text,
+        };
+        let record_id = record.hash().to_owned();
         let (n, d) = acc.normalize()?.to_hex();
         let new_head = Head {
             state_ref: result_state.clone(),
@@ -2868,7 +2920,7 @@ impl<B: Backend> Store<B> {
             module,
             parent,
             &at_schema,
-            &record,
+            record.record(),
             Some((&head.last_record, &record_id)),
         )?;
         // 5. The atomic compare-and-set.
@@ -2876,7 +2928,7 @@ impl<B: Backend> Store<B> {
         versions.extend(created);
         match self
             .backend
-            .commit(
+            .commit_hashed(
                 &head.last_record,
                 &versions,
                 &removals,
@@ -2893,6 +2945,7 @@ impl<B: Backend> Store<B> {
                     result_state,
                     already: false,
                     evidence_trust: record
+                        .record()
                         .authorization
                         .as_ref()
                         .map(|_| if v2 { "authenticated" } else { "structural" }),

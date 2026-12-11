@@ -2,6 +2,8 @@
 //! commit and private-candidate creation. For tests and as an executable definition
 //! of the backend contract, not for production or physical crash durability.
 
+use crate::store::HashedTransition;
+use std::borrow::Cow;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 
@@ -71,16 +73,45 @@ fn value_key(v: &serde_json::Value) -> Option<String> {
     }
 }
 
+#[derive(Clone, Copy)]
+pub(crate) enum CommitRecord<'a> {
+    Borrowed(&'a TransitionRecord),
+    Hashed(&'a HashedTransition),
+}
+
+impl<'a> CommitRecord<'a> {
+    pub(crate) fn record(self) -> &'a TransitionRecord {
+        match self {
+            Self::Borrowed(record) => record,
+            Self::Hashed(record) => record.record(),
+        }
+    }
+
+    fn digest(self) -> crate::documents::R<Cow<'a, str>> {
+        match self {
+            Self::Borrowed(record) => record.hash().map(Cow::Owned),
+            Self::Hashed(record) => Ok(Cow::Borrowed(record.hash())),
+        }
+    }
+
+    fn shared(self) -> Arc<TransitionRecord> {
+        match self {
+            Self::Borrowed(record) => Arc::new(record.clone()),
+            Self::Hashed(record) => record.shared_record(),
+        }
+    }
+}
+
 impl InMemoryBackend {
     /// Shared physical argument validation, without changing any cache/index.
     #[allow(clippy::too_many_arguments)]
-    pub(crate) fn check_commit_product(
+    fn check_commit_product(
         &self,
         expected_last_record: &str,
         versions: &[EntityVersion],
         removals: &[EntityKey],
         ref_changes: &[RefChange],
-        record: &TransitionRecord,
+        input: CommitRecord<'_>,
         new_head: &Head,
     ) -> Result<CasOutcome, BackendError> {
         #[cfg(test)]
@@ -94,6 +125,7 @@ impl InMemoryBackend {
         // Validate the complete atomic argument product before any mutation.
         // The backend need not interpret Behavior; these are structural event,
         // chain and accumulator relations common to every semantic transition.
+        let record = input.record();
         let mut expected_versions = record.new_versions.clone();
         expected_versions.extend(record.created.clone());
         let expected_removals = record
@@ -104,7 +136,7 @@ impl InMemoryBackend {
                 id: r.id.clone(),
             })
             .collect::<Vec<_>>();
-        let hash = record.hash().map_err(|e| BackendError(e.to_string()))?;
+        let hash = input.digest().map_err(|e| BackendError(e.to_string()))?;
         let state = crate::muhash::Accumulator::from_hex(&new_head.acc_num, &new_head.acc_den)
             .and_then(|a| a.state_id())
             .map_err(|e| BackendError(e.to_string()))?;
@@ -113,7 +145,7 @@ impl InMemoryBackend {
             || record.committed_on != head.state_ref
             || record.evaluated_against != record.committed_on
             || new_head.state_ref != record.result_state
-            || new_head.last_record != hash
+            || new_head.last_record != hash.as_ref()
             || new_head.state_ref.state != state
             || versions != expected_versions
             || removals != expected_removals
@@ -128,7 +160,7 @@ impl InMemoryBackend {
                 hash: m.target.clone(),
                 declarations: m.target_declarations.clone(),
                 since: record.position,
-                migration_record: hash,
+                migration_record: hash.into_owned(),
             })
         } else {
             head.schema.clone()
@@ -152,7 +184,7 @@ impl InMemoryBackend {
         versions: &[EntityVersion],
         removals: &[EntityKey],
         ref_changes: &[RefChange],
-        record: &TransitionRecord,
+        input: CommitRecord<'_>,
         new_head: &Head,
         publish: impl FnOnce() -> Result<(), BackendError>,
     ) -> Result<CasOutcome, BackendError> {
@@ -161,7 +193,7 @@ impl InMemoryBackend {
             versions,
             removals,
             ref_changes,
-            record,
+            input,
             new_head,
         )?;
         if outcome == CasOutcome::HeadMoved {
@@ -179,7 +211,7 @@ impl InMemoryBackend {
             self.removed.entry(k.clone()).or_insert(position);
         }
         self.apply_refs(ref_changes, position);
-        self.records.push(Arc::new(record.clone()));
+        self.records.push(input.shared());
         self.head = Some(new_head.clone());
         Ok(CasOutcome::Applied)
     }
@@ -496,7 +528,29 @@ impl Backend for InMemoryBackend {
             versions,
             removals,
             ref_changes,
-            record,
+            CommitRecord::Borrowed(record),
+            new_head,
+            || Ok(()),
+        )
+    }
+
+    fn commit_hashed(
+        &mut self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        record: &HashedTransition,
+        new_head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        #[cfg(feature = "validation-work")]
+        behavior_core::eval::work::note(|w| w.backend_commits += 1);
+        self.commit_with_publication(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            CommitRecord::Hashed(record),
             new_head,
             || Ok(()),
         )

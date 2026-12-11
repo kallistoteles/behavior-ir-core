@@ -40,7 +40,17 @@ pub fn strict_value(value: Value) -> Result<Value, CanonicalError> {
 /// `strict_value`. None requires the original text codec; it does not mean that
 /// the value is invalid (a deeper value can still pass that codec).
 pub(crate) fn borrow_strict_value(value: &Value) -> Option<&Value> {
-    reusable_strict_value(value, 64).then_some(value)
+    reusable_strict_value_inside(value, 0).then_some(value)
+}
+
+/// Conservative eligibility for the existing strict value codec after embedding
+/// this value below the given number of enclosing arrays or objects. Callers
+/// also check the other fields of the enclosing document.
+#[doc(hidden)]
+pub fn reusable_strict_value_inside(value: &Value, containers: usize) -> bool {
+    64_usize
+        .checked_sub(containers)
+        .is_some_and(|remaining| reusable_strict_value(value, remaining))
 }
 
 fn reusable_strict_value(value: &Value, remaining: usize) -> bool {
@@ -177,6 +187,13 @@ pub fn canonical<T: Serialize>(t: &T) -> Result<String, CanonicalError> {
 /// Nested hash fields remain content. This is the legacy governance algorithm.
 /// The complete supplied value must be canonicalizable, including excluded metadata.
 pub fn tagged_hash(tag: &str, doc: &Value) -> Result<String, CanonicalError> {
+    tagged_hash_with_len(tag, doc).map(|(hash, _)| hash)
+}
+
+/// Return the tagged identity and encoded size of its JSON input.
+/// The size excludes a top-level hash field when the algorithm omits it.
+#[doc(hidden)]
+pub fn tagged_hash_with_len(tag: &str, doc: &Value) -> Result<(String, usize), CanonicalError> {
     let text = if doc.get("hash").is_some() {
         check_canonical_value(doc)?;
         let mut value = doc.clone();
@@ -187,7 +204,7 @@ pub fn tagged_hash(tag: &str, doc: &Value) -> Result<String, CanonicalError> {
     } else {
         to_canonical_string(doc)?
     };
-    Ok(tagged_hash_canonical_text(tag, &text))
+    Ok((tagged_hash_canonical_text(tag, &text), text.len()))
 }
 
 /// Internal reuse of bytes already produced by the canonical serializer.
@@ -205,4 +222,28 @@ pub(crate) fn tagged_hash_canonical_text(tag: &str, text: &str) -> String {
         hash.push(HEX[usize::from(byte & 15)] as char);
     }
     hash
+}
+
+// Compare the values' serialization order as well as their leaves.
+#[doc(hidden)]
+pub fn same_json_order(left: &Value, right: &Value) -> bool {
+    match (left, right) {
+        (Value::Object(left), Value::Object(right)) => {
+            left.len() == right.len()
+                && left
+                    .iter()
+                    .zip(right)
+                    .all(|((key, value), (other_key, other_value))| {
+                        key == other_key && same_json_order(value, other_value)
+                    })
+        }
+        (Value::Array(left), Value::Array(right)) => {
+            left.len() == right.len()
+                && left
+                    .iter()
+                    .zip(right)
+                    .all(|(value, other)| same_json_order(value, other))
+        }
+        _ => left == right,
+    }
 }

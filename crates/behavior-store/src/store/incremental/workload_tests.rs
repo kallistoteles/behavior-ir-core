@@ -661,7 +661,7 @@ fn actual_ld8_invocation_retains_prepared_basis_and_local_work() {
 #[cfg(all(feature = "validation-work", target_os = "linux"))]
 #[test]
 fn recovery_publication_reuses_exact_checked_invocation() {
-    fn run(reference: bool) -> (Json, Vec<behavior_core::eval::work::Work>) {
+    fn run(reference: bool) -> (Json, Vec<behavior_core::eval::work::Work>, usize) {
         with_reference(reference, || {
             use crate::recovery::RecoveryBackend;
             use std::os::unix::fs::PermissionsExt;
@@ -740,7 +740,9 @@ fn recovery_publication_reuses_exact_checked_invocation() {
             let migrations = BTreeMap::new();
             let mut observed = vec![];
             let mut works = vec![];
+            let establishment_normalizations;
             {
+                crate::documents::candidate_memo::reset_normalization_work();
                 let mut session = crate::store::session::Session::open(
                     &mut store,
                     &module,
@@ -754,6 +756,8 @@ fn recovery_publication_reuses_exact_checked_invocation() {
                     },
                 )
                 .unwrap();
+                establishment_normalizations =
+                    crate::documents::candidate_memo::normalization_work();
                 for (id, action) in [("reuse-first", "finish"), ("reuse-second", "activate")] {
                     let observation = session.prepare(&request(action), NOW, None).unwrap();
                     let text = observation.to_json_string();
@@ -793,12 +797,18 @@ fn recovery_publication_reuses_exact_checked_invocation() {
             (
                 json!({"observations":observed,"events":events,"support":supports,"head":head,"seed":post}),
                 works,
+                establishment_normalizations,
             )
         })
     }
-    let (actual, works) = run(false);
-    let (reference, reference_works) = run(true);
+    let (actual, works, establishment_normalizations) = run(false);
+    let (reference, reference_works, reference_establishment_normalizations) = run(true);
     pretty_assertions::assert_eq!(actual, reference);
+    assert!(
+        establishment_normalizations > 0
+            && establishment_normalizations * 5 <= reference_establishment_normalizations * 4,
+        "prefix normalization was not reused: {establishment_normalizations} versus {reference_establishment_normalizations}"
+    );
     for (step, (work, original)) in works.iter().zip(&reference_works).enumerate() {
         eprintln!("RECOVERY_REUSE_WORK step={step} actual={work:?} reference={original:?}");
         assert!(

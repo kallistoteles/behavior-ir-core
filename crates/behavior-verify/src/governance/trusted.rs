@@ -19,6 +19,17 @@ pub struct TrustedError {
 
 pub type R<T> = Result<T, TrustedError>;
 
+#[derive(Debug, thiserror::Error)]
+#[doc(hidden)]
+pub enum CandidateConstructionError {
+    #[error(transparent)]
+    Serialization(#[from] serde_json::Error),
+    #[error(transparent)]
+    Hash(#[from] behavior_core::canonical::CanonicalError),
+    #[error(transparent)]
+    Claim(#[from] TrustedError),
+}
+
 fn legacy_reduction(text: &str) -> R<Json> {
     behavior_core::canonical::decode_strict(text).map_err(|e| TrustedError {
         code: "INVALID_GOVERNANCE_DOCUMENT",
@@ -34,29 +45,105 @@ struct CandidateBody {
     #[serde(rename = "content")]
     _content: serde::de::IgnoredAny,
 }
+enum CandidateHash<'a> {
+    Compute,
+    Constructed(String),
+    BeforeStrictCodec(&'a Json, String),
+}
+
 #[derive(Debug, Clone)]
 pub struct GovernanceCandidate {
     claim: Json,
     identity: String,
+    memo_encoded_len: Option<usize>,
 }
 impl GovernanceCandidate {
     pub fn from_json(text: &str) -> R<Self> {
         let claim = legacy_reduction(text)?;
-        Self::from_decoded(claim)
+        Self::from_decoded(claim, CandidateHash::Compute)
     }
 
     /// Validate a materialized claim with the same results and errors as its
     /// serialized form. Live authority and commitment remain separate checks.
     pub fn from_value(value: Json) -> R<Self> {
-        let claim =
-            behavior_core::canonical::strict_value(value).map_err(|error| TrustedError {
-                code: "INVALID_GOVERNANCE_DOCUMENT",
-                message: error.to_string(),
-            })?;
-        Self::from_decoded(claim)
+        Self::from_decoded(Self::strict_claim(value)?, CandidateHash::Compute)
     }
 
-    fn from_decoded(claim: Json) -> R<Self> {
+    /// Construct a claim from exact transition content using the same preliminary
+    /// identity calculation and error messages as Store normalization.
+    #[doc(hidden)]
+    pub fn from_transition_content(content: &Json) -> Result<Self, CandidateConstructionError> {
+        if behavior_core::canonical::reusable_strict_value_inside(content, 1) {
+            Self::from_shallow_content(content.clone())
+        } else {
+            Self::from_other_content(content)
+        }
+    }
+
+    /// Build a candidate from owned content. A returned input supplies the exact
+    /// pre-codec memo key. Shallow input is moved directly into the claim.
+    #[doc(hidden)]
+    pub fn from_owned_transition_content(
+        content: Json,
+    ) -> Result<(Self, Option<Json>), CandidateConstructionError> {
+        if behavior_core::canonical::reusable_strict_value_inside(&content, 1) {
+            Ok((Self::from_shallow_content(content)?, None))
+        } else {
+            Ok((Self::from_other_content(&content)?, Some(content)))
+        }
+    }
+
+    fn from_shallow_content(content: Json) -> Result<Self, CandidateConstructionError> {
+        // The enclosing claim adds one object and two ordinary strings.
+        // The exact value used for the hash becomes the claim's content.
+        let (identity, content_len) =
+            behavior_core::canonical::tagged_hash_with_len(TAG_CANDIDATE_TRANSITION_V2, &content)?;
+        let mut claim = serde_json::json!({
+            "format": "behavior.governance_candidate.v2",
+            "content": null,
+            "transition_hash": identity,
+        });
+        // Replace the JSON null token with the exact encoding used for hashing.
+        // Charge both the original content and the full claim under the memo's old limit.
+        let memo_encoded_len = if content.get("hash").is_none() {
+            content_len.checked_mul(2).and_then(|payload| {
+                let wrapper = serde_json::to_string(&claim)
+                    .ok()?
+                    .len()
+                    .checked_sub("null".len())?;
+                payload.checked_add(wrapper)
+            })
+        } else {
+            None
+        };
+        claim["content"] = content;
+        let mut result = Self::from_decoded(claim, CandidateHash::Constructed(identity))?;
+        result.memo_encoded_len = memo_encoded_len;
+        Ok(result)
+    }
+
+    fn from_other_content(content: &Json) -> Result<Self, CandidateConstructionError> {
+        let hash_input = serde_json::to_value(content)?;
+        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &hash_input)?;
+        let claim = serde_json::json!({
+            "format": "behavior.governance_candidate.v2",
+            "content": content,
+            "transition_hash": identity,
+        });
+        Ok(Self::from_decoded(
+            Self::strict_claim(claim)?,
+            CandidateHash::BeforeStrictCodec(&hash_input, identity),
+        )?)
+    }
+
+    fn strict_claim(value: Json) -> R<Json> {
+        behavior_core::canonical::strict_value(value).map_err(|error| TrustedError {
+            code: "INVALID_GOVERNANCE_DOCUMENT",
+            message: error.to_string(),
+        })
+    }
+
+    fn from_decoded(claim: Json, hashed_content: CandidateHash<'_>) -> R<Self> {
         // Decode the same closed three-field envelope without materializing
         // its complete content again. All content validation and identity
         // checks below still run against the original immutable value.
@@ -186,8 +273,10 @@ impl GovernanceCandidate {
             }
         }
         if content["kind"] == "action" {
-            bundle_evidence::ValidatedBundleEvidence::from_json(&content["read_facts"])?
-                .into_facts()?;
+            // Closed shape and strict ordering already establish the Facts
+            // projection. Validate the observed evidence without building a
+            // second representation that this path does not consume.
+            bundle_evidence::validate(&content["read_facts"])?;
         } else {
             behavior_core::facts::Facts::from_json(&content["read_facts"]).map_err(|_| {
                 TrustedError {
@@ -202,7 +291,7 @@ impl GovernanceCandidate {
                 Some("0.7" | "0.8") => {
                     // Version selects the closed codec, including non-command
                     // current records. A command marker is not a codec gate.
-                    behavior_core::DecisionRecord::from_value(record.clone()).map_err(|e| {
+                    behavior_core::DecisionRecord::validate_value(record).map_err(|e| {
                         TrustedError {
                             code: "INVALID_CANDIDATE",
                             message: e.to_string(),
@@ -348,14 +437,35 @@ impl GovernanceCandidate {
                 );
             }
         }
-        let identity = content_hash(TAG_CANDIDATE_TRANSITION_V2, content)?;
+        let identity = match hashed_content {
+            CandidateHash::Constructed(identity) => identity,
+            CandidateHash::BeforeStrictCodec(hashed, identity)
+                if behavior_core::canonical::same_json_order(content, hashed) =>
+            {
+                identity
+            }
+            _ => content_hash(TAG_CANDIDATE_TRANSITION_V2, content)?,
+        };
         if identity != body.transition_hash {
             return fail("HASH_MISMATCH", "candidate content identity differs");
         }
-        Ok(Self { claim, identity })
+        Ok(Self {
+            claim,
+            identity,
+            memo_encoded_len: None,
+        })
     }
     pub fn as_json(&self) -> Json {
         self.claim.clone()
+    }
+    #[doc(hidden)]
+    pub fn as_json_ref(&self) -> &Json {
+        &self.claim
+    }
+    /// Exact combined encoded size for the memo when the owned content was moved unchanged.
+    #[doc(hidden)]
+    pub fn memo_encoded_len(&self) -> Option<usize> {
+        self.memo_encoded_len
     }
     pub fn hash(&self) -> &str {
         &self.identity
