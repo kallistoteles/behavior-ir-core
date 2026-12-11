@@ -1,0 +1,1171 @@
+--- a/crates/behavior-store/src/journal.rs
++++ b/crates/behavior-store/src/journal.rs
+@@ -10,15 +10,15 @@
+ use crate::{Backend, BackendError, CasOutcome, InMemoryBackend, RefEdge};
+ use serde::{Deserialize, Serialize};
+ use std::fs::{File, OpenOptions};
+-use std::io::{Read, Write};
+ use std::os::unix::fs::{OpenOptionsExt, PermissionsExt};
+ use std::path::{Path, PathBuf};
+ use std::sync::Mutex;
+-use std::sync::atomic::{AtomicU64, Ordering};
+ 
+ const MAX_ENTRY_BYTES: u64 = 32 * 1024 * 1024;
+ const O_NOFOLLOW: i32 = 0o400000;
+-static NEXT: AtomicU64 = AtomicU64::new(0);
++#[path = "wal_transport.rs"]
++mod wal_transport;
++use wal_transport::Transport;
+ 
+ #[derive(Serialize, Deserialize)]
+ #[serde(tag = "format", deny_unknown_fields)]
+@@ -39,36 +39,11 @@
+ /// and independently expected Session establishment for semantic assurance.
+ pub struct JournalBackend {
+     root: PathBuf,
+-    directory: File,
++    transport: Transport,
+     cache: Mutex<InMemoryBackend>,
+ }
+ fn error(value: impl std::fmt::Display) -> BackendError {
+     BackendError(value.to_string())
+-}
+-fn boundary(_stage: &str, _filename: &str) -> Result<(), BackendError> {
+-    #[cfg(test)]
+-    if std::env::var("BEHAVIOR_JOURNAL_TEST_STAGE").ok().as_deref() == Some(_stage) {
+-        let publication = if _filename.starts_with("operation-") {
+-            "operation"
+-        } else {
+-            "transition"
+-        };
+-        if std::env::var("BEHAVIOR_JOURNAL_TEST_PUBLICATION")
+-            .ok()
+-            .is_some_and(|target| target != publication)
+-        {
+-            return Ok(());
+-        }
+-        match std::env::var("BEHAVIOR_JOURNAL_TEST_ACTION")
+-            .ok()
+-            .as_deref()
+-        {
+-            Some("exit") => std::process::exit(86),
+-            Some("error") => return Err(error(format!("injected journal failure: {_stage}"))),
+-            _ => {}
+-        }
+-    }
+-    Ok(())
+ }
+ fn name(position: u64) -> String {
+     format!("journal-{position:020}.json")
+@@ -150,34 +125,23 @@
+         if metadata.permissions().mode() & 0o077 != 0 {
+             return Err(error("journal root must exclude group/other access"));
+         }
++        let lock = Self::lock_root(root)?;
+         let backend = Self {
+             root: root.into(),
+-            directory: File::open(root).map_err(error)?,
++            transport: Transport::open(root)?,
+             cache: Mutex::new(InMemoryBackend::new()),
+         };
++        drop(lock);
+         backend.with_cache(|cache| {
+             let mut positions = std::collections::BTreeSet::new();
+             let mut has_operation = false;
+-            for entry in std::fs::read_dir(root).map_err(error)? {
+-                let entry = entry.map_err(error)?;
+-                let filename = entry.file_name();
+-                let filename = filename
+-                    .to_str()
+-                    .ok_or_else(|| error("invalid journal filename"))?;
+-                if filename == "writer.lock" {
+-                    continue;
+-                }
++            for filename in backend.transport.names()? {
+                 if let Some(id) = filename
+                     .strip_prefix("operation-")
+                     .and_then(|s| s.strip_suffix(".json"))
+                 {
+                     crate::recovery::validate_id(id)?;
+                     has_operation = true;
+-                    continue;
+-                }
+-                if filename.starts_with("journal-stage-") && filename.ends_with(".tmp") {
+-                    // Private staging is never authoritative; preserve it for
+-                    // host-directed bounded cleanup, never replay it as an event.
+                     continue;
+                 }
+                 let position = filename
+@@ -205,6 +169,9 @@
+         Ok(backend)
+     }
+     fn lock(&self) -> Result<File, BackendError> {
++        Self::lock_root(&self.root)
++    }
++    fn lock_root(root: &Path) -> Result<File, BackendError> {
+         let file = OpenOptions::new()
+             .read(true)
+             .write(true)
+@@ -212,7 +179,7 @@
+             .truncate(false)
+             .mode(0o600)
+             .custom_flags(O_NOFOLLOW)
+-            .open(self.root.join("writer.lock"))
++            .open(root.join("writer.lock"))
+             .map_err(error)?;
+         if !file.metadata().map_err(error)?.is_file() {
+             return Err(error("journal lock is not a regular file"));
+@@ -230,32 +197,14 @@
+         &self,
+         filename: &str,
+     ) -> Result<Option<T>, BackendError> {
+-        let file = match OpenOptions::new()
+-            .read(true)
+-            .custom_flags(O_NOFOLLOW)
+-            .open(self.root.join(filename))
+-        {
+-            Ok(file) => file,
+-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(None),
+-            Err(e) => return Err(error(e)),
++        let Some(text) = self.transport.read(filename)? else {
++            return Ok(None);
+         };
+-        if !file.metadata().map_err(error)?.is_file() {
+-            return Err(error("journal publication is not a regular file"));
+-        }
+-        let mut bytes = Vec::new();
+-        (&file)
+-            .take(MAX_ENTRY_BYTES + 1)
+-            .read_to_end(&mut bytes)
+-            .map_err(error)?;
+-        if bytes.len() as u64 > MAX_ENTRY_BYTES {
++        if text.len() as u64 > MAX_ENTRY_BYTES {
+             return Err(error("journal entry exceeds 32MiB"));
+         }
+-        let text = std::str::from_utf8(&bytes).map_err(error)?;
+-        let entry = behavior_core::canonical::decode_closed(text).map_err(error)?;
+-        // A reader may encounter another writer's uncertain rename. Complete
+-        // its persistence barrier before treating the publication as accepted.
+-        file.sync_all().map_err(error)?;
+-        self.directory.sync_all().map_err(error)?;
++        let entry = behavior_core::canonical::decode_closed(&text).map_err(error)?;
++        self.transport.read_barrier()?;
+         Ok(Some(entry))
+     }
+     fn refresh(&self, cache: &mut InMemoryBackend) -> Result<(), BackendError> {
+@@ -370,48 +319,11 @@
+         if bytes.len() as u64 > MAX_ENTRY_BYTES {
+             return Err(error("journal entry exceeds 32MiB"));
+         }
+-        let destination = self.root.join(filename);
+-        match std::fs::symlink_metadata(&destination) {
+-            Ok(_) => return Err(error("journal publication already exists")),
+-            Err(e) if e.kind() == std::io::ErrorKind::NotFound => {}
+-            Err(e) => return Err(error(e)),
++        if self.transport.exists(filename)? {
++            return Err(error("journal publication already exists"));
+         }
+         validate_reader()?;
+-        let temp = self.root.join(format!(
+-            "journal-stage-{}-{}.tmp",
+-            std::process::id(),
+-            NEXT.fetch_add(1, Ordering::Relaxed)
+-        ));
+-        boundary("before-staging", filename)?;
+-        // Cleanup is armed only once this attempt owns the staging name.
+-        let mut file = OpenOptions::new()
+-            .write(true)
+-            .create_new(true)
+-            .mode(0o600)
+-            .custom_flags(O_NOFOLLOW)
+-            .open(&temp)
+-            .map_err(error)?;
+-        let result = (|| {
+-            boundary("after-temp-create", filename)?;
+-            let split = bytes.len() / 2;
+-            file.write_all(&bytes.as_bytes()[..split]).map_err(error)?;
+-            boundary("after-partial-write", filename)?;
+-            file.write_all(&bytes.as_bytes()[split..]).map_err(error)?;
+-            boundary("after-complete-write", filename)?;
+-            file.sync_all().map_err(error)?;
+-            boundary("after-file-sync", filename)?;
+-            boundary("before-rename", filename)?;
+-            std::fs::rename(&temp, &destination).map_err(error)?;
+-            boundary("after-rename", filename)?;
+-            boundary("before-directory-sync", filename)?;
+-            self.directory.sync_all().map_err(error)?;
+-            boundary("after-directory-sync", filename)
+-        })();
+-        drop(file);
+-        if result.is_err() {
+-            let _ = std::fs::remove_file(&temp);
+-        }
+-        result
++        self.transport.publish(filename, bytes)
+     }
+ }
+ macro_rules! reads {
+@@ -555,799 +467,3 @@
+     }
+ }
+ 
+-#[cfg(test)]
+-#[allow(clippy::unwrap_used, clippy::expect_used)]
+-mod tests {
+-    use super::*;
+-    use crate::Store;
+-    use crate::documents::{CommitBundle, EvidencePolicy, SeedEntity};
+-    use behavior_core::semantic::module::Module;
+-    use serde_json::json;
+-    use std::collections::BTreeMap;
+-    const CRASH_STAGES: &[&str] = &[
+-        "before-staging",
+-        "after-temp-create",
+-        "after-partial-write",
+-        "after-complete-write",
+-        "after-file-sync",
+-        "before-rename",
+-        "after-rename",
+-        "before-directory-sync",
+-        "after-directory-sync",
+-    ];
+-
+-    #[test]
+-    fn crash_matrix_exercises_every_declared_publication_boundary() {
+-        let source = include_str!("journal.rs")
+-            .split("\nmod tests {")
+-            .next()
+-            .unwrap();
+-        let declared: std::collections::BTreeSet<_> = source
+-            .lines()
+-            .filter_map(|line| line.trim().strip_prefix("boundary(\""))
+-            .map(|line| line.split('"').next().unwrap())
+-            .collect();
+-        assert_eq!(declared.len(), 9);
+-        let exercised: std::collections::BTreeSet<_> = CRASH_STAGES.iter().copied().collect();
+-        assert_eq!(
+-            exercised, declared,
+-            "every publication boundary needs a real process exit"
+-        );
+-    }
+-
+-    const NOW: &str = "2026-10-05T12:00:00Z";
+-    struct Root(PathBuf);
+-    impl Root {
+-        fn new() -> Self {
+-            let path = std::env::temp_dir().join(format!(
+-                "core038-journal-crash-{}-{}",
+-                std::process::id(),
+-                NEXT.fetch_add(1, Ordering::Relaxed)
+-            ));
+-            std::fs::create_dir(&path).unwrap();
+-            std::fs::set_permissions(&path, std::fs::Permissions::from_mode(0o700)).unwrap();
+-            Self(path)
+-        }
+-        fn backend(&self) -> JournalBackend {
+-            JournalBackend::open(&self.0).unwrap()
+-        }
+-    }
+-    impl Drop for Root {
+-        fn drop(&mut self) {
+-            std::fs::remove_dir_all(&self.0).unwrap();
+-        }
+-    }
+-    fn module() -> Module {
+-        behavior_core::admit(crate::conformance::LEDGER_WIRE).unwrap()
+-    }
+-    fn ledger_genesis(m: &Module) -> Genesis {
+-        let seed = ["a1", "a2"]
+-            .into_iter()
+-            .map(|id| SeedEntity {
+-                entity: "Account".into(),
+-                value: json!({"id":id,"active":true,"balance":"10.00"}),
+-            })
+-            .collect();
+-        crate::store::genesis_for(m, EvidencePolicy::none(), seed)
+-    }
+-    fn create(root: &Path, m: &Module) -> Store<JournalBackend> {
+-        Store::create(JournalBackend::open(root).unwrap(), m, ledger_genesis(m)).unwrap()
+-    }
+-    fn candidate(store: &Store<JournalBackend>, m: &Module) -> CommitBundle {
+-        store
+-            .evaluate(
+-                m,
+-                "transfer",
+-                &BTreeMap::from([("from_".into(), "a1".into()), ("to".into(), "a2".into())]),
+-                &json!({"amount":"1.00"}),
+-                &json!({}),
+-                NOW,
+-                None,
+-            )
+-            .unwrap()
+-            .bundle
+-            .unwrap()
+-    }
+-    #[test]
+-    fn one_journal_publication_checks_its_complete_product_once() {
+-        let m = module();
+-        for trusted in [false, true] {
+-            let root = Root::new();
+-            let seed = ["a1", "a2"]
+-                .into_iter()
+-                .map(|id| SeedEntity {
+-                    entity: "Account".into(),
+-                    value: json!({"id":id,"active":true,"balance":"10.00"}),
+-                })
+-                .collect();
+-            let genesis = if trusted {
+-                let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+-                    include_str!("../../../tests/fixtures/governance-v2/evidence-policy-none.json"),
+-                )
+-                .unwrap();
+-                crate::store::genesis_v2_for(&m, policy, seed).unwrap()
+-            } else {
+-                crate::store::genesis_for(&m, EvidencePolicy::none(), seed)
+-            };
+-            let mut reference =
+-                Store::create(crate::InMemoryBackend::new(), &m, genesis.clone()).unwrap();
+-            let original = reference
+-                .evaluate(
+-                    &m,
+-                    "transfer",
+-                    &BTreeMap::from([("from_".into(), "a1".into()), ("to".into(), "a2".into())]),
+-                    &json!({"amount":"1.00"}),
+-                    &json!({}),
+-                    NOW,
+-                    None,
+-                )
+-                .unwrap()
+-                .bundle
+-                .unwrap();
+-            let expected = reference
+-                .commit(&m, &original.evaluated_state, &original)
+-                .unwrap();
+-            let expected_record = reference.backend().record(1).unwrap().unwrap();
+-            let expected_head = reference.backend().head().unwrap().unwrap();
+-            let bundle = expected_record.bundle.as_ref().unwrap();
+-            #[cfg(feature = "validation-work")]
+-            behavior_core::eval::work::reset();
+-            let bundle_hash = bundle.hash().unwrap();
+-            let reference_hash = expected_record.hash().unwrap();
+-            #[cfg(feature = "validation-work")]
+-            let reference_hashes = behavior_core::eval::work::read().document_hash_calls;
+-            assert_eq!(expected_record.bundle_hash, bundle_hash);
+-            assert_eq!(expected.record_id, reference_hash);
+-
+-            let mut action = expected_record.clone();
+-            action.bundle = None;
+-            action.bundle_hash.clear();
+-            #[cfg(feature = "validation-work")]
+-            behavior_core::eval::work::reset();
+-            let (new_record, new_hash, journal_text) =
+-                action.clone().hash_new_action(bundle.clone()).unwrap();
+-            #[cfg(feature = "validation-work")]
+-            {
+-                let actual_hashes = behavior_core::eval::work::read().document_hash_calls;
+-                assert_eq!(
+-                    reference_hashes - actual_hashes,
+-                    if trusted { 2 } else { 0 },
+-                    "only the repeated v2 bundle hash and its uncached candidate hash may disappear"
+-                );
+-            }
+-            assert_eq!(new_hash, reference_hash);
+-            assert_eq!(
+-                behavior_core::canonical::canonical(&new_record).unwrap(),
+-                behavior_core::canonical::canonical(&expected_record).unwrap()
+-            );
+-
+-            let mut invalid_bundle = bundle.clone();
+-            invalid_bundle.record["state"]["floating"] = json!(1.25);
+-            assert_eq!(
+-                action
+-                    .clone()
+-                    .hash_new_action(invalid_bundle.clone())
+-                    .unwrap_err(),
+-                invalid_bundle.hash().unwrap_err()
+-            );
+-            if trusted {
+-                action.result_state.position += 1;
+-                let mut invalid_event = expected_record.clone();
+-                invalid_event.result_state.position += 1;
+-                assert_eq!(
+-                    action.hash_new_action(bundle.clone()).unwrap_err(),
+-                    invalid_event.hash().unwrap_err()
+-                );
+-            }
+-            let mut store = Store::create(root.backend(), &m, genesis).unwrap();
+-            let original = candidate(&store, &m);
+-            crate::memory::product_work::reset();
+-            let actual = store
+-                .commit(&m, &original.evaluated_state, &original)
+-                .unwrap();
+-            let checks = crate::memory::product_work::read();
+-            assert_eq!(actual, expected);
+-            assert_eq!(store.backend().record(1).unwrap().unwrap(), expected_record);
+-            assert_eq!(store.backend().head().unwrap().unwrap(), expected_head);
+-            assert!(store.backend().record(2).unwrap().is_none());
+-            let expected_entry = json!({
+-                "format": "behavior.journal.transition.v1",
+-                "record": expected_record,
+-                "head": expected_head,
+-            });
+-            let expected_bytes =
+-                behavior_core::canonical::to_canonical_string(&expected_entry).unwrap();
+-            assert_eq!(
+-                transition_text(journal_text.as_deref().unwrap(), &expected_head).unwrap(),
+-                Some(expected_bytes.clone())
+-            );
+-            assert_eq!(
+-                std::fs::read(root.0.join(name(1))).unwrap(),
+-                expected_bytes.as_bytes()
+-            );
+-            let reopened = root.backend();
+-            assert_eq!(reopened.record(1).unwrap().unwrap(), expected_record);
+-            assert_eq!(reopened.head().unwrap().unwrap(), expected_head);
+-            println!("trusted={trusted}, complete_product_checks={checks}");
+-            assert_eq!(
+-                checks, 1,
+-                "one locked publication must reuse its already checked immutable product"
+-            );
+-        }
+-    }
+-
+-    #[test]
+-    fn checked_publication_orders_guard_callback_and_complete_cache_application() {
+-        use std::cell::Cell;
+-        let m = module();
+-        let seed = ["a1", "a2"]
+-            .into_iter()
+-            .map(|id| SeedEntity {
+-                entity: "Account".into(),
+-                value: json!({"id":id,"active":true,"balance":"10.00"}),
+-            })
+-            .collect();
+-        let genesis = crate::store::genesis_for(&m, EvidencePolicy::none(), seed);
+-        let mut reference = Store::create(crate::InMemoryBackend::new(), &m, genesis).unwrap();
+-        let before = reference.backend().clone();
+-        let bundle = reference
+-            .evaluate(
+-                &m,
+-                "transfer",
+-                &BTreeMap::from([("from_".into(), "a1".into()), ("to".into(), "a2".into())]),
+-                &json!({"amount":"1.00"}),
+-                &json!({}),
+-                NOW,
+-                None,
+-            )
+-            .unwrap()
+-            .bundle
+-            .unwrap();
+-        reference
+-            .commit(&m, &bundle.evaluated_state, &bundle)
+-            .unwrap();
+-        let record = reference.backend().record(1).unwrap().unwrap();
+-        let head = reference.backend().head().unwrap().unwrap();
+-        let versions = versions(&record);
+-        let removals = removals(&record);
+-        let parent = before.head().unwrap().unwrap().last_record;
+-        let before_debug = format!("{before:?}");
+-        let hashed = reference.hash_transition(record.clone()).unwrap();
+-        for input in [
+-            CommitRecord::Borrowed(&record),
+-            CommitRecord::Hashed(&hashed),
+-        ] {
+-            for mode in ["moved", "invalid", "error", "success"] {
+-                let mut cache = before.clone();
+-                let mut supplied_head = head.clone();
+-                if mode == "invalid" {
+-                    supplied_head.last_record.push('x');
+-                }
+-                let expected = if mode == "moved" {
+-                    "not-current"
+-                } else {
+-                    parent.as_str()
+-                };
+-                let publications = Cell::new(0);
+-                let result = cache.commit_with_publication(
+-                    expected,
+-                    &versions,
+-                    &removals,
+-                    &record.ref_changes,
+-                    input,
+-                    &supplied_head,
+-                    || {
+-                        publications.set(publications.get() + 1);
+-                        if mode == "error" {
+-                            Err(BackendError("injected publication failure".into()))
+-                        } else {
+-                            Ok(())
+-                        }
+-                    },
+-                );
+-                match mode {
+-                    "moved" => {
+-                        assert_eq!(result.unwrap(), CasOutcome::HeadMoved);
+-                        assert_eq!(publications.get(), 0);
+-                    }
+-                    "invalid" => {
+-                        assert!(result.is_err());
+-                        assert_eq!(publications.get(), 0);
+-                    }
+-                    "error" => {
+-                        assert_eq!(result.unwrap_err().0, "injected publication failure");
+-                        assert_eq!(publications.get(), 1);
+-                    }
+-                    "success" => {
+-                        assert_eq!(result.unwrap(), CasOutcome::Applied);
+-                        assert_eq!(publications.get(), 1);
+-                        let shared = cache.record_shared(1).unwrap().unwrap();
+-                        assert_eq!(shared.as_ref(), &record);
+-                        let same_owner = std::sync::Arc::ptr_eq(&shared, &hashed.shared_record());
+-                        assert_eq!(same_owner, matches!(input, CommitRecord::Hashed(_)));
+-                    }
+-                    _ => unreachable!(),
+-                }
+-                // Derived Debug includes every private cache/index field. Error
+-                // paths must preserve the whole original representation.
+-                let expected = if mode == "success" {
+-                    format!("{:?}", reference.backend())
+-                } else {
+-                    before_debug.clone()
+-                };
+-                assert_eq!(format!("{cache:?}"), expected, "{mode}");
+-            }
+-        }
+-    }
+-
+-    // This runs normally as a no-op in the suite. Only its exact subprocess
+-    // invocation receives the fault environment; no process-global mutation.
+-    #[test]
+-    fn crash_worker() {
+-        let Some(root) = std::env::var_os("BEHAVIOR_JOURNAL_TEST_ROOT") else {
+-            return;
+-        };
+-        let m = module();
+-        let mode = std::env::var("BEHAVIOR_JOURNAL_TEST_MODE").unwrap();
+-        if mode == "creation" {
+-            create(Path::new(&root), &m);
+-        } else if mode == "staging-name-collision" {
+-            let root = Path::new(&root);
+-            let staged_path = root.join(format!(
+-                "journal-stage-{}-{}.tmp",
+-                std::process::id(),
+-                NEXT.load(Ordering::Relaxed)
+-            ));
+-            let earlier = b"earlier private staging bytes";
+-            std::fs::write(&staged_path, earlier).unwrap();
+-
+-            let failed = Store::create(JournalBackend::open(root).unwrap(), &m, ledger_genesis(&m));
+-            assert!(
+-                matches!(failed, Err(crate::documents::StoreError::Backend(_))),
+-                "opening a preexisting stage must fail"
+-            );
+-            assert!(!root.join(name(0)).exists());
+-            assert_eq!(
+-                std::fs::read(&staged_path).ok().as_deref(),
+-                Some(earlier.as_slice()),
+-                "failed exclusive creation removed previously owned staging bytes"
+-            );
+-
+-            let retried = create(root, &m);
+-            assert_eq!(retried.current().unwrap().position, 0);
+-            assert_eq!(std::fs::read(&staged_path).unwrap(), earlier);
+-            assert_eq!(
+-                create(root, &m).current_history().unwrap(),
+-                retried.current_history().unwrap()
+-            );
+-        } else if mode == "migration-session" {
+-            use crate::store::session::{Establishment, Session};
+-            let (target, migration) = migration_fixture(&m);
+-            let mut store = Store::open(JournalBackend::open(Path::new(&root)).unwrap()).unwrap();
+-            let origin = store.history_at(0).unwrap();
+-            let modules = BTreeMap::new();
+-            let migrations = BTreeMap::new();
+-            let session = Session::open(
+-                &mut store,
+-                &m,
+-                Establishment {
+-                    expected_origin: &origin,
+-                    expected_head: &origin,
+-                    origin_program: &m,
+-                    historical_modules: &modules,
+-                    migrations: &migrations,
+-                    legacy_migration_evidence: None,
+-                },
+-            )
+-            .unwrap();
+-            session
+-                .prepare_migration(&target, &migration, NOW)
+-                .unwrap()
+-                .commit_with_recovery("original-migration")
+-                .unwrap();
+-        } else if mode == "session" {
+-            use crate::store::session::{Establishment, Session};
+-            let mut store = Store::open(JournalBackend::open(Path::new(&root)).unwrap()).unwrap();
+-            let origin = store.history_at(0).unwrap();
+-            let head = store.current_history().unwrap();
+-            let modules = BTreeMap::new();
+-            let migrations = BTreeMap::new();
+-            let mut session = Session::open(
+-                &mut store,
+-                &m,
+-                Establishment {
+-                    expected_origin: &origin,
+-                    expected_head: &head,
+-                    origin_program: &m,
+-                    historical_modules: &modules,
+-                    migrations: &migrations,
+-                    legacy_migration_evidence: None,
+-                },
+-            )
+-            .unwrap();
+-            session.prepare(&request(), NOW, None).unwrap();
+-            let result = session.commit_with_recovery("original-request");
+-            if std::env::var("BEHAVIOR_JOURNAL_TEST_ACTION").unwrap() == "error" {
+-                assert!(result.is_err());
+-                std::process::exit(87);
+-            }
+-            result.unwrap();
+-        } else {
+-            let mut store = Store::open(JournalBackend::open(Path::new(&root)).unwrap()).unwrap();
+-            let b = candidate(&store, &m);
+-            let result = store.commit(&m, &b.evaluated_state, &b);
+-            if std::env::var("BEHAVIOR_JOURNAL_TEST_ACTION").unwrap() == "error" {
+-                assert!(result.is_err());
+-                std::process::exit(87);
+-            }
+-            result.unwrap();
+-        }
+-    }
+-
+-    fn migration_fixture(source: &Module) -> (Module, behavior_core::migration::Migration) {
+-        let mut wire: serde_json::Value =
+-            serde_json::from_str(&behavior_core::serialize::to_wire_json(source)).unwrap();
+-        wire["entities"].as_array_mut().unwrap().push(json!({
+-            "name":"EmptyMigrationTarget", "fields":[],
+-            "loc":{"file":"journal-migration.beh","line":1}
+-        }));
+-        let target = behavior_core::admit(&wire.to_string()).unwrap();
+-        let migration = behavior_core::migration::admit_migration(
+-            source,
+-            &target,
+-            &json!({
+-                "migration_ir":"0.1", "name":"journal_response",
+-                "source":behavior_core::schema(source).hash,
+-                "target":behavior_core::schema(&target).hash,
+-                "constants":[], "requirements":[], "transforms":[], "retire":[]
+-            })
+-            .to_string(),
+-        )
+-        .unwrap();
+-        (target, migration)
+-    }
+-
+-    #[test]
+-    fn migration_response_survives_real_process_exits() {
+-        use crate::recovery::MigrationRecoveryBackend;
+-        use crate::store::session::{Establishment, MigrationSession, Session, SessionStatus};
+-        let exe = std::env::current_exe().unwrap();
+-        let source = module();
+-        let (target, migration) = migration_fixture(&source);
+-        for trusted in [false, true] {
+-            for publication in ["operation", "transition"] {
+-                for &stage in CRASH_STAGES {
+-                    let root = Root::new();
+-                    let mut store = if trusted {
+-                        let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(
+-                            include_str!("../../../tests/fixtures/governance-v2/evidence-policy-none.json")
+-                        ).unwrap();
+-                        let seed = ["a1", "a2"]
+-                            .into_iter()
+-                            .map(|id| SeedEntity {
+-                                entity: "Account".into(),
+-                                value: json!({"id":id,"active":true,"balance":"10.00"}),
+-                            })
+-                            .collect();
+-                        Store::create(
+-                            root.backend(),
+-                            &source,
+-                            crate::store::genesis_v2_for(&source, policy, seed).unwrap(),
+-                        )
+-                        .unwrap()
+-                    } else {
+-                        create(&root.0, &source)
+-                    };
+-                    let origin = store.current_history().unwrap();
+-                    let modules = BTreeMap::from([
+-                        (source.behavior_version(), source.clone()),
+-                        (target.behavior_version(), target.clone()),
+-                    ]);
+-                    let migrations = crate::replay::Migrations::from([(
+-                        migration.hash(),
+-                        (migration.clone(), source.clone(), target.clone()),
+-                    )]);
+-                    let session = Session::open(
+-                        &mut store,
+-                        &source,
+-                        Establishment {
+-                            expected_origin: &origin,
+-                            expected_head: &origin,
+-                            origin_program: &source,
+-                            historical_modules: &modules,
+-                            migrations: &migrations,
+-                            legacy_migration_evidence: None,
+-                        },
+-                    )
+-                    .unwrap();
+-                    let operation = session.prepare_migration(&target, &migration, NOW).unwrap();
+-                    let original = operation.observation_text().to_owned();
+-                    drop(operation);
+-                    drop(store);
+-                    let child = std::process::Command::new(&exe)
+-                        .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
+-                        .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
+-                        .env("BEHAVIOR_JOURNAL_TEST_MODE", "migration-session")
+-                        .env("BEHAVIOR_JOURNAL_TEST_STAGE", stage)
+-                        .env("BEHAVIOR_JOURNAL_TEST_PUBLICATION", publication)
+-                        .env("BEHAVIOR_JOURNAL_TEST_ACTION", "exit")
+-                        .output()
+-                        .unwrap();
+-                    assert_eq!(
+-                        child.status.code(),
+-                        Some(86),
+-                        "{trusted}/{publication}/{stage}: {} {}",
+-                        String::from_utf8_lossy(&child.stdout),
+-                        String::from_utf8_lossy(&child.stderr)
+-                    );
+-                    let visible = [
+-                        "after-rename",
+-                        "before-directory-sync",
+-                        "after-directory-sync",
+-                    ]
+-                    .contains(&stage);
+-                    let published = publication == "transition" && visible;
+-                    let backend = root.backend();
+-                    let support = backend
+-                        .load_migration_operation("original-migration")
+-                        .unwrap()
+-                        .is_some();
+-                    assert_eq!(support, publication == "transition" || visible);
+-                    let mut store = Store::open(backend).unwrap();
+-                    let head = store.current_history().unwrap();
+-                    assert_eq!(head.position, u64::from(published));
+-                    let program = if published { &target } else { &source };
+-                    let expected = Establishment {
+-                        expected_origin: &origin,
+-                        expected_head: &head,
+-                        origin_program: &source,
+-                        historical_modules: &modules,
+-                        migrations: &migrations,
+-                        legacy_migration_evidence: None,
+-                    };
+-                    let mut operation = if support {
+-                        MigrationSession::recover(
+-                            &mut store,
+-                            program,
+-                            expected,
+-                            "original-migration",
+-                        )
+-                        .unwrap()
+-                    } else {
+-                        let session = Session::open(&mut store, &source, expected).unwrap();
+-                        let mut operation =
+-                            session.prepare_migration(&target, &migration, NOW).unwrap();
+-                        operation
+-                            .commit_with_recovery("original-migration")
+-                            .unwrap();
+-                        operation
+-                    };
+-                    if operation.status() == SessionStatus::Quarantined {
+-                        assert!(!operation.retry_pending().unwrap().publication.already);
+-                    }
+-                    assert_eq!(
+-                        operation.confirmed().unwrap().publication.already,
+-                        published
+-                    );
+-                    let mut bytes = Vec::new();
+-                    operation.deliver(&mut bytes).unwrap();
+-                    assert_eq!(bytes, original.as_bytes());
+-                    drop(operation);
+-                    assert_eq!(store.current().unwrap().position, 1);
+-                    assert!(store.backend().record(2).unwrap().is_none());
+-                }
+-            }
+-        }
+-    }
+-
+-    fn request() -> behavior_core::invocation::RequestedInvocation {
+-        let (request, errors) = behavior_core::invocation::RequestedInvocation::decode(&json!({
+-            "format":"behavior.invocation.v1","capability":"transfer",
+-            "bindings":{"from_":{"entity":"Account","id":"a1"},"to":{"entity":"Account","id":"a2"}},
+-            "input":{"amount":"1.00"},"context":{}
+-        }).to_string()).unwrap();
+-        assert!(errors.is_empty());
+-        request.unwrap()
+-    }
+-    #[test]
+-    fn operation_response_survives_real_process_exits() {
+-        use crate::recovery::RecoveryBackend;
+-        use crate::store::session::{Establishment, Session, SessionStatus};
+-        let exe = std::env::current_exe().unwrap();
+-        let m = module();
+-        for publication in ["operation", "transition"] {
+-            for &stage in CRASH_STAGES {
+-                let root = Root::new();
+-                let store = create(&root.0, &m);
+-                let origin = store.current_history().unwrap();
+-                let original = store
+-                    .invoke(&m, &request(), NOW, None, None)
+-                    .unwrap()
+-                    .record
+-                    .to_json_string();
+-                drop(store);
+-                let child = std::process::Command::new(&exe)
+-                    .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
+-                    .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
+-                    .env("BEHAVIOR_JOURNAL_TEST_MODE", "session")
+-                    .env("BEHAVIOR_JOURNAL_TEST_STAGE", stage)
+-                    .env("BEHAVIOR_JOURNAL_TEST_PUBLICATION", publication)
+-                    .env("BEHAVIOR_JOURNAL_TEST_ACTION", "exit")
+-                    .output()
+-                    .unwrap();
+-                assert_eq!(
+-                    child.status.code(),
+-                    Some(86),
+-                    "{publication}/{stage}: {} {}",
+-                    String::from_utf8_lossy(&child.stdout),
+-                    String::from_utf8_lossy(&child.stderr)
+-                );
+-                let visible = [
+-                    "after-rename",
+-                    "before-directory-sync",
+-                    "after-directory-sync",
+-                ]
+-                .contains(&stage);
+-                let published = publication == "transition" && visible;
+-                let backend = root.backend();
+-                let support = backend
+-                    .load_operation("original-request")
+-                    .unwrap()
+-                    .is_some();
+-                assert_eq!(
+-                    support,
+-                    publication == "transition" || visible,
+-                    "{publication}/{stage}"
+-                );
+-                let mut store = Store::open(backend).unwrap();
+-                let head = store.current_history().unwrap();
+-                assert_eq!(head.position, u64::from(published), "{publication}/{stage}");
+-                let modules = BTreeMap::from([(m.behavior_version(), m.clone())]);
+-                let migrations = BTreeMap::new();
+-                let expected = Establishment {
+-                    expected_origin: &origin,
+-                    expected_head: &head,
+-                    origin_program: &m,
+-                    historical_modules: &modules,
+-                    migrations: &migrations,
+-                    legacy_migration_evidence: None,
+-                };
+-                let mut session = if support {
+-                    Session::recover(&mut store, &m, expected, "original-request").unwrap()
+-                } else {
+-                    let mut session = Session::open(&mut store, &m, expected).unwrap();
+-                    session.prepare(&request(), NOW, None).unwrap();
+-                    session.commit_with_recovery("original-request").unwrap();
+-                    session
+-                };
+-                if session.status() == SessionStatus::Quarantined {
+-                    assert!(!session.retry_pending().unwrap().publication.already);
+-                }
+-                assert_eq!(session.confirmed().unwrap().publication.already, published);
+-                let mut bytes = Vec::new();
+-                session.deliver(&mut bytes).unwrap();
+-                assert_eq!(bytes, original.as_bytes());
+-                drop(session);
+-                assert_eq!(store.current().unwrap().position, 1);
+-                assert!(store.backend().record(2).unwrap().is_none());
+-            }
+-        }
+-    }
+-    #[test]
+-    fn publication_crash_boundaries() {
+-        let exe = std::env::current_exe().unwrap();
+-        let m = module();
+-        for mode in ["creation", "transition"] {
+-            for &stage in CRASH_STAGES {
+-                let root = Root::new();
+-                let original = if mode == "transition" {
+-                    let store = create(&root.0, &m);
+-                    Some(candidate(&store, &m))
+-                } else {
+-                    None
+-                };
+-                let child = std::process::Command::new(&exe)
+-                    .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
+-                    .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
+-                    .env("BEHAVIOR_JOURNAL_TEST_MODE", mode)
+-                    .env("BEHAVIOR_JOURNAL_TEST_STAGE", stage)
+-                    .env("BEHAVIOR_JOURNAL_TEST_ACTION", "exit")
+-                    .output()
+-                    .unwrap();
+-                assert_eq!(
+-                    child.status.code(),
+-                    Some(86),
+-                    "{mode}/{stage}: {} {}",
+-                    String::from_utf8_lossy(&child.stdout),
+-                    String::from_utf8_lossy(&child.stderr)
+-                );
+-                let published = [
+-                    "after-rename",
+-                    "before-directory-sync",
+-                    "after-directory-sync",
+-                ]
+-                .contains(&stage);
+-                let backend = root.backend();
+-                if mode == "creation" {
+-                    assert_eq!(backend.genesis().unwrap().is_some(), published, "{stage}");
+-                    assert_eq!(create(&root.0, &m).current().unwrap().position, 0);
+-                } else {
+-                    let mut store = Store::open(backend).unwrap();
+-                    assert_eq!(
+-                        store.current().unwrap().position,
+-                        u64::from(published),
+-                        "{stage}"
+-                    );
+-                    let b = original.unwrap();
+-                    assert_eq!(
+-                        store.commit(&m, &b.evaluated_state, &b).unwrap().already,
+-                        published
+-                    );
+-                    assert_eq!(store.current().unwrap().position, 1);
+-                    assert!(store.backend().record(2).unwrap().is_none());
+-                }
+-            }
+-        }
+-    }
+-
+-    #[test]
+-    fn staging_name_collision_preserves_earlier_bytes_and_allows_exact_retry() {
+-        let root = Root::new();
+-        let child = std::process::Command::new(std::env::current_exe().unwrap())
+-            .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
+-            .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
+-            .env("BEHAVIOR_JOURNAL_TEST_MODE", "staging-name-collision")
+-            .output()
+-            .unwrap();
+-        assert!(
+-            child.status.success(),
+-            "{} {}",
+-            String::from_utf8_lossy(&child.stdout),
+-            String::from_utf8_lossy(&child.stderr)
+-        );
+-    }
+-
+-    #[test]
+-    fn operational_errors_preserve_uncertain_acceptance_and_exact_retry() {
+-        let exe = std::env::current_exe().unwrap();
+-        let m = module();
+-        for stage in [
+-            "before-staging",
+-            "before-rename",
+-            "before-directory-sync",
+-            "after-directory-sync",
+-        ] {
+-            let root = Root::new();
+-            let store = create(&root.0, &m);
+-            let original = candidate(&store, &m);
+-            drop(store);
+-            let child = std::process::Command::new(&exe)
+-                .args(["--exact", "journal::tests::crash_worker", "--nocapture"])
+-                .env("BEHAVIOR_JOURNAL_TEST_ROOT", &root.0)
+-                .env("BEHAVIOR_JOURNAL_TEST_MODE", "transition")
+-                .env("BEHAVIOR_JOURNAL_TEST_STAGE", stage)
+-                .env("BEHAVIOR_JOURNAL_TEST_ACTION", "error")
+-                .output()
+-                .unwrap();
+-            assert_eq!(
+-                child.status.code(),
+-                Some(87),
+-                "{stage}: {} {}",
+-                String::from_utf8_lossy(&child.stdout),
+-                String::from_utf8_lossy(&child.stderr)
+-            );
+-            let published = ["before-directory-sync", "after-directory-sync"].contains(&stage);
+-            let mut reopened = Store::open(root.backend()).unwrap();
+-            assert_eq!(reopened.current().unwrap().position, u64::from(published));
+-            assert_eq!(
+-                reopened
+-                    .commit(&m, &original.evaluated_state, &original)
+-                    .unwrap()
+-                    .already,
+-                published
+-            );
+-            assert_eq!(reopened.current().unwrap().position, 1);
+-            assert!(reopened.backend().record(2).unwrap().is_none());
+-        }
+-    }
+-}
+diff --git a/crates/behavior-store/src/wal_transport.rs b/crates/behavior-store/src/wal_transport.rs
+new file mode 100644
+--- /dev/null
++++ b/crates/behavior-store/src/wal_transport.rs
+@@ -0,0 +1,159 @@
++//! SQLite transport for the isolated WAL feasibility endpoint.
++//!
++//! The enclosing Journal holds its stable writer lock across cache refresh,
++//! Store CAS, and publication. SQLite stores the original immutable UTF-8 bytes.
++use super::{MAX_ENTRY_BYTES, error};
++use crate::BackendError;
++use rusqlite::{Connection, OpenFlags, OptionalExtension, TransactionBehavior};
++use std::fs::File;
++use std::path::{Path, PathBuf};
++use std::sync::Mutex;
++use std::time::Duration;
++
++const DB_NAME: &str = "behavior.sqlite3";
++const WAL_NAME: &str = "behavior.sqlite3-wal";
++const SHM_NAME: &str = "behavior.sqlite3-shm";
++const APPLICATION_ID: u32 = 0x4249_5238;
++const SCHEMA: &str = "
++    CREATE TABLE publication (
++        name TEXT NOT NULL UNIQUE,
++        payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 33554432)
++    ) STRICT;
++";
++
++pub(super) struct Transport {
++    directory: PathBuf,
++    sqlite: Mutex<Connection>,
++}
++
++impl Transport {
++    /// Called only under the Journal's stable lock.
++    pub(super) fn open(root: &Path) -> Result<Self, BackendError> {
++        for entry in std::fs::read_dir(root).map_err(error)? {
++            let item = entry.map_err(error)?;
++            let name = item.file_name();
++            if !matches!(
++                name.to_str(),
++                Some("writer.lock" | DB_NAME | WAL_NAME | SHM_NAME)
++            ) || !item.file_type().map_err(error)?.is_file()
++            {
++                return Err(error("unexpected WAL journal directory entry"));
++            }
++        }
++
++        let mut sqlite = Connection::open_with_flags(
++            root.join(DB_NAME),
++            OpenFlags::SQLITE_OPEN_READ_WRITE
++                | OpenFlags::SQLITE_OPEN_CREATE
++                | OpenFlags::SQLITE_OPEN_NOFOLLOW,
++        )
++        .map_err(error)?;
++        sqlite.busy_timeout(Duration::from_secs(5)).map_err(error)?;
++        sqlite.pragma_update(None, "trusted_schema", false).map_err(error)?;
++        let app_id: u32 = sqlite
++            .pragma_query_value(None, "application_id", |row| row.get(0))
++            .map_err(error)?;
++        let version: u32 = sqlite
++            .pragma_query_value(None, "user_version", |row| row.get(0))
++            .map_err(error)?;
++        if app_id == 0 && version == 0 {
++            let objects: u32 = sqlite
++                .query_row("SELECT count(*) FROM sqlite_schema", [], |row| row.get(0))
++                .map_err(error)?;
++            if objects != 0 {
++                return Err(error("unrecognized SQLite journal"));
++            }
++            let mode: String = sqlite
++                .query_row("PRAGMA journal_mode=WAL", [], |row| row.get(0))
++                .map_err(error)?;
++            if mode != "wal" {
++                return Err(error("SQLite did not select WAL mode"));
++            }
++        } else if (app_id, version) != (APPLICATION_ID, 2) {
++            return Err(error("unrecognized SQLite journal"));
++        }
++
++        let mode: String = sqlite
++            .pragma_query_value(None, "journal_mode", |row| row.get(0))
++            .map_err(error)?;
++        if mode != "wal" {
++            return Err(error("expected a WAL journal"));
++        }
++        sqlite.pragma_update(None, "synchronous", "FULL").map_err(error)?;
++        sqlite.pragma_update(None, "wal_autocheckpoint", 1000).map_err(error)?;
++        let synchronous: u32 = sqlite
++            .pragma_query_value(None, "synchronous", |row| row.get(0))
++            .map_err(error)?;
++        if synchronous != 2 {
++            return Err(error("SQLite refused FULL synchronization"));
++        }
++        if app_id == 0 {
++            let transaction = sqlite.transaction_with_behavior(TransactionBehavior::Immediate)
++                .map_err(error)?;
++            transaction.execute_batch(SCHEMA).map_err(error)?;
++            transaction.pragma_update(None, "application_id", APPLICATION_ID).map_err(error)?;
++            transaction.pragma_update(None, "user_version", 2).map_err(error)?;
++            transaction.commit().map_err(error)?;
++        } else {
++            sqlite.prepare("SELECT name, payload FROM publication LIMIT 0").map_err(error)?;
++        }
++        let transport = Self { directory: root.into(), sqlite: Mutex::new(sqlite) };
++        // Open/recover the WAL and complete publication of its namespace before
++        // successful FULL transactions are acknowledged to a caller.
++        transport.read_barrier()?;
++        Ok(transport)
++    }
++
++    pub(super) fn read(&self, name: &str) -> Result<Option<String>, BackendError> {
++        let sqlite = self.sqlite.lock().map_err(error)?;
++        let mut statement = sqlite
++            .prepare_cached("SELECT payload FROM publication WHERE name = ?1")
++            .map_err(error)?;
++        statement.query_row([name], |row| row.get(0)).optional().map_err(error)
++    }
++
++    pub(super) fn exists(&self, name: &str) -> Result<bool, BackendError> {
++        let sqlite = self.sqlite.lock().map_err(error)?;
++        let mut statement = sqlite
++            .prepare_cached("SELECT EXISTS(SELECT 1 FROM publication WHERE name = ?1)")
++            .map_err(error)?;
++        statement.query_row([name], |row| row.get(0)).map_err(error)
++    }
++
++    pub(super) fn names(&self) -> Result<Vec<String>, BackendError> {
++        let sqlite = self.sqlite.lock().map_err(error)?;
++        let mut query = sqlite.prepare("SELECT name FROM publication ORDER BY name").map_err(error)?;
++        let rows = query.query_map([], |row| row.get(0)).map_err(error)?;
++        rows.collect::<Result<Vec<_>, _>>().map_err(error)
++    }
++
++    pub(super) fn publish(&self, name: &str, bytes: &str) -> Result<(), BackendError> {
++        if bytes.len() as u64 > MAX_ENTRY_BYTES {
++            return Err(error("journal entry exceeds 32MiB"));
++        }
++        let sqlite = self.sqlite.lock().map_err(error)?;
++        // An implicit transaction per INSERT. FULL WAL commit is the write
++        // barrier; a uniqueness conflict can never replace an original.
++        sqlite
++            .execute("INSERT INTO publication(name, payload) VALUES (?1, ?2)", (name, bytes))
++            .map_err(error)?;
++        Ok(())
++    }
++
++    /// The Journal can discover a completed row after an uncertain writer
++    /// crashed or lost its acknowledgement. Complete the physical barrier
++    /// before treating the decoded row as established.
++    pub(super) fn read_barrier(&self) -> Result<(), BackendError> {
++        // Use SQLite's VFS to synchronize both datasets. Opening and closing
++        // raw descriptors onto SQLite's own files can revoke its POSIX locks.
++        let sqlite = self.sqlite.lock().map_err(error)?;
++        let (busy, logged, copied): (i64, i64, i64) = sqlite
++            .query_row("PRAGMA wal_checkpoint(FULL)", [],
++                       |row| Ok((row.get(0)?, row.get(1)?, row.get(2)?)))
++            .map_err(error)?;
++        if busy != 0 || logged != copied {
++            return Err(error("unable to complete WAL read barrier"));
++        }
++        File::open(&self.directory).map_err(error)?.sync_all().map_err(error)
++    }
++}

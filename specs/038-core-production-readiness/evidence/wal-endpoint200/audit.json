@@ -1,0 +1,216 @@
+{
+  "format": "core038.wal-endpoint200-audit.v1",
+  "trials": {
+    "smoke": {
+      "files": {
+        "files": 21,
+        "pairs": 2,
+        "phases_ns": {
+          "complete_ns": {
+            "50": 6689211,
+            "95": 6890924
+          },
+          "prepare_ns": {
+            "50": 1294505,
+            "95": 1308871
+          },
+          "commit_with_recovery_ns": {
+            "50": 5209734,
+            "95": 5349045
+          },
+          "delivery_ns": {
+            "50": 133529,
+            "95": 184884
+          }
+        },
+        "target_met": true,
+        "restart_ns": 51351754
+      },
+      "wal": {
+        "files": 21,
+        "pairs": 2,
+        "phases_ns": {
+          "complete_ns": {
+            "50": 7009840,
+            "95": 7340932
+          },
+          "prepare_ns": {
+            "50": 1346436,
+            "95": 1400413
+          },
+          "commit_with_recovery_ns": {
+            "50": 5490484,
+            "95": 5733736
+          },
+          "delivery_ns": {
+            "50": 142405,
+            "95": 151092
+          }
+        },
+        "target_met": true,
+        "restart_ns": 54338796
+      }
+    },
+    "ext4-forward": {
+      "files": {
+        "files": 692,
+        "pairs": 136,
+        "phases_ns": {
+          "complete_ns": {
+            "50": 62839930,
+            "95": 76485038
+          },
+          "prepare_ns": {
+            "50": 13489319,
+            "95": 14417158
+          },
+          "commit_with_recovery_ns": {
+            "50": 39927479,
+            "95": 55058830
+          },
+          "delivery_ns": {
+            "50": 4653943,
+            "95": 17789010
+          }
+        },
+        "target_met": false,
+        "restart_ns": 9560266157
+      },
+      "wal": {
+        "files": 692,
+        "pairs": 136,
+        "phases_ns": {
+          "complete_ns": {
+            "50": 56111004,
+            "95": 67998248
+          },
+          "prepare_ns": {
+            "50": 13725103,
+            "95": 14332751
+          },
+          "commit_with_recovery_ns": {
+            "50": 36687008,
+            "95": 39160788
+          },
+          "delivery_ns": {
+            "50": 4810870,
+            "95": 16988877
+          }
+        },
+        "target_met": false,
+        "restart_ns": 10270360065
+      }
+    },
+    "ext4-reverse": {
+      "wal": {
+        "files": 692,
+        "pairs": 136,
+        "phases_ns": {
+          "complete_ns": {
+            "50": 54960568,
+            "95": 67872407
+          },
+          "prepare_ns": {
+            "50": 13670112,
+            "95": 14579809
+          },
+          "commit_with_recovery_ns": {
+            "50": 36599005,
+            "95": 43932232
+          },
+          "delivery_ns": {
+            "50": 4578080,
+            "95": 15967807
+          }
+        },
+        "target_met": false,
+        "restart_ns": 10237698008
+      },
+      "files": {
+        "files": 692,
+        "pairs": 136,
+        "phases_ns": {
+          "complete_ns": {
+            "50": 58733603,
+            "95": 83389237
+          },
+          "prepare_ns": {
+            "50": 13507131,
+            "95": 13982683
+          },
+          "commit_with_recovery_ns": {
+            "50": 40023155,
+            "95": 61524062
+          },
+          "delivery_ns": {
+            "50": 4894380,
+            "95": 19280991
+          }
+        },
+        "target_met": false,
+        "restart_ns": 9884051475
+      }
+    }
+  },
+  "native_faults": {
+    "clean": "RECOVERED_NO_APPEND",
+    "before-support": "ABSENT",
+    "after-support": "RETRIED_ONCE",
+    "after-event": "RECOVERED_NO_APPEND"
+  },
+  "rejected_layout": {
+    "verified_rows": 237,
+    "partial_products": 578,
+    "sample_queries": {
+      "clustered": {
+        "miss": {
+          "cpu_ns_per_lookup": 825512,
+          "query_plan": [
+            [
+              2,
+              0,
+              39,
+              "SEARCH publication USING PRIMARY KEY (name=?)"
+            ]
+          ]
+        },
+        "hit": {
+          "cpu_ns_per_lookup": 723423,
+          "query_plan": [
+            [
+              2,
+              0,
+              39,
+              "SEARCH publication USING PRIMARY KEY (name=?)"
+            ]
+          ]
+        }
+      },
+      "indexed": {
+        "miss": {
+          "cpu_ns_per_lookup": 15469,
+          "query_plan": [
+            [
+              3,
+              0,
+              39,
+              "SEARCH publication USING INDEX sqlite_autoindex_publication_1 (name=?)"
+            ]
+          ]
+        },
+        "hit": {
+          "cpu_ns_per_lookup": 108267,
+          "query_plan": [
+            [
+              3,
+              0,
+              39,
+              "SEARCH publication USING INDEX sqlite_autoindex_publication_1 (name=?)"
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "production_acceptance": false
+}
