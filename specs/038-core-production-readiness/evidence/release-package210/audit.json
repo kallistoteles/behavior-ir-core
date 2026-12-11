@@ -1,0 +1,146 @@
+{
+  "format": "core038.release-package210.v1",
+  "source": "27d5e8d77c546c8b3469dd7f003073819849f528",
+  "tree": "b760632c3e5698fda7a040a9da3500a9777db7dd",
+  "quality_commit": "c173e819ebec80f1d0847c373e610f4946968210",
+  "version": "0.16.0",
+  "pins": {
+    "Cargo.lock": {
+      "bytes": 28176,
+      "sha256": "aefc6064e1356119d6969f1e3bf77bc30c525ecd6d8499e9b44b39e4dff85e15"
+    },
+    "rust-toolchain.toml": {
+      "bytes": 225,
+      "sha256": "706f35f67156a1a378d28055a67ba3bf84dac8091968a409fb0c27e7003bd83c"
+    },
+    "flake.lock": {
+      "bytes": 1108,
+      "sha256": "ed16bd3f98b17e19e07d6ecafecdd20897024a170f7f3727ed6565c582a01bbe"
+    },
+    "scripts/release-build.sh": {
+      "bytes": 2961,
+      "sha256": "bb757f9aa1b828668673414bf14d60dd945f29c38276eba87d0c9a06d4b5c712"
+    },
+    "scripts/release-check.sh": {
+      "bytes": 4036,
+      "sha256": "be9b972480c64e5469446c4f4a096a0334639228919f27d7090c185c1a132da6"
+    },
+    "scripts/tests/slow_release_build.sh": {
+      "bytes": 2679,
+      "sha256": "07c2eaf6d02e83ce196bf6eaeca72bd4274b6bab301c50bbd7b4284c0e8eb418"
+    }
+  },
+  "packages": {
+    "cargo-zigbuild": {
+      "path": "/nix/store/ynl6agsdh6gk6l9k2c9vzqa1jz6krg7h-cargo-zigbuild-0.23.4",
+      "version": "0.23.4"
+    },
+    "cc": {
+      "path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0",
+      "version": "15.3.0"
+    },
+    "jsonschema": {
+      "path": "/nix/store/9g2n93cban53vwsj47js08sf0309pa9x-python3.13-jsonschema-4.26.0",
+      "version": "4.26.0"
+    },
+    "python": {
+      "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15",
+      "version": "3.13.15"
+    },
+    "ripgrep": {
+      "path": "/nix/store/hkclq7d0j10l7gk1v2hpif398dvnq6lz-ripgrep-15.2.0",
+      "version": "15.2.0"
+    },
+    "rust": {
+      "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1",
+      "version": "1.98.1"
+    },
+    "z3": {
+      "path": "/nix/store/rx0qkfh4zcf1lp9i94kq04yh149w10a1-z3-4.16.0",
+      "version": "4.16.0"
+    },
+    "zig": {
+      "path": "/nix/store/83qs3ksyjclr149vpxbaz1z18wvi9rms-zig-0.16.0",
+      "version": "0.16.0"
+    }
+  },
+  "release_check": "pass",
+  "network": "isolated",
+  "independent_release_build": "byte-identical",
+  "elf": "ELF64 x86-64, no program interpreter or DT_NEEDED entries",
+  "assets": {
+    "SHA256SUMS": {
+      "bytes": 289,
+      "sha256": "c67580f5f01224984114c80366352d0e9e9be4e7717c4d263d9235d352209666"
+    },
+    "behavior-0.16.0-x86_64-linux-musl": {
+      "bytes": 7111952,
+      "sha256": "1cd8a04e86476815a9acab8017b9bb4c12c1e08c87596a96c67656edfc206895"
+    },
+    "behavior-conformance-0.16.0.tar.gz": {
+      "bytes": 549750,
+      "sha256": "36fc807681776c4adab3daab17f51c71134f2579345034c8f35c064f62886d67"
+    },
+    "release-manifest.json": {
+      "bytes": 1336,
+      "sha256": "3a18f28db105c60596b2eead4b79abb37ce709255aa1056c9ccad76ef36f2fbd"
+    }
+  },
+  "locked_target_metadata": {
+    "a": {
+      "bytes": 559377,
+      "sha256": "1ea31677bda6a0873c49e988916e8c5e0420fcd63343274d49fd1314e03b5b66"
+    },
+    "b": {
+      "bytes": 559377,
+      "sha256": "21789a1a5bff3018a00008ce29cf12436c4797f34b3f191875a73742c7ffbb32"
+    }
+  },
+  "signed_substitute_bytes": 577851878,
+  "conformance_cases": [
+    {
+      "id": "invoice/allowed",
+      "record_sha256": "fe64e337b4541044e56fa6d1898ccddd19108606202ccd4507cfb937d72a76f6"
+    },
+    {
+      "id": "invoice/refused",
+      "record_sha256": "322355e42678bdc8f70510c383f784f74a348a9b9af2b231868971bf16ee4405"
+    },
+    {
+      "id": "project_margin/allowed",
+      "record_sha256": "344042387155d9f8eff733d6e577c77094a264cd8f1ed0fd69a76c9ff56b2a60"
+    },
+    {
+      "id": "project_margin/refused",
+      "record_sha256": "07c3c77f495538284d4b20da5da08c1b1febca4ffbf945c546aa46e5bd3a427c"
+    },
+    {
+      "id": "accounts/allowed",
+      "record_sha256": "2733d089dfc6a5e8ffd08fced781c3f8debc2baa019eb132e99e7fa35c5a37d5"
+    },
+    {
+      "id": "accounts/refused",
+      "record_sha256": "8f24b2972580355e44a7f797e668c85fba35bbbf46304a65d30f8096ffc0aa41"
+    },
+    {
+      "id": "ledger/allowed",
+      "record_sha256": "1263c7fe8f07489521e878141565223e17ca92e91f58877fdb3456fb9d1af63a"
+    },
+    {
+      "id": "ledger/refused",
+      "record_sha256": "382c4593db18413117620c2bc903a248d61ed5812c703a456b3c8d578a069a48"
+    },
+    {
+      "id": "orders/allowed",
+      "record_sha256": "acdb39e5e86315c30cdfc715e2b34418d8770896e40f6c7735c42c9e0bd0b6ec"
+    },
+    {
+      "id": "orders/refused",
+      "record_sha256": "2d841185f1d21f1e697f1e46eb0bca5d90c36cc358b5b84b35b88398a5f5dc32"
+    }
+  ],
+  "package_wall_seconds": 349.7545078820003,
+  "sampled_scope_bytes": 3805532160,
+  "release_acceptance": false,
+  "device_power_loss_qualified": false
+}
