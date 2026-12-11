@@ -2,7 +2,7 @@
 
 ## PR 46 release-candidate inventory
 
-The catalog covers 71 Rust source files, 19 schemas and 15 semantic and interface families at commit `e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf`. A fresh scan verified 180 pinned inputs and reproduced the complete archived catalog. The two invocation replay source identities are recorded individually. [Candidate catalog](coverage-release-candidate.json.gz) · [Verification receipt](evidence/replay-facts201/coverage-release-candidate.json) · [Exact source](https://github.com/kallistoteles/behavior-ir-core/tree/e9985d40e2a4a5adf72e1fbb7b7487cfe8d46cdf)
+The catalog covers 71 Rust source files, 19 schemas and 15 semantic and interface families at commit `12f26d89817208b801660a1cfc5b6e6d84981f7b`. A fresh scan verified 180 pinned inputs and included the source and regression from the exact Session recovery fix. The two invocation replay source identities are recorded individually. [Candidate catalog](coverage-release-candidate.json.gz) · [Verification receipt](evidence/session-source202/coverage-release-candidate.json) · [Exact source](https://github.com/kallistoteles/behavior-ir-core/tree/12f26d89817208b801660a1cfc5b6e6d84981f7b)
 
 The catalog records source declarations and schema structure. Per-construct outcome comparisons, Safety evidence and P1–P8 correspondence remain open under T016 and T047. [Correspondence requirements](contracts/correspondence.md)
 

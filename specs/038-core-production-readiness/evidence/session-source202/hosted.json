@@ -1,0 +1,131 @@
+{
+  "format": "core038.session-exact-source202-hosted.v1",
+  "run": 48723827742,
+  "head": "12f26d89817208b801660a1cfc5b6e6d84981f7b",
+  "merge_commit": "940f6f1cd6c87fa2b087428d9e31c6ae2a923c55",
+  "merge_base": "d64cefd0d9427bb6d46ca90fc6c362561366becf",
+  "qualified_tree": "a19dacd632b25858d16155ab56d85928f1818a2f",
+  "jobs": [
+    {
+      "id": 149776420411,
+      "name": "consumer",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run nix develop -c scripts/check-consumer.sh",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checkout_matches": [
+        "2026-12-11T05:51:45.3969991Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +940f6f1cd6c87fa2b087428d9e31c6ae2a923c55:refs/remotes/pull/46/merge",
+        "2026-12-11T05:51:46.3027246Z  * [new ref]         940f6f1cd6c87fa2b087428d9e31c6ae2a923c55 -> pull/46/merge",
+        "2026-12-11T05:51:46.3754550Z 940f6f1cd6c87fa2b087428d9e31c6ae2a923c55"
+      ],
+      "stages": [],
+      "passed": 143,
+      "failed": 0,
+      "ignored": 0,
+      "line_count": 490
+    },
+    {
+      "id": 149776420777,
+      "name": "gates",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Run nix develop -c scripts/gates.sh",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run DeterminateSystems/nix-installer-action@90bb610b90bf290cad97484ba341453bd1cbefea",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Post Run actions/checkout@11d5960a326750d5838078e36cf38b85af677262",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "checkout_matches": [
+        "2026-12-11T05:51:44.9721399Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +940f6f1cd6c87fa2b087428d9e31c6ae2a923c55:refs/remotes/pull/46/merge",
+        "2026-12-11T05:51:45.5117922Z  * [new ref]         940f6f1cd6c87fa2b087428d9e31c6ae2a923c55 -> pull/46/merge",
+        "2026-12-11T05:51:45.5882060Z 940f6f1cd6c87fa2b087428d9e31c6ae2a923c55"
+      ],
+      "stages": [
+        "gates: cargo fmt",
+        "gates: clippy",
+        "gates: cargo test",
+        "gates: prepared state work",
+        "gates: incremental validation work",
+        "gates: cargo build",
+        "gates: determinism check",
+        "gates: boundary",
+        "gates: public surface",
+        "gates: external consumer",
+        "gates: workflows",
+        "gates: terms",
+        "gates: script tests",
+        "gates: OK"
+      ],
+      "passed": 2005,
+      "failed": 0,
+      "ignored": 34,
+      "line_count": 1742
+    }
+  ]
+}
