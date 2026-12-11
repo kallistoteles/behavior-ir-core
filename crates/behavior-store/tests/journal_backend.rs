@@ -49,6 +49,46 @@ fn absent_is_distinct_from_partial_or_untrusted_storage() {
     assert!(!missing.exists());
 }
 #[test]
+fn nonregular_publications_are_refused_without_waiting_for_a_writer() {
+    fn make_fifo(path: &Path) {
+        use std::{ffi::CString, os::unix::ffi::OsStrExt};
+        let path = CString::new(path.as_os_str().as_bytes()).unwrap();
+        // SAFETY: path owns a valid NUL-terminated string for this call.
+        let result = unsafe { libc::mkfifo(path.as_ptr(), 0o600) };
+        assert_eq!(result, 0, "{}", std::io::Error::last_os_error());
+    }
+
+    fn assert_refused(
+        check: impl FnOnce() -> Result<(), behavior_store::BackendError> + Send + 'static,
+    ) {
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let reader = std::thread::spawn(move || sender.send(check()).unwrap());
+        let result = receiver
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .expect("Journal reader waited for a writer on a nonregular publication");
+        reader.join().unwrap();
+        assert_eq!(
+            result.unwrap_err().to_string(),
+            "journal publication is not a regular file"
+        );
+    }
+
+    let creation = Root::new();
+    make_fifo(&creation.0.join("journal-00000000000000000000.json"));
+    let path = creation.0.clone();
+    assert_refused(move || JournalBackend::open(&path).map(|_| ()));
+
+    let support = Root::new();
+    drop(create(&support));
+    make_fifo(&support.0.join("operation-damaged.json"));
+    let backend = support.backend();
+    assert_refused(move || {
+        use behavior_store::recovery::RecoveryBackend;
+        backend.load_operation("damaged").map(|_| ())
+    });
+}
+
+#[test]
 fn reopen_and_equivalent_create_preserve_original_lineage_and_exact_retry() {
     let root = Root::new();
     let m = common::accounts();
