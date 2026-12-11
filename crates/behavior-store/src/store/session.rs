@@ -820,8 +820,13 @@ impl<'s, 'p, B: crate::recovery::RecoveryBackend> Session<'s, 'p, B> {
             }
             session.accepted(&original.parent, publication);
         } else {
+            // Retained provenance can reproduce a historical response, but only
+            // the exact current source can retry an event that never committed.
             if session.history != original.parent
                 || program.behavior_version() != bundle.behavior_version
+                || provenance.is_some_and(|saved| {
+                    saved.program != behavior_core::serialize::to_wire_json(program)
+                })
             {
                 return Err(contract(
                     "SESSION_HISTORY_MOVED",

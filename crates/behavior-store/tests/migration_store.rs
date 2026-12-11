@@ -613,3 +613,97 @@ fn reference_replay_follows_the_schema_of_each_position() {
     let d = single.divergence.unwrap();
     assert_eq!((d.position, d.kind.as_str()), (0, "schema"), "{d:?}");
 }
+
+#[test]
+fn v2_migration_replays_explicit_null_and_the_exact_preceding_schema() {
+    use behavior_store::replay::{replay_behavior_with, replay_data};
+    use behavior_store::store::genesis_v2_for;
+    use behavior_verify::governance::trusted::EvidencePolicyV2;
+
+    let (v1, v2, v3) = (
+        module("cultures_v1"),
+        module("cultures_v2"),
+        module("cultures_v3"),
+    );
+    let source = v1_history();
+    let seed = source
+        .export_seed_at(&v1, &source.current_history().unwrap())
+        .unwrap()
+        .seed;
+    let policy = EvidencePolicyV2::from_json(
+        r#"{"format":"behavior.evidence_policy.v2","require":"none","execution_policies":[],"trusted_authorities":[]}"#,
+    )
+    .unwrap();
+    let mut store = Store::create(
+        InMemoryBackend::new(),
+        &v1,
+        genesis_v2_for(&v1, policy, seed).unwrap(),
+    )
+    .unwrap();
+    let origin = store.current_history().unwrap();
+    let broad = migration("cultures_v1_to_v2", &v1, &v2);
+    let narrow = migration("region_required", &v2, &v3);
+
+    let first = store.migrate(&broad, &v1, &v2, T1, None).unwrap();
+    let intermediate = store.current_history().unwrap();
+    let first_schema = store.backend().head().unwrap().unwrap().schema.unwrap();
+    assert_eq!(first_schema.migration_record, first.record_id);
+    let first_event = store.backend().record(1).unwrap().unwrap();
+    let first_bundle = first_event.migration.as_ref().unwrap();
+    assert!(first_bundle.previous_schema.is_none());
+    let first_candidate = first_bundle.candidate.as_ref().unwrap();
+    assert!(
+        first_candidate["content"]["write_set"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .any(|w| w["entity"] == "Culture"
+                && w["field"] == "notes"
+                && w["old"].is_null()
+                && w["new"].is_null())
+    );
+
+    let failure = store.migrate(&narrow, &v2, &v3, T1, None).unwrap_err();
+    assert_eq!(failure.code(), "MIGRATION_REQUIREMENT_FAILED");
+    assert_eq!(store.current_history().unwrap(), intermediate);
+    run(
+        &mut store,
+        &v2,
+        "set_region",
+        &[("order", "o1")],
+        json!({"region":"south"}),
+    )
+    .unwrap();
+
+    let second = store.migrate(&narrow, &v2, &v3, T1, None).unwrap();
+    let tip = store.current_history().unwrap();
+    let second_event = store.backend().record(3).unwrap().unwrap();
+    let second_bundle = second_event.migration.as_ref().unwrap();
+    assert_eq!(second_bundle.previous_schema.as_ref(), Some(&first_schema));
+    assert_eq!(tip.record, second.record_id);
+    let final_schema = store.backend().head().unwrap().unwrap().schema.unwrap();
+    assert_eq!(final_schema.hash, schema(&v3).hash);
+    assert_eq!(final_schema.migration_record, tip.record);
+
+    let modules = [(v2.behavior_version(), v2.clone())].into_iter().collect();
+    let migrations = [
+        (broad.hash(), (broad, v1, v2.clone())),
+        (narrow.hash(), (narrow, v2, v3)),
+    ]
+    .into_iter()
+    .collect();
+    for from in [&origin, &intermediate] {
+        let data = replay_data(&store, &from.state_ref(), &tip.state_ref());
+        assert!(data.ok, "{data:?}");
+        assert_eq!(data.checked, tip.position - from.position);
+        let behavior = replay_behavior_with(
+            &store,
+            &modules,
+            &migrations,
+            &from.state_ref(),
+            &tip.state_ref(),
+        );
+        assert!(behavior.ok, "{behavior:?}");
+        assert_eq!(behavior.checked, data.checked);
+    }
+}
