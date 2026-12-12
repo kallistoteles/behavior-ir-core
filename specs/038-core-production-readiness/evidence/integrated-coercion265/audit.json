@@ -1,0 +1,126 @@
+{
+  "source": {
+    "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+  },
+  "emission": {
+    "source": {
+      "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+    },
+    "input": {
+      "bytes": 480522,
+      "sha256": "23803a739e6c543e481d89f092ba970903c9fb106e513c8da0015eacacf74a32"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "products": {
+      "Funs.lean": {
+        "bytes": 13311,
+        "sha256": "372edd01e4f5ad6fa9d972e2950a31107dadb6bd5819cf90ec03475b6b44dc49"
+      },
+      "Types.lean": {
+        "bytes": 2967,
+        "sha256": "e549b725dabcd14615dcea81098ad38e26f790051f0ebd1d334bbc48e0ddbf0b"
+      },
+      "translation.json": {
+        "bytes": 11280,
+        "sha256": "f4502fb68bdc3a456f3c0c25e44b20866826719a855c3039150f9e2ffabd51c3"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 2495,
+        "sha256": "5e2237145a8fde3c7f5c5b4d2f6cda7491a43f408d1e7cace4a3e3b2a882deeb"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 998,
+        "sha256": "0ec7fa7b57c565dfddbdb9c4406fc85becc56ae5bcd29ad23348716c819274c2"
+      },
+      "Coerce265.lean": {
+        "bytes": 36,
+        "sha256": "019a0766c1f988959c3707c46f5fbd7a163bc46b707b2c038d9ddc4817bc0cef"
+      }
+    }
+  },
+  "kernel": {
+    "roots": 2,
+    "closure": 4138,
+    "program": {
+      "bytes": 2872,
+      "sha256": "2acf980f0258f52065540b4c1a3b26def08432c9a2de5e56517c90f6ad89e3db"
+    },
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 8.096617265000532,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated265/project/ReplayIntegratedCoercion.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "b7170cda7605dd14289d7a14abc83bff99419c5df798d1b81eb6bc0d77919b13"
+      }
+    },
+    "wrong_kernel_term": {
+      "exit": 1,
+      "elapsed_seconds": 7.794064899004297,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated265/project/ReplayIntegratedCoercion.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 365,
+        "sha256": "64b4f752ec347d470ddee878e0edf4e6d97793bad4130be0d54622b2b4a6c4fc"
+      }
+    }
+  },
+  "mutated_guard": {
+    "result": {
+      "exit": 1,
+      "elapsed_seconds": 5.788975098999799,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated265/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated265/compiled/IntegratedCoercionWrongGuard.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated265/project/IntegratedCoercionWrongGuard.lean"
+      ],
+      "log": {
+        "bytes": 13270,
+        "sha256": "a2d4f49b8a4ba3a0a736afea41881e6c1af1472a20891da5ce8b0cada4fbe072"
+      },
+      "source": {
+        "bytes": 3062,
+        "sha256": "f9dd7fd5bbb3a24f2c36b6140635ebd5019622f238470c4099015bf2b48829f3"
+      }
+    },
+    "mutated_definition": {
+      "bytes": 13317,
+      "sha256": "1991502d651b8bed9fe58cb3268f3fd7fb15c9b78d00bbb548c0a1156a3b76cb"
+    },
+    "expected_guard": "A mismatching variant returns false under Rust derived equality"
+  },
+  "host_bool_resolution": {
+    "operation": "Qualify Lean Bool in the generated Type.eq result annotation",
+    "generated_sha256": "372edd01e4f5ad6fa9d972e2950a31107dadb6bd5819cf90ec03475b6b44dc49",
+    "compilation_sha256": "672a048cd0c59005f8ddfcb7276e1ae2c9686b8cfeb214c7013c2ad961e4f53a",
+    "count": 1
+  }
+}
