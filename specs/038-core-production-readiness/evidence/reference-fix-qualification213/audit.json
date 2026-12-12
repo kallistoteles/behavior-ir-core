@@ -1,0 +1,262 @@
+{
+  "source": {
+    "commit": "252595479a8ee3b5f398b4cda0e72c9e8778bbf3",
+    "tree": "ffa1f61296fc09d80fabf8d00813e72440d49fb6"
+  },
+  "observed_environment": {
+    "kernel": "6.18.66",
+    "mount": "/data /dev/vdb ext4 rw,relatime",
+    "driver": "/sys/bus/virtio/drivers/virtio_blk",
+    "write_cache": "write back",
+    "fua": "0",
+    "logical_block_size": "512",
+    "physical_block_size": "512"
+  },
+  "native": {
+    "products_equal_to_stage211": {
+      "creation211/legacy/expected.json": {
+        "bytes": 211624,
+        "sha256": "315f25db6b5f6cebc91e6719c009c08574c2c7664ff0b3f9649150b3c64c37c0"
+      },
+      "creation211/legacy/journal-00000000000000000000.json": {
+        "bytes": 83047,
+        "sha256": "4b730eaff5ccccedc6612f905188e888f0c42bb1d2889c6c0dee9986e1b57d68"
+      },
+      "creation211/v2/expected.json": {
+        "bytes": 211689,
+        "sha256": "ff54913b432cd5bb6ec83ac1bfd022b66cc5e6b185812794d30efcdf0aba4b40"
+      },
+      "creation211/v2/journal-00000000000000000000.json": {
+        "bytes": 83096,
+        "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+      },
+      "signed211/signed/expected.json": {
+        "bytes": 287530,
+        "sha256": "2641c73ae27b8df0194336ce59f4449cdb73ef46a1f7809345d1edc3e98cbd73"
+      },
+      "signed211/signed/journal-00000000000000000009.json": {
+        "bytes": 93616,
+        "sha256": "0ff5c29402d2b2609aa9db1a6331583d34e2ea46c390bd7279083caf9aca839c"
+      },
+      "signed211/signed/operation-signed-migration-198.json": {
+        "bytes": 114309,
+        "sha256": "1ba7dcd148bcd089b0a4b07406f9bdcdf167db90d1b7470c1c6fd8dedcde8510"
+      }
+    },
+    "creation": {
+      "legacy": {
+        "prefix_classification": {
+          "absent": 14,
+          "accepted": 2
+        },
+        "incomplete_classification": {
+          "absent": 20
+        },
+        "independent_image_matches": 36,
+        "flush_boundaries_with_markers": 6,
+        "reference_control": "REFUSED_INCOMPLETE_CREATION",
+        "derived": {
+          "genesis": "sha256:f362c63425398655c5ba2fb969dc8da1eca9a8c8a73b3bef5e71465308833289",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "typed_identities": 256,
+          "references": 128,
+          "publication": {
+            "bytes": 83047,
+            "sha256": "4b730eaff5ccccedc6612f905188e888f0c42bb1d2889c6c0dee9986e1b57d68"
+          }
+        }
+      },
+      "v2": {
+        "prefix_classification": {
+          "absent": 14,
+          "accepted": 2
+        },
+        "incomplete_classification": {
+          "absent": 20
+        },
+        "independent_image_matches": 36,
+        "flush_boundaries_with_markers": 6,
+        "reference_control": "REFUSED_INCOMPLETE_CREATION",
+        "derived": {
+          "genesis": "sha256:3e77e16e836fc855a2d590f442b986b9f6624233bed41929b1960dddae6623e7",
+          "state": "sha256:d30dcd40ba6453952298d5b818e61df26d1d5efeeba3d3f5ed6afb6095701c33",
+          "typed_identities": 256,
+          "references": 128,
+          "publication": {
+            "bytes": 83096,
+            "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+          }
+        }
+      }
+    },
+    "signed": {
+      "prefixes": 34,
+      "incomplete": 48,
+      "controls": 6,
+      "prefix_classification": {
+        "absent": 16,
+        "support-only": 16,
+        "accepted": 2
+      },
+      "derived": {
+        "record": "sha256:644782a18e50814417c64cb01aebece4391a738b831fc4d3efcb3dffef1ecf3d",
+        "state": "sha256:1bb3746cca08247833724ba62754ec6abd79f6719b7f088ff53c3895e6d8cc13",
+        "support_binding": "sha256:70652742d56f68f9a44dc3cf110f63cb1eaf1b662849f57301f21ad821cd1c31",
+        "schema": {
+          "declarations": {
+            "Child": "sha256:73060b26c3ef278d8bba04f4e372044b5cb6c64866a0bb53cab6d0c202d77f64",
+            "Parent": "sha256:25aa18fe087bfa895173fb2cc95e0d281975f7076a2e900341ad086a5f7aeaeb"
+          },
+          "hash": "sha256:032ac76d3ee13e5d6ee03639a97e8d18bcae0d312303dc4b1688ba6536369466",
+          "migration_record": "sha256:644782a18e50814417c64cb01aebece4391a738b831fc4d3efcb3dffef1ecf3d",
+          "since": 9
+        },
+        "original_authorization": "sha256:2e94b41cfb9b0181bba9755ddceff8a59f33ec44de61b450ce0753ea38acdba6",
+        "alternate_authorization": "sha256:f9d58629922744b2b4f0233a22085ed31e637b0bb1fdbeaf7d2e7542b40a3d09"
+      }
+    },
+    "complete_image_matches": 154
+  },
+  "version": "0.16.0",
+  "format": "core038.reference-fix-requalified213.v1",
+  "quality": {
+    "steps": {
+      "cargo fmt": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "clippy": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "cargo test": {
+        "passed": 1796,
+        "ignored": 29
+      },
+      "prepared state work": {
+        "passed": 15,
+        "ignored": 0
+      },
+      "incremental validation work": {
+        "passed": 55,
+        "ignored": 5
+      },
+      "cargo build": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "determinism check": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "boundary": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "public surface": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "external consumer": {
+        "passed": 143,
+        "ignored": 0
+      },
+      "workflows": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "terms": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "script tests": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "OK": {
+        "passed": 0,
+        "ignored": 0
+      }
+    },
+    "pass_occurrences": 2009,
+    "ignored_occurrences": 34,
+    "locked_metadata": {
+      "workspace": {
+        "bytes": 635660,
+        "sha256": "7986352cbce2537afe62d279e156cb078fdec1220476af5f4726752bfe5c1a72"
+      },
+      "consumer": {
+        "bytes": 466172,
+        "sha256": "1e62f497196eb11549be5edd995fd8379065872ce8850cf6023f71e4337fb7c3"
+      }
+    }
+  },
+  "package": {
+    "version": "0.16.0",
+    "bindings": {
+      "SHA256SUMS": {
+        "bytes": 289,
+        "sha256": "d62082a21c69056304940a3c4fc389b937126677bbbde3738dcc540fc85461fb"
+      },
+      "behavior-0.16.0-x86_64-linux-musl": {
+        "bytes": 7111952,
+        "sha256": "1cd8a04e86476815a9acab8017b9bb4c12c1e08c87596a96c67656edfc206895"
+      },
+      "behavior-conformance-0.16.0.tar.gz": {
+        "bytes": 549754,
+        "sha256": "47b10e038fdca9aa3c3354e01ae508e5272090a7f4ff08f2bcd0f38c6eda5dde"
+      },
+      "release-manifest.json": {
+        "bytes": 1336,
+        "sha256": "b13849918623cd728137c39044b836861544217226c9f0c09816d322b1635f9c"
+      }
+    },
+    "conformance_cases": [
+      {
+        "id": "invoice/allowed",
+        "record_sha256": "fe64e337b4541044e56fa6d1898ccddd19108606202ccd4507cfb937d72a76f6"
+      },
+      {
+        "id": "invoice/refused",
+        "record_sha256": "322355e42678bdc8f70510c383f784f74a348a9b9af2b231868971bf16ee4405"
+      },
+      {
+        "id": "project_margin/allowed",
+        "record_sha256": "344042387155d9f8eff733d6e577c77094a264cd8f1ed0fd69a76c9ff56b2a60"
+      },
+      {
+        "id": "project_margin/refused",
+        "record_sha256": "07c3c77f495538284d4b20da5da08c1b1febca4ffbf945c546aa46e5bd3a427c"
+      },
+      {
+        "id": "accounts/allowed",
+        "record_sha256": "2733d089dfc6a5e8ffd08fced781c3f8debc2baa019eb132e99e7fa35c5a37d5"
+      },
+      {
+        "id": "accounts/refused",
+        "record_sha256": "8f24b2972580355e44a7f797e668c85fba35bbbf46304a65d30f8096ffc0aa41"
+      },
+      {
+        "id": "ledger/allowed",
+        "record_sha256": "1263c7fe8f07489521e878141565223e17ca92e91f58877fdb3456fb9d1af63a"
+      },
+      {
+        "id": "ledger/refused",
+        "record_sha256": "382c4593db18413117620c2bc903a248d61ed5812c703a456b3c8d578a069a48"
+      },
+      {
+        "id": "orders/allowed",
+        "record_sha256": "acdb39e5e86315c30cdfc715e2b34418d8770896e40f6c7735c42c9e0bd0b6ec"
+      },
+      {
+        "id": "orders/refused",
+        "record_sha256": "2d841185f1d21f1e697f1e46eb0bca5d90c36cc358b5b84b35b88398a5f5dc32"
+      }
+    ],
+    "independent_build": "byte-identical",
+    "elf": "ELF64 x86-64, no program interpreter or DT_NEEDED entries"
+  },
+  "device_power_loss_qualified": false,
+  "whole_p5_qualified": false,
+  "release_acceptance": false
+}

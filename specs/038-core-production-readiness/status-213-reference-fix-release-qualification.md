@@ -1,0 +1,9 @@
+# Stage 213 — Release and recovery checks after the reference fix
+
+The exact corrected Core tree `ffa1f61296fc09d80fabf8d00813e72440d49fb6` passes all 13 repository quality stages, including 1,796 workspace tests and all 143 independent external consumer tests. Both dependency graphs resolve from their lockfiles with Cargo offline. The complete scripts also check deterministic products, crate boundaries, the public API surface and release-script behavior. [Audit](evidence/reference-fix-qualification213/audit.json) · [Raw runs](evidence/reference-fix-qualification213/archive-index.json)
+
+The ordinary Core 0.16.0 release check passes on the corrected tree. The static x86-64 musl CLI admits, evaluates and replays the fixture in an empty environment. The packaged conformance archive passes all ten semantic cases. A second full worktree with its own clean Cargo target and Zig caches produces byte-identical assets. [Manifest](evidence/reference-fix-qualification213/release-manifest.json)
+
+The native initial-publication and signed-migration exercises were repeated after the reference fix. The seven preserved original creation and migration products and independent in-memory references match Stage 211 byte for byte. The independent replayer matched 154 reconstructed ext4 images. The fixture again refuses the two missing-reference controls and the six signed-migration controls. [Earlier capture](status-211-combined-initialization-recovery.md) · [Reference correction](status-212-initial-reference-completeness.md)
+
+The local checks cover this compile tree and the observed guest ext4 setup with completed flushes as a premise. The intended storage device still requires a physical qualification. Whole-source P1–P8, complete lifecycle evidence and current-candidate resident latency acceptance remain open. The p95 criterion is 65 ms per frozen cell.
