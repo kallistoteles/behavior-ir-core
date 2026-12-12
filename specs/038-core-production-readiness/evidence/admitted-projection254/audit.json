@@ -1,0 +1,212 @@
+{
+  "format": "core038.admitted-projection254.v1",
+  "tree": {
+    "tested_variant_tree": "ed2c56e0840e9242ee796f8faacbe94115ee1068",
+    "parent_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+    "files": {
+      "crates/behavior-core/src/admit/hash.rs": {
+        "source": {
+          "bytes": 23998,
+          "sha256": "74056aad2558b1963115f481fa40316a7b0f920766eb6485fa23815f152845d5"
+        },
+        "parent_source": {
+          "bytes": 22501,
+          "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+        },
+        "blob": "e879ae2aecb376f40b7c27a38237e866f71d978c"
+      },
+      "crates/behavior-core/src/admit/typecheck.rs": {
+        "source": {
+          "bytes": 85562,
+          "sha256": "cca4399d84c3c63ea662e688be5dae3905ca8a87feb99331f3726ba23cc3391c"
+        },
+        "parent_source": {
+          "bytes": 85918,
+          "sha256": "f5c34f467023af5d6b7fdf8b1328451e949c7ee83713fb6315608b50fa76f74a"
+        },
+        "blob": "a29751f836f60b6e1bc72ff98866e9868c571255"
+      }
+    }
+  },
+  "focus": {
+    "test_tree": "ed2c56e0840e9242ee796f8faacbe94115ee1068",
+    "root": [
+      [
+        "behavior_core::admit::hash::admitted_projection",
+        [
+          "Structured"
+        ]
+      ]
+    ],
+    "source": {
+      "bytes": 23998,
+      "sha256": "74056aad2558b1963115f481fa40316a7b0f920766eb6485fa23815f152845d5"
+    },
+    "input": {
+      "bytes": 1344064,
+      "sha256": "2fcedfcd63e4305eb1ac404103d5205a3b64daa0f3b0ef72022db0fd258e97fc"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "exit": 0,
+    "products": {
+      "Funs.lean": {
+        "bytes": 886540,
+        "sha256": "69cd659c4491028f9fbe18322fc733dafaed0942a8a31162b9bd43f4e178f447"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 101774,
+        "sha256": "640b9639f485afb79cfd30cf63e3ddf6e051997033d07e33bd5897da488a3981"
+      },
+      "Projection254.lean": {
+        "bytes": 40,
+        "sha256": "6d1f72e85ab366fc0008717eeb2cf59341bc1bf779360599d9fe9be20f24986a"
+      },
+      "Types.lean": {
+        "bytes": 22949,
+        "sha256": "fcb9c1d6b8b67dd5f8d989fbe1977d61b83800f07060d7d35d4583d1a14380fd"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 4301,
+        "sha256": "0fc6e029c31c04b4c1cecb40368fd009f23536eda8b1544ac3c0ef4b60a3cf81"
+      },
+      "translation.json": {
+        "bytes": 137639,
+        "sha256": "fe5063b9d1f4dfe6d1195d4ff1f17426c95f2a95bc23555d0232e9c2c6a97f5d"
+      }
+    }
+  },
+  "limits": {
+    "address_space_bytes": 6442450944,
+    "cpu_seconds": 640,
+    "file_bytes": 16777216,
+    "reason": "Read the actual admitted item representation without materializing a borrowed view.",
+    "source_tree": "ed2c56e0840e9242ee796f8faacbe94115ee1068"
+  },
+  "matrix": {
+    "cases": 114,
+    "adhoc_accepted": 42,
+    "source": {
+      "bytes": 3814,
+      "sha256": "8ab4ea5330d996c7bceffb061ed9b77b5677ebc361e3f2b5e1a334ed8065c1f6"
+    },
+    "fixture": {
+      "bytes": 10493,
+      "sha256": "876f4e693dde07c947909dc41a97bfe47a315040284a769b232064387b504435"
+    },
+    "parent": {
+      "core": {
+        "bytes": 15652314,
+        "sha256": "0c84484083f44dea9ee9212af1b03d0af631e54f9d5074cdd55c65c02c073a77"
+      },
+      "sha2": {
+        "bytes": 726732,
+        "sha256": "6e5b190317ef659312ed87f034da1597e1c10b45bdbb4af5d4602c7a9ffb075f"
+      },
+      "binary": {
+        "bytes": 6578816,
+        "sha256": "5d84039ba64afe4ebc2798a5948c2b774faf16f96c68c2c5e5cab53b7e724bce"
+      },
+      "output": {
+        "bytes": 70237,
+        "sha256": "86aa7619b5ac2d28a71b2358460a660be22a7d0bc2d695c81c9a130128d740d0"
+      }
+    },
+    "candidate": {
+      "core": {
+        "bytes": 15673328,
+        "sha256": "82303a4689d0b84ebedefa83e263350c5818c16e092c991c33c7fb06548779f5"
+      },
+      "sha2": {
+        "bytes": 726532,
+        "sha256": "65307c8be2f775e9c9acd7b9efd4171a2872feffd7d8a7c1f21e10aebedbc202"
+      },
+      "binary": {
+        "bytes": 6580872,
+        "sha256": "7f531cec7e12cdf140cc31d49c8dc345822c2475ebe2d70abe99ab2ed2be493c"
+      },
+      "output": {
+        "bytes": 70237,
+        "sha256": "86aa7619b5ac2d28a71b2358460a660be22a7d0bc2d695c81c9a130128d740d0"
+      }
+    }
+  },
+  "libraries": {
+    "parent": {
+      "sha2": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission244_traits/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+        "pin": {
+          "bytes": 726732,
+          "sha256": "6e5b190317ef659312ed87f034da1597e1c10b45bdbb4af5d4602c7a9ffb075f"
+        }
+      },
+      "serde_json": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission244_traits/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+        "pin": {
+          "bytes": 2088938,
+          "sha256": "d5045ae139290177cadb255fc9a665f63ee7e0cdff2b12a46324970b3774990b"
+        }
+      },
+      "behavior_core": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission244_traits/native-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15652314,
+          "sha256": "0c84484083f44dea9ee9212af1b03d0af631e54f9d5074cdd55c65c02c073a77"
+        }
+      }
+    },
+    "candidate": {
+      "sha2": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission254/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+        "pin": {
+          "bytes": 726532,
+          "sha256": "65307c8be2f775e9c9acd7b9efd4171a2872feffd7d8a7c1f21e10aebedbc202"
+        }
+      },
+      "serde_json": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission254/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+        "pin": {
+          "bytes": 2088558,
+          "sha256": "e3596e4f1e69a7470f4373a3c61e802ded6152674767249e6ef8f9a1fb7552b8"
+        }
+      },
+      "behavior_core": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission254/native-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15673328,
+          "sha256": "82303a4689d0b84ebedefa83e263350c5818c16e092c991c33c7fb06548779f5"
+        }
+      }
+    }
+  },
+  "module_cases": 202,
+  "graphs": 512,
+  "focused_rust_tests": 91,
+  "indexed_helper_control": {
+    "test_tree": "f31a969ed8cfeda6da89d5895100af41731053f0",
+    "root": [
+      [
+        "behavior_core::admit::hash::projection",
+        [
+          "Structured"
+        ]
+      ]
+    ],
+    "source": {
+      "bytes": 23603,
+      "sha256": "573d0737e139ad88cb8401af2314aa5f0a043b95b414b2c8284a2b5e42fc9c27"
+    },
+    "input": {
+      "bytes": 1084552,
+      "sha256": "17be4a2c425f4fb9fea529c264d6f0a7d1b94d9b2e1943a14c0c8b1760a3a633"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "exit": 2,
+    "products": {}
+  }
+}
