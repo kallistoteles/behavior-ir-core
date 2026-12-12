@@ -1,0 +1,733 @@
+{
+  "format": "core038-direct-decimal-writer-v1",
+  "stage": {
+    "parent_tree": "cd42343d5bb9221284a059af3afec28c0d9e6e8c",
+    "variant_tree": "7c770fef1413d51663b23a3e5a28094b3ec64dde",
+    "source": {
+      "bytes": 9962,
+      "sha256": "f8ca66edbef7ec0321933fabd99ec1a91b0a9efe99c7c3d04a74dd8c0d636e53"
+    },
+    "parent_source": {
+      "bytes": 9785,
+      "sha256": "07a371f42d28f1655da5f17ed2722e9beae29a8fec145639f72f65cd39042cc4"
+    },
+    "exact_blob": "bf61f2ac9b534ea0a661b2c71fe319fe47568c53"
+  },
+  "cast_stage": {
+    "parent_tree": "cd42343d5bb9221284a059af3afec28c0d9e6e8c",
+    "variant_tree": "eb93d3da81809468c7e32f00e6c96ce823bdaea9",
+    "source": {
+      "bytes": 9877,
+      "sha256": "03f7a8729ad373bce35836e0511e6ba1bcbfe719f1fbe71d85dc858ea10ab900"
+    },
+    "parent_source": {
+      "bytes": 9785,
+      "sha256": "07a371f42d28f1655da5f17ed2722e9beae29a8fec145639f72f65cd39042cc4"
+    },
+    "exact_blob": "836b3df8b13b420b34ae933b009f0eaaaf6a6682"
+  },
+  "translation": {
+    "exit": 0,
+    "input": {
+      "bytes": 451858,
+      "sha256": "27e81c7724e3b253d2dcf5e9c24b0e0ebbf644464281fcd7259d9c8b4bf5e6a1"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "products": {
+      "Format235.lean": {
+        "bytes": 36,
+        "sha256": "bb76c20bde4e44ced9df502511c0ef555640a47fb20f11619030df0149bf57a0"
+      },
+      "Funs.lean": {
+        "bytes": 5301,
+        "sha256": "3a34a1d1c664f3c43dba5585f42f4c8fbf62c4f551ca5a16a6d41fc0e27a616c"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 3484,
+        "sha256": "34e2b8084c558f4d60b7bde0ec5605b040e1d000fa53192f3a049a42fd5ec503"
+      },
+      "Types.lean": {
+        "bytes": 1189,
+        "sha256": "a2893c63d2ff754b46e244496a54eec5c4f01369a415dfff895eee03eb7338db"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 1075,
+        "sha256": "f64d38c7003fbe777148b5aec71b9ba0e1078a41e59ac2a9611ec578f6aafe74"
+      },
+      "translation.json": {
+        "bytes": 8336,
+        "sha256": "5f4a4e289da935f20ee583e34956b8ceba2893e9adc2239908cd101c8f7914d6"
+      }
+    },
+    "opaque_external_functions": [
+      "Str.Insts.CoreFmtDisplay.fmt",
+      "alloc.string.String.new",
+      "alloc.string.String.push",
+      "alloc.string.ToString.Blanket.to_string",
+      "num_bigint.bigint.BigInt.to_radix_le",
+      "num_bigint.bigint.Sign.Insts.CoreCmpPartialEqSign.eq"
+    ]
+  },
+  "cast_translation": {
+    "exit": 1,
+    "input": {
+      "bytes": 440499,
+      "sha256": "7a6cbaec0fb1becec010bb0e802f0fedfb733cbf4418201ecbb891ab79a7f4ce"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "products": {
+      "Format235.lean": {
+        "bytes": 36,
+        "sha256": "bb76c20bde4e44ced9df502511c0ef555640a47fb20f11619030df0149bf57a0"
+      },
+      "Funs.lean": {
+        "bytes": 3840,
+        "sha256": "9c82cad720d4cd3d79e19a67892a6c08e59c3eafcd523186ce0f5f9d52a7ba9c"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 3484,
+        "sha256": "34e2b8084c558f4d60b7bde0ec5605b040e1d000fa53192f3a049a42fd5ec503"
+      },
+      "Types.lean": {
+        "bytes": 1189,
+        "sha256": "a2893c63d2ff754b46e244496a54eec5c4f01369a415dfff895eee03eb7338db"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 1075,
+        "sha256": "f64d38c7003fbe777148b5aec71b9ba0e1078a41e59ac2a9611ec578f6aafe74"
+      },
+      "translation.json": {
+        "bytes": 6252,
+        "sha256": "126a37021b3c8809799eed5ce0a9d02c0fc6be7225b4c0026edd1a0659acf137"
+      }
+    }
+  },
+  "native": {
+    "oracle": {
+      "tested_variant": "7c770fef1413d51663b23a3e5a28094b3ec64dde",
+      "reference_commit": "92376ff45bd1af663613ea731f96867998e3df04",
+      "source": {
+        "reference": {
+          "bytes": 9378,
+          "sha256": "881a9aeec5992cac298ec45a58f0a8d080074187f1be3eb40be04e5406e80fdd"
+        },
+        "candidate": {
+          "bytes": 9962,
+          "sha256": "f8ca66edbef7ec0321933fabd99ec1a91b0a9efe99c7c3d04a74dd8c0d636e53"
+        }
+      },
+      "bodies": {
+        "candidate": {
+          "bytes": 1002,
+          "sha256": "cc9b1d5094d9a20ff0abcc38117e4cd21f4d58585e4f4779ed65f2224429ad8d"
+        },
+        "reference": {
+          "bytes": 638,
+          "sha256": "1b8335f942cdcf6f5a6184fc3e741b9fc55a88b749bf76eae65ca07812883f67"
+        },
+        "candidate-wrong": {
+          "bytes": 1006,
+          "sha256": "e21144a92ce646ed45ef4c8dd359e0ce2f61959ddf688fde81cd197b28a8c494"
+        }
+      },
+      "oracle": {
+        "bytes": 2617,
+        "sha256": "f1535c35aa7fa7f20699d063d0f7d8869f785c46a17e27621dd6a8463d2e2eed"
+      },
+      "samples": 59661,
+      "dependencies": {
+        "num_traits": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_traits-1be4cfedecc47b8b.rlib",
+          "pin": {
+            "bytes": 2023108,
+            "sha256": "a54381a1ad84423bd0b4f10f5a61783b949bbc9b5fa9ec49414714e9fece9b3a"
+          }
+        },
+        "num_bigint": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_bigint-c9386556122455a8.rlib",
+          "pin": {
+            "bytes": 3272596,
+            "sha256": "3dd1fe16a605aea05e9ca09c193963e140ccac91294c2db7cadf5e1e5de7d5d0"
+          }
+        }
+      },
+      "arms": {
+        "candidate": {
+          "build": {
+            "exit": 0,
+            "elapsed_seconds": 0.7196164420020068,
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=yes",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps",
+              "--extern",
+              "num_traits=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_traits-1be4cfedecc47b8b.rlib",
+              "--extern",
+              "num_bigint=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_bigint-c9386556122455a8.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/format_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/format-candidate"
+            ],
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 1.6820980589982355,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/format-candidate"
+            ],
+            "log": {
+              "bytes": 44,
+              "sha256": "d866f5149be70cf646d54da944c6fb5e5daf8e821d47758fe936d9c52349d357"
+            }
+          },
+          "binary": {
+            "bytes": 4675880,
+            "sha256": "442e654e20de222e7369120c00d3e3ca64cd3c458cf7c02456920eaf29400cf3"
+          }
+        },
+        "mutant": {
+          "build": {
+            "exit": 0,
+            "elapsed_seconds": 0.731216995001887,
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=yes",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps",
+              "--extern",
+              "num_traits=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_traits-1be4cfedecc47b8b.rlib",
+              "--extern",
+              "num_bigint=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_bigint-c9386556122455a8.rlib",
+              "--cfg",
+              "format_mutation",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/format_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/format-mutant"
+            ],
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "exit": 101,
+            "elapsed_seconds": 0.004981692000001203,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/format-mutant"
+            ],
+            "log": {
+              "bytes": 329,
+              "sha256": "340501b273387ee2f0f781867924f34c28c5ac88919d34ffa514c3b42eaa746e"
+            }
+          },
+          "binary": {
+            "bytes": 4675904,
+            "sha256": "705153402e47c6f3e0ffe236707ae98838fdfb62ea0fea2c7b9daf8b1eed0cae"
+          }
+        }
+      }
+    },
+    "modules": {
+      "inputs": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      },
+      "cases": 202,
+      "accepted": 97,
+      "refused": 105,
+      "exact_output": true,
+      "baseline": {
+        "probe": {
+          "bytes": 6704640,
+          "sha256": "c46ed6feab47d174560df01586a9d804be72a329a955472fca4b9fc656d4c362"
+        },
+        "core": {
+          "bytes": 15814044,
+          "sha256": "1d6a91c8c34c1c6073f490f0095546f58e4b8723c2fdfd2e1bcf62ca71099716"
+        },
+        "serde_json": {
+          "bytes": 2088446,
+          "sha256": "8a7b6c38b71fb70fd11dee89d9fa9900315208959e01e3c88aa450b00d238a26"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      },
+      "variant": {
+        "probe": {
+          "bytes": 6700656,
+          "sha256": "507fdd5698ba9b5125e2b252d768dd03621ccfa98f20d9ec7457e9428aa214c2"
+        },
+        "core": {
+          "bytes": 15728044,
+          "sha256": "a7ca04c4e4a8c9d76756d2c908a955a2143176f316787ebfe0f5bf63a72ec2c6"
+        },
+        "serde_json": {
+          "bytes": 2088866,
+          "sha256": "90d2f06c93b1a500d9b751e6d55afca48a8a13f8cdcce8932c444043b330f7d8"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      }
+    },
+    "graphs": {
+      "cases": 512,
+      "exact_full_originals": true,
+      "expected_orders": 25,
+      "valid_cycle_witness_cases": 487,
+      "counts_per_api": {
+        "ordered": 25,
+        "cycle": 487
+      },
+      "corpus": {
+        "bytes": 972033,
+        "sha256": "02da43408b48131e249e97c8581eb59e80eb2f9910ca45119686c0fb2364f082"
+      },
+      "runs": {
+        "baseline": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/probe-baseline",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1040346789995965,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        },
+        "variant": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/probe-variant",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1085373450005136,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        }
+      }
+    },
+    "passed_tests": 91
+  },
+  "timing": {
+    "source": {
+      "bytes": 2373,
+      "sha256": "860a26fd47e93dbd45aea8ae17fd34e69710ef57c77753cabaa81d50ab03e6ef"
+    },
+    "binary": {
+      "bytes": 4670768,
+      "sha256": "e8c92f2573d3046e31ee602f39347ca53a05d4ad3025cdf7d2d3208facaec2ad"
+    },
+    "build": {
+      "exit": 0,
+      "elapsed_seconds": 0.619256490997941,
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "overflow-checks=yes",
+        "-C",
+        "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-L",
+        "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps",
+        "--extern",
+        "num_traits=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_traits-1be4cfedecc47b8b.rlib",
+        "--extern",
+        "num_bigint=/data/repos/core038-endpoint207-resumed.MbI7XU/admission231/native-target/release/deps/libnum_bigint-c9386556122455a8.rlib",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/render_timing.rs",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/render-timing"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "run": {
+      "exit": 0,
+      "elapsed_seconds": 2.424613518996921,
+      "argv": [
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/native/render-timing"
+      ],
+      "log": {
+        "bytes": 829,
+        "sha256": "6fb85cb7778339c8a39f521f1cf175b9a45648bfa94e657631c2614e472d9d2e"
+      }
+    },
+    "pairs": {
+      "small": {
+        "reference": {
+          "median_ns_per_operation": 521.699227729885,
+          "lowest_ns_per_operation": 518.9190876436782,
+          "highest_ns_per_operation": 528.090007183908
+        },
+        "candidate": {
+          "median_ns_per_operation": 244.13402298850576,
+          "lowest_ns_per_operation": 242.47785201149426,
+          "highest_ns_per_operation": 246.0274568965517
+        }
+      },
+      "large": {
+        "reference": {
+          "median_ns_per_operation": 4760.1815185546875,
+          "lowest_ns_per_operation": 4198.238525390625,
+          "highest_ns_per_operation": 4802.906201171875
+        },
+        "candidate": {
+          "median_ns_per_operation": 4583.082861328125,
+          "lowest_ns_per_operation": 4083.92548828125,
+          "highest_ns_per_operation": 4596.29052734375
+        }
+      }
+    },
+    "scope": "Formatting helpers in one process"
+  },
+  "checked_lean": {
+    "Format235-TypesExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.475795473001199,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/Format235/TypesExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/Format235/TypesExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 181,
+        "sha256": "9f33ee57db524ec4de9ed83d39f9ec5fd306ef0dd75aa5b02a460ef5f65ff71d"
+      },
+      "product": {
+        "bytes": 2704,
+        "sha256": "8977a384adae5c02a9d46ea209844a88b367822a5a457f6e16a27d20c4cdeef0"
+      }
+    },
+    "Format235-Types": {
+      "exit": 0,
+      "elapsed_seconds": 2.428578415001539,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/Format235/Types.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/Format235/Types.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1189,
+        "sha256": "a2893c63d2ff754b46e244496a54eec5c4f01369a415dfff895eee03eb7338db"
+      },
+      "product": {
+        "bytes": 48888,
+        "sha256": "67ea17e4ba47bd6d5d6197735132957a1ed7350faad4584a6c9fe35b4ca07267"
+      }
+    },
+    "Format235-FunsExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.427113145997282,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/Format235/FunsExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/Format235/FunsExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1211,
+        "sha256": "cc807e59403e218ef9c473455c68aa35c8ce8c71ea7f2a13b6cc3c7e592914f1"
+      },
+      "product": {
+        "bytes": 40968,
+        "sha256": "2023cab59a1d3c60e1d191bb334e3b1c23d21d423b8239ad42071b3c45375f09"
+      }
+    },
+    "Format235-Funs": {
+      "exit": 0,
+      "elapsed_seconds": 2.678103303998796,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/Format235/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/Format235/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 5301,
+        "sha256": "3a34a1d1c664f3c43dba5585f42f4c8fbf62c4f551ca5a16a6d41fc0e27a616c"
+      },
+      "product": {
+        "bytes": 55712,
+        "sha256": "e52976e94886fa0357cc56aa5ad4209fba43aa8a5a29ed6e526389008ab3562b"
+      }
+    },
+    "DigitTrimProof": {
+      "exit": 0,
+      "elapsed_seconds": 4.134818192000239,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/DigitTrimProof.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/DigitTrimProof.lean"
+      ],
+      "log": {
+        "bytes": 189,
+        "sha256": "dd508a906b87ee49bc9f13d722fd43a8cba8d05cdcaebf4acd724b932cfae9d3"
+      },
+      "source": {
+        "bytes": 5016,
+        "sha256": "0747ca6bfc4badf6a78e46ac77027a66c8ed910fde860cc4ce27cb2001267804"
+      },
+      "product": {
+        "bytes": 337712,
+        "sha256": "4c4ccafb1fff04eb32ad4f6dd2ffdf5f8d8385b10a79d501b76c0ddaa176f55b"
+      }
+    },
+    "DigitWriteProof-checked": {
+      "exit": 0,
+      "elapsed_seconds": 4.032960728000035,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/DigitWriteProof.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/DigitWriteProof.lean"
+      ],
+      "log": {
+        "bytes": 91,
+        "sha256": "96066a63e18475d4cc3b9c2b38d9ea05367ee4c39bde8a160c7cbffcebb4294c"
+      },
+      "source": {
+        "bytes": 6941,
+        "sha256": "ef62e3df987ba6852dbdb30784d8b211da6fd7807f03cc5f4c88541c186833b7"
+      },
+      "product": {
+        "bytes": 377064,
+        "sha256": "7373cf90d22977f85ced5b68ac03ead2149a63a657cbd7fe1096e51fc114bf9c"
+      }
+    },
+    "DigitFormatProof": {
+      "exit": 0,
+      "elapsed_seconds": 3.2783030819991836,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/DigitFormatProof.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/DigitFormatProof.lean"
+      ],
+      "log": {
+        "bytes": 97,
+        "sha256": "1c26b4c4d9103ed973889556a3adf294624f8bf136fd52159becae770edfcb94"
+      },
+      "source": {
+        "bytes": 1790,
+        "sha256": "47aae7743726233049520ff390997e75f4576d5dc4f54d6006ffb9ad6f464d30"
+      },
+      "product": {
+        "bytes": 107344,
+        "sha256": "6c8dc2d778487063a827759f5357d96f2bf7a5974d31c274829b7be218a00604"
+      }
+    },
+    "DigitFormatExpected": {
+      "exit": 0,
+      "elapsed_seconds": 3.078478476996679,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/compiled/DigitFormatExpected.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/DigitFormatExpected.lean"
+      ],
+      "log": {
+        "bytes": 95,
+        "sha256": "13e2f2f9debb07dcf63d758c9f4b09ef07cff9b2f5824693e47fb29bf40b9c4c"
+      },
+      "source": {
+        "bytes": 1059,
+        "sha256": "6bd5fd01d2744fb69fb062de368be95c46156dce2683b4752b21a657071e592a"
+      },
+      "product": {
+        "bytes": 19608,
+        "sha256": "df4ceadba7658b35cb82689ff60c4aa5e6587efacb3cb49d9e9e30a1c44c51a3"
+      }
+    }
+  },
+  "axioms": {
+    "Admission235.generated_trim": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission235.generated_preserves_value": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission235.generated_writer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission235.generated_digit_format": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission235.checked_digit_format": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "model": {
+    "sources": {
+      "Format235/TypesExternal.lean": {
+        "bytes": 181,
+        "sha256": "9f33ee57db524ec4de9ed83d39f9ec5fd306ef0dd75aa5b02a460ef5f65ff71d"
+      },
+      "Format235/FunsExternal.lean": {
+        "bytes": 1211,
+        "sha256": "cc807e59403e218ef9c473455c68aa35c8ce8c71ea7f2a13b6cc3c7e592914f1"
+      }
+    },
+    "reached_by_writer": [
+      "alloc.string.String.new",
+      "alloc.string.String.push"
+    ],
+    "not_established": [
+      "Rust allocation behavior",
+      "BigInt radix correspondence",
+      "zero branch display"
+    ]
+  },
+  "kernel": {
+    "roots": 5,
+    "dependency_closure": 6674,
+    "program": {
+      "bytes": 2988,
+      "sha256": "33659a6820269cb2a824765bb69f03090aa8e6db3f0b83580fa2e8702f0e4970"
+    },
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 15.174882356001035,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/ReplayDigitFormat.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "d6209c6f58979217e0881a0d341b79490928158fd6ea176b2f8c32f347aee359"
+      }
+    },
+    "negative": {
+      "exit": 1,
+      "elapsed_seconds": 14.517118078998465,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission235_retry/project/ReplayDigitFormat.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 2151,
+        "sha256": "f3fd41026bbb86eaaf4efc4beecdce6269c11cc6caa28544bb10d302812bcf17"
+      }
+    }
+  }
+}

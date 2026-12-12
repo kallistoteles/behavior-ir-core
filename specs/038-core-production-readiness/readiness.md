@@ -230,6 +230,8 @@ Stage 233 composes the trailing-zero proof with the concrete extracted Rust stri
 
 Stage 234 binds both string cuts to the actual exact-decimal caller. It proves preservation of value under the generated zero trim and verifies the first cut under the padded-digit premises. [Exact format caller](status-234-exact-format-caller.md)
 
+Stage 235 demonstrates strict whole-function translation for a direct decimal formatter and proves the generated digit writer under checked decimal inputs and its explicit string model. [Direct decimal writer](status-235-direct-decimal-writer.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
