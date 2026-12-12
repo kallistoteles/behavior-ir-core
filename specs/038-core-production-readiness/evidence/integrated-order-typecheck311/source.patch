@@ -1,0 +1,217 @@
+diff --git a/crates/behavior-core/src/admit/typecheck.rs b/crates/behavior-core/src/admit/typecheck.rs
+index a29751f8..34fbf9de 100644
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -13,12 +13,12 @@ use crate::semantic::module::{
+     Kind, Module, Over, Param, ParamRole, Projection, ReadBody, ReadItem, RemoveEffect,
+ };
+ use crate::semantic::types::{
+-    ArithOp, CmpOp, Conv, OpSig, Type, TypeCode, Unit, coerce, fixed_scale, type_of_op,
++    ArithOp, CmpOp, Conv, EnumInfo, OpSig, Type, TypeCode, Unit, coerce, fixed_scale, type_of_op,
+ };
+ use crate::semantic::value::{Value, decode_scalar};
+ use crate::wire::{
+-    DerivedKind, LambdaOp, Loc, OpName, WExpr, WExprKind, WItem, WLifecycle, WModule, WRead,
+-    WReadBody,
++    DerivedKind, LambdaOp, Loc, OpName, WDerived, WExpr, WExprKind, WItem, WLifecycle, WModule,
++    WRead, WReadBody,
+ };
+ 
+ struct Ctx<'a> {
+@@ -319,14 +319,78 @@ fn convert(e: Expr, c: Conv) -> Expr {
+ }
+ 
+ fn named_param<'a>(scope: &'a [Param], name: &str) -> Option<&'a Param> {
+-    let mut found = None;
+-    for param in scope {
+-        if param.name == name {
+-            found = Some(param);
++    let mut index = 0;
++    while index < scope.len() {
++        if scope[index].name == name {
+             break;
+         }
++        index += 1;
+     }
+-    found
++    scope.get(index)
++}
++
++/// Validate pairs in input order and emit mappings in source declaration order.
++fn ordered_enum_mapping(
++    source: &EnumInfo,
++    target: &EnumInfo,
++    mapping: &[(String, String)],
++    strict: bool,
++    loc: &Loc,
++) -> Result<Vec<(String, String)>, AdmissionError> {
++    let mut offsets = BTreeMap::new();
++    let mut invalid = None;
++    let mut index = 0;
++    while index < mapping.len() {
++        let (from, into) = &mapping[index];
++        if !source.values.contains(from) {
++            invalid = Some(format!("`{from}` is not a value of `{}`", source.name));
++            break;
++        }
++        if !target.values.contains(into) {
++            invalid = Some(format!(
++                "`{into}` is not a value of the target `{}`",
++                target.name
++            ));
++            break;
++        }
++        if offsets.insert(from.clone(), index).is_some() {
++            invalid = Some(format!("`{}.{from}` is mapped twice", source.name));
++            break;
++        }
++        index += 1;
++    }
++    if let Some(message) = invalid {
++        return Err(AdmissionError::new("INVALID_LITERAL", message, Some(loc)));
++    }
++
++    if !strict {
++        let mut unmapped = Vec::new();
++        for value in &source.values {
++            if !offsets.contains_key(value) {
++                unmapped.push(value.clone());
++            }
++        }
++        if !unmapped.is_empty() {
++            let message = format!(
++                "`enum_map` must map every value of `{}`; {} has no target value (narrow with \
++                 `strict_enum_map` under a source requirement that proves it absent)",
++                source.name,
++                unmapped.join(", ")
++            );
++            return Err(AdmissionError::new(
++                "UNMAPPED_ENUM_VALUE",
++                message,
++                Some(loc),
++            ));
++        }
++    }
++    let mut ordered = Vec::new();
++    for value in &source.values {
++        if let Some(&offset) = offsets.get(value) {
++            ordered.push((value.clone(), mapping[offset].1.clone()));
++        }
++    }
++    Ok(ordered)
+ }
+ 
+ impl Ctx<'_> {
+@@ -907,52 +971,13 @@ impl Ctx<'_> {
+                 return None;
+             }
+         };
+-        let mut map: BTreeMap<&str, &str> = BTreeMap::new();
+-        let mut mapping_valid = true;
+-        for (from, into) in mapping {
+-            if !source.values.contains(from) {
+-                let msg = format!("`{from}` is not a value of `{}`", source.name);
+-                self.err("INVALID_LITERAL", msg, loc);
+-                mapping_valid = false;
+-                break;
+-            }
+-            if !target.values.contains(into) {
+-                let msg = format!("`{into}` is not a value of the target `{}`", target.name);
+-                self.err("INVALID_LITERAL", msg, loc);
+-                mapping_valid = false;
+-                break;
+-            }
+-            if map.insert(from, into).is_some() {
+-                let msg = format!("`{}.{from}` is mapped twice", source.name);
+-                self.err("INVALID_LITERAL", msg, loc);
+-                mapping_valid = false;
+-                break;
++        let ordered = match ordered_enum_mapping(&source, &target, mapping, strict, loc) {
++            Ok(ordered) => ordered,
++            Err(error) => {
++                self.errs.push(error);
++                return None;
+             }
+-        }
+-        if !mapping_valid {
+-            return None;
+-        }
+-        let unmapped: Vec<&str> = source
+-            .values
+-            .iter()
+-            .filter(|v| !map.contains_key(v.as_str()))
+-            .map(|value| value.as_str())
+-            .collect();
+-        if !strict && !unmapped.is_empty() {
+-            let msg = format!(
+-                "`enum_map` must map every value of `{}`; {} has no target value (narrow with \
+-                 `strict_enum_map` under a source requirement that proves it absent)",
+-                source.name,
+-                unmapped.join(", ")
+-            );
+-            self.err("UNMAPPED_ENUM_VALUE", msg, loc);
+-            return None;
+-        }
+-        let ordered: Vec<(String, String)> = source
+-            .values
+-            .iter()
+-            .filter_map(|v| map.get(v.as_str()).map(|t| (v.clone(), t.to_string())))
+-            .collect();
++        };
+         let ty = if optional {
+             Type::Option(Box::new(Type::Enum(target)))
+         } else {
+@@ -1331,6 +1356,31 @@ fn param_triples(ps: &[Param]) -> Vec<(String, ParamRole, Type)> {
+         .collect()
+ }
+ 
++fn ordered_derived_items(
++    decls: &Decls,
++    definitions: &[WDerived],
++    order: &[String],
++    errs: &mut Vec<AdmissionError>,
++) -> BTreeMap<String, DerivedItem> {
++    let mut by_name = BTreeMap::new();
++    let mut index = 0;
++    while index < definitions.len() {
++        by_name.insert(definitions[index].name.clone(), index);
++        index += 1;
++    }
++
++    let mut derived = BTreeMap::new();
++    for name in order {
++        let Some(&offset) = by_name.get(name) else {
++            continue;
++        };
++        if let Some(item) = derived_item(decls, &derived, &definitions[offset], errs) {
++            derived.insert(name.clone(), item);
++        }
++    }
++    derived
++}
++
+ /// Type-checks all behavior and assembles the module. Returns `None` if any error occurred.
+ pub(crate) fn build_module(
+     w: &WModule,
+@@ -1338,20 +1388,7 @@ pub(crate) fn build_module(
+     order: Vec<String>,
+     errs: &mut Vec<AdmissionError>,
+ ) -> Option<Module> {
+-    let mut derived: BTreeMap<String, DerivedItem> = BTreeMap::new();
+-    let by_name: BTreeMap<&str, &crate::wire::WDerived> =
+-        w.derived.iter().map(|d| (d.name.as_str(), d)).collect();
+-
+-    for name in &order {
+-        let Some(d) = by_name.get(name.as_str()) else {
+-            continue;
+-        };
+-        let Some(item) = derived_item(&decls, &derived, d, errs) else {
+-            continue;
+-        };
+-        derived.insert(name.clone(), item);
+-    }
+-
++    let derived = ordered_derived_items(&decls, &w.derived, &order, errs);
+     let mut invariants = BTreeMap::new();
+     for i in &w.invariants {
+         let scope = [Param {
