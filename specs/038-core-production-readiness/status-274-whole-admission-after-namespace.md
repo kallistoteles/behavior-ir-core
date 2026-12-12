@@ -1,0 +1,7 @@
+# Stage 274 — Whole admission after ordered namespace validation
+
+Strict acquisition of the whole `admit_wire` root completes on the staged Stage 273 tree `1a7dc7a4c8f363c3a968e25473dadf36116c379c`. The replay uses the same translator, address bound and wall bound as Stage 270. It reaches 424 of 586 transparent functions in 195.8 seconds and exits 2 with `CFailure`. It emits zero Lean files. [Audit](evidence/whole-admission-after-namespace274/audit.json) · [Raw diagnostics](evidence/whole-admission-after-namespace274/whole274.stdout) · [Stage 270 replay](status-270-whole-admission-replay.md)
+
+Comparing each primary diagnostic by message and ordered owners removes exactly the ten previously reported declaration-family closure errors. The other 61 signatures persist, including the remaining `declarations` context join. No new signatures, loop-return errors or mixed declaration groups appear. Thirteen diagnostics still name the recursive wire JSON projection. Twelve identify vector encoding and one identifies map encoding. [Scoped namespace and identifier results](status-273-namespace-and-identifier.md) · [Scope and tool identity](evidence/whole-admission-after-namespace274/scope.json)
+
+The full admission proof and the native release qualification of the staged source changes remain open. The qualified release and the p95 acceptance decision remain recorded in the readiness ledger. [Production-readiness ledger](readiness.md)
