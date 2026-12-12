@@ -1,0 +1,78 @@
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -612,36 +612,49 @@
+     Derived(&'a str, &'a Hash),
+ }
+ 
++fn projection_over_query(hash: &Hash) -> Enc {
++    let mut enc = Enc::default();
++    enc.u8(0);
++    enc.href(hash);
++    enc
++}
++
++fn projection_over_param(name: &str) -> Enc {
++    let mut enc = Enc::default();
++    enc.u8(1);
++    enc.str(name);
++    enc
++}
++
++fn projection_add_field(mut enc: Enc, name: &str) -> Enc {
++    enc.u8(0);
++    enc.str(name);
++    enc
++}
++
++fn projection_add_derived(mut enc: Enc, name: &str, hash: &Hash) -> Enc {
++    enc.u8(1);
++    enc.str(name);
++    enc.href(hash);
++    enc
++}
++
+ /// A projection (feature 010): its source, entity type and items in order. The member variable's
+ /// name is not part of it (like lambda parameter names).
+ pub fn projection(over: ProjectionSource<'_>, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
+-    let mut e = Enc::default();
+-    match over {
+-        ProjectionSource::Query(h) => {
+-            e.u8(0);
+-            e.href(h);
+-        }
+-        ProjectionSource::Param(p) => {
+-            e.u8(1);
+-            e.str(p);
+-        }
+-    }
+-    e.str(entity);
+-    e.u32(items.len());
++    let mut enc = match over {
++        ProjectionSource::Query(hash) => projection_over_query(hash),
++        ProjectionSource::Param(name) => projection_over_param(name),
++    };
++    enc.str(entity);
++    enc.u32(items.len());
+     for item in items {
+-        match item {
+-            ProjectionItem::Field(f) => {
+-                e.u8(0);
+-                e.str(f);
+-            }
+-            ProjectionItem::Derived(n, h) => {
+-                e.u8(1);
+-                e.str(n);
+-                e.href(h);
+-            }
+-        }
+-    }
+-    e.finish(TAG_PROJECTION)
++        enc = match item {
++            ProjectionItem::Field(name) => projection_add_field(enc, name),
++            ProjectionItem::Derived(name, hash) => projection_add_derived(enc, name, hash),
++        };
++    }
++    enc.finish(TAG_PROJECTION)
+ }
+ 
+ /// The body of a read, for hashing: a value expression's hash or a projection's hash.

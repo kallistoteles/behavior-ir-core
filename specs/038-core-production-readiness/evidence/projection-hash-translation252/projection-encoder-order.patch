@@ -1,0 +1,39 @@
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -617,15 +617,29 @@
+ pub fn projection(over: ProjectionSource<'_>, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
+     let mut e = Enc::default();
+     match over {
+-        ProjectionSource::Query(h) => e.u8(0).href(h),
+-        ProjectionSource::Param(p) => e.u8(1).str(p),
+-    };
+-    e.str(entity).u32(items.len());
++        ProjectionSource::Query(h) => {
++            e.u8(0);
++            e.href(h);
++        }
++        ProjectionSource::Param(p) => {
++            e.u8(1);
++            e.str(p);
++        }
++    }
++    e.str(entity);
++    e.u32(items.len());
+     for item in items {
+         match item {
+-            ProjectionItem::Field(f) => e.u8(0).str(f),
+-            ProjectionItem::Derived(n, h) => e.u8(1).str(n).href(h),
+-        };
++            ProjectionItem::Field(f) => {
++                e.u8(0);
++                e.str(f);
++            }
++            ProjectionItem::Derived(n, h) => {
++                e.u8(1);
++                e.str(n);
++                e.href(h);
++            }
++        }
+     }
+     e.finish(TAG_PROJECTION)
+ }

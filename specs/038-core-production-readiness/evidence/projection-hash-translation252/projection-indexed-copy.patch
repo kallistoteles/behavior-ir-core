@@ -1,0 +1,32 @@
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -607,6 +607,7 @@
+ 
+ /// A projection item, for hashing: a field by name, a derived value by name and hash (its name
+ /// is the item's key in every record; a derived value's own hash leaves the name out).
++#[derive(Clone, Copy)]
+ pub enum ProjectionItem<'a> {
+     Field(&'a str),
+     Derived(&'a str, &'a Hash),
+@@ -639,7 +640,7 @@
+     enc
+ }
+ 
+-fn projection_append_item(enc: Enc, item: &ProjectionItem<'_>) -> Enc {
++fn projection_append_item(enc: Enc, item: ProjectionItem<'_>) -> Enc {
+     match item {
+         ProjectionItem::Field(name) => projection_add_field(enc, name),
+         ProjectionItem::Derived(name, hash) => projection_add_derived(enc, name, hash),
+@@ -649,8 +650,11 @@
+ fn projection_finish(mut enc: Enc, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
+     enc.str(entity);
+     enc.u32(items.len());
+-    for item in items {
++    let mut index = 0;
++    while index < items.len() {
++        let item = items[index];
+         enc = projection_append_item(enc, item);
++        index += 1;
+     }
+     enc.finish(TAG_PROJECTION)
+ }

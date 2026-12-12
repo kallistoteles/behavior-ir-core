@@ -1,0 +1,49 @@
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -639,22 +639,33 @@
+     enc
+ }
+ 
++fn projection_append_item(enc: Enc, item: &ProjectionItem<'_>) -> Enc {
++    match item {
++        ProjectionItem::Field(name) => projection_add_field(enc, name),
++        ProjectionItem::Derived(name, hash) => projection_add_derived(enc, name, hash),
++    }
++}
++
++fn projection_finish(mut enc: Enc, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
++    enc.str(entity);
++    enc.u32(items.len());
++    for item in items {
++        enc = projection_append_item(enc, item);
++    }
++    enc.finish(TAG_PROJECTION)
++}
++
+ /// A projection (feature 010): its source, entity type and items in order. The member variable's
+ /// name is not part of it (like lambda parameter names).
+ pub fn projection(over: ProjectionSource<'_>, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
+-    let mut enc = match over {
+-        ProjectionSource::Query(hash) => projection_over_query(hash),
+-        ProjectionSource::Param(name) => projection_over_param(name),
+-    };
+-    enc.str(entity);
+-    enc.u32(items.len());
+-    for item in items {
+-        enc = match item {
+-            ProjectionItem::Field(name) => projection_add_field(enc, name),
+-            ProjectionItem::Derived(name, hash) => projection_add_derived(enc, name, hash),
+-        };
+-    }
+-    enc.finish(TAG_PROJECTION)
++    match over {
++        ProjectionSource::Query(hash) => {
++            projection_finish(projection_over_query(hash), entity, items)
++        }
++        ProjectionSource::Param(name) => {
++            projection_finish(projection_over_param(name), entity, items)
++        }
++    }
+ }
+ 
+ /// The body of a read, for hashing: a value expression's hash or a projection's hash.
