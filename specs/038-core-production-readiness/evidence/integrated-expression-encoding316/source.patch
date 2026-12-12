@@ -1,0 +1,189 @@
+diff --git a/crates/behavior-core/src/admit/hash.rs b/crates/behavior-core/src/admit/hash.rs
+index fe441ec5..05ad220f 100644
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -5,7 +5,7 @@
+ 
+ use sha2::{Digest, Sha256};
+ 
+-use crate::semantic::expr::{ExprKind, FoldOp, QueryKind, SetOp};
++use crate::semantic::expr::{Expr, ExprKind, FoldOp, QueryKind, SetOp};
+ use crate::semantic::module::{Item, Kind, ParamRole};
+ use crate::semantic::types::{ArithOp, CmpOp, Hash, Prim, Type};
+ use crate::semantic::value::Value;
+@@ -64,6 +64,17 @@ impl Enc {
+         }
+         self
+     }
++    fn expr_refs(&mut self, children: &[Expr]) {
++        self.u32(children.len());
++        let mut index = 0;
++        while index < children.len() {
++            self.href(&children[index].hash);
++            index += 1;
++        }
++    }
++    fn expr_header(&mut self, code: u8, ty: &Type) {
++        self.u8(code).ty(ty);
++    }
+     fn strs(&mut self, ss: &[String]) -> &mut Self {
+         self.u32(ss.len());
+         for s in ss {
+@@ -199,100 +210,97 @@ fn arith_code(op: ArithOp) -> u8 {
+ /// Hash of an expression node from its kind, result type, and children's hashes.
+ pub fn expr(kind: &ExprKind, ty: &Type) -> Hash {
+     let mut e = Enc::default();
+-    let op = |e: &mut Enc, code: u8| {
+-        e.u8(code).ty(ty);
+-    };
+     match kind {
+         ExprKind::Lit(v) => {
+-            op(&mut e, 0x01);
++            e.expr_header(0x01, ty);
+             e.value(ty, v);
+         }
+         ExprKind::Field { param, field } => {
+-            op(&mut e, 0x02);
++            e.expr_header(0x02, ty);
+             e.str(param).str(field);
+         }
+         ExprKind::Param(p) => {
+-            op(&mut e, 0x03);
++            e.expr_header(0x03, ty);
+             e.str(p);
+         }
+         ExprKind::DerivedRef { target, args, .. } => {
+-            op(&mut e, 0x04);
++            e.expr_header(0x04, ty);
+             e.href(target).strs(args);
+         }
+         ExprKind::Cmp(c, a, b) => {
+-            op(&mut e, cmp_code(*c));
++            e.expr_header(cmp_code(*c), ty);
+             e.href(&a.hash).href(&b.hash);
+         }
+         ExprKind::Arith(c, a, b) => {
+-            op(&mut e, arith_code(*c));
++            e.expr_header(arith_code(*c), ty);
+             e.href(&a.hash).href(&b.hash);
+         }
+         ExprKind::And(xs) => {
+-            op(&mut e, 0x30);
+-            e.refs(xs.iter().map(|x| &x.hash));
++            e.expr_header(0x30, ty);
++            e.expr_refs(xs);
+         }
+         ExprKind::Or(xs) => {
+-            op(&mut e, 0x31);
+-            e.refs(xs.iter().map(|x| &x.hash));
++            e.expr_header(0x31, ty);
++            e.expr_refs(xs);
+         }
+         ExprKind::Not(a) => {
+-            op(&mut e, 0x32);
++            e.expr_header(0x32, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::In(a, values) => {
+-            op(&mut e, 0x33);
++            e.expr_header(0x33, ty);
+             e.href(&a.hash).u32(values.len());
+             for v in values {
+                 e.value(&a.ty, v);
+             }
+         }
+         ExprKind::IsNone(a) => {
+-            op(&mut e, 0x40);
++            e.expr_header(0x40, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::IsSome(a) => {
+-            op(&mut e, 0x41);
++            e.expr_header(0x41, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::ValueOr(a, d) => {
+-            op(&mut e, 0x42);
++            e.expr_header(0x42, ty);
+             e.href(&a.hash).href(&d.hash);
+         }
+         ExprKind::Some(a) => {
+-            op(&mut e, 0x50);
++            e.expr_header(0x50, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::ToDecimal(a) => {
+-            op(&mut e, 0x51);
++            e.expr_header(0x51, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::Wrap(a) => {
+-            op(&mut e, 0x52);
++            e.expr_header(0x52, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::Unwrap(a) => {
+-            op(&mut e, 0x53);
++            e.expr_header(0x53, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::Rescale { arg, rounding } => {
+             // The target type (and so its declaration hash) is `ty`.
+-            op(&mut e, 0x60);
++            e.expr_header(0x60, ty);
+             e.href(&arg.hash).u8(rounding.code());
+         }
+         ExprKind::Exists(a) => {
+-            op(&mut e, 0x70);
++            e.expr_header(0x70, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::Referenced(a) => {
+-            op(&mut e, 0x71);
++            e.expr_header(0x71, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::Count(q) => {
+-            op(&mut e, 0x80);
++            e.expr_header(0x80, ty);
+             e.href(&q.hash);
+         }
+         ExprKind::StrictUnwrap(a) => {
+-            op(&mut e, 0xa0);
++            e.expr_header(0xa0, ty);
+             e.href(&a.hash);
+         }
+         ExprKind::EnumMap {
+@@ -300,7 +308,8 @@ pub fn expr(kind: &ExprKind, ty: &Type) -> Hash {
+             mapping,
+             strict,
+         } => {
+-            op(&mut e, if *strict { 0xa2 } else { 0xa1 });
++            let code = if *strict { 0xa2 } else { 0xa1 };
++            e.expr_header(code, ty);
+             e.href(&arg.hash).u32(mapping.len());
+             for (from, to) in mapping {
+                 e.str(from).str(to);
+@@ -321,7 +330,7 @@ pub fn expr(kind: &ExprKind, ty: &Type) -> Hash {
+                 FoldOp::Unique => 0x86,
+             };
+             // The lambda parameter's source name is not hashed: the candidate is normalized.
+-            op(&mut e, code);
++            e.expr_header(code, ty);
+             e.href(&query.hash).href(&body.hash);
+         }
+     }
+@@ -408,10 +417,11 @@ pub fn remove(param: &str) -> Hash {
+ 
+ pub fn derived(kind: DerivedKind, ps: &[(String, ParamRole, Type)], body: &Hash) -> Hash {
+     let mut e = Enc::default();
+-    e.u8(match kind {
++    let code = match kind {
+         DerivedKind::Derived => 0,
+         DerivedKind::Rule => 1,
+-    });
++    };
++    e.u8(code);
+     params(&mut e, ps);
+     e.href(body).finish(TAG_DERIVED)
+ }
