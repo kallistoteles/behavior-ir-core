@@ -1,0 +1,194 @@
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -318,13 +318,24 @@
+     }
+ }
+ 
++fn named_param<'a>(scope: &'a [Param], name: &str) -> Option<&'a Param> {
++    let mut found = None;
++    for param in scope {
++        if param.name == name {
++            found = Some(param);
++            break;
++        }
++    }
++    found
++}
++
+ impl Ctx<'_> {
+     fn err(&mut self, code: &str, msg: impl Into<String>, loc: &Loc) {
+         self.errs.push(AdmissionError::new(code, msg, Some(loc)));
+     }
+ 
+     fn param(&self, name: &str) -> Option<&Param> {
+-        self.scope.iter().find(|p| p.name == name)
++        named_param(self.scope, name)
+     }
+ 
+     fn resolve_type(&mut self, t: &crate::wire::WType, loc: &Loc) -> Option<Type> {
+@@ -920,7 +931,7 @@
+             .values
+             .iter()
+             .filter(|v| !map.contains_key(v.as_str()))
+-            .map(String::as_str)
++            .map(|value| value.as_str())
+             .collect();
+         if !strict && !unmapped.is_empty() {
+             let msg = format!(
+@@ -1432,14 +1443,14 @@
+     // optional reference), so evaluation and verification see one existence semantics.
+     for (entity, item) in &decls.entities {
+         for (field, fty) in item.fields.iter().filter(|(f, _)| item.is_reference(f)) {
+-            let loc = item
+-                .fields
+-                .iter()
+-                .skip(1)
+-                .zip(&item.field_locs)
+-                .find(|((f, _), _)| f == field)
+-                .map(|(_, l)| l.clone())
+-                .unwrap_or_else(|| item.loc.clone());
++            let mut field_loc = None;
++            for ((name, _), loc) in item.fields.iter().skip(1).zip(&item.field_locs) {
++                if name == field {
++                    field_loc = Some(loc);
++                    break;
++                }
++            }
++            let loc = field_loc.unwrap_or(&item.loc).clone();
+             let param = "self".to_string();
+             let read = Expr::new(
+                 ExprKind::Field {
+@@ -1583,7 +1594,11 @@
+             };
+             let expected: BTreeSet<_> =
+                 declaration.fields.iter().map(|f| f.name.as_str()).collect();
+-            let actual: BTreeSet<_> = emission.payload.keys().map(String::as_str).collect();
++            let actual: BTreeSet<_> = emission
++                .payload
++                .keys()
++                .map(|value| value.as_str())
++                .collect();
+             let mut payload_ok = true;
+             if actual != expected {
+                 ctx.err(
+@@ -1600,7 +1615,14 @@
+                     payload_ok = false;
+                     continue;
+                 };
+-                let Some(field) = declaration.fields.iter().find(|f| f.name == *name) else {
++                let mut field = None;
++                for candidate in &declaration.fields {
++                    if candidate.name == *name {
++                        field = Some(candidate);
++                        break;
++                    }
++                }
++                let Some(field) = field else {
+                     continue;
+                 };
+                 match store_value(value, &field.ty, &format!("{}.{}", declaration.name, name)) {
+@@ -2029,7 +2051,16 @@
+                     .fields
+                     .iter()
+                     .skip(1)
+-                    .filter_map(|(n, _)| values.iter().find(|(f, _)| f == n).cloned())
++                    .filter_map(|(name, _)| {
++                        let mut found = None;
++                        for value in &values {
++                            if value.0 == *name {
++                                found = Some(value.clone());
++                                break;
++                            }
++                        }
++                        found
++                    })
+                     .collect();
+                 let field_hashes: Vec<_> =
+                     ordered.iter().map(|(n, e)| (n.clone(), e.hash)).collect();
+@@ -2043,7 +2074,7 @@
+                 });
+             }
+             WLifecycle::Remove { param, loc } => {
+-                let Some(p) = ps.iter().find(|p| p.name == *param) else {
++                let Some(p) = named_param(ps, param) else {
+                     ctx.err("UNKNOWN_PARAM", format!("unknown parameter `{param}`"), loc);
+                     *ok = false;
+                     continue;
+@@ -2165,7 +2196,7 @@
+     param: &str,
+     field: &str,
+ ) -> Result<Type, (&'static str, String)> {
+-    let Some(p) = scope.iter().find(|p| p.name == param) else {
++    let Some(p) = named_param(scope, param) else {
+         return Err(("UNKNOWN_PARAM", format!("unknown parameter `{param}`")));
+     };
+     if p.role != ParamRole::State {
+--- a/crates/behavior-core/src/exact.rs
++++ b/crates/behavior-core/src/exact.rs
+@@ -50,7 +50,14 @@
+     }
+ 
+     pub fn parse(s: &str) -> Option<Rounding> {
+-        Rounding::ALL.into_iter().find(|r| r.as_str() == s)
++        let mut found = None;
++        for rounding in Rounding::ALL {
++            if rounding.as_str() == s {
++                found = Some(rounding);
++                break;
++            }
++        }
++        found
+     }
+ 
+     /// The byte used in content hashes.
+--- a/crates/behavior-core/src/semantic/module.rs
++++ b/crates/behavior-core/src/semantic/module.rs
+@@ -126,7 +126,14 @@
+         &self.fields
+     }
+     pub fn field_type(&self, name: &str) -> Option<&Type> {
+-        self.fields.iter().find(|(n, _)| n == name).map(|(_, t)| t)
++        let mut found = None;
++        for (field, ty) in &self.fields {
++            if field == name {
++                found = Some(ty);
++                break;
++            }
++        }
++        found
+     }
+ }
+ 
+--- a/crates/behavior-core/src/admit/bounds.rs
++++ b/crates/behavior-core/src/admit/bounds.rs
+@@ -185,7 +185,7 @@
+             // Dividing by a literal m·10^−k with |m| = 2^i·5^j keeps a finite decimal:
+             // scale + max(i, j), coefficient digits + max(i, j) + k.
+             let finite = divisor
+-                .and_then(literal_parts)
++                .and_then(|value| literal_parts(value))
+                 .and_then(|(m, k)| two_five_power(m).map(|p| (p, k)));
+             let (scale, cd) = match finite {
+                 Some((p, k)) => (
+--- a/crates/behavior-core/src/admit/mod.rs
++++ b/crates/behavior-core/src/admit/mod.rs
+@@ -185,7 +185,7 @@
+                 None,
+             )])
+         })?;
+-        wire::checked_wire_lengths(&raw, "$").map_err(decode_failure)?;
++        wire::checked_wire_lengths(&raw, "$").map_err(|error| decode_failure(error))?;
+     }
+     let mut errors = Vec::new();
+     let decls = resolve::declarations(w, &mut errors);
+--- a/crates/behavior-core/src/decimal.rs
++++ b/crates/behavior-core/src/decimal.rs
+@@ -54,7 +54,7 @@
+             return Err(NumError::Invalid);
+         }
+         Decimal::from_str_exact(s)
+-            .map(Dec)
++            .map(|value| Dec(value))
+             .map_err(|_| NumError::Invalid)
+     }
+ 

@@ -1,0 +1,674 @@
+{
+  "format": "core038-admission-ordered-lookups-v1",
+  "source": {
+    "commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da"
+  },
+  "parent_tree": "7e0b6c4884c254cd7a45248d8977b1b6fbaf0b84",
+  "tested_variant": {
+    "base_tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+    "tested_variant_tree": "2eb1f989359498fdf555015576b917a7ee514257",
+    "changed_git_blobs": {
+      "crates/behavior-core/src/admit/graph.rs": "febdec96d35a8c8e72ee6d2d0caaaee2eb09df4b",
+      "crates/behavior-core/src/admit/hash.rs": "e40953892a87dd94c0e9e80bfd6305905b6dc810",
+      "crates/behavior-core/src/admit/typecheck.rs": "2ff692d5140e6d419e63bbe1722626cca3b210da",
+      "crates/behavior-core/src/pretty.rs": "5bad9d5af1c951e18a52ff60a5dc18d496a9fde2",
+      "crates/behavior-core/src/wire.rs": "00b2aef3074b670ec49737eae3888199a7bcf9f1",
+      "crates/behavior-core/src/semantic/expr.rs": "770c81a78fcfc1c6f227131074f1611cf2eb3b88",
+      "crates/behavior-core/src/admit/mod.rs": "807441d5000fe0ad068698fa307cf584931f34aa",
+      "crates/behavior-core/src/exact.rs": "584421241c0e2deefff4543fbe333be0129e6e34",
+      "crates/behavior-core/src/semantic/module.rs": "7e396f2816a4e4190e13ebd406b5f4ed1b0005f1",
+      "crates/behavior-core/src/admit/bounds.rs": "4fc96a9c36b2ca0fccc1d16b258e4f3eec222e35",
+      "crates/behavior-core/src/decimal.rs": "0772b9d1dbf36edcbcdeeea71d260729f0aa64d2"
+    }
+  },
+  "changed_files": {
+    "crates/behavior-core/src/admit/graph.rs": {
+      "bytes": 5107,
+      "sha256": "d51d0a69310f367905ab346ec0bbd2fdc36a5d368b4488d70b1c3df400bab38b"
+    },
+    "crates/behavior-core/src/admit/hash.rs": {
+      "bytes": 22501,
+      "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+    },
+    "crates/behavior-core/src/admit/typecheck.rs": {
+      "bytes": 85728,
+      "sha256": "580c381f394a1cd0d7ef74e2fa7ffa76a203c03375ccd527ca39293ee414f6da"
+    },
+    "crates/behavior-core/src/pretty.rs": {
+      "bytes": 8263,
+      "sha256": "ee516ba8e92f1a8321e45668832936344bf5adf8eaa1bbce15df125b2de65751"
+    },
+    "crates/behavior-core/src/wire.rs": {
+      "bytes": 72008,
+      "sha256": "0cc92b314e60aef1c5b97a8cd73798c410f70658cb498b9595ba254d610db512"
+    },
+    "crates/behavior-core/src/semantic/expr.rs": {
+      "bytes": 11561,
+      "sha256": "945e34110fdb1b7c56ebdecf424dde22832b6d8b82d3b0ba6024eefed6d438cf"
+    },
+    "crates/behavior-core/src/admit/mod.rs": {
+      "bytes": 7563,
+      "sha256": "70f2554a9beeaf275606737c7ab09bc425f83c06b8fdd471229fe03c8333a819"
+    },
+    "crates/behavior-core/src/exact.rs": {
+      "bytes": 9529,
+      "sha256": "6898912a6d8e6af6b7c6831b1ee210a626feebd086b356b33fc917c2eb076027"
+    },
+    "crates/behavior-core/src/semantic/module.rs": {
+      "bytes": 18332,
+      "sha256": "db6e2d127ed83e87039e5dcfd668ba597edac0771cadcfbe9ce7a06a55a2e389"
+    },
+    "crates/behavior-core/src/admit/bounds.rs": {
+      "bytes": 18211,
+      "sha256": "cbf5e41f6a7c52d27b1b3e53ab72866941ef05d7fd19236c9b30c2f94538798d"
+    },
+    "crates/behavior-core/src/decimal.rs": {
+      "bytes": 5507,
+      "sha256": "f65a4c9061a5d5231244be9e26bea40fabfaf31a4e5b4af055a15fce37dc3ff5"
+    }
+  },
+  "lookup_only_files": {
+    "crates/behavior-core/src/admit/typecheck.rs": {
+      "bytes": 85728,
+      "sha256": "580c381f394a1cd0d7ef74e2fa7ffa76a203c03375ccd527ca39293ee414f6da"
+    },
+    "crates/behavior-core/src/exact.rs": {
+      "bytes": 9529,
+      "sha256": "6898912a6d8e6af6b7c6831b1ee210a626feebd086b356b33fc917c2eb076027"
+    },
+    "crates/behavior-core/src/semantic/module.rs": {
+      "bytes": 18332,
+      "sha256": "db6e2d127ed83e87039e5dcfd668ba597edac0771cadcfbe9ce7a06a55a2e389"
+    },
+    "crates/behavior-core/src/admit/bounds.rs": {
+      "bytes": 18211,
+      "sha256": "cbf5e41f6a7c52d27b1b3e53ab72866941ef05d7fd19236c9b30c2f94538798d"
+    },
+    "crates/behavior-core/src/admit/mod.rs": {
+      "bytes": 7563,
+      "sha256": "70f2554a9beeaf275606737c7ab09bc425f83c06b8fdd471229fe03c8333a819"
+    },
+    "crates/behavior-core/src/decimal.rs": {
+      "bytes": 5507,
+      "sha256": "f65a4c9061a5d5231244be9e26bea40fabfaf31a4e5b4af055a15fce37dc3ff5"
+    }
+  },
+  "acquisition": {
+    "ir": {
+      "bytes": 264650485,
+      "sha256": "eb7f3434ab2e2ddaf7383c5115150de474abbf168fd0951b76d81c7d7fe81e5a"
+    },
+    "sources": {
+      "crates/behavior-core/src/lib.rs": {
+        "bytes": 2424,
+        "sha256": "0af812796693f55661f89bf0c59a96bc618d76d665a2a1950190a7acba223698"
+      },
+      "crates/behavior-core/src/admit/mod.rs": {
+        "bytes": 7563,
+        "sha256": "70f2554a9beeaf275606737c7ab09bc425f83c06b8fdd471229fe03c8333a819"
+      },
+      "crates/behavior-core/src/wire.rs": {
+        "bytes": 72008,
+        "sha256": "0cc92b314e60aef1c5b97a8cd73798c410f70658cb498b9595ba254d610db512"
+      },
+      "crates/behavior-core/src/semantic/module.rs": {
+        "bytes": 18332,
+        "sha256": "db6e2d127ed83e87039e5dcfd668ba597edac0771cadcfbe9ce7a06a55a2e389"
+      },
+      "crates/behavior-core/src/semantic/mod.rs": {
+        "bytes": 561,
+        "sha256": "20c8154f68fff6f4bedf6ee892714667a7f8f8f64f624fa7fa0d5f943c00e953"
+      },
+      "crates/behavior-core/src/semantic/types.rs": {
+        "bytes": 22565,
+        "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+      },
+      "crates/behavior-core/src/admit/resolve.rs": {
+        "bytes": 21926,
+        "sha256": "a76c6346ab30b9e3a3d3c8fe026525e823e25b79b71f10f321aff91836dbaf08"
+      },
+      "crates/behavior-core/src/admit/graph.rs": {
+        "bytes": 5107,
+        "sha256": "d51d0a69310f367905ab346ec0bbd2fdc36a5d368b4488d70b1c3df400bab38b"
+      },
+      "crates/behavior-core/src/admit/typecheck.rs": {
+        "bytes": 85728,
+        "sha256": "580c381f394a1cd0d7ef74e2fa7ffa76a203c03375ccd527ca39293ee414f6da"
+      },
+      "crates/behavior-core/src/commands.rs": {
+        "bytes": 23689,
+        "sha256": "020496ea5abd6cc86d938998393ea47e5d0c8ce616b14e1970d740a60e36ab61"
+      },
+      "crates/behavior-core/src/schema.rs": {
+        "bytes": 2243,
+        "sha256": "393e19206651fc6d34af5968bceab21109eb0cf2df1e1e09114080d7ea2c7918"
+      },
+      "crates/behavior-core/src/admit/hash.rs": {
+        "bytes": 22501,
+        "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+      },
+      "crates/behavior-core/src/semantic/expr.rs": {
+        "bytes": 11561,
+        "sha256": "945e34110fdb1b7c56ebdecf424dde22832b6d8b82d3b0ba6024eefed6d438cf"
+      },
+      "crates/behavior-core/src/admit/bounds.rs": {
+        "bytes": 18211,
+        "sha256": "cbf5e41f6a7c52d27b1b3e53ab72866941ef05d7fd19236c9b30c2f94538798d"
+      },
+      "crates/behavior-core/src/semantic/value.rs": {
+        "bytes": 4202,
+        "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+      },
+      "crates/behavior-core/src/exact.rs": {
+        "bytes": 9529,
+        "sha256": "6898912a6d8e6af6b7c6831b1ee210a626feebd086b356b33fc917c2eb076027"
+      },
+      "crates/behavior-core/src/decimal.rs": {
+        "bytes": 5507,
+        "sha256": "f65a4c9061a5d5231244be9e26bea40fabfaf31a4e5b4af055a15fce37dc3ff5"
+      },
+      "crates/behavior-core/src/pretty.rs": {
+        "bytes": 8263,
+        "sha256": "ee516ba8e92f1a8321e45668832936344bf5adf8eaa1bbce15df125b2de65751"
+      }
+    },
+    "root": [
+      [
+        "behavior_core::admit::admit_wire",
+        "Structured"
+      ]
+    ],
+    "body_counts": {
+      "Structured": 679
+    },
+    "closure": {
+      "type_decls": 339,
+      "fun_decls": 1230,
+      "global_decls": 668,
+      "trait_decls": 102,
+      "trait_impls": 706
+    }
+  },
+  "custody": {
+    "raw": {
+      "bytes": 264650485,
+      "sha256": "eb7f3434ab2e2ddaf7383c5115150de474abbf168fd0951b76d81c7d7fe81e5a"
+    },
+    "gzip": {
+      "bytes": 19918365,
+      "sha256": "c1a745f3902971de9f46a16949b692f60df59b182884cadad6247f3f14fdd777"
+    },
+    "roundtrip_verified": true,
+    "raw_name": "variant-full.llbc",
+    "archive_name": "variant-full.llbc.gz"
+  },
+  "slice_find_declarations": {
+    "parent": 2,
+    "variant": 0
+  },
+  "translation": {
+    "parent": {
+      "primary": [
+        "Unimplemented: found an occurrence of a lifetime constraint relating a higher-ranked lifetime to a free lifetime."
+      ],
+      "signatures": [
+        "'core::slice::iter::{core::iter::traits::iterator::Iterator<core::slice::iter::Iter<'a, @T>, &'a @T>}::find'"
+      ],
+      "core_spans": [
+        [
+          "crates/behavior-core/src/admit/resolve.rs",
+          "171:40-171:65"
+        ],
+        [
+          "crates/behavior-core/src/admit/resolve.rs",
+          "342:29-342:67"
+        ],
+        [
+          "crates/behavior-core/src/admit/resolve.rs",
+          "342:29-342:77"
+        ],
+        [
+          "crates/behavior-core/src/admit/resolve.rs",
+          "362:15-362:53"
+        ],
+        [
+          "crates/behavior-core/src/admit/resolve.rs",
+          "362:15-362:63"
+        ]
+      ],
+      "mixed_recursive_groups": 0
+    },
+    "variant": {
+      "primary": [
+        "Unimplemented"
+      ],
+      "signatures": [
+        "'core::str::{str}::trim_end_matches'"
+      ],
+      "core_spans": [
+        [
+          "crates/behavior-core/src/exact.rs",
+          "267:19-267:45"
+        ]
+      ],
+      "mixed_recursive_groups": 0
+    },
+    "result": {
+      "exit": 2,
+      "input": {
+        "bytes": 264650485,
+        "sha256": "eb7f3434ab2e2ddaf7383c5115150de474abbf168fd0951b76d81c7d7fe81e5a"
+      },
+      "compiler": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "products": {}
+    },
+    "prepasses_completed": 1230
+  },
+  "native": {
+    "core_tests_passed": 84,
+    "module_admission": {
+      "inputs": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      },
+      "cases": 202,
+      "accepted": 97,
+      "refused": 105,
+      "exact_output": true,
+      "baseline": {
+        "probe": {
+          "bytes": 6704640,
+          "sha256": "f30ec2625fc29b5ac90b2380c03e935dbf725f9b0e5e517331414ad9508ef19d"
+        },
+        "core": {
+          "bytes": 15814044,
+          "sha256": "1d6a91c8c34c1c6073f490f0095546f58e4b8723c2fdfd2e1bcf62ca71099716"
+        },
+        "serde_json": {
+          "bytes": 2088446,
+          "sha256": "8a7b6c38b71fb70fd11dee89d9fa9900315208959e01e3c88aa450b00d238a26"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      },
+      "variant": {
+        "probe": {
+          "bytes": 6679376,
+          "sha256": "da51ef9bb56e69f75f4d7140c6fc1a0fc9d872f8486be57d5c3e455aabafffae"
+        },
+        "core": {
+          "bytes": 15688872,
+          "sha256": "ecfc5e47bec80587f82860a7d56cf68b909375edd892298e71a1a1af0e636669"
+        },
+        "serde_json": {
+          "bytes": 2088454,
+          "sha256": "a79ef92ccdec0bef83c4597da753a8b8cc009341e40c63ba142af69f02397042"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      }
+    },
+    "finite_dependency_graphs": {
+      "cases": 512,
+      "exact_full_originals": true,
+      "expected_orders": 25,
+      "valid_cycle_witness_cases": 487,
+      "counts_per_api": {
+        "ordered": 25,
+        "cycle": 487
+      },
+      "corpus": {
+        "bytes": 972033,
+        "sha256": "02da43408b48131e249e97c8581eb59e80eb2f9910ca45119686c0fb2364f082"
+      },
+      "runs": {
+        "baseline": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission230/probe-baseline",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission230/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1063673049975478,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        },
+        "variant": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission230/probe-variant",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission230/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.0986488810012816,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        }
+      }
+    },
+    "wrong_lookup_control": {
+      "mutated_file": "crates/behavior-core/src/admit/typecheck.rs",
+      "original_file": {
+        "bytes": 85728,
+        "sha256": "580c381f394a1cd0d7ef74e2fa7ffa76a203c03375ccd527ca39293ee414f6da"
+      },
+      "mutated_file_binding": {
+        "bytes": 85728,
+        "sha256": "2fd5ac584d37836f05b40c072609c93fc49361122bf21aace103fe6e6c8e4b6e"
+      },
+      "compared": 202,
+      "changed_rows": [
+        "tests/fixtures/bindings/accounts.json",
+        "tests/fixtures/bindings/invoice.json",
+        "tests/fixtures/bindings/ledger.json",
+        "tests/fixtures/bindings/orders.json",
+        "tests/fixtures/bindings/project_margin.json",
+        "tests/fixtures/commands/modules/payment.json",
+        "tests/fixtures/commands/modules/receipt.json",
+        "tests/fixtures/facts-witness-schema/marker-customer.json",
+        "tests/fixtures/invocation/modules/ledger.json",
+        "tests/fixtures/migration/modules/cultures_v1.json",
+        "tests/fixtures/migration/modules/cultures_v2.json",
+        "tests/fixtures/migration/modules/cultures_v3.json",
+        "tests/fixtures/migration/modules/cultures_v4.json",
+        "tests/fixtures/reads/invalid/derived_named_id.json",
+        "tests/fixtures/reads/invalid/field_and_derived_same_name.json",
+        "tests/fixtures/reads/invalid/read_call_in_derived.json",
+        "tests/fixtures/reads/invalid/read_call_in_effect.json",
+        "tests/fixtures/reads/invalid/read_call_in_invariant.json",
+        "tests/fixtures/reads/invalid/read_call_in_precondition.json",
+        "tests/fixtures/reads/invalid/read_call_in_read.json",
+        "tests/fixtures/reads/invalid/read_call_in_rule.json",
+        "tests/fixtures/reads/invalid/read_named_like_a_derived_value.json",
+        "tests/fixtures/reads/invalid/read_named_like_an_action.json",
+        "tests/fixtures/reads/invalid/two_parameter_derived.json",
+        "tests/fixtures/reads/modules/lab.json",
+        "tests/fixtures/reads/modules/lab_base.json",
+        "tests/fixtures/reads/modules/lab_empty_reads.json",
+        "tests/fixtures/replay/018/archives/read010/modules/lab.json",
+        "tests/fixtures/replay/018/auxiliary/M07-D/omitted_capture/module.json",
+        "tests/fixtures/replay/018/auxiliary/M08-H-D/omitted_capture/module.json",
+        "tests/fixtures/replay/018/rows/M07-D/error/module.json",
+        "tests/fixtures/replay/018/rows/M07-D/module.json",
+        "tests/fixtures/replay/018/rows/M08-C-D/error/module.json",
+        "tests/fixtures/replay/018/rows/M08-C-D/module.json",
+        "tests/fixtures/replay/018/rows/M08-H-D/error/module.json",
+        "tests/fixtures/replay/018/rows/M08-H-D/module.json",
+        "tests/fixtures/replay/018/rows/audit016/module.json",
+        "tests/fixtures/replay/022/archive-actions/0.4/module.json",
+        "tests/fixtures/replay/022/archive-actions/0.5/module.json",
+        "tests/fixtures/replay/022/archive-actions/0.6/module.json",
+        "tests/fixtures/replay/022/archive-actions/0.7/module.json",
+        "tests/fixtures/replay/022/archive-actions/0.8/module.json",
+        "tests/fixtures/resulting-state-validity/audit-counterexample/module.json",
+        "tests/fixtures/resulting-state-validity/commands/module.json",
+        "tests/fixtures/resulting-state-validity/decisions/decision-0.4/module.json",
+        "tests/fixtures/resulting-state-validity/decisions/decision-0.5/module.json",
+        "tests/fixtures/resulting-state-validity/decisions/decision-0.6/module.json",
+        "tests/fixtures/resulting-state-validity/reads/read-v2/module.json",
+        "tests/fixtures/soundness/alias-proven-module.json",
+        "tests/fixtures/soundness/migration-source-a.json",
+        "tests/fixtures/soundness/migration-source-b.json",
+        "tests/fixtures/soundness/migration-target.json",
+        "tests/fixtures/soundness/module.json",
+        "tests/fixtures/soundness/rescale-module.json",
+        "tests/fixtures/soundness/unsafe-module.json",
+        "tests/fixtures/verify/dead_and_vacuous.json",
+        "tests/fixtures/verify/discount_rescale.json",
+        "tests/fixtures/verify/invoice_money2.json",
+        "tests/fixtures/verify/overflow.json",
+        "tests/fixtures/verify/postcondition.json",
+        "tests/fixtures/verify/purchase.json",
+        "tests/fixtures/verify/purchase_fixed.json",
+        "tests/fixtures/verify/purchase_money2.json",
+        "tests/fixtures/verify/purchase_money2_fixed.json",
+        "tests/fixtures/verify/purchase_money2_remaining.json",
+        "tests/fixtures/verify/purchase_remaining.json",
+        "tests/fixtures/verify/reads.json",
+        "tests/fixtures/verify/ref-removals/guarded-unguarded.json",
+        "tests/fixtures/verify/ref-removals/guarded.json",
+        "tests/fixtures/verify/ref-removals/id-control.json",
+        "tests/fixtures/verify/ref-removals/joint.json",
+        "tests/fixtures/verify/ref-removals/no-holder-control.json",
+        "tests/fixtures/verify/ref-removals/proved-control.json",
+        "tests/fixtures/verify/ref-removals/retarget-unguarded.json",
+        "tests/fixtures/verify/ref-removals/retarget.json",
+        "tests/fixtures/verify/rescale_modes.json",
+        "tests/fixtures/verify/rounding.json",
+        "tests/fixtures/verify/share_bound.json",
+        "tests/fixtures/verify/sum_rounding.json",
+        "tests/fixtures/verify/unchanged_entity.json",
+        "tests/fixtures/wire/invalid/constraint_not_bool.json",
+        "tests/fixtures/wire/invalid/create_incomplete.json",
+        "tests/fixtures/wire/invalid/create_same_input_twice.json",
+        "tests/fixtures/wire/invalid/create_wrong_id_type.json",
+        "tests/fixtures/wire/invalid/decimal_ratio_stored.json",
+        "tests/fixtures/wire/invalid/decimal_sum_stored.json",
+        "tests/fixtures/wire/invalid/declared_type_mismatch.json",
+        "tests/fixtures/wire/invalid/derived_arity.json",
+        "tests/fixtures/wire/invalid/duplicate_assignment.json",
+        "tests/fixtures/wire/invalid/effect_on_context.json",
+        "tests/fixtures/wire/invalid/effect_on_id.json",
+        "tests/fixtures/wire/invalid/empty_in.json",
+        "tests/fixtures/wire/invalid/exact_bound_exceeded.json",
+        "tests/fixtures/wire/invalid/exact_stored.json",
+        "tests/fixtures/wire/invalid/exact_unwrap.json",
+        "tests/fixtures/wire/invalid/exchange_rate.json",
+        "tests/fixtures/wire/invalid/exists_in_filter.json",
+        "tests/fixtures/wire/invalid/float_literal.json",
+        "tests/fixtures/wire/invalid/id_user_vs_id_project.json",
+        "tests/fixtures/wire/invalid/lossy_wrap.json",
+        "tests/fixtures/wire/invalid/min_of_unordered.json",
+        "tests/fixtures/wire/invalid/mixed_nominals.json",
+        "tests/fixtures/wire/invalid/mixed_set_types.json",
+        "tests/fixtures/wire/invalid/module_invariant_reads_input.json",
+        "tests/fixtures/wire/invalid/money_plus_decimal.json",
+        "tests/fixtures/wire/invalid/multiple_errors.json",
+        "tests/fixtures/wire/invalid/nested_query.json",
+        "tests/fixtures/wire/invalid/off_grid_literal.json",
+        "tests/fixtures/wire/invalid/option_used_as_value.json",
+        "tests/fixtures/wire/invalid/order_without_op.json",
+        "tests/fixtures/wire/invalid/precondition_not_bool.json",
+        "tests/fixtures/wire/invalid/query_in_constraint.json",
+        "tests/fixtures/wire/invalid/query_in_entity_invariant.json",
+        "tests/fixtures/wire/invalid/ratio_plus_amount.json",
+        "tests/fixtures/wire/invalid/ratio_stored.json",
+        "tests/fixtures/wire/invalid/remove_and_update.json",
+        "tests/fixtures/wire/invalid/remove_non_state.json",
+        "tests/fixtures/wire/invalid/rescale_not_fixed_scale.json",
+        "tests/fixtures/wire/invalid/sum_of_string.json",
+        "tests/fixtures/wire/invalid/unknown_derived.json",
+        "tests/fixtures/wire/invalid/unknown_field.json",
+        "tests/fixtures/wire/invalid/unknown_param.json",
+        "tests/fixtures/wire/invalid/unknown_rounding.json",
+        "tests/fixtures/wire/python/invoice.json",
+        "tests/fixtures/wire/python/project_margin.json",
+        "tests/fixtures/wire/valid/accounts.json",
+        "tests/fixtures/wire/valid/constraints.json",
+        "tests/fixtures/wire/valid/exact_bound_ok.json",
+        "tests/fixtures/wire/valid/exact_closure.json",
+        "tests/fixtures/wire/valid/fixed_scale.json",
+        "tests/fixtures/wire/valid/invoice.json",
+        "tests/fixtures/wire/valid/ledger.json",
+        "tests/fixtures/wire/valid/orders.json",
+        "tests/fixtures/wire/valid/project_margin.json"
+      ],
+      "accepted_to_refused": {
+        "path": "tests/fixtures/bindings/accounts.json",
+        "before": {
+          "behavior_version": "sha256:a75c594185d8102576134d96e2b3427cbde624031a4be2c4aba84b9cb0bffe7c",
+          "errors": [],
+          "evaluation_order": [],
+          "items": {
+            "action:close_account": "sha256:d09aa2bf241ee9b647ae26ce68299efe46434c006efd1c70c37195ed956f2b5e",
+            "action:deposit": "sha256:36c444746b21f77202272dd861b14f96bb3ee90442e74c5d6ace3249595b2751",
+            "action:open_account": "sha256:b9cefcab55d4d5166b4c9e18bbbc8a451ae18bca3f723b30dc0577867ff478fa",
+            "action:register_customer": "sha256:f0883418b8958a53dd8e1f3faf084865075ae39b02d03e217b5203c772330a42",
+            "action:remove_customer": "sha256:5ff83298af5fb90f2d04d14f25a5d5d6d243e0c0b1b23abed2b1ddd7a8093210",
+            "constraint:non_negative_balance": "sha256:c930217be9a642c24d9a771a3f4d2c8915a22674961e07e8d5b7dfebec403b53",
+            "entity:Account": "sha256:f823aaebf8ba4dc2e209d9ffb6f5fa1d3f18f233b27800bdfb608e3e3367b3f1",
+            "entity:AuditNote": "sha256:afecf6e8e2f2ec9344410ffc830c5b3e7ae97cdca96a163814d60d864ebbcbea",
+            "entity:Customer": "sha256:50c05c38c4a23e643f9b55913a2a879de06ac158f4502ccf0808bade1bbafbf3",
+            "nominal:Money": "sha256:409fe109c28646134b51968c6fcd621dcfca99eee762b311f5e3b8efddea6793"
+          },
+          "ok": true
+        },
+        "after": {
+          "errors": [
+            {
+              "code": "UNKNOWN_PARAM",
+              "loc": {
+                "file": "accounts.py",
+                "line": 20
+              },
+              "message": "unknown parameter `a`"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 25
+              },
+              "message": "`initial` is an entity; read one of its fields"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 26
+              },
+              "message": "`account_id` is an entity; read one of its fields"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 26
+              },
+              "message": "`initial` is an entity; read one of its fields"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 26
+              },
+              "message": "`owner` is not an entity; use it directly"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 27
+              },
+              "message": "`account_id` is an entity; read one of its fields"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 37
+              },
+              "message": "the identity of a created `Customer` must be `Id<Customer>`, found `String`"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 37
+              },
+              "message": "cannot assign `Id<Customer>` to `Customer.name: String`"
+            },
+            {
+              "code": "TYPE_MISMATCH",
+              "loc": {
+                "file": "accounts.py",
+                "line": 41
+              },
+              "message": "`amount` is an entity; read one of its fields"
+            },
+            {
+              "code": "EFFECT_ON_READONLY",
+              "loc": {
+                "file": "accounts.py",
+                "line": 42
+              },
+              "message": "`account` is read-only; only state parameters can change"
+            },
+            {
+              "code": "UNKNOWN_PARAM",
+              "loc": {
+                "file": "accounts.py",
+                "line": 46
+              },
+              "message": "unknown parameter `account`"
+            },
+            {
+              "code": "UNKNOWN_PARAM",
+              "loc": {
+                "file": "accounts.py",
+                "line": 47
+              },
+              "message": "unknown parameter `account`"
+            },
+            {
+              "code": "UNKNOWN_PARAM",
+              "loc": {
+                "file": "accounts.py",
+                "line": 48
+              },
+              "message": "unknown parameter `account`"
+            },
+            {
+              "code": "UNKNOWN_PARAM",
+              "loc": {
+                "file": "accounts.py",
+                "line": 52
+              },
+              "message": "unknown parameter `customer`"
+            },
+            {
+              "code": "UNKNOWN_PARAM",
+              "loc": {
+                "file": "accounts.py",
+                "line": 53
+              },
+              "message": "unknown parameter `customer`"
+            }
+          ],
+          "evaluation_order": [],
+          "items": {},
+          "ok": false
+        }
+      },
+      "variant": {
+        "probe": {
+          "bytes": 6679184,
+          "sha256": "9d96eba83d861bc69830877d952eb1d468fb50738798ec8c63e541a850079576"
+        },
+        "core": {
+          "bytes": 15689666,
+          "sha256": "e25e8fff695760fd5323f2768d611985b5186131b694dc1d095bb220b52d0a93"
+        },
+        "serde_json": {
+          "bytes": 2089308,
+          "sha256": "3cd88ed5680d38469041988ecb30ffc73d01eafb873d420e7e4cd270e2aba850"
+        },
+        "products": {
+          "bytes": 842042,
+          "sha256": "79fa657014b543a414bbdc11760e273dfdb4eecb60be2439d9bf831b93d75b75"
+        }
+      }
+    }
+  }
+}
