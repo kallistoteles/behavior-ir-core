@@ -1,0 +1,11 @@
+# Stage 384 — Exact effect target diagnostics
+
+The release-derived effect target now has a theorem for the selected type or the first refusal with its complete UTF-8 message. It checks the generated body for the exact staged Rust tree `5c931d1e9f20bf4d88e3150387331907cd1e7a59`, derived from integrated candidate `ae316a7ae4d1e1a6d19cdbce369498aabdff9095`. The Rust patch builds variable messages directly from string spans. This preserves the inputs in the generated Lean program, where the pinned formatter had erased them. [Previous effect proof](status-376-effect-target-refusal-precedence.md)
+
+The proof composes the actual ordered parameter and field lookups with exact byte comparison, entity declaration lookup, type cloning and the named semantics for standard string operations. Its string assumptions cover successful operations on valid UTF-8 and constrain the byte length of entity names at the borrow boundary. The fixed reserved-name text uses a separate literal-rendering premise. The proof covers the exact lookup outcome under these interfaces. Correspondence for the external primitives and complete admission remains open.
+
+The fresh Lean kernel accepted three roots and a closure of 5,551 declarations. Two controls reject independently. One changes the first byte of the expected unknown-parameter message from lowercase to uppercase. The other substitutes a proof of a different theorem for the actual diagnostic root. The archive retains the exact generated modules, intermediate extraction, contract definitions, executable verifier and control output.
+
+Separately compiled native builds match all 768 admission and argument observations, including the complete outputs for eight targeted refusal and priority cases. The candidate's existing Core suite finishes with 568 passes and two ignores. Its first run failed to start Python in a schema test. The rerun supplies the pinned Python environment with `jsonschema` 4.26.0 and uses the same Rust source tree.
+
+This is scoped research evidence for FR-004. The root for lifecycle cases, whole-source P1–P8, full candidate qualification and the intended deployment remain open. The previously accepted resident-latency measurement applies to the integrated candidate on the measured guest. [Production-readiness ledger](readiness.md) · [Evidence and verifier](evidence/effect-diagnostic-bytes384/)
