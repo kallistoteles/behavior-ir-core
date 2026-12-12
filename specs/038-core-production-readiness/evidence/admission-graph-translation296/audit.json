@@ -1,0 +1,862 @@
+{
+  "stages": {
+    "292": {
+      "translation": {
+        "scope": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "65a04f40cd436eceafc8d3d37d5cf9e7ca1a905b"
+          },
+          "start_from": "crate::admit::graph::evaluation_order",
+          "acquisition_wall_seconds": 600,
+          "translation_wall_seconds": 720,
+          "acquisition_file_bytes": 402653184,
+          "translation_address_bytes": 8589934592,
+          "max_owned_bytes": 3221225472,
+          "root_floor_bytes": 335544320,
+          "data_floor_bytes": 21474836480,
+          "translator": {
+            "bytes": 51553864,
+            "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+          }
+        },
+        "result": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "65a04f40cd436eceafc8d3d37d5cf9e7ca1a905b"
+          },
+          "input": {
+            "bytes": 2220187,
+            "sha256": "3d03d2fccb4433e90a4e253a9f47e8721b1eaa0db52731ba02961177c7febe9f"
+          },
+          "exit": 2,
+          "products": {}
+        },
+        "translation": {
+          "argv": [
+            "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+            "--unshare-all",
+            "--die-with-parent",
+            "--new-session",
+            "--clearenv",
+            "--dev",
+            "/dev",
+            "--proc",
+            "/proc",
+            "--ro-bind",
+            "/nix/store",
+            "/nix/store",
+            "--ro-bind",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated292/translator",
+            "/translator",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated292/graph292.llbc",
+            "/graph292.llbc",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated292/generated",
+            "/output",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated292/tmp",
+            "/tmp",
+            "--chdir",
+            "/output",
+            "--setenv",
+            "TMPDIR",
+            "/tmp",
+            "--setenv",
+            "TZ",
+            "UTC",
+            "--setenv",
+            "LC_ALL",
+            "C.UTF-8",
+            "--setenv",
+            "OCAMLRUNPARAM",
+            "o=20,v=0x420",
+            "--setenv",
+            "LD_LIBRARY_PATH",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+            "--",
+            "/translator",
+            "-backend",
+            "lean",
+            "-warnings-as-errors",
+            "-emit-json",
+            "-strict-joins",
+            "-split-files",
+            "-gen-lib-entry",
+            "-dest",
+            "/output",
+            "/graph292.llbc"
+          ],
+          "exit": 2,
+          "wall_seconds": 10.016558023999096,
+          "stop": null,
+          "stdout": {
+            "bytes": 826,
+            "sha256": "2765b11ba43000d95463de16cdd1e6a4ca746446bd2b00b7904c6f09ea0ca30e"
+          },
+          "stderr": {
+            "bytes": 3758,
+            "sha256": "21acd4bb05247803d1bd9ef5ee154e86d913652c7f535da20c4dd4264ddba2a7"
+          }
+        }
+      },
+      "diagnostics": {
+        "progress": {
+          "Applied prepasses": [
+            139,
+            139
+          ],
+          "Translated globals": [
+            0,
+            2
+          ],
+          "Translated opaque functions": [
+            75,
+            75
+          ],
+          "Translated transparent functions": [
+            23,
+            24
+          ]
+        },
+        "primary_diagnostics": [
+          {
+            "message": "Internal error, please file an issue",
+            "owners": [
+              "behavior_core::admit::graph::path_back_to"
+            ],
+            "source": [
+              "'crates/behavior-core/src/admit/graph.rs', lines 143:8-155:9"
+            ]
+          }
+        ],
+        "loop_owners": [],
+        "mixed_groups": [],
+        "owner_families": {
+          "behavior_core::admit::graph": 1
+        },
+        "terminal_exception": [
+          "exception Aeneas.Errors.CFailure(_)"
+        ]
+      },
+      "composition": {
+        "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "parent_tree": "51acd982eb143401aeb0722999d86dc602002fbd",
+        "tree": "65a04f40cd436eceafc8d3d37d5cf9e7ca1a905b",
+        "paths": [
+          "crates/behavior-core/src/admit/bounds.rs",
+          "crates/behavior-core/src/admit/graph.rs",
+          "crates/behavior-core/src/admit/hash.rs",
+          "crates/behavior-core/src/admit/mod.rs",
+          "crates/behavior-core/src/admit/resolve.rs",
+          "crates/behavior-core/src/admit/typecheck.rs",
+          "crates/behavior-core/src/decimal.rs",
+          "crates/behavior-core/src/exact.rs",
+          "crates/behavior-core/src/lib.rs",
+          "crates/behavior-core/src/pretty.rs",
+          "crates/behavior-core/src/semantic/expr.rs",
+          "crates/behavior-core/src/semantic/module.rs",
+          "crates/behavior-core/src/semantic/types.rs",
+          "crates/behavior-core/src/wire.rs"
+        ]
+      }
+    },
+    "293": {
+      "translation": {
+        "scope": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "d502019bc04dab904598c9b578418fff682a6bad"
+          },
+          "start_from": "crate::admit::graph::evaluation_order",
+          "acquisition_wall_seconds": 600,
+          "translation_wall_seconds": 720,
+          "acquisition_file_bytes": 402653184,
+          "translation_address_bytes": 8589934592,
+          "max_owned_bytes": 3221225472,
+          "root_floor_bytes": 335544320,
+          "data_floor_bytes": 21474836480,
+          "translator": {
+            "bytes": 51553864,
+            "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+          }
+        },
+        "result": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "d502019bc04dab904598c9b578418fff682a6bad"
+          },
+          "input": {
+            "bytes": 2206455,
+            "sha256": "2db6bb6b930c645de7424e9f7e72069f2d871f5fe31f786c01fdfb854fdc30b2"
+          },
+          "exit": 2,
+          "products": {}
+        },
+        "translation": {
+          "argv": [
+            "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+            "--unshare-all",
+            "--die-with-parent",
+            "--new-session",
+            "--clearenv",
+            "--dev",
+            "/dev",
+            "--proc",
+            "/proc",
+            "--ro-bind",
+            "/nix/store",
+            "/nix/store",
+            "--ro-bind",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated293/translator",
+            "/translator",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated293/graph293.llbc",
+            "/graph293.llbc",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated293/generated",
+            "/output",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated293/tmp",
+            "/tmp",
+            "--chdir",
+            "/output",
+            "--setenv",
+            "TMPDIR",
+            "/tmp",
+            "--setenv",
+            "TZ",
+            "UTC",
+            "--setenv",
+            "LC_ALL",
+            "C.UTF-8",
+            "--setenv",
+            "OCAMLRUNPARAM",
+            "o=20,v=0x420",
+            "--setenv",
+            "LD_LIBRARY_PATH",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+            "--",
+            "/translator",
+            "-backend",
+            "lean",
+            "-warnings-as-errors",
+            "-emit-json",
+            "-strict-joins",
+            "-split-files",
+            "-gen-lib-entry",
+            "-dest",
+            "/output",
+            "/graph293.llbc"
+          ],
+          "exit": 2,
+          "wall_seconds": 10.512545194993436,
+          "stop": null,
+          "stdout": {
+            "bytes": 1205,
+            "sha256": "a8430d28772af1e460c01d4af674e6fbf3d8e1fcf5a67a58fc43a4e5f8130ea5"
+          },
+          "stderr": {
+            "bytes": 4363,
+            "sha256": "2a5497ee63a5065d405038a85bc26e3408f2c06afdbfc628890b399f83c25869"
+          }
+        }
+      },
+      "diagnostics": {
+        "progress": {
+          "Applied prepasses": [
+            139,
+            139
+          ],
+          "Translated globals": [
+            0,
+            2
+          ],
+          "Translated opaque functions": [
+            75,
+            75
+          ],
+          "Translated transparent functions": [
+            24,
+            24
+          ]
+        },
+        "primary_diagnostics": [
+          {
+            "message": "When retrieving the builtin information for trait decl 'core::iter::traits::iterator::Iterator', could not find the information for item 'filter'. The model defined in the Lean library seems to be missing the corresponding field.",
+            "owners": [
+              "core::iter::traits::iterator::Iterator"
+            ],
+            "source": [
+              "'/rustc/library/core/src/iter/traits/iterator.rs', lines 42:0-42:24"
+            ]
+          }
+        ],
+        "loop_owners": [],
+        "mixed_groups": [],
+        "owner_families": {
+          "core::iter::traits": 1
+        },
+        "terminal_exception": [
+          "exception Aeneas.Errors.CFailure(_)"
+        ]
+      },
+      "composition": {
+        "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "parent_tree": "65a04f40cd436eceafc8d3d37d5cf9e7ca1a905b",
+        "tree": "d502019bc04dab904598c9b578418fff682a6bad",
+        "paths": [
+          "crates/behavior-core/src/admit/bounds.rs",
+          "crates/behavior-core/src/admit/graph.rs",
+          "crates/behavior-core/src/admit/hash.rs",
+          "crates/behavior-core/src/admit/mod.rs",
+          "crates/behavior-core/src/admit/resolve.rs",
+          "crates/behavior-core/src/admit/typecheck.rs",
+          "crates/behavior-core/src/decimal.rs",
+          "crates/behavior-core/src/exact.rs",
+          "crates/behavior-core/src/lib.rs",
+          "crates/behavior-core/src/pretty.rs",
+          "crates/behavior-core/src/semantic/expr.rs",
+          "crates/behavior-core/src/semantic/module.rs",
+          "crates/behavior-core/src/semantic/types.rs",
+          "crates/behavior-core/src/wire.rs"
+        ]
+      }
+    },
+    "295": {
+      "translation": {
+        "scope": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "dd3b940f54f9d65a8e8edcb65d0c9e7c09f729ce"
+          },
+          "start_from": "crate::admit::graph::evaluation_order",
+          "acquisition_wall_seconds": 600,
+          "translation_wall_seconds": 720,
+          "acquisition_file_bytes": 402653184,
+          "translation_address_bytes": 8589934592,
+          "max_owned_bytes": 3221225472,
+          "root_floor_bytes": 335544320,
+          "data_floor_bytes": 21474836480,
+          "translator": {
+            "bytes": 51553864,
+            "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+          }
+        },
+        "result": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "dd3b940f54f9d65a8e8edcb65d0c9e7c09f729ce"
+          },
+          "input": {
+            "bytes": 2281354,
+            "sha256": "a57574224bd1cd0b131c3def40a7c18fd4ab9f03ef73de5afe6c2b70771ba400"
+          },
+          "exit": 2,
+          "products": {}
+        },
+        "translation": {
+          "argv": [
+            "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+            "--unshare-all",
+            "--die-with-parent",
+            "--new-session",
+            "--clearenv",
+            "--dev",
+            "/dev",
+            "--proc",
+            "/proc",
+            "--ro-bind",
+            "/nix/store",
+            "/nix/store",
+            "--ro-bind",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated295/translator",
+            "/translator",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated295/graph295.llbc",
+            "/graph295.llbc",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated295/generated",
+            "/output",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated295/tmp",
+            "/tmp",
+            "--chdir",
+            "/output",
+            "--setenv",
+            "TMPDIR",
+            "/tmp",
+            "--setenv",
+            "TZ",
+            "UTC",
+            "--setenv",
+            "LC_ALL",
+            "C.UTF-8",
+            "--setenv",
+            "OCAMLRUNPARAM",
+            "o=20,v=0x420",
+            "--setenv",
+            "LD_LIBRARY_PATH",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+            "--",
+            "/translator",
+            "-backend",
+            "lean",
+            "-warnings-as-errors",
+            "-emit-json",
+            "-strict-joins",
+            "-split-files",
+            "-gen-lib-entry",
+            "-dest",
+            "/output",
+            "/graph295.llbc"
+          ],
+          "exit": 2,
+          "wall_seconds": 17.51707965999958,
+          "stop": null,
+          "stdout": {
+            "bytes": 1136,
+            "sha256": "0da1f19821d30065e13d2213787e1c2a5f922c89a36663f9ca594d5d76f78070"
+          },
+          "stderr": {
+            "bytes": 3775,
+            "sha256": "56dfa34b063835c5855377cb7990ff5f37817d574a5600c0006c21cb045f906f"
+          }
+        }
+      },
+      "diagnostics": {
+        "progress": {
+          "Applied prepasses": [
+            122,
+            122
+          ],
+          "Translated globals": [
+            0,
+            2
+          ],
+          "Translated opaque functions": [
+            69,
+            69
+          ],
+          "Translated transparent functions": [
+            14,
+            14
+          ]
+        },
+        "primary_diagnostics": [
+          {
+            "message": "When retrieving the builtin information for trait decl 'core::iter::traits::iterator::Iterator', could not find the information for item 'collect'. The model defined in the Lean library seems to be missing the corresponding field.",
+            "owners": [
+              "core::iter::traits::iterator::Iterator"
+            ],
+            "source": [
+              "'/rustc/library/core/src/iter/traits/iterator.rs', lines 42:0-42:24"
+            ]
+          }
+        ],
+        "loop_owners": [],
+        "mixed_groups": [],
+        "owner_families": {
+          "core::iter::traits": 1
+        },
+        "terminal_exception": [
+          "exception Aeneas.Errors.CFailure(_)"
+        ]
+      },
+      "composition": {
+        "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "parent_tree": "d502019bc04dab904598c9b578418fff682a6bad",
+        "tree": "dd3b940f54f9d65a8e8edcb65d0c9e7c09f729ce",
+        "paths": [
+          "crates/behavior-core/src/admit/bounds.rs",
+          "crates/behavior-core/src/admit/graph.rs",
+          "crates/behavior-core/src/admit/hash.rs",
+          "crates/behavior-core/src/admit/mod.rs",
+          "crates/behavior-core/src/admit/resolve.rs",
+          "crates/behavior-core/src/admit/typecheck.rs",
+          "crates/behavior-core/src/decimal.rs",
+          "crates/behavior-core/src/exact.rs",
+          "crates/behavior-core/src/lib.rs",
+          "crates/behavior-core/src/pretty.rs",
+          "crates/behavior-core/src/semantic/expr.rs",
+          "crates/behavior-core/src/semantic/module.rs",
+          "crates/behavior-core/src/semantic/types.rs",
+          "crates/behavior-core/src/wire.rs"
+        ]
+      }
+    },
+    "296": {
+      "translation": {
+        "scope": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0"
+          },
+          "start_from": "crate::admit::graph::evaluation_order",
+          "acquisition_wall_seconds": 600,
+          "translation_wall_seconds": 720,
+          "acquisition_file_bytes": 402653184,
+          "translation_address_bytes": 8589934592,
+          "max_owned_bytes": 3221225472,
+          "root_floor_bytes": 335544320,
+          "data_floor_bytes": 21474836480,
+          "translator": {
+            "bytes": 51553864,
+            "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+          }
+        },
+        "result": {
+          "source": {
+            "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+            "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0"
+          },
+          "input": {
+            "bytes": 2209080,
+            "sha256": "138488abca00fb6668259d6bf8df034f3e0c2a98605e47e94073de0a37f8aecb"
+          },
+          "exit": 0,
+          "products": {
+            "Funs.lean": {
+              "bytes": 51115,
+              "sha256": "d2f9869f8cecfd81c5dfb227de999d79dc8a6e0b772c0166e258627692f53727"
+            },
+            "FunsExternal_Template.lean": {
+              "bytes": 28872,
+              "sha256": "553d3d3827be11bba9e14b0e4b42bfda83903e12314c44e73152b84607cac742"
+            },
+            "Graph296.lean": {
+              "bytes": 35,
+              "sha256": "807088c4e74577bbc9c58fef2db8ff76ae9619ab24f02b7f8edd51bfaf45a3d2"
+            },
+            "Types.lean": {
+              "bytes": 7931,
+              "sha256": "f531a4319a8f70cc6f9e8816081916ceb9e191d93a02c98ca03f1b8adb2320f2"
+            },
+            "TypesExternal_Template.lean": {
+              "bytes": 4623,
+              "sha256": "5948e40b9795ced05843cbaf5e63ec561e2096279dd4d89e889e30ebd1a9f0cc"
+            },
+            "translation.json": {
+              "bytes": 66587,
+              "sha256": "da38cee734f1de24eaaf21ae8326f716ae55c6f45e78994d581a11e4643abc7f"
+            }
+          }
+        },
+        "translation": {
+          "argv": [
+            "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+            "--unshare-all",
+            "--die-with-parent",
+            "--new-session",
+            "--clearenv",
+            "--dev",
+            "/dev",
+            "--proc",
+            "/proc",
+            "--ro-bind",
+            "/nix/store",
+            "/nix/store",
+            "--ro-bind",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/translator",
+            "/translator",
+            "--ro-bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/graph296.llbc",
+            "/graph296.llbc",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/generated",
+            "/output",
+            "--bind",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/tmp",
+            "/tmp",
+            "--chdir",
+            "/output",
+            "--setenv",
+            "TMPDIR",
+            "/tmp",
+            "--setenv",
+            "TZ",
+            "UTC",
+            "--setenv",
+            "LC_ALL",
+            "C.UTF-8",
+            "--setenv",
+            "OCAMLRUNPARAM",
+            "o=20,v=0x420",
+            "--setenv",
+            "LD_LIBRARY_PATH",
+            "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+            "--",
+            "/translator",
+            "-backend",
+            "lean",
+            "-warnings-as-errors",
+            "-emit-json",
+            "-strict-joins",
+            "-split-files",
+            "-gen-lib-entry",
+            "-dest",
+            "/output",
+            "/graph296.llbc"
+          ],
+          "exit": 0,
+          "wall_seconds": 16.51932474399655,
+          "stop": null,
+          "stdout": {
+            "bytes": 430,
+            "sha256": "84e63f9eef9eb7a63bcafb7e3a27a169f96ba1581609e32e0b68a532ce1c7b03"
+          },
+          "stderr": {
+            "bytes": 3019,
+            "sha256": "64142226eb735888a9eb4e6384f6498a614827a49607bf373a938ab917d7a39b"
+          }
+        }
+      },
+      "diagnostics": {
+        "progress": {
+          "Applied prepasses": [
+            113,
+            113
+          ],
+          "Translated globals": [
+            0,
+            2
+          ],
+          "Translated opaque functions": [
+            63,
+            63
+          ],
+          "Translated transparent functions": [
+            10,
+            10
+          ]
+        },
+        "primary_diagnostics": [],
+        "loop_owners": [],
+        "mixed_groups": [],
+        "owner_families": {},
+        "terminal_exception": []
+      },
+      "composition": {
+        "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "parent_tree": "dd3b940f54f9d65a8e8edcb65d0c9e7c09f729ce",
+        "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0",
+        "paths": [
+          "crates/behavior-core/src/admit/bounds.rs",
+          "crates/behavior-core/src/admit/graph.rs",
+          "crates/behavior-core/src/admit/hash.rs",
+          "crates/behavior-core/src/admit/mod.rs",
+          "crates/behavior-core/src/admit/resolve.rs",
+          "crates/behavior-core/src/admit/typecheck.rs",
+          "crates/behavior-core/src/decimal.rs",
+          "crates/behavior-core/src/exact.rs",
+          "crates/behavior-core/src/lib.rs",
+          "crates/behavior-core/src/pretty.rs",
+          "crates/behavior-core/src/semantic/expr.rs",
+          "crates/behavior-core/src/semantic/module.rs",
+          "crates/behavior-core/src/semantic/types.rs",
+          "crates/behavior-core/src/wire.rs"
+        ]
+      }
+    }
+  },
+  "native": {
+    "composition": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "parent_tree": "dd3b940f54f9d65a8e8edcb65d0c9e7c09f729ce",
+      "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0",
+      "paths": [
+        "crates/behavior-core/src/admit/bounds.rs",
+        "crates/behavior-core/src/admit/graph.rs",
+        "crates/behavior-core/src/admit/hash.rs",
+        "crates/behavior-core/src/admit/mod.rs",
+        "crates/behavior-core/src/admit/resolve.rs",
+        "crates/behavior-core/src/admit/typecheck.rs",
+        "crates/behavior-core/src/decimal.rs",
+        "crates/behavior-core/src/exact.rs",
+        "crates/behavior-core/src/lib.rs",
+        "crates/behavior-core/src/pretty.rs",
+        "crates/behavior-core/src/semantic/expr.rs",
+        "crates/behavior-core/src/semantic/module.rs",
+        "crates/behavior-core/src/semantic/types.rs",
+        "crates/behavior-core/src/wire.rs"
+      ]
+    },
+    "build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core",
+        "--message-format=json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 80.91116167399741,
+      "log": {
+        "bytes": 42348,
+        "sha256": "fe4f2d80ee37edf462b373c6dfe7e261155cbc31988e67e91b08c7bfde0153b6"
+      }
+    },
+    "compile": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+        "--edition=2024",
+        "-C",
+        "opt-level=3",
+        "-C",
+        "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+        "-L",
+        "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+        "--extern",
+        "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+        "--extern",
+        "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/admission_probe082_main.rs",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/variant-admission"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 2.239648243004922,
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "baseline": {
+      "bytes": 6663560,
+      "sha256": "b0842cced035060bc18fc6a636a0fabade7b5345947cb6fe98e7d02e61bc4901"
+    },
+    "variant": {
+      "bytes": 6642704,
+      "sha256": "381a26f437247556deae89cbb4a9e49012c93b3743bafc0688cffd8b057c8cd1"
+    },
+    "library": {
+      "bytes": 15613666,
+      "sha256": "63b974c67f9739326c23e0c9bbd176c90d515d8e56932d82d380ad0a8ff18419"
+    },
+    "graph_oracle": {
+      "bytes": 3871,
+      "sha256": "2cd21e2eee5e3aaeca31dea38a0b06da3a40381085700ebecea979a5a13f083c"
+    },
+    "graph": {
+      "cases": 512,
+      "exact_full_originals": true,
+      "expected_orders": 25,
+      "valid_cycle_witness_cases": 487,
+      "counts_per_api": {
+        "ordered": 25,
+        "cycle": 487
+      },
+      "corpus": {
+        "bytes": 972033,
+        "sha256": "02da43408b48131e249e97c8581eb59e80eb2f9910ca45119686c0fb2364f082"
+      },
+      "runs": {
+        "baseline": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/baseline-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1149186589973397,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        },
+        "variant": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/variant-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1095494239998516,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        }
+      }
+    },
+    "admission_202": {
+      "argv": [
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/variant-admission",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/corpus.json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.1468742090000887,
+      "log": {
+        "bytes": 15839470,
+        "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+      }
+    }
+  },
+  "kernel": {
+    "fresh": {
+      "exit": 0,
+      "elapsed_seconds": 8.49882784899819,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/project/ReplayGraph.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "a99002c29602df8a2d1c71bbf6ad438113443e8bda50801e5f781f47f11aa12c"
+      }
+    },
+    "invalid": {
+      "exit": 1,
+      "elapsed_seconds": 6.442651983998076,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/project/ReplayGraph.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 416,
+        "sha256": "99f64e9e204edb9da44d798433e3f341f0bde895193403e10f85a7254dac4a45"
+      }
+    }
+  },
+  "roots": 4,
+  "declarations": 3693,
+  "conditional_graph_library_axioms": 15,
+  "utf8_separator": [
+    32,
+    226,
+    134,
+    146,
+    32
+  ],
+  "mutant": {
+    "bytes": 500,
+    "sha256": "d21d3bcb27c7b641e89b6ff714aa1b4cd315cf006005ee780a09665586b51a55"
+  }
+}

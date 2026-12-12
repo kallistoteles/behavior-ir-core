@@ -1,0 +1,9 @@
+# Stage 296 — Admission dependency graph
+
+The staged graph code checks for a return edge before queuing more paths, traverses the existing set in reverse order without copying it, and constructs diagnostic locations and the initial ready set in explicit ordered loops. Strict translation rooted at `evaluation_order` emits six artifacts on the exact staged tree `0b4cd72726f72614bb351f16b4f3dc788d6d5dd0`. The earlier edits expose the remaining depth-first loop fault and then missing compiler models for `Iterator::filter` and `Iterator::collect`. [Graph patch](evidence/admission-graph-translation296/admission-graph.patch) · [Audit](evidence/admission-graph-translation296/audit.json) · [Receipts](evidence/admission-graph-translation296/archive-index.json)
+
+The two distinct native builds agree on complete observations for all 512 three-name graphs through both public admission entry points. The independent graph oracle verifies 25 ordered results and 487 cycle witnesses per interface. All 202 frozen admission outputs also match the original.
+
+The full scoped Lean export compiles using an ordered-list cursor model, the earlier JSON map representation and loop monotonicity proof, and a checked conversion of the emitted decimal byte escapes to the original UTF-8 separator. Fresh kernel replay checks four roots and 3,693 declarations. Two roots establish the exhausted and nonempty reverse cursor steps. Two conditional roots establish the returned path on a return edge and preservation of the visited set when an outgoing node is absent. The latter roots use 15 explicit external-library assumptions. Reusing the unadvanced cursor breaks the contract, and an invalid proof term is rejected by the fresh kernel.
+
+The full graph equivalence, the library representation relations and whole admission remain open. The combined whole-admission replay is a separate qualification step. [Production-readiness ledger](readiness.md)
