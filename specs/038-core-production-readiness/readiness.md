@@ -288,6 +288,8 @@ Stage 278 isolates the wire JSON projection and removes the named collection tra
 
 Stage 279 translates and compiles the complete staged JSON projection at the explicit native Serde boundary, with checked loop and record laws in their stated scopes. [Serde leaf boundary](status-279-compiled-serde-boundary.md)
 
+Stage 280 removes the 13 named wire JSON collections diagnostics from complete admission translation. The other 48 persist and complete translation remains open. [Whole admission replay](status-280-whole-admission-after-serde-boundary.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.

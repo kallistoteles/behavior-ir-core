@@ -1,0 +1,7 @@
+# Stage 280 — Whole admission after the Serde boundary
+
+The complete `admit_wire` root is captured from the staged native tree `9419533ed613d5d88c0d86b39a881bb0d113b0f1` with explicit opacity for the 19 concrete Serde wrappers already acquired transparently in Stage 279. The unchanged translator reaches 365 of 571 transparent functions in 206.8 seconds, exits 2 with `CFailure`, and emits zero Lean files. [Run and audit](evidence/whole-admission-after-serde-boundary280/audit.json) · [Raw diagnostics](evidence/whole-admission-after-serde-boundary280/whole280.stdout)
+
+The 13 named wire JSON collection diagnostics from Stage 274 are absent. The multiset of all other named diagnostic-and-owner pairs matches that run. Two messages are grouped differently in the parallel log: one block carries both names and the other is unnamed. The primary count drops from 61 to 48. No loop-return or mixed declaration-group failures appear. The diagnostics still identify expression typing and hashing, plus the distinct recursive wire length checker. [Previous full run](status-274-whole-admission-after-namespace.md) · [Checked scoped projection](status-279-compiled-serde-boundary.md)
+
+The scope isolates a checked front-end dependency and locates the remaining whole-admission failure. The full admission theorem, integrated source qualification and intended deployment checks remain open. [Production-readiness ledger](readiness.md)
