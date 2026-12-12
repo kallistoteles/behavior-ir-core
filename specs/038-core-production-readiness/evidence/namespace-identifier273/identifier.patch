@@ -1,0 +1,30 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 00b2aef3..0df35ac1 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -630,12 +630,20 @@ impl<'a> Obj<'a> {
+ }
+ 
+ pub fn is_identifier(s: &str) -> bool {
+-    let mut chars = s.chars();
+-    match chars.next() {
+-        Some(c) if c.is_ascii_alphabetic() || c == '_' => {}
+-        _ => return false,
++    let bytes = s.as_bytes();
++    if bytes.is_empty() || !matches!(bytes[0], b'A'..=b'Z' | b'a'..=b'z' | b'_') {
++        return false;
+     }
+-    chars.all(|c| c.is_ascii_alphanumeric() || c == '_')
++    let mut index = 1;
++    let mut valid = true;
++    while index < bytes.len() {
++        if !matches!(bytes[index], b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'_') {
++            valid = false;
++            break;
++        }
++        index += 1;
++    }
++    valid
+ }
+ 
+ pub(crate) fn decode_loc(v: &Value, path: &str) -> R<Loc> {

@@ -1,0 +1,90 @@
+diff --git a/crates/behavior-core/src/admit/resolve.rs b/crates/behavior-core/src/admit/resolve.rs
+index cc5d6307..76f464e7 100644
+--- a/crates/behavior-core/src/admit/resolve.rs
++++ b/crates/behavior-core/src/admit/resolve.rs
+@@ -138,6 +138,50 @@ pub(crate) fn resolve_type(
+     Some(ty)
+ }
+ 
++fn validate_public_item_name(
++    name: &str,
++    loc: &Loc,
++    claimed: &mut BTreeSet<String>,
++    errs: &mut Vec<AdmissionError>,
++) {
++    if !crate::wire::is_identifier(name) {
++        err(errs, "DECODE_ERROR", "name is not an identifier", loc);
++    }
++    if !claimed.insert(name.to_owned()) {
++        err(
++            errs,
++            "DUPLICATE_NAME",
++            format!("`{name}` is declared more than once"),
++            loc,
++        );
++    }
++}
++
++fn validate_public_item_names(w: &WModule, errs: &mut Vec<AdmissionError>) {
++    let mut claimed = BTreeSet::new();
++    macro_rules! visit_names {
++        ($($items:expr),+ $(,)?) => {
++            $(
++                for item in $items {
++                    validate_public_item_name(&item.name, &item.loc, &mut claimed, errs);
++                }
++            )+
++        };
++    }
++    visit_names!(
++        &w.enums,
++        &w.nominals,
++        &w.entities,
++        &w.derived,
++        &w.invariants,
++        &w.global_invariants,
++        &w.constraints,
++        &w.actions,
++        &w.reads,
++        &w.commands,
++    );
++}
++
+ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls {
+     let mut type_names: BTreeSet<String> = BTreeSet::new();
+     let mut claim = |name: &str, loc: &Loc, errs: &mut Vec<AdmissionError>| -> bool {
+@@ -370,33 +414,7 @@ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls
+     // New-profile command declarations share one public item namespace. Do not
+     // reinterpret the distinct legacy type/behavior namespace rules.
+     if w.profile == crate::semantic::types::SemanticProfile::CommandIntents {
+-        let names = w
+-            .enums
+-            .iter()
+-            .map(|x| (&x.name, &x.loc))
+-            .chain(w.nominals.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.entities.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.derived.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.invariants.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.global_invariants.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.constraints.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.actions.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.reads.iter().map(|x| (&x.name, &x.loc)))
+-            .chain(w.commands.iter().map(|x| (&x.name, &x.loc)));
+-        let mut claimed = BTreeSet::new();
+-        for (name, loc) in names {
+-            if !crate::wire::is_identifier(name) {
+-                err(errs, "DECODE_ERROR", "name is not an identifier", loc);
+-            }
+-            if !claimed.insert(name) {
+-                err(
+-                    errs,
+-                    "DUPLICATE_NAME",
+-                    format!("`{name}` is declared more than once"),
+-                    loc,
+-                );
+-            }
+-        }
++        validate_public_item_names(w, errs);
+     }
+     let mut decls = decls;
+     for command in &w.commands {
