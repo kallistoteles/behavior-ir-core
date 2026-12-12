@@ -1,0 +1,85 @@
+{
+  "format": "core038.guarded-journal-disk-recovery219.v1",
+  "source": {
+    "commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da"
+  },
+  "image_matches": {
+    "legacy_creation": 36,
+    "v2_creation": 36,
+    "signed_migration_prefixes": 34,
+    "signed_migration_incomplete": 48,
+    "action_prefixes": 34
+  },
+  "total_image_matches": 188,
+  "action_classification": {
+    "absent": 16,
+    "support-only": 16,
+    "accepted": 2
+  },
+  "signed_migration_classification": {
+    "absent": 16,
+    "support-only": 16,
+    "accepted": 2
+  },
+  "negative_controls": 10,
+  "exact_retained_products": {
+    "creation211/legacy/expected.json": {
+      "bytes": 211624,
+      "sha256": "315f25db6b5f6cebc91e6719c009c08574c2c7664ff0b3f9649150b3c64c37c0"
+    },
+    "creation211/legacy/journal-00000000000000000000.json": {
+      "bytes": 83047,
+      "sha256": "4b730eaff5ccccedc6612f905188e888f0c42bb1d2889c6c0dee9986e1b57d68"
+    },
+    "creation211/v2/expected.json": {
+      "bytes": 211689,
+      "sha256": "ff54913b432cd5bb6ec83ac1bfd022b66cc5e6b185812794d30efcdf0aba4b40"
+    },
+    "creation211/v2/journal-00000000000000000000.json": {
+      "bytes": 83096,
+      "sha256": "71bcfc8a34b38458deef495ab498daac81aa82f6735bb1be381b0330dd533de3"
+    },
+    "signed211/signed/expected.json": {
+      "bytes": 287530,
+      "sha256": "2641c73ae27b8df0194336ce59f4449cdb73ef46a1f7809345d1edc3e98cbd73"
+    },
+    "signed211/signed/journal-00000000000000000009.json": {
+      "bytes": 93616,
+      "sha256": "0ff5c29402d2b2609aa9db1a6331583d34e2ea46c390bd7279083caf9aca839c"
+    },
+    "signed211/signed/operation-signed-migration-198.json": {
+      "bytes": 114309,
+      "sha256": "1ba7dcd148bcd089b0a4b07406f9bdcdf167db90d1b7470c1c6fd8dedcde8510"
+    },
+    "action196/expected.json": {
+      "bytes": 352841,
+      "sha256": "825ae90d62f80999bdb82bf1501b6592fc46fe03e49860ad742fd31f540b3fc9"
+    },
+    "action196/journal-00000000000000000009.json": {
+      "bytes": 120751,
+      "sha256": "2064bb95c950b0c3d229bd134c4946751e2964d540ecf06cc7f5345f30c7d8f6"
+    },
+    "action196/operation-block-cut-196.json": {
+      "bytes": 330937,
+      "sha256": "4656981409955b746c5c94e7a6cee389b3574e136e88025c546fb807d2b9d169"
+    }
+  },
+  "host": {
+    "kernel": "6.18.66",
+    "machine": "x86_64",
+    "mount": "/data /dev/vdb ext4 rw,relatime",
+    "guest_transport": "virtio",
+    "queue": {
+      "write_cache": "write back",
+      "fua": "0",
+      "logical_block_size": "512",
+      "physical_block_size": "512"
+    },
+    "selected_cpu": 7,
+    "physical_device_power_loss_qualified": false
+  },
+  "whole_p5_qualified": false,
+  "device_power_loss_qualified": false,
+  "release_qualification": false
+}
