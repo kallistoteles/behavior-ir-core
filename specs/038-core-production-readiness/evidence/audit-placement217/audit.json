@@ -1,0 +1,242 @@
+{
+  "format": "core038.audit-placement217.v1",
+  "source": {
+    "commit": "252595479a8ee3b5f398b4cda0e72c9e8778bbf3",
+    "tree": "ffa1f61296fc09d80fabf8d00813e72440d49fb6"
+  },
+  "rows": [
+    {
+      "trial": "01-smoke-same-device",
+      "group": "smoke",
+      "arm": "same-device",
+      "case": "smoke",
+      "observations": 2,
+      "products": 21,
+      "exact_restart": true,
+      "p50_complete_ns": 20371064,
+      "p95_complete_ns": 22465478,
+      "tail_medians_ns": {
+        "commit_cpu_ns": 5514863,
+        "commit_lock_count": 23,
+        "commit_lock_ns": 44901,
+        "commit_sync_ns": 12324346,
+        "commit_wall_after_subtracting_sync_ns": 5410393,
+        "commit_wall_ns": 17734739,
+        "complete_ns": 22465478,
+        "delivery_cpu_ns": 287626,
+        "delivery_sync_ns": 3257314,
+        "delivery_wall_ns": 3481103,
+        "event_dir_sync_ns": 2697831,
+        "event_file_sync_ns": 3182122,
+        "prepare_ns": 1190140,
+        "support_dir_sync_ns": 2841112,
+        "support_file_sync_ns": 3603281
+      }
+    },
+    {
+      "trial": "02-smoke-separate-memory",
+      "group": "smoke",
+      "arm": "separate-memory",
+      "case": "smoke",
+      "observations": 2,
+      "products": 21,
+      "exact_restart": true,
+      "p50_complete_ns": 22522016,
+      "p95_complete_ns": 22796340,
+      "tail_medians_ns": {
+        "commit_cpu_ns": 5510056,
+        "commit_lock_count": 20,
+        "commit_lock_ns": 26712,
+        "commit_sync_ns": 12471213,
+        "commit_wall_after_subtracting_sync_ns": 5458892,
+        "commit_wall_ns": 17930105,
+        "complete_ns": 22796340,
+        "delivery_cpu_ns": 250449,
+        "delivery_sync_ns": 3417438,
+        "delivery_wall_ns": 3606428,
+        "event_dir_sync_ns": 2799261,
+        "event_file_sync_ns": 3210089,
+        "prepare_ns": 1164145,
+        "support_dir_sync_ns": 2901865,
+        "support_file_sync_ns": 3559998
+      }
+    },
+    {
+      "trial": "03-n256-h128-same-device",
+      "group": "campaign",
+      "arm": "same-device",
+      "case": "n256-h128",
+      "observations": 136,
+      "products": 812,
+      "exact_restart": true,
+      "p50_complete_ns": 55666129,
+      "p95_complete_ns": 63957437,
+      "tail_medians_ns": {
+        "commit_cpu_ns": 25160171,
+        "commit_lock_count": 20,
+        "commit_lock_ns": 37970,
+        "commit_sync_ns": 23071034,
+        "commit_wall_after_subtracting_sync_ns": 25260820,
+        "commit_wall_ns": 48331854,
+        "complete_ns": 66878701,
+        "delivery_cpu_ns": 843734,
+        "delivery_sync_ns": 3458904,
+        "delivery_wall_ns": 4262208,
+        "event_dir_sync_ns": 9450107,
+        "event_file_sync_ns": 3799447,
+        "prepare_ns": 13114108,
+        "support_dir_sync_ns": 2501194,
+        "support_file_sync_ns": 4276196
+      }
+    },
+    {
+      "trial": "04-n256-h128-separate-memory",
+      "group": "campaign",
+      "arm": "separate-memory",
+      "case": "n256-h128",
+      "observations": 136,
+      "products": 812,
+      "exact_restart": true,
+      "p50_complete_ns": 55035807,
+      "p95_complete_ns": 67773253,
+      "tail_medians_ns": {
+        "commit_cpu_ns": 24992246,
+        "commit_lock_count": 23,
+        "commit_lock_ns": 37466,
+        "commit_sync_ns": 25367729,
+        "commit_wall_after_subtracting_sync_ns": 25119323,
+        "commit_wall_ns": 51428545,
+        "complete_ns": 69080616,
+        "delivery_cpu_ns": 909188,
+        "delivery_sync_ns": 4008259,
+        "delivery_wall_ns": 4829778,
+        "event_dir_sync_ns": 2740500,
+        "event_file_sync_ns": 3910014,
+        "prepare_ns": 13203222,
+        "support_dir_sync_ns": 2167774,
+        "support_file_sync_ns": 6638366
+      }
+    },
+    {
+      "trial": "05-n256-h128-separate-memory",
+      "group": "campaign",
+      "arm": "separate-memory",
+      "case": "n256-h128",
+      "observations": 136,
+      "products": 812,
+      "exact_restart": true,
+      "p50_complete_ns": 56436554,
+      "p95_complete_ns": 69303947,
+      "tail_medians_ns": {
+        "commit_cpu_ns": 25454171,
+        "commit_lock_count": 20,
+        "commit_lock_ns": 35409,
+        "commit_sync_ns": 43809101,
+        "commit_wall_after_subtracting_sync_ns": 25544708,
+        "commit_wall_ns": 69353809,
+        "complete_ns": 87689080,
+        "delivery_cpu_ns": 862595,
+        "delivery_sync_ns": 3819435,
+        "delivery_wall_ns": 4574235,
+        "event_dir_sync_ns": 2576961,
+        "event_file_sync_ns": 3686388,
+        "prepare_ns": 13110253,
+        "support_dir_sync_ns": 4482854,
+        "support_file_sync_ns": 12854480
+      }
+    },
+    {
+      "trial": "06-n256-h128-same-device",
+      "group": "campaign",
+      "arm": "same-device",
+      "case": "n256-h128",
+      "observations": 136,
+      "products": 812,
+      "exact_restart": true,
+      "p50_complete_ns": 56389504,
+      "p95_complete_ns": 78336526,
+      "tail_medians_ns": {
+        "commit_cpu_ns": 25146987,
+        "commit_lock_count": 20,
+        "commit_lock_ns": 36114,
+        "commit_sync_ns": 37756650,
+        "commit_wall_after_subtracting_sync_ns": 25201124,
+        "commit_wall_ns": 63063696,
+        "complete_ns": 82446122,
+        "delivery_cpu_ns": 931729,
+        "delivery_sync_ns": 4440271,
+        "delivery_wall_ns": 5306028,
+        "event_dir_sync_ns": 3124019,
+        "event_file_sync_ns": 16720568,
+        "prepare_ns": 13236548,
+        "support_dir_sync_ns": 2914945,
+        "support_file_sync_ns": 4760804
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "same_device_trial": "03-n256-h128-same-device",
+      "separate_memory_trial": "04-n256-h128-separate-memory",
+      "p95_same_minus_separate_ns": -3815816,
+      "tail_commit_sync_same_minus_separate_ns": -2296695
+    },
+    {
+      "same_device_trial": "06-n256-h128-same-device",
+      "separate_memory_trial": "05-n256-h128-separate-memory",
+      "p95_same_minus_separate_ns": 9032579,
+      "tail_commit_sync_same_minus_separate_ns": -6052451
+    }
+  ],
+  "p95_limit_ns": 65000000,
+  "release_qualification": false,
+  "deployment_preflight": {
+    "format": "core038.deployment-preflight217.v1",
+    "utc": "2026-12-12T01:14:26.520909+00:00",
+    "previous_preflight": {
+      "commit": "496fced0fae1dc4052f7082b62ebb6f321c0bf98",
+      "path": "specs/038-core-production-readiness/evidence/qualify191/physical-admission.json",
+      "same_boot": false
+    },
+    "storage": {
+      "/": {
+        "available_bytes": 407261184,
+        "required_bytes": 8589934592,
+        "matches_legacy_floor": false
+      },
+      "/data": {
+        "available_bytes": 395354460160,
+        "required_bytes": 4009754624,
+        "matches_legacy_floor": true
+      }
+    },
+    "allocations": {
+      "allocation-phase46.json": {
+        "cap_seconds": 352800,
+        "elapsed_utc_ns": 1050388520908701,
+        "expired": true,
+        "monotonic_continuity": false
+      },
+      "allocation-phase116.json": {
+        "cap_seconds": 856800,
+        "elapsed_utc_ns": 1050388520908701,
+        "expired": true,
+        "monotonic_continuity": false
+      }
+    },
+    "journal": {
+      "mount": [
+        "/data",
+        "ext4",
+        "/dev/vdb"
+      ],
+      "mount_options": "rw,relatime",
+      "virtualization": "kvm",
+      "transport": "virtio",
+      "guest_reported_write_cache": "write back",
+      "verified_host_device": false,
+      "verified_power_loss_model": false
+    },
+    "physical_qualification_available": false
+  }
+}
