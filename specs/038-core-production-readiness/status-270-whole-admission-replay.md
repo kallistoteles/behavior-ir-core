@@ -1,0 +1,7 @@
+# Stage 270 — Isolated whole-admission replay
+
+The composed admission tree `45459de52a1c8684ca0703f2ac8aee9d1617d927` was run again using the identical captured input, translator and address, CPU and wall-time bounds. The build jobs had completed before the replay. The translator reached 438 of 606 transparent functions in 192.1 seconds, compared with 376 in Stage 269. It exits 2 with `CFailure` during function translation, with 71 primary diagnostics and zero emitted Lean files. The earlier exit 137 did not recur. [Replay audit](evidence/whole-admission-replay270/audit.json) · [Earlier attempt](status-269-composed-admission.md)
+
+The loop-return and mixed declaration-group failures remain absent. The largest sets of named diagnostics identify expression type checking, declaration resolution, wire admission JSON and hashing. In declaration resolution, ten reported closure failures arise in the chain that reads public names for the 0.8 command profile. An ordered traversal is the next scoped check. [Translator diagnostics](evidence/whole-admission-replay270/accounted.stdout)
+
+The first instrumentation attempt failed during launcher startup. The recovered host-side timing records the sandbox launcher's resource usage. Translator peak RSS remains unmeasured, and the original exit 137 has an undetermined cause. [Process accounting](evidence/whole-admission-replay270/accounted-usage.txt)
