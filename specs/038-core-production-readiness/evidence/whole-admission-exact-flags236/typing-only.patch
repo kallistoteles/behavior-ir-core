@@ -1,0 +1,37 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -375,16 +375,24 @@
+     let keep2 = || vec![Conv::Keep, Conv::Keep];
+     let exact_of = |n: &Arc<NominalInfo>| Type::Exact(Unit::Nominal(n.clone()));
+     let ratio = || Type::Exact(Unit::Dimensionless);
+-    let any_exact = operands.iter().any(|t| matches!(t, Type::Exact(_)));
+-    // Comparisons keep the general rules unless an exact or fixed-scale operand is involved.
+-    let cmp_engaged = any_exact
+-        || operands
+-            .iter()
+-            .any(|t| matches!(kind(t), K::Unit(n, _) if n.scale.is_some()));
+-    // Arithmetic is exact as soon as a decimal (plain, nominal, or exact) is involved.
+-    let arith_engaged = operands
+-        .iter()
+-        .any(|t| *t == Type::Decimal || matches!(kind(t), K::Ratio | K::Unit(..)));
++    let mut any_exact = false;
++    let mut cmp_engaged = false;
++    let mut arith_engaged = false;
++    for operand in operands {
++        match operand {
++            Type::Exact(_) => {
++                any_exact = true;
++                cmp_engaged = true;
++                arith_engaged = true;
++            }
++            Type::Decimal => arith_engaged = true,
++            Type::Nominal(n) if n.underlying == Prim::Decimal => {
++                cmp_engaged |= n.scale.is_some();
++                arith_engaged = true;
++            }
++            _ => {}
++        }
++    }
+     match (sig, operands) {
+         (OpSig::Wrap(n), [a]) if n.scale.is_some() => Some(match kind(a) {
+             // An integer is on every grid (range-checked at runtime).
