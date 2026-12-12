@@ -298,6 +298,8 @@ Stages 289–290 reconcile the whole single-pass guard replay and prove the exac
 
 Stage 291 combines the wire guard and version descriptors. Strict whole-admission diagnostics decrease from 47 to 44, and the complete native comparisons pass. [status-291-combined-admission-replay.md](status-291-combined-admission-replay.md)
 
+Stage 294 replays 188 ext4 disk images and ten refusal controls with exact release libraries, matching ten original products. [Integrated disk recovery](status-294-integrated-release-disk-recovery.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
