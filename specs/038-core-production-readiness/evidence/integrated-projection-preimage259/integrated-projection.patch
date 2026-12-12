@@ -1,0 +1,125 @@
+diff --git a/crates/behavior-core/src/admit/hash.rs b/crates/behavior-core/src/admit/hash.rs
+index 7fe45f21..6a462862 100644
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -6,7 +6,7 @@
+ use sha2::{Digest, Sha256};
+ 
+ use crate::semantic::expr::{ExprKind, FoldOp, QueryKind, SetOp};
+-use crate::semantic::module::{Kind, ParamRole};
++use crate::semantic::module::{Item, Kind, ParamRole};
+ use crate::semantic::types::{ArithOp, CmpOp, Hash, Prim, Type};
+ use crate::semantic::value::Value;
+ use crate::wire::DerivedKind;
+@@ -604,22 +604,80 @@ pub enum ProjectionItem<'a> {
+     Derived(&'a str, &'a Hash),
+ }
+ 
++fn projection_finish_header(mut enc: Enc, entity: &str, count: usize) -> Enc {
++    enc.str(entity);
++    enc.u32(count);
++    enc
++}
++
++fn projection_query_header(hash: &Hash, entity: &str, count: usize) -> Enc {
++    let mut enc = Enc::default();
++    enc.u8(0);
++    enc.href(hash);
++    projection_finish_header(enc, entity, count)
++}
++
++fn projection_param_header(name: &str, entity: &str, count: usize) -> Enc {
++    let mut enc = Enc::default();
++    enc.u8(1);
++    enc.str(name);
++    projection_finish_header(enc, entity, count)
++}
++
++fn projection_header(over: ProjectionSource<'_>, entity: &str, count: usize) -> Enc {
++    match over {
++        ProjectionSource::Query(hash) => projection_query_header(hash, entity, count),
++        ProjectionSource::Param(name) => projection_param_header(name, entity, count),
++    }
++}
++
++fn projection_field(mut enc: Enc, name: &str) -> Enc {
++    enc.u8(0);
++    enc.str(name);
++    enc
++}
++
++fn projection_derived(mut enc: Enc, name: &str, hash: &Hash) -> Enc {
++    enc.u8(1);
++    enc.str(name);
++    enc.href(hash);
++    enc
++}
++
+ /// A projection (feature 010): its source, entity type and items in order. The member variable's
+ /// name is not part of it (like lambda parameter names).
+ pub fn projection(over: ProjectionSource<'_>, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
+-    let mut e = Enc::default();
+-    match over {
+-        ProjectionSource::Query(h) => e.u8(0).href(h),
+-        ProjectionSource::Param(p) => e.u8(1).str(p),
+-    };
+-    e.str(entity).u32(items.len());
++    let mut enc = projection_header(over, entity, items.len());
+     for item in items {
+-        match item {
+-            ProjectionItem::Field(f) => e.u8(0).str(f),
+-            ProjectionItem::Derived(n, h) => e.u8(1).str(n).href(h),
++        enc = match item {
++            ProjectionItem::Field(name) => projection_field(enc, name),
++            ProjectionItem::Derived(name, hash) => projection_derived(enc, name, hash),
+         };
+     }
+-    e.finish(TAG_PROJECTION)
++    enc.finish(TAG_PROJECTION)
++}
++
++fn admitted_projection_item(enc: Enc, item: &Item) -> Enc {
++    match item {
++        Item::Field(name) => projection_field(enc, name.as_str()),
++        Item::Derived { name, target } => projection_derived(enc, name.as_str(), target),
++    }
++}
++
++fn admitted_projection_body(over: ProjectionSource<'_>, entity: &str, items: &[Item]) -> Enc {
++    let mut enc = projection_header(over, entity, items.len());
++    for item in items {
++        enc = admitted_projection_item(enc, item);
++    }
++    enc
++}
++
++pub(crate) fn admitted_projection(
++    over: ProjectionSource<'_>,
++    entity: &str,
++    items: &[Item],
++) -> Hash {
++    admitted_projection_body(over, entity, items).finish(TAG_PROJECTION)
+ }
+ 
+ /// The body of a read, for hashing: a value expression's hash or a projection's hash.
+diff --git a/crates/behavior-core/src/admit/typecheck.rs b/crates/behavior-core/src/admit/typecheck.rs
+index 43ad224f..c57334d2 100644
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -2201,15 +2201,7 @@ pub(crate) fn read_item(
+                 Over::Query(q) => hash::ProjectionSource::Query(&q.hash),
+                 Over::Param { name, .. } => hash::ProjectionSource::Param(name),
+             };
+-            let item_hashes: Vec<hash::ProjectionItem<'_>> = p
+-                .items
+-                .iter()
+-                .map(|i| match i {
+-                    Item::Field(f) => hash::ProjectionItem::Field(f),
+-                    Item::Derived { name, target } => hash::ProjectionItem::Derived(name, target),
+-                })
+-                .collect();
+-            let ph = hash::projection(source, &p.entity, &item_hashes);
++            let ph = hash::admitted_projection(source, &p.entity, &p.items);
+             let h = hash::read(&param_triples(&ps), hash::ReadBodyHash::Projection(&ph));
+             (ReadBody::Project(p), h)
+         }

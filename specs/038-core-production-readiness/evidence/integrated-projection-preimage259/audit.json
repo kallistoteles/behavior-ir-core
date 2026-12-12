@@ -1,0 +1,533 @@
+{
+  "format": "core038.integrated-projection-preimage259.v1",
+  "tree": {
+    "tested_variant_tree": "6380aa7156439f62404ac45faeab2ddeb52e4929",
+    "base_commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "changed": [
+      "crates/behavior-core/src/admit/hash.rs",
+      "crates/behavior-core/src/admit/typecheck.rs"
+    ],
+    "release_candidate_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095"
+  },
+  "focus": {
+    "test_tree": "6380aa7156439f62404ac45faeab2ddeb52e4929",
+    "root": [
+      [
+        "behavior_core::admit::hash::admitted_projection_body",
+        [
+          "Structured"
+        ]
+      ]
+    ],
+    "source": {
+      "bytes": 23912,
+      "sha256": "760cd793b0b0816a72f13500ee157ca8dd276c237f09d603dbf0b4754f5f23e5"
+    },
+    "input": {
+      "bytes": 692839,
+      "sha256": "d3d7284f4e8694df0b307cee9c1a55ef26bef34d853ac22f99edbeae3063e886"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "exit": 0,
+    "products": {
+      "Funs.lean": {
+        "bytes": 8265,
+        "sha256": "b51c7638401914b36f7aa6a348b02b11d5d96fe28744731f3b1985616aeba3d7"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 2141,
+        "sha256": "e007a8e2e5d6926ed51cc1517eda6345a17e9f035be48bbd962e6d4f90b781e3"
+      },
+      "Projection257.lean": {
+        "bytes": 40,
+        "sha256": "e6ae79290b5af0ffad4879921d77b7540d04224d061a8a69e1ba4a2539f1c2c0"
+      },
+      "Types.lean": {
+        "bytes": 1548,
+        "sha256": "37d8c34b537975d116f852af5792621649cbcd8249847cfb072a02f52dfb031e"
+      },
+      "translation.json": {
+        "bytes": 10920,
+        "sha256": "3004c15e15d01a3dbd2362bfd39cfb594fc724ede5fed9cec6fbadfb666bd6d1"
+      }
+    }
+  },
+  "comparison": {
+    "previous": "810f8d6150f33813ef7a7a23df4b51f40bb53425",
+    "integrated": "6380aa7156439f62404ac45faeab2ddeb52e4929",
+    "products": {
+      "Types.lean": {
+        "first": {
+          "bytes": 1548,
+          "sha256": "500068d3541fa2591c9ef789a921a58f15f0fd1c0556fd05e101dd102ad25716"
+        },
+        "integrated": {
+          "bytes": 1548,
+          "sha256": "37d8c34b537975d116f852af5792621649cbcd8249847cfb072a02f52dfb031e"
+        }
+      },
+      "FunsExternal_Template.lean": {
+        "first": {
+          "bytes": 2141,
+          "sha256": "2e76eee3b0a909c27763241c944f2c90848ee73c27da1164ff53ecfde135b8bc"
+        },
+        "integrated": {
+          "bytes": 2141,
+          "sha256": "e007a8e2e5d6926ed51cc1517eda6345a17e9f035be48bbd962e6d4f90b781e3"
+        }
+      },
+      "Funs.lean": {
+        "first": {
+          "bytes": 8265,
+          "sha256": "e69c5604ba091ac686960a265bca913e1a03fb58cea3cb7fdc145f5ba4ff76cb"
+        },
+        "integrated": {
+          "bytes": 8265,
+          "sha256": "b51c7638401914b36f7aa6a348b02b11d5d96fe28744731f3b1985616aeba3d7"
+        }
+      }
+    }
+  },
+  "compiled": {
+    "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929",
+    "products": {
+      "Funs.lean": {
+        "bytes": 8265,
+        "sha256": "b51c7638401914b36f7aa6a348b02b11d5d96fe28744731f3b1985616aeba3d7"
+      },
+      "Types.lean": {
+        "bytes": 1548,
+        "sha256": "37d8c34b537975d116f852af5792621649cbcd8249847cfb072a02f52dfb031e"
+      }
+    },
+    "representations": {
+      "TypesExternal.lean": {
+        "bytes": 53,
+        "sha256": "69caac982a5d09473f4d9232a444773d41c100f3fe4cd4a85da18e7ff8c06a55"
+      },
+      "FunsExternal.lean": {
+        "bytes": 837,
+        "sha256": "ca960d83094986ce6d586d31c4e710601ab48294290fb57df3de4efdf9185764"
+      }
+    },
+    "compiled": {
+      "TypesExternal": {
+        "bytes": 1136,
+        "sha256": "136e526c2e063ab5e407bd7c0f5fddf99bc06dd46b97a874f2490587f9a41ae6"
+      },
+      "Types": {
+        "bytes": 87344,
+        "sha256": "bf31c5526ba4aa4da6b6e432d948cb90b19c5479c65575be34ba4af8753c6405"
+      },
+      "FunsExternal": {
+        "bytes": 21368,
+        "sha256": "18c5fe5fd6ecaf7506eae3fb28025a66a90fe7fdae13db05e9f636336a5ddfe2"
+      },
+      "Funs": {
+        "bytes": 62792,
+        "sha256": "c0fbb6f1c737818f81d15a0fef5b455ee64ed0544619c6e7958b57a9f2d4725f"
+      }
+    }
+  },
+  "receipts": {
+    "ProjectionEncoding": {
+      "exit": 0,
+      "elapsed_seconds": 3.688024980001501,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/ProjectionEncoding.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ProjectionEncoding.lean"
+      ],
+      "log": {
+        "bytes": 346,
+        "sha256": "dfd3cdb5ef9d064075cdf90b6c3a55b786b56f7388b347270d889341e9d6c745"
+      },
+      "source": {
+        "bytes": 5017,
+        "sha256": "51d21d18ea97ec9cdfa1bf440e2c451c36f1abaebe86dcf0307a0d6abeabe076"
+      },
+      "product": {
+        "bytes": 163512,
+        "sha256": "c2896f701917900110277c436fe96d4115f5d1c7aa57608959954a5c5da53c8d"
+      }
+    },
+    "ProjectionAssembly": {
+      "exit": 0,
+      "elapsed_seconds": 4.04424133500288,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/ProjectionAssembly.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ProjectionAssembly.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 11008,
+        "sha256": "84c7c7724bd2f4bd624da4bc0c756dd657289d02f2afe9240cff170b5c47957e"
+      },
+      "product": {
+        "bytes": 269128,
+        "sha256": "6b5303e629231d66d466883f29324216f6f553a3d7e30fce61ded86aa7589def"
+      }
+    },
+    "ProjectionPreimage": {
+      "exit": 0,
+      "elapsed_seconds": 3.744254031997116,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/ProjectionPreimage.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ProjectionPreimage.lean"
+      ],
+      "log": {
+        "bytes": 404,
+        "sha256": "c40b321ecc7ac924200685fb0460c80aa96d7592e7c14abda939aabaa058d747"
+      },
+      "source": {
+        "bytes": 4322,
+        "sha256": "7ca5ff67cfaa0bc5193e1bc9e989edf1453b321e59413b65d274129a438cda70"
+      },
+      "product": {
+        "bytes": 193040,
+        "sha256": "48e5fe62533beb26041a906f15dcb2d4fb15fcc2bebe8c8038fcc601326c1baa"
+      }
+    },
+    "selected-kernel-preimage": {
+      "exit": 0,
+      "elapsed_seconds": 9.48344686999917,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ReplayProjectionPreimage.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "ed3875d60f8290b91ba44b49946e25dde19e4c8397cf734fe65b34aa2aad4b07"
+      }
+    },
+    "wrong-kernel-term-preimage": {
+      "exit": 1,
+      "elapsed_seconds": 8.720532777995686,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ReplayProjectionPreimage.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 674,
+        "sha256": "3e72a4546b078289aea2b3f8b5727b9d6476a3aea3f2083367e5572ae259fa2e"
+      }
+    },
+    "Projection257-FunsWrongItem": {
+      "exit": 0,
+      "elapsed_seconds": 4.1022104889998445,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/Projection257/FunsWrongItem.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/Projection257/FunsWrongItem.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 8264,
+        "sha256": "bf56870609490dccda3e0dfa6482f895d671b368678b4875a81032f0df2cd51a"
+      },
+      "product": {
+        "bytes": 62800,
+        "sha256": "69a29f0203df7dd680f1c830627c3cddceb2fb74041ca1b09bc6cff51a52d7e2"
+      }
+    },
+    "ProjectionEncodingWrongItem": {
+      "exit": 0,
+      "elapsed_seconds": 6.908785756997531,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/ProjectionEncodingWrongItem.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ProjectionEncodingWrongItem.lean"
+      ],
+      "log": {
+        "bytes": 346,
+        "sha256": "dfd3cdb5ef9d064075cdf90b6c3a55b786b56f7388b347270d889341e9d6c745"
+      },
+      "source": {
+        "bytes": 5026,
+        "sha256": "c8f7ba3118b8308fba94701733cd30df33826e4053b819d01cc6963857ced1e3"
+      },
+      "product": {
+        "bytes": 163528,
+        "sha256": "ba9d6f16776ef34f4c1eb05d5b81ef5ddf659b54e591ac5c167ee0368586a7b9"
+      }
+    },
+    "ProjectionAssemblyWrongItem": {
+      "exit": 0,
+      "elapsed_seconds": 3.9858728619947215,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/ProjectionAssemblyWrongItem.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ProjectionAssemblyWrongItem.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 11017,
+        "sha256": "3dd60d172181bf12cb19a4c1b40a5ea7a0e9865df8a439bd6aa1cca5be0cc974"
+      },
+      "product": {
+        "bytes": 269152,
+        "sha256": "6e8ba419a73ed6a1d01c47dfcfc99bd7b8ae731a8ae0ac69167ee5c2283644fa"
+      }
+    },
+    "ProjectionPreimageWrongItem": {
+      "exit": 1,
+      "elapsed_seconds": 5.60708441099996,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/ProjectionPreimageWrongItem.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ProjectionPreimageWrongItem.lean"
+      ],
+      "log": {
+        "bytes": 929,
+        "sha256": "1089bee17f9a9aa8166e7383ea050632c6c0a1300d989f9a0b5c9a6d5d1fd624"
+      },
+      "source": {
+        "bytes": 4331,
+        "sha256": "1b79c8c83fd374710e56349cab5cfd2eae0fe0d9aba64b84c4cf3a94cc1e6152"
+      }
+    },
+    "Projection257-TypesExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.78473013099574,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/Projection257/TypesExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/Projection257/TypesExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 53,
+        "sha256": "69caac982a5d09473f4d9232a444773d41c100f3fe4cd4a85da18e7ff8c06a55"
+      },
+      "product": {
+        "bytes": 1136,
+        "sha256": "136e526c2e063ab5e407bd7c0f5fddf99bc06dd46b97a874f2490587f9a41ae6"
+      }
+    },
+    "Projection257-Types": {
+      "exit": 0,
+      "elapsed_seconds": 2.681673014005355,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/Projection257/Types.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/Projection257/Types.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1548,
+        "sha256": "37d8c34b537975d116f852af5792621649cbcd8249847cfb072a02f52dfb031e"
+      },
+      "product": {
+        "bytes": 87344,
+        "sha256": "bf31c5526ba4aa4da6b6e432d948cb90b19c5479c65575be34ba4af8753c6405"
+      }
+    },
+    "Projection257-FunsExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.730340468995564,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/Projection257/FunsExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/Projection257/FunsExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 837,
+        "sha256": "ca960d83094986ce6d586d31c4e710601ab48294290fb57df3de4efdf9185764"
+      },
+      "product": {
+        "bytes": 21368,
+        "sha256": "18c5fe5fd6ecaf7506eae3fb28025a66a90fe7fdae13db05e9f636336a5ddfe2"
+      }
+    },
+    "Projection257-Funs": {
+      "exit": 0,
+      "elapsed_seconds": 2.8814289610018022,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/compiled/Projection257/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/Projection257/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 8265,
+        "sha256": "b51c7638401914b36f7aa6a348b02b11d5d96fe28744731f3b1985616aeba3d7"
+      },
+      "product": {
+        "bytes": 62792,
+        "sha256": "c0fbb6f1c737818f81d15a0fef5b455ee64ed0544619c6e7958b57a9f2d4725f"
+      }
+    }
+  },
+  "kernel": {
+    "roots": 8,
+    "dependency_closure": 4736,
+    "program": {
+      "bytes": 3086,
+      "sha256": "6dc6939002cdfd8c350de052d7a1493b26fca383f34d65166317670030897f9f"
+    },
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 9.48344686999917,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ReplayProjectionPreimage.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "ed3875d60f8290b91ba44b49946e25dde19e4c8397cf734fe65b34aa2aad4b07"
+      }
+    },
+    "negative": {
+      "exit": 1,
+      "elapsed_seconds": 8.720532777995686,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission259/project/ReplayProjectionPreimage.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 674,
+        "sha256": "3e72a4546b078289aea2b3f8b5727b9d6476a3aea3f2083367e5572ae259fa2e"
+      }
+    }
+  },
+  "control": {
+    "original": {
+      "bytes": 8265,
+      "sha256": "b51c7638401914b36f7aa6a348b02b11d5d96fe28744731f3b1985616aeba3d7"
+    },
+    "mutant": {
+      "bytes": 8264,
+      "sha256": "bf56870609490dccda3e0dfa6482f895d671b368678b4875a81032f0df2cd51a"
+    },
+    "rejection": {
+      "bytes": 929,
+      "sha256": "1089bee17f9a9aa8166e7383ea050632c6c0a1300d989f9a0b5c9a6d5d1fd624"
+    }
+  }
+}
