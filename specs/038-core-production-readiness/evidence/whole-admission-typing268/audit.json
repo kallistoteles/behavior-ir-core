@@ -1,0 +1,260 @@
+{
+  "scope": {
+    "source": {
+      "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460"
+    },
+    "start_from": "crate::admit::admit_wire",
+    "acquisition_wall_seconds": 600,
+    "translation_wall_seconds": 720,
+    "acquisition_file_bytes": 402653184,
+    "translation_address_bytes": 8589934592,
+    "max_owned_bytes": 3221225472,
+    "root_floor_bytes": 335544320,
+    "data_floor_bytes": 21474836480,
+    "translator": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    }
+  },
+  "acquisition": {
+    "argv": [
+      "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+      "cargo",
+      "--preset",
+      "aeneas",
+      "--sysroot",
+      "default",
+      "--error-on-warnings",
+      "--mir",
+      "promoted",
+      "--start-from",
+      "crate::admit::admit_wire",
+      "--dest-file",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated268/whole-acquisition.llbc",
+      "--",
+      "--manifest-path",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/source/Cargo.toml",
+      "--package",
+      "behavior-core",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "wall_seconds": 158.33278340799734,
+    "exit": 0,
+    "stop": null,
+    "input_tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1080,
+      "sha256": "d9831f4e0a02aab994f9afb5f28d2b1e6281505ea7570cfd31922bd753286538"
+    },
+    "intermediate": {
+      "bytes": 261378732,
+      "sha256": "e97f27cd3ae9a56a9ed951cee51002392aa115ede42eec41e2747b108297a360"
+    }
+  },
+  "translation": {
+    "argv": [
+      "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+      "--unshare-all",
+      "--die-with-parent",
+      "--new-session",
+      "--clearenv",
+      "--dev",
+      "/dev",
+      "--proc",
+      "/proc",
+      "--ro-bind",
+      "/nix/store",
+      "/nix/store",
+      "--ro-bind",
+      "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+      "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+      "--ro-bind",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated268/translator",
+      "/translator",
+      "--ro-bind",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated268/whole268.llbc",
+      "/whole268.llbc",
+      "--bind",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated268/generated",
+      "/output",
+      "--bind",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated268/tmp",
+      "/tmp",
+      "--chdir",
+      "/output",
+      "--setenv",
+      "TMPDIR",
+      "/tmp",
+      "--setenv",
+      "TZ",
+      "UTC",
+      "--setenv",
+      "LC_ALL",
+      "C.UTF-8",
+      "--setenv",
+      "OCAMLRUNPARAM",
+      "o=20,v=0x420",
+      "--setenv",
+      "LD_LIBRARY_PATH",
+      "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+      "--",
+      "/translator",
+      "-backend",
+      "lean",
+      "-warnings-as-errors",
+      "-emit-json",
+      "-strict-joins",
+      "-split-files",
+      "-gen-lib-entry",
+      "-dest",
+      "/output",
+      "/whole268.llbc"
+    ],
+    "exit": 2,
+    "wall_seconds": 136.67990323399863,
+    "stop": null,
+    "stdout": {
+      "bytes": 11364,
+      "sha256": "d8f99091d03290960ae6b0c6a9076c6ed136bdb8b5a65e1481a84ebb161e431a"
+    },
+    "stderr": {
+      "bytes": 10005,
+      "sha256": "f8df90ab19c580f267506599d68f140f2bf48ad33bb23f27691c062079fe78b1"
+    }
+  },
+  "result": {
+    "source": {
+      "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460"
+    },
+    "input": {
+      "bytes": 261378732,
+      "sha256": "e97f27cd3ae9a56a9ed951cee51002392aa115ede42eec41e2747b108297a360"
+    },
+    "exit": 2,
+    "products": {}
+  },
+  "progress": {
+    "Applied prepasses": [
+      1224,
+      1224
+    ],
+    "Translated globals": [
+      115,
+      686
+    ]
+  },
+  "primary_diagnostics": [
+    "Early returns inside of loops are not supported yet",
+    "Early returns inside of loops are not supported yet",
+    "Returns inside of nested loops are not supported yet",
+    "Early returns inside of loops are not supported yet",
+    "Early returns inside of loops are not supported yet",
+    "Detected groups of mixed mutually recursive definitions (such as a type mutually recursive with a function, or a function mutually recursive with a trait implementation):",
+    "Mixed declaration groups (which contain both type and function declarations or functions and traits, for instance) are not supported yet: [965, 963, 733, 530, 597, 1166, 1330, 531, 598, 1167, 1331]",
+    "Internal error: please file an issue"
+  ],
+  "loop_owners": [
+    "behavior_core::wire::checked_wire_lengths",
+    "behavior_core::admit::hash::command_declaration",
+    "behavior_core::admit::graph::path_back_to",
+    "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'_0>}::non_operator",
+    "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'_0>}::enum_map"
+  ],
+  "mixed_groups": [
+    {
+      "number": 1,
+      "members": [
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 27:0-30:1): behavior_core::pretty::wrap_if",
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 99:0-111:1): behavior_core::pretty::query_text",
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 114:0-222:1): behavior_core::pretty::text_in",
+        "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}",
+        "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}",
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}::call_mut",
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}::call_once",
+        "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}",
+        "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}",
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}::call_mut",
+        "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}::call_once",
+        "",
+        ""
+      ]
+    },
+    {
+      "number": 2,
+      "members": [
+        "- fun decl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 12:0-32:1): behavior_core::admit::graph::references",
+        "- trait impl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnMut<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}",
+        "- trait impl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnOnce<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnMut<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}::call_mut",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnOnce<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}::call_once",
+        "",
+        ""
+      ]
+    },
+    {
+      "number": 3,
+      "members": [
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}::serialize",
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}::serialize",
+        "",
+        ""
+      ]
+    },
+    {
+      "number": 4,
+      "members": [
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 8:16-8:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::ExprKind}::clone",
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 116:16-116:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryKind}::clone",
+        "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}",
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}::clone",
+        "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}",
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}::clone",
+        "",
+        ""
+      ]
+    },
+    {
+      "number": 5,
+      "members": [
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:16-361:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExprKind}::clone",
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}::clone",
+        "",
+        ""
+      ]
+    },
+    {
+      "number": 6,
+      "members": [
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 66:4-90:5): behavior_core::admit::typecheck::rename_candidate::walk",
+        "- trait impl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnMut<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}",
+        "- trait impl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnOnce<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnMut<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}::call_mut",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnOnce<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}::call_once",
+        "",
+        ""
+      ]
+    },
+    {
+      "number": 7,
+      "members": [
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 115:0-134:1): behavior_core::admit::typecheck::derived_signature",
+        "- trait impl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 129:13-129:68): behavior_core::admit::typecheck::derived_signature::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::module::DerivedItem,), behavior_core::semantic::module::Signature> for behavior_core::admit::typecheck::derived_signature::{closure}<'_0, '_1, '_2, '_3>}",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 129:13-129:68): behavior_core::admit::typecheck::derived_signature::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::module::DerivedItem,), behavior_core::semantic::module::Signature> for behavior_core::admit::typecheck::derived_signature::{closure}<'_0, '_1, '_2, '_3>}::call_once",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 136:0-170:1): behavior_core::admit::typecheck::collect_candidate_dependencies",
+        "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 172:0-202:1): behavior_core::admit::typecheck::signature_inner",
+        ""
+      ]
+    }
+  ]
+}

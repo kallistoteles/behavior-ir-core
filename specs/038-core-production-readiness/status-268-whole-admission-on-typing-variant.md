@@ -1,0 +1,7 @@
+# Stage 268 — Whole admission on the staged typing variant
+
+The strict `admit_wire` capture succeeds on tree `705ff1acc8c3f4697cb8a1d524f230f4072ee460`, the single-file public typing variant from Stage 267. The bounded translator completes 1,224 prepasses and reports advancement to 115 of 686 globals before stopping at signature translation. It emits zero Lean files. The archive identifies the 261,378,732-byte intermediate by SHA-256, preserves the exact source inventory and command receipts, and includes the unabridged diagnostics. [Audit](evidence/whole-admission-typing268/audit.json) · [Typing variant](status-267-integrated-public-typing-variant.md)
+
+Five rejected loop bodies belong to wire length checking, command declaration encoding, dependency cycle path construction, non-operator expression typing, and enum-map typing. Seven mixed recursive groups span the Core pretty printer, derived-reference collection, recursive serialization and cloning, candidate renaming, and derived signature/dependency collection. The translation ends during `admit_wire` signature processing. [Translator diagnostics](evidence/whole-admission-typing268/whole268.stdout)
+
+The public typing proofs are reusable within their checked scope. Connecting admission to them requires checked boundaries for the remaining loop and dependency groups, followed by composition at the exact public entry. [Production-readiness ledger](readiness.md)
