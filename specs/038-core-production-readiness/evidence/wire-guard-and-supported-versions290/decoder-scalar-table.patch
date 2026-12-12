@@ -1,0 +1,75 @@
+diff --git a/crates/behavior-core/src/admit/mod.rs b/crates/behavior-core/src/admit/mod.rs
+index 197ef298..c1b1dc7f 100644
+--- a/crates/behavior-core/src/admit/mod.rs
++++ b/crates/behavior-core/src/admit/mod.rs
+@@ -113,7 +113,7 @@ fn supported_module_versions() -> String {
+                 list.push_str(", ");
+             }
+         }
+-        let (version, _) = decoders[index];
++        let version = decoders[index].version();
+         list.push('`');
+         list.push_str(version);
+         list.push('`');
+diff --git a/crates/behavior-core/src/lib.rs b/crates/behavior-core/src/lib.rs
+index a555cba8..b3ee8e9d 100644
+--- a/crates/behavior-core/src/lib.rs
++++ b/crates/behavior-core/src/lib.rs
+@@ -57,7 +57,7 @@ pub fn format_versions() -> serde_json::Value {
+             IR_VERSION_QUERIES,
+             IR_VERSION_READS,
+         ],
+-        "accepted_wire_ir": wire::MODULE_DECODERS.iter().map(|(version, _)| *version).collect::<Vec<_>>(),
++        "accepted_wire_ir": wire::MODULE_DECODERS.into_iter().map(wire::ModuleDecoderProfile::version).collect::<Vec<_>>(),
+         "records": [RECORD_VERSION, RECORD_VERSION_LIFECYCLE, RECORD_VERSION_QUERIES, record::RECORD_VERSION_COMMANDS, record::RECORD_VERSION_CURRENT],
+         "read_records": [read::READ_RECORD_FORMAT, read::READ_RECORD_V2],
+     })
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 59c5045e..c994a62e 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -33,12 +33,12 @@ pub const IR_VERSION_COMMANDS: &str = "0.8";
+ 
+ /// Fresh module acceptance and dispatch share these exact, ordered descriptors.
+ /// Historical constants and other document kinds do not establish membership.
+-pub(crate) const MODULE_DECODERS: [(&str, ModuleDecoderProfile); 5] = [
+-    (IR_VERSION_EXACT, ModuleDecoderProfile::Exact),
+-    (IR_VERSION_LIFECYCLE, ModuleDecoderProfile::Lifecycle),
+-    (IR_VERSION_QUERIES, ModuleDecoderProfile::Queries),
+-    (IR_VERSION_READS, ModuleDecoderProfile::Reads),
+-    (IR_VERSION_COMMANDS, ModuleDecoderProfile::Commands),
++pub(crate) const MODULE_DECODERS: [ModuleDecoderProfile; 5] = [
++    ModuleDecoderProfile::Exact,
++    ModuleDecoderProfile::Lifecycle,
++    ModuleDecoderProfile::Queries,
++    ModuleDecoderProfile::Reads,
++    ModuleDecoderProfile::Commands,
+ ];
+ 
+ #[derive(Clone, Copy)]
+@@ -51,6 +51,16 @@ pub(crate) enum ModuleDecoderProfile {
+ }
+ 
+ impl ModuleDecoderProfile {
++    pub(crate) fn version(self) -> &'static str {
++        match self {
++            Self::Exact => IR_VERSION_EXACT,
++            Self::Lifecycle => IR_VERSION_LIFECYCLE,
++            Self::Queries => IR_VERSION_QUERIES,
++            Self::Reads => IR_VERSION_READS,
++            Self::Commands => IR_VERSION_COMMANDS,
++        }
++    }
++
+     fn features(self) -> (bool, bool, bool, bool, bool) {
+         match self {
+             Self::Exact => (true, true, false, false, false),
+@@ -1135,7 +1145,7 @@ pub fn decode_module(text: &str) -> R<WModule> {
+     let decoder_profile = match version {
+         Value::String(v) => MODULE_DECODERS
+             .iter()
+-            .find_map(|(supported, profile)| (v.as_str() == *supported).then_some(*profile))
++            .find_map(|profile| (v.as_str() == profile.version()).then_some(*profile))
+             .ok_or_else(|| DecodeError::UnsupportedVersion(v.clone()))?,
+         _ => return fail("$.ir_version", "expected a string"),
+     };

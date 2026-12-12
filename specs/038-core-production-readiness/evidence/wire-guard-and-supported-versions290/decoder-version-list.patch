@@ -1,0 +1,51 @@
+diff --git a/crates/behavior-core/src/admit/mod.rs b/crates/behavior-core/src/admit/mod.rs
+index 807441d5..197ef298 100644
+--- a/crates/behavior-core/src/admit/mod.rs
++++ b/crates/behavior-core/src/admit/mod.rs
+@@ -101,24 +101,32 @@ fn decode(wire_text: &str) -> Result<wire::WModule, AdmissionResult> {
+     wire::decode_module(wire_text).map_err(decode_failure)
+ }
+ 
++fn supported_module_versions() -> String {
++    let decoders = wire::MODULE_DECODERS;
++    let mut list = String::new();
++    let mut index = 0;
++    while index < decoders.len() {
++        if index != 0 {
++            if index + 1 == decoders.len() {
++                list.push_str(" and ");
++            } else {
++                list.push_str(", ");
++            }
++        }
++        let (version, _) = decoders[index];
++        list.push('`');
++        list.push_str(version);
++        list.push('`');
++        index += 1;
++    }
++    list
++}
++
+ /// The failed AdmissionResult of a decode error.
+ pub(crate) fn decode_failure(e: DecodeError) -> AdmissionResult {
+     match e {
+         DecodeError::UnsupportedVersion(v) => {
+-            let supported: String = wire::MODULE_DECODERS
+-                .iter()
+-                .enumerate()
+-                .map(|(index, (version, _))| {
+-                    let separator = if index == 0 {
+-                        ""
+-                    } else if index + 1 == wire::MODULE_DECODERS.len() {
+-                        " and "
+-                    } else {
+-                        ", "
+-                    };
+-                    format!("{separator}`{version}`")
+-                })
+-                .collect();
++            let supported = supported_module_versions();
+             AdmissionResult::failed(vec![AdmissionError::new(
+                 "UNSUPPORTED_IR_VERSION",
+                 format!(
