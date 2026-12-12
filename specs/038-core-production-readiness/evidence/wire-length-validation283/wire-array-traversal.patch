@@ -1,0 +1,20 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 59c5045e..eed61e28 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1436,11 +1436,13 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+         Value::Array(a) => {
+             check(a.len())?;
+             let mut result = Ok(());
+-            for (i, v) in a.iter().enumerate() {
+-                if let Err(error) = checked_wire_lengths(v, &format!("{path}[{i}]")) {
++            let mut index = 0;
++            while index < a.len() {
++                if let Err(error) = checked_wire_lengths(&a[index], &format!("{path}[{index}]")) {
+                     result = Err(error);
+                     break;
+                 }
++                index += 1;
+             }
+             result?;
+         }

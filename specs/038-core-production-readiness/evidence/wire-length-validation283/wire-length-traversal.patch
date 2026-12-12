@@ -1,0 +1,47 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 59c5045e..ae7d242d 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1436,26 +1436,37 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+         Value::Array(a) => {
+             check(a.len())?;
+             let mut result = Ok(());
+-            for (i, v) in a.iter().enumerate() {
+-                if let Err(error) = checked_wire_lengths(v, &format!("{path}[{i}]")) {
++            let mut index = 0;
++            while index < a.len() {
++                if let Err(error) = checked_wire_lengths(&a[index], &format!("{path}[{index}]")) {
+                     result = Err(error);
+                     break;
+                 }
++                index += 1;
+             }
+             result?;
+         }
+         Value::Object(o) => {
+             check(o.len())?;
+             let mut result = Ok(());
+-            for (k, v) in o {
+-                if let Err(error) = check(k.len()) {
++            let mut names = Vec::with_capacity(o.len());
++            for (name, _) in o {
++                names.push(name.clone());
++            }
++            let mut index = 0;
++            while index < names.len() {
++                let key = &names[index];
++                if let Err(error) = check(key.len()) {
+                     result = Err(error);
+                     break;
+                 }
+-                if let Err(error) = checked_wire_lengths(v, &format!("{path}.{k}")) {
++                // The traversal copies keys from this same immutable object.
++                let value = o.get(key).expect("key from source object");
++                if let Err(error) = checked_wire_lengths(value, &format!("{path}.{key}")) {
+                     result = Err(error);
+                     break;
+                 }
++                index += 1;
+             }
+             result?;
+         }

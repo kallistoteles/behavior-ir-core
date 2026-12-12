@@ -1,0 +1,55 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index eed61e28..6083edee 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1423,18 +1423,24 @@ pub fn decode_module(text: &str) -> R<WModule> {
+     Ok(module)
+ }
+ 
++fn check_wire_length(n: usize, path: &str) -> R<()> {
++    if u32::try_from(n).is_ok() {
++        Ok(())
++    } else {
++        fail(path, "ENCODING_LIMIT: length exceeds u32")
++    }
++}
++
++fn checked_wire_object_entry(key: &str, value: &Value, path: &str) -> R<()> {
++    check_wire_length(key.len(), path)?;
++    checked_wire_lengths(value, &format!("{path}.{key}"))
++}
++
+ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+-    let check = |n: usize| {
+-        if u32::try_from(n).is_ok() {
+-            Ok(())
+-        } else {
+-            fail(path, "ENCODING_LIMIT: length exceeds u32")
+-        }
+-    };
+     match v {
+-        Value::String(s) => check(s.len())?,
++        Value::String(s) => check_wire_length(s.len(), path)?,
+         Value::Array(a) => {
+-            check(a.len())?;
++            check_wire_length(a.len(), path)?;
+             let mut result = Ok(());
+             let mut index = 0;
+             while index < a.len() {
+@@ -1447,14 +1453,10 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+             result?;
+         }
+         Value::Object(o) => {
+-            check(o.len())?;
++            check_wire_length(o.len(), path)?;
+             let mut result = Ok(());
+             for (k, v) in o {
+-                if let Err(error) = check(k.len()) {
+-                    result = Err(error);
+-                    break;
+-                }
+-                if let Err(error) = checked_wire_lengths(v, &format!("{path}.{k}")) {
++                if let Err(error) = checked_wire_object_entry(k, v, path) {
+                     result = Err(error);
+                     break;
+                 }

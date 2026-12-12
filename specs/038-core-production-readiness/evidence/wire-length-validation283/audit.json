@@ -1,0 +1,1447 @@
+{
+  "arms": {
+    "original": {
+      "scope": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1"
+        },
+        "start_from": "crate::wire::checked_wire_lengths",
+        "acquisition_wall_seconds": 600,
+        "translation_wall_seconds": 720,
+        "acquisition_file_bytes": 402653184,
+        "translation_address_bytes": 8589934592,
+        "max_owned_bytes": 3221225472,
+        "root_floor_bytes": 335544320,
+        "data_floor_bytes": 21474836480,
+        "translator": {
+          "bytes": 51553864,
+          "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+        }
+      },
+      "result": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1"
+        },
+        "input": {
+          "bytes": 1002764,
+          "sha256": "6480fed3a66135b5220ccb0f71e7061e6ce82d8541bd6be50d37d1b1b62dca3e"
+        },
+        "exit": 2,
+        "products": {}
+      },
+      "translation": {
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281control/translator",
+          "/translator",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281control/guard-control.llbc",
+          "/guard-control.llbc",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281control/generated",
+          "/output",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281control/tmp",
+          "/tmp",
+          "--chdir",
+          "/output",
+          "--setenv",
+          "TMPDIR",
+          "/tmp",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "LC_ALL",
+          "C.UTF-8",
+          "--setenv",
+          "OCAMLRUNPARAM",
+          "o=20,v=0x420",
+          "--setenv",
+          "LD_LIBRARY_PATH",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+          "--",
+          "/translator",
+          "-backend",
+          "lean",
+          "-warnings-as-errors",
+          "-emit-json",
+          "-strict-joins",
+          "-split-files",
+          "-gen-lib-entry",
+          "-dest",
+          "/output",
+          "/guard-control.llbc"
+        ],
+        "exit": 2,
+        "wall_seconds": 3.0058103850024054,
+        "stop": null,
+        "stdout": {
+          "bytes": 812,
+          "sha256": "be44420a28d65e6a283fb70557fbe083b305a1e474a5e2fa6b9f85e2c1dd3972"
+        },
+        "stderr": {
+          "bytes": 2246,
+          "sha256": "abe4cf582bd444acf5e6a27b48dce47c082f43f36030a9c0b3bafa0fe04a86e8"
+        }
+      },
+      "body_error_spans": [
+        [
+          "1439",
+          "1444"
+        ]
+      ]
+    },
+    "indexed-with-owned-keys": {
+      "scope": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "3cb1c7e24a4d7a84da7fc15c7c1d83ba800bc648"
+        },
+        "start_from": "crate::wire::checked_wire_lengths",
+        "acquisition_wall_seconds": 600,
+        "translation_wall_seconds": 720,
+        "acquisition_file_bytes": 402653184,
+        "translation_address_bytes": 8589934592,
+        "max_owned_bytes": 3221225472,
+        "root_floor_bytes": 335544320,
+        "data_floor_bytes": 21474836480,
+        "translator": {
+          "bytes": 51553864,
+          "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+        }
+      },
+      "result": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "3cb1c7e24a4d7a84da7fc15c7c1d83ba800bc648"
+        },
+        "input": {
+          "bytes": 1145727,
+          "sha256": "f7164f75c25317b8848d26ea26c9e4a247a106b489382ff76ddf4b9565351696"
+        },
+        "exit": 0,
+        "products": {
+          "Funs.lean": {
+            "bytes": 15941,
+            "sha256": "fa7d22193e49f9e32f187ea6052745b5d5090e4bc390d80d6c336a71faf7fe09"
+          },
+          "FunsExternal_Template.lean": {
+            "bytes": 10417,
+            "sha256": "ae8eba3ac259d87b013fc5fdce329933b97d897f1e94f6d5fde8524828c16874"
+          },
+          "Guard281.lean": {
+            "bytes": 35,
+            "sha256": "3d95c576a3598f7889e74a272b6ceb06ff58c041c4acdce543cf51052378c626"
+          },
+          "Types.lean": {
+            "bytes": 2076,
+            "sha256": "6bdff577f26069e8150d677b335ccc191666499121b93d0f828776784158be17"
+          },
+          "TypesExternal_Template.lean": {
+            "bytes": 1667,
+            "sha256": "a29f7f41fc17e26ca1d87ff871b12056243a52610ea672bb3dfba26277d5bfae"
+          },
+          "translation.json": {
+            "bytes": 22601,
+            "sha256": "4111abe1ebb5c89a4322e0cf2d9b3e25fac6d5adc08aa29a937bccedbe1624fb"
+          }
+        }
+      },
+      "translation": {
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/translator",
+          "/translator",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/guard281.llbc",
+          "/guard281.llbc",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/generated",
+          "/output",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/tmp",
+          "/tmp",
+          "--chdir",
+          "/output",
+          "--setenv",
+          "TMPDIR",
+          "/tmp",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "LC_ALL",
+          "C.UTF-8",
+          "--setenv",
+          "OCAMLRUNPARAM",
+          "o=20,v=0x420",
+          "--setenv",
+          "LD_LIBRARY_PATH",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+          "--",
+          "/translator",
+          "-backend",
+          "lean",
+          "-warnings-as-errors",
+          "-emit-json",
+          "-strict-joins",
+          "-split-files",
+          "-gen-lib-entry",
+          "-dest",
+          "/output",
+          "/guard281.llbc"
+        ],
+        "exit": 0,
+        "wall_seconds": 7.015252042001521,
+        "stop": null,
+        "stdout": {
+          "bytes": 429,
+          "sha256": "5d1e51ecde4acfabc8ff07acebeeb8c19fc3523f86a8681084b6986c1be5745b"
+        },
+        "stderr": {
+          "bytes": 2343,
+          "sha256": "d7e8dcabdf7dacf63984d8e98a35079d4a83d93c1b28c510c7f9276a8e07f654"
+        }
+      },
+      "body_error_spans": []
+    },
+    "indexed-arrays-only": {
+      "scope": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "cff85617584cb68458eab55ee4ee1581f517b041"
+        },
+        "start_from": "crate::wire::checked_wire_lengths",
+        "acquisition_wall_seconds": 600,
+        "translation_wall_seconds": 720,
+        "acquisition_file_bytes": 402653184,
+        "translation_address_bytes": 8589934592,
+        "max_owned_bytes": 3221225472,
+        "root_floor_bytes": 335544320,
+        "data_floor_bytes": 21474836480,
+        "translator": {
+          "bytes": 51553864,
+          "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+        }
+      },
+      "result": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "cff85617584cb68458eab55ee4ee1581f517b041"
+        },
+        "input": {
+          "bytes": 983785,
+          "sha256": "9bb2721f6eb159944f244026636649b9389b47158d11bca5b12637f15ae36370"
+        },
+        "exit": 2,
+        "products": {}
+      },
+      "translation": {
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated282/translator",
+          "/translator",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated282/guard282.llbc",
+          "/guard282.llbc",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated282/generated",
+          "/output",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated282/tmp",
+          "/tmp",
+          "--chdir",
+          "/output",
+          "--setenv",
+          "TMPDIR",
+          "/tmp",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "LC_ALL",
+          "C.UTF-8",
+          "--setenv",
+          "OCAMLRUNPARAM",
+          "o=20,v=0x420",
+          "--setenv",
+          "LD_LIBRARY_PATH",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+          "--",
+          "/translator",
+          "-backend",
+          "lean",
+          "-warnings-as-errors",
+          "-emit-json",
+          "-strict-joins",
+          "-split-files",
+          "-gen-lib-entry",
+          "-dest",
+          "/output",
+          "/guard282.llbc"
+        ],
+        "exit": 2,
+        "wall_seconds": 3.506701267004246,
+        "stop": null,
+        "stdout": {
+          "bytes": 807,
+          "sha256": "7342eea56151d414a4f5ba9a65f086a2f200f82e5bfc1f1f8b7a683f3e198c6d"
+        },
+        "stderr": {
+          "bytes": 2162,
+          "sha256": "e984b9266312142b18581077ecc5a1883ab8aa20c8f0a80c9e0d3b66286661c3"
+        }
+      },
+      "body_error_spans": [
+        [
+          "1452",
+          "1461"
+        ]
+      ]
+    },
+    "borrowed-single-pass-entry-worker": {
+      "scope": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "e83cf81604ccb20ba670bddf97af098370796ef8"
+        },
+        "start_from": "crate::wire::checked_wire_lengths",
+        "acquisition_wall_seconds": 600,
+        "translation_wall_seconds": 720,
+        "acquisition_file_bytes": 402653184,
+        "translation_address_bytes": 8589934592,
+        "max_owned_bytes": 3221225472,
+        "root_floor_bytes": 335544320,
+        "data_floor_bytes": 21474836480,
+        "translator": {
+          "bytes": 51553864,
+          "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+        }
+      },
+      "result": {
+        "source": {
+          "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+          "tree": "e83cf81604ccb20ba670bddf97af098370796ef8"
+        },
+        "input": {
+          "bytes": 925176,
+          "sha256": "6fe4d3f650cb9249813b7f6b4dd2f0d9fc8ad96ee29973d136b4d66fd0b111c8"
+        },
+        "exit": 2,
+        "products": {}
+      },
+      "translation": {
+        "argv": [
+          "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+          "--unshare-all",
+          "--die-with-parent",
+          "--new-session",
+          "--clearenv",
+          "--dev",
+          "/dev",
+          "--proc",
+          "/proc",
+          "--ro-bind",
+          "/nix/store",
+          "/nix/store",
+          "--ro-bind",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/translator",
+          "/translator",
+          "--ro-bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/guard283.llbc",
+          "/guard283.llbc",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/generated",
+          "/output",
+          "--bind",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/tmp",
+          "/tmp",
+          "--chdir",
+          "/output",
+          "--setenv",
+          "TMPDIR",
+          "/tmp",
+          "--setenv",
+          "TZ",
+          "UTC",
+          "--setenv",
+          "LC_ALL",
+          "C.UTF-8",
+          "--setenv",
+          "OCAMLRUNPARAM",
+          "o=20,v=0x420",
+          "--setenv",
+          "LD_LIBRARY_PATH",
+          "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+          "--",
+          "/translator",
+          "-backend",
+          "lean",
+          "-warnings-as-errors",
+          "-emit-json",
+          "-strict-joins",
+          "-split-files",
+          "-gen-lib-entry",
+          "-dest",
+          "/output",
+          "/guard283.llbc"
+        ],
+        "exit": 2,
+        "wall_seconds": 2.50496125400241,
+        "stop": null,
+        "stdout": {
+          "bytes": 807,
+          "sha256": "049e90d20469536d802e1125aaa53357146231195953b9ad4c6f7ce0458ec8d8"
+        },
+        "stderr": {
+          "bytes": 2246,
+          "sha256": "8d57e7659bf5d871f90f57e264ea12c186b3a693d0c0a7c7852961503d79b5a1"
+        }
+      },
+      "body_error_spans": [
+        [
+          "1458",
+          "1463"
+        ]
+      ]
+    }
+  },
+  "native": {
+    "indexed-with-owned-keys": {
+      "source": {
+        "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "parent_tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+        "tree": "3cb1c7e24a4d7a84da7fc15c7c1d83ba800bc648",
+        "paths": [
+          "crates/behavior-core/src/admit/bounds.rs",
+          "crates/behavior-core/src/admit/graph.rs",
+          "crates/behavior-core/src/admit/hash.rs",
+          "crates/behavior-core/src/admit/mod.rs",
+          "crates/behavior-core/src/admit/resolve.rs",
+          "crates/behavior-core/src/admit/typecheck.rs",
+          "crates/behavior-core/src/decimal.rs",
+          "crates/behavior-core/src/exact.rs",
+          "crates/behavior-core/src/pretty.rs",
+          "crates/behavior-core/src/semantic/expr.rs",
+          "crates/behavior-core/src/semantic/module.rs",
+          "crates/behavior-core/src/semantic/types.rs",
+          "crates/behavior-core/src/wire.rs"
+        ]
+      },
+      "reduced_bound": 4,
+      "comparisons": 36820,
+      "threshold_actual": 4294967295,
+      "harness": {
+        "bytes": 3958,
+        "sha256": "1c01d4d0fb63447988f55ec4d08b0cbd0cbcbe01a0484cf763bb9d179fd4d535"
+      },
+      "arms": {
+        "baseline": {
+          "mode": "native-threshold",
+          "fragment": {
+            "bytes": 1417,
+            "sha256": "c8df4e4c5de4b862935e581efd9a05fffa4e5a2af598415089093284d69cd675"
+          },
+          "executable": {
+            "bytes": 4647880,
+            "sha256": "6afc70854152e60d015cbb08fc7abd91d3b8495ec35e3e07108834e8b8801b5c"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/baseline-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.10296602499875,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/baseline-length",
+              "native-threshold"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.2417888269992545,
+            "log": {
+              "bytes": 79,
+              "sha256": "5f69bce92a528061d0d5aae9ba50d83d3076b1a7e7b54bbfba838d798116bb60"
+            }
+          }
+        },
+        "indexed": {
+          "mode": "native-threshold",
+          "fragment": {
+            "bytes": 1890,
+            "sha256": "8b66c3721753067407753d7e29401e6405ba8134d92ee5c37e497fc3b5dcdc54"
+          },
+          "executable": {
+            "bytes": 4649000,
+            "sha256": "9e9717d60d520191a6dadb5f98c4476dd4da959551d8ce75b53c28494c759e7b"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/indexed-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1421040069981245,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/indexed-length",
+              "native-threshold"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.272314847999951,
+            "log": {
+              "bytes": 79,
+              "sha256": "5f69bce92a528061d0d5aae9ba50d83d3076b1a7e7b54bbfba838d798116bb60"
+            }
+          }
+        },
+        "baseline-bounded": {
+          "mode": "bounded",
+          "fragment": {
+            "bytes": 1427,
+            "sha256": "35428cd6d201599847e2f244f2302f3b638e897b0e5c3ce62d3cc639099f3a61"
+          },
+          "executable": {
+            "bytes": 4647864,
+            "sha256": "c8ab6b7f46f4f2a42502fa8614e5492991d6f23c657ce27f6f063fcc996bbc42"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/baseline-bounded-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1230062690010527,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/baseline-bounded-length",
+              "bounded"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1046198819967685,
+            "log": {
+              "bytes": 78,
+              "sha256": "ec543d1ad7e0d4c385bc9ca5ddf5483c38b09b3266e49e25c564c75b15c93f05"
+            }
+          }
+        },
+        "indexed-bounded": {
+          "mode": "bounded",
+          "fragment": {
+            "bytes": 1900,
+            "sha256": "9f1482bab9d83cf15371865d0f134e97057d8c0ff6aa92e509e069c604a1e1be"
+          },
+          "executable": {
+            "bytes": 4648984,
+            "sha256": "8a8179d9579b122872ed63b81c0abb41eda512153b5fb5bebd1766d6f61a1b7f"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/indexed-bounded-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1085748109981068,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/indexed-bounded-length",
+              "bounded"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1040936540011899,
+            "log": {
+              "bytes": 78,
+              "sha256": "ec543d1ad7e0d4c385bc9ca5ddf5483c38b09b3266e49e25c564c75b15c93f05"
+            }
+          }
+        },
+        "reverse-bounded": {
+          "mode": "bounded",
+          "fragment": {
+            "bytes": 1914,
+            "sha256": "cb31d20cdd37023efc3a3175375e5f95e61ca49311a3748b35a34a36c05008e2"
+          },
+          "executable": {
+            "bytes": 4649096,
+            "sha256": "b217ee2df3670272e88a9a21d303313fbc8c2d541148cde4f75639ac71d156a8"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/reverse-bounded-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.102418218004459,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/reverse-bounded-length",
+              "bounded"
+            ],
+            "exit": 101,
+            "elapsed_seconds": 1.1102930510023725,
+            "log": {
+              "bytes": 512,
+              "sha256": "e83664528e2266d4389770346619858f57fae35d43f9572456c65db95993caa3"
+            }
+          }
+        }
+      }
+    },
+    "borrowed-single-pass-entry-worker": {
+      "source": {
+        "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "parent_tree": "cff85617584cb68458eab55ee4ee1581f517b041",
+        "tree": "e83cf81604ccb20ba670bddf97af098370796ef8",
+        "paths": [
+          "crates/behavior-core/src/admit/bounds.rs",
+          "crates/behavior-core/src/admit/graph.rs",
+          "crates/behavior-core/src/admit/hash.rs",
+          "crates/behavior-core/src/admit/mod.rs",
+          "crates/behavior-core/src/admit/resolve.rs",
+          "crates/behavior-core/src/admit/typecheck.rs",
+          "crates/behavior-core/src/decimal.rs",
+          "crates/behavior-core/src/exact.rs",
+          "crates/behavior-core/src/pretty.rs",
+          "crates/behavior-core/src/semantic/expr.rs",
+          "crates/behavior-core/src/semantic/module.rs",
+          "crates/behavior-core/src/semantic/types.rs",
+          "crates/behavior-core/src/wire.rs"
+        ]
+      },
+      "reduced_bound": 4,
+      "comparisons": 36820,
+      "threshold_actual": 4294967295,
+      "harness": {
+        "bytes": 4242,
+        "sha256": "cc427e45b79aa25ef33be7c5c7f2a6ceb0581cfa35c72537b65f1fb94b0cafdc"
+      },
+      "arms": {
+        "baseline": {
+          "mode": "native-threshold",
+          "fragment": {
+            "bytes": 1417,
+            "sha256": "c8df4e4c5de4b862935e581efd9a05fffa4e5a2af598415089093284d69cd675"
+          },
+          "executable": {
+            "bytes": 4649272,
+            "sha256": "744038b0acb94909150fde7728cdb8382795820bd6cb7ec56c4b52ee2e9ee609"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/baseline-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0813450509958784,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/baseline-length",
+              "native-threshold"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 3.18099265100318,
+            "log": {
+              "bytes": 88,
+              "sha256": "081903dd64ef74ecc7d7403ef11f5f5a45f4eec6cd430b547ec693a67d752c31"
+            }
+          }
+        },
+        "indexed": {
+          "mode": "native-threshold",
+          "fragment": {
+            "bytes": 1561,
+            "sha256": "4842ccfdb77e04bba8218c21978e8cf0af4af5ccfaf86dcc160629988789527d"
+          },
+          "executable": {
+            "bytes": 4649344,
+            "sha256": "81536b82f34a221774ce6e33e97d0f71949d3233f4a99c5ac6bd76ba8460ba7a"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/indexed-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0598332719964674,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/indexed-length",
+              "native-threshold"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 3.175231903005624,
+            "log": {
+              "bytes": 88,
+              "sha256": "081903dd64ef74ecc7d7403ef11f5f5a45f4eec6cd430b547ec693a67d752c31"
+            }
+          }
+        },
+        "baseline-bounded": {
+          "mode": "bounded",
+          "fragment": {
+            "bytes": 1427,
+            "sha256": "35428cd6d201599847e2f244f2302f3b638e897b0e5c3ce62d3cc639099f3a61"
+          },
+          "executable": {
+            "bytes": 4649288,
+            "sha256": "cfa706e6f59d1c65e43cbd92769d21bbe3c6f2cf21926cc8435cc3b4cf4a4185"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/baseline-bounded-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0621532649965957,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/baseline-bounded-length",
+              "bounded"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0598738320040866,
+            "log": {
+              "bytes": 78,
+              "sha256": "ec543d1ad7e0d4c385bc9ca5ddf5483c38b09b3266e49e25c564c75b15c93f05"
+            }
+          }
+        },
+        "indexed-bounded": {
+          "mode": "bounded",
+          "fragment": {
+            "bytes": 1571,
+            "sha256": "5bf420f92b36ec76e61795f05f0a3997883dbc63c8923bbe0a9a94183bcd211d"
+          },
+          "executable": {
+            "bytes": 4649352,
+            "sha256": "317c1d6d3f81bbd12f65c88fab60b85db4bce6539a49acf5076563a4c5510de7"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/indexed-bounded-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0668247259964119,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/indexed-bounded-length",
+              "bounded"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0622719370003324,
+            "log": {
+              "bytes": 78,
+              "sha256": "ec543d1ad7e0d4c385bc9ca5ddf5483c38b09b3266e49e25c564c75b15c93f05"
+            }
+          }
+        },
+        "reverse-bounded": {
+          "mode": "bounded",
+          "fragment": {
+            "bytes": 1585,
+            "sha256": "c465b13a29471cc9e4e09905862db7a4cc4abec72eafcb76266e8da273931565"
+          },
+          "executable": {
+            "bytes": 4649552,
+            "sha256": "38fc035b3987b48fd35578d695145b228338b2f8e628bf0aba870ccaf010b538"
+          },
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/wire_length_oracle.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/reverse-bounded-length"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.0627706780069275,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated283/reverse-bounded-length",
+              "bounded"
+            ],
+            "exit": 101,
+            "elapsed_seconds": 1.0642986110033235,
+            "log": {
+              "bytes": 512,
+              "sha256": "94f8c3c2f8164195c80893ce9ef39cad379b7c5891e1c0e444a72c263e2b75f6"
+            }
+          }
+        }
+      }
+    }
+  },
+  "tests": {
+    "tree": "3cb1c7e24a4d7a84da7fc15c7c1d83ba800bc648",
+    "receipt": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 295.4835573490054,
+      "log": {
+        "bytes": 62722,
+        "sha256": "1ea295363f67c9772841a593d3f4a2abb206bb43e7a7bacc91bbf21e5f99c159"
+      }
+    },
+    "passed": 568,
+    "ignored": 2
+  },
+  "admission": {
+    "variant": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "parent_tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+      "tree": "3cb1c7e24a4d7a84da7fc15c7c1d83ba800bc648",
+      "paths": [
+        "crates/behavior-core/src/admit/bounds.rs",
+        "crates/behavior-core/src/admit/graph.rs",
+        "crates/behavior-core/src/admit/hash.rs",
+        "crates/behavior-core/src/admit/mod.rs",
+        "crates/behavior-core/src/admit/resolve.rs",
+        "crates/behavior-core/src/admit/typecheck.rs",
+        "crates/behavior-core/src/decimal.rs",
+        "crates/behavior-core/src/exact.rs",
+        "crates/behavior-core/src/pretty.rs",
+        "crates/behavior-core/src/semantic/expr.rs",
+        "crates/behavior-core/src/semantic/module.rs",
+        "crates/behavior-core/src/semantic/types.rs",
+        "crates/behavior-core/src/wire.rs"
+      ]
+    },
+    "scenarios": 202,
+    "baseline": {
+      "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+    },
+    "fixture_publication": "2127399e4ff6c600a8f367e5dabab52f85eb3e7e",
+    "inputs": {
+      "admission_probe082_main.rs": {
+        "bytes": 279,
+        "sha256": "d71c81b437af2b108dabb9593baae63389244d33278a488768eb8456e233a9e3"
+      },
+      "admission_probe082.rs": {
+        "bytes": 2127,
+        "sha256": "6757937c5c469e94d4049ada4b5231da4c07bf74b8e9745ca08ba5c4454b240a"
+      },
+      "corpus.json": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      }
+    },
+    "arms": {
+      "baseline": {
+        "compile": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/admission_probe082_main.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/baseline-admission"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 2.2194433039985597,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/baseline-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1126151579956058,
+          "log": {
+            "bytes": 15839470,
+            "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+          }
+        },
+        "executable": {
+          "bytes": 6714208,
+          "sha256": "b6c70107a5b8da8bff6e48edcfaacc460573b0e645ce67b4a4e9c11464836feb"
+        },
+        "core": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "bytes": 15858452,
+          "sha256": "5f02e1d9a89ae1647c1e9f484ca943c651c866701d4571edfccbdb77d5333604"
+        }
+      },
+      "variant": {
+        "compile": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/native-target/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/admission_probe082_main.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/variant-admission"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 2.2201161940029124,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/variant-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1126717339939205,
+          "log": {
+            "bytes": 15839470,
+            "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+          }
+        },
+        "executable": {
+          "bytes": 6667600,
+          "sha256": "1618acee09dd1b344cbdb294659a75bf8f7b2b4c4149b80a3c42044ae2b4c42f"
+        },
+        "core": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "bytes": 15677214,
+          "sha256": "3ee0f0a1dcc232ed892b272d3e1dfd2182fbcaec0ae93d81b6937ce2fa39002c"
+        }
+      }
+    }
+  },
+  "kernel": {
+    "check": {
+      "exit": 0,
+      "elapsed_seconds": 7.847619581996696,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/ReplayGuard.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "3ec7a94e58dd4fbd3333441fdf58331db191c0298e7c86977c0ca874a5812195"
+      }
+    },
+    "bad_term": {
+      "exit": 1,
+      "elapsed_seconds": 6.341773296000611,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/ReplayGuard.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 698,
+        "sha256": "6fdaf2a6874d53c03e334dd23b3e3beb248a0a094948cfd56c8c009224a98dd0"
+      }
+    },
+    "roots": 9,
+    "declarations": 4531
+  },
+  "mutated_code": {
+    "original": {
+      "bytes": 15941,
+      "sha256": "fa7d22193e49f9e32f187ea6052745b5d5090e4bc390d80d6c336a71faf7fe09"
+    },
+    "mutant": {
+      "bytes": 15949,
+      "sha256": "b3f090e7feacffe7c0707cc5bed5545b2d0269bdd75c1552d013045ec9ceaff7"
+    },
+    "expected_contract": {
+      "bytes": 6732,
+      "sha256": "c73f819bbf28074937a85bdca3c302430c5fa0c40309d987ce85c412d666b9b5"
+    },
+    "rejected_output": {
+      "bytes": 4506,
+      "sha256": "7a6a5ee8e6a1636e5dac3f5f765b0e544447e050159c17fa4cde174c7df0c4da"
+    }
+  },
+  "lean_compilation": {
+    "Guard281-TypesExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.8310994839994237,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/Guard281/TypesExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/Guard281/TypesExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1696,
+        "sha256": "03910baa717796001cd4acfa54d315590297fe409f0a54c1e3d1da6d86671ead"
+      },
+      "product": {
+        "bytes": 37800,
+        "sha256": "965a55916b9f4c40b15f2113f7bb97075e5f68b7ead842b191c098635fe09d74"
+      }
+    },
+    "Guard281-Types": {
+      "exit": 0,
+      "elapsed_seconds": 2.883215205001761,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/Guard281/Types.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/Guard281/Types.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 2076,
+        "sha256": "6bdff577f26069e8150d677b335ccc191666499121b93d0f828776784158be17"
+      },
+      "product": {
+        "bytes": 295624,
+        "sha256": "154e04586ac85cfc2fa383bb35ae88342ffc9b1a7f10898eb1c09dc8eb1ebb8a"
+      }
+    },
+    "Guard281-LoopMonotonicity": {
+      "exit": 0,
+      "elapsed_seconds": 2.7794229950013687,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/Guard281/LoopMonotonicity.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/Guard281/LoopMonotonicity.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 2000,
+        "sha256": "80249febeb842377b63585593d2594c45be3435486f5e33e0c18c19a1be5f92f"
+      },
+      "product": {
+        "bytes": 18048,
+        "sha256": "eca93013064899a311002ce461f0c8a990bbcc89540d143914e95e123d8dee2e"
+      }
+    },
+    "Guard281-FunsExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.78291256299417,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/Guard281/FunsExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/Guard281/FunsExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 10457,
+        "sha256": "ebd1605707ba0dfe5f43690df6763760b559f4436252899d531cd339284bf4d7"
+      },
+      "product": {
+        "bytes": 23200,
+        "sha256": "58ead1a72c2c207519952235efba583162df606e7765cd5100d400df3b1b106e"
+      }
+    },
+    "Guard281-Funs": {
+      "exit": 0,
+      "elapsed_seconds": 3.389371311001014,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/Guard281/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/Guard281/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 15941,
+        "sha256": "fa7d22193e49f9e32f187ea6052745b5d5090e4bc390d80d6c336a71faf7fe09"
+      },
+      "product": {
+        "bytes": 140208,
+        "sha256": "7a91c6258aa32218db8f6fa60ab76e70e9ab37c5e29775dfb9927b188c351e9f"
+      }
+    },
+    "GuardContract": {
+      "exit": 0,
+      "elapsed_seconds": 2.8772853409973322,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/GuardContract.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/GuardContract.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 6732,
+        "sha256": "c73f819bbf28074937a85bdca3c302430c5fa0c40309d987ce85c412d666b9b5"
+      },
+      "product": {
+        "bytes": 88984,
+        "sha256": "ede9c8042c3ed1c3417e8164f4a4c868f12b4e9879f49dd77173ce435fb70fdd"
+      }
+    },
+    "Guard281-FunsWrongGuard": {
+      "exit": 0,
+      "elapsed_seconds": 3.128054611996049,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/Guard281/FunsWrongGuard.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/Guard281/FunsWrongGuard.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 15949,
+        "sha256": "b3f090e7feacffe7c0707cc5bed5545b2d0269bdd75c1552d013045ec9ceaff7"
+      },
+      "product": {
+        "bytes": 140232,
+        "sha256": "5b19a5cf8fe49f2fcf544042dda7317c8daf8d5a9967e22afc19490c3243e133"
+      }
+    },
+    "GuardContractWrong": {
+      "exit": 1,
+      "elapsed_seconds": 3.629418693999469,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/compiled/GuardContractWrong.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated281/project/GuardContractWrong.lean"
+      ],
+      "log": {
+        "bytes": 4506,
+        "sha256": "7a6a5ee8e6a1636e5dac3f5f765b0e544447e050159c17fa4cde174c7df0c4da"
+      },
+      "source": {
+        "bytes": 6742,
+        "sha256": "9c93225fcfd6007f793660adafc428532116cffe59666e1e3924812855e0f27f"
+      }
+    }
+  }
+}
