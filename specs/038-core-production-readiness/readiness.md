@@ -350,6 +350,8 @@ Stage 414 verifies the actual zero separator and both lifecycle identity encoder
 
 Stage 417 confirms independent shared and mutable context regions in the compiler input. The private creation identity helper preserves 175 exact native outcomes and 11 tests. Full lifecycle extraction still stops in creation-field validation. [Creation identity admission](status-417-creation-identity-admission.md)
 
+Stage 422 composes exact field order, hash projection and the tagged digest in the actual creation-product record under explicit primitive contracts. The follow-up native tree matches 175 admission observations and 184 lifecycle identity outcomes. [Creation product composition](status-422-creation-product-proof.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
