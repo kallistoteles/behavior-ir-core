@@ -400,9 +400,11 @@ Stage 489 repeats strict recursive translation on a distinct Rust trial. It stil
 
 Stage 491 compares the recursive trial directly with the integrated release on 378 complete public cases and repeats 356 earlier comparisons and 39 native tests. Strict recursive translation reports one primary diagnostic at the ordered arguments of a derived call. [Direct release comparison](status-491-recursive-release-comparison.md)
 
+Stage 492 moves the sole strict recursive translator diagnostic from derived-argument checking to the membership literal loop and binds 14 actual call routes. The trial agrees with 432 complete integrated-release observations, plus 356 prior comparisons and all 39 targeted tests. [Ordered derived-call admission](status-492-derived-admission-order.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. On the admission proof, the operator routes, error products and Count result are linked under the named child expression and query obligations. The latest strict recursive acquisition localizes one primary translator diagnostic in the derived argument loop. [Current recursive result](status-491-recursive-release-comparison.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. On the admission proof, the operator routes, error products and Count result are linked under the named child expression and query obligations. The latest strict recursive acquisition localizes one primary translator diagnostic in the membership literal loop. [Current recursive result](status-492-derived-admission-order.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
