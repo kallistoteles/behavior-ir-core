@@ -1,0 +1,24 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index ae7d242d..55c9926c 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1451,16 +1451,16 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+             let mut result = Ok(());
+             let mut names = Vec::with_capacity(o.len());
+             for (name, _) in o {
+-                names.push(name.clone());
++                names.push(name);
+             }
+             let mut index = 0;
+             while index < names.len() {
+-                let key = &names[index];
++                let key = names[index];
+                 if let Err(error) = check(key.len()) {
+                     result = Err(error);
+                     break;
+                 }
+-                // The traversal copies keys from this same immutable object.
++                // The indexed keys borrow from this same immutable object.
+                 let value = o.get(key).expect("key from source object");
+                 if let Err(error) = checked_wire_lengths(value, &format!("{path}.{key}")) {
+                     result = Err(error);

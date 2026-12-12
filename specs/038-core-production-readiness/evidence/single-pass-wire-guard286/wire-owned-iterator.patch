@@ -1,0 +1,37 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 1eb7c32c..d11debef 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1431,13 +1431,16 @@ fn check_wire_length(n: usize, path: &str) -> R<()> {
+     }
+ }
+ 
+-fn checked_wire_object_next(iter: &mut serde_json::map::Iter<'_>, path: &str) -> R<bool> {
++fn checked_wire_object_next<'a>(
++    mut iter: serde_json::map::Iter<'a>,
++    path: &str,
++) -> R<Option<serde_json::map::Iter<'a>>> {
+     let Some((key, value)) = iter.next() else {
+-        return Ok(false);
++        return Ok(None);
+     };
+     check_wire_length(key.len(), path)?;
+     checked_wire_lengths(value, &format!("{path}.{key}"))?;
+-    Ok(true)
++    Ok(Some(iter))
+ }
+ 
+ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+@@ -1461,9 +1464,9 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+             let mut result = Ok(());
+             let mut iter = o.iter();
+             loop {
+-                match checked_wire_object_next(&mut iter, path) {
+-                    Ok(true) => {}
+-                    Ok(false) => break,
++                match checked_wire_object_next(iter, path) {
++                    Ok(Some(remaining)) => iter = remaining,
++                    Ok(None) => break,
+                     Err(error) => {
+                         result = Err(error);
+                         break;
