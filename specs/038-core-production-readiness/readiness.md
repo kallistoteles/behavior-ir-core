@@ -308,7 +308,7 @@ Stages 302–303 check command framing under explicit library models, match 33 c
 
 Stages 310–311 match 1,036 migration cases, 46 candidate-binding cases, 202 complete admissions and 512 graph cases against distinct native builds. Six focused Lean laws replay under the declared dependencies. Whole-admission translation still fails with 29 primary diagnostics, down from 35. [Ordered type-checking](status-311-ordered-typecheck.md)
 
-Stages 312–313 check full command payload membership under explicit map correspondence and key uniqueness premises. The staged code matches 513 complete observations and 58 command and legacy tests per build. Whole admission remains open after an interrupted translation. [Exact payload membership](status-313-command-payload-membership.md)
+Stages 312–313 check full command payload membership under explicit map correspondence and key uniqueness premises. The staged code matches 513 complete observations and 58 command and legacy tests per build. The bounded whole-admission replay exits 2 with 27 primary diagnostics and no Lean files. [Exact payload membership](status-313-command-payload-membership.md)
 
 ## Immediate implementation boundary
 
