@@ -1,0 +1,7 @@
+# Stage 454 — Whole lifecycle Lean build
+
+The complete lifecycle translation builds in Lean on exact Rust tree `7b0c0c9079ecf6834dd0a349db79a69521990873`. The additional explicit boundary is the recursive expression copy. The expression checker, expression formatter, type display and SHA-256 remain explicit boundaries. Acquisition confirms each of the five opaque bodies, and the lifecycle driver, entry decisions and conflict scans remain transparent. The same two recorded positive external map representations supply the Lean type models. [Previous extraction and native validation](status-450-complete-lifecycle-extraction.md)
+
+The existing field-fold and diagnostic proofs were checked again against this same complete generated module. Only their imports change. A fresh kernel checks four roots, covering the supplied-field loop, its complete return path, the diagnostic append and the exact reserved-identity refusal. Their audited axiom sets match the earlier checks. The substituted-proof control fails. [Independent archive verifier and replay evidence](evidence/lifecycle454/)
+
+The whole module build makes the full lifecycle emitter output available to subsequent proofs. The semantic correspondence of the surrounding lifecycle loop and entry decisions, the refinement of the five explicit boundaries, the other Core relations, and deployment qualification remain open. [Current production-readiness matrix](readiness.md)
