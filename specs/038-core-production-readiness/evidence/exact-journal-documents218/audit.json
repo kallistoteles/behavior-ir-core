@@ -1,0 +1,83 @@
+{
+  "format": "core038.exact-journal-document218.v1",
+  "candidate": {
+    "commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+    "parent": "252595479a8ee3b5f398b4cda0e72c9e8778bbf3",
+    "changed": [
+      "crates/behavior-store/src/journal.rs",
+      "crates/behavior-store/tests/journal_backend.rs"
+    ]
+  },
+  "regression": {
+    "before": "typed recovery support retained after refused commit",
+    "after": "support absent and exact original response recoverable on ID reuse"
+  },
+  "journal_integration": {
+    "exe": {
+      "bytes": 16166752,
+      "sha256": "39d2307d68f01960b2a349db066fbe1769bb108176f2ef6e2a53e2a9e74174a9"
+    },
+    "mount": [
+      "/data",
+      "ext4",
+      "/dev/vdb"
+    ],
+    "threads": 1,
+    "passed": 28,
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+    "oracle": "Journal integration test executable built by the successful regression run"
+  },
+  "guard_source_binding": {
+    "format": "core038.exact-document-source218.v1",
+    "base_commit": "252595479a8ee3b5f398b4cda0e72c9e8778bbf3",
+    "files": {
+      "crates/behavior-store/src/journal.rs": {
+        "bytes": 56965,
+        "sha256": "e382529151d430b5cacfc9ddd48424aeb5cfbe2329b4e0b8de4caaa042cf34cc"
+      },
+      "crates/behavior-core/src/canonical.rs": {
+        "bytes": 9883,
+        "sha256": "2f7ee065e67887d309c34ed7664576a19a9a872afc06cac247235c978d375022"
+      },
+      "crates/behavior-store/tests/journal_backend.rs": {
+        "bytes": 70217,
+        "sha256": "d56a0a1c71117841390fbd95e1d6110db27e8e7dbfc71d78ff86b549c4d73ca7"
+      }
+    },
+    "branches": [
+      "genesis",
+      "operation support",
+      "migration support"
+    ],
+    "physical_schedule": [
+      "validate_reader()?;",
+      ".create_new(true)",
+      "file.sync_all().map_err(error)?;",
+      "std::fs::rename(&temp, &destination).map_err(error)?;",
+      "self.directory.sync_all().map_err(error)?;"
+    ],
+    "codec_premise": "Strict decoding the canonical text equals normalizing the corresponding JSON Value.",
+    "proof_scope": "Exact typed document admission at the Journal writer boundary under the named codec and I/O premises."
+  },
+  "scoped_lean_roots": [
+    "exact_result",
+    "rejection_preserves_media",
+    "exact_durable_result"
+  ],
+  "canonical_progress_at_publication": {
+    "phase": "canonical",
+    "pid": 179441,
+    "status": "running",
+    "observed_live": true,
+    "observed_gates": [
+      "gates: cargo fmt",
+      "gates: clippy",
+      "gates: cargo test"
+    ],
+    "source_tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+    "observed_utc": "2026-12-12T01:27:27.792109+00:00"
+  },
+  "whole_p5_qualified": false,
+  "resident_p95_acceptance": false
+}
