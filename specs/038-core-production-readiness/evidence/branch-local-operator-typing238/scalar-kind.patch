@@ -1,0 +1,15 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -454,10 +454,10 @@
+             let b = &operands[1];
+             Some(match (kind(a), kind(b)) {
+                 (K::Unit(n, e), K::Num) | (K::Num, K::Unit(n, e)) => {
+-                    let scalar = if matches!(kind(a), K::Num) { a } else { b };
++                    let scalar_is_int = *a == Type::Int || *b == Type::Int;
+                     if !n.has(ops::SCALE) {
+                         Err(OpNotAllowed)
+-                    } else if !e && *scalar == Type::Int && n.scale.is_some() {
++                    } else if !e && scalar_is_int && n.scale.is_some() {
+                         // F × I stays on the grid.
+                         Ok((Type::Nominal(n.clone()), keep2()))
+                     } else {

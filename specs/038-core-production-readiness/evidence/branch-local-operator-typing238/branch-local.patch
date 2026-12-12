@@ -1,0 +1,189 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -393,46 +393,46 @@
+             _ => {}
+         }
+     }
+-    enum OperandRefs<'a> {
+-        One(&'a Type),
+-        Two(&'a Type, &'a Type),
+-        Other,
+-    }
+-    let refs = match operands.len() {
+-        1 => OperandRefs::One(&operands[0]),
+-        2 => OperandRefs::Two(&operands[0], &operands[1]),
+-        _ => OperandRefs::Other,
+-    };
+-    match (sig, refs) {
+-        (OpSig::Wrap(n), OperandRefs::One(a)) if n.scale.is_some() => Some(match kind(a) {
+-            // An integer is on every grid (range-checked at runtime).
+-            _ if *a == Type::Int => Ok((Type::Nominal(n.clone()), vec![Conv::ToDecimal])),
+-            // Attaching the unit to an exact ratio is lossless (the result stays exact).
+-            K::Ratio => Ok((exact_of(n), vec![Conv::Keep])),
+-            // A decimal or exact value may be off the grid: narrowing needs a rescale.
+-            _ if matches!(a, Type::Decimal | Type::Exact(_)) => Err(LossyConversion),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Wrap(n), OperandRefs::One(Type::Exact(Unit::Dimensionless)))
+-            if n.underlying == Prim::Decimal =>
++    match (sig, operands.len()) {
++        (OpSig::Wrap(n), 1) if n.scale.is_some() => {
++            let a = &operands[0];
++            Some(match kind(a) {
++                // An integer is on every grid (range-checked at runtime).
++                _ if *a == Type::Int => Ok((Type::Nominal(n.clone()), vec![Conv::ToDecimal])),
++                // Attaching the unit to an exact ratio is lossless (the result stays exact).
++                K::Ratio => Ok((exact_of(n), vec![Conv::Keep])),
++                // A decimal or exact value may be off the grid: narrowing needs a rescale.
++                _ if matches!(a, Type::Decimal | Type::Exact(_)) => Err(LossyConversion),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Wrap(n), 1)
++            if matches!(operands[0], Type::Exact(Unit::Dimensionless))
++                && n.underlying == Prim::Decimal =>
+         {
+             Some(Ok((exact_of(n), vec![Conv::Keep])))
+         }
+         (OpSig::Cmp(_), _) if !cmp_engaged => None,
+         (OpSig::Arith(_), _) if !arith_engaged => None,
+-        (OpSig::Cmp(c), OperandRefs::Two(a, b)) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
+-            (K::Unit(x, _), K::Unit(..)) => {
+-                if matches!(c, CmpOp::Eq | CmpOp::Ne) || x.has(ops::ORDER) {
+-                    Ok((Type::Bool, keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
+-                }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((Type::Bool, keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Arith(ArithOp::Add | ArithOp::Sub), OperandRefs::Two(a, b)) => {
++        (OpSig::Cmp(c), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
++                (K::Unit(x, _), K::Unit(..)) => {
++                    if matches!(c, CmpOp::Eq | CmpOp::Ne) || x.has(ops::ORDER) {
++                        Ok((Type::Bool, keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
++                }
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((Type::Bool, keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Arith(ArithOp::Add | ArithOp::Sub), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
+             Some(match (kind(a), kind(b)) {
+                 (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
+                 (K::Unit(x, ea), K::Unit(_, eb)) => {
+@@ -449,51 +449,60 @@
+                 _ => Err(TypeMismatch),
+             })
+         }
+-        (OpSig::Arith(ArithOp::Mul), OperandRefs::Two(a, b)) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(n, e), K::Num) | (K::Num, K::Unit(n, e)) => {
+-                let scalar = if matches!(kind(a), K::Num) { a } else { b };
+-                if !n.has(ops::SCALE) {
+-                    Err(OpNotAllowed)
+-                } else if !e && *scalar == Type::Int && n.scale.is_some() {
+-                    // F × I stays on the grid.
+-                    Ok((Type::Nominal(n.clone()), keep2()))
+-                } else {
+-                    Ok((exact_of(n), keep2()))
+-                }
+-            }
+-            (K::Unit(n, _), K::Ratio) | (K::Ratio, K::Unit(n, _)) => {
+-                if n.has(ops::SCALE) {
+-                    Ok((exact_of(n), keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
+-                }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Arith(ArithOp::Div), OperandRefs::Two(a, b)) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
+-            (K::Unit(x, _), K::Unit(..)) => {
+-                if x.has(ops::RATIO) {
+-                    Ok((ratio(), keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
+-                }
+-            }
+-            (K::Unit(n, _), K::Num | K::Ratio) => {
+-                if n.has(ops::SCALE) {
+-                    Ok((exact_of(n), keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
+-                }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
++        (OpSig::Arith(ArithOp::Mul), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(n, e), K::Num) | (K::Num, K::Unit(n, e)) => {
++                    let scalar = if matches!(kind(a), K::Num) { a } else { b };
++                    if !n.has(ops::SCALE) {
++                        Err(OpNotAllowed)
++                    } else if !e && *scalar == Type::Int && n.scale.is_some() {
++                        // F × I stays on the grid.
++                        Ok((Type::Nominal(n.clone()), keep2()))
++                    } else {
++                        Ok((exact_of(n), keep2()))
++                    }
++                }
++                (K::Unit(n, _), K::Ratio) | (K::Ratio, K::Unit(n, _)) => {
++                    if n.has(ops::SCALE) {
++                        Ok((exact_of(n), keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
++                }
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Arith(ArithOp::Div), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
++                (K::Unit(x, _), K::Unit(..)) => {
++                    if x.has(ops::RATIO) {
++                        Ok((ratio(), keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
++                }
++                (K::Unit(n, _), K::Num | K::Ratio) => {
++                    if n.has(ops::SCALE) {
++                        Ok((exact_of(n), keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
++                }
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
+         // Erasing the nominal unit of an exact value is not an implicit coercion (research R2).
+-        (OpSig::Unwrap, OperandRefs::One(Type::Exact(_))) => Some(Err(LossyConversion)),
+-        (OpSig::Some, OperandRefs::One(Type::Exact(_))) => Some(Err(LossyConversion)),
+-        (OpSig::ValueOr, OperandRefs::Two(_, Type::Exact(_))) => Some(Err(LossyConversion)),
++        (OpSig::Unwrap | OpSig::Some, 1) if matches!(operands[0], Type::Exact(_)) => {
++            Some(Err(LossyConversion))
++        }
++        (OpSig::ValueOr, 2) if matches!(operands[1], Type::Exact(_)) => Some(Err(LossyConversion)),
+         _ if any_exact => Some(Err(TypeMismatch)),
+         _ => None,
+     }
