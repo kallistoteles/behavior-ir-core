@@ -20,7 +20,7 @@ use std::sync::atomic::{AtomicU64, Ordering};
 const MAX_ENTRY_BYTES: u64 = 32 * 1024 * 1024;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, PartialEq)]
 #[serde(tag = "format", deny_unknown_fields)]
 enum Entry<Record> {
     #[serde(rename = "behavior.journal.creation.v1")]
@@ -358,7 +358,7 @@ impl JournalBackend {
             }
         })
     }
-    fn publish_document<T: Serialize>(
+    fn publish_document<T: Serialize + serde::de::DeserializeOwned + PartialEq>(
         &self,
         filename: &str,
         entry: &T,
@@ -366,9 +366,12 @@ impl JournalBackend {
         let value = serde_json::to_value(entry).map_err(error)?;
         let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;
         self.publish_bytes(filename, &bytes, || {
-            // Check the original reader's compatibility after the size and
-            // destination checks and before staging anything.
-            drop(behavior_core::canonical::strict_value(value).map_err(error)?);
+            // Use the closed reader's value and typed decoding before staging.
+            let value = behavior_core::canonical::strict_value(value).map_err(error)?;
+            let decoded: T = serde_json::from_value(value).map_err(error)?;
+            if &decoded != entry {
+                return Err(error("journal document differs after decoding"));
+            }
             Ok(())
         })
     }
@@ -518,7 +521,7 @@ impl Backend for JournalBackend {
             if !existed {
                 self.publish_document(
                     &name(0),
-                    &Entry::<&TransitionRecord>::Creation {
+                    &Entry::<Box<TransitionRecord>>::Creation {
                         genesis: Box::new(genesis.clone()),
                         head: head.clone(),
                         seed: seed.to_vec(),

@@ -1818,3 +1818,74 @@ fn journal_rejects_a_transition_that_its_typed_reader_cannot_reproduce() {
     assert_eq!(reopened.record(1).unwrap().as_ref(), Some(&original));
     assert_eq!(reopened.head().unwrap().as_ref(), Some(&accepted_head));
 }
+
+#[test]
+fn session_refuses_nonroundtrippable_recovery_support_without_reserving_id() {
+    use behavior_store::documents::Evidence;
+    use behavior_store::recovery::RecoveryBackend;
+    use serde_json::Value;
+
+    let root = Root::new();
+    let module = common::accounts();
+    let mut store = create(&root);
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let operation = "unpublished";
+    {
+        let mut session = Session::open(
+            &mut store,
+            &module,
+            expected(&origin, &origin, &module, &modules, &migrations),
+        )
+        .unwrap();
+        let evidence = Evidence {
+            authorization: Value::Null,
+            execution_policy: Some(Value::Null),
+            attestation: None,
+            waivers: Vec::new(),
+        };
+        session
+            .prepare(&request(), common::T0, Some(evidence))
+            .unwrap();
+        assert!(session.commit_with_recovery(operation).is_err());
+    }
+    drop(store);
+
+    let mut store = Store::open(root.backend()).unwrap();
+    assert_eq!(store.current_history().unwrap(), origin);
+    assert!(
+        store.backend().load_operation(operation).unwrap().is_none(),
+        "the failed commit retained support whose typed value changed on reopening"
+    );
+    let (original, accepted) = {
+        let mut session = Session::open(
+            &mut store,
+            &module,
+            expected(&origin, &origin, &module, &modules, &migrations),
+        )
+        .unwrap();
+        let original = session
+            .prepare(&request(), common::T0, None)
+            .unwrap()
+            .to_json_string();
+        let accepted = session.commit_with_recovery(operation).unwrap();
+        (original, accepted)
+    };
+    drop(store);
+    let mut store = Store::open(root.backend()).unwrap();
+    let modules = BTreeMap::from([(module.behavior_version(), module.clone())]);
+    let mut session = Session::recover(
+        &mut store,
+        &module,
+        expected(&origin, &accepted.history, &module, &modules, &migrations),
+        operation,
+    )
+    .unwrap();
+    let mut delivery = Vec::new();
+    session.deliver(&mut delivery).unwrap();
+    assert_eq!(delivery, original.as_bytes());
+    assert_eq!(session.history(), &accepted.history);
+    drop(session);
+    assert!(store.backend().record(2).unwrap().is_none());
+}
