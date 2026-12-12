@@ -1,0 +1,21 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -384,9 +384,15 @@
+ 
+ fn exact_op_inner(sig: &OpSig, operands: &[Type]) -> Option<Typed> {
+     use TypeCode::*;
+-    let keep2 = || vec![Conv::Keep, Conv::Keep];
+-    let exact_of = |n: &Arc<NominalInfo>| Type::Exact(Unit::Nominal(n.clone()));
+-    let ratio = || Type::Exact(Unit::Dimensionless);
++    fn keep2() -> Vec<Conv> {
++        vec![Conv::Keep, Conv::Keep]
++    }
++    fn exact_of(n: &Arc<NominalInfo>) -> Type {
++        Type::Exact(Unit::Nominal(n.clone()))
++    }
++    fn ratio() -> Type {
++        Type::Exact(Unit::Dimensionless)
++    }
+     let mut any_exact = false;
+     let mut cmp_engaged = false;
+     let mut arith_engaged = false;

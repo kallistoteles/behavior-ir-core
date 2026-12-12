@@ -1,0 +1,555 @@
+{
+  "format": "core038-checked-exact-operator-selector-v1",
+  "tree": {
+    "tested_variant_tree": "5f717a7557a36ce6766125f9b363f773db80869e",
+    "parent_tree": "efa19a97fc07c6feb070ca4680a8dd558ef4742b",
+    "type_source": {
+      "bytes": 23557,
+      "sha256": "173b1fd1733225f06fe7e51accfdf74347c505446e4c696ab1678f6e230defbb"
+    },
+    "parent_type_source": {
+      "bytes": 23495,
+      "sha256": "cb75e1bef1bc92fbbe46c7d96bf47af466740a04e3f161b7d6b57948d0f30864"
+    },
+    "type_blob": "7489d19aa20e2e11a2e97fc60d51fd412b70b18f"
+  },
+  "whole_admission": {
+    "parent": {
+      "tree": "efa19a97fc07c6feb070ca4680a8dd558ef4742b",
+      "exit": 137,
+      "files": 0,
+      "total": 51,
+      "selector": [],
+      "owner_counts": {
+        "behavior_core::admit::decode_failure": 2,
+        "behavior_core::admit::hash": 6,
+        "behavior_core::admit::resolve": 13,
+        "behavior_core::admit::typecheck": 21,
+        "behavior_core::admit::graph": 2,
+        "behavior_core::semantic::types": 4,
+        "behavior_core::pretty::text_in": 1,
+        "behavior_core::admit::bounds": 1,
+        "behavior_core::wire::checked_wire_lengths": 1
+      },
+      "mixed_groups": 0
+    },
+    "candidate": {
+      "tree": "5f717a7557a36ce6766125f9b363f773db80869e",
+      "exit": 2,
+      "files": 0,
+      "total": 79,
+      "selector": [],
+      "owner_counts": {
+        "behavior_core::admit::typecheck": 25,
+        "behavior_core::admit::decode_failure": 3,
+        "behavior_core::admit::hash": 12,
+        "behavior_core::semantic::types": 6,
+        "behavior_core::admit::resolve": 13,
+        "behavior_core::admit::graph": 2,
+        "behavior_core::pretty::text_in": 2,
+        "behavior_core::admit::bounds": 1,
+        "behavior_core::semantic::module": 1,
+        "behavior_core::wire::checked_wire_lengths": 1,
+        "behavior_core::wire::admission_json": 13
+      },
+      "mixed_groups": 0
+    }
+  },
+  "diagnostic_delta": {
+    "missing": [],
+    "new": [
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::pretty::text_in::{core::ops::function::FnMut<behavior_core::pretty::text_in::closure<'0, '1, '2, '3>, (&'0 alloc::string::String), &'1 str>}::call_mut'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unsupported operation: &raw const (*(*_1)._0) with_metadata(read (*_1)._0.metadata)",
+        "owners": [
+          "'behavior_core::semantic::types::type_of_op::{core::ops::function::Fn<behavior_core::semantic::types::type_of_op::closure<'0, '1, '2>, (), core::result::Result<(&'0 behavior_core::semantic::types::Type, &'1 behavior_core::semantic::types::Type), behavior_core::semantic::types::TypeCode>>}::call'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::typecheck::named_param'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::semantic::module::{behavior_core::semantic::module::EntityItem}::field_type'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unexpected",
+        "owners": [
+          "'behavior_core::admit::hash::derived'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::str'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::refs'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "'behavior_core::semantic::types::exact_op'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::typecheck::lifecycle::{core::ops::function::FnMut<behavior_core::admit::typecheck::lifecycle::closure#4<'0, '1>, (&'0 (alloc::string::String, behavior_core::semantic::types::Type)), core::option::Option<(alloc::string::String, behavior_core::semantic::expr::Expr)>>}::call_mut'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::decode_failure::{core::ops::function::FnMut<behavior_core::admit::decode_failure::closure<'0, '1>, ((usize, &'0 (&'1 str, behavior_core::wire::ModuleDecoderProfile))), alloc::string::String>}::call_mut'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::typecheck::derived_signature'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_btreemap_string_wexpr'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::hash::command_emission'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wderived'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_winvariant'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wglobalinvariant'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wconstraint'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_waction'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wread'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wcond'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wlifecycle'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_weffect'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wcommandemission'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wexpr'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::typecheck::rename_candidate::walk'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_tuple_string_wexpr'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::params'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "'behavior_core::admit::hash::projection'"
+        ],
+        "count": 1
+      }
+    ],
+    "both": 51
+  },
+  "focus": {
+    "run": {
+      "test_tree": "5f717a7557a36ce6766125f9b363f773db80869e",
+      "root": [
+        [
+          "behavior_core::semantic::types::exact_op_inner",
+          [
+            "Structured"
+          ]
+        ],
+        [
+          "behavior_core::semantic::types::exact_op_inner::keep2",
+          [
+            "Structured"
+          ]
+        ],
+        [
+          "behavior_core::semantic::types::exact_op_inner::exact_of",
+          [
+            "Structured"
+          ]
+        ],
+        [
+          "behavior_core::semantic::types::exact_op_inner::ratio",
+          [
+            "Structured"
+          ]
+        ]
+      ],
+      "source": {
+        "bytes": 23557,
+        "sha256": "173b1fd1733225f06fe7e51accfdf74347c505446e4c696ab1678f6e230defbb"
+      },
+      "input": {
+        "bytes": 2180923,
+        "sha256": "a15a1864fe7c360ed6fbb1f526a20228812a6aa8247e93b19bf55d93edbb7e17"
+      },
+      "compiler": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "exit": 0,
+      "products": {
+        "Exact240.lean": {
+          "bytes": 35,
+          "sha256": "307acaef4af991e426f28a4ab6800c7f42343310b9a619eaab477a3024a3200a"
+        },
+        "Funs.lean": {
+          "bytes": 50779,
+          "sha256": "186fd14dd169779d1a14673d04e58056fa8584a20db4717e2e28c9d6d23df513"
+        },
+        "FunsExternal_Template.lean": {
+          "bytes": 4069,
+          "sha256": "94bd4e5ef6a6082be2635b93f4e7ce29cbad2a23b9cb24611ce1a5b95361229e"
+        },
+        "Types.lean": {
+          "bytes": 5528,
+          "sha256": "80e1a074b2435529627d171af220f7a1df8e941140642ce92943b0570aa546e6"
+        },
+        "TypesExternal_Template.lean": {
+          "bytes": 1315,
+          "sha256": "8d895290df46f9b7a008726d95affc9c0c7451c6ab2116cd72476ea409b72493"
+        },
+        "translation.json": {
+          "bytes": 18422,
+          "sha256": "1f372b3eca5d31d228e00f12abcc07e11c6b0b19fa4a13bd8d2c5d321b71ffe3"
+        }
+      }
+    },
+    "diagnostics": {
+      "primary": [],
+      "categories": {},
+      "reported_owner_counts": {},
+      "mixed_recursive_groups": 0,
+      "observed_progress": {
+        "Applied prepasses": [
+          75,
+          75
+        ],
+        "Translated globals": [
+          7,
+          7
+        ],
+        "Translated transparent functions": [
+          18,
+          18
+        ]
+      }
+    }
+  },
+  "original_match_reconstructed": true,
+  "selector_compilation": {
+    "tree": "5f717a7557a36ce6766125f9b363f773db80869e",
+    "products": {
+      "Funs.lean": {
+        "bytes": 50779,
+        "sha256": "186fd14dd169779d1a14673d04e58056fa8584a20db4717e2e28c9d6d23df513"
+      },
+      "Types.lean": {
+        "bytes": 5528,
+        "sha256": "80e1a074b2435529627d171af220f7a1df8e941140642ce92943b0570aa546e6"
+      }
+    },
+    "representations": {
+      "TypesExternal.lean": {
+        "bytes": 257,
+        "sha256": "30b9be964dc51d28b7e305858a04a761cdc13fd8734bd7f271a56c25fe9fd3e7"
+      },
+      "FunsExternal.lean": {
+        "bytes": 1244,
+        "sha256": "ee6786eeec8f18b20b0a90259e9160a6ba90a2906c12154500d95f39305ad34e"
+      }
+    },
+    "compiled": {
+      "TypesExternal": {
+        "bytes": 4184,
+        "sha256": "448d4b7fabf5af99efe5551bb229a99ded547c2721483851d53a378d7c7109dd"
+      },
+      "Types": {
+        "bytes": 522840,
+        "sha256": "a5943de4d252b12d37a420307462c05ec1f546d8c1eb81e1b6c74d3f10c9cada"
+      },
+      "FunsExternal": {
+        "bytes": 41528,
+        "sha256": "93172509e61bd2891190de4603437e9f89dcbbed89f5b960ee0e57d18fe9cdce"
+      },
+      "Funs": {
+        "bytes": 145960,
+        "sha256": "99d4a34963731c322a6f8834a7b3b2cbaae30795a526bc65a3e815884da42e1a"
+      }
+    }
+  },
+  "selector_proofs": {
+    "roots": 8,
+    "dependency_closure": 5516,
+    "program": {
+      "bytes": 3055,
+      "sha256": "2b047c0e468995d0325280841c9686ec0826468247cee5fb419469fa0e80bb09"
+    },
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 10.328582078000181,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/project/ReplayExactSelector.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "6afecb0cf4435d3739b8a8c5c5d48d6c459d6e20ecd21ac758f210e273d965a8"
+      }
+    },
+    "negative": {
+      "exit": 1,
+      "elapsed_seconds": 9.302039182999579,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/project/ReplayExactSelector.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 1092,
+        "sha256": "8a6c2680411319dfd25d5efd5a604952a0c6e794904ff2b6e5320f366f5e05b2"
+      }
+    }
+  },
+  "native": {
+    "matrix": {
+      "tests": 198672,
+      "source": {
+        "bytes": 4107,
+        "sha256": "ea0e85404096a2641c050111070e06f91d6dc301bbdf67ce836efbed2132491c"
+      },
+      "arms": {
+        "parent": {
+          "core": {
+            "bytes": 15701196,
+            "sha256": "26f0a301785f6858f76b320c70d235975dd6bda892e08f4a62c628253e289684"
+          },
+          "binary": {
+            "bytes": 4915408,
+            "sha256": "33f1afdd564478453b880b55ac9d176c8c6c09d36ca274f5b709f5e3da9c0a9b"
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 0.11922143500123639,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/typed-parent"
+            ],
+            "log": {
+              "bytes": 5408249,
+              "sha256": "fe26abe4c3ddcbd25f669bfa5199a3c39c64110a3abb97a34796a41a22c514fd"
+            }
+          }
+        },
+        "candidate": {
+          "core": {
+            "bytes": 15753690,
+            "sha256": "bfbe9d8a34525e3e825050561b153edde31709beb30deba7eb567f767fd43ad9"
+          },
+          "binary": {
+            "bytes": 4916400,
+            "sha256": "e40cbd8893f7e39ca07e0e9d2d8336cc4b2603b5ce8cd991a10ef37def7d2c31"
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 0.07208666500082472,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/typed-candidate"
+            ],
+            "log": {
+              "bytes": 5408249,
+              "sha256": "fe26abe4c3ddcbd25f669bfa5199a3c39c64110a3abb97a34796a41a22c514fd"
+            }
+          }
+        }
+      },
+      "original_types": {
+        "bytes": 23495,
+        "sha256": "cb75e1bef1bc92fbbe46c7d96bf47af466740a04e3f161b7d6b57948d0f30864"
+      },
+      "candidate_types": {
+        "bytes": 23557,
+        "sha256": "173b1fd1733225f06fe7e51accfdf74347c505446e4c696ab1678f6e230defbb"
+      },
+      "control": {
+        "variant": {
+          "core": {
+            "bytes": 15753746,
+            "sha256": "cebcd89eb9ac45f47f753efcda571756e84b8f6532477c97a02b7bd1b0853100"
+          },
+          "binary": {
+            "bytes": 4916056,
+            "sha256": "821817ef420b91658e0aa9cbdff4a63c804976bad63d3c27d6c50b5245834638"
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 0.06863356000030763,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/typed-mutant"
+            ],
+            "log": {
+              "bytes": 5406793,
+              "sha256": "c63a29adaa9eedacadd828fa336187904c484da0ddd0cea5c04b47103c6dc7d3"
+            }
+          }
+        },
+        "source": {
+          "bytes": 23538,
+          "sha256": "0c8626b3732314e2cf8478fd04b7e0ace71d4a718e188eca139c78e1ffcc301b"
+        },
+        "changed_outcomes": 112,
+        "witness": [
+          49858,
+          "6 2 2 Ok((Exact(Dimensionless), [Keep, Keep]))",
+          "6 2 2 Ok((Decimal, [Keep, Keep]))"
+        ]
+      }
+    },
+    "libraries": {
+      "parent": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/native-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15701196,
+          "sha256": "26f0a301785f6858f76b320c70d235975dd6bda892e08f4a62c628253e289684"
+        }
+      },
+      "candidate": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/native-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15753690,
+          "sha256": "bfbe9d8a34525e3e825050561b153edde31709beb30deba7eb567f767fd43ad9"
+        }
+      },
+      "mutant": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission240/mutation-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15753746,
+          "sha256": "cebcd89eb9ac45f47f753efcda571756e84b8f6532477c97a02b7bd1b0853100"
+        }
+      }
+    },
+    "module_cases": 202,
+    "graphs": 512,
+    "focused_tests": 91
+  }
+}

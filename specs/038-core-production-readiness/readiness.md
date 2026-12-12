@@ -240,6 +240,8 @@ Stage 238 evaluates the exact operator with branch-local operand references and 
 
 Stage 239 tests borrowed exact-type and ratio predicates in the actual operator selector, compares complete native typing and admission outcomes, and records the strict whole and focused translations. [Borrowed operator predicates](status-239-borrowed-operator-predicates.md)
 
+Stage 240 type-checks the complete emitted exact operator selector and proves operand classification and selected result laws over that emitted body. [Checked exact operator selector](status-240-checked-exact-operator-selector.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
