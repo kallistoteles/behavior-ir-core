@@ -1,0 +1,291 @@
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -358,7 +358,7 @@
+     }
+ }
+ 
+-#[derive(Debug, Clone, Serialize)]
++#[derive(Debug, Serialize)]
+ pub enum WExprKind {
+     Lit {
+         ty: WType,
+@@ -428,10 +428,103 @@
+     }
+ }
+ 
+-#[derive(Debug, Clone, Serialize)]
++#[derive(Debug, Serialize)]
+ pub struct WExpr {
+     pub kind: WExprKind,
+     pub loc: Loc,
++}
++
++// Direct clone workers keep recursive calls independent of Clone trait dictionaries.
++fn clone_wexpr(source: &WExpr) -> WExpr {
++    WExpr {
++        kind: clone_wexpr_kind(&source.kind),
++        loc: source.loc.clone(),
++    }
++}
++
++fn clone_wexprs(source: &[WExpr]) -> Vec<WExpr> {
++    let mut result = Vec::with_capacity(source.len());
++    for item in source {
++        result.push(clone_wexpr(item));
++    }
++    result
++}
++
++fn clone_wexpr_kind(source: &WExprKind) -> WExprKind {
++    match source {
++        WExprKind::Lit { ty, value } => WExprKind::Lit {
++            ty: ty.clone(),
++            value: value.clone(),
++        },
++        WExprKind::Field { param, field } => WExprKind::Field {
++            param: param.clone(),
++            field: field.clone(),
++        },
++        WExprKind::Param(param) => WExprKind::Param(param.clone()),
++        WExprKind::Derived { name, args } => WExprKind::Derived {
++            name: name.clone(),
++            args: args.clone(),
++        },
++        WExprKind::Op { op, args } => WExprKind::Op {
++            op: *op,
++            args: clone_wexprs(args),
++        },
++        WExprKind::In { arg, values } => WExprKind::In {
++            arg: Box::new(clone_wexpr(arg)),
++            values: values.clone(),
++        },
++        WExprKind::Wrap { nominal, arg } => WExprKind::Wrap {
++            nominal: nominal.clone(),
++            arg: Box::new(clone_wexpr(arg)),
++        },
++        WExprKind::Rescale {
++            nominal,
++            rounding,
++            arg,
++        } => WExprKind::Rescale {
++            nominal: nominal.clone(),
++            rounding: rounding.clone(),
++            arg: Box::new(clone_wexpr(arg)),
++        },
++        WExprKind::Select { entity } => WExprKind::Select {
++            entity: entity.clone(),
++        },
++        WExprKind::Lambda {
++            op,
++            query,
++            param,
++            body,
++        } => WExprKind::Lambda {
++            op: *op,
++            query: Box::new(clone_wexpr(query)),
++            param: param.clone(),
++            body: Box::new(clone_wexpr(body)),
++        },
++        WExprKind::StrictUnwrap(arg) => WExprKind::StrictUnwrap(Box::new(clone_wexpr(arg))),
++        WExprKind::EnumMap {
++            arg,
++            to,
++            mapping,
++            strict,
++        } => WExprKind::EnumMap {
++            arg: Box::new(clone_wexpr(arg)),
++            to: to.clone(),
++            mapping: mapping.clone(),
++            strict: *strict,
++        },
++    }
++}
++
++impl Clone for WExpr {
++    fn clone(&self) -> Self {
++        clone_wexpr(self)
++    }
++}
++
++impl Clone for WExprKind {
++    fn clone(&self) -> Self {
++        clone_wexpr_kind(self)
++    }
+ }
+ 
+ /// A failed decode: either a structural problem or an unsupported format version.
+--- a/crates/behavior-core/src/semantic/expr.rs
++++ b/crates/behavior-core/src/semantic/expr.rs
+@@ -5,7 +5,7 @@
+ use crate::semantic::value::Value;
+ use crate::wire::Loc;
+ 
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub enum ExprKind {
+     Lit(Value),
+     Field {
+@@ -68,6 +68,136 @@
+     },
+ }
+ 
++// Direct clone workers copy stored hashes and metadata without reconstruction.
++fn clone_expr(source: &Expr) -> Expr {
++    Expr {
++        kind: clone_expr_kind(&source.kind),
++        ty: source.ty.clone(),
++        hash: source.hash,
++        loc: source.loc.clone(),
++    }
++}
++
++fn clone_query(source: &QueryNode) -> QueryNode {
++    QueryNode {
++        kind: clone_query_kind(&source.kind),
++        entity: source.entity.clone(),
++        hash: source.hash,
++        loc: source.loc.clone(),
++    }
++}
++
++fn clone_exprs(source: &[Expr]) -> Vec<Expr> {
++    let mut result = Vec::with_capacity(source.len());
++    for item in source {
++        result.push(clone_expr(item));
++    }
++    result
++}
++
++fn clone_expr_kind(source: &ExprKind) -> ExprKind {
++    match source {
++        ExprKind::Lit(value) => ExprKind::Lit(value.clone()),
++        ExprKind::Field { param, field } => ExprKind::Field {
++            param: param.clone(),
++            field: field.clone(),
++        },
++        ExprKind::Param(param) => ExprKind::Param(param.clone()),
++        ExprKind::DerivedRef { name, target, args } => ExprKind::DerivedRef {
++            name: name.clone(),
++            target: *target,
++            args: args.clone(),
++        },
++        ExprKind::Cmp(op, a, b) => {
++            ExprKind::Cmp(*op, Box::new(clone_expr(a)), Box::new(clone_expr(b)))
++        }
++        ExprKind::Arith(op, a, b) => {
++            ExprKind::Arith(*op, Box::new(clone_expr(a)), Box::new(clone_expr(b)))
++        }
++        ExprKind::And(items) => ExprKind::And(clone_exprs(items)),
++        ExprKind::Or(items) => ExprKind::Or(clone_exprs(items)),
++        ExprKind::Not(arg) => ExprKind::Not(Box::new(clone_expr(arg))),
++        ExprKind::In(arg, values) => ExprKind::In(Box::new(clone_expr(arg)), values.clone()),
++        ExprKind::IsNone(arg) => ExprKind::IsNone(Box::new(clone_expr(arg))),
++        ExprKind::IsSome(arg) => ExprKind::IsSome(Box::new(clone_expr(arg))),
++        ExprKind::ValueOr(a, b) => {
++            ExprKind::ValueOr(Box::new(clone_expr(a)), Box::new(clone_expr(b)))
++        }
++        ExprKind::Some(arg) => ExprKind::Some(Box::new(clone_expr(arg))),
++        ExprKind::ToDecimal(arg) => ExprKind::ToDecimal(Box::new(clone_expr(arg))),
++        ExprKind::Wrap(arg) => ExprKind::Wrap(Box::new(clone_expr(arg))),
++        ExprKind::Unwrap(arg) => ExprKind::Unwrap(Box::new(clone_expr(arg))),
++        ExprKind::Rescale { arg, rounding } => ExprKind::Rescale {
++            arg: Box::new(clone_expr(arg)),
++            rounding: *rounding,
++        },
++        ExprKind::Exists(arg) => ExprKind::Exists(Box::new(clone_expr(arg))),
++        ExprKind::Referenced(arg) => ExprKind::Referenced(Box::new(clone_expr(arg))),
++        ExprKind::Count(query) => ExprKind::Count(Box::new(clone_query(query))),
++        ExprKind::Fold {
++            op,
++            query,
++            param,
++            body,
++        } => ExprKind::Fold {
++            op: *op,
++            query: Box::new(clone_query(query)),
++            param: param.clone(),
++            body: Box::new(clone_expr(body)),
++        },
++        ExprKind::StrictUnwrap(arg) => ExprKind::StrictUnwrap(Box::new(clone_expr(arg))),
++        ExprKind::EnumMap {
++            arg,
++            mapping,
++            strict,
++        } => ExprKind::EnumMap {
++            arg: Box::new(clone_expr(arg)),
++            mapping: mapping.clone(),
++            strict: *strict,
++        },
++    }
++}
++
++fn clone_query_kind(source: &QueryKind) -> QueryKind {
++    match source {
++        QueryKind::Select => QueryKind::Select,
++        QueryKind::Where { base, param, body } => QueryKind::Where {
++            base: Box::new(clone_query(base)),
++            param: param.clone(),
++            body: Box::new(clone_expr(body)),
++        },
++        QueryKind::Set { op, a, b } => QueryKind::Set {
++            op: *op,
++            a: Box::new(clone_query(a)),
++            b: Box::new(clone_query(b)),
++        },
++    }
++}
++
++impl Clone for Expr {
++    fn clone(&self) -> Self {
++        clone_expr(self)
++    }
++}
++
++impl Clone for ExprKind {
++    fn clone(&self) -> Self {
++        clone_expr_kind(self)
++    }
++}
++
++impl Clone for QueryNode {
++    fn clone(&self) -> Self {
++        clone_query(self)
++    }
++}
++
++impl Clone for QueryKind {
++    fn clone(&self) -> Self {
++        clone_query_kind(self)
++    }
++}
++
+ /// The name of the candidate inside lambda bodies (not an identifier, so it cannot clash).
+ pub const CANDIDATE: &str = "$c";
+ 
+@@ -113,7 +243,7 @@
+     }
+ }
+ 
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub enum QueryKind {
+     /// Every existing entity of the type.
+     Select,
+@@ -132,7 +262,7 @@
+ 
+ /// A query over one entity type: its membership is a pure predicate over a candidate, its
+ /// definition hash covers the type, the normalized predicate and the operations (feature 007).
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub struct QueryNode {
+     pub(crate) kind: QueryKind,
+     pub(crate) entity: String,
+@@ -169,7 +299,7 @@
+     }
+ }
+ 
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub struct Expr {
+     pub(crate) kind: ExprKind,
+     pub(crate) ty: Type,

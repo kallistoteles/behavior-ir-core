@@ -1,0 +1,752 @@
+{
+  "format": "core038.admission-clone-workers228.v1",
+  "source": {
+    "commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da"
+  },
+  "tested_variant": {
+    "base_tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+    "tested_variant_tree": "37c22ae0a0583568b6c5cc0d504e03369ece47b0",
+    "changed_git_blobs": {
+      "crates/behavior-core/src/admit/graph.rs": "febdec96d35a8c8e72ee6d2d0caaaee2eb09df4b",
+      "crates/behavior-core/src/admit/hash.rs": "e40953892a87dd94c0e9e80bfd6305905b6dc810",
+      "crates/behavior-core/src/admit/typecheck.rs": "508ab828412c08282c9107aeb13539022a1e5b07",
+      "crates/behavior-core/src/pretty.rs": "5bad9d5af1c951e18a52ff60a5dc18d496a9fde2",
+      "crates/behavior-core/src/wire.rs": "f7e4ac9a58c4af02c1e5834ab9a038934e298ea7",
+      "crates/behavior-core/src/semantic/expr.rs": "770c81a78fcfc1c6f227131074f1611cf2eb3b88"
+    }
+  },
+  "control_flow_tree": "bf8993153ccd8e42541f4ae830b3c7867f84d85c",
+  "clone_only_files": {
+    "crates/behavior-core/src/wire.rs": {
+      "bytes": 54191,
+      "sha256": "da5630cfebac97f9e558611fed61f0ff2189aaed3c9dabab49d78459a72396e0"
+    },
+    "crates/behavior-core/src/semantic/expr.rs": {
+      "bytes": 11561,
+      "sha256": "945e34110fdb1b7c56ebdecf424dde22832b6d8b82d3b0ba6024eefed6d438cf"
+    }
+  },
+  "changed_files": {
+    "crates/behavior-core/src/admit/graph.rs": {
+      "bytes": 5107,
+      "sha256": "d51d0a69310f367905ab346ec0bbd2fdc36a5d368b4488d70b1c3df400bab38b"
+    },
+    "crates/behavior-core/src/admit/hash.rs": {
+      "bytes": 22501,
+      "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+    },
+    "crates/behavior-core/src/admit/typecheck.rs": {
+      "bytes": 84877,
+      "sha256": "88cb574804589985191f2c78bcefaed104545e935bdbda345f0ad1d6c7e33e32"
+    },
+    "crates/behavior-core/src/pretty.rs": {
+      "bytes": 8263,
+      "sha256": "ee516ba8e92f1a8321e45668832936344bf5adf8eaa1bbce15df125b2de65751"
+    },
+    "crates/behavior-core/src/wire.rs": {
+      "bytes": 54191,
+      "sha256": "da5630cfebac97f9e558611fed61f0ff2189aaed3c9dabab49d78459a72396e0"
+    },
+    "crates/behavior-core/src/semantic/expr.rs": {
+      "bytes": 11561,
+      "sha256": "945e34110fdb1b7c56ebdecf424dde22832b6d8b82d3b0ba6024eefed6d438cf"
+    }
+  },
+  "acquisition": {
+    "wall_seconds": 168.4088474170021,
+    "ir": {
+      "bytes": 266102958,
+      "sha256": "39f155689c260fb51bbc3595fda33523abb9f660ccd4cd7e23142b90270db986"
+    },
+    "sources": {
+      "crates/behavior-core/src/lib.rs": {
+        "bytes": 2424,
+        "sha256": "0af812796693f55661f89bf0c59a96bc618d76d665a2a1950190a7acba223698"
+      },
+      "crates/behavior-core/src/admit/mod.rs": {
+        "bytes": 7540,
+        "sha256": "4573b1951654a7c48f7584fea2cd0e1354f7b546980578096df4f8209a3bbb64"
+      },
+      "crates/behavior-core/src/wire.rs": {
+        "bytes": 54191,
+        "sha256": "da5630cfebac97f9e558611fed61f0ff2189aaed3c9dabab49d78459a72396e0"
+      },
+      "crates/behavior-core/src/semantic/module.rs": {
+        "bytes": 18202,
+        "sha256": "9bccc468fd8f2a687ba8c4e4e514853b733f03a1356d2636c0353dc547ab583b"
+      },
+      "crates/behavior-core/src/semantic/mod.rs": {
+        "bytes": 561,
+        "sha256": "20c8154f68fff6f4bedf6ee892714667a7f8f8f64f624fa7fa0d5f943c00e953"
+      },
+      "crates/behavior-core/src/semantic/types.rs": {
+        "bytes": 22565,
+        "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+      },
+      "crates/behavior-core/src/admit/resolve.rs": {
+        "bytes": 21926,
+        "sha256": "a76c6346ab30b9e3a3d3c8fe026525e823e25b79b71f10f321aff91836dbaf08"
+      },
+      "crates/behavior-core/src/admit/graph.rs": {
+        "bytes": 5107,
+        "sha256": "d51d0a69310f367905ab346ec0bbd2fdc36a5d368b4488d70b1c3df400bab38b"
+      },
+      "crates/behavior-core/src/admit/typecheck.rs": {
+        "bytes": 84877,
+        "sha256": "88cb574804589985191f2c78bcefaed104545e935bdbda345f0ad1d6c7e33e32"
+      },
+      "crates/behavior-core/src/commands.rs": {
+        "bytes": 23689,
+        "sha256": "020496ea5abd6cc86d938998393ea47e5d0c8ce616b14e1970d740a60e36ab61"
+      },
+      "crates/behavior-core/src/schema.rs": {
+        "bytes": 2243,
+        "sha256": "393e19206651fc6d34af5968bceab21109eb0cf2df1e1e09114080d7ea2c7918"
+      },
+      "crates/behavior-core/src/admit/hash.rs": {
+        "bytes": 22501,
+        "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+      },
+      "crates/behavior-core/src/semantic/expr.rs": {
+        "bytes": 11561,
+        "sha256": "945e34110fdb1b7c56ebdecf424dde22832b6d8b82d3b0ba6024eefed6d438cf"
+      },
+      "crates/behavior-core/src/admit/bounds.rs": {
+        "bytes": 18196,
+        "sha256": "efb08835921ed257334d4b0caa00f0155de5b036af66614ea7df36ed3cb1641c"
+      },
+      "crates/behavior-core/src/semantic/value.rs": {
+        "bytes": 4202,
+        "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+      },
+      "crates/behavior-core/src/exact.rs": {
+        "bytes": 9378,
+        "sha256": "881a9aeec5992cac298ec45a58f0a8d080074187f1be3eb40be04e5406e80fdd"
+      },
+      "crates/behavior-core/src/decimal.rs": {
+        "bytes": 5492,
+        "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+      },
+      "crates/behavior-core/src/pretty.rs": {
+        "bytes": 8263,
+        "sha256": "ee516ba8e92f1a8321e45668832936344bf5adf8eaa1bbce15df125b2de65751"
+      }
+    },
+    "root": [
+      [
+        "behavior_core::admit::admit_wire",
+        "Structured"
+      ]
+    ],
+    "body_counts": {
+      "Structured": 676
+    },
+    "closure": {
+      "type_decls": 345,
+      "fun_decls": 1232,
+      "global_decls": 695,
+      "trait_decls": 101,
+      "trait_impls": 736
+    }
+  },
+  "native": {
+    "core_tests_passed": 60,
+    "module_admission": {
+      "inputs": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      },
+      "cases": 202,
+      "accepted": 97,
+      "refused": 105,
+      "exact_output": true,
+      "baseline": {
+        "probe": {
+          "bytes": 6704648,
+          "sha256": "d80c1a040f8895d7053f473ffd1f529c3ab1a20b491ca17204a7aa53606e7c75"
+        },
+        "core": {
+          "bytes": 15814044,
+          "sha256": "1d6a91c8c34c1c6073f490f0095546f58e4b8723c2fdfd2e1bcf62ca71099716"
+        },
+        "serde_json": {
+          "bytes": 2088446,
+          "sha256": "8a7b6c38b71fb70fd11dee89d9fa9900315208959e01e3c88aa450b00d238a26"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      },
+      "variant": {
+        "probe": {
+          "bytes": 6711376,
+          "sha256": "86ac7020f1c86f2861693b970ccf2fee1d8dbf744cca935f9d1d743106679a7c"
+        },
+        "core": {
+          "bytes": 15821564,
+          "sha256": "0dee720020db8fd60bae76426697edf0114810cf15978a6693710c1b472c4ff2"
+        },
+        "serde_json": {
+          "bytes": 2088546,
+          "sha256": "67fec8d11826752194b35fa7323cdaed94afb140325972742eebca7bdedc2c4b"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      }
+    },
+    "finite_dependency_graphs": {
+      "cases": 512,
+      "exact_full_originals": true,
+      "expected_orders": 25,
+      "valid_cycle_witness_cases": 487,
+      "counts_per_api": {
+        "ordered": 25,
+        "cycle": 487
+      },
+      "corpus": {
+        "bytes": 972033,
+        "sha256": "02da43408b48131e249e97c8581eb59e80eb2f9910ca45119686c0fb2364f082"
+      },
+      "runs": {
+        "baseline": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/probe-baseline",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1083522969965998,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        },
+        "variant": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/probe-variant",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1070762999988801,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        }
+      }
+    },
+    "direct_clone": {
+      "runtime": {
+        "binary": {
+          "bytes": 7403296,
+          "sha256": "3d5dffd4e5edf6c96c8c446bc87a81b4365f421a24f904e3b7b687ae41f842d3"
+        },
+        "core": {
+          "bytes": 15814044,
+          "sha256": "1d6a91c8c34c1c6073f490f0095546f58e4b8723c2fdfd2e1bcf62ca71099716"
+        },
+        "output": {
+          "bytes": 504,
+          "sha256": "8ea4ef25b9a8985675da9bdda11693dde3c6e44edc4b1ace519fca12a6d2be33"
+        },
+        "checks": {
+          "admitted_semantic_modules": 97,
+          "decoded_wire_modules": 162,
+          "migration_cases": 3,
+          "query_visits": {
+            "Select": 86,
+            "Set": 4,
+            "Where": 72
+          },
+          "rows": 202,
+          "semantic_expression_visits": {
+            "And": 14,
+            "Arith": 162,
+            "Cmp": 333,
+            "Count": 37,
+            "DerivedRef": 27,
+            "EnumMap": 1,
+            "Exists": 34,
+            "Field": 661,
+            "Fold": 45,
+            "In": 1,
+            "IsNone": 1,
+            "IsSome": 1,
+            "Lit": 386,
+            "Not": 19,
+            "Or": 2,
+            "Param": 198,
+            "Referenced": 6,
+            "Rescale": 26,
+            "Some": 32,
+            "StrictUnwrap": 1,
+            "ToDecimal": 35,
+            "Unwrap": 2,
+            "ValueOr": 8,
+            "Wrap": 1
+          },
+          "synthetic_semantic_controls": 3,
+          "synthetic_wire_variants": 12
+        }
+      },
+      "workers": {
+        "binary": {
+          "bytes": 7352712,
+          "sha256": "4da872293c8b2c5ed8706ce1190dd5428186688952f8b5a6f5d9438a65d829eb"
+        },
+        "core": {
+          "bytes": 15821564,
+          "sha256": "0dee720020db8fd60bae76426697edf0114810cf15978a6693710c1b472c4ff2"
+        },
+        "output": {
+          "bytes": 504,
+          "sha256": "8ea4ef25b9a8985675da9bdda11693dde3c6e44edc4b1ace519fca12a6d2be33"
+        },
+        "checks": {
+          "admitted_semantic_modules": 97,
+          "decoded_wire_modules": 162,
+          "migration_cases": 3,
+          "query_visits": {
+            "Select": 86,
+            "Set": 4,
+            "Where": 72
+          },
+          "rows": 202,
+          "semantic_expression_visits": {
+            "And": 14,
+            "Arith": 162,
+            "Cmp": 333,
+            "Count": 37,
+            "DerivedRef": 27,
+            "EnumMap": 1,
+            "Exists": 34,
+            "Field": 661,
+            "Fold": 45,
+            "In": 1,
+            "IsNone": 1,
+            "IsSome": 1,
+            "Lit": 386,
+            "Not": 19,
+            "Or": 2,
+            "Param": 198,
+            "Referenced": 6,
+            "Rescale": 26,
+            "Some": 32,
+            "StrictUnwrap": 1,
+            "ToDecimal": 35,
+            "Unwrap": 2,
+            "ValueOr": 8,
+            "Wrap": 1
+          },
+          "synthetic_semantic_controls": 3,
+          "synthetic_wire_variants": 12
+        }
+      }
+    },
+    "typed_expression_visits": 2033,
+    "query_visits": 162
+  },
+  "translation": {
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "baseline_exit": 2,
+    "variant_exit": 2,
+    "baseline_groups": [
+      [
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}::serialize",
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}::serialize"
+      ],
+      [
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 8:16-8:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::ExprKind}::clone",
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 116:16-116:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryKind}::clone",
+        "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}",
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}::clone",
+        "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}",
+        "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}::clone"
+      ],
+      [
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:16-361:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExprKind}::clone",
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}::clone"
+      ]
+    ],
+    "remaining_groups": [
+      [
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 361:16-361:25): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:16-361:25): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}::serialize",
+        "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:25): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}",
+        "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:25): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}::serialize"
+      ]
+    ],
+    "generated_files": {}
+  },
+  "clone_root_translation": {
+    "graph": {
+      "bytes": 1622263,
+      "sha256": "0f771e88b43a4cb18db0b27b0960de26e1556fcc68d66fd21fe1e0efeafca49a"
+    },
+    "root_ids": {
+      "behavior_core::semantic::expr::clone_expr": 11,
+      "behavior_core::wire::clone_wexpr": 12
+    },
+    "local_names": [
+      "behavior_core::decimal::clone",
+      "behavior_core::exact::Exact",
+      "behavior_core::exact::clone",
+      "behavior_core::semantic::expr::Expr",
+      "behavior_core::semantic::expr::ExprKind",
+      "behavior_core::semantic::expr::QueryKind",
+      "behavior_core::semantic::expr::QueryNode",
+      "behavior_core::semantic::expr::clone",
+      "behavior_core::semantic::expr::clone_expr",
+      "behavior_core::semantic::expr::clone_expr_kind",
+      "behavior_core::semantic::expr::clone_exprs",
+      "behavior_core::semantic::expr::clone_query",
+      "behavior_core::semantic::expr::clone_query_kind",
+      "behavior_core::semantic::types::Type",
+      "behavior_core::semantic::types::Unit",
+      "behavior_core::semantic::types::clone",
+      "behavior_core::semantic::value::Value",
+      "behavior_core::semantic::value::clone",
+      "behavior_core::wire::Loc",
+      "behavior_core::wire::WExpr",
+      "behavior_core::wire::WExprKind",
+      "behavior_core::wire::WType",
+      "behavior_core::wire::clone",
+      "behavior_core::wire::clone_wexpr",
+      "behavior_core::wire::clone_wexpr_kind",
+      "behavior_core::wire::clone_wexprs"
+    ],
+    "sources": {
+      "crates/behavior-core/src/lib.rs": {
+        "bytes": 2424,
+        "sha256": "0af812796693f55661f89bf0c59a96bc618d76d665a2a1950190a7acba223698"
+      },
+      "crates/behavior-core/src/semantic/mod.rs": {
+        "bytes": 561,
+        "sha256": "20c8154f68fff6f4bedf6ee892714667a7f8f8f64f624fa7fa0d5f943c00e953"
+      },
+      "crates/behavior-core/src/semantic/expr.rs": {
+        "bytes": 11561,
+        "sha256": "945e34110fdb1b7c56ebdecf424dde22832b6d8b82d3b0ba6024eefed6d438cf"
+      },
+      "crates/behavior-core/src/wire.rs": {
+        "bytes": 54191,
+        "sha256": "da5630cfebac97f9e558611fed61f0ff2189aaed3c9dabab49d78459a72396e0"
+      },
+      "crates/behavior-core/src/semantic/types.rs": {
+        "bytes": 22565,
+        "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+      },
+      "crates/behavior-core/src/semantic/value.rs": {
+        "bytes": 4202,
+        "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+      },
+      "crates/behavior-core/src/exact.rs": {
+        "bytes": 9378,
+        "sha256": "881a9aeec5992cac298ec45a58f0a8d080074187f1be3eb40be04e5406e80fdd"
+      },
+      "crates/behavior-core/src/decimal.rs": {
+        "bytes": 5492,
+        "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+      }
+    },
+    "translation_exit": 2,
+    "files": {}
+  },
+  "clone_root_diagnostic": "[Info ] Imported: /focus.llbc\n[Error] Internal error\nSource: 'crates/behavior-core/src/semantic/types.rs', lines 125:16-125:21\n[Error] Internal error\nSource: 'crates/behavior-core/src/wire.rs', lines 70:16-70:21\n",
+  "derived_clone_macro_expansion": {
+    "ExprKind": {
+      "bytes": 5092,
+      "sha256": "8d8e2af7ec85434ee947cfa3e803c5a31a13933da6a27e1587dde05bd62e40a5"
+    },
+    "QueryKind": {
+      "bytes": 1012,
+      "sha256": "69bd7304ccce38cf1f7bd8c145e4356d8949e8ce23267fb6b95bb97459f79cea"
+    },
+    "Expr": {
+      "bytes": 432,
+      "sha256": "b0bd644e32f4a123d6d59c7cea57975741a5a91014150a13e8d418051688cbfb"
+    },
+    "QueryNode": {
+      "bytes": 455,
+      "sha256": "3af1fa40b56a4b932fe3aa6293018d10012e120c80ffc1b81b5e9db724b3d233"
+    },
+    "WExprKind": {
+      "bytes": 3670,
+      "sha256": "3908291f42efa8c67adb26952aeb54991d9f51386149a65eeaaf1eed0a981970"
+    },
+    "WExpr": {
+      "bytes": 269,
+      "sha256": "4981336ebf955932a7febe402ae330bce1e73ee9a7fa74e743e147e605b3f287"
+    }
+  },
+  "field_origin_audit": {
+    "constructor_field_origins": {
+      "ExprKind": {
+        "Lit": {
+          "0": "same Clone"
+        },
+        "Field": {
+          "param": "same Clone",
+          "field": "same Clone"
+        },
+        "Param": {
+          "0": "same Clone"
+        },
+        "DerivedRef": {
+          "name": "same Clone",
+          "target": "Copy Hash",
+          "args": "same Clone"
+        },
+        "Cmp": {
+          "0": "Copy CmpOp",
+          "1": "Box<Expr>",
+          "2": "Box<Expr>"
+        },
+        "Arith": {
+          "0": "Copy ArithOp",
+          "1": "Box<Expr>",
+          "2": "Box<Expr>"
+        },
+        "And": {
+          "0": "Vec<Expr>"
+        },
+        "Or": {
+          "0": "Vec<Expr>"
+        },
+        "Not": {
+          "0": "Box<Expr>"
+        },
+        "In": {
+          "0": "Box<Expr>",
+          "1": "same Clone"
+        },
+        "IsNone": {
+          "0": "Box<Expr>"
+        },
+        "IsSome": {
+          "0": "Box<Expr>"
+        },
+        "ValueOr": {
+          "0": "Box<Expr>",
+          "1": "Box<Expr>"
+        },
+        "Some": {
+          "0": "Box<Expr>"
+        },
+        "ToDecimal": {
+          "0": "Box<Expr>"
+        },
+        "Wrap": {
+          "0": "Box<Expr>"
+        },
+        "Unwrap": {
+          "0": "Box<Expr>"
+        },
+        "Rescale": {
+          "arg": "Box<Expr>",
+          "rounding": "Copy Rounding"
+        },
+        "Exists": {
+          "0": "Box<Expr>"
+        },
+        "Referenced": {
+          "0": "Box<Expr>"
+        },
+        "Count": {
+          "0": "Box<QueryNode>"
+        },
+        "Fold": {
+          "op": "Copy FoldOp",
+          "query": "Box<QueryNode>",
+          "param": "same Clone",
+          "body": "Box<Expr>"
+        },
+        "StrictUnwrap": {
+          "0": "Box<Expr>"
+        },
+        "EnumMap": {
+          "arg": "Box<Expr>",
+          "mapping": "same Clone",
+          "strict": "Copy bool"
+        }
+      },
+      "QueryKind": {
+        "Select": {},
+        "Where": {
+          "base": "Box<QueryNode>",
+          "param": "same Clone",
+          "body": "Box<Expr>"
+        },
+        "Set": {
+          "op": "Copy SetOp",
+          "a": "Box<QueryNode>",
+          "b": "Box<QueryNode>"
+        }
+      },
+      "WExprKind": {
+        "Lit": {
+          "ty": "same Clone",
+          "value": "same Clone"
+        },
+        "Field": {
+          "param": "same Clone",
+          "field": "same Clone"
+        },
+        "Param": {
+          "0": "same Clone"
+        },
+        "Derived": {
+          "name": "same Clone",
+          "args": "same Clone"
+        },
+        "Op": {
+          "op": "Copy OpName",
+          "args": "Vec<WExpr>"
+        },
+        "In": {
+          "arg": "Box<WExpr>",
+          "values": "same Clone"
+        },
+        "Wrap": {
+          "nominal": "same Clone",
+          "arg": "Box<WExpr>"
+        },
+        "Rescale": {
+          "nominal": "same Clone",
+          "rounding": "same Clone",
+          "arg": "Box<WExpr>"
+        },
+        "Select": {
+          "entity": "same Clone"
+        },
+        "Lambda": {
+          "op": "Copy LambdaOp",
+          "query": "Box<WExpr>",
+          "param": "same Clone",
+          "body": "Box<WExpr>"
+        },
+        "StrictUnwrap": {
+          "0": "Box<WExpr>"
+        },
+        "EnumMap": {
+          "arg": "Box<WExpr>",
+          "to": "same Clone",
+          "mapping": "same Clone",
+          "strict": "Copy bool"
+        }
+      },
+      "Expr": {
+        "kind": "ExprKind",
+        "ty": "same Clone",
+        "hash": "Copy Hash",
+        "loc": "same Clone"
+      },
+      "QueryNode": {
+        "kind": "QueryKind",
+        "entity": "same Clone",
+        "hash": "Copy Hash",
+        "loc": "same Clone"
+      },
+      "WExpr": {
+        "kind": "WExprKind",
+        "loc": "same Clone"
+      }
+    },
+    "wrong_same_typed_field_rejected": true,
+    "scope": "Field origins, constructor identity and explicitly named operation boundaries."
+  },
+  "monomorphization_probe": {
+    "ordinary": {
+      "extraction_exit": 0,
+      "extraction_argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+        "rustc",
+        "--preset",
+        "aeneas",
+        "--sysroot",
+        "default",
+        "--error-on-warnings",
+        "--mir",
+        "promoted",
+        "--start-from",
+        "crate::copy_tree",
+        "--dest-file",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/mono/ordinary.llbc",
+        "--",
+        "--crate-name",
+        "recursive",
+        "--crate-type",
+        "lib",
+        "--edition=2021",
+        "--emit=metadata",
+        "--out-dir",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/mono/ordinary-code",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/mono/recursive.rs"
+      ],
+      "source": {
+        "bytes": 225,
+        "sha256": "c68993cdaca64b64e371a6b69239c25f414e84bbb7b4857e0ad2097255bb059b"
+      },
+      "translation_exit": 2,
+      "graph": {
+        "bytes": 162293,
+        "sha256": "d23cb4733ef156370359de2a2c0f4ed0b0c51110aa408f1ba86f3c661a089129"
+      },
+      "generated": []
+    },
+    "specialized": {
+      "extraction_exit": 0,
+      "extraction_argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/bin/charon",
+        "rustc",
+        "--monomorphize",
+        "--hide-marker-traits",
+        "--hide-allocator",
+        "--treat-box-as-builtin",
+        "--deallocate-all-locals",
+        "--lift-associated-types",
+        "*",
+        "--sysroot",
+        "default",
+        "--error-on-warnings",
+        "--mir",
+        "promoted",
+        "--start-from",
+        "crate::copy_tree",
+        "--dest-file",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/mono/specialized.llbc",
+        "--",
+        "--crate-name",
+        "recursive",
+        "--crate-type",
+        "lib",
+        "--edition=2021",
+        "--emit=metadata",
+        "--out-dir",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/mono/specialized-code",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission228/mono/recursive.rs"
+      ],
+      "source": {
+        "bytes": 225,
+        "sha256": "c68993cdaca64b64e371a6b69239c25f414e84bbb7b4857e0ad2097255bb059b"
+      },
+      "translation_exit": 1,
+      "graph": {
+        "bytes": 75276,
+        "sha256": "532876da0eff712734ac1deb7b30974096c1b55757f0f6106487f64dfbd530d7"
+      },
+      "generated": []
+    }
+  },
+  "runtime_changed": false,
+  "whole_p1_closed": false
+}
