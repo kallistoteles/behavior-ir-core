@@ -1,0 +1,345 @@
+{
+  "format": "core038.admission-control-flow227.v1",
+  "source": {
+    "commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da"
+  },
+  "updated_files": {
+    "crates/behavior-core/src/admit/graph.rs": {
+      "bytes": 5107,
+      "sha256": "d51d0a69310f367905ab346ec0bbd2fdc36a5d368b4488d70b1c3df400bab38b"
+    },
+    "crates/behavior-core/src/admit/hash.rs": {
+      "bytes": 22501,
+      "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+    },
+    "crates/behavior-core/src/admit/typecheck.rs": {
+      "bytes": 84877,
+      "sha256": "88cb574804589985191f2c78bcefaed104545e935bdbda345f0ad1d6c7e33e32"
+    },
+    "crates/behavior-core/src/pretty.rs": {
+      "bytes": 8263,
+      "sha256": "ee516ba8e92f1a8321e45668832936344bf5adf8eaa1bbce15df125b2de65751"
+    },
+    "crates/behavior-core/src/wire.rs": {
+      "bytes": 51568,
+      "sha256": "3384f876d4aa0ed23358b78c591ae92d8c80b5dc3ed116d9938dcb62b0cc6056"
+    }
+  },
+  "tested_variant": {
+    "base_tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+    "tested_variant_tree": "bf8993153ccd8e42541f4ae830b3c7867f84d85c",
+    "changed_git_blobs": {
+      "crates/behavior-core/src/admit/graph.rs": "febdec96d35a8c8e72ee6d2d0caaaee2eb09df4b",
+      "crates/behavior-core/src/admit/hash.rs": "e40953892a87dd94c0e9e80bfd6305905b6dc810",
+      "crates/behavior-core/src/admit/typecheck.rs": "508ab828412c08282c9107aeb13539022a1e5b07",
+      "crates/behavior-core/src/pretty.rs": "5bad9d5af1c951e18a52ff60a5dc18d496a9fde2",
+      "crates/behavior-core/src/wire.rs": "7795894eb5e9b42acc77f19c3ec659a02aa7ef0e"
+    }
+  },
+  "patch": {
+    "bytes": 8991,
+    "sha256": "fc4980171b3ced0b8c65f641af4c65c9a76703ec9b4fdcf385c578d293697094"
+  },
+  "acquisition": {
+    "wall_seconds": 168.62122748000183,
+    "ir": {
+      "bytes": 266022453,
+      "sha256": "2dff3cb299380efcfb3d40cc540d5b7651b006dabfaaac98147e0f5e96f33cc5"
+    },
+    "sources": {
+      "crates/behavior-core/src/lib.rs": {
+        "bytes": 2424,
+        "sha256": "0af812796693f55661f89bf0c59a96bc618d76d665a2a1950190a7acba223698"
+      },
+      "crates/behavior-core/src/admit/mod.rs": {
+        "bytes": 7540,
+        "sha256": "4573b1951654a7c48f7584fea2cd0e1354f7b546980578096df4f8209a3bbb64"
+      },
+      "crates/behavior-core/src/wire.rs": {
+        "bytes": 51568,
+        "sha256": "3384f876d4aa0ed23358b78c591ae92d8c80b5dc3ed116d9938dcb62b0cc6056"
+      },
+      "crates/behavior-core/src/semantic/module.rs": {
+        "bytes": 18202,
+        "sha256": "9bccc468fd8f2a687ba8c4e4e514853b733f03a1356d2636c0353dc547ab583b"
+      },
+      "crates/behavior-core/src/semantic/mod.rs": {
+        "bytes": 561,
+        "sha256": "20c8154f68fff6f4bedf6ee892714667a7f8f8f64f624fa7fa0d5f943c00e953"
+      },
+      "crates/behavior-core/src/semantic/types.rs": {
+        "bytes": 22565,
+        "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+      },
+      "crates/behavior-core/src/admit/resolve.rs": {
+        "bytes": 21926,
+        "sha256": "a76c6346ab30b9e3a3d3c8fe026525e823e25b79b71f10f321aff91836dbaf08"
+      },
+      "crates/behavior-core/src/admit/graph.rs": {
+        "bytes": 5107,
+        "sha256": "d51d0a69310f367905ab346ec0bbd2fdc36a5d368b4488d70b1c3df400bab38b"
+      },
+      "crates/behavior-core/src/admit/typecheck.rs": {
+        "bytes": 84877,
+        "sha256": "88cb574804589985191f2c78bcefaed104545e935bdbda345f0ad1d6c7e33e32"
+      },
+      "crates/behavior-core/src/commands.rs": {
+        "bytes": 23689,
+        "sha256": "020496ea5abd6cc86d938998393ea47e5d0c8ce616b14e1970d740a60e36ab61"
+      },
+      "crates/behavior-core/src/schema.rs": {
+        "bytes": 2243,
+        "sha256": "393e19206651fc6d34af5968bceab21109eb0cf2df1e1e09114080d7ea2c7918"
+      },
+      "crates/behavior-core/src/admit/hash.rs": {
+        "bytes": 22501,
+        "sha256": "c0a34a5ebbcd61c29accc6cdbc8b0b5528ad4dc3fc9d9d4f33c6d371cbe9b5f8"
+      },
+      "crates/behavior-core/src/semantic/expr.rs": {
+        "bytes": 7329,
+        "sha256": "e84d6b965c20e49330ad6ef719ee86a85143901b338a6079b4387bcce1311da7"
+      },
+      "crates/behavior-core/src/admit/bounds.rs": {
+        "bytes": 18196,
+        "sha256": "efb08835921ed257334d4b0caa00f0155de5b036af66614ea7df36ed3cb1641c"
+      },
+      "crates/behavior-core/src/semantic/value.rs": {
+        "bytes": 4202,
+        "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+      },
+      "crates/behavior-core/src/exact.rs": {
+        "bytes": 9378,
+        "sha256": "881a9aeec5992cac298ec45a58f0a8d080074187f1be3eb40be04e5406e80fdd"
+      },
+      "crates/behavior-core/src/decimal.rs": {
+        "bytes": 5492,
+        "sha256": "ad943c341bd1e4661a1ad9fa5b4a602e22c2b56477b8bb7ea03f5c465da8d32f"
+      },
+      "crates/behavior-core/src/pretty.rs": {
+        "bytes": 8263,
+        "sha256": "ee516ba8e92f1a8321e45668832936344bf5adf8eaa1bbce15df125b2de65751"
+      }
+    },
+    "root": [
+      [
+        "behavior_core::admit::admit_wire",
+        "Structured"
+      ]
+    ],
+    "body_counts": {
+      "Structured": 672
+    },
+    "closure": {
+      "type_decls": 345,
+      "fun_decls": 1228,
+      "global_decls": 695,
+      "trait_decls": 101,
+      "trait_impls": 740
+    }
+  },
+  "translation": {
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "baseline_exit": 2,
+    "variant_exit": 2,
+    "generated_files": {},
+    "baseline_diagnostics": {
+      "mixed_recursive_groups": [
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 27:0-30:1): behavior_core::pretty::wrap_if",
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 99:0-111:1): behavior_core::pretty::query_text",
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 114:0-222:1): behavior_core::pretty::text_in",
+          "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}",
+          "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}",
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}::call_mut",
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 153:17-153:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#1}<'_0, '_1, '_2, '_3>}::call_once",
+          "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}",
+          "- trait impl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}",
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnMut<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}::call_mut",
+          "- fun decl(Source: 'crates/behavior-core/src/pretty.rs', lines 158:17-158:51): behavior_core::pretty::text_in::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::expr::Expr,), alloc::string::String> for behavior_core::pretty::text_in::{closure#2}<'_0, '_1, '_2, '_3>}::call_once"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 12:0-32:1): behavior_core::admit::graph::references",
+          "- trait impl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnMut<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}",
+          "- trait impl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnOnce<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnMut<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}::call_mut",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/graph.rs', lines 17:59-17:81): behavior_core::admit::graph::references::{impl core::ops::function::FnOnce<(&'_0 behavior_core::wire::WExpr,), ()> for behavior_core::admit::graph::references::{closure}<'_0, '_1>}::call_once"
+        ],
+        [
+          "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}",
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}::serialize",
+          "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}",
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}::serialize"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 8:16-8:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::ExprKind}::clone",
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 116:16-116:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryKind}::clone",
+          "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}",
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}::clone",
+          "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}",
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}::clone"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:16-361:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExprKind}::clone",
+          "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}",
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}::clone"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 66:4-90:5): behavior_core::admit::typecheck::rename_candidate::walk",
+          "- trait impl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnMut<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}",
+          "- trait impl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnOnce<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnMut<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}::call_mut",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 75:67-75:84): behavior_core::admit::typecheck::rename_candidate::walk::{impl core::ops::function::FnOnce<(&'_0 mut behavior_core::wire::WExpr,), ()> for behavior_core::admit::typecheck::rename_candidate::walk::{closure#1}<'_0, '_1>}::call_once"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 115:0-134:1): behavior_core::admit::typecheck::derived_signature",
+          "- trait impl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 129:13-129:68): behavior_core::admit::typecheck::derived_signature::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::module::DerivedItem,), behavior_core::semantic::module::Signature> for behavior_core::admit::typecheck::derived_signature::{closure}<'_0, '_1, '_2, '_3>}",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 129:13-129:68): behavior_core::admit::typecheck::derived_signature::{impl core::ops::function::FnOnce<(&'_0 behavior_core::semantic::module::DerivedItem,), behavior_core::semantic::module::Signature> for behavior_core::admit::typecheck::derived_signature::{closure}<'_0, '_1, '_2, '_3>}::call_once",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 136:0-170:1): behavior_core::admit::typecheck::collect_candidate_dependencies",
+          "- fun decl(Source: 'crates/behavior-core/src/admit/typecheck.rs', lines 172:0-202:1): behavior_core::admit::typecheck::signature_inner"
+        ]
+      ],
+      "early_loop_returns": [
+        "Early returns inside of loops are not supported yet",
+        "Early returns inside of loops are not supported yet",
+        "Returns inside of nested loops are not supported yet",
+        "Early returns inside of loops are not supported yet",
+        "Early returns inside of loops are not supported yet"
+      ],
+      "other_primary_diagnostics": {
+        "Detected groups of mixed mutually recursive definitions (such as a type mutually recursive with a function, or a function mutually recursive with a trait implementation):": 1,
+        "Mixed declaration groups (which contain both type and function declarations or functions and traits, for instance) are not supported yet: [967, 965, 734, 533, 604, 1172, 1332, 534, 605, 1173, 1333]": 1,
+        "Internal error: please file an issue": 1
+      }
+    },
+    "variant_diagnostics": {
+      "mixed_recursive_groups": [
+        [
+          "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}",
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:23-361:32): behavior_core::wire::_#25::{impl serde_core::ser::Serialize for behavior_core::wire::WExprKind}::serialize",
+          "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}",
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:23-431:32): behavior_core::wire::_#26::{impl serde_core::ser::Serialize for behavior_core::wire::WExpr}::serialize"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 8:16-8:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::ExprKind}::clone",
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 116:16-116:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryKind}::clone",
+          "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}",
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 135:16-135:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::QueryNode}::clone",
+          "- trait impl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}",
+          "- fun decl(Source: 'crates/behavior-core/src/semantic/expr.rs', lines 172:16-172:21): behavior_core::semantic::expr::{impl core::clone::Clone for behavior_core::semantic::expr::Expr}::clone"
+        ],
+        [
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 361:16-361:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExprKind}::clone",
+          "- trait impl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}",
+          "- fun decl(Source: 'crates/behavior-core/src/wire.rs', lines 431:16-431:21): behavior_core::wire::{impl core::clone::Clone for behavior_core::wire::WExpr}::clone"
+        ]
+      ],
+      "early_loop_returns": [],
+      "other_primary_diagnostics": {
+        "Detected groups of mixed mutually recursive definitions (such as a type mutually recursive with a function, or a function mutually recursive with a trait implementation):": 1,
+        "Mixed declaration groups (which contain both type and function declarations or functions and traits, for instance) are not supported yet: [633, 1376, 475, 1077]": 1,
+        "Internal error: please file an issue": 1
+      }
+    }
+  },
+  "native": {
+    "native_tests": 60,
+    "fixture_comparisons": {
+      "inputs": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      },
+      "cases": 202,
+      "accepted": 97,
+      "refused": 105,
+      "exact_output": true,
+      "baseline": {
+        "probe": {
+          "bytes": 6704640,
+          "sha256": "36321a6fc2cb8313f23c84608453334cefd968cc9f5736cb2ccdc7b09d05fb53"
+        },
+        "core": {
+          "bytes": 15814044,
+          "sha256": "1d6a91c8c34c1c6073f490f0095546f58e4b8723c2fdfd2e1bcf62ca71099716"
+        },
+        "serde_json": {
+          "bytes": 2088446,
+          "sha256": "8a7b6c38b71fb70fd11dee89d9fa9900315208959e01e3c88aa450b00d238a26"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      },
+      "variant": {
+        "probe": {
+          "bytes": 6715120,
+          "sha256": "77120e40a402894bfe7a3f35b0a852d6ab7a5e49bcff7395883c9c4461c47166"
+        },
+        "core": {
+          "bytes": 15823142,
+          "sha256": "2ab7fbd87c91d9481f267b47c2ea40fe944f2babc22c7bdec282ca3c9af07d62"
+        },
+        "serde_json": {
+          "bytes": 2088512,
+          "sha256": "4cbaae6006c06b55ed3701fbed4aea8f26a8cd1e0223571dc87ea597e5843012"
+        },
+        "products": {
+          "bytes": 15839470,
+          "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+        }
+      }
+    },
+    "exhaustive_three_vertex_graphs": {
+      "cases": 512,
+      "exact_full_originals": true,
+      "expected_orders": 25,
+      "valid_cycle_witness_cases": 487,
+      "counts_per_api": {
+        "ordered": 25,
+        "cycle": 487
+      },
+      "corpus": {
+        "bytes": 972033,
+        "sha256": "02da43408b48131e249e97c8581eb59e80eb2f9910ca45119686c0fb2364f082"
+      },
+      "runs": {
+        "baseline": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission227f/probe-baseline",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission227f/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1036709449981572,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        },
+        "variant": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission227f/probe-variant",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission227f/graph-corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1014350479999848,
+          "log": {
+            "bytes": 1498818,
+            "sha256": "cd65d554b164ec51d85c204319c6f3e3de404523b6a9cdeff58254e1bd7d15e5"
+          }
+        }
+      }
+    }
+  },
+  "proof": {
+    "kernel_roots": 5,
+    "independent_expected_types": 4,
+    "wrong_control_rejected": true,
+    "scope": "Ordered iteration and first stop in an explicit abstract state model. Native library refinement is open."
+  },
+  "runtime_changed": false,
+  "whole_p1_closed": false
+}
