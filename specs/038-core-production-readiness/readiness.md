@@ -226,6 +226,8 @@ Stage 231 adapts the numeric text operations and five concrete iterator adapters
 
 Stage 232 proves the full output-offset contract of the generated trailing-zero loop. It checks the concrete byte-view model and preserves the native correspondence premise. [Verified trailing-zero scan](status-232-verified-fraction-end.md)
 
+Stage 233 composes the trailing-zero proof with the concrete extracted Rust string byte view and the previously extracted character-boundary check. It binds the admitted library body to both pinned Rust source revisions and checks the native pointer and length result. [Concrete suffix boundary](status-233-concrete-fraction-byte-view.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.

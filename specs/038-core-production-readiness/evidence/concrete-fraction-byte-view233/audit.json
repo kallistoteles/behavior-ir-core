@@ -1,0 +1,831 @@
+{
+  "format": "core038-concrete-fraction-byte-view-v1",
+  "acquisition": {
+    "tested_variant": {
+      "base_tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+      "tested_variant_tree": "cd42343d5bb9221284a059af3afec28c0d9e6e8c",
+      "changed_git_blobs": {
+        "crates/behavior-core/src/admit/graph.rs": "e2cdd5a6f505df52c848c0c102069a972c5a5255",
+        "crates/behavior-core/src/admit/hash.rs": "e40953892a87dd94c0e9e80bfd6305905b6dc810",
+        "crates/behavior-core/src/admit/typecheck.rs": "9c17847be2877287308078c1818782ad1afe270b",
+        "crates/behavior-core/src/pretty.rs": "5bad9d5af1c951e18a52ff60a5dc18d496a9fde2",
+        "crates/behavior-core/src/wire.rs": "00b2aef3074b670ec49737eae3888199a7bcf9f1",
+        "crates/behavior-core/src/semantic/expr.rs": "770c81a78fcfc1c6f227131074f1611cf2eb3b88",
+        "crates/behavior-core/src/admit/mod.rs": "807441d5000fe0ad068698fa307cf584931f34aa",
+        "crates/behavior-core/src/exact.rs": "0d4198bb4ddb1a3839359146e11ba402a45ac698",
+        "crates/behavior-core/src/semantic/module.rs": "7e396f2816a4e4190e13ebd406b5f4ed1b0005f1",
+        "crates/behavior-core/src/admit/bounds.rs": "4fc96a9c36b2ca0fccc1d16b258e4f3eec222e35",
+        "crates/behavior-core/src/decimal.rs": "05782a3174b726fe23be1f2825053323c5bbae53",
+        "crates/behavior-core/src/admit/resolve.rs": "cc5d6307591e7b2c5f5e45d3607265c73a659957"
+      }
+    },
+    "input": {
+      "bytes": 162972,
+      "sha256": "d6672944e825661d30c741d374d25050390ed5325704dcd55ea62e0152dbfcf1"
+    },
+    "core_source": {
+      "bytes": 9785,
+      "sha256": "07a371f42d28f1655da5f17ed2722e9beae29a8fec145639f72f65cd39042cc4"
+    },
+    "root": [
+      [
+        "behavior_core::exact::fraction_end",
+        [
+          "Structured"
+        ]
+      ]
+    ],
+    "structured_as_bytes_ids": [
+      20
+    ],
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    }
+  },
+  "translation": {
+    "exit": 0,
+    "input": {
+      "bytes": 162972,
+      "sha256": "d6672944e825661d30c741d374d25050390ed5325704dcd55ea62e0152dbfcf1"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "products": {
+      "Fraction233.lean": {
+        "bytes": 38,
+        "sha256": "988dd078fc2f2bff89e4b7dd37da1210da20578697543a40902ec0364750392c"
+      },
+      "Funs.lean": {
+        "bytes": 2144,
+        "sha256": "83e9c029527f79b88a4bc70b2e43cb0dcb591b58e3ec33bd1d8ec60b7692acea"
+      },
+      "Types.lean": {
+        "bytes": 734,
+        "sha256": "b3c82f0c5dd3fc26cf8006cffa7b09a430319d9faeacd9df0b22edbf9f38821e"
+      },
+      "translation.json": {
+        "bytes": 2289,
+        "sha256": "1f9ec69dea393db4dbc4e5cf726798088ad95ed30b38e7ce706388b1faf18846"
+      }
+    }
+  },
+  "body_and_source": {
+    "typed_projection": {
+      "generics": {
+        "regions": [
+          {
+            "index": 0,
+            "name": null,
+            "variance": "Invariant",
+            "mutability": "Unknown",
+            "late_bound": true
+          }
+        ],
+        "types": [],
+        "const_generics": [],
+        "trait_clauses": [],
+        "outlives": [],
+        "trait_type_constraints": []
+      },
+      "signature": {
+        "is_unsafe": false,
+        "abi": "Rust",
+        "is_variadic": false,
+        "inputs": [
+          {
+            "shared_ref": [
+              {
+                "Var": {
+                  "Free": 0
+                }
+              },
+              "str"
+            ]
+          }
+        ],
+        "output": {
+          "shared_ref": [
+            {
+              "Var": {
+                "Free": 0
+              }
+            },
+            {
+              "slice": "u8"
+            }
+          ]
+        }
+      },
+      "method_span": [
+        {
+          "line": 514,
+          "col": 4
+        },
+        {
+          "line": 514,
+          "col": 41
+        }
+      ],
+      "span": [
+        {
+          "line": 514,
+          "col": 4
+        },
+        {
+          "line": 517,
+          "col": 5
+        }
+      ],
+      "regions": 8,
+      "locals": [
+        {
+          "index": 0,
+          "name": null,
+          "span": [
+            {
+              "line": 514,
+              "col": 36
+            },
+            {
+              "line": 514,
+              "col": 41
+            }
+          ],
+          "ty": {
+            "shared_ref": [
+              {
+                "Body": 1
+              },
+              {
+                "slice": "u8"
+              }
+            ]
+          },
+          "mutable": true,
+          "borrowck_constraints": [],
+          "drop_flag_for": null
+        },
+        {
+          "index": 1,
+          "name": "self",
+          "span": [
+            {
+              "line": 514,
+              "col": 26
+            },
+            {
+              "line": 514,
+              "col": 31
+            }
+          ],
+          "ty": {
+            "shared_ref": [
+              {
+                "Body": 3
+              },
+              "str"
+            ]
+          },
+          "mutable": false,
+          "borrowck_constraints": [],
+          "drop_flag_for": null
+        }
+      ],
+      "block_span": [
+        {
+          "line": 516,
+          "col": 17
+        },
+        {
+          "line": 517,
+          "col": 5
+        }
+      ],
+      "statements": [
+        {
+          "span": [
+            {
+              "line": 516,
+              "col": 17
+            },
+            {
+              "line": 516,
+              "col": 37
+            }
+          ],
+          "kind": {
+            "StorageLive": 0
+          },
+          "comments": []
+        },
+        {
+          "span": [
+            {
+              "line": 516,
+              "col": 17
+            },
+            {
+              "line": 516,
+              "col": 37
+            }
+          ],
+          "kind": {
+            "assign": [
+              {
+                "local": 0,
+                "type": {
+                  "shared_ref": [
+                    {
+                      "Body": 1
+                    },
+                    {
+                      "slice": "u8"
+                    }
+                  ]
+                }
+              },
+              {
+                "transmute_shared": {
+                  "shared_ref": [
+                    {
+                      "Body": 4
+                    },
+                    {
+                      "slice": "u8"
+                    }
+                  ]
+                },
+                "copy": {
+                  "local": 1,
+                  "type": {
+                    "shared_ref": [
+                      {
+                        "Body": 3
+                      },
+                      "str"
+                    ]
+                  }
+                },
+                "copy_trait": {
+                  "trait": "core::marker::Copy",
+                  "arguments": {
+                    "types": [
+                      {
+                        "shared_ref": [
+                          {
+                            "Body": 6
+                          },
+                          "str"
+                        ]
+                      }
+                    ],
+                    "regions": []
+                  },
+                  "implementation": {
+                    "types": [
+                      {
+                        "shared_ref": [
+                          {
+                            "Var": {
+                              "Free": 0
+                            }
+                          },
+                          {
+                            "type_variable": {
+                              "Free": 0
+                            }
+                          }
+                        ]
+                      }
+                    ],
+                    "regions": []
+                  },
+                  "instance": {
+                    "types": [
+                      "str"
+                    ],
+                    "regions": [
+                      {
+                        "Body": 7
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          "comments": []
+        },
+        {
+          "span": [
+            {
+              "line": 517,
+              "col": 5
+            },
+            {
+              "line": 517,
+              "col": 5
+            }
+          ],
+          "kind": {
+            "StorageDead": 1
+          },
+          "comments": []
+        },
+        {
+          "span": [
+            {
+              "line": 517,
+              "col": 5
+            },
+            {
+              "line": 517,
+              "col": 5
+            }
+          ],
+          "kind": {
+            "Return": null
+          },
+          "comments": []
+        }
+      ]
+    },
+    "original": {
+      "bytes": 160804,
+      "sha256": "1ab84d947a175f5c04313cfffba44f6cdb2fa50d952b8102c9fc3436d7547aa0"
+    },
+    "current": {
+      "bytes": 162972,
+      "sha256": "d6672944e825661d30c741d374d25050390ed5325704dcd55ea62e0152dbfcf1"
+    },
+    "versions": {
+      "analysis": "rustc 1.100.0-nightly (923c95cdf 2026-09-16)\nbinary: rustc\ncommit-hash: 923c95cdf5ba65cea505aa2ea829f578e1506ed8\ncommit-date: 2026-09-16\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.0-nightly\nLLVM version: 23.1.1\n",
+      "native": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8\n"
+    },
+    "source_span": {
+      "id": "as_bytes",
+      "native": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w039/native-library101001/library/core/src/str/mod.rs",
+        "file_bytes": 116942,
+        "file_sha256": "ad5d6274b831db659a5ea8a36462e8e7f59d4a89b4c22375c1938da776f3c6ed",
+        "start_line": 513,
+        "end_line": 516,
+        "start_byte": 18056,
+        "bytes": 173,
+        "sha256": "a65987e1da0e677eaf10522d291b87c4272c0da687dffd1c71ee409b566512a1"
+      },
+      "analysis": {
+        "path": "/var/tmp/behavior-ir-core036-v2/w001/analysis-toolchain/a0039/sysroot/lib/rustlib/src/rust/library/core/src/str/mod.rs",
+        "file_bytes": 118604,
+        "file_sha256": "ffd3762e2d57eb48bb91a4947251ff09b7451e657a497fd684d048bae2ded663",
+        "start_line": 514,
+        "end_line": 517,
+        "start_byte": 18096,
+        "bytes": 173,
+        "sha256": "a65987e1da0e677eaf10522d291b87c4272c0da687dffd1c71ee409b566512a1"
+      },
+      "selected_definition_bytes_identical": true
+    },
+    "source": {
+      "bytes": 173,
+      "sha256": "a65987e1da0e677eaf10522d291b87c4272c0da687dffd1c71ee409b566512a1"
+    }
+  },
+  "native": {
+    "compiler": "rustc 1.98.1 (48a229cea 2026-09-01)\nbinary: rustc\ncommit-hash: 48a229ceaefd4985c50990b14116b6d856af0985\ncommit-date: 2026-09-01\nhost: x86_64-unknown-linux-gnu\nrelease: 1.98.1\nLLVM version: 22.1.8\n",
+    "scalar_subviews": 1112064,
+    "boundary_cases": 5,
+    "wrapper_source": {
+      "bytes": 114,
+      "sha256": "16df6d0267d033c05aa78817255e0db832cd5d944bad5a180924fa6302d6b8f3"
+    },
+    "test_source": {
+      "bytes": 1203,
+      "sha256": "49fcc0b4a4812a90de1a100f00344de3f1a4a8c73bd57a6c6dca3b84358df131"
+    },
+    "optimized_ir": {
+      "bytes": 10144,
+      "sha256": "a53251ee898876e4b30d68fc2d57bca9afccc3ca805c356403174f2a98bd7c86"
+    },
+    "llvm_body": [
+      "%0 = insertvalue { ptr, i64 } poison, ptr %text.0, 0",
+      "%1 = insertvalue { ptr, i64 } %0, i64 %text.1, 1",
+      "ret { ptr, i64 } %1"
+    ],
+    "native_output": {
+      "bytes": 55,
+      "sha256": "eb80729ffd8cb45e143fea42c36b186c83c4c3b0e78d352ece620ffe010147a1"
+    },
+    "native_binary": {
+      "bytes": 4510800,
+      "sha256": "957819792bb48bacc9fc50e126bfd515ad7a018e0a19a71779db8dbe5905fdd1"
+    }
+  },
+  "compiled": {
+    "Fraction233-Types": {
+      "exit": 0,
+      "elapsed_seconds": 2.4266250250002486,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/compiled/Fraction233/Types.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/Fraction233/Types.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 734,
+        "sha256": "b3c82f0c5dd3fc26cf8006cffa7b09a430319d9faeacd9df0b22edbf9f38821e"
+      },
+      "product": {
+        "bytes": 1504,
+        "sha256": "125c830dd1abbccca15edeeac186d48a36666a3f0f53b843aee571d350c7dc13"
+      }
+    },
+    "Fraction233-Funs": {
+      "exit": 0,
+      "elapsed_seconds": 2.4277323910027917,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/compiled/Fraction233/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/Fraction233/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 2144,
+        "sha256": "83e9c029527f79b88a4bc70b2e43cb0dcb591b58e3ec33bd1d8ec60b7692acea"
+      },
+      "product": {
+        "bytes": 22040,
+        "sha256": "6c0708c73c700b8b172fbca57ebefca08b88808c97785a29a95530fa195a157f"
+      }
+    },
+    "FractionContract": {
+      "exit": 0,
+      "elapsed_seconds": 3.0795156780004618,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/compiled/FractionContract.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/FractionContract.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1090,
+        "sha256": "449d788676e491694f49a80ea070bd722ed6139e67a193554f65dde8347781a4"
+      },
+      "product": {
+        "bytes": 59712,
+        "sha256": "f0d8a23853ab8d47c08b67bdfb99b5bd31cc0b4af331cfde07d5876269aa1cd7"
+      }
+    },
+    "FractionProof": {
+      "exit": 0,
+      "elapsed_seconds": 3.330313798000134,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/compiled/FractionProof.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/FractionProof.lean"
+      ],
+      "log": {
+        "bytes": 358,
+        "sha256": "9d2da6c4eae8e99a32b3c6985f5435ce29b1c02da1740177d3c89cbde9f54ad2"
+      },
+      "source": {
+        "bytes": 3354,
+        "sha256": "4d0c65cd983c677af5b0a0f4f0fa6e1a159e86b507d07f54b200cd8f1b81a887"
+      },
+      "product": {
+        "bytes": 212048,
+        "sha256": "8bed65206ad1cb7a5800a3fa56fe90b13c533c3448d2e9dd1615597864b5dc35"
+      }
+    },
+    "FractionExpected": {
+      "exit": 0,
+      "elapsed_seconds": 3.0304648490018735,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/compiled/FractionExpected.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/FractionExpected.lean"
+      ],
+      "log": {
+        "bytes": 180,
+        "sha256": "11877f41cedb0c0d2c4ff7ef87bfcaa6ff0b78912a57ca3a3701fae827137966"
+      },
+      "source": {
+        "bytes": 557,
+        "sha256": "f9e5b2acd7fad5e659de9eb8ae660987bbdb6044bc1ffa0fd7f7041d5a3f3113"
+      },
+      "product": {
+        "bytes": 13448,
+        "sha256": "1dcff8cebcb02b86706633778248d49cf5b2d183ecaf08e0ddcac10fce479dc3"
+      }
+    },
+    "FractionBoundary": {
+      "exit": 0,
+      "elapsed_seconds": 3.330257237998012,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/compiled/FractionBoundary.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/FractionBoundary.lean"
+      ],
+      "log": {
+        "bytes": 102,
+        "sha256": "b70b9e3e1fd461dac3b1e25c10d28c7b1b158513f4f6eca1b687164e694359c2"
+      },
+      "source": {
+        "bytes": 1191,
+        "sha256": "add52514dce367584acaa3267ddc86780b70986659699fc3f08110ad7a76941a"
+      },
+      "product": {
+        "bytes": 56088,
+        "sha256": "f56c9d2da85ab92721ea2a74a59c3a69ff60ed9f6d5b69c3dc8d314f62d6bc87"
+      }
+    }
+  },
+  "axioms": {
+    "Admission233.extracted_view_exact": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission233.loop_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission233.fraction_end_from_view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission233.fraction_end_with_library": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission233.checked_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission233.FractionEnd.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission233.fraction_end_boundary_exact": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "controls": {
+    "lean": {
+      "modified_generated": {
+        "bytes": 2153,
+        "sha256": "8cdcfcc3daeef6fe3c8f5b86711b2402415baf37badbe2cc38a50f3561ef1167"
+      },
+      "unchanged_proof": {
+        "bytes": 3354,
+        "sha256": "4d0c65cd983c677af5b0a0f4f0fa6e1a159e86b507d07f54b200cd8f1b81a887"
+      },
+      "compile": {
+        "exit": 0,
+        "elapsed_seconds": 2.52705582300041,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "-R",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/project",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/compiled/Fraction233/Funs.olean",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/project/Fraction233/Funs.lean"
+        ],
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "proof_check": {
+        "exit": 1,
+        "elapsed_seconds": 3.3792369769980724,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "-R",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/project",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/compiled/FractionProof.olean",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/project/FractionProof.lean"
+        ],
+        "log": {
+          "bytes": 876,
+          "sha256": "aff8b9eb8ac2ad0b6329d3472c30161e07f738a6ec9143a371a08809b226dbb8"
+        }
+      }
+    },
+    "native": {
+      "modified_source": {
+        "bytes": 120,
+        "sha256": "2b7dadbce58bd176785a1df3979d5e631ec61b190f217a20859adedf52ef578b"
+      },
+      "native_binary": {
+        "bytes": 4510984,
+        "sha256": "39b7f352aa355e53795dbbfaa390172d0125cb9b0d5fd2f273cc5ad455d79e11"
+      },
+      "check": {
+        "exit": 101,
+        "elapsed_seconds": 0.004116775999136735,
+        "argv": [
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/wrong-view/native/native-view"
+        ],
+        "log": {
+          "bytes": 250,
+          "sha256": "d813326a8b2b3bb3fd1d1c26477cee21125745e127dae10a5044e032546621cc"
+        }
+      }
+    }
+  },
+  "selected_kernel": {
+    "roots": 7,
+    "dependency_closure": 5038,
+    "program": {
+      "bytes": 3086,
+      "sha256": "c0d017a7ae0296bbac3c5f18412bf345a62fdddfd47903a09a596a4c5ba5206a"
+    },
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 8.897344978999172,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/ReplayFraction.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "195d197e04e40ded822599d6522ddd962a0eb31b9b3e4cb654e5015ba4c3a4f0"
+      }
+    },
+    "negative": {
+      "exit": 1,
+      "elapsed_seconds": 8.091317303998949,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission233/project/ReplayFraction.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 1021,
+        "sha256": "443fb2c6149a809d3600894ce47731c71d30c7841631667171ff9b8eb51b8d39"
+      }
+    }
+  },
+  "prior_boundary_imports": {
+    "NativeStd105.ir": {
+      "bytes": 4944,
+      "sha256": "0a3113555d69eb71843af7592a3427e96247fd2339977da59aac3f2454b1a995"
+    },
+    "NativeStd105.ir.sig": {
+      "bytes": 176,
+      "sha256": "7fe3bccc65db1d9cf9f78be4ed3cdffddf4170b978da5ab2280ddf7e05066bc2"
+    },
+    "NativeStd105.olean": {
+      "bytes": 38600,
+      "sha256": "4e635c92417329af2a41061860e419dbb659a8d3cd4272ad87a01d104d1b7c37"
+    },
+    "NativeStd105.olean.private": {
+      "bytes": 218400,
+      "sha256": "8b6f55d07edcaccb5ac45ab4b49fdeec6a797ce8c6163c898c44fdceb5a033be"
+    },
+    "NativeStd105.olean.server": {
+      "bytes": 1976,
+      "sha256": "076327d789a59e2ad704b6db1a1e5628b0e25aad578931efdf8ad6565981f681"
+    },
+    "AsciiHelpers101External.ir": {
+      "bytes": 32520,
+      "sha256": "510539b88b51c7de71044788f66fd58910469808f22e6ad87fa9a3c89f007859"
+    },
+    "AsciiHelpers101External.ir.sig": {
+      "bytes": 176,
+      "sha256": "43754c35f5fe69f8f7de7527bca8f3361f04b63c9fc80b22f4f150ad1e67ad22"
+    },
+    "AsciiHelpers101External.olean": {
+      "bytes": 108600,
+      "sha256": "9d3fb22fd125767c099873849472090beb3570cd3f9ef4db1d9947a6a20eb04b"
+    },
+    "AsciiHelpers101External.olean.private": {
+      "bytes": 72776,
+      "sha256": "116e66e7ff6589d1351f1c3fbe8e6d95ab309111d52e9972a39b23bb8320fb82"
+    },
+    "AsciiHelpers101External.olean.server": {
+      "bytes": 5488,
+      "sha256": "cf6ecf03c303adf6675c33521014f8cfb9f5fd1c9de8a25ab4e8d2177b07f4b2"
+    },
+    "AsciiHelpers101Support.ir": {
+      "bytes": 1368,
+      "sha256": "6bf02083a6505c66b87a47e833e356eed36491d9c9e552e8367035421e24cb0e"
+    },
+    "AsciiHelpers101Support.ir.sig": {
+      "bytes": 176,
+      "sha256": "7449d64846ffdbca4b6f2a19b6f5c6f531a612e6004c6b03d667c07476873ae4"
+    },
+    "AsciiHelpers101Support.olean": {
+      "bytes": 8200,
+      "sha256": "2689b028531549c9e98189045c2400815fd9e9b3ebf75a6ae51dfba007115be9"
+    },
+    "AsciiHelpers101Support.olean.private": {
+      "bytes": 12656,
+      "sha256": "2b0405b3afbefeb7fd903d1dc750ce2c0af67ba6016858587c948f14d9af2af9"
+    },
+    "AsciiHelpers101Support.olean.server": {
+      "bytes": 1272,
+      "sha256": "c86f69caf1e10ed87aa79e2770144f278794ce9f49971e328a36050c220c98f4"
+    },
+    "BehaviorCore/Funs.ir": {
+      "bytes": 15680,
+      "sha256": "0d880319052b772ec99a75838d85dc7f5170716f9003c5c687b9bb35624f0625"
+    },
+    "BehaviorCore/Funs.ir.sig": {
+      "bytes": 176,
+      "sha256": "ef9996a3f5e8ac9be16cc489dcda571b6eb5b6f0e44629a8023ed57c70acff53"
+    },
+    "BehaviorCore/Funs.olean": {
+      "bytes": 28432,
+      "sha256": "b652fbd03511bcf466e68a2eaba455dcd14df5fb59e1f320ed785260d67c862c"
+    },
+    "BehaviorCore/Funs.olean.private": {
+      "bytes": 31000,
+      "sha256": "e22f3075e55157141d5932942c4e5e3efeda617dbeeaac20527612a9499f4576"
+    },
+    "BehaviorCore/Funs.olean.server": {
+      "bytes": 2656,
+      "sha256": "98cdbfb81cb8a3e2ef55a86df2333ba8777479f0b0a477b5f78dd33b6f510122"
+    }
+  }
+}
