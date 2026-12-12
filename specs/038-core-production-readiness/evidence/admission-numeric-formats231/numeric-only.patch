@@ -1,0 +1,155 @@
+--- a/crates/behavior-core/src/decimal.rs
++++ b/crates/behavior-core/src/decimal.rs
+@@ -33,14 +33,37 @@
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+ pub struct Dec(Decimal);
+ 
++// A matched ASCII byte forms a complete UTF-8 character.
++fn ascii_decimal_unsigned(text: &str) -> &str {
++    if text.as_bytes().first() == Some(&b'-') {
++        &text[1..]
++    } else {
++        text
++    }
++}
++
++fn ascii_decimal_parts(body: &str) -> (&str, Option<&str>) {
++    match body.as_bytes().iter().position(|byte| *byte == b'.') {
++        Some(index) => (&body[..index], Some(&body[index + 1..])),
++        None => (body, None),
++    }
++}
++
++/// Byte length after removing only the leading ASCII zeroes.
++fn significant_len(text: &str) -> usize {
++    let bytes = text.as_bytes();
++    let mut start = 0;
++    while start < bytes.len() && bytes[start] == b'0' {
++        start += 1;
++    }
++    bytes.len() - start
++}
++
+ impl Dec {
+     /// Parses plain decimal notation: optional `-`, digits, optional `.` followed by digits.
+     pub fn parse_str(s: &str) -> Result<Dec, NumError> {
+-        let body = s.strip_prefix('-').unwrap_or(s);
+-        let (int_part, frac_part) = match body.split_once('.') {
+-            Some((i, f)) => (i, Some(f)),
+-            None => (body, None),
+-        };
++        let body = ascii_decimal_unsigned(s);
++        let (int_part, frac_part) = ascii_decimal_parts(body);
+         let digits_ok = |p: &str| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit());
+         if !digits_ok(int_part) || frac_part.is_some_and(|f| !digits_ok(f)) {
+             return Err(NumError::Invalid);
+@@ -49,7 +72,7 @@
+             .chars()
+             .chain(frac_part.unwrap_or("").chars())
+             .collect();
+-        let significant = all.trim_start_matches('0').len();
++        let significant = significant_len(&all);
+         if significant > MAX_DIGITS || frac_part.is_some_and(|f| f.len() > MAX_DIGITS) {
+             return Err(NumError::Invalid);
+         }
+--- a/crates/behavior-core/src/exact.rs
++++ b/crates/behavior-core/src/exact.rs
+@@ -254,6 +254,16 @@
+     }
+ }
+ 
++/// End byte offset after removing only trailing ASCII zeroes.
++fn fraction_end(text: &str) -> usize {
++    let bytes = text.as_bytes();
++    let mut end = bytes.len();
++    while end > 0 && bytes[end - 1] == b'0' {
++        end -= 1;
++    }
++    end
++}
++
+ /// `k / 10^scale` in plain notation, normalized (no trailing zeros, `-0` → `0`).
+ fn digits_with_scale(k: &BigInt, scale: u32) -> String {
+     let neg = k.sign() == Sign::Minus;
+@@ -264,7 +274,7 @@
+     } else {
+         let padded = format!("{digits:0>width$}", width = s + 1);
+         let (int, frac) = padded.split_at(padded.len() - s);
+-        let frac = frac.trim_end_matches('0');
++        let frac = frac.split_at(fraction_end(frac)).0;
+         if frac.is_empty() {
+             int.to_string()
+         } else {
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -339,7 +339,12 @@
+     }
+ 
+     fn resolve_type(&mut self, t: &crate::wire::WType, loc: &Loc) -> Option<Type> {
+-        let entities: BTreeSet<String> = self.decls.entities.keys().cloned().collect();
++        let entities: BTreeSet<String> = self
++            .decls
++            .entities
++            .keys()
++            .map(|name| Clone::clone(name))
++            .collect();
+         resolve_type(
+             t,
+             &self.decls.enums,
+@@ -1128,7 +1133,7 @@
+                     ok = false;
+                     continue;
+                 }
+-                WItem::Field(f) if f.contains('.') => {
++                WItem::Field(f) if f.as_bytes().contains(&b'.') => {
+                     self.err(
+                         "UNKNOWN_PROJECTION_ITEM",
+                         format!(
+@@ -1201,7 +1206,7 @@
+             .scope
+             .iter()
+             .filter(|p| p.name != param)
+-            .cloned()
++            .map(|p| Clone::clone(p))
+             .collect();
+         scope.push(Param {
+             name: CANDIDATE.to_string(),
+@@ -2308,7 +2313,11 @@
+     }?;
+     let mut declared_type = None;
+     if let Some(declared) = &d.declared {
+-        let entities: BTreeSet<String> = decls.entities.keys().cloned().collect();
++        let entities: BTreeSet<String> = decls
++            .entities
++            .keys()
++            .map(|name| Clone::clone(name))
++            .collect();
+         let declared = resolve_type(
+             declared,
+             &decls.enums,
+--- a/crates/behavior-core/src/admit/resolve.rs
++++ b/crates/behavior-core/src/admit/resolve.rs
+@@ -573,7 +573,11 @@
+     loc: &Loc,
+     errs: &mut Vec<AdmissionError>,
+ ) -> Option<Vec<Param>> {
+-    let entity_names: BTreeSet<String> = decls.entities.keys().cloned().collect();
++    let entity_names: BTreeSet<String> = decls
++        .entities
++        .keys()
++        .map(|name| Clone::clone(name))
++        .collect();
+     let mut out: Vec<Param> = Vec::new();
+     let mut ok = true;
+     for p in ps {
+--- a/crates/behavior-core/src/admit/graph.rs
++++ b/crates/behavior-core/src/admit/graph.rs
+@@ -105,7 +105,7 @@
+             continue;
+         }
+         if let Some(path) = path_back_to(start, edges, &covered) {
+-            covered.extend(path.iter().cloned());
++            covered.extend(path.iter().map(|name| Clone::clone(name)));
+             cycles.push(path);
+         }
+     }
