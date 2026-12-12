@@ -1,0 +1,13 @@
+--- a/aeneas/interp/InterpExpansion.ml
++++ b/aeneas/interp/InterpExpansion.ml
+@@ -448,7 +448,9 @@
+                by region abstractions, and is thus inaccessible: such a value can't
+                be expanded)
+             *)
+-            [%cassert] span (loans = []) "Unreachable";
++            [%cassert] span
++              (proj.sv_id <> original_sv.sv_id || loans = [])
++              "Selected shared borrow projection has retained loans";
+             (* Check if we need to reborrow *)
+             match reborrow_ashared (Option.get proj_regions) proj with
+             | None -> super#visit_ASymbolic proj_regions pm aproj
