@@ -1,0 +1,156 @@
+{
+  "variant": {
+    "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "typed_parent": "705ff1acc8c3f4697cb8a1d524f230f4072ee460",
+    "donor_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+    "tree": "45459de52a1c8684ca0703f2ac8aee9d1617d927",
+    "paths": [
+      "crates/behavior-core/src/admit/bounds.rs",
+      "crates/behavior-core/src/admit/graph.rs",
+      "crates/behavior-core/src/admit/hash.rs",
+      "crates/behavior-core/src/admit/mod.rs",
+      "crates/behavior-core/src/admit/resolve.rs",
+      "crates/behavior-core/src/admit/typecheck.rs",
+      "crates/behavior-core/src/decimal.rs",
+      "crates/behavior-core/src/exact.rs",
+      "crates/behavior-core/src/pretty.rs",
+      "crates/behavior-core/src/semantic/expr.rs",
+      "crates/behavior-core/src/semantic/module.rs",
+      "crates/behavior-core/src/semantic/types.rs",
+      "crates/behavior-core/src/wire.rs"
+    ],
+    "diff_sha256": "8d83b61cbb732b032060a59cdbd3c7d8171b82883d0f722691932e8df287ac64"
+  },
+  "library": {
+    "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+    "bytes": 15674432,
+    "sha256": "46cba1498aab3acbecbc7ab9f624f9c5705361b0897ea01411ba0532f403038e"
+  },
+  "native_build": {
+    "argv": [
+      "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+      "build",
+      "--release",
+      "--offline",
+      "--locked",
+      "--jobs",
+      "2",
+      "-p",
+      "behavior-core",
+      "--message-format=json"
+    ],
+    "exit": 0,
+    "elapsed_seconds": 83.46614253699954,
+    "log": {
+      "bytes": 42348,
+      "sha256": "51730c0eea974a93ece46b168b559d5ed737331cad826cea211d2b6eac3fb716"
+    }
+  },
+  "reference_publication": "2127399e4ff6c600a8f367e5dabab52f85eb3e7e",
+  "matrices": {
+    "typing": {
+      "counts": {
+        "tests": 215280
+      },
+      "harness": {
+        "bytes": 5587,
+        "sha256": "38abcc187d556e8e95b409a7618c12c88db7731bdd6d43b73f23d4617360eae2"
+      },
+      "build": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-L",
+          "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/native-target/release/deps",
+          "--extern",
+          "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/typing_matrix.rs",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/typing-matrix"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.120094291996793,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "run": {
+        "argv": [
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/typing-matrix"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.1111492260024534,
+        "log": {
+          "bytes": 6057185,
+          "sha256": "9fd1c0f0aa3634c26511d3969c708c5d135875e118c20455209948dd594d9b47"
+        }
+      },
+      "binary": {
+        "bytes": 4920456,
+        "sha256": "3f8e07f5491d934942f2d4ab6eec22ead5128acfaa95eefcee3a6d13d6b358e1"
+      },
+      "baseline": {
+        "bytes": 2669,
+        "sha256": "bbdf24681fafba9dab4671c1882c44a2caaa762ef06a938384c82a9c8189ebc1"
+      }
+    },
+    "traits": {
+      "counts": {
+        "equalities": 30976,
+        "clones": 176,
+        "maximum_option_depth": 64
+      },
+      "harness": {
+        "bytes": 3465,
+        "sha256": "8a43bd879424ddc982537f650a00a4bddb004af7e1c6f09611bddfde68fc2cca"
+      },
+      "build": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-L",
+          "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/native-target/release/deps",
+          "--extern",
+          "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/trait_matrix.rs",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/traits-matrix"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.1034127870007069,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "run": {
+        "argv": [
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated269/traits-matrix"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.1125824339978863,
+        "log": {
+          "bytes": 394760,
+          "sha256": "afa06445696ada5c6b516ca7fac89df76fc0a62875b3ac5313efff7e2f788155"
+        }
+      },
+      "binary": {
+        "bytes": 4893440,
+        "sha256": "2bf065cc0318c9fc210044d3f645209ce0c30d2e5f6c6e153fc62ab3daa4f6c0"
+      },
+      "baseline": {
+        "bytes": 1524,
+        "sha256": "e9fdec5ef21f665054198b2a50141db93458c81dc5bdc12ad6cbde186fd5f53f"
+      }
+    }
+  }
+}

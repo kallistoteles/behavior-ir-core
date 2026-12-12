@@ -1,0 +1,1450 @@
+diff --git a/crates/behavior-core/src/admit/bounds.rs b/crates/behavior-core/src/admit/bounds.rs
+index b505a673..4fc96a9c 100644
+--- a/crates/behavior-core/src/admit/bounds.rs
++++ b/crates/behavior-core/src/admit/bounds.rs
+@@ -185,7 +185,7 @@ fn combine(op: ArithOp, x: Facts, y: Facts, divisor: Option<&Value>) -> Facts {
+             // Dividing by a literal m·10^−k with |m| = 2^i·5^j keeps a finite decimal:
+             // scale + max(i, j), coefficient digits + max(i, j) + k.
+             let finite = divisor
+-                .and_then(literal_parts)
++                .and_then(|value| literal_parts(value))
+                 .and_then(|(m, k)| two_five_power(m).map(|p| (p, k)));
+             let (scale, cd) = match finite {
+                 Some((p, k)) => (
+diff --git a/crates/behavior-core/src/admit/graph.rs b/crates/behavior-core/src/admit/graph.rs
+index d00f037f..e2cdd5a6 100644
+--- a/crates/behavior-core/src/admit/graph.rs
++++ b/crates/behavior-core/src/admit/graph.rs
+@@ -14,7 +14,11 @@ pub(crate) fn references(e: &WExpr, out: &mut BTreeSet<String>) {
+         WExprKind::Derived { name, .. } => {
+             out.insert(name.clone());
+         }
+-        WExprKind::Op { args, .. } => args.iter().for_each(|a| references(a, out)),
++        WExprKind::Op { args, .. } => {
++            for arg in args {
++                references(arg, out);
++            }
++        }
+         WExprKind::In { arg, .. }
+         | WExprKind::Wrap { arg, .. }
+         | WExprKind::Rescale { arg, .. }
+@@ -101,7 +105,7 @@ fn find_cycles(edges: &BTreeMap<String, BTreeSet<String>>) -> Vec<Vec<String>> {
+             continue;
+         }
+         if let Some(path) = path_back_to(start, edges, &covered) {
+-            covered.extend(path.iter().cloned());
++            covered.extend(path.iter().map(|name| Clone::clone(name)));
+             cycles.push(path);
+         }
+     }
+@@ -117,6 +121,7 @@ fn path_back_to(
+ ) -> Option<Vec<String>> {
+     let mut stack: Vec<(String, Vec<String>)> = vec![(start.to_string(), vec![start.to_string()])];
+     let mut seen: BTreeSet<String> = BTreeSet::new();
++    let mut found = None;
+     while let Some((node, path)) = stack.pop() {
+         let Some(nexts) = edges.get(&node) else {
+             continue;
+@@ -124,7 +129,8 @@ fn path_back_to(
+         // Push in reverse so the smallest name is explored first.
+         for next in nexts.iter().rev() {
+             if next == start {
+-                return Some(path.clone());
++                found = Some(path.clone());
++                break;
+             }
+             if covered.contains(next) || path.contains(next) || !seen.insert(next.clone()) {
+                 continue;
+@@ -133,6 +139,9 @@ fn path_back_to(
+             p.push(next.clone());
+             stack.push((next.clone(), p));
+         }
++        if found.is_some() {
++            break;
++        }
+     }
+-    None
++    found
+ }
+diff --git a/crates/behavior-core/src/admit/hash.rs b/crates/behavior-core/src/admit/hash.rs
+index 7fe45f21..e4095389 100644
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -528,10 +528,18 @@ pub(crate) fn command_declaration(
+ ) -> Result<Hash, crate::commands::CommandError> {
+     let mut e = CheckedEnc::default();
+     e.str(name)?.count(fields.len())?;
++    let mut fields_result = Ok(());
+     for (name, ty) in fields {
+-        e.str(name)?;
+-        e.ty(ty)?;
++        if let Err(error) = e.str(name) {
++            fields_result = Err(error);
++            break;
++        }
++        if let Err(error) = e.ty(ty) {
++            fields_result = Err(error);
++            break;
++        }
+     }
++    fields_result?;
+     Ok(e.finish("behavior.command_declaration.v1").0)
+ }
+ pub(crate) fn command_emission(
+diff --git a/crates/behavior-core/src/admit/mod.rs b/crates/behavior-core/src/admit/mod.rs
+index 5ece69c2..807441d5 100644
+--- a/crates/behavior-core/src/admit/mod.rs
++++ b/crates/behavior-core/src/admit/mod.rs
+@@ -178,14 +178,14 @@ pub fn admit_wire(w: &wire::WModule) -> Result<Module, AdmissionResult> {
+         )]));
+     }
+     if w.profile == crate::semantic::types::SemanticProfile::CommandIntents {
+-        let raw = serde_json::to_value(w).map_err(|e| {
++        let raw = wire::admission_json::module(w).map_err(|e| {
+             AdmissionResult::failed(vec![AdmissionError::new(
+                 "ENCODING_LIMIT",
+                 e.to_string(),
+                 None,
+             )])
+         })?;
+-        wire::checked_wire_lengths(&raw, "$").map_err(decode_failure)?;
++        wire::checked_wire_lengths(&raw, "$").map_err(|error| decode_failure(error))?;
+     }
+     let mut errors = Vec::new();
+     let decls = resolve::declarations(w, &mut errors);
+diff --git a/crates/behavior-core/src/admit/resolve.rs b/crates/behavior-core/src/admit/resolve.rs
+index b5596662..cc5d6307 100644
+--- a/crates/behavior-core/src/admit/resolve.rs
++++ b/crates/behavior-core/src/admit/resolve.rs
+@@ -573,7 +573,11 @@ pub(crate) fn params(
+     loc: &Loc,
+     errs: &mut Vec<AdmissionError>,
+ ) -> Option<Vec<Param>> {
+-    let entity_names: BTreeSet<String> = decls.entities.keys().cloned().collect();
++    let entity_names: BTreeSet<String> = decls
++        .entities
++        .keys()
++        .map(|name| Clone::clone(name))
++        .collect();
+     let mut out: Vec<Param> = Vec::new();
+     let mut ok = true;
+     for p in ps {
+diff --git a/crates/behavior-core/src/admit/typecheck.rs b/crates/behavior-core/src/admit/typecheck.rs
+index 43ad224f..9c17847b 100644
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -72,7 +72,11 @@ fn rename_candidate(w: &WExpr, from: &str) -> WExpr {
+                     *a = CANDIDATE.to_string();
+                 }
+             }
+-            WExprKind::Op { args, .. } => args.iter_mut().for_each(|a| walk(a, from)),
++            WExprKind::Op { args, .. } => {
++                for arg in args {
++                    walk(arg, from);
++                }
++            }
+             WExprKind::In { arg, .. }
+             | WExprKind::Wrap { arg, .. }
+             | WExprKind::Rescale { arg, .. }
+@@ -124,10 +128,10 @@ fn derived_signature(
+     if !visiting.insert(name.to_string()) {
+         return crate::semantic::module::Signature::default();
+     }
+-    let sig = derived
+-        .get(name)
+-        .map(|d| signature_inner(d.body(), derived, cache, visiting))
+-        .unwrap_or_default();
++    let sig = match derived.get(name) {
++        Some(item) => signature_inner(item.body(), derived, cache, visiting),
++        None => crate::semantic::module::Signature::default(),
++    };
+     visiting.remove(name);
+     cache.insert(name.to_string(), sig.clone());
+     sig
+@@ -314,17 +318,33 @@ fn convert(e: Expr, c: Conv) -> Expr {
+     }
+ }
+ 
++fn named_param<'a>(scope: &'a [Param], name: &str) -> Option<&'a Param> {
++    let mut found = None;
++    for param in scope {
++        if param.name == name {
++            found = Some(param);
++            break;
++        }
++    }
++    found
++}
++
+ impl Ctx<'_> {
+     fn err(&mut self, code: &str, msg: impl Into<String>, loc: &Loc) {
+         self.errs.push(AdmissionError::new(code, msg, Some(loc)));
+     }
+ 
+     fn param(&self, name: &str) -> Option<&Param> {
+-        self.scope.iter().find(|p| p.name == name)
++        named_param(self.scope, name)
+     }
+ 
+     fn resolve_type(&mut self, t: &crate::wire::WType, loc: &Loc) -> Option<Type> {
+-        let entities: BTreeSet<String> = self.decls.entities.keys().cloned().collect();
++        let entities: BTreeSet<String> = self
++            .decls
++            .entities
++            .keys()
++            .map(|name| Clone::clone(name))
++            .collect();
+         resolve_type(
+             t,
+             &self.decls.enums,
+@@ -501,18 +521,24 @@ impl Ctx<'_> {
+                     self.err("ARITY_MISMATCH", msg, loc);
+                     return None;
+                 }
++                let mut args_valid = true;
+                 for (arg, expected) in args.iter().zip(&d.params) {
+                     let Some(p) = self.param(arg) else {
+                         self.err("UNKNOWN_PARAM", format!("unknown parameter `{arg}`"), loc);
+-                        return None;
++                        args_valid = false;
++                        break;
+                     };
+                     if p.ty != expected.ty {
+                         let msg =
+                             format!("`{arg}` is `{}`, `{name}` expects `{}`", p.ty, expected.ty);
+                         self.err("TYPE_MISMATCH", msg, loc);
+-                        return None;
++                        args_valid = false;
++                        break;
+                     }
+                 }
++                if !args_valid {
++                    return None;
++                }
+                 let (relational, existential) = universe_use(&d.body, self.derived);
+                 if relational && !self.queries {
+                     let msg = format!("`{name}` uses a query, which is not allowed here");
+@@ -567,8 +593,17 @@ impl Ctx<'_> {
+                     }
+                 };
+                 let mut vals = Vec::new();
++                let mut values_valid = true;
+                 for v in values {
+-                    vals.push(self.literal(&a.ty, v, loc)?);
++                    if let Some(value) = self.literal(&a.ty, v, loc) {
++                        vals.push(value);
++                    } else {
++                        values_valid = false;
++                        break;
++                    }
++                }
++                if !values_valid {
++                    return None;
+                 }
+                 Some(Expr::new(ExprKind::In(Box::new(a), vals), ty, loc.clone()))
+             }
+@@ -873,28 +908,35 @@ impl Ctx<'_> {
+             }
+         };
+         let mut map: BTreeMap<&str, &str> = BTreeMap::new();
++        let mut mapping_valid = true;
+         for (from, into) in mapping {
+             if !source.values.contains(from) {
+                 let msg = format!("`{from}` is not a value of `{}`", source.name);
+                 self.err("INVALID_LITERAL", msg, loc);
+-                return None;
++                mapping_valid = false;
++                break;
+             }
+             if !target.values.contains(into) {
+                 let msg = format!("`{into}` is not a value of the target `{}`", target.name);
+                 self.err("INVALID_LITERAL", msg, loc);
+-                return None;
++                mapping_valid = false;
++                break;
+             }
+             if map.insert(from, into).is_some() {
+                 let msg = format!("`{}.{from}` is mapped twice", source.name);
+                 self.err("INVALID_LITERAL", msg, loc);
+-                return None;
++                mapping_valid = false;
++                break;
+             }
+         }
++        if !mapping_valid {
++            return None;
++        }
+         let unmapped: Vec<&str> = source
+             .values
+             .iter()
+             .filter(|v| !map.contains_key(v.as_str()))
+-            .map(String::as_str)
++            .map(|value| value.as_str())
+             .collect();
+         if !strict && !unmapped.is_empty() {
+             let msg = format!(
+@@ -1091,7 +1133,7 @@ impl Ctx<'_> {
+                     ok = false;
+                     continue;
+                 }
+-                WItem::Field(f) if f.contains('.') => {
++                WItem::Field(f) if f.as_bytes().contains(&b'.') => {
+                     self.err(
+                         "UNKNOWN_PROJECTION_ITEM",
+                         format!(
+@@ -1164,7 +1206,7 @@ impl Ctx<'_> {
+             .scope
+             .iter()
+             .filter(|p| p.name != param)
+-            .cloned()
++            .map(|p| Clone::clone(p))
+             .collect();
+         scope.push(Param {
+             name: CANDIDATE.to_string(),
+@@ -1406,14 +1448,14 @@ pub(crate) fn build_module(
+     // optional reference), so evaluation and verification see one existence semantics.
+     for (entity, item) in &decls.entities {
+         for (field, fty) in item.fields.iter().filter(|(f, _)| item.is_reference(f)) {
+-            let loc = item
+-                .fields
+-                .iter()
+-                .skip(1)
+-                .zip(&item.field_locs)
+-                .find(|((f, _), _)| f == field)
+-                .map(|(_, l)| l.clone())
+-                .unwrap_or_else(|| item.loc.clone());
++            let mut field_loc = None;
++            for ((name, _), loc) in item.fields.iter().skip(1).zip(&item.field_locs) {
++                if name == field {
++                    field_loc = Some(loc);
++                    break;
++                }
++            }
++            let loc = field_loc.unwrap_or(&item.loc).clone();
+             let param = "self".to_string();
+             let read = Expr::new(
+                 ExprKind::Field {
+@@ -1557,7 +1599,11 @@ pub(crate) fn build_module(
+             };
+             let expected: BTreeSet<_> =
+                 declaration.fields.iter().map(|f| f.name.as_str()).collect();
+-            let actual: BTreeSet<_> = emission.payload.keys().map(String::as_str).collect();
++            let actual: BTreeSet<_> = emission
++                .payload
++                .keys()
++                .map(|value| value.as_str())
++                .collect();
+             let mut payload_ok = true;
+             if actual != expected {
+                 ctx.err(
+@@ -1574,7 +1620,14 @@ pub(crate) fn build_module(
+                     payload_ok = false;
+                     continue;
+                 };
+-                let Some(field) = declaration.fields.iter().find(|f| f.name == *name) else {
++                let mut field = None;
++                for candidate in &declaration.fields {
++                    if candidate.name == *name {
++                        field = Some(candidate);
++                        break;
++                    }
++                }
++                let Some(field) = field else {
+                     continue;
+                 };
+                 match store_value(value, &field.ty, &format!("{}.{}", declaration.name, name)) {
+@@ -2003,7 +2056,16 @@ fn lifecycle(
+                     .fields
+                     .iter()
+                     .skip(1)
+-                    .filter_map(|(n, _)| values.iter().find(|(f, _)| f == n).cloned())
++                    .filter_map(|(name, _)| {
++                        let mut found = None;
++                        for value in &values {
++                            if value.0 == *name {
++                                found = Some(value.clone());
++                                break;
++                            }
++                        }
++                        found
++                    })
+                     .collect();
+                 let field_hashes: Vec<_> =
+                     ordered.iter().map(|(n, e)| (n.clone(), e.hash)).collect();
+@@ -2017,7 +2079,7 @@ fn lifecycle(
+                 });
+             }
+             WLifecycle::Remove { param, loc } => {
+-                let Some(p) = ps.iter().find(|p| p.name == *param) else {
++                let Some(p) = named_param(ps, param) else {
+                     ctx.err("UNKNOWN_PARAM", format!("unknown parameter `{param}`"), loc);
+                     *ok = false;
+                     continue;
+@@ -2139,7 +2201,7 @@ pub(crate) fn effect_target(
+     param: &str,
+     field: &str,
+ ) -> Result<Type, (&'static str, String)> {
+-    let Some(p) = scope.iter().find(|p| p.name == param) else {
++    let Some(p) = named_param(scope, param) else {
+         return Err(("UNKNOWN_PARAM", format!("unknown parameter `{param}`")));
+     };
+     if p.role != ParamRole::State {
+@@ -2251,7 +2313,11 @@ pub(crate) fn derived_item(
+     }?;
+     let mut declared_type = None;
+     if let Some(declared) = &d.declared {
+-        let entities: BTreeSet<String> = decls.entities.keys().cloned().collect();
++        let entities: BTreeSet<String> = decls
++            .entities
++            .keys()
++            .map(|name| Clone::clone(name))
++            .collect();
+         let declared = resolve_type(
+             declared,
+             &decls.enums,
+diff --git a/crates/behavior-core/src/decimal.rs b/crates/behavior-core/src/decimal.rs
+index 3810b7f3..05782a31 100644
+--- a/crates/behavior-core/src/decimal.rs
++++ b/crates/behavior-core/src/decimal.rs
+@@ -33,14 +33,37 @@ pub enum NumError {
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+ pub struct Dec(Decimal);
+ 
++// A matched ASCII byte forms a complete UTF-8 character.
++fn ascii_decimal_unsigned(text: &str) -> &str {
++    if text.as_bytes().first() == Some(&b'-') {
++        &text[1..]
++    } else {
++        text
++    }
++}
++
++fn ascii_decimal_parts(body: &str) -> (&str, Option<&str>) {
++    match body.as_bytes().iter().position(|byte| *byte == b'.') {
++        Some(index) => (&body[..index], Some(&body[index + 1..])),
++        None => (body, None),
++    }
++}
++
++/// Byte length after removing only the leading ASCII zeroes.
++fn significant_len(text: &str) -> usize {
++    let bytes = text.as_bytes();
++    let mut start = 0;
++    while start < bytes.len() && bytes[start] == b'0' {
++        start += 1;
++    }
++    bytes.len() - start
++}
++
+ impl Dec {
+     /// Parses plain decimal notation: optional `-`, digits, optional `.` followed by digits.
+     pub fn parse_str(s: &str) -> Result<Dec, NumError> {
+-        let body = s.strip_prefix('-').unwrap_or(s);
+-        let (int_part, frac_part) = match body.split_once('.') {
+-            Some((i, f)) => (i, Some(f)),
+-            None => (body, None),
+-        };
++        let body = ascii_decimal_unsigned(s);
++        let (int_part, frac_part) = ascii_decimal_parts(body);
+         let digits_ok = |p: &str| !p.is_empty() && p.bytes().all(|b| b.is_ascii_digit());
+         if !digits_ok(int_part) || frac_part.is_some_and(|f| !digits_ok(f)) {
+             return Err(NumError::Invalid);
+@@ -49,12 +72,12 @@ impl Dec {
+             .chars()
+             .chain(frac_part.unwrap_or("").chars())
+             .collect();
+-        let significant = all.trim_start_matches('0').len();
++        let significant = significant_len(&all);
+         if significant > MAX_DIGITS || frac_part.is_some_and(|f| f.len() > MAX_DIGITS) {
+             return Err(NumError::Invalid);
+         }
+         Decimal::from_str_exact(s)
+-            .map(Dec)
++            .map(|value| Dec(value))
+             .map_err(|_| NumError::Invalid)
+     }
+ 
+diff --git a/crates/behavior-core/src/exact.rs b/crates/behavior-core/src/exact.rs
+index 0aa8c3f2..bf61f2ac 100644
+--- a/crates/behavior-core/src/exact.rs
++++ b/crates/behavior-core/src/exact.rs
+@@ -50,7 +50,14 @@ impl Rounding {
+     }
+ 
+     pub fn parse(s: &str) -> Option<Rounding> {
+-        Rounding::ALL.into_iter().find(|r| r.as_str() == s)
++        let mut found = None;
++        for rounding in Rounding::ALL {
++            if rounding.as_str() == s {
++                found = Some(rounding);
++                break;
++            }
++        }
++        found
+     }
+ 
+     /// The byte used in content hashes.
+@@ -249,26 +256,41 @@ impl Exact {
+ 
+ /// `k / 10^scale` in plain notation, normalized (no trailing zeros, `-0` → `0`).
+ fn digits_with_scale(k: &BigInt, scale: u32) -> String {
+-    let neg = k.sign() == Sign::Minus;
+-    let digits = k.abs().to_string();
+-    let s = scale as usize;
+-    let text = if s == 0 {
+-        digits
++    let (sign, digits) = k.to_radix_le(10);
++    if sign == Sign::NoSign {
++        "0".to_string()
+     } else {
+-        let padded = format!("{digits:0>width$}", width = s + 1);
+-        let (int, frac) = padded.split_at(padded.len() - s);
+-        let frac = frac.trim_end_matches('0');
+-        if frac.is_empty() {
+-            int.to_string()
+-        } else {
+-            format!("{int}.{frac}")
++        write_decimal_digits(&digits, scale, sign == Sign::Minus)
++    }
++}
++
++/// Renders the nonzero magnitude from little-endian decimal digits.
++fn write_decimal_digits(digits: &[u8], scale: u32, negative: bool) -> String {
++    const DECIMAL: [char; 10] = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
++    let scale = scale as usize;
++    let mut least = 0;
++    while least < scale && least < digits.len() && digits[least] == 0 {
++        least += 1;
++    }
++
++    let mut remaining = digits.len().max(scale + 1);
++    let mut text = String::new();
++    if negative {
++        text.push('-');
++    }
++    while remaining > least {
++        if remaining == scale {
++            text.push('.');
+         }
+-    };
+-    if neg && text.chars().any(|c| c != '0' && c != '.') {
+-        format!("-{text}")
+-    } else {
+-        text
++        remaining -= 1;
++        let digit = if remaining < digits.len() {
++            digits[remaining]
++        } else {
++            0
++        };
++        text.push(DECIMAL[digit as usize]);
+     }
++    text
+ }
+ 
+ impl PartialOrd for Exact {
+diff --git a/crates/behavior-core/src/pretty.rs b/crates/behavior-core/src/pretty.rs
+index c731a67f..5bad9d5a 100644
+--- a/crates/behavior-core/src/pretty.rs
++++ b/crates/behavior-core/src/pretty.rs
+@@ -148,16 +148,20 @@ fn text_in(e: &Expr, cand: Option<&str>) -> String {
+             wrap_if(b, prec(b) <= p, cand)
+         ),
+         // A nested `and` inside `and` (or `or` inside `or`) is a different tree: keep it grouped.
+-        ExprKind::And(xs) => xs
+-            .iter()
+-            .map(|x| wrap_if(x, prec(x) <= p, cand))
+-            .collect::<Vec<_>>()
+-            .join(" and "),
+-        ExprKind::Or(xs) => xs
+-            .iter()
+-            .map(|x| wrap_if(x, prec(x) <= p, cand))
+-            .collect::<Vec<_>>()
+-            .join(" or "),
++        ExprKind::And(xs) => {
++            let mut values = Vec::with_capacity(xs.len());
++            for x in xs {
++                values.push(wrap_if(x, prec(x) <= p, cand));
++            }
++            values.join(" and ")
++        }
++        ExprKind::Or(xs) => {
++            let mut values = Vec::with_capacity(xs.len());
++            for x in xs {
++                values.push(wrap_if(x, prec(x) <= p, cand));
++            }
++            values.join(" or ")
++        }
+         ExprKind::Not(a) => format!("not {}", wrap_if(a, prec(a) < p, cand)),
+         ExprKind::In(a, values) => {
+             let vs: Vec<String> = values.iter().map(|v| value_text(&a.ty, v)).collect();
+diff --git a/crates/behavior-core/src/semantic/expr.rs b/crates/behavior-core/src/semantic/expr.rs
+index 4a8309fe..770c81a7 100644
+--- a/crates/behavior-core/src/semantic/expr.rs
++++ b/crates/behavior-core/src/semantic/expr.rs
+@@ -5,7 +5,7 @@ use crate::semantic::types::{ArithOp, CmpOp, Hash, Type};
+ use crate::semantic::value::Value;
+ use crate::wire::Loc;
+ 
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub enum ExprKind {
+     Lit(Value),
+     Field {
+@@ -68,6 +68,136 @@ pub enum ExprKind {
+     },
+ }
+ 
++// Direct clone workers copy stored hashes and metadata without reconstruction.
++fn clone_expr(source: &Expr) -> Expr {
++    Expr {
++        kind: clone_expr_kind(&source.kind),
++        ty: source.ty.clone(),
++        hash: source.hash,
++        loc: source.loc.clone(),
++    }
++}
++
++fn clone_query(source: &QueryNode) -> QueryNode {
++    QueryNode {
++        kind: clone_query_kind(&source.kind),
++        entity: source.entity.clone(),
++        hash: source.hash,
++        loc: source.loc.clone(),
++    }
++}
++
++fn clone_exprs(source: &[Expr]) -> Vec<Expr> {
++    let mut result = Vec::with_capacity(source.len());
++    for item in source {
++        result.push(clone_expr(item));
++    }
++    result
++}
++
++fn clone_expr_kind(source: &ExprKind) -> ExprKind {
++    match source {
++        ExprKind::Lit(value) => ExprKind::Lit(value.clone()),
++        ExprKind::Field { param, field } => ExprKind::Field {
++            param: param.clone(),
++            field: field.clone(),
++        },
++        ExprKind::Param(param) => ExprKind::Param(param.clone()),
++        ExprKind::DerivedRef { name, target, args } => ExprKind::DerivedRef {
++            name: name.clone(),
++            target: *target,
++            args: args.clone(),
++        },
++        ExprKind::Cmp(op, a, b) => {
++            ExprKind::Cmp(*op, Box::new(clone_expr(a)), Box::new(clone_expr(b)))
++        }
++        ExprKind::Arith(op, a, b) => {
++            ExprKind::Arith(*op, Box::new(clone_expr(a)), Box::new(clone_expr(b)))
++        }
++        ExprKind::And(items) => ExprKind::And(clone_exprs(items)),
++        ExprKind::Or(items) => ExprKind::Or(clone_exprs(items)),
++        ExprKind::Not(arg) => ExprKind::Not(Box::new(clone_expr(arg))),
++        ExprKind::In(arg, values) => ExprKind::In(Box::new(clone_expr(arg)), values.clone()),
++        ExprKind::IsNone(arg) => ExprKind::IsNone(Box::new(clone_expr(arg))),
++        ExprKind::IsSome(arg) => ExprKind::IsSome(Box::new(clone_expr(arg))),
++        ExprKind::ValueOr(a, b) => {
++            ExprKind::ValueOr(Box::new(clone_expr(a)), Box::new(clone_expr(b)))
++        }
++        ExprKind::Some(arg) => ExprKind::Some(Box::new(clone_expr(arg))),
++        ExprKind::ToDecimal(arg) => ExprKind::ToDecimal(Box::new(clone_expr(arg))),
++        ExprKind::Wrap(arg) => ExprKind::Wrap(Box::new(clone_expr(arg))),
++        ExprKind::Unwrap(arg) => ExprKind::Unwrap(Box::new(clone_expr(arg))),
++        ExprKind::Rescale { arg, rounding } => ExprKind::Rescale {
++            arg: Box::new(clone_expr(arg)),
++            rounding: *rounding,
++        },
++        ExprKind::Exists(arg) => ExprKind::Exists(Box::new(clone_expr(arg))),
++        ExprKind::Referenced(arg) => ExprKind::Referenced(Box::new(clone_expr(arg))),
++        ExprKind::Count(query) => ExprKind::Count(Box::new(clone_query(query))),
++        ExprKind::Fold {
++            op,
++            query,
++            param,
++            body,
++        } => ExprKind::Fold {
++            op: *op,
++            query: Box::new(clone_query(query)),
++            param: param.clone(),
++            body: Box::new(clone_expr(body)),
++        },
++        ExprKind::StrictUnwrap(arg) => ExprKind::StrictUnwrap(Box::new(clone_expr(arg))),
++        ExprKind::EnumMap {
++            arg,
++            mapping,
++            strict,
++        } => ExprKind::EnumMap {
++            arg: Box::new(clone_expr(arg)),
++            mapping: mapping.clone(),
++            strict: *strict,
++        },
++    }
++}
++
++fn clone_query_kind(source: &QueryKind) -> QueryKind {
++    match source {
++        QueryKind::Select => QueryKind::Select,
++        QueryKind::Where { base, param, body } => QueryKind::Where {
++            base: Box::new(clone_query(base)),
++            param: param.clone(),
++            body: Box::new(clone_expr(body)),
++        },
++        QueryKind::Set { op, a, b } => QueryKind::Set {
++            op: *op,
++            a: Box::new(clone_query(a)),
++            b: Box::new(clone_query(b)),
++        },
++    }
++}
++
++impl Clone for Expr {
++    fn clone(&self) -> Self {
++        clone_expr(self)
++    }
++}
++
++impl Clone for ExprKind {
++    fn clone(&self) -> Self {
++        clone_expr_kind(self)
++    }
++}
++
++impl Clone for QueryNode {
++    fn clone(&self) -> Self {
++        clone_query(self)
++    }
++}
++
++impl Clone for QueryKind {
++    fn clone(&self) -> Self {
++        clone_query_kind(self)
++    }
++}
++
+ /// The name of the candidate inside lambda bodies (not an identifier, so it cannot clash).
+ pub const CANDIDATE: &str = "$c";
+ 
+@@ -113,7 +243,7 @@ impl SetOp {
+     }
+ }
+ 
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub enum QueryKind {
+     /// Every existing entity of the type.
+     Select,
+@@ -132,7 +262,7 @@ pub enum QueryKind {
+ 
+ /// A query over one entity type: its membership is a pure predicate over a candidate, its
+ /// definition hash covers the type, the normalized predicate and the operations (feature 007).
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub struct QueryNode {
+     pub(crate) kind: QueryKind,
+     pub(crate) entity: String,
+@@ -169,7 +299,7 @@ impl QueryNode {
+     }
+ }
+ 
+-#[derive(Debug, Clone)]
++#[derive(Debug)]
+ pub struct Expr {
+     pub(crate) kind: ExprKind,
+     pub(crate) ty: Type,
+diff --git a/crates/behavior-core/src/semantic/module.rs b/crates/behavior-core/src/semantic/module.rs
+index 81324020..7e396f28 100644
+--- a/crates/behavior-core/src/semantic/module.rs
++++ b/crates/behavior-core/src/semantic/module.rs
+@@ -126,7 +126,14 @@ impl EntityItem {
+         &self.fields
+     }
+     pub fn field_type(&self, name: &str) -> Option<&Type> {
+-        self.fields.iter().find(|(n, _)| n == name).map(|(_, t)| t)
++        let mut found = None;
++        for (field, ty) in &self.fields {
++            if field == name {
++                found = Some(ty);
++                break;
++            }
++        }
++        found
+     }
+ }
+ 
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 88163195..00b2aef3 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -358,7 +358,7 @@ impl LambdaOp {
+     }
+ }
+ 
+-#[derive(Debug, Clone, Serialize)]
++#[derive(Debug, Serialize)]
+ pub enum WExprKind {
+     Lit {
+         ty: WType,
+@@ -428,12 +428,105 @@ fn sided(name: String, side: Option<&Value>, path: &str) -> R<String> {
+     }
+ }
+ 
+-#[derive(Debug, Clone, Serialize)]
++#[derive(Debug, Serialize)]
+ pub struct WExpr {
+     pub kind: WExprKind,
+     pub loc: Loc,
+ }
+ 
++// Direct clone workers keep recursive calls independent of Clone trait dictionaries.
++fn clone_wexpr(source: &WExpr) -> WExpr {
++    WExpr {
++        kind: clone_wexpr_kind(&source.kind),
++        loc: source.loc.clone(),
++    }
++}
++
++fn clone_wexprs(source: &[WExpr]) -> Vec<WExpr> {
++    let mut result = Vec::with_capacity(source.len());
++    for item in source {
++        result.push(clone_wexpr(item));
++    }
++    result
++}
++
++fn clone_wexpr_kind(source: &WExprKind) -> WExprKind {
++    match source {
++        WExprKind::Lit { ty, value } => WExprKind::Lit {
++            ty: ty.clone(),
++            value: value.clone(),
++        },
++        WExprKind::Field { param, field } => WExprKind::Field {
++            param: param.clone(),
++            field: field.clone(),
++        },
++        WExprKind::Param(param) => WExprKind::Param(param.clone()),
++        WExprKind::Derived { name, args } => WExprKind::Derived {
++            name: name.clone(),
++            args: args.clone(),
++        },
++        WExprKind::Op { op, args } => WExprKind::Op {
++            op: *op,
++            args: clone_wexprs(args),
++        },
++        WExprKind::In { arg, values } => WExprKind::In {
++            arg: Box::new(clone_wexpr(arg)),
++            values: values.clone(),
++        },
++        WExprKind::Wrap { nominal, arg } => WExprKind::Wrap {
++            nominal: nominal.clone(),
++            arg: Box::new(clone_wexpr(arg)),
++        },
++        WExprKind::Rescale {
++            nominal,
++            rounding,
++            arg,
++        } => WExprKind::Rescale {
++            nominal: nominal.clone(),
++            rounding: rounding.clone(),
++            arg: Box::new(clone_wexpr(arg)),
++        },
++        WExprKind::Select { entity } => WExprKind::Select {
++            entity: entity.clone(),
++        },
++        WExprKind::Lambda {
++            op,
++            query,
++            param,
++            body,
++        } => WExprKind::Lambda {
++            op: *op,
++            query: Box::new(clone_wexpr(query)),
++            param: param.clone(),
++            body: Box::new(clone_wexpr(body)),
++        },
++        WExprKind::StrictUnwrap(arg) => WExprKind::StrictUnwrap(Box::new(clone_wexpr(arg))),
++        WExprKind::EnumMap {
++            arg,
++            to,
++            mapping,
++            strict,
++        } => WExprKind::EnumMap {
++            arg: Box::new(clone_wexpr(arg)),
++            to: to.clone(),
++            mapping: mapping.clone(),
++            strict: *strict,
++        },
++    }
++}
++
++impl Clone for WExpr {
++    fn clone(&self) -> Self {
++        clone_wexpr(self)
++    }
++}
++
++impl Clone for WExprKind {
++    fn clone(&self) -> Self {
++        clone_wexpr_kind(self)
++    }
++}
++
+ /// A failed decode: either a structural problem or an unsupported format version.
+ #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+ pub enum DecodeError {
+@@ -1334,16 +1427,29 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+         Value::String(s) => check(s.len())?,
+         Value::Array(a) => {
+             check(a.len())?;
++            let mut result = Ok(());
+             for (i, v) in a.iter().enumerate() {
+-                checked_wire_lengths(v, &format!("{path}[{i}]"))?;
++                if let Err(error) = checked_wire_lengths(v, &format!("{path}[{i}]")) {
++                    result = Err(error);
++                    break;
++                }
+             }
++            result?;
+         }
+         Value::Object(o) => {
+             check(o.len())?;
++            let mut result = Ok(());
+             for (k, v) in o {
+-                check(k.len())?;
+-                checked_wire_lengths(v, &format!("{path}.{k}"))?;
++                if let Err(error) = check(k.len()) {
++                    result = Err(error);
++                    break;
++                }
++                if let Err(error) = checked_wire_lengths(v, &format!("{path}.{k}")) {
++                    result = Err(error);
++                    break;
++                }
+             }
++            result?;
+         }
+         _ => {}
+     }
+@@ -1554,3 +1660,519 @@ pub fn uses_fixed_scale(m: &WModule) -> bool {
+                 })
+         })
+ }
++/// Direct JSON projection generated for the admission proof experiment.
++pub(crate) mod admission_json {
++    use super::*;
++    type J = Result<Value, serde_json::Error>;
++
++    fn object(fields: Vec<(&str, Value)>) -> Value {
++        let mut output = Map::new();
++        for (key, value) in fields {
++            output.insert(key.to_owned(), value);
++        }
++        Value::Object(output)
++    }
++
++    fn tagged(tag: &str, value: Value) -> Value {
++        object(vec![(tag, value)])
++    }
++
++    pub(crate) fn module(source: &WModule) -> J {
++        encode_wmodule(source)
++    }
++    fn encode_wmodule(source: &WModule) -> J {
++        Ok(object(vec![
++            ("profile", serde_json::to_value(&source.profile)?),
++            ("commands", serde_json::to_value(&source.commands)?),
++            ("enums", serde_json::to_value(&source.enums)?),
++            ("nominals", serde_json::to_value(&source.nominals)?),
++            ("entities", serde_json::to_value(&source.entities)?),
++            ("derived", encode_vec_wderived(&source.derived)?),
++            ("invariants", encode_vec_winvariant(&source.invariants)?),
++            (
++                "global_invariants",
++                encode_vec_wglobalinvariant(&source.global_invariants)?,
++            ),
++            ("constraints", encode_vec_wconstraint(&source.constraints)?),
++            ("actions", encode_vec_waction(&source.actions)?),
++            ("reads", encode_vec_wread(&source.reads)?),
++        ]))
++    }
++    fn encode_vec_waction(source: &Vec<WAction>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_waction(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wconstraint(source: &Vec<WConstraint>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wconstraint(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wderived(source: &Vec<WDerived>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wderived(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wglobalinvariant(source: &Vec<WGlobalInvariant>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wglobalinvariant(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_winvariant(source: &Vec<WInvariant>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_winvariant(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wread(source: &Vec<WRead>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wread(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_waction(source: &WAction) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("params", serde_json::to_value(&source.params)?),
++            ("preconditions", encode_vec_wcond(&source.preconditions)?),
++            ("effects", encode_vec_weffect(&source.effects)?),
++            ("lifecycle", encode_vec_wlifecycle(&source.lifecycle)?),
++            (
++                "command_effects",
++                encode_vec_wcommandemission(&source.command_effects)?,
++            ),
++            ("postconditions", encode_vec_wcond(&source.postconditions)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_vec_wcommandemission(source: &Vec<WCommandEmission>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wcommandemission(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wcond(source: &Vec<WCond>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wcond(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_weffect(source: &Vec<WEffect>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_weffect(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wlifecycle(source: &Vec<WLifecycle>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wlifecycle(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_wcommandemission(source: &WCommandEmission) -> J {
++        Ok(object(vec![
++            ("command", serde_json::to_value(&source.command)?),
++            ("when", encode_option_wexpr(&source.when)?),
++            ("payload", encode_btreemap_string_wexpr(&source.payload)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_option_wexpr(source: &Option<WExpr>) -> J {
++        match source {
++            Some(item) => encode_wexpr(item),
++            None => Ok(Value::Null),
++        }
++    }
++    fn encode_wcond(source: &WCond) -> J {
++        Ok(object(vec![
++            ("expr", encode_wexpr(&source.expr)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wconstraint(source: &WConstraint) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("entity", serde_json::to_value(&source.entity)?),
++            ("param", serde_json::to_value(&source.param)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wderived(source: &WDerived) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("kind", serde_json::to_value(&source.kind)?),
++            ("params", serde_json::to_value(&source.params)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("declared", serde_json::to_value(&source.declared)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_weffect(source: &WEffect) -> J {
++        Ok(object(vec![
++            ("param", serde_json::to_value(&source.param)?),
++            ("field", serde_json::to_value(&source.field)?),
++            ("value", encode_wexpr(&source.value)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wexpr(source: &WExpr) -> J {
++        Ok(object(vec![
++            ("kind", encode_wexprkind(&source.kind)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wexprkind(source: &WExprKind) -> J {
++        match source {
++            WExprKind::Lit { ty, value } => Ok(tagged(
++                "Lit",
++                object(vec![
++                    ("ty", serde_json::to_value(ty)?),
++                    ("value", serde_json::to_value(value)?),
++                ]),
++            )),
++            WExprKind::Field { param, field } => Ok(tagged(
++                "Field",
++                object(vec![
++                    ("param", serde_json::to_value(param)?),
++                    ("field", serde_json::to_value(field)?),
++                ]),
++            )),
++            WExprKind::Param(item0) => Ok(tagged("Param", serde_json::to_value(item0)?)),
++            WExprKind::Derived { name, args } => Ok(tagged(
++                "Derived",
++                object(vec![
++                    ("name", serde_json::to_value(name)?),
++                    ("args", serde_json::to_value(args)?),
++                ]),
++            )),
++            WExprKind::Op { op, args } => Ok(tagged(
++                "Op",
++                object(vec![
++                    ("op", serde_json::to_value(op)?),
++                    ("args", encode_vec_wexpr(args)?),
++                ]),
++            )),
++            WExprKind::In { arg, values } => Ok(tagged(
++                "In",
++                object(vec![
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                    ("values", serde_json::to_value(values)?),
++                ]),
++            )),
++            WExprKind::Wrap { nominal, arg } => Ok(tagged(
++                "Wrap",
++                object(vec![
++                    ("nominal", serde_json::to_value(nominal)?),
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                ]),
++            )),
++            WExprKind::Rescale {
++                nominal,
++                rounding,
++                arg,
++            } => Ok(tagged(
++                "Rescale",
++                object(vec![
++                    ("nominal", serde_json::to_value(nominal)?),
++                    ("rounding", serde_json::to_value(rounding)?),
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                ]),
++            )),
++            WExprKind::Select { entity } => Ok(tagged(
++                "Select",
++                object(vec![("entity", serde_json::to_value(entity)?)]),
++            )),
++            WExprKind::Lambda {
++                op,
++                query,
++                param,
++                body,
++            } => Ok(tagged(
++                "Lambda",
++                object(vec![
++                    ("op", serde_json::to_value(op)?),
++                    ("query", encode_wexpr(query.as_ref())?),
++                    ("param", serde_json::to_value(param)?),
++                    ("body", encode_wexpr(body.as_ref())?),
++                ]),
++            )),
++            WExprKind::StrictUnwrap(item0) => {
++                Ok(tagged("StrictUnwrap", encode_wexpr(item0.as_ref())?))
++            }
++            WExprKind::EnumMap {
++                arg,
++                to,
++                mapping,
++                strict,
++            } => Ok(tagged(
++                "EnumMap",
++                object(vec![
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                    ("to", serde_json::to_value(to)?),
++                    ("mapping", serde_json::to_value(mapping)?),
++                    ("strict", serde_json::to_value(strict)?),
++                ]),
++            )),
++        }
++    }
++    fn encode_vec_wexpr(source: &Vec<WExpr>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wexpr(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_wglobalinvariant(source: &WGlobalInvariant) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_winvariant(source: &WInvariant) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("entity", serde_json::to_value(&source.entity)?),
++            ("param", serde_json::to_value(&source.param)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wlifecycle(source: &WLifecycle) -> J {
++        match source {
++            WLifecycle::Create {
++                entity,
++                id,
++                fields,
++                loc,
++            } => Ok(tagged(
++                "Create",
++                object(vec![
++                    ("entity", serde_json::to_value(entity)?),
++                    ("id", encode_wexpr(id)?),
++                    ("fields", encode_vec_tuple_string_wexpr(fields)?),
++                    ("loc", serde_json::to_value(loc)?),
++                ]),
++            )),
++            WLifecycle::Remove { param, loc } => Ok(tagged(
++                "Remove",
++                object(vec![
++                    ("param", serde_json::to_value(param)?),
++                    ("loc", serde_json::to_value(loc)?),
++                ]),
++            )),
++        }
++    }
++    fn encode_vec_tuple_string_wexpr(source: &Vec<(String, WExpr)>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_tuple_string_wexpr(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_tuple_string_wexpr(source: &(String, WExpr)) -> J {
++        Ok(Value::Array(vec![
++            serde_json::to_value(&source.0)?,
++            encode_wexpr(&source.1)?,
++        ]))
++    }
++    fn encode_wread(source: &WRead) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("params", serde_json::to_value(&source.params)?),
++            ("body", encode_wreadbody(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wreadbody(source: &WReadBody) -> J {
++        match source {
++            WReadBody::Value(item0) => Ok(tagged("Value", encode_wexpr(item0)?)),
++            WReadBody::Project { over, param, items } => Ok(tagged(
++                "Project",
++                object(vec![
++                    ("over", encode_wexpr(over)?),
++                    ("param", serde_json::to_value(param)?),
++                    ("items", serde_json::to_value(items)?),
++                ]),
++            )),
++        }
++    }
++    fn encode_btreemap_string_wexpr(source: &std::collections::BTreeMap<String, WExpr>) -> J {
++        let mut output = Map::new();
++        let mut failure = None;
++        for (name, item) in source {
++            match encode_wexpr(item) {
++                Ok(value) => {
++                    output.insert(name.clone(), value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Object(output)),
++        }
++    }
++}

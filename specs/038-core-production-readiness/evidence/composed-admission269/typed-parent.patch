@@ -1,0 +1,765 @@
+diff --git a/crates/behavior-core/src/semantic/types.rs b/crates/behavior-core/src/semantic/types.rs
+index 0f301923..52662516 100644
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -49,7 +49,6 @@ pub mod ops {
+ 
+ #[derive(Debug, Clone, Copy, PartialEq, Eq)]
+ pub enum Prim {
+-    #[cfg_attr(core038_analysis, aeneas::rename("PrimBool"))]
+     Bool,
+     Int,
+     Decimal,
+@@ -57,7 +56,6 @@ pub enum Prim {
+ }
+ 
+ impl Prim {
+-    #[cfg_attr(core038_analysis, verify::start_from)]
+     pub fn is_numeric(self) -> bool {
+         matches!(self, Prim::Int | Prim::Decimal)
+     }
+@@ -90,7 +88,6 @@ pub struct NominalInfo {
+ }
+ 
+ impl NominalInfo {
+-    #[cfg_attr(core038_analysis, verify::start_from)]
+     pub fn has(&self, op: u8) -> bool {
+         self.ops & op != 0
+     }
+@@ -122,7 +119,7 @@ pub fn fixed_scale(t: &Type) -> Option<&Arc<NominalInfo>> {
+     }
+ }
+ 
+-#[derive(Debug, Clone, PartialEq, Eq)]
++#[derive(Debug, Eq)]
+ pub enum Type {
+     Bool,
+     Int,
+@@ -140,6 +137,42 @@ pub enum Type {
+     Entity(String),
+ }
+ 
++impl Clone for Type {
++    fn clone(&self) -> Self {
++        match self {
++            Self::Bool => Self::Bool,
++            Self::Int => Self::Int,
++            Self::Decimal => Self::Decimal,
++            Self::String => Self::String,
++            Self::Option(inner) => Self::Option(Box::new(Self::clone(inner))),
++            Self::Enum(info) => Self::Enum(info.clone()),
++            Self::Nominal(info) => Self::Nominal(info.clone()),
++            Self::Exact(unit) => Self::Exact(unit.clone()),
++            Self::Id(name) => Self::Id(name.clone()),
++            Self::Entity(name) => Self::Entity(name.clone()),
++        }
++    }
++}
++
++impl PartialEq for Type {
++    fn eq(&self, other: &Self) -> bool {
++        match (self, other) {
++            (Self::Bool, Self::Bool)
++            | (Self::Int, Self::Int)
++            | (Self::Decimal, Self::Decimal)
++            | (Self::String, Self::String) => true,
++            (Self::Option(left), Self::Option(right)) => Self::eq(left, right),
++            (Self::Enum(left), Self::Enum(right)) => left == right,
++            (Self::Nominal(left), Self::Nominal(right)) => left == right,
++            (Self::Exact(left), Self::Exact(right)) => left == right,
++            (Self::Id(left), Self::Id(right)) | (Self::Entity(left), Self::Entity(right)) => {
++                left == right
++            }
++            _ => false,
++        }
++    }
++}
++
+ impl Type {
+     pub fn is_numeric(&self) -> bool {
+         matches!(self, Type::Int | Type::Decimal)
+@@ -343,270 +376,235 @@ fn kind(t: &Type) -> K<'_> {
+ /// general rules apply (integers, comparisons without exact or fixed-scale operands, non-numeric
+ /// operations).
+ fn exact_op(sig: &OpSig, operands: &[Type]) -> Option<Typed> {
+-    let r = exact_op_inner(sig, operands)?;
+-    // Outside fixed-scale contexts (typed as in feature 003) integer operands are lifted with an
+-    // explicit `ToDecimal`, so `x + 1` and `x + 1.0`, or `r < 1` and `r < 1.0`, keep one identity.
+-    let fixed_context = operands.iter().any(|t| match t {
+-        Type::Exact(Unit::Nominal(n)) => n.scale.is_some(),
+-        t => fixed_scale(t).is_some(),
+-    });
+-    let lift = matches!(sig, OpSig::Arith(_) | OpSig::Cmp(_)) && !fixed_context;
+-    Some(r.map(|(t, convs)| {
+-        let convs = if lift {
+-            operands
+-                .iter()
+-                .map(|o| {
+-                    if *o == Type::Int {
++    match exact_op_inner(sig, operands) {
++        Some(Ok((result, original))) if matches!(sig, OpSig::Arith(_) | OpSig::Cmp(_)) => {
++            // Fixed-scale contexts keep the original conversions. Elsewhere integer operands
++            // are lifted explicitly so integer and decimal spellings keep one identity.
++            let mut fixed_context = false;
++            let mut index = 0;
++            while !fixed_context && index < operands.len() {
++                fixed_context = has_exact_scale(&operands[index]);
++                index += 1;
++            }
++            let conversions = if fixed_context {
++                original
++            } else {
++                let mut lifted = Vec::with_capacity(operands.len());
++                for operand in operands {
++                    let conversion = if is_plain_int(operand) {
+                         Conv::ToDecimal
+                     } else {
+                         Conv::Keep
+-                    }
+-                })
+-                .collect()
+-        } else {
+-            convs
+-        };
+-        (t, convs)
+-    }))
++                    };
++                    lifted.push(conversion);
++                }
++                lifted
++            };
++            Some(Ok((result, conversions)))
++        }
++        original => original,
++    }
++}
++
++fn has_exact_scale(operand: &Type) -> bool {
++    match operand {
++        Type::Exact(Unit::Nominal(n)) | Type::Nominal(n) => n.scale.is_some(),
++        _ => false,
++    }
++}
++
++fn is_exact_type(t: &Type) -> bool {
++    matches!(t, Type::Exact(_))
++}
++
++fn is_exact_ratio(t: &Type) -> bool {
++    matches!(t, Type::Exact(Unit::Dimensionless))
++}
++
++fn is_plain_int(t: &Type) -> bool {
++    matches!(t, Type::Int)
+ }
+ 
+ fn exact_op_inner(sig: &OpSig, operands: &[Type]) -> Option<Typed> {
+     use TypeCode::*;
+-    let keep2 = || vec![Conv::Keep, Conv::Keep];
+-    let exact_of = |n: &Arc<NominalInfo>| Type::Exact(Unit::Nominal(n.clone()));
+-    let ratio = || Type::Exact(Unit::Dimensionless);
+-    let any_exact = operands.iter().any(|t| matches!(t, Type::Exact(_)));
+-    // Comparisons keep the general rules unless an exact or fixed-scale operand is involved.
+-    let cmp_engaged = any_exact
+-        || operands
+-            .iter()
+-            .any(|t| matches!(kind(t), K::Unit(n, _) if n.scale.is_some()));
+-    // Arithmetic is exact as soon as a decimal (plain, nominal, or exact) is involved.
+-    let arith_engaged = operands
+-        .iter()
+-        .any(|t| *t == Type::Decimal || matches!(kind(t), K::Ratio | K::Unit(..)));
+-    match (sig, operands) {
+-        (OpSig::Wrap(n), [a]) if n.scale.is_some() => Some(match kind(a) {
+-            // An integer is on every grid (range-checked at runtime).
+-            _ if *a == Type::Int => Ok((Type::Nominal(n.clone()), vec![Conv::ToDecimal])),
+-            // Attaching the unit to an exact ratio is lossless (the result stays exact).
+-            K::Ratio => Ok((exact_of(n), vec![Conv::Keep])),
+-            // A decimal or exact value may be off the grid: narrowing needs a rescale.
+-            _ if matches!(a, Type::Decimal | Type::Exact(_)) => Err(LossyConversion),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Wrap(n), [Type::Exact(Unit::Dimensionless)]) if n.underlying == Prim::Decimal => {
++    fn keep2() -> Vec<Conv> {
++        vec![Conv::Keep, Conv::Keep]
++    }
++    fn exact_of(n: &Arc<NominalInfo>) -> Type {
++        Type::Exact(Unit::Nominal(n.clone()))
++    }
++    fn ratio() -> Type {
++        Type::Exact(Unit::Dimensionless)
++    }
++    let mut any_exact = false;
++    let mut cmp_engaged = false;
++    let mut arith_engaged = false;
++    for operand in operands {
++        match operand {
++            Type::Exact(_) => {
++                any_exact = true;
++                cmp_engaged = true;
++                arith_engaged = true;
++            }
++            Type::Decimal => arith_engaged = true,
++            Type::Nominal(n) if n.underlying == Prim::Decimal => {
++                cmp_engaged |= n.scale.is_some();
++                arith_engaged = true;
++            }
++            _ => {}
++        }
++    }
++    match (sig, operands.len()) {
++        (OpSig::Wrap(n), 1) if n.scale.is_some() => {
++            let a = &operands[0];
++            Some(match kind(a) {
++                // An integer is on every grid (range-checked at runtime).
++                _ if is_plain_int(a) => Ok((Type::Nominal(n.clone()), vec![Conv::ToDecimal])),
++                // Attaching the unit to an exact ratio is lossless (the result stays exact).
++                K::Ratio => Ok((exact_of(n), vec![Conv::Keep])),
++                // A decimal or exact value may be off the grid: narrowing needs a rescale.
++                _ if matches!(a, Type::Decimal | Type::Exact(_)) => Err(LossyConversion),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Wrap(n), 1) if is_exact_ratio(&operands[0]) && n.underlying == Prim::Decimal => {
+             Some(Ok((exact_of(n), vec![Conv::Keep])))
+         }
+         (OpSig::Cmp(_), _) if !cmp_engaged => None,
+         (OpSig::Arith(_), _) if !arith_engaged => None,
+-        (OpSig::Cmp(c), [a, b]) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
+-            (K::Unit(x, _), K::Unit(..)) => {
+-                if matches!(c, CmpOp::Eq | CmpOp::Ne) || x.has(ops::ORDER) {
+-                    Ok((Type::Bool, keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
++        (OpSig::Cmp(c), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
++                (K::Unit(x, _), K::Unit(..)) => {
++                    if matches!(c, CmpOp::Eq | CmpOp::Ne) || x.has(ops::ORDER) {
++                        Ok((Type::Bool, keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
+                 }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((Type::Bool, keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Arith(ArithOp::Add | ArithOp::Sub), [a, b]) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
+-            (K::Unit(x, ea), K::Unit(_, eb)) => {
+-                if !x.has(ops::ADD) {
+-                    Err(OpNotAllowed)
+-                } else if !ea && !eb && x.scale.is_some() {
+-                    // F ± F stays on the grid.
+-                    Ok((Type::Nominal(x.clone()), keep2()))
+-                } else {
+-                    Ok((exact_of(x), keep2()))
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((Type::Bool, keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Arith(ArithOp::Add | ArithOp::Sub), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
++                (K::Unit(x, ea), K::Unit(_, eb)) => {
++                    if !x.has(ops::ADD) {
++                        Err(OpNotAllowed)
++                    } else if !ea && !eb && x.scale.is_some() {
++                        // F ± F stays on the grid.
++                        Ok((Type::Nominal(x.clone()), keep2()))
++                    } else {
++                        Ok((exact_of(x), keep2()))
++                    }
+                 }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Arith(ArithOp::Mul), [a, b]) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(n, e), K::Num) | (K::Num, K::Unit(n, e)) => {
+-                let scalar = if matches!(kind(a), K::Num) { a } else { b };
+-                if !n.has(ops::SCALE) {
+-                    Err(OpNotAllowed)
+-                } else if !e && *scalar == Type::Int && n.scale.is_some() {
+-                    // F × I stays on the grid.
+-                    Ok((Type::Nominal(n.clone()), keep2()))
+-                } else {
+-                    Ok((exact_of(n), keep2()))
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Arith(ArithOp::Mul), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(n, e), K::Num) | (K::Num, K::Unit(n, e)) => {
++                    let scalar_is_int = is_plain_int(a) || is_plain_int(b);
++                    if !n.has(ops::SCALE) {
++                        Err(OpNotAllowed)
++                    } else if !e && scalar_is_int && n.scale.is_some() {
++                        // F × I stays on the grid.
++                        Ok((Type::Nominal(n.clone()), keep2()))
++                    } else {
++                        Ok((exact_of(n), keep2()))
++                    }
+                 }
+-            }
+-            (K::Unit(n, _), K::Ratio) | (K::Ratio, K::Unit(n, _)) => {
+-                if n.has(ops::SCALE) {
+-                    Ok((exact_of(n), keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
++                (K::Unit(n, _), K::Ratio) | (K::Ratio, K::Unit(n, _)) => {
++                    if n.has(ops::SCALE) {
++                        Ok((exact_of(n), keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
+                 }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
+-        (OpSig::Arith(ArithOp::Div), [a, b]) => Some(match (kind(a), kind(b)) {
+-            (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
+-            (K::Unit(x, _), K::Unit(..)) => {
+-                if x.has(ops::RATIO) {
+-                    Ok((ratio(), keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
++        (OpSig::Arith(ArithOp::Div), 2) => {
++            let a = &operands[0];
++            let b = &operands[1];
++            Some(match (kind(a), kind(b)) {
++                (K::Unit(x, _), K::Unit(y, _)) if x != y => Err(TypeMismatch),
++                (K::Unit(x, _), K::Unit(..)) => {
++                    if x.has(ops::RATIO) {
++                        Ok((ratio(), keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
+                 }
+-            }
+-            (K::Unit(n, _), K::Num | K::Ratio) => {
+-                if n.has(ops::SCALE) {
+-                    Ok((exact_of(n), keep2()))
+-                } else {
+-                    Err(OpNotAllowed)
++                (K::Unit(n, _), K::Num | K::Ratio) => {
++                    if n.has(ops::SCALE) {
++                        Ok((exact_of(n), keep2()))
++                    } else {
++                        Err(OpNotAllowed)
++                    }
+                 }
+-            }
+-            (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
+-            _ => Err(TypeMismatch),
+-        }),
++                (K::Ratio | K::Num, K::Ratio | K::Num) => Ok((ratio(), keep2())),
++                _ => Err(TypeMismatch),
++            })
++        }
+         // Erasing the nominal unit of an exact value is not an implicit coercion (research R2).
+-        (OpSig::Unwrap, [Type::Exact(_)]) => Some(Err(LossyConversion)),
+-        (OpSig::Some, [Type::Exact(_)]) => Some(Err(LossyConversion)),
+-        (OpSig::ValueOr, [_, Type::Exact(_)]) => Some(Err(LossyConversion)),
++        (OpSig::Unwrap | OpSig::Some, 1) if is_exact_type(&operands[0]) => {
++            Some(Err(LossyConversion))
++        }
++        (OpSig::ValueOr, 2) if is_exact_type(&operands[1]) => Some(Err(LossyConversion)),
+         _ if any_exact => Some(Err(TypeMismatch)),
+         _ => None,
+     }
+ }
+ 
++fn is_boolean_operand(operand: &Type) -> bool {
++    matches!(operand, Type::Bool)
++}
++
++fn check_arity(operands: &[Type], expected: usize) -> Result<(), TypeCode> {
++    if operands.len() == expected {
++        Ok(())
++    } else {
++        Err(TypeCode::TypeMismatch)
++    }
++}
++
+ /// The result type of an operation and the conversions to apply to its operands.
+ pub fn type_of_op(sig: &OpSig, operands: &[Type]) -> Typed {
+-    use TypeCode::*;
+-    let two = || match operands {
+-        [a, b] => Ok((a, b)),
+-        _ => Err(TypeMismatch),
+-    };
+-    let one = || match operands {
+-        [a] => Ok(a),
+-        _ => Err(TypeMismatch),
+-    };
+-    if let Some(r) = exact_op(sig, operands) {
+-        return r;
++    match exact_op(sig, operands) {
++        Some(typed) => typed,
++        None => type_of_general_op(sig, operands),
+     }
++}
++
++fn type_of_general_op(sig: &OpSig, operands: &[Type]) -> Typed {
++    use TypeCode::*;
+     match sig {
+-        OpSig::Cmp(CmpOp::Eq | CmpOp::Ne) => {
+-            let (a, b) = two()?;
+-            if matches!(a, Type::Entity(_)) || matches!(b, Type::Entity(_)) {
+-                return Err(TypeMismatch);
+-            }
+-            if a == b {
+-                return Ok((Type::Bool, vec![Conv::Keep, Conv::Keep]));
+-            }
+-            if a.is_numeric() && b.is_numeric() {
+-                return Ok((Type::Bool, promote(a, b)));
+-            }
+-            match (a, b) {
+-                (Type::Option(inner), other) if **inner == *other => {
+-                    Ok((Type::Bool, vec![Conv::Keep, Conv::Some]))
+-                }
+-                (other, Type::Option(inner)) if **inner == *other => {
+-                    Ok((Type::Bool, vec![Conv::Some, Conv::Keep]))
+-                }
++        OpSig::Cmp(CmpOp::Eq | CmpOp::Ne) => type_equality(operands),
++        OpSig::Cmp(_) => type_ordered_comparison(operands),
++        OpSig::Arith(ArithOp::Add | ArithOp::Sub) => type_add_sub(operands),
++        OpSig::Arith(ArithOp::Mul) => type_multiplication(operands),
++        OpSig::Arith(ArithOp::Div) => type_division(operands),
++        OpSig::And | OpSig::Or => type_boolean_list(operands),
++        OpSig::Not => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Bool => Ok((Type::Bool, vec![Conv::Keep])),
+                 _ => Err(TypeMismatch),
+             }
+         }
+-        OpSig::Cmp(_) => {
+-            let (a, b) = two()?;
+-            if a.is_numeric() && b.is_numeric() {
+-                return Ok((Type::Bool, promote(a, b)));
+-            }
+-            match nominal_pair(a, b) {
+-                Some(n) if n.has(ops::ORDER) => Ok((Type::Bool, vec![Conv::Keep, Conv::Keep])),
+-                Some(_) => Err(OpNotAllowed),
+-                None => Err(TypeMismatch),
+-            }
+-        }
+-        OpSig::Arith(ArithOp::Add | ArithOp::Sub) => {
+-            let (a, b) = two()?;
+-            if *a == Type::Int && *b == Type::Int {
+-                return Ok((Type::Int, vec![Conv::Keep, Conv::Keep]));
+-            }
+-            if a.is_numeric() && b.is_numeric() {
+-                return Ok((Type::Decimal, promote(a, b)));
+-            }
+-            match nominal_pair(a, b) {
+-                Some(n) if n.has(ops::ADD) => Ok((a.clone(), vec![Conv::Keep, Conv::Keep])),
+-                Some(_) => Err(OpNotAllowed),
+-                None => Err(TypeMismatch),
+-            }
+-        }
+-        OpSig::Arith(ArithOp::Mul) => {
+-            let (a, b) = two()?;
+-            if *a == Type::Int && *b == Type::Int {
+-                return Ok((Type::Int, vec![Conv::Keep, Conv::Keep]));
+-            }
+-            if a.is_numeric() && b.is_numeric() {
+-                return Ok((Type::Decimal, promote(a, b)));
+-            }
+-            let (n, scalar, nominal_first) = match (a, b) {
+-                (Type::Nominal(n), s) if s.is_numeric() => (n, s, true),
+-                (s, Type::Nominal(n)) if s.is_numeric() => (n, s, false),
+-                _ => return Err(TypeMismatch),
+-            };
+-            if !n.has(ops::SCALE) {
+-                return Err(OpNotAllowed);
+-            }
+-            if *scalar == Type::Decimal && n.underlying != Prim::Decimal {
+-                return Err(TypeMismatch);
+-            }
+-            let c = scale_conv(n, scalar);
+-            let convs = if nominal_first {
+-                vec![Conv::Keep, c]
+-            } else {
+-                vec![c, Conv::Keep]
+-            };
+-            Ok((Type::Nominal(n.clone()), convs))
+-        }
+-        OpSig::Arith(ArithOp::Div) => {
+-            let (a, b) = two()?;
+-            // I ÷ I and integer-nominal ratios are exact ratios (decimal operands are typed by
+-            // `exact_op`).
+-            let ratio = Type::Exact(Unit::Dimensionless);
+-            if a.is_numeric() && b.is_numeric() {
+-                // Both are integers here (decimal operands are typed by `exact_op`).
+-                return Ok((ratio, vec![Conv::ToDecimal, Conv::ToDecimal]));
+-            }
+-            if let Some(n) = nominal_pair(a, b) {
+-                return if n.has(ops::RATIO) {
+-                    Ok((ratio, vec![Conv::Keep, Conv::Keep]))
+-                } else {
+-                    Err(OpNotAllowed)
+-                };
+-            }
+-            match (a, b) {
+-                (Type::Nominal(n), s) if s.is_numeric() => {
+-                    if !n.has(ops::SCALE) {
+-                        Err(OpNotAllowed)
+-                    } else if n.underlying != Prim::Decimal {
+-                        Err(TypeMismatch)
+-                    } else {
+-                        Ok((a.clone(), vec![Conv::Keep, scale_conv(n, s)]))
+-                    }
+-                }
+-                _ => Err(TypeMismatch),
+-            }
+-        }
+-        OpSig::And | OpSig::Or => {
+-            if operands.len() >= 2 && operands.iter().all(|t| *t == Type::Bool) {
+-                Ok((Type::Bool, vec![Conv::Keep; operands.len()]))
+-            } else {
+-                Err(TypeMismatch)
+-            }
+-        }
+-        OpSig::Not => match one()? {
+-            Type::Bool => Ok((Type::Bool, vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
+         OpSig::In { count } => {
+-            let a = one()?;
++            check_arity(operands, 1)?;
++            let a = &operands[0];
+             if *count == 0 {
+                 return Err(EmptyIn);
+             }
+@@ -615,41 +613,190 @@ pub fn type_of_op(sig: &OpSig, operands: &[Type]) -> Typed {
+                 _ => Ok((Type::Bool, vec![Conv::Keep])),
+             }
+         }
+-        OpSig::IsNone | OpSig::IsSome => match one()? {
+-            Type::Option(_) => Ok((Type::Bool, vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
+-        OpSig::ValueOr => {
+-            let (a, b) = two()?;
+-            match a {
+-                Type::Option(inner) => match coerce(inner, b) {
+-                    Some(c @ (Conv::Keep | Conv::ToDecimal)) => {
+-                        Ok(((**inner).clone(), vec![Conv::Keep, c]))
+-                    }
+-                    _ => Err(TypeMismatch),
+-                },
++        OpSig::IsNone | OpSig::IsSome => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Option(_) => Ok((Type::Bool, vec![Conv::Keep])),
++                _ => Err(TypeMismatch),
++            }
++        }
++        OpSig::ValueOr => type_value_or(operands),
++        OpSig::Some => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Option(_) => Err(NestedOption),
++                Type::Entity(_) => Err(TypeMismatch),
++                t => Ok((Type::Option(Box::new(t.clone())), vec![Conv::Keep])),
++            }
++        }
++        OpSig::ToDecimal => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Int => Ok((Type::Decimal, vec![Conv::Keep])),
+                 _ => Err(TypeMismatch),
+             }
+         }
+-        OpSig::Some => match one()? {
+-            Type::Option(_) => Err(NestedOption),
+-            Type::Entity(_) => Err(TypeMismatch),
+-            t => Ok((Type::Option(Box::new(t.clone())), vec![Conv::Keep])),
+-        },
+-        OpSig::ToDecimal => match one()? {
+-            Type::Int => Ok((Type::Decimal, vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
+         OpSig::Wrap(n) => {
+-            let a = one()?;
++            check_arity(operands, 1)?;
++            let a = &operands[0];
+             match coerce(&n.underlying.to_type(), a) {
+                 Some(c @ (Conv::Keep | Conv::ToDecimal)) => Ok((Type::Nominal(n.clone()), vec![c])),
+                 _ => Err(TypeMismatch),
+             }
+         }
+-        OpSig::Unwrap => match one()? {
+-            Type::Nominal(n) => Ok((n.underlying.to_type(), vec![Conv::Keep])),
++        OpSig::Unwrap => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Nominal(n) => Ok((n.underlying.to_type(), vec![Conv::Keep])),
++                _ => Err(TypeMismatch),
++            }
++        }
++    }
++}
++
++fn type_equality(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    check_arity(operands, 2)?;
++    let (a, b) = (&operands[0], &operands[1]);
++    if matches!(a, Type::Entity(_)) || matches!(b, Type::Entity(_)) {
++        return Err(TypeMismatch);
++    }
++    if a == b {
++        return Ok((Type::Bool, vec![Conv::Keep, Conv::Keep]));
++    }
++    if a.is_numeric() && b.is_numeric() {
++        return Ok((Type::Bool, promote(a, b)));
++    }
++    match (a, b) {
++        (Type::Option(inner), other) if **inner == *other => {
++            Ok((Type::Bool, vec![Conv::Keep, Conv::Some]))
++        }
++        (other, Type::Option(inner)) if **inner == *other => {
++            Ok((Type::Bool, vec![Conv::Some, Conv::Keep]))
++        }
++        _ => Err(TypeMismatch),
++    }
++}
++
++fn type_ordered_comparison(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    check_arity(operands, 2)?;
++    let (a, b) = (&operands[0], &operands[1]);
++    if a.is_numeric() && b.is_numeric() {
++        return Ok((Type::Bool, promote(a, b)));
++    }
++    match nominal_pair(a, b) {
++        Some(n) if n.has(ops::ORDER) => Ok((Type::Bool, vec![Conv::Keep, Conv::Keep])),
++        Some(_) => Err(OpNotAllowed),
++        None => Err(TypeMismatch),
++    }
++}
++
++fn type_add_sub(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    check_arity(operands, 2)?;
++    let (a, b) = (&operands[0], &operands[1]);
++    if is_plain_int(a) && is_plain_int(b) {
++        return Ok((Type::Int, vec![Conv::Keep, Conv::Keep]));
++    }
++    if a.is_numeric() && b.is_numeric() {
++        return Ok((Type::Decimal, promote(a, b)));
++    }
++    match nominal_pair(a, b) {
++        Some(n) if n.has(ops::ADD) => Ok((a.clone(), vec![Conv::Keep, Conv::Keep])),
++        Some(_) => Err(OpNotAllowed),
++        None => Err(TypeMismatch),
++    }
++}
++
++fn type_multiplication(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    check_arity(operands, 2)?;
++    let (a, b) = (&operands[0], &operands[1]);
++    if is_plain_int(a) && is_plain_int(b) {
++        return Ok((Type::Int, vec![Conv::Keep, Conv::Keep]));
++    }
++    if a.is_numeric() && b.is_numeric() {
++        return Ok((Type::Decimal, promote(a, b)));
++    }
++    let (n, scalar, nominal_first) = match (a, b) {
++        (Type::Nominal(n), s) if s.is_numeric() => (n, s, true),
++        (s, Type::Nominal(n)) if s.is_numeric() => (n, s, false),
++        _ => return Err(TypeMismatch),
++    };
++    if !n.has(ops::SCALE) {
++        return Err(OpNotAllowed);
++    }
++    if matches!(scalar, Type::Decimal) && n.underlying != Prim::Decimal {
++        return Err(TypeMismatch);
++    }
++    let c = scale_conv(n, scalar);
++    let convs = if nominal_first {
++        vec![Conv::Keep, c]
++    } else {
++        vec![c, Conv::Keep]
++    };
++    Ok((Type::Nominal(n.clone()), convs))
++}
++
++fn type_division(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    check_arity(operands, 2)?;
++    let (a, b) = (&operands[0], &operands[1]);
++    // I ÷ I and integer-nominal ratios are exact ratios (decimal operands are typed by
++    // `exact_op`).
++    let ratio = Type::Exact(Unit::Dimensionless);
++    if a.is_numeric() && b.is_numeric() {
++        // Both are integers here (decimal operands are typed by `exact_op`).
++        return Ok((ratio, vec![Conv::ToDecimal, Conv::ToDecimal]));
++    }
++    if let Some(n) = nominal_pair(a, b) {
++        return if n.has(ops::RATIO) {
++            Ok((ratio, vec![Conv::Keep, Conv::Keep]))
++        } else {
++            Err(OpNotAllowed)
++        };
++    }
++    match (a, b) {
++        (Type::Nominal(n), s) if s.is_numeric() => {
++            if !n.has(ops::SCALE) {
++                Err(OpNotAllowed)
++            } else if n.underlying != Prim::Decimal {
++                Err(TypeMismatch)
++            } else {
++                Ok((a.clone(), vec![Conv::Keep, scale_conv(n, s)]))
++            }
++        }
++        _ => Err(TypeMismatch),
++    }
++}
++
++fn type_boolean_list(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    let mut all_bool = operands.len() >= 2;
++    let mut index = 0;
++    while all_bool && index < operands.len() {
++        all_bool = is_boolean_operand(&operands[index]);
++        index += 1;
++    }
++    if all_bool {
++        Ok((Type::Bool, vec![Conv::Keep; operands.len()]))
++    } else {
++        Err(TypeMismatch)
++    }
++}
++
++fn type_value_or(operands: &[Type]) -> Typed {
++    use TypeCode::*;
++    check_arity(operands, 2)?;
++    let (a, b) = (&operands[0], &operands[1]);
++    match a {
++        Type::Option(inner) => match coerce(inner, b) {
++            Some(c @ (Conv::Keep | Conv::ToDecimal)) => {
++                Ok(((**inner).clone(), vec![Conv::Keep, c]))
++            }
+             _ => Err(TypeMismatch),
+         },
++        _ => Err(TypeMismatch),
+     }
+ }
