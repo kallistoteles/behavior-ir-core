@@ -326,6 +326,8 @@ Stage 343 elaborates the exact isolated constructor from direct compiler output 
 
 Stage 348 independently replays the generated Boolean admission proof and records the two negative controls. Whole-module admission still has 16 primary translator diagnostics. The isolated creation-field experiments preserve the observed output and leave the nested borrow limitation open. [Boolean proof and admission runs](status-348-generated-core-boolean-proof.md)
 
+Stage 353 identifies the shared string reference that triggers the lifecycle loan check. Two exact inputs reproduce their original diagnostic sets. The helper extraction also exposes an internal region-type assertion. [Lifecycle loan diagnosis](status-353-lifecycle-shared-string-borrow.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
