@@ -1,0 +1,486 @@
+{
+  "format": "core038-verified-fraction-end-v1",
+  "source": {
+    "published_parent": "cb1abc2158f4f3842437341ffce35dd3356b9268",
+    "tested_variant": {
+      "base_tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da",
+      "tested_variant_tree": "cd42343d5bb9221284a059af3afec28c0d9e6e8c",
+      "changed_git_blobs": {
+        "crates/behavior-core/src/admit/graph.rs": "e2cdd5a6f505df52c848c0c102069a972c5a5255",
+        "crates/behavior-core/src/admit/hash.rs": "e40953892a87dd94c0e9e80bfd6305905b6dc810",
+        "crates/behavior-core/src/admit/typecheck.rs": "9c17847be2877287308078c1818782ad1afe270b",
+        "crates/behavior-core/src/pretty.rs": "5bad9d5af1c951e18a52ff60a5dc18d496a9fde2",
+        "crates/behavior-core/src/wire.rs": "00b2aef3074b670ec49737eae3888199a7bcf9f1",
+        "crates/behavior-core/src/semantic/expr.rs": "770c81a78fcfc1c6f227131074f1611cf2eb3b88",
+        "crates/behavior-core/src/admit/mod.rs": "807441d5000fe0ad068698fa307cf584931f34aa",
+        "crates/behavior-core/src/exact.rs": "0d4198bb4ddb1a3839359146e11ba402a45ac698",
+        "crates/behavior-core/src/semantic/module.rs": "7e396f2816a4e4190e13ebd406b5f4ed1b0005f1",
+        "crates/behavior-core/src/admit/bounds.rs": "4fc96a9c36b2ca0fccc1d16b258e4f3eec222e35",
+        "crates/behavior-core/src/decimal.rs": "05782a3174b726fe23be1f2825053323c5bbae53",
+        "crates/behavior-core/src/admit/resolve.rs": "cc5d6307591e7b2c5f5e45d3607265c73a659957"
+      }
+    },
+    "leaf": {
+      "acquisition_exit": 0,
+      "root": [
+        [
+          "behavior_core::exact::fraction_end",
+          [
+            "Structured"
+          ]
+        ]
+      ],
+      "input": {
+        "bytes": 160985,
+        "sha256": "453a6bf63c196c6a88a942e516c1a9dcc128faab760bb1c0fd0e7a7960c032a0"
+      },
+      "source": {
+        "bytes": 9785,
+        "sha256": "07a371f42d28f1655da5f17ed2722e9beae29a8fec145639f72f65cd39042cc4"
+      },
+      "translation_exit": 0,
+      "products": {
+        "Fraction-translation.lean": {
+          "bytes": 47,
+          "sha256": "92d31b3f0c450d5c20e5d169cc4e14c66dd55fc821e8ce4633077dbf8d7cd324"
+        },
+        "Funs.lean": {
+          "bytes": 2005,
+          "sha256": "416e4bc0a70df159c011bcd3dee90102608dad9cc58f4bec637b498fd6c1a5d5"
+        },
+        "FunsExternal_Template.lean": {
+          "bytes": 1113,
+          "sha256": "a82e9308e9c71b2a670be1de52dbc5c95b7c50ca952ef425f515d735b4b70e32"
+        },
+        "Types.lean": {
+          "bytes": 734,
+          "sha256": "b3c82f0c5dd3fc26cf8006cffa7b09a430319d9faeacd9df0b22edbf9f38821e"
+        },
+        "translation.json": {
+          "bytes": 2291,
+          "sha256": "6d2ec4261c2913de07ca57c9a14ecf5748b8163a71a4549f13707602d88ac511"
+        }
+      }
+    },
+    "acquisition": {
+      "bytes": 9785,
+      "sha256": "07a371f42d28f1655da5f17ed2722e9beae29a8fec145639f72f65cd39042cc4"
+    }
+  },
+  "regenerated": {
+    "input": {
+      "bytes": 160985,
+      "sha256": "453a6bf63c196c6a88a942e516c1a9dcc128faab760bb1c0fd0e7a7960c032a0"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "products": {
+      "Fraction232.lean": {
+        "bytes": 38,
+        "sha256": "ecb236fffe91600c5d9fd96db31b9b36f514ae0448785771aa4e4764fd6460b2"
+      },
+      "Funs.lean": {
+        "bytes": 1987,
+        "sha256": "295fd4a158dd67236cd1a2158019c27f93a87de8d1d20d4d9b402e7066ebc225"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 1104,
+        "sha256": "0706f4b32465f19feb0fd49538d4b850dd395038f81696439d01073f7c8d6038"
+      },
+      "Types.lean": {
+        "bytes": 734,
+        "sha256": "b3c82f0c5dd3fc26cf8006cffa7b09a430319d9faeacd9df0b22edbf9f38821e"
+      },
+      "translation.json": {
+        "bytes": 2291,
+        "sha256": "6d2ec4261c2913de07ca57c9a14ecf5748b8163a71a4549f13707602d88ac511"
+      }
+    },
+    "identifier_only": true,
+    "exit": 0
+  },
+  "model": {
+    "source": {
+      "bytes": 4771,
+      "sha256": "ea50435c490a5d4c43e239dd7083363591d212132697254c2205e21c81f7d58b"
+    },
+    "imports": {
+      "AsciiHelpers101External.ir": {
+        "bytes": 32520,
+        "sha256": "510539b88b51c7de71044788f66fd58910469808f22e6ad87fa9a3c89f007859"
+      },
+      "AsciiHelpers101External.ir.sig": {
+        "bytes": 176,
+        "sha256": "43754c35f5fe69f8f7de7527bca8f3361f04b63c9fc80b22f4f150ad1e67ad22"
+      },
+      "AsciiHelpers101External.olean": {
+        "bytes": 108600,
+        "sha256": "9d3fb22fd125767c099873849472090beb3570cd3f9ef4db1d9947a6a20eb04b"
+      },
+      "AsciiHelpers101External.olean.private": {
+        "bytes": 72776,
+        "sha256": "116e66e7ff6589d1351f1c3fbe8e6d95ab309111d52e9972a39b23bb8320fb82"
+      },
+      "AsciiHelpers101External.olean.server": {
+        "bytes": 5488,
+        "sha256": "cf6ecf03c303adf6675c33521014f8cfb9f5fd1c9de8a25ab4e8d2177b07f4b2"
+      }
+    },
+    "assumption": "The native Rust string byte view is represented by the same modeled slice."
+  },
+  "compiled": {
+    "Fraction232-Types": {
+      "exit": 0,
+      "elapsed_seconds": 2.4263417919974017,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/compiled/Fraction232/Types.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/Fraction232/Types.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 734,
+        "sha256": "b3c82f0c5dd3fc26cf8006cffa7b09a430319d9faeacd9df0b22edbf9f38821e"
+      },
+      "product": {
+        "bytes": 1504,
+        "sha256": "efc79827b45a45f6dfd54315c324d3c1e95275de9b11ba770d49eef38661c8a3"
+      }
+    },
+    "Fraction232-FunsExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.376546221003082,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/compiled/Fraction232/FunsExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/Fraction232/FunsExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 45,
+        "sha256": "c90cf458011632faf2e4b50c3278fbedfafbea498e622cfe8a1f4375e902e35c"
+      },
+      "product": {
+        "bytes": 1152,
+        "sha256": "b17ca8a192ed3f21a325d0be8696598ca919b52bee39f1205f6c68d960b84d87"
+      }
+    },
+    "Fraction232-Funs": {
+      "exit": 0,
+      "elapsed_seconds": 2.576447528001154,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/compiled/Fraction232/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/Fraction232/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1987,
+        "sha256": "295fd4a158dd67236cd1a2158019c27f93a87de8d1d20d4d9b402e7066ebc225"
+      },
+      "product": {
+        "bytes": 19376,
+        "sha256": "cd102eb18cfcfca9d2b6fe29c0f78c9822b527e953c18358293d30f8e5afd56d"
+      }
+    },
+    "FractionContract": {
+      "exit": 0,
+      "elapsed_seconds": 13.316516251001303,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/compiled/FractionContract.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/FractionContract.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 1090,
+        "sha256": "54f04b49a48e3dbbc9be9b696ebb6f373023ba124e24fe77c9712d907a80f9e0"
+      },
+      "product": {
+        "bytes": 59712,
+        "sha256": "f885a8326ce1fc833d6951c4861df434b00d9b2148d5e549576a8d1c8fceb528"
+      }
+    },
+    "FractionProof-final": {
+      "exit": 0,
+      "elapsed_seconds": 3.481554877002054,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/compiled/FractionProof.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/FractionProof.lean"
+      ],
+      "log": {
+        "bytes": 277,
+        "sha256": "3cd56d3a731922638ca694a9d1d13fe5f615b11798416c6034ac3cd57e42ea7d"
+      },
+      "source": {
+        "bytes": 3169,
+        "sha256": "09722c8cfd85ff5a090a1139b6e890838e4b82fb5fea2ab436b8f45e20dd4292"
+      },
+      "product": {
+        "bytes": 211144,
+        "sha256": "38f5d7a675bc332db7301c1b31fe211f5a8a3a1ae822d96f93727829c8d553b9"
+      }
+    },
+    "FractionExpected": {
+      "exit": 0,
+      "elapsed_seconds": 3.0295317199997953,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/compiled/FractionExpected.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/FractionExpected.lean"
+      ],
+      "log": {
+        "bytes": 180,
+        "sha256": "8a662485e4352f354f47420c43f1dd685901cadf1333077653552bd4c519ab54"
+      },
+      "source": {
+        "bytes": 553,
+        "sha256": "ab27fb3f12c896e04e8d2a383d923e048a17b497ef7459c7efb282d767c7221f"
+      },
+      "product": {
+        "bytes": 13440,
+        "sha256": "859771f4fadb9a6350c12cce1e4cbf5369298f338c2fa618da114fea2a0c9cc8"
+      }
+    }
+  },
+  "axioms": {
+    "Admission232.loop_spec": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission232.fraction_end_from_view": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission232.fraction_end_on_model": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission232.checked_tail": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Admission232.FractionEnd.unique": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "wrong_byte_control": {
+    "original": {
+      "bytes": 1987,
+      "sha256": "295fd4a158dd67236cd1a2158019c27f93a87de8d1d20d4d9b402e7066ebc225"
+    },
+    "wrong": {
+      "bytes": 1987,
+      "sha256": "9ac9b8cdd1de31dd5494e1c018191db3be6c8eafd10fa0b0c650c188bb9700ee"
+    },
+    "unchanged_proof": {
+      "bytes": 3169,
+      "sha256": "09722c8cfd85ff5a090a1139b6e890838e4b82fb5fea2ab436b8f45e20dd4292"
+    },
+    "import_companions": {
+      "Fraction232/Types.ir": {
+        "bytes": 1288,
+        "sha256": "4d04a9c94dbea54c382243a7a5307843a97384c65b42dab6b545581f92e80428"
+      },
+      "Fraction232/Types.ir.sig": {
+        "bytes": 176,
+        "sha256": "d6adb99d873e9f565932a71a3e02c3d5f602884d5ad532e29aee889e665807cb"
+      },
+      "Fraction232/Types.olean": {
+        "bytes": 1504,
+        "sha256": "efc79827b45a45f6dfd54315c324d3c1e95275de9b11ba770d49eef38661c8a3"
+      },
+      "Fraction232/Types.olean.private": {
+        "bytes": 96,
+        "sha256": "0e4fb83db7e53bc0717fd36c1aec8fb3aa7ae505d04c8f33e2a9c5aa305f9f37"
+      },
+      "Fraction232/Types.olean.server": {
+        "bytes": 96,
+        "sha256": "221eef46ded053519af13ce45eb0870c3e056e9cfe504af3ef34e9e3e9f92c3e"
+      },
+      "Fraction232/FunsExternal.ir": {
+        "bytes": 1304,
+        "sha256": "ff23bdeda2ee1bf662f58b83273d5f9fae53a7e2a38b6180ea5834ee7b432269"
+      },
+      "Fraction232/FunsExternal.ir.sig": {
+        "bytes": 176,
+        "sha256": "0bfacd2df83511db1d2d13b7c37a3c025804a187098ce44f781e0960d2b82e1d"
+      },
+      "Fraction232/FunsExternal.olean": {
+        "bytes": 1152,
+        "sha256": "b17ca8a192ed3f21a325d0be8696598ca919b52bee39f1205f6c68d960b84d87"
+      },
+      "Fraction232/FunsExternal.olean.private": {
+        "bytes": 96,
+        "sha256": "03213ab24b66ffc2e5845e6429d35056509e02bb7a971b9c175ad72911984152"
+      },
+      "Fraction232/FunsExternal.olean.server": {
+        "bytes": 96,
+        "sha256": "a608a1c425b808945064b9d54b641258c68a2448aa323c6209327f6fde9e06e2"
+      }
+    },
+    "rejected_source_lines": [
+      31,
+      37
+    ],
+    "compile_generated": {
+      "exit": 0,
+      "elapsed_seconds": 2.6322553399986646,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/wrong-byte-checked/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/wrong-byte-checked/compiled/Fraction232/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/wrong-byte-checked/project/Fraction232/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "check_proof": {
+      "exit": 1,
+      "elapsed_seconds": 3.5352748620025523,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/wrong-byte-checked/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/wrong-byte-checked/compiled/FractionProof.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/wrong-byte-checked/project/FractionProof.lean"
+      ],
+      "log": {
+        "bytes": 590,
+        "sha256": "fd0bc11db2d100f883e156ba5771309f63f87e6ea332078b3aed2406086f2b4a"
+      }
+    }
+  },
+  "all_import_kernel": {
+    "exit": -9,
+    "elapsed_seconds": 244.4643076579996,
+    "argv": [
+      "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/leanchecker",
+      "--fresh",
+      "FractionExpected"
+    ],
+    "log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "selected_kernel": {
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 8.400895011000102,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/ReplayFraction.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "48481fdefd241f2096d05fe8851e03c33bbccf90f28873ec25666bfacda037d6"
+      }
+    },
+    "wrong_proof": {
+      "exit": 1,
+      "elapsed_seconds": 8.452529411999421,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission232/project/ReplayFraction.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 1021,
+        "sha256": "d24d8b2c9ea8efec79e48d03e84de8bcc5c9b593863be0c7c1af14c20235ff57"
+      }
+    },
+    "roots": 5,
+    "dependency_closure": 4802,
+    "program": {
+      "bytes": 2969,
+      "sha256": "f2481f2180152c2b8de6797a0fe68013aa517047afbb27e68e6a9de29960ba0a"
+    }
+  }
+}

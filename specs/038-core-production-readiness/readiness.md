@@ -224,6 +224,8 @@ Stage 230 brings the ordered lookup and callback adaptations onto the current ad
 
 Stage 231 adapts the numeric text operations and five concrete iterator adapters in the current admission tree. Full native observations and public numeric products agree with the release candidate. [Numeric text and translation](status-231-admission-numeric-formats.md)
 
+Stage 232 proves the full output-offset contract of the generated trailing-zero loop. It checks the concrete byte-view model and preserves the native correspondence premise. [Verified trailing-zero scan](status-232-verified-fraction-end.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
