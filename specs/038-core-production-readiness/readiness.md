@@ -254,6 +254,8 @@ Stage 245 compiles the emitted public operator checker and verifies its dispatch
 
 Stage 246 checks recursive operand cloning and comparison on the emitted public typing tree. Its strict whole-admission run records the remaining failures in symbolic translation. [Operand traits and admission diagnostics](status-246-operand-traits-and-admission-diagnostics.md)
 
+Stage 250 checks the complete public typing decisions for Not, IsNone, IsSome and In on the emitted operator source. [Unary predicates](status-250-public-unary-predicates.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.

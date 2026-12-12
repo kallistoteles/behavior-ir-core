@@ -1,0 +1,276 @@
+{
+  "format": "core038.public-unary-predicates250.v1",
+  "tree": {
+    "tested_variant_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+    "parent_tree": "59f9503f4a6a2cbacfd20226132c24fcd604bdd1",
+    "type_source": {
+      "bytes": 26373,
+      "sha256": "1a02d6f55ffe4d78226b8a6b0c81003b9a9a1e53a955575f91b84aff506e6160"
+    },
+    "parent_type_source": {
+      "bytes": 26308,
+      "sha256": "0340803f22ba02e19bc2b6cf5eb15ba2b8ca451ba13ac66c0c5f1fddd5143d81"
+    },
+    "type_blob": "dfba4484115cb31083d687999dd1a153297ba5d4"
+  },
+  "operator_source": {
+    "test_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+    "root": [
+      [
+        "behavior_core::semantic::types::type_of_op",
+        [
+          "Structured"
+        ]
+      ]
+    ],
+    "source": {
+      "bytes": 26373,
+      "sha256": "1a02d6f55ffe4d78226b8a6b0c81003b9a9a1e53a955575f91b84aff506e6160"
+    },
+    "input": {
+      "bytes": 5380476,
+      "sha256": "6781e1993a519abce66fbf8283a3a1678e0ab9aa2f5e79c0602e45eef154c27c"
+    },
+    "compiler": {
+      "bytes": 51553864,
+      "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+    },
+    "exit": 0,
+    "products": {
+      "Funs.lean": {
+        "bytes": 285044,
+        "sha256": "6f4680d7167e38fd4fe1caeeb5597cebd79ecc945a21361bda5f61686f009f4c"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 4497,
+        "sha256": "7d49ee1874d02a0481196f73f42e398f8519b4e036f9111ac278be68624fb76d"
+      },
+      "Operator245.lean": {
+        "bytes": 38,
+        "sha256": "cd2c869130a24aa2768754b767fae49250afa62e6fb13241d530e2e97fe82590"
+      },
+      "Types.lean": {
+        "bytes": 5756,
+        "sha256": "0316e14e42e4cef5de86e477c079552f5f41ca2facf52e81dc6ab47cf2352e5b"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 1315,
+        "sha256": "8d895290df46f9b7a008726d95affc9c0c7451c6ab2116cd72476ea409b72493"
+      },
+      "translation.json": {
+        "bytes": 40098,
+        "sha256": "5967945b91c505eb9f1b528e8ff0148bcb583735dd14a36f596fafb0dc0c201e"
+      }
+    }
+  },
+  "receipts": {
+    "PublicUnaryPredicate": {
+      "exit": 0,
+      "elapsed_seconds": 8.770368819998112,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/compiled/PublicUnaryPredicate.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/PublicUnaryPredicate.lean"
+      ],
+      "log": {
+        "bytes": 277,
+        "sha256": "461c834dfdb54720111d4a7f771bdc8d1cf9517e2338678f456ec1c8e7fdb10a"
+      },
+      "source": {
+        "bytes": 5793,
+        "sha256": "c01a2bae9a2b48241a00a02b89c05e66d901323377cb24ba4c75ecebfbc7563c"
+      },
+      "product": {
+        "bytes": 823568,
+        "sha256": "05e4f78714c32263600323e1ea99f9fd99f05c08608221519413a0ff10e6b6ff"
+      }
+    },
+    "selected-kernel-unary": {
+      "exit": 0,
+      "elapsed_seconds": 10.375564894995478,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/ReplayUnaryPredicate.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "2136210a2e613fea2f5a2e72c18546ee27fe8faf9e3b44fafc6024b5847d89cf"
+      }
+    },
+    "wrong-kernel-term-unary": {
+      "exit": 1,
+      "elapsed_seconds": 9.454649032995803,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/ReplayUnaryPredicate.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 461,
+        "sha256": "8919b3bcded28758fa07262d82520024edfb62b77563a2f107b83f187a503976"
+      }
+    },
+    "Operator245-FunsWrongMembership": {
+      "exit": 0,
+      "elapsed_seconds": 22.712921694001125,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/compiled/Operator245/FunsWrongMembership.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/Operator245/FunsWrongMembership.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 285049,
+        "sha256": "23684c1941871bc61bbb2292dd1cba3657b62f2df3558a7e0fb6f1e4cbdd367b"
+      },
+      "product": {
+        "bytes": 408496,
+        "sha256": "6017b1f0376d1b012faa8b3ec24a9d977c18d115295a4f6d15b6460add7d378d"
+      }
+    },
+    "EmptyMembershipControl": {
+      "exit": 0,
+      "elapsed_seconds": 3.779877803994168,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/compiled/EmptyMembershipControl.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/EmptyMembershipControl.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 887,
+        "sha256": "bae64e9a393b40f78adf936da40208d444ebe3c0f3d69d01c567317606cc540b"
+      },
+      "product": {
+        "bytes": 85128,
+        "sha256": "2a64441e45d9bd8f4e27d20950747db984547da235b9a3ced6c37045ec9bd244"
+      }
+    },
+    "EmptyMembershipWrong": {
+      "exit": 1,
+      "elapsed_seconds": 3.490587325002707,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/compiled/EmptyMembershipWrong.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/EmptyMembershipWrong.lean"
+      ],
+      "log": {
+        "bytes": 724,
+        "sha256": "a91da603e9b1fff880a78c120da0fd02f0890ef719d4ae7b4736070b96a5df90"
+      },
+      "source": {
+        "bytes": 902,
+        "sha256": "d7616e77bbe12ba39716538717eb1bbfc826c2deea1c56d661f8962170077f23"
+      }
+    }
+  },
+  "kernel": {
+    "roots": 3,
+    "dependency_closure": 5919,
+    "program": {
+      "bytes": 2889,
+      "sha256": "9b41965826aa90177f71eeec4102a561721b616471676918a04e92d6fbee712a"
+    },
+    "positive": {
+      "exit": 0,
+      "elapsed_seconds": 10.375564894995478,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/ReplayUnaryPredicate.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "2136210a2e613fea2f5a2e72c18546ee27fe8faf9e3b44fafc6024b5847d89cf"
+      }
+    },
+    "negative": {
+      "exit": 1,
+      "elapsed_seconds": 9.454649032995803,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/admission245/project/ReplayUnaryPredicate.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 461,
+        "sha256": "8919b3bcded28758fa07262d82520024edfb62b77563a2f107b83f187a503976"
+      }
+    }
+  },
+  "control": {
+    "original": {
+      "bytes": 285044,
+      "sha256": "6f4680d7167e38fd4fe1caeeb5597cebd79ecc945a21361bda5f61686f009f4c"
+    },
+    "mutant": {
+      "bytes": 285049,
+      "sha256": "23684c1941871bc61bbb2292dd1cba3657b62f2df3558a7e0fb6f1e4cbdd367b"
+    },
+    "ordinary_proof": {
+      "bytes": 887,
+      "sha256": "bae64e9a393b40f78adf936da40208d444ebe3c0f3d69d01c567317606cc540b"
+    },
+    "rejected_proof": {
+      "bytes": 902,
+      "sha256": "d7616e77bbe12ba39716538717eb1bbfc826c2deea1c56d661f8962170077f23"
+    },
+    "rejection": {
+      "bytes": 724,
+      "sha256": "a91da603e9b1fff880a78c120da0fd02f0890ef719d4ae7b4736070b96a5df90"
+    }
+  }
+}
