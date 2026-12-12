@@ -1,0 +1,801 @@
+{
+  "variant": {
+    "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "donor_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+    "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460",
+    "path": "crates/behavior-core/src/semantic/types.rs",
+    "analysis_attributes_removed": 5,
+    "before_sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f",
+    "after_sha256": "bc32c736a29e8f5a98192047dc143089424b09c7b10c4b10872ad97a5939c818"
+  },
+  "production": {
+    "source": {
+      "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+    },
+    "owner": "crate::semantic::types::type_of_op",
+    "input": {
+      "bytes": 9858607,
+      "sha256": "20abdb12059d728ce8be83da6e956734f42dd1f061dc10a06a3eb73a5aa5b9ed"
+    },
+    "acquisition_exit": 0,
+    "translation_exit": 2,
+    "emitted_lean_files": 0,
+    "translation_progress": [
+      54,
+      62
+    ],
+    "acquired_function_shapes": {
+      "O": 81,
+      "Structured": 79,
+      "Intrinsic": 1
+    },
+    "primary_diagnostics": [
+      {
+        "message": "Unsupported operation: &raw const (*(*_1)._0) with_metadata(read (*_1)._0.metadata)",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 484:8-484:14"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::type_of_op::{core::ops::function::Fn<behavior_core::semantic::types::type_of_op::closure<'0, '1, '2>, (), core::result::Result<(&'0 behavior_core::semantic::types::Type, &'1 behavior_core::semantic::types::Type), behavior_core::semantic::types::TypeCode>>}::call'"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 598:68-598:78"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::type_of_op::{core::ops::function::FnMut<behavior_core::semantic::types::type_of_op::closure#2<'0>, (&'0 behavior_core::semantic::types::Type), bool>}::call_mut'"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 359:29-359:38"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::exact_op::closure#1::{core::ops::function::FnMut<behavior_core::semantic::types::exact_op::closure#1::closure<'0>, (&'0 behavior_core::semantic::types::Type), behavior_core::semantic::types::Conv>}::call_mut'"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 387:23-387:36"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::exact_op_inner::{core::ops::function::FnMut<behavior_core::semantic::types::exact_op_inner::closure#5<'0>, (&'0 behavior_core::semantic::types::Type), bool>}::call_mut'"
+        ]
+      },
+      {
+        "message": "Unsupported operation: &raw const (*(*_1)._0) with_metadata(read (*_1)._0.metadata)",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 488:8-488:11"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::type_of_op::{core::ops::function::Fn<behavior_core::semantic::types::type_of_op::closure#1<'0, '1>, (), core::result::Result<&'0 behavior_core::semantic::types::Type, behavior_core::semantic::types::TypeCode>>}::call'"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 380:22-383:75"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::exact_op_inner'"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 353:15-353:61"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::exact_op'"
+        ]
+      },
+      {
+        "message": "Not implemented",
+        "source_lines": [
+          "'crates/behavior-core/src/semantic/types.rs', lines 497:15-497:43"
+        ],
+        "owners": [
+          "'behavior_core::semantic::types::type_of_op'"
+        ]
+      }
+    ],
+    "native_matrices": {
+      "typing": {
+        "tests": 215280
+      },
+      "traits": {
+        "equalities": 30976,
+        "clones": 176,
+        "maximum_option_depth": 64
+      }
+    }
+  },
+  "emission": {
+    "source": {
+      "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460"
+    },
+    "input": {
+      "bytes": 5379714,
+      "sha256": "79150d1cc7ebbd813b8db052f96308bdceea1e1f9f4de2e0cfaed661a0bb2596"
+    },
+    "exit": 0,
+    "products": {
+      "Funs.lean": {
+        "bytes": 283100,
+        "sha256": "382cc9e20591979ef804891bd21fa35b62a4d5bbf2443109154a7a76fd5dd7a6"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 4495,
+        "sha256": "cf5538e66b0139dc76b8d3b7a2c68188354aacfa2f82f12c91f28fb490636067"
+      },
+      "Types.lean": {
+        "bytes": 5718,
+        "sha256": "6f0333843264a83aaa00fcde090931fc98129b4ec733c8fa29810b7ec909e6b0"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 1315,
+        "sha256": "8d895290df46f9b7a008726d95affc9c0c7451c6ab2116cd72476ea409b72493"
+      },
+      "Typing267.lean": {
+        "bytes": 36,
+        "sha256": "7b71ac12b90aaa7233d463a20ea2f2e63abaae20cc3f710e79f9f37fb3508018"
+      },
+      "translation.json": {
+        "bytes": 40086,
+        "sha256": "05eb84976678c236749850d3bdd76c0ba43e91ab05127df68d3be1ed9b8d8af9"
+      }
+    }
+  },
+  "lean": {
+    "names": [
+      [
+        "\\bsemantic\\.types\\.Unit\\b(?!\\.Insts\\.)",
+        "semantic.types.ExactUnit"
+      ],
+      [
+        "\\bsemantic\\.types\\.Type\\.Bool\\b",
+        "semantic.types.Type.BooleanType"
+      ],
+      [
+        "\\bsemantic\\.types\\.Prim\\.Bool\\b",
+        "semantic.types.Prim.PrimBool"
+      ],
+      [
+        "(?m)^\\| Bool : semantic\\.types\\.Type$",
+        "| BooleanType : semantic.types.Type"
+      ],
+      [
+        "(?m)^\\| Bool : semantic\\.types\\.Prim$",
+        "| PrimBool : semantic.types.Prim"
+      ]
+    ],
+    "generated": {
+      "Types": {
+        "strict": {
+          "bytes": 5718,
+          "sha256": "6f0333843264a83aaa00fcde090931fc98129b4ec733c8fa29810b7ec909e6b0"
+        },
+        "compiled": {
+          "bytes": 5749,
+          "sha256": "c21bb39f3729833af5e005bef6724e4662ae9e41843af8e1c78eeb603a73bf20"
+        },
+        "identifier_renames": [
+          4,
+          0,
+          0,
+          1,
+          1
+        ],
+        "same_tokens_as_donor": true
+      },
+      "Funs": {
+        "strict": {
+          "bytes": 283100,
+          "sha256": "382cc9e20591979ef804891bd21fa35b62a4d5bbf2443109154a7a76fd5dd7a6"
+        },
+        "compiled": {
+          "bytes": 284398,
+          "sha256": "f4b01e09791ea30087707d9aa821b0ff4bd460c33296c10f6ab52d0e01167f6c"
+        },
+        "identifier_renames": [
+          25,
+          167,
+          1,
+          0,
+          0
+        ],
+        "same_tokens_as_donor": true
+      }
+    },
+    "reused_proofs_and_models": {
+      "TypesExternal": {
+        "prior": {
+          "bytes": 257,
+          "sha256": "30b9be964dc51d28b7e305858a04a761cdc13fd8734bd7f271a56c25fe9fd3e7"
+        },
+        "compilation": {
+          "bytes": 257,
+          "sha256": "30b9be964dc51d28b7e305858a04a761cdc13fd8734bd7f271a56c25fe9fd3e7"
+        }
+      },
+      "FunsExternal": {
+        "prior": {
+          "bytes": 1346,
+          "sha256": "df53c6ed64350433348c4a4c21d68109f10cec07083c44a500c530c1fceadb69"
+        },
+        "compilation": {
+          "bytes": 1344,
+          "sha256": "605e8b4709bca81c30136e2009a9277b95b6272743d3ee356b3ad6bf8de09ff0"
+        }
+      },
+      "ExactWrapperScan": {
+        "prior": {
+          "bytes": 7147,
+          "sha256": "d5f6b41c71c537e51a2b324b15daf20de4a5711584173e76f04e6ae437f2db05"
+        },
+        "compilation": {
+          "bytes": 7145,
+          "sha256": "5f6de6a616efab859f4b76f0160d1113b6ab7f33ab2088b9a2c9ee4b6e7aa66e"
+        }
+      },
+      "ExactWrapperArity": {
+        "prior": {
+          "bytes": 999,
+          "sha256": "84014b3796941ab3eb0e1e2f4a8851573fcc44933cc920210e0f015750b13abc"
+        },
+        "compilation": {
+          "bytes": 997,
+          "sha256": "523721f3ed229ccd5efe6160d2990143e85fad9ff1c78cad9934fbc32f7da7ef"
+        }
+      },
+      "ExactWrapperContract": {
+        "prior": {
+          "bytes": 4073,
+          "sha256": "94607a628c7e738cd616b3e549dbf83712484c85888df5acc01fb08cc5cdd43e"
+        },
+        "compilation": {
+          "bytes": 4073,
+          "sha256": "94607a628c7e738cd616b3e549dbf83712484c85888df5acc01fb08cc5cdd43e"
+        }
+      },
+      "ExactWrapperExpected": {
+        "prior": {
+          "bytes": 738,
+          "sha256": "521700d180f2fd7ba881871bc8b519b22202012dd14978c16a7aafc753b81b94"
+        },
+        "compilation": {
+          "bytes": 738,
+          "sha256": "521700d180f2fd7ba881871bc8b519b22202012dd14978c16a7aafc753b81b94"
+        }
+      },
+      "ExactSelectorFlags": {
+        "prior": {
+          "bytes": 4518,
+          "sha256": "4908b9c06ee6f1f72093f1d3e219ad6f84e33fa88e8afaf0f1ab61cc637b6e17"
+        },
+        "compilation": {
+          "bytes": 4518,
+          "sha256": "4908b9c06ee6f1f72093f1d3e219ad6f84e33fa88e8afaf0f1ab61cc637b6e17"
+        }
+      },
+      "RecursiveOperandContract": {
+        "prior": {
+          "bytes": 2117,
+          "sha256": "cd02e0bbc8927766c7af20665c6833a4322789a845a4e7a03dc5aef047b159fd"
+        },
+        "compilation": {
+          "bytes": 2115,
+          "sha256": "90508446cb0d75052d03f9755efdb41982313f427c4d3a03627f820551f39e25"
+        }
+      },
+      "PublicOperatorContract": {
+        "prior": {
+          "bytes": 2445,
+          "sha256": "dec61613a150bc3808e919bd968eb2c6b0d71502fccc5fc23fbae25feebcdc76"
+        },
+        "compilation": {
+          "bytes": 2445,
+          "sha256": "dec61613a150bc3808e919bd968eb2c6b0d71502fccc5fc23fbae25feebcdc76"
+        }
+      },
+      "PublicBoolean": {
+        "prior": {
+          "bytes": 4702,
+          "sha256": "9715c80306caad4dfa88b6aec6af2e7378e67963e76a4a10a3fdfd7ca45bbb66"
+        },
+        "compilation": {
+          "bytes": 4702,
+          "sha256": "9715c80306caad4dfa88b6aec6af2e7378e67963e76a4a10a3fdfd7ca45bbb66"
+        }
+      },
+      "PublicBooleanComplete": {
+        "prior": {
+          "bytes": 3733,
+          "sha256": "d1e405fd411bde05002e90e4289063b843db3c2cfbcc075f9a5b17d68504867a"
+        },
+        "compilation": {
+          "bytes": 3733,
+          "sha256": "d1e405fd411bde05002e90e4289063b843db3c2cfbcc075f9a5b17d68504867a"
+        }
+      },
+      "PublicUnaryPredicate": {
+        "prior": {
+          "bytes": 5793,
+          "sha256": "c01a2bae9a2b48241a00a02b89c05e66d901323377cb24ba4c75ecebfbc7563c"
+        },
+        "compilation": {
+          "bytes": 5793,
+          "sha256": "c01a2bae9a2b48241a00a02b89c05e66d901323377cb24ba4c75ecebfbc7563c"
+        }
+      },
+      "OptionTyping": {
+        "prior": {
+          "bytes": 4223,
+          "sha256": "5a2e10e6520da0c6a212962014f88e5df6cd793105ceba4a125d9537c86c2178"
+        },
+        "compilation": {
+          "bytes": 4223,
+          "sha256": "5a2e10e6520da0c6a212962014f88e5df6cd793105ceba4a125d9537c86c2178"
+        }
+      },
+      "PublicOptionFallback": {
+        "prior": {
+          "bytes": 6218,
+          "sha256": "1e5a59662015bc351dd24b543f84e2d435dc74c980fd5f0e4a32c0d42ce18ff8"
+        },
+        "compilation": {
+          "bytes": 6218,
+          "sha256": "1e5a59662015bc351dd24b543f84e2d435dc74c980fd5f0e4a32c0d42ce18ff8"
+        }
+      },
+      "ReplayPublicTyping": {
+        "prior": {
+          "bytes": 3428,
+          "sha256": "68ba68b0b13008d740220d2208cb9d095185a3507e60bc8e631de7a214dd2168"
+        },
+        "compilation": {
+          "bytes": 3428,
+          "sha256": "68ba68b0b13008d740220d2208cb9d095185a3507e60bc8e631de7a214dd2168"
+        }
+      },
+      "ReplayOperandTraits": {
+        "prior": {
+          "bytes": 2874,
+          "sha256": "1656ca74af0ce249edea71917d289b2868c3199872a1cd949b8c135eac512719"
+        },
+        "compilation": {
+          "bytes": 2874,
+          "sha256": "1656ca74af0ce249edea71917d289b2868c3199872a1cd949b8c135eac512719"
+        }
+      },
+      "ReplayUnaryPredicate": {
+        "prior": {
+          "bytes": 2889,
+          "sha256": "9b41965826aa90177f71eeec4102a561721b616471676918a04e92d6fbee712a"
+        },
+        "compilation": {
+          "bytes": 2889,
+          "sha256": "9b41965826aa90177f71eeec4102a561721b616471676918a04e92d6fbee712a"
+        }
+      },
+      "ReplayOptionFallback": {
+        "prior": {
+          "bytes": 2943,
+          "sha256": "91caf754ac49db733ac230513cfcb59b55fab67346fb7384734fdf33ce2829ba"
+        },
+        "compilation": {
+          "bytes": 2943,
+          "sha256": "91caf754ac49db733ac230513cfcb59b55fab67346fb7384734fdf33ce2829ba"
+        }
+      }
+    }
+  },
+  "kernel": {
+    "program": {
+      "bytes": 3841,
+      "sha256": "0272ec8344297a1e982b154e448de04789a61be38df6e50749c8019fd83feece"
+    },
+    "roots": [
+      "Admission245.fixed_tag",
+      "Admission245.fixed_scale_scan",
+      "Admission245.lift_scan",
+      "Admission245.arity_exact",
+      "Admission245.wrapper_failure",
+      "Admission245.generated_wrapper",
+      "Admission245.observed_wrapper",
+      "Admission245.generated_flags_fold",
+      "Admission245.generated_flags",
+      "Admission245.public_exact_priority",
+      "Admission245.public_exact_failure",
+      "Admission245.public_exact_divergence",
+      "Admission245.named_family_dispatch",
+      "Admission245.public_family_dispatch",
+      "Admission245.boolean_tag",
+      "Admission245.boolean_scan",
+      "Admission245.boolean_list",
+      "Admission245.exact_boolean_cases",
+      "Admission245.public_boolean_complete",
+      "Admission246.clone_same_value",
+      "Admission246.equality_matches_structure",
+      "Admission249.keep_contents",
+      "Admission249.unary_general_typing",
+      "Admission249.public_unary_typing",
+      "Admission260.exact_coercion",
+      "Admission260.conversion_vec",
+      "Admission260.exact_fallback_general",
+      "Admission260.exact_public_option_fallback"
+    ],
+    "closure": 6378,
+    "checked": {
+      "exit": 0,
+      "elapsed_seconds": 10.877277735999087,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/project/ReplayIntegratedTyping.lean"
+      ],
+      "log": {
+        "bytes": 119,
+        "sha256": "9a5de84e3539364b62f1846276dea306e1f1c466e6ae62fdfc2731426406f921"
+      }
+    },
+    "wrong_kernel_term": {
+      "exit": 1,
+      "elapsed_seconds": 10.475801710002997,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/project/ReplayIntegratedTyping.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 568,
+        "sha256": "184460373bc869ad4cca133b176d1ffcef1764dff2e724f800cb759e07d68906"
+      }
+    }
+  },
+  "controls": {
+    "compiled_source": {
+      "bytes": 284398,
+      "sha256": "f4b01e09791ea30087707d9aa821b0ff4bd460c33296c10f6ab52d0e01167f6c"
+    },
+    "wrong_arity": {
+      "emitted_mutation": {
+        "bytes": 284398,
+        "sha256": "66ee0c9d1ed4bd33f47546a09021664bdb17c0923ab82415f0376eae48804d58"
+      },
+      "ordinary_proof": {
+        "bytes": 4341,
+        "sha256": "9e82e99c5ec52ed9ee8f083b611c117fc2b59cfa6cd913bd8fbc9cba6b52814e"
+      },
+      "rejected_proof": {
+        "bytes": 4351,
+        "sha256": "73aca14c285d93f1234af1701f7f3f650ddc498fdb5e4f6013b341e6d94af803"
+      },
+      "rejection": {
+        "bytes": 4343,
+        "sha256": "a7a4d3a132dc9b937708366c700a37593f5fa676805c143820c24aaf1468e761"
+      }
+    },
+    "wrong_fallback_error": {
+      "emitted_mutation": {
+        "bytes": 284395,
+        "sha256": "44e16e4fd87355d24f32cb997853136b34b7326eca485d3184c4c03d48538c1d"
+      },
+      "rejection": {
+        "bytes": 31319,
+        "sha256": "f30f966d2ec7c34ea4537c4799434fbf66ccd0ada6fae8e7a7f39dca4eae4386"
+      }
+    }
+  },
+  "native": {
+    "variant": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "donor_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+      "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460",
+      "path": "crates/behavior-core/src/semantic/types.rs",
+      "analysis_attributes_removed": 5,
+      "before_sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f",
+      "after_sha256": "bc32c736a29e8f5a98192047dc143089424b09c7b10c4b10872ad97a5939c818"
+    },
+    "library": {
+      "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+      "bytes": 15828292,
+      "sha256": "b7f1aece9117e3a7f37dd4a49bc92e20f81458fa3c4f3056571da2d29f58c1e8"
+    },
+    "native_build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core",
+        "--message-format=json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 79.27976478500204,
+      "log": {
+        "bytes": 42348,
+        "sha256": "bd7eb514f9e363c06299f404f9bfc551b61c9d35c6c4b1b021924f026347613b"
+      }
+    },
+    "reference_publication": "2127399e4ff6c600a8f367e5dabab52f85eb3e7e",
+    "matrices": {
+      "typing": {
+        "counts": {
+          "tests": 215280
+        },
+        "harness": {
+          "bytes": 5587,
+          "sha256": "38abcc187d556e8e95b409a7618c12c88db7731bdd6d43b73f23d4617360eae2"
+        },
+        "build": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/typing_matrix.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/typing-matrix"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1042760069976794,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/typing-matrix"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1031013809988508,
+          "log": {
+            "bytes": 6057185,
+            "sha256": "9fd1c0f0aa3634c26511d3969c708c5d135875e118c20455209948dd594d9b47"
+          }
+        },
+        "binary": {
+          "bytes": 4926736,
+          "sha256": "8f2e87259be71f5576de74e87679bf3391e7f25738da7a610830390ce4241b4f"
+        },
+        "baseline": {
+          "bytes": 2669,
+          "sha256": "bbdf24681fafba9dab4671c1882c44a2caaa762ef06a938384c82a9c8189ebc1"
+        }
+      },
+      "traits": {
+        "counts": {
+          "equalities": 30976,
+          "clones": 176,
+          "maximum_option_depth": 64
+        },
+        "harness": {
+          "bytes": 3465,
+          "sha256": "8a43bd879424ddc982537f650a00a4bddb004af7e1c6f09611bddfde68fc2cca"
+        },
+        "build": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/trait_matrix.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/traits-matrix"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1061061580039677,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/traits-matrix"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1095278510038042,
+          "log": {
+            "bytes": 394760,
+            "sha256": "afa06445696ada5c6b516ca7fac89df76fc0a62875b3ac5313efff7e2f788155"
+          }
+        },
+        "binary": {
+          "bytes": 4899712,
+          "sha256": "d0ba571bd753d17ccbc44e349bfdf7ff581fbac04a1b3cb9fb3fc60ec973f732"
+        },
+        "baseline": {
+          "bytes": 1524,
+          "sha256": "e9fdec5ef21f665054198b2a50141db93458c81dc5bdc12ad6cbde186fd5f53f"
+        }
+      }
+    }
+  },
+  "admission": {
+    "variant": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "donor_tree": "5545849e68f88283825a8d4e48c78d319dcfe1e2",
+      "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460",
+      "path": "crates/behavior-core/src/semantic/types.rs",
+      "analysis_attributes_removed": 5,
+      "before_sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f",
+      "after_sha256": "bc32c736a29e8f5a98192047dc143089424b09c7b10c4b10872ad97a5939c818"
+    },
+    "scenarios": 202,
+    "baseline": {
+      "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+    },
+    "fixture_publication": "2127399e4ff6c600a8f367e5dabab52f85eb3e7e",
+    "inputs": {
+      "admission_probe082_main.rs": {
+        "bytes": 279,
+        "sha256": "d71c81b437af2b108dabb9593baae63389244d33278a488768eb8456e233a9e3"
+      },
+      "admission_probe082.rs": {
+        "bytes": 2127,
+        "sha256": "6757937c5c469e94d4049ada4b5231da4c07bf74b8e9745ca08ba5c4454b240a"
+      },
+      "corpus.json": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      }
+    },
+    "arms": {
+      "baseline": {
+        "compile": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/admission_probe082_main.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/baseline-admission"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 2.2170201879998785,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/baseline-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.115955285000382,
+          "log": {
+            "bytes": 15839470,
+            "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+          }
+        },
+        "executable": {
+          "bytes": 6714192,
+          "sha256": "72154daa651074f9f09151a88cc5dae1f0dc4a35852cdf8e32face2457078ac2"
+        },
+        "core": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "bytes": 15858452,
+          "sha256": "5f02e1d9a89ae1647c1e9f484ca943c651c866701d4571edfccbdb77d5333604"
+        }
+      },
+      "variant": {
+        "compile": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/admission_probe082_main.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/variant-admission"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 2.2508167100022547,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/variant-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.107335114000307,
+          "log": {
+            "bytes": 15839470,
+            "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+          }
+        },
+        "executable": {
+          "bytes": 6693872,
+          "sha256": "17b7cbcd03624ed4be1f162bb2b994801454bca6678ef6b64ad985e9341afef6"
+        },
+        "core": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated267/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "bytes": 15828292,
+          "sha256": "b7f1aece9117e3a7f37dd4a49bc92e20f81458fa3c4f3056571da2d29f58c1e8"
+        }
+      }
+    }
+  },
+  "core_tests": {
+    "tree": "705ff1acc8c3f4697cb8a1d524f230f4072ee460",
+    "receipt": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 17.7441837639999,
+      "log": {
+        "bytes": 61785,
+        "sha256": "e0a57e6f47bec1f0abbbcb857df2ad6b2d5255f129ab36d4c1ab035dbe006780"
+      }
+    },
+    "passed": 568,
+    "ignored": 2
+  }
+}

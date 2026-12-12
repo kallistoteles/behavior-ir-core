@@ -1,0 +1,11 @@
+# Stage 267 — Public operator typing on the staged single-file variant
+
+On the current release commit `ae316a7ae4d1e1a6d19cdbce369498aabdff9095`, strict acquisition reaches the complete `type_of_op` root. Symbolic translation stops at 54 of 62 transparent functions with eight primary diagnostics involving borrowed slice closures and context joins. It emits zero Lean files. The native release independently matches the previously published typing and type-trait observations. [Audit](evidence/integrated-public-typing267/audit.json) · [Raw receipts](evidence/integrated-public-typing267/archive-index.json)
+
+The staged tree `705ff1acc8c3f4697cb8a1d524f230f4072ee460` changes only `crates/behavior-core/src/semantic/types.rs`. It takes the previously evaluated explicit control flow for public typing and removes its five analysis-only attributes. Strict translation emits the complete public typing function and its dependencies. The Lean compilation copy resolves three generated identifier collisions by renaming the corresponding semantic types or constructors. Its generated code matches the prior successful emission by tokens after those name mappings and module renaming.
+
+A fresh default kernel checked all 28 carried roots and their 6,378-declaration closure. The proofs cover exact-priority and family dispatch, Boolean lists, unary predicates, membership, derived value-level traits and option fallback. A substituted proof term, a one-operand Boolean admission, and an altered exact fallback error are rejected.
+
+Distinct Rust binaries for the current release and the staged variant agree byte for byte on 215,280 operator results, 30,976 equality comparisons, 176 clones through depth 64, and 202 complete admission records. The full `behavior-core` release-profile test suite records 568 passes. The archive retains the first run, which stopped because its environment lacked the pinned Python executable. [Source patch](evidence/integrated-public-typing267/source-patch.diff)
+
+This evidence applies to the staged variant and to the stated library models. It extends source-bound admission work. General arithmetic correspondence, whole admission, full product release qualification of the source change, and the intended durable deployment still require validation. [Production-readiness ledger](readiness.md)

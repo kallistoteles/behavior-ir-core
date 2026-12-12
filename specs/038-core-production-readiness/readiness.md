@@ -272,6 +272,8 @@ Stage 264 binds 16 exact fresh-process restarts and 16 lifecycle control executi
 
 Stage 265 checks derived type equality and direct coercion on the integrated runtime tree under the value-level library models. [Integrated proof](status-265-integrated-coercion.md)
 
+Stage 267 isolates public operator typing to a single-file staged difference on the integrated candidate. The exact current release diagnostic and variant proof are retained. [Public typing](status-267-integrated-public-typing-variant.md)
+
 ## Immediate implementation boundary
 
 The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
