@@ -1,0 +1,54 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -123,7 +123,7 @@
+     }
+ }
+ 
+-#[derive(Debug, Clone, PartialEq, Eq)]
++#[derive(Debug, Eq)]
+ pub enum Type {
+     Bool,
+     Int,
+@@ -139,6 +139,42 @@
+     Id(String),
+     /// Entity instances; only valid as parameter types.
+     Entity(String),
++}
++
++impl Clone for Type {
++    fn clone(&self) -> Self {
++        match self {
++            Self::Bool => Self::Bool,
++            Self::Int => Self::Int,
++            Self::Decimal => Self::Decimal,
++            Self::String => Self::String,
++            Self::Option(inner) => Self::Option(Box::new(Self::clone(inner))),
++            Self::Enum(info) => Self::Enum(info.clone()),
++            Self::Nominal(info) => Self::Nominal(info.clone()),
++            Self::Exact(unit) => Self::Exact(unit.clone()),
++            Self::Id(name) => Self::Id(name.clone()),
++            Self::Entity(name) => Self::Entity(name.clone()),
++        }
++    }
++}
++
++impl PartialEq for Type {
++    fn eq(&self, other: &Self) -> bool {
++        match (self, other) {
++            (Self::Bool, Self::Bool)
++            | (Self::Int, Self::Int)
++            | (Self::Decimal, Self::Decimal)
++            | (Self::String, Self::String) => true,
++            (Self::Option(left), Self::Option(right)) => Self::eq(left, right),
++            (Self::Enum(left), Self::Enum(right)) => left == right,
++            (Self::Nominal(left), Self::Nominal(right)) => left == right,
++            (Self::Exact(left), Self::Exact(right)) => left == right,
++            (Self::Id(left), Self::Id(right)) | (Self::Entity(left), Self::Entity(right)) => {
++                left == right
++            }
++            _ => false,
++        }
++    }
+ }
+ 
+ impl Type {
