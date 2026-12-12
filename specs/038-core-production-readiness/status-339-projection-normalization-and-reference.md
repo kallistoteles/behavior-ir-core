@@ -1,0 +1,9 @@
+# Stage 339 — Shared supertrait projections and reference admission
+
+The fresh Lean kernel accepted three roots on the diagnostic Stage 331 constructor module. They establish that the generated loop collects the exact ordered operand types and that the reference-operator branch uses those types for the accepted constructor and the refusal path. The refusal preserves the original type diagnostic and its error update. The replay contains 6,116 declarations and rejects a substituted proof. Initialization, clone and box-borrow semantics, the operator tag, pop, location copy, hashing and the diagnostic renderer still carry the recorded library or result premises. [Evidence index](evidence/associated-projection339/archive-index.json)
+
+The standalone Rust reproducer has one diamond whose two parents inherit the same `Layout<1>` and a separate control where the same type implements `Layout<1>` and `Layout<2>`. The original Charon produces two different parameters for the first case, and Lean rejects the generic call. The compiler trial is confined to identical instantiated predicates reached through unquantified supertrait paths during associated-type lifting. The patch also retains the prior treatment of explicit type constraints. The rebuilt Charon gives the first diamond one associated type parameter and retains both parameters in the second control. The emitted Lean module proves the exact fixture output. All 31 pre-existing associated-type UI cases retain their output and exit status.
+
+The exact compiler source revision is `454586e9b770231e66d2062993e632dfc06463e2`. The nightly SDK is a private copy checked against the Rust distribution manifest. The first linker failure is archived. The retry adds LLVM library links within that copy. Validation on the complete isolated Core constructor remains open.
+
+The full production-readiness contract remains open. [Readiness ledger](readiness.md)
