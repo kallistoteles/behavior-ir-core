@@ -1,0 +1,42 @@
+diff --git a/crates/behavior-core/src/admit/typecheck.rs b/crates/behavior-core/src/admit/typecheck.rs
+index 5a39ccef..84794b68 100644
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -831,18 +831,7 @@ impl Ctx<'_> {
+         let operands: Vec<Type> = typed.iter().map(|e| e.ty.clone()).collect();
+         if matches!(op, OpName::Exists | OpName::Referenced) {
+             // `exists` takes `Id<T>` or `Option<Id<T>>`; `referenced` takes `Id<T>`.
+-            let ok = if operands.len() == 1 {
+-                match &operands[0] {
+-                    Type::Id(_) => true,
+-                    Type::Option(inner) => {
+-                        *op == OpName::Exists && matches!(inner.as_ref(), Type::Id(_))
+-                    }
+-                    _ => false,
+-                }
+-            } else {
+-                false
+-            };
+-            if !ok {
++            if !reference_operand(&operands, *op == OpName::Exists) {
+                 self.type_error(TypeCode::TypeMismatch, op_label(*op), &operands, loc);
+                 return None;
+             }
+@@ -1385,6 +1374,17 @@ fn ordered_derived_items(
+     derived
+ }
+ 
++fn reference_operand(operands: &[Type], accepts_optional: bool) -> bool {
++    if operands.len() != 1 {
++        return false;
++    }
++    match &operands[0] {
++        Type::Id(_) => true,
++        Type::Option(inner) => accepts_optional && matches!(inner.as_ref(), Type::Id(_)),
++        _ => false,
++    }
++}
++
+ fn command_payload_has_declared_fields(
+     fields: &[crate::commands::CommandField],
+     payload: &BTreeMap<String, WExpr>,

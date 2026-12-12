@@ -1,0 +1,54 @@
+diff --git a/crates/behavior-core/src/admit/typecheck.rs b/crates/behavior-core/src/admit/typecheck.rs
+index fa60fb36..5a39ccef 100644
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -831,12 +831,16 @@ impl Ctx<'_> {
+         let operands: Vec<Type> = typed.iter().map(|e| e.ty.clone()).collect();
+         if matches!(op, OpName::Exists | OpName::Referenced) {
+             // `exists` takes `Id<T>` or `Option<Id<T>>`; `referenced` takes `Id<T>`.
+-            let ok = match (&operands[..], op) {
+-                ([Type::Id(_)], _) => true,
+-                ([Type::Option(inner)], OpName::Exists) => {
+-                    matches!(inner.as_ref(), Type::Id(_))
++            let ok = if operands.len() == 1 {
++                match &operands[0] {
++                    Type::Id(_) => true,
++                    Type::Option(inner) => {
++                        *op == OpName::Exists && matches!(inner.as_ref(), Type::Id(_))
++                    }
++                    _ => false,
+                 }
+-                _ => false,
++            } else {
++                false
+             };
+             if !ok {
+                 self.type_error(TypeCode::TypeMismatch, op_label(*op), &operands, loc);
+diff --git a/crates/behavior-core/src/semantic/module.rs b/crates/behavior-core/src/semantic/module.rs
+index 7e396f28..516f39fd 100644
+--- a/crates/behavior-core/src/semantic/module.rs
++++ b/crates/behavior-core/src/semantic/module.rs
+@@ -126,14 +126,18 @@ impl EntityItem {
+         &self.fields
+     }
+     pub fn field_type(&self, name: &str) -> Option<&Type> {
+-        let mut found = None;
+-        for (field, ty) in &self.fields {
+-            if field == name {
+-                found = Some(ty);
++        let mut index = 0;
++        while index < self.fields.len() {
++            if self.fields[index].0 == name {
+                 break;
+             }
++            index += 1;
++        }
++        if index < self.fields.len() {
++            Some(&self.fields[index].1)
++        } else {
++            None
+         }
+-        found
+     }
+ }
+ 
