@@ -1,0 +1,7 @@
+# Stage 450 — Complete lifecycle extraction
+
+Strict Rust-to-Lean translation now succeeds for the complete actual lifecycle function on tree `7b0c0c9079ecf6834dd0a349db79a69521990873`. The change keeps diagnostic construction outside the three pure conflict lookups. The emitted code includes the outer ordered loop, the create and remove branches, and each conflict lookup. The expression checker and human-readable expression formatter are explicit boundaries in this scope. [Source and extraction archive](evidence/lifecycle450/)
+
+The same Rust tree passes the 175 admission cases, 184 lifecycle identity outcomes, 17 diagnostic buffer cases, six conflict-scan cases and 11 existing scoped tests. The first native preflight collided with the translation acquisition over a Git index lock. The completed native comparison uses a separate worktree and index at the exact same tree.
+
+The exact emitted types and external function declarations build in Lean with the recorded positive map representations. The initial function build reports missing SHA-256 support, the type-display instance and recursive semantic cloning. A second strict extraction on the same Rust tree uses two additional explicit boundaries for SHA-256 and type display. It emits all modules and the subsequent Lean build reaches the recursive cloning failure without the two earlier errors. Complete lifecycle correspondence still requires a checked function module, precise dependency contracts and proofs over the emitted loop and entry checks. [Current production-readiness matrix](readiness.md)

@@ -360,6 +360,8 @@ Stage 439 proves the entire supplied creation-field fold under an explicit per-f
 
 Stage 445 proves the actual diagnostic append and the exact reserved-identity refusal under explicit primitive contracts. Both additional lifecycle candidates match the full scoped native observations as the remaining conflict-lookup translation failure is isolated. [Admission diagnostic proof](status-445-admission-diagnostic-proof.md)
 
+Stage 450 translates the complete actual lifecycle function, including entry admission and conflict lookups, under the explicit leaf boundaries. The same candidate passes the scoped native comparisons. Whole-lifecycle correspondence remains open. [Complete lifecycle extraction](status-450-complete-lifecycle-extraction.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
