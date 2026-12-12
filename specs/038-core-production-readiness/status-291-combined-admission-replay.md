@@ -1,0 +1,7 @@
+# Stage 291 — Combined admission replay
+
+The exact staged tree `51acd982eb143401aeb0722999d86dc602002fbd` combines the checked single-pass wire guard with the shared scalar decoder descriptors. Strict whole-admission capture succeeds. The bounded translator exits 2 after 187.2 seconds and emits zero Lean files. Compared with Stage 289, the three failures owned by the earlier decoder diagnostic disappear. The other 44 named diagnostics are identical. The scoped version-list proof remains the current formal result for the descriptor change. [Exact staged patch](evidence/combined-admission-replay291/combined-admission.patch) · [Audit](evidence/combined-admission-replay291/audit.json) · [Previous stages](status-290-wire-guard-and-supported-versions.md)
+
+The combined native build matches all 202 complete admission observations. It also matches the public format listing, all five fresh profiles, 72 unsupported-version reports, 215,280 public typing observations, 30,976 equality checks and 176 clone checks. The Core suite records 568 passes and two existing ignores. [Raw outputs, inputs and receipts](evidence/combined-admission-replay291/archive-index.json)
+
+The combined tree remains an admission research variant. Complete admission translation, its Rust-to-Lean relation and release qualification are open. The independent resident latency result applies to the Stage 262 release candidate. [Release candidate](status-262-integrated-projection-release-validation.md) · [Production-readiness ledger](readiness.md)
