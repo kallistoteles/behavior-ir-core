@@ -348,6 +348,8 @@ Stage 406 proves the exact tagged v1 inputs at the digest boundary for the integ
 
 Stage 414 verifies the actual zero separator and both lifecycle identity encoders against a single streaming SHA-256 contract. The staged source matches 184 complete public admission outcomes and passes 568 Core tests. [Lifecycle digest composition](status-414-lifecycle-digest-composition.md)
 
+Stage 417 confirms independent shared and mutable context regions in the compiler input. The private creation identity helper preserves 175 exact native outcomes and 11 tests. Full lifecycle extraction still stops in creation-field validation. [Creation identity admission](status-417-creation-identity-admission.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.

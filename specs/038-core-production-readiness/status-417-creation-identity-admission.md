@@ -1,0 +1,7 @@
+# Stage 417 — Creation identity admission
+
+Separate Rust lifetimes give the three read-only context fields one shared region and the diagnostics vector its own mutable region in the actual LLBC. On that exact tree, the strict lifecycle translation stops at the creation identity type check with an unsupported abstraction operation in `InterpAbs.ml:1474`. Extracting the checked identity into a private function moves the diagnostic to the branch that handles a checked creation field. Both failures retain their source spans and compiler receipts. Whole lifecycle translation remains open.
+
+The extracted Rust identity check keeps the original diagnostic text and validation continues through the creation fields after an identity refusal. Independently compiled native builds match 175 complete observations. Nine cases combine wrong or unbound identity expressions with missing and reserved fields and compare exact public diagnostics. The expected report orders these by source file, line and code. Varying the identity expression location tests both sides of that order. The existing scoped Core suites pass all 11 tests.
+
+The original attempt to predict the public report from the order in which the checker appends errors failed. The revised oracle binds locations and applies the public admission report's ordering rule. The artifact includes both the exact Rust diagnostics and the independent expectations. [Production-readiness matrix](readiness.md) · [Native results and exact translation inputs](evidence/creation-admission417/)
