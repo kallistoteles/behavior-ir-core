@@ -1,0 +1,269 @@
+{
+  "source": {
+    "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "parent_tree": "9c6a38e97478bc9872f91331f54fee9c02c5f56c",
+    "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+    "paths": [
+      "crates/behavior-core/src/admit/bounds.rs",
+      "crates/behavior-core/src/admit/graph.rs",
+      "crates/behavior-core/src/admit/hash.rs",
+      "crates/behavior-core/src/admit/mod.rs",
+      "crates/behavior-core/src/admit/resolve.rs",
+      "crates/behavior-core/src/admit/typecheck.rs",
+      "crates/behavior-core/src/decimal.rs",
+      "crates/behavior-core/src/exact.rs",
+      "crates/behavior-core/src/pretty.rs",
+      "crates/behavior-core/src/semantic/expr.rs",
+      "crates/behavior-core/src/semantic/module.rs",
+      "crates/behavior-core/src/semantic/types.rs",
+      "crates/behavior-core/src/wire.rs"
+    ],
+    "calls": 58,
+    "wrapper_count": 19
+  },
+  "original_llbc": {
+    "bytes": 7251415,
+    "sha256": "ca8db92d0ff2a1d15c41f5f53b6492a40ea161f3618573f5c3e6df8af2f077d7"
+  },
+  "scoped_llbc": {
+    "bytes": 5161946,
+    "sha256": "7e52269c8be654f437ae7dc03b3c9af977273167062c360c613c4f48eef37560"
+  },
+  "transparent_wrappers_llbc": {
+    "bytes": 2794725,
+    "sha256": "c53448ee057f1bb6167f8231ad9576c84ea7d9fc921649d3cc37e85e0f4ce114"
+  },
+  "wrapper_types": {
+    "behavior_core::wire::admission_json::leaf::boolean": "&bool",
+    "behavior_core::wire::admission_json::leaf::string": "&alloc::string::String",
+    "behavior_core::wire::admission_json::leaf::loc": "&behavior_core::wire::Loc",
+    "behavior_core::wire::admission_json::leaf::profile": "&behavior_core::semantic::types::SemanticProfile",
+    "behavior_core::wire::admission_json::leaf::derived_kind": "&behavior_core::wire::DerivedKind",
+    "behavior_core::wire::admission_json::leaf::lambda_op": "&behavior_core::wire::LambdaOp",
+    "behavior_core::wire::admission_json::leaf::op": "&behavior_core::wire::OpName",
+    "behavior_core::wire::admission_json::leaf::wire_type": "&behavior_core::wire::WType",
+    "behavior_core::wire::admission_json::leaf::json_value": "&serde_json::value::Value",
+    "behavior_core::wire::admission_json::leaf::optional_type": "&core::option::Option<behavior_core::wire::WType>",
+    "behavior_core::wire::admission_json::leaf::string_pairs": "&alloc::vec::Vec<(alloc::string::String,alloc::string::String)>",
+    "behavior_core::wire::admission_json::leaf::strings": "&alloc::vec::Vec<alloc::string::String>",
+    "behavior_core::wire::admission_json::leaf::json_values": "&alloc::vec::Vec<serde_json::value::Value>",
+    "behavior_core::wire::admission_json::leaf::commands": "&alloc::vec::Vec<behavior_core::wire::WCommand>",
+    "behavior_core::wire::admission_json::leaf::entities": "&alloc::vec::Vec<behavior_core::wire::WEntity>",
+    "behavior_core::wire::admission_json::leaf::enums": "&alloc::vec::Vec<behavior_core::wire::WEnum>",
+    "behavior_core::wire::admission_json::leaf::items": "&alloc::vec::Vec<behavior_core::wire::WItem>",
+    "behavior_core::wire::admission_json::leaf::nominals": "&alloc::vec::Vec<behavior_core::wire::WNominal>",
+    "behavior_core::wire::admission_json::leaf::params": "&alloc::vec::Vec<behavior_core::wire::WParam>"
+  },
+  "calls": [
+    {
+      "owner": "behavior_core::wire::admission_json::encode_tuple_string_wexpr",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_waction",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_waction",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WParam>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_waction",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wcommandemission",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wcommandemission",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wcond",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wconstraint",
+      "serde_input": "&alloc::string::String",
+      "count": 3
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wconstraint",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wderived",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wderived",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WParam>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wderived",
+      "serde_input": "&behavior_core::wire::DerivedKind",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wderived",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wderived",
+      "serde_input": "&core::option::Option<behavior_core::wire::WType>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_weffect",
+      "serde_input": "&alloc::string::String",
+      "count": 2
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_weffect",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexpr",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&alloc::string::String",
+      "count": 9
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&alloc::vec::Vec<(alloc::string::String,alloc::string::String)>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&alloc::vec::Vec<alloc::string::String>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&alloc::vec::Vec<serde_json::value::Value>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&behavior_core::wire::LambdaOp",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&behavior_core::wire::OpName",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&behavior_core::wire::WType",
+      "count": 2
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&bool",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+      "serde_input": "&serde_json::value::Value",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wglobalinvariant",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wglobalinvariant",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_winvariant",
+      "serde_input": "&alloc::string::String",
+      "count": 3
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_winvariant",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wlifecycle",
+      "serde_input": "&alloc::string::String",
+      "count": 2
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wlifecycle",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 2
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wmodule",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WCommand>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wmodule",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WEntity>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wmodule",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WEnum>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wmodule",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WNominal>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wmodule",
+      "serde_input": "&behavior_core::semantic::types::SemanticProfile",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wread",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wread",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WParam>",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wread",
+      "serde_input": "&behavior_core::wire::Loc",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wreadbody",
+      "serde_input": "&alloc::string::String",
+      "count": 1
+    },
+    {
+      "owner": "behavior_core::wire::admission_json::encode_wreadbody",
+      "serde_input": "&alloc::vec::Vec<behavior_core::wire::WItem>",
+      "count": 1
+    }
+  ]
+}

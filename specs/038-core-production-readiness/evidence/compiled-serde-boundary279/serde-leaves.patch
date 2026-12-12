@@ -1,0 +1,392 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index ed21c379..59c5045e 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1673,6 +1673,86 @@ pub(crate) mod admission_json {
+     use super::*;
+     type J = Result<Value, serde_json::Error>;
+ 
++    mod leaf {
++        use super::*;
++
++        pub(super) fn boolean(input: &bool) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn string(input: &String) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn loc(input: &Loc) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn profile(input: &crate::semantic::types::SemanticProfile) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn derived_kind(input: &DerivedKind) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn lambda_op(input: &LambdaOp) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn op(input: &OpName) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn wire_type(input: &WType) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn json_value(input: &Value) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn optional_type(input: &Option<WType>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn string_pairs(input: &Vec<(String, String)>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn strings(input: &Vec<String>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn json_values(input: &Vec<Value>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn commands(input: &Vec<WCommand>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn entities(input: &Vec<WEntity>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn enums(input: &Vec<WEnum>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn items(input: &Vec<WItem>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn nominals(input: &Vec<WNominal>) -> J {
++            serde_json::to_value(input)
++        }
++
++        pub(super) fn params(input: &Vec<WParam>) -> J {
++            serde_json::to_value(input)
++        }
++    }
++
+     fn tagged(tag: &str, value: Value) -> Value {
+         let mut object_fields = Map::new();
+         object_fields.insert(tag.to_owned(), value);
+@@ -1685,20 +1765,11 @@ pub(crate) mod admission_json {
+     fn encode_wmodule(source: &WModule) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("profile".to_owned(), serde_json::to_value(&source.profile)?);
+-            object_fields.insert(
+-                "commands".to_owned(),
+-                serde_json::to_value(&source.commands)?,
+-            );
+-            object_fields.insert("enums".to_owned(), serde_json::to_value(&source.enums)?);
+-            object_fields.insert(
+-                "nominals".to_owned(),
+-                serde_json::to_value(&source.nominals)?,
+-            );
+-            object_fields.insert(
+-                "entities".to_owned(),
+-                serde_json::to_value(&source.entities)?,
+-            );
++            object_fields.insert("profile".to_owned(), leaf::profile(&source.profile)?);
++            object_fields.insert("commands".to_owned(), leaf::commands(&source.commands)?);
++            object_fields.insert("enums".to_owned(), leaf::enums(&source.enums)?);
++            object_fields.insert("nominals".to_owned(), leaf::nominals(&source.nominals)?);
++            object_fields.insert("entities".to_owned(), leaf::entities(&source.entities)?);
+             object_fields.insert("derived".to_owned(), encode_vec_wderived(&source.derived)?);
+             object_fields.insert(
+                 "invariants".to_owned(),
+@@ -1846,8 +1917,8 @@ pub(crate) mod admission_json {
+     fn encode_waction(source: &WAction) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("name".to_owned(), serde_json::to_value(&source.name)?);
+-            object_fields.insert("params".to_owned(), serde_json::to_value(&source.params)?);
++            object_fields.insert("name".to_owned(), leaf::string(&source.name)?);
++            object_fields.insert("params".to_owned(), leaf::params(&source.params)?);
+             object_fields.insert(
+                 "preconditions".to_owned(),
+                 encode_vec_wcond(&source.preconditions)?,
+@@ -1865,7 +1936,7 @@ pub(crate) mod admission_json {
+                 "postconditions".to_owned(),
+                 encode_vec_wcond(&source.postconditions)?,
+             );
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+@@ -1956,13 +2027,13 @@ pub(crate) mod admission_json {
+     fn encode_wcommandemission(source: &WCommandEmission) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("command".to_owned(), serde_json::to_value(&source.command)?);
++            object_fields.insert("command".to_owned(), leaf::string(&source.command)?);
+             object_fields.insert("when".to_owned(), encode_option_wexpr(&source.when)?);
+             object_fields.insert(
+                 "payload".to_owned(),
+                 encode_btreemap_string_wexpr(&source.payload)?,
+             );
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+@@ -1976,43 +2047,43 @@ pub(crate) mod admission_json {
+         Ok({
+             let mut object_fields = Map::new();
+             object_fields.insert("expr".to_owned(), encode_wexpr(&source.expr)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+     fn encode_wconstraint(source: &WConstraint) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("name".to_owned(), serde_json::to_value(&source.name)?);
+-            object_fields.insert("entity".to_owned(), serde_json::to_value(&source.entity)?);
+-            object_fields.insert("param".to_owned(), serde_json::to_value(&source.param)?);
++            object_fields.insert("name".to_owned(), leaf::string(&source.name)?);
++            object_fields.insert("entity".to_owned(), leaf::string(&source.entity)?);
++            object_fields.insert("param".to_owned(), leaf::string(&source.param)?);
+             object_fields.insert("body".to_owned(), encode_wexpr(&source.body)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+     fn encode_wderived(source: &WDerived) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("name".to_owned(), serde_json::to_value(&source.name)?);
+-            object_fields.insert("kind".to_owned(), serde_json::to_value(&source.kind)?);
+-            object_fields.insert("params".to_owned(), serde_json::to_value(&source.params)?);
++            object_fields.insert("name".to_owned(), leaf::string(&source.name)?);
++            object_fields.insert("kind".to_owned(), leaf::derived_kind(&source.kind)?);
++            object_fields.insert("params".to_owned(), leaf::params(&source.params)?);
+             object_fields.insert("body".to_owned(), encode_wexpr(&source.body)?);
+             object_fields.insert(
+                 "declared".to_owned(),
+-                serde_json::to_value(&source.declared)?,
++                leaf::optional_type(&source.declared)?,
+             );
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+     fn encode_weffect(source: &WEffect) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("param".to_owned(), serde_json::to_value(&source.param)?);
+-            object_fields.insert("field".to_owned(), serde_json::to_value(&source.field)?);
++            object_fields.insert("param".to_owned(), leaf::string(&source.param)?);
++            object_fields.insert("field".to_owned(), leaf::string(&source.field)?);
+             object_fields.insert("value".to_owned(), encode_wexpr(&source.value)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+@@ -2020,7 +2091,7 @@ pub(crate) mod admission_json {
+         Ok({
+             let mut object_fields = Map::new();
+             object_fields.insert("kind".to_owned(), encode_wexprkind(&source.kind)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+@@ -2028,38 +2099,38 @@ pub(crate) mod admission_json {
+         match source {
+             WExprKind::Lit { ty, value } => Ok(tagged("Lit", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("ty".to_owned(), serde_json::to_value(ty)?);
+-                object_fields.insert("value".to_owned(), serde_json::to_value(value)?);
++                object_fields.insert("ty".to_owned(), leaf::wire_type(ty)?);
++                object_fields.insert("value".to_owned(), leaf::json_value(value)?);
+                 Value::Object(object_fields)
+             })),
+             WExprKind::Field { param, field } => Ok(tagged("Field", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("param".to_owned(), serde_json::to_value(param)?);
+-                object_fields.insert("field".to_owned(), serde_json::to_value(field)?);
++                object_fields.insert("param".to_owned(), leaf::string(param)?);
++                object_fields.insert("field".to_owned(), leaf::string(field)?);
+                 Value::Object(object_fields)
+             })),
+-            WExprKind::Param(item0) => Ok(tagged("Param", serde_json::to_value(item0)?)),
++            WExprKind::Param(item0) => Ok(tagged("Param", leaf::string(item0)?)),
+             WExprKind::Derived { name, args } => Ok(tagged("Derived", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("name".to_owned(), serde_json::to_value(name)?);
+-                object_fields.insert("args".to_owned(), serde_json::to_value(args)?);
++                object_fields.insert("name".to_owned(), leaf::string(name)?);
++                object_fields.insert("args".to_owned(), leaf::strings(args)?);
+                 Value::Object(object_fields)
+             })),
+             WExprKind::Op { op, args } => Ok(tagged("Op", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("op".to_owned(), serde_json::to_value(op)?);
++                object_fields.insert("op".to_owned(), leaf::op(op)?);
+                 object_fields.insert("args".to_owned(), encode_vec_wexpr(args)?);
+                 Value::Object(object_fields)
+             })),
+             WExprKind::In { arg, values } => Ok(tagged("In", {
+                 let mut object_fields = Map::new();
+                 object_fields.insert("arg".to_owned(), encode_wexpr(arg.as_ref())?);
+-                object_fields.insert("values".to_owned(), serde_json::to_value(values)?);
++                object_fields.insert("values".to_owned(), leaf::json_values(values)?);
+                 Value::Object(object_fields)
+             })),
+             WExprKind::Wrap { nominal, arg } => Ok(tagged("Wrap", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("nominal".to_owned(), serde_json::to_value(nominal)?);
++                object_fields.insert("nominal".to_owned(), leaf::string(nominal)?);
+                 object_fields.insert("arg".to_owned(), encode_wexpr(arg.as_ref())?);
+                 Value::Object(object_fields)
+             })),
+@@ -2069,14 +2140,14 @@ pub(crate) mod admission_json {
+                 arg,
+             } => Ok(tagged("Rescale", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("nominal".to_owned(), serde_json::to_value(nominal)?);
+-                object_fields.insert("rounding".to_owned(), serde_json::to_value(rounding)?);
++                object_fields.insert("nominal".to_owned(), leaf::string(nominal)?);
++                object_fields.insert("rounding".to_owned(), leaf::string(rounding)?);
+                 object_fields.insert("arg".to_owned(), encode_wexpr(arg.as_ref())?);
+                 Value::Object(object_fields)
+             })),
+             WExprKind::Select { entity } => Ok(tagged("Select", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("entity".to_owned(), serde_json::to_value(entity)?);
++                object_fields.insert("entity".to_owned(), leaf::string(entity)?);
+                 Value::Object(object_fields)
+             })),
+             WExprKind::Lambda {
+@@ -2086,9 +2157,9 @@ pub(crate) mod admission_json {
+                 body,
+             } => Ok(tagged("Lambda", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("op".to_owned(), serde_json::to_value(op)?);
++                object_fields.insert("op".to_owned(), leaf::lambda_op(op)?);
+                 object_fields.insert("query".to_owned(), encode_wexpr(query.as_ref())?);
+-                object_fields.insert("param".to_owned(), serde_json::to_value(param)?);
++                object_fields.insert("param".to_owned(), leaf::string(param)?);
+                 object_fields.insert("body".to_owned(), encode_wexpr(body.as_ref())?);
+                 Value::Object(object_fields)
+             })),
+@@ -2103,9 +2174,9 @@ pub(crate) mod admission_json {
+             } => Ok(tagged("EnumMap", {
+                 let mut object_fields = Map::new();
+                 object_fields.insert("arg".to_owned(), encode_wexpr(arg.as_ref())?);
+-                object_fields.insert("to".to_owned(), serde_json::to_value(to)?);
+-                object_fields.insert("mapping".to_owned(), serde_json::to_value(mapping)?);
+-                object_fields.insert("strict".to_owned(), serde_json::to_value(strict)?);
++                object_fields.insert("to".to_owned(), leaf::wire_type(to)?);
++                object_fields.insert("mapping".to_owned(), leaf::string_pairs(mapping)?);
++                object_fields.insert("strict".to_owned(), leaf::boolean(strict)?);
+                 Value::Object(object_fields)
+             })),
+         }
+@@ -2134,20 +2205,20 @@ pub(crate) mod admission_json {
+     fn encode_wglobalinvariant(source: &WGlobalInvariant) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("name".to_owned(), serde_json::to_value(&source.name)?);
++            object_fields.insert("name".to_owned(), leaf::string(&source.name)?);
+             object_fields.insert("body".to_owned(), encode_wexpr(&source.body)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+     fn encode_winvariant(source: &WInvariant) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("name".to_owned(), serde_json::to_value(&source.name)?);
+-            object_fields.insert("entity".to_owned(), serde_json::to_value(&source.entity)?);
+-            object_fields.insert("param".to_owned(), serde_json::to_value(&source.param)?);
++            object_fields.insert("name".to_owned(), leaf::string(&source.name)?);
++            object_fields.insert("entity".to_owned(), leaf::string(&source.entity)?);
++            object_fields.insert("param".to_owned(), leaf::string(&source.param)?);
+             object_fields.insert("body".to_owned(), encode_wexpr(&source.body)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+@@ -2160,16 +2231,16 @@ pub(crate) mod admission_json {
+                 loc,
+             } => Ok(tagged("Create", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("entity".to_owned(), serde_json::to_value(entity)?);
++                object_fields.insert("entity".to_owned(), leaf::string(entity)?);
+                 object_fields.insert("id".to_owned(), encode_wexpr(id)?);
+                 object_fields.insert("fields".to_owned(), encode_vec_tuple_string_wexpr(fields)?);
+-                object_fields.insert("loc".to_owned(), serde_json::to_value(loc)?);
++                object_fields.insert("loc".to_owned(), leaf::loc(loc)?);
+                 Value::Object(object_fields)
+             })),
+             WLifecycle::Remove { param, loc } => Ok(tagged("Remove", {
+                 let mut object_fields = Map::new();
+-                object_fields.insert("param".to_owned(), serde_json::to_value(param)?);
+-                object_fields.insert("loc".to_owned(), serde_json::to_value(loc)?);
++                object_fields.insert("param".to_owned(), leaf::string(param)?);
++                object_fields.insert("loc".to_owned(), leaf::loc(loc)?);
+                 Value::Object(object_fields)
+             })),
+         }
+@@ -2197,17 +2268,17 @@ pub(crate) mod admission_json {
+     }
+     fn encode_tuple_string_wexpr(source: &(String, WExpr)) -> J {
+         Ok(Value::Array(vec![
+-            serde_json::to_value(&source.0)?,
++            leaf::string(&source.0)?,
+             encode_wexpr(&source.1)?,
+         ]))
+     }
+     fn encode_wread(source: &WRead) -> J {
+         Ok({
+             let mut object_fields = Map::new();
+-            object_fields.insert("name".to_owned(), serde_json::to_value(&source.name)?);
+-            object_fields.insert("params".to_owned(), serde_json::to_value(&source.params)?);
++            object_fields.insert("name".to_owned(), leaf::string(&source.name)?);
++            object_fields.insert("params".to_owned(), leaf::params(&source.params)?);
+             object_fields.insert("body".to_owned(), encode_wreadbody(&source.body)?);
+-            object_fields.insert("loc".to_owned(), serde_json::to_value(&source.loc)?);
++            object_fields.insert("loc".to_owned(), leaf::loc(&source.loc)?);
+             Value::Object(object_fields)
+         })
+     }
+@@ -2217,8 +2288,8 @@ pub(crate) mod admission_json {
+             WReadBody::Project { over, param, items } => Ok(tagged("Project", {
+                 let mut object_fields = Map::new();
+                 object_fields.insert("over".to_owned(), encode_wexpr(over)?);
+-                object_fields.insert("param".to_owned(), serde_json::to_value(param)?);
+-                object_fields.insert("items".to_owned(), serde_json::to_value(items)?);
++                object_fields.insert("param".to_owned(), leaf::string(param)?);
++                object_fields.insert("items".to_owned(), leaf::items(items)?);
+                 Value::Object(object_fields)
+             })),
+         }

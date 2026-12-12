@@ -1,0 +1,998 @@
+{
+  "source": {
+    "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "parent_tree": "9c6a38e97478bc9872f91331f54fee9c02c5f56c",
+    "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+    "paths": [
+      "crates/behavior-core/src/admit/bounds.rs",
+      "crates/behavior-core/src/admit/graph.rs",
+      "crates/behavior-core/src/admit/hash.rs",
+      "crates/behavior-core/src/admit/mod.rs",
+      "crates/behavior-core/src/admit/resolve.rs",
+      "crates/behavior-core/src/admit/typecheck.rs",
+      "crates/behavior-core/src/decimal.rs",
+      "crates/behavior-core/src/exact.rs",
+      "crates/behavior-core/src/pretty.rs",
+      "crates/behavior-core/src/semantic/expr.rs",
+      "crates/behavior-core/src/semantic/module.rs",
+      "crates/behavior-core/src/semantic/types.rs",
+      "crates/behavior-core/src/wire.rs"
+    ],
+    "calls": 58,
+    "wrapper_count": 19
+  },
+  "translated": {
+    "source": {
+      "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1"
+    },
+    "input": {
+      "bytes": 5161946,
+      "sha256": "7e52269c8be654f437ae7dc03b3c9af977273167062c360c613c4f48eef37560"
+    },
+    "exit": 0,
+    "products": {
+      "Funs.lean": {
+        "bytes": 104841,
+        "sha256": "1155419b848f67c4d47b7713b80a04cff949e00354d6198b4757e7d4a63f0766"
+      },
+      "FunsExternal_Template.lean": {
+        "bytes": 14415,
+        "sha256": "59d306f4a05f15d5cdb4624f8713bbc73ff4eaa8c6965a628caececda7368922"
+      },
+      "Projection279.lean": {
+        "bytes": 40,
+        "sha256": "26fd61917b5606b7992938385269d917d9ad3b3a763496d21badac5ee3c7f247"
+      },
+      "Types.lean": {
+        "bytes": 11369,
+        "sha256": "668d51a388bbc28d2b877eec5e2c968a1a0bd4b6a891a95791d96511f14a85e6"
+      },
+      "TypesExternal_Template.lean": {
+        "bytes": 2694,
+        "sha256": "5a15d7c42086d44b9023f53a571bcb61805361f96e392f6a1e815391f7adcf70"
+      },
+      "translation.json": {
+        "bytes": 65970,
+        "sha256": "fee6b8a7c0cb7a7dda1c41b9a20f80c7bd196b6f668846ec71318c327e2f7d93"
+      }
+    }
+  },
+  "compiled_native_leaves": {
+    "source": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "parent_tree": "9c6a38e97478bc9872f91331f54fee9c02c5f56c",
+      "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+      "paths": [
+        "crates/behavior-core/src/admit/bounds.rs",
+        "crates/behavior-core/src/admit/graph.rs",
+        "crates/behavior-core/src/admit/hash.rs",
+        "crates/behavior-core/src/admit/mod.rs",
+        "crates/behavior-core/src/admit/resolve.rs",
+        "crates/behavior-core/src/admit/typecheck.rs",
+        "crates/behavior-core/src/decimal.rs",
+        "crates/behavior-core/src/exact.rs",
+        "crates/behavior-core/src/pretty.rs",
+        "crates/behavior-core/src/semantic/expr.rs",
+        "crates/behavior-core/src/semantic/module.rs",
+        "crates/behavior-core/src/semantic/types.rs",
+        "crates/behavior-core/src/wire.rs"
+      ],
+      "calls": 58,
+      "wrapper_count": 19
+    },
+    "original_llbc": {
+      "bytes": 7251415,
+      "sha256": "ca8db92d0ff2a1d15c41f5f53b6492a40ea161f3618573f5c3e6df8af2f077d7"
+    },
+    "scoped_llbc": {
+      "bytes": 5161946,
+      "sha256": "7e52269c8be654f437ae7dc03b3c9af977273167062c360c613c4f48eef37560"
+    },
+    "transparent_wrappers_llbc": {
+      "bytes": 2794725,
+      "sha256": "c53448ee057f1bb6167f8231ad9576c84ea7d9fc921649d3cc37e85e0f4ce114"
+    },
+    "wrapper_types": {
+      "behavior_core::wire::admission_json::leaf::boolean": "&bool",
+      "behavior_core::wire::admission_json::leaf::string": "&alloc::string::String",
+      "behavior_core::wire::admission_json::leaf::loc": "&behavior_core::wire::Loc",
+      "behavior_core::wire::admission_json::leaf::profile": "&behavior_core::semantic::types::SemanticProfile",
+      "behavior_core::wire::admission_json::leaf::derived_kind": "&behavior_core::wire::DerivedKind",
+      "behavior_core::wire::admission_json::leaf::lambda_op": "&behavior_core::wire::LambdaOp",
+      "behavior_core::wire::admission_json::leaf::op": "&behavior_core::wire::OpName",
+      "behavior_core::wire::admission_json::leaf::wire_type": "&behavior_core::wire::WType",
+      "behavior_core::wire::admission_json::leaf::json_value": "&serde_json::value::Value",
+      "behavior_core::wire::admission_json::leaf::optional_type": "&core::option::Option<behavior_core::wire::WType>",
+      "behavior_core::wire::admission_json::leaf::string_pairs": "&alloc::vec::Vec<(alloc::string::String,alloc::string::String)>",
+      "behavior_core::wire::admission_json::leaf::strings": "&alloc::vec::Vec<alloc::string::String>",
+      "behavior_core::wire::admission_json::leaf::json_values": "&alloc::vec::Vec<serde_json::value::Value>",
+      "behavior_core::wire::admission_json::leaf::commands": "&alloc::vec::Vec<behavior_core::wire::WCommand>",
+      "behavior_core::wire::admission_json::leaf::entities": "&alloc::vec::Vec<behavior_core::wire::WEntity>",
+      "behavior_core::wire::admission_json::leaf::enums": "&alloc::vec::Vec<behavior_core::wire::WEnum>",
+      "behavior_core::wire::admission_json::leaf::items": "&alloc::vec::Vec<behavior_core::wire::WItem>",
+      "behavior_core::wire::admission_json::leaf::nominals": "&alloc::vec::Vec<behavior_core::wire::WNominal>",
+      "behavior_core::wire::admission_json::leaf::params": "&alloc::vec::Vec<behavior_core::wire::WParam>"
+    },
+    "calls": [
+      {
+        "owner": "behavior_core::wire::admission_json::encode_tuple_string_wexpr",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_waction",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_waction",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WParam>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_waction",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wcommandemission",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wcommandemission",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wcond",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wconstraint",
+        "serde_input": "&alloc::string::String",
+        "count": 3
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wconstraint",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wderived",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wderived",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WParam>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wderived",
+        "serde_input": "&behavior_core::wire::DerivedKind",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wderived",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wderived",
+        "serde_input": "&core::option::Option<behavior_core::wire::WType>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_weffect",
+        "serde_input": "&alloc::string::String",
+        "count": 2
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_weffect",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexpr",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&alloc::string::String",
+        "count": 9
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&alloc::vec::Vec<(alloc::string::String,alloc::string::String)>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&alloc::vec::Vec<alloc::string::String>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&alloc::vec::Vec<serde_json::value::Value>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&behavior_core::wire::LambdaOp",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&behavior_core::wire::OpName",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&behavior_core::wire::WType",
+        "count": 2
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&bool",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wexprkind",
+        "serde_input": "&serde_json::value::Value",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wglobalinvariant",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wglobalinvariant",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_winvariant",
+        "serde_input": "&alloc::string::String",
+        "count": 3
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_winvariant",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wlifecycle",
+        "serde_input": "&alloc::string::String",
+        "count": 2
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wlifecycle",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 2
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wmodule",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WCommand>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wmodule",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WEntity>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wmodule",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WEnum>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wmodule",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WNominal>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wmodule",
+        "serde_input": "&behavior_core::semantic::types::SemanticProfile",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wread",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wread",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WParam>",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wread",
+        "serde_input": "&behavior_core::wire::Loc",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wreadbody",
+        "serde_input": "&alloc::string::String",
+        "count": 1
+      },
+      {
+        "owner": "behavior_core::wire::admission_json::encode_wreadbody",
+        "serde_input": "&alloc::vec::Vec<behavior_core::wire::WItem>",
+        "count": 1
+      }
+    ]
+  },
+  "lean": {
+    "Projection279-TypesExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.6320713269960834,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/Projection279/TypesExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/Projection279/TypesExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 2723,
+        "sha256": "31a29002e2c034a74ed635272b98ec8dc38ba9d845dc0d3b7dcb71cf5aac6c6d"
+      },
+      "product": {
+        "bytes": 40992,
+        "sha256": "e55bcb7e626a81e7a45d4ffa067a369a53ab55fdf9615564e80bab61695ff227"
+      }
+    },
+    "Projection279-Types": {
+      "exit": 0,
+      "elapsed_seconds": 3.8883102830004646,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/Projection279/Types.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/Projection279/Types.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 11369,
+        "sha256": "668d51a388bbc28d2b877eec5e2c968a1a0bd4b6a891a95791d96511f14a85e6"
+      },
+      "product": {
+        "bytes": 1349264,
+        "sha256": "bcf21e0c42af68837e8f96f0c8f6bbd3f080df035849c8d034a6375784ad30e8"
+      }
+    },
+    "Projection279-LoopMonotonicity": {
+      "exit": 0,
+      "elapsed_seconds": 2.5269471120045637,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/Projection279/LoopMonotonicity.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/Projection279/LoopMonotonicity.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 2000,
+        "sha256": "80249febeb842377b63585593d2594c45be3435486f5e33e0c18c19a1be5f92f"
+      },
+      "product": {
+        "bytes": 18048,
+        "sha256": "0e291cb48b2ee66f88adb4a03cbdf4a4b057d277e7f3151b59230a5e65395496"
+      }
+    },
+    "Projection279-FunsExternal": {
+      "exit": 0,
+      "elapsed_seconds": 2.527616113999102,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/Projection279/FunsExternal.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/Projection279/FunsExternal.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 15143,
+        "sha256": "0c022bd2b7554ca40a81291eead2b5ecc8f1e70d49127b0af34b3370e7773eaf"
+      },
+      "product": {
+        "bytes": 56304,
+        "sha256": "591ef56cd1afc6ff091618b3dd92407fc52edc66b9b25829123908fe992358c4"
+      }
+    },
+    "Projection279-Funs": {
+      "exit": 0,
+      "elapsed_seconds": 5.636265752000327,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/Projection279/Funs.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/Projection279/Funs.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 104841,
+        "sha256": "1155419b848f67c4d47b7713b80a04cff949e00354d6198b4757e7d4a63f0766"
+      },
+      "product": {
+        "bytes": 378184,
+        "sha256": "68ae9ff8b2b4a3792cea2357e77373a05d02584f0ad4e5b61c58be115882669e"
+      }
+    },
+    "ProjectionContract": {
+      "exit": 0,
+      "elapsed_seconds": 4.185464278998552,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/ProjectionContract.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/ProjectionContract.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 2850,
+        "sha256": "4671c1fb4d3e8c8cb2cd51a7f5ba241696b8dbedcad29588d3bc45104c1ea7b0"
+      },
+      "product": {
+        "bytes": 74416,
+        "sha256": "474096b1241c34ead841559609a2c3388fae86d51136f97f3f5e5816c570131b"
+      }
+    },
+    "Projection279-FunsWrongReadField": {
+      "exit": 0,
+      "elapsed_seconds": 5.99976306699682,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/Projection279/FunsWrongReadField.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/Projection279/FunsWrongReadField.lean"
+      ],
+      "log": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "source": {
+        "bytes": 104842,
+        "sha256": "9a9417ee5fe0ceca0a577bc6b474aa80f89708e0ab4793a63d82b2031fc17016"
+      },
+      "product": {
+        "bytes": 378216,
+        "sha256": "5e58923f3ec2479dcad9e81524554d313f92a12a7da3ea861cbaa7f740efbfdd"
+      }
+    },
+    "ProjectionContractWrongReadField": {
+      "exit": 1,
+      "elapsed_seconds": 4.133462285004498,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "-R",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project",
+        "-o",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/compiled/ProjectionContractWrongReadField.olean",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/ProjectionContractWrongReadField.lean"
+      ],
+      "log": {
+        "bytes": 1988,
+        "sha256": "8598b559b1f6ee607e0363b36a0abe0d060c8764f304a6688361d43c73f1f61f"
+      },
+      "source": {
+        "bytes": 2864,
+        "sha256": "3bf9abc681123055b4590681ea04e466b831bb0c329b274f0b6f7a340bd4af1c"
+      }
+    }
+  },
+  "kernel": {
+    "loop": {
+      "check": {
+        "exit": 0,
+        "elapsed_seconds": 5.338109600997996,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "--run",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/ReplayLoop.lean"
+        ],
+        "log": {
+          "bytes": 117,
+          "sha256": "4969cb476658a0052522e5724069e1678722cb784b824e66e227513003a78782"
+        }
+      },
+      "bad_term": {
+        "exit": 1,
+        "elapsed_seconds": 5.488591018001898,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "--run",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/ReplayLoop.lean",
+          "--wrong-proof"
+        ],
+        "log": {
+          "bytes": 421,
+          "sha256": "dc8bfd756afef9a63a7322dbf63de4088938b06d503981deafbde40c9fa35bf4"
+        }
+      },
+      "roots": 2,
+      "closure": 885
+    },
+    "read": {
+      "check": {
+        "exit": 0,
+        "elapsed_seconds": 9.054534925999178,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "--run",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/ReplayProjection.lean"
+        ],
+        "log": {
+          "bytes": 118,
+          "sha256": "e784485fa42d0e3c9d839d471926d172462015aca99aeae93f6ce5cca3439885"
+        }
+      },
+      "bad_term": {
+        "exit": 1,
+        "elapsed_seconds": 8.103270368002995,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "--run",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/project/ReplayProjection.lean",
+          "--wrong-proof"
+        ],
+        "log": {
+          "bytes": 1688,
+          "sha256": "5d7a91e383629575e7eb6babf94e10f848d0e749cc6dba6975b33f968ec47b50"
+        }
+      },
+      "roots": 4,
+      "closure": 4137
+    }
+  },
+  "wrong_read_field": {
+    "original": {
+      "bytes": 104841,
+      "sha256": "1155419b848f67c4d47b7713b80a04cff949e00354d6198b4757e7d4a63f0766"
+    },
+    "mutant": {
+      "bytes": 104842,
+      "sha256": "9a9417ee5fe0ceca0a577bc6b474aa80f89708e0ab4793a63d82b2031fc17016"
+    },
+    "expected_contract": {
+      "bytes": 2850,
+      "sha256": "4671c1fb4d3e8c8cb2cd51a7f5ba241696b8dbedcad29588d3bc45104c1ea7b0"
+    },
+    "rejected_output": {
+      "bytes": 1988,
+      "sha256": "8598b559b1f6ee607e0363b36a0abe0d060c8764f304a6688361d43c73f1f61f"
+    }
+  },
+  "native_projection": {
+    "source": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "parent_tree": "9c6a38e97478bc9872f91331f54fee9c02c5f56c",
+      "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+      "paths": [
+        "crates/behavior-core/src/admit/bounds.rs",
+        "crates/behavior-core/src/admit/graph.rs",
+        "crates/behavior-core/src/admit/hash.rs",
+        "crates/behavior-core/src/admit/mod.rs",
+        "crates/behavior-core/src/admit/resolve.rs",
+        "crates/behavior-core/src/admit/typecheck.rs",
+        "crates/behavior-core/src/decimal.rs",
+        "crates/behavior-core/src/exact.rs",
+        "crates/behavior-core/src/pretty.rs",
+        "crates/behavior-core/src/semantic/expr.rs",
+        "crates/behavior-core/src/semantic/module.rs",
+        "crates/behavior-core/src/semantic/types.rs",
+        "crates/behavior-core/src/wire.rs"
+      ],
+      "calls": 58,
+      "wrapper_count": 19
+    },
+    "oracle": {
+      "bytes": 8743,
+      "sha256": "3bab3f4cbe2865aabd15d47c830f1bd1328c2757cea5cd913bf4ff7043f8f1c2"
+    },
+    "exact_decoded_corpus": 162,
+    "fixtures": {
+      "bytes": 1375765,
+      "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+    },
+    "harness": {
+      "bytes": 9284,
+      "sha256": "03e48ae83f821baca4d4b3f0d0a1d827c33dd1d669b7abe177a5b3d7014f05b0"
+    },
+    "arms": {
+      "parent": {
+        "source": {
+          "bytes": 23137,
+          "sha256": "23e8fd418bdddcab1d8a9e1655960e48b9bac6ea88403a998aca1a13425f34e9"
+        },
+        "binary": {
+          "bytes": 8656472,
+          "sha256": "101116372cce1250d62763496650f8225829dae8ab20bad1a611470400ba9809"
+        },
+        "build": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "--test",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/projection_checks.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/parent-projection-probe"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1060517119985889,
+          "log": {
+            "bytes": 321,
+            "sha256": "53196ec9263b8869acf0b250a55a91c92ebc85600081646720262ba51273afe4"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/parent-projection-probe",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1024992900056532,
+          "log": {
+            "bytes": 550,
+            "sha256": "06665cfe3b4aee750444d47ebe83ff412dc45977e9836de355a895e9f48fe7f4"
+          }
+        }
+      },
+      "indexed": {
+        "source": {
+          "bytes": 24668,
+          "sha256": "69b005307d8d7ce8a90b80294ce49858bb3916cb22dea1ea14767e25e27474bb"
+        },
+        "binary": {
+          "bytes": 8659544,
+          "sha256": "5fa6e97969851a794e76994ccfc783cba723dd8b0fe302f4cb8d5b62079f2bfc"
+        },
+        "build": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "--test",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/projection_checks.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/indexed-projection-probe"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1457954939978663,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/indexed-projection-probe",
+            "--nocapture",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1139348770011566,
+          "log": {
+            "bytes": 550,
+            "sha256": "fb407f0b48bffb294fe6fa8e295614dc3114dc18ca5bda3e31f68a774d1326ae"
+          }
+        }
+      },
+      "reversed-invariants": {
+        "source": {
+          "bytes": 24687,
+          "sha256": "920b851feac0c3ac3f18662fa659c3842032ec6befe772c0e443b0421157544e"
+        },
+        "binary": {
+          "bytes": 8659728,
+          "sha256": "ce6bcd2e68cf91e3aa68130ccb0c71069a865a4dcfd9e802183767ec31452e67"
+        },
+        "build": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "--test",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/projection_checks.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/reversed-invariants-projection-probe"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1182827380034723,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/reversed-invariants-projection-probe",
+            "--nocapture",
+            "--test-threads=1",
+            "--exact",
+            "vector_order_and_duplicates_match_public_serde"
+          ],
+          "exit": 101,
+          "elapsed_seconds": 1.1066386780003086,
+          "log": {
+            "bytes": 2226,
+            "sha256": "bef59cf2cef0cfbdf69aa6069e0021f8fc595f3c6330e36f2de18d43976fba74"
+          }
+        }
+      }
+    }
+  },
+  "admission": {
+    "variant": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "parent_tree": "9c6a38e97478bc9872f91331f54fee9c02c5f56c",
+      "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+      "paths": [
+        "crates/behavior-core/src/admit/bounds.rs",
+        "crates/behavior-core/src/admit/graph.rs",
+        "crates/behavior-core/src/admit/hash.rs",
+        "crates/behavior-core/src/admit/mod.rs",
+        "crates/behavior-core/src/admit/resolve.rs",
+        "crates/behavior-core/src/admit/typecheck.rs",
+        "crates/behavior-core/src/decimal.rs",
+        "crates/behavior-core/src/exact.rs",
+        "crates/behavior-core/src/pretty.rs",
+        "crates/behavior-core/src/semantic/expr.rs",
+        "crates/behavior-core/src/semantic/module.rs",
+        "crates/behavior-core/src/semantic/types.rs",
+        "crates/behavior-core/src/wire.rs"
+      ],
+      "calls": 58,
+      "wrapper_count": 19
+    },
+    "scenarios": 202,
+    "baseline": {
+      "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+    },
+    "fixture_publication": "2127399e4ff6c600a8f367e5dabab52f85eb3e7e",
+    "inputs": {
+      "admission_probe082_main.rs": {
+        "bytes": 279,
+        "sha256": "d71c81b437af2b108dabb9593baae63389244d33278a488768eb8456e233a9e3"
+      },
+      "admission_probe082.rs": {
+        "bytes": 2127,
+        "sha256": "6757937c5c469e94d4049ada4b5231da4c07bf74b8e9745ca08ba5c4454b240a"
+      },
+      "corpus.json": {
+        "bytes": 1375765,
+        "sha256": "d7f70517071f1ee74356d60f29ca5f352ff132a2b011f612dbf772d22756bdc7"
+      }
+    },
+    "arms": {
+      "baseline": {
+        "compile": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/admission_probe082_main.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/baseline-admission"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 2.2144766979981796,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/baseline-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.11358079600177,
+          "log": {
+            "bytes": 15839470,
+            "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+          }
+        },
+        "executable": {
+          "bytes": 6714208,
+          "sha256": "09ec805184d8369f858e5c6e4509c34406229e7a97ace4ac1e635e4e366c0392"
+        },
+        "core": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission258/targets/candidate/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "bytes": 15858452,
+          "sha256": "5f02e1d9a89ae1647c1e9f484ca943c651c866701d4571edfccbdb77d5333604"
+        }
+      },
+      "variant": {
+        "compile": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+            "--edition=2024",
+            "-C",
+            "opt-level=3",
+            "-C",
+            "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+            "-L",
+            "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/native-target/release/deps",
+            "--extern",
+            "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+            "--extern",
+            "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/admission_probe082_main.rs",
+            "-o",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/variant-admission"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 2.247102093002468,
+          "log": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "run": {
+          "argv": [
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/variant-admission",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/corpus.json"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 1.1017430819993024,
+          "log": {
+            "bytes": 15839470,
+            "sha256": "32e9b7822ed2f3473c5eac97943572916ca1dc8372d3310c9b73ede7af4396d1"
+          }
+        },
+        "executable": {
+          "bytes": 6666128,
+          "sha256": "508bbb8cea0ec37e4ac42c7ab1251a602c1eb9dfdecfc85694a68912534d3d1b"
+        },
+        "core": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated279/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "bytes": 15675224,
+          "sha256": "2a8480a62a4e85e26b2bd049de0668da76243e635b6a419a11bb1a361191d368"
+        }
+      }
+    }
+  },
+  "tests": {
+    "tree": "9419533ed613d5d88c0d86b39a881bb0d113b0f1",
+    "receipt": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 294.9226314519983,
+      "log": {
+        "bytes": 62722,
+        "sha256": "9736e8f733f52fcf47dee9353f5dace46812171e1b6735de6e90fd465d2905c5"
+      }
+    },
+    "passed": 568,
+    "ignored": 2
+  }
+}
