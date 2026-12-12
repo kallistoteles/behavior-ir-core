@@ -308,6 +308,8 @@ Stages 302–303 check command framing under explicit library models, match 33 c
 
 Stages 310–311 match 1,036 migration cases, 46 candidate-binding cases, 202 complete admissions and 512 graph cases against distinct native builds. Six focused Lean laws replay under the declared dependencies. Whole-admission translation still fails with 29 primary diagnostics, down from 35. [Ordered type-checking](status-311-ordered-typecheck.md)
 
+Stages 312–313 check full command payload membership under explicit map correspondence and key uniqueness premises. The staged code matches 513 complete observations and 58 command and legacy tests per build. Whole admission remains open after an interrupted translation. [Exact payload membership](status-313-command-payload-membership.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.

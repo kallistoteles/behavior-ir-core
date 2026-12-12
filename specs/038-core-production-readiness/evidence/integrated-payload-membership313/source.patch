@@ -1,0 +1,46 @@
+diff --git a/crates/behavior-core/src/admit/typecheck.rs b/crates/behavior-core/src/admit/typecheck.rs
+index 34fbf9de..fa60fb36 100644
+--- a/crates/behavior-core/src/admit/typecheck.rs
++++ b/crates/behavior-core/src/admit/typecheck.rs
+@@ -1381,6 +1381,24 @@ fn ordered_derived_items(
+     derived
+ }
+ 
++fn command_payload_has_declared_fields(
++    fields: &[crate::commands::CommandField],
++    payload: &BTreeMap<String, WExpr>,
++) -> bool {
++    // Declaration resolution rejects duplicate field names before admitting a command.
++    if fields.len() != payload.len() {
++        return false;
++    }
++    let mut index = 0;
++    while index < fields.len() {
++        if !payload.contains_key(&fields[index].name) {
++            return false;
++        }
++        index += 1;
++    }
++    true
++}
++
+ /// Type-checks all behavior and assembles the module. Returns `None` if any error occurred.
+ pub(crate) fn build_module(
+     w: &WModule,
+@@ -1634,15 +1652,8 @@ pub(crate) fn build_module(
+                     emission.loc.clone(),
+                 )),
+             };
+-            let expected: BTreeSet<_> =
+-                declaration.fields.iter().map(|f| f.name.as_str()).collect();
+-            let actual: BTreeSet<_> = emission
+-                .payload
+-                .keys()
+-                .map(|value| value.as_str())
+-                .collect();
+             let mut payload_ok = true;
+-            if actual != expected {
++            if !command_payload_has_declared_fields(&declaration.fields, &emission.payload) {
+                 ctx.err(
+                     "COMMAND_PAYLOAD_FIELDS",
+                     "payload keys must exactly match the command product",
