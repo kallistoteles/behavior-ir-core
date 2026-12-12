@@ -1,0 +1,533 @@
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1660,3 +1660,519 @@
+                 })
+         })
+ }
++/// Direct JSON projection generated for the admission proof experiment.
++pub(crate) mod admission_json {
++    use super::*;
++    type J = Result<Value, serde_json::Error>;
++
++    fn object(fields: Vec<(&str, Value)>) -> Value {
++        let mut output = Map::new();
++        for (key, value) in fields {
++            output.insert(key.to_owned(), value);
++        }
++        Value::Object(output)
++    }
++
++    fn tagged(tag: &str, value: Value) -> Value {
++        object(vec![(tag, value)])
++    }
++
++    pub(crate) fn module(source: &WModule) -> J {
++        encode_wmodule(source)
++    }
++    fn encode_wmodule(source: &WModule) -> J {
++        Ok(object(vec![
++            ("profile", serde_json::to_value(&source.profile)?),
++            ("commands", serde_json::to_value(&source.commands)?),
++            ("enums", serde_json::to_value(&source.enums)?),
++            ("nominals", serde_json::to_value(&source.nominals)?),
++            ("entities", serde_json::to_value(&source.entities)?),
++            ("derived", encode_vec_wderived(&source.derived)?),
++            ("invariants", encode_vec_winvariant(&source.invariants)?),
++            (
++                "global_invariants",
++                encode_vec_wglobalinvariant(&source.global_invariants)?,
++            ),
++            ("constraints", encode_vec_wconstraint(&source.constraints)?),
++            ("actions", encode_vec_waction(&source.actions)?),
++            ("reads", encode_vec_wread(&source.reads)?),
++        ]))
++    }
++    fn encode_vec_waction(source: &Vec<WAction>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_waction(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wconstraint(source: &Vec<WConstraint>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wconstraint(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wderived(source: &Vec<WDerived>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wderived(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wglobalinvariant(source: &Vec<WGlobalInvariant>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wglobalinvariant(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_winvariant(source: &Vec<WInvariant>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_winvariant(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wread(source: &Vec<WRead>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wread(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_waction(source: &WAction) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("params", serde_json::to_value(&source.params)?),
++            ("preconditions", encode_vec_wcond(&source.preconditions)?),
++            ("effects", encode_vec_weffect(&source.effects)?),
++            ("lifecycle", encode_vec_wlifecycle(&source.lifecycle)?),
++            (
++                "command_effects",
++                encode_vec_wcommandemission(&source.command_effects)?,
++            ),
++            ("postconditions", encode_vec_wcond(&source.postconditions)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_vec_wcommandemission(source: &Vec<WCommandEmission>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wcommandemission(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wcond(source: &Vec<WCond>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wcond(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_weffect(source: &Vec<WEffect>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_weffect(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_vec_wlifecycle(source: &Vec<WLifecycle>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wlifecycle(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_wcommandemission(source: &WCommandEmission) -> J {
++        Ok(object(vec![
++            ("command", serde_json::to_value(&source.command)?),
++            ("when", encode_option_wexpr(&source.when)?),
++            ("payload", encode_btreemap_string_wexpr(&source.payload)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_option_wexpr(source: &Option<WExpr>) -> J {
++        match source {
++            Some(item) => encode_wexpr(item),
++            None => Ok(Value::Null),
++        }
++    }
++    fn encode_wcond(source: &WCond) -> J {
++        Ok(object(vec![
++            ("expr", encode_wexpr(&source.expr)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wconstraint(source: &WConstraint) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("entity", serde_json::to_value(&source.entity)?),
++            ("param", serde_json::to_value(&source.param)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wderived(source: &WDerived) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("kind", serde_json::to_value(&source.kind)?),
++            ("params", serde_json::to_value(&source.params)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("declared", serde_json::to_value(&source.declared)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_weffect(source: &WEffect) -> J {
++        Ok(object(vec![
++            ("param", serde_json::to_value(&source.param)?),
++            ("field", serde_json::to_value(&source.field)?),
++            ("value", encode_wexpr(&source.value)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wexpr(source: &WExpr) -> J {
++        Ok(object(vec![
++            ("kind", encode_wexprkind(&source.kind)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wexprkind(source: &WExprKind) -> J {
++        match source {
++            WExprKind::Lit { ty, value } => Ok(tagged(
++                "Lit",
++                object(vec![
++                    ("ty", serde_json::to_value(ty)?),
++                    ("value", serde_json::to_value(value)?),
++                ]),
++            )),
++            WExprKind::Field { param, field } => Ok(tagged(
++                "Field",
++                object(vec![
++                    ("param", serde_json::to_value(param)?),
++                    ("field", serde_json::to_value(field)?),
++                ]),
++            )),
++            WExprKind::Param(item0) => Ok(tagged("Param", serde_json::to_value(item0)?)),
++            WExprKind::Derived { name, args } => Ok(tagged(
++                "Derived",
++                object(vec![
++                    ("name", serde_json::to_value(name)?),
++                    ("args", serde_json::to_value(args)?),
++                ]),
++            )),
++            WExprKind::Op { op, args } => Ok(tagged(
++                "Op",
++                object(vec![
++                    ("op", serde_json::to_value(op)?),
++                    ("args", encode_vec_wexpr(args)?),
++                ]),
++            )),
++            WExprKind::In { arg, values } => Ok(tagged(
++                "In",
++                object(vec![
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                    ("values", serde_json::to_value(values)?),
++                ]),
++            )),
++            WExprKind::Wrap { nominal, arg } => Ok(tagged(
++                "Wrap",
++                object(vec![
++                    ("nominal", serde_json::to_value(nominal)?),
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                ]),
++            )),
++            WExprKind::Rescale {
++                nominal,
++                rounding,
++                arg,
++            } => Ok(tagged(
++                "Rescale",
++                object(vec![
++                    ("nominal", serde_json::to_value(nominal)?),
++                    ("rounding", serde_json::to_value(rounding)?),
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                ]),
++            )),
++            WExprKind::Select { entity } => Ok(tagged(
++                "Select",
++                object(vec![("entity", serde_json::to_value(entity)?)]),
++            )),
++            WExprKind::Lambda {
++                op,
++                query,
++                param,
++                body,
++            } => Ok(tagged(
++                "Lambda",
++                object(vec![
++                    ("op", serde_json::to_value(op)?),
++                    ("query", encode_wexpr(query.as_ref())?),
++                    ("param", serde_json::to_value(param)?),
++                    ("body", encode_wexpr(body.as_ref())?),
++                ]),
++            )),
++            WExprKind::StrictUnwrap(item0) => {
++                Ok(tagged("StrictUnwrap", encode_wexpr(item0.as_ref())?))
++            }
++            WExprKind::EnumMap {
++                arg,
++                to,
++                mapping,
++                strict,
++            } => Ok(tagged(
++                "EnumMap",
++                object(vec![
++                    ("arg", encode_wexpr(arg.as_ref())?),
++                    ("to", serde_json::to_value(to)?),
++                    ("mapping", serde_json::to_value(mapping)?),
++                    ("strict", serde_json::to_value(strict)?),
++                ]),
++            )),
++        }
++    }
++    fn encode_vec_wexpr(source: &Vec<WExpr>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_wexpr(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_wglobalinvariant(source: &WGlobalInvariant) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_winvariant(source: &WInvariant) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("entity", serde_json::to_value(&source.entity)?),
++            ("param", serde_json::to_value(&source.param)?),
++            ("body", encode_wexpr(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wlifecycle(source: &WLifecycle) -> J {
++        match source {
++            WLifecycle::Create {
++                entity,
++                id,
++                fields,
++                loc,
++            } => Ok(tagged(
++                "Create",
++                object(vec![
++                    ("entity", serde_json::to_value(entity)?),
++                    ("id", encode_wexpr(id)?),
++                    ("fields", encode_vec_tuple_string_wexpr(fields)?),
++                    ("loc", serde_json::to_value(loc)?),
++                ]),
++            )),
++            WLifecycle::Remove { param, loc } => Ok(tagged(
++                "Remove",
++                object(vec![
++                    ("param", serde_json::to_value(param)?),
++                    ("loc", serde_json::to_value(loc)?),
++                ]),
++            )),
++        }
++    }
++    fn encode_vec_tuple_string_wexpr(source: &Vec<(String, WExpr)>) -> J {
++        let mut output = Vec::with_capacity(source.len());
++        let mut failure = None;
++        for item in source {
++            match encode_tuple_string_wexpr(item) {
++                Ok(value) => {
++                    output.push(value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Array(output)),
++        }
++    }
++    fn encode_tuple_string_wexpr(source: &(String, WExpr)) -> J {
++        Ok(Value::Array(vec![
++            serde_json::to_value(&source.0)?,
++            encode_wexpr(&source.1)?,
++        ]))
++    }
++    fn encode_wread(source: &WRead) -> J {
++        Ok(object(vec![
++            ("name", serde_json::to_value(&source.name)?),
++            ("params", serde_json::to_value(&source.params)?),
++            ("body", encode_wreadbody(&source.body)?),
++            ("loc", serde_json::to_value(&source.loc)?),
++        ]))
++    }
++    fn encode_wreadbody(source: &WReadBody) -> J {
++        match source {
++            WReadBody::Value(item0) => Ok(tagged("Value", encode_wexpr(item0)?)),
++            WReadBody::Project { over, param, items } => Ok(tagged(
++                "Project",
++                object(vec![
++                    ("over", encode_wexpr(over)?),
++                    ("param", serde_json::to_value(param)?),
++                    ("items", serde_json::to_value(items)?),
++                ]),
++            )),
++        }
++    }
++    fn encode_btreemap_string_wexpr(source: &std::collections::BTreeMap<String, WExpr>) -> J {
++        let mut output = Map::new();
++        let mut failure = None;
++        for (name, item) in source {
++            match encode_wexpr(item) {
++                Ok(value) => {
++                    output.insert(name.clone(), value);
++                }
++                Err(error) => {
++                    failure = Some(error);
++                    break;
++                }
++            }
++        }
++        match failure {
++            Some(error) => Err(error),
++            None => Ok(Value::Object(output)),
++        }
++    }
++}
+--- a/crates/behavior-core/src/admit/mod.rs
++++ b/crates/behavior-core/src/admit/mod.rs
+@@ -178,7 +178,7 @@
+         )]));
+     }
+     if w.profile == crate::semantic::types::SemanticProfile::CommandIntents {
+-        let raw = serde_json::to_value(w).map_err(|e| {
++        let raw = wire::admission_json::module(w).map_err(|e| {
+             AdmissionResult::failed(vec![AdmissionError::new(
+                 "ENCODING_LIMIT",
+                 e.to_string(),
