@@ -1,0 +1,28 @@
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -672,16 +672,20 @@
+     }
+ }
+ 
++fn admitted_projection_body(over: ProjectionSource<'_>, entity: &str, items: &[Item]) -> Enc {
++    let mut enc = projection_header(over, entity, items.len());
++    for item in items {
++        enc = admitted_projection_item(enc, item);
++    }
++    enc
++}
++
+ pub(crate) fn admitted_projection(
+     over: ProjectionSource<'_>,
+     entity: &str,
+     items: &[Item],
+ ) -> Hash {
+-    let mut enc = projection_header(over, entity, items.len());
+-    for item in items {
+-        enc = admitted_projection_item(enc, item);
+-    }
+-    enc.finish(TAG_PROJECTION)
++    admitted_projection_body(over, entity, items).finish(TAG_PROJECTION)
+ }
+ 
+ /// The body of a read, for hashing: a value expression's hash or a projection's hash.
