@@ -1,0 +1,284 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 0df35ac1..50e8d141 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1706,11 +1706,12 @@ pub(crate) mod admission_json {
+             ("reads", encode_vec_wread(&source.reads)?),
+         ]))
+     }
+-    fn encode_vec_waction(source: &Vec<WAction>) -> J {
++    fn encode_vec_waction(source: &[WAction]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_waction(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_waction(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1719,17 +1720,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_wconstraint(source: &Vec<WConstraint>) -> J {
++    fn encode_vec_wconstraint(source: &[WConstraint]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wconstraint(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wconstraint(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1738,17 +1741,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_wderived(source: &Vec<WDerived>) -> J {
++    fn encode_vec_wderived(source: &[WDerived]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wderived(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wderived(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1757,17 +1762,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_wglobalinvariant(source: &Vec<WGlobalInvariant>) -> J {
++    fn encode_vec_wglobalinvariant(source: &[WGlobalInvariant]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wglobalinvariant(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wglobalinvariant(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1776,17 +1783,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_winvariant(source: &Vec<WInvariant>) -> J {
++    fn encode_vec_winvariant(source: &[WInvariant]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_winvariant(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_winvariant(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1795,17 +1804,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_wread(source: &Vec<WRead>) -> J {
++    fn encode_vec_wread(source: &[WRead]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wread(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wread(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1814,6 +1825,7 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+@@ -1835,11 +1847,12 @@ pub(crate) mod admission_json {
+             ("loc", serde_json::to_value(&source.loc)?),
+         ]))
+     }
+-    fn encode_vec_wcommandemission(source: &Vec<WCommandEmission>) -> J {
++    fn encode_vec_wcommandemission(source: &[WCommandEmission]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wcommandemission(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wcommandemission(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1848,17 +1861,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_wcond(source: &Vec<WCond>) -> J {
++    fn encode_vec_wcond(source: &[WCond]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wcond(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wcond(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1867,17 +1882,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_weffect(source: &Vec<WEffect>) -> J {
++    fn encode_vec_weffect(source: &[WEffect]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_weffect(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_weffect(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1886,17 +1903,19 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+             None => Ok(Value::Array(output)),
+         }
+     }
+-    fn encode_vec_wlifecycle(source: &Vec<WLifecycle>) -> J {
++    fn encode_vec_wlifecycle(source: &[WLifecycle]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wlifecycle(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wlifecycle(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -1905,6 +1924,7 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+@@ -2058,11 +2078,12 @@ pub(crate) mod admission_json {
+             )),
+         }
+     }
+-    fn encode_vec_wexpr(source: &Vec<WExpr>) -> J {
++    fn encode_vec_wexpr(source: &[WExpr]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_wexpr(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_wexpr(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -2071,6 +2092,7 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
+@@ -2118,11 +2140,12 @@ pub(crate) mod admission_json {
+             )),
+         }
+     }
+-    fn encode_vec_tuple_string_wexpr(source: &Vec<(String, WExpr)>) -> J {
++    fn encode_vec_tuple_string_wexpr(source: &[(String, WExpr)]) -> J {
+         let mut output = Vec::with_capacity(source.len());
+         let mut failure = None;
+-        for item in source {
+-            match encode_tuple_string_wexpr(item) {
++        let mut index = 0;
++        while index < source.len() {
++            match encode_tuple_string_wexpr(&source[index]) {
+                 Ok(value) => {
+                     output.push(value);
+                 }
+@@ -2131,6 +2154,7 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),

@@ -1,0 +1,31 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 50e8d141..caba89b4 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -2189,9 +2189,17 @@ pub(crate) mod admission_json {
+         }
+     }
+     fn encode_btreemap_string_wexpr(source: &std::collections::BTreeMap<String, WExpr>) -> J {
++        let mut names = Vec::with_capacity(source.len());
++        for (name, _) in source {
++            names.push(name.clone());
++        }
+         let mut output = Map::new();
+         let mut failure = None;
+-        for (name, item) in source {
++        let mut index = 0;
++        while index < names.len() {
++            let name = &names[index];
++            // Names were copied from this same immutable map.
++            let item = source.get(name).expect("name from source map");
+             match encode_wexpr(item) {
+                 Ok(value) => {
+                     output.insert(name.clone(), value);
+@@ -2201,6 +2209,7 @@ pub(crate) mod admission_json {
+                     break;
+                 }
+             }
++            index += 1;
+         }
+         match failure {
+             Some(error) => Err(error),
