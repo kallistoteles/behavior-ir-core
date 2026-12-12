@@ -1,0 +1,114 @@
+diff --git a/crates/behavior-core/src/admit/hash.rs b/crates/behavior-core/src/admit/hash.rs
+index 5490dbc1..fe441ec5 100644
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -451,15 +451,17 @@ pub fn action(
+ #[derive(Default)]
+ struct CheckedEnc(Enc);
+ impl CheckedEnc {
+-    fn count(&mut self, n: usize) -> Result<&mut Self, crate::commands::CommandError> {
++    fn count(&mut self, n: usize) -> Result<(), crate::commands::CommandError> {
+         let n = u64::try_from(n).map_err(|_| crate::commands::encoding_limit())?;
+-        self.0.0.extend(crate::commands::checked_count(n)?);
+-        Ok(self)
++        self.0
++            .0
++            .extend_from_slice(&crate::commands::checked_count(n)?);
++        Ok(())
+     }
+-    fn str(&mut self, s: &str) -> Result<&mut Self, crate::commands::CommandError> {
++    fn str(&mut self, s: &str) -> Result<(), crate::commands::CommandError> {
+         self.count(s.len())?;
+-        self.0.0.extend(s.as_bytes());
+-        Ok(self)
++        self.0.0.extend_from_slice(s.as_bytes());
++        Ok(())
+     }
+     fn href(&mut self, h: &Hash) {
+         self.0.href(h);
+@@ -498,11 +500,26 @@ impl CheckedEnc {
+         self.0.value(t, v);
+         Ok(())
+     }
++    fn declaration_field(
++        &mut self,
++        name: &str,
++        ty: &Type,
++    ) -> Result<(), crate::commands::CommandError> {
++        self.str(name)?;
++        self.ty(ty)
++    }
++    fn intent_field(
++        &mut self,
++        name: &str,
++        ty: &Type,
++        value: &Value,
++    ) -> Result<(), crate::commands::CommandError> {
++        self.str(name)?;
++        self.value(ty, value)
++    }
+     fn refs(&mut self, hs: &[Hash]) -> Result<(), crate::commands::CommandError> {
+         self.count(hs.len())?;
+-        for h in hs {
+-            self.href(h);
+-        }
++        self.0.0.extend_from_slice(hs.as_flattened());
+         Ok(())
+     }
+     fn params(
+@@ -527,17 +544,17 @@ pub(crate) fn command_declaration(
+     fields: &[(String, Type)],
+ ) -> Result<Hash, crate::commands::CommandError> {
+     let mut e = CheckedEnc::default();
+-    e.str(name)?.count(fields.len())?;
++    e.str(name)?;
++    e.count(fields.len())?;
+     let mut fields_result = Ok(());
+-    for (name, ty) in fields {
+-        if let Err(error) = e.str(name) {
+-            fields_result = Err(error);
+-            break;
+-        }
+-        if let Err(error) = e.ty(ty) {
++    let mut index = 0;
++    while index < fields.len() {
++        let (name, ty) = &fields[index];
++        if let Err(error) = e.declaration_field(name, ty) {
+             fields_result = Err(error);
+             break;
+         }
++        index += 1;
+     }
+     fields_result?;
+     Ok(e.finish("behavior.command_declaration.v1").0)
+@@ -564,10 +581,17 @@ pub(crate) fn command_intent(
+     let mut e = CheckedEnc::default();
+     e.href(declaration);
+     e.count(fields.len())?;
+-    for (n, t, v) in fields {
+-        e.str(n)?;
+-        e.value(t, v)?;
++    let mut fields_result = Ok(());
++    let mut index = 0;
++    while index < fields.len() {
++        let (name, ty, value) = &fields[index];
++        if let Err(error) = e.intent_field(name, ty, value) {
++            fields_result = Err(error);
++            break;
++        }
++        index += 1;
+     }
++    fields_result?;
+     Ok(e.finish("behavior.command_intent.v1"))
+ }
+ pub(crate) fn action_v2(
+@@ -590,7 +614,8 @@ pub(crate) fn module_v2(
+     entries: &std::collections::BTreeMap<(Kind, String), Hash>,
+ ) -> Result<Hash, crate::commands::CommandError> {
+     let mut e = CheckedEnc::default();
+-    e.str("0.8")?.count(entries.len())?;
++    e.str("0.8")?;
++    e.count(entries.len())?;
+     for ((k, n), h) in entries {
+         e.0.u8(*k as u8);
+         e.str(n)?;

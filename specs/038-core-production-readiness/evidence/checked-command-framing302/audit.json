@@ -1,0 +1,1647 @@
+{
+  "composition": {
+    "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "parent_tree": "11b99d7d1e78b2a3d4bf7603997eab1cca48bc22",
+    "tree": "601e22b29950143c558f927922fadb3620e6fc1a",
+    "paths": [
+      "crates/behavior-core/src/admit/bounds.rs",
+      "crates/behavior-core/src/admit/graph.rs",
+      "crates/behavior-core/src/admit/hash.rs",
+      "crates/behavior-core/src/admit/mod.rs",
+      "crates/behavior-core/src/admit/resolve.rs",
+      "crates/behavior-core/src/admit/typecheck.rs",
+      "crates/behavior-core/src/decimal.rs",
+      "crates/behavior-core/src/exact.rs",
+      "crates/behavior-core/src/lib.rs",
+      "crates/behavior-core/src/pretty.rs",
+      "crates/behavior-core/src/semantic/expr.rs",
+      "crates/behavior-core/src/semantic/module.rs",
+      "crates/behavior-core/src/semantic/types.rs",
+      "crates/behavior-core/src/wire.rs"
+    ]
+  },
+  "parent_graph_tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0",
+  "initial_framing": {
+    "scope": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "11b99d7d1e78b2a3d4bf7603997eab1cca48bc22"
+      },
+      "start_from": [
+        "crate::admit::hash::command_declaration",
+        "crate::admit::hash::command_emission",
+        "crate::admit::hash::command_intent",
+        "crate::admit::hash::action_v2",
+        "crate::admit::hash::module_v2"
+      ],
+      "acquisition_wall_seconds": 600,
+      "translation_wall_seconds": 720,
+      "acquisition_file_bytes": 402653184,
+      "translation_address_bytes": 8589934592,
+      "max_owned_bytes": 3221225472,
+      "root_floor_bytes": 335544320,
+      "data_floor_bytes": 21474836480,
+      "translator": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      }
+    },
+    "result": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "11b99d7d1e78b2a3d4bf7603997eab1cca48bc22"
+      },
+      "input": {
+        "bytes": 3095036,
+        "sha256": "1cb60f99d513031cc4e825e3e2c79719d48a344de03313e39dc6bb130b59e142"
+      },
+      "exit": 2,
+      "products": {}
+    },
+    "translation": {
+      "argv": [
+        "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--ro-bind",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated298/translator",
+        "/translator",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated298/checked298.llbc",
+        "/checked298.llbc",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated298/generated",
+        "/output",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated298/tmp",
+        "/tmp",
+        "--chdir",
+        "/output",
+        "--setenv",
+        "TMPDIR",
+        "/tmp",
+        "--setenv",
+        "TZ",
+        "UTC",
+        "--setenv",
+        "LC_ALL",
+        "C.UTF-8",
+        "--setenv",
+        "OCAMLRUNPARAM",
+        "o=20,v=0x420",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+        "--",
+        "/translator",
+        "-backend",
+        "lean",
+        "-warnings-as-errors",
+        "-emit-json",
+        "-strict-joins",
+        "-split-files",
+        "-gen-lib-entry",
+        "-dest",
+        "/output",
+        "/checked298.llbc"
+      ],
+      "exit": 2,
+      "wall_seconds": 8.50892397500138,
+      "stop": null,
+      "stdout": {
+        "bytes": 1163,
+        "sha256": "0e31152c828e232b241c2e4b39d28bde25a83d90e165e3a6bcf3450033007454"
+      },
+      "stderr": {
+        "bytes": 4934,
+        "sha256": "7e91c5b1146523f89328ca2489e35195a82f4f4e5eac694afdc127d1d55df49e"
+      }
+    }
+  },
+  "complete_scoped_emission": {
+    "scope": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "601e22b29950143c558f927922fadb3620e6fc1a"
+      },
+      "start_from": [
+        "crate::admit::hash::command_declaration",
+        "crate::admit::hash::command_emission",
+        "crate::admit::hash::command_intent",
+        "crate::admit::hash::action_v2",
+        "crate::admit::hash::module_v2"
+      ],
+      "acquisition_wall_seconds": 600,
+      "translation_wall_seconds": 720,
+      "acquisition_file_bytes": 402653184,
+      "translation_address_bytes": 8589934592,
+      "max_owned_bytes": 3221225472,
+      "root_floor_bytes": 335544320,
+      "data_floor_bytes": 21474836480,
+      "translator": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      }
+    },
+    "result": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "601e22b29950143c558f927922fadb3620e6fc1a"
+      },
+      "input": {
+        "bytes": 3174970,
+        "sha256": "bafeb3be4500fd5d2d60953e597410e9bc5b7f0817d7834cc94f0e2805536db8"
+      },
+      "exit": 0,
+      "products": {
+        "Checked299.lean": {
+          "bytes": 37,
+          "sha256": "ec21396f975d75be4a43869e4db04c1382cbd448d065cebf922a86e47367b531"
+        },
+        "Funs.lean": {
+          "bytes": 950301,
+          "sha256": "caab9b15e2a4ac59b7c2117961b90ca43611bbb34874c27991c87487ea871a84"
+        },
+        "FunsExternal_Template.lean": {
+          "bytes": 123623,
+          "sha256": "aea16d543347bab67c8169894621aff8369b7f33d673d6578a7b4da5c2c8f8ac"
+        },
+        "Types.lean": {
+          "bytes": 29042,
+          "sha256": "f356d17337d99dfdcfe8dd20668f5324b3080a845abc71f4ebca77ec446d0982"
+        },
+        "TypesExternal_Template.lean": {
+          "bytes": 6143,
+          "sha256": "0613e9eb7d45e4b456fe3249c5cee4fb180cd2b374c49ef44669ca686cc2b26d"
+        },
+        "translation.json": {
+          "bytes": 198689,
+          "sha256": "1523d60f6f6c8e33d653d1010c2faf9cf4fb038dcea3f800a48bad1a5b5563cc"
+        }
+      }
+    },
+    "translation": {
+      "argv": [
+        "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--ro-bind",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/translator",
+        "/translator",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/checked299.llbc",
+        "/checked299.llbc",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/generated",
+        "/output",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/tmp",
+        "/tmp",
+        "--chdir",
+        "/output",
+        "--setenv",
+        "TMPDIR",
+        "/tmp",
+        "--setenv",
+        "TZ",
+        "UTC",
+        "--setenv",
+        "LC_ALL",
+        "C.UTF-8",
+        "--setenv",
+        "OCAMLRUNPARAM",
+        "o=20,v=0x420",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+        "--",
+        "/translator",
+        "-backend",
+        "lean",
+        "-warnings-as-errors",
+        "-emit-json",
+        "-strict-joins",
+        "-split-files",
+        "-gen-lib-entry",
+        "-dest",
+        "/output",
+        "/checked299.llbc"
+      ],
+      "exit": 0,
+      "wall_seconds": 29.527875753003173,
+      "stop": null,
+      "stdout": {
+        "bytes": 434,
+        "sha256": "bf2249cc097606744be67c2825e29a31b56eefb6603ac6de64f15b70f06defd2"
+      },
+      "stderr": {
+        "bytes": 6631,
+        "sha256": "bcffd5ed3f687dd17407567a5c4b92f894e020c96fa0d9b8f16a13bb18554242"
+      }
+    }
+  },
+  "second_emission": {
+    "scope": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "601e22b29950143c558f927922fadb3620e6fc1a"
+      },
+      "start_from": [
+        "crate::admit::hash::action_v2"
+      ],
+      "opaque_final_digest": "crate::admit::hash::{crate::admit::hash::CheckedEnc}::finish",
+      "acquisition_wall_seconds": 600,
+      "translation_wall_seconds": 720,
+      "acquisition_file_bytes": 402653184,
+      "translation_address_bytes": 8589934592,
+      "max_owned_bytes": 3221225472,
+      "root_floor_bytes": 335544320,
+      "data_floor_bytes": 21474836480,
+      "translator": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      }
+    },
+    "result": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "601e22b29950143c558f927922fadb3620e6fc1a"
+      },
+      "input": {
+        "bytes": 1880925,
+        "sha256": "0309b2e1f3fb7e28a05f8f453d4ff74555421f51e89ceb64ab8da99e8ed3af41"
+      },
+      "exit": 0,
+      "products": {
+        "Framing302.lean": {
+          "bytes": 37,
+          "sha256": "e51e15213942906025959f7a8373b7296bccf62066b8ebf6345a400a102799c0"
+        },
+        "Funs.lean": {
+          "bytes": 905704,
+          "sha256": "58b3b112ff38013751b51f8210e01a7deeb7b0f7c9ef74f3166e3e8ebc55f97c"
+        },
+        "FunsExternal_Template.lean": {
+          "bytes": 105037,
+          "sha256": "54590a8f19f70596fb336d6a0d98ef8abcb50807634bcdaf580b70b5b42760ad"
+        },
+        "Types.lean": {
+          "bytes": 25591,
+          "sha256": "0f6d13bcb02f7ebb438ca1dce0b9da646927e81c6c936d7632c1893a571ce1fb"
+        },
+        "TypesExternal_Template.lean": {
+          "bytes": 4527,
+          "sha256": "3372c5e3be8b1525cfa0813a9f84f8fe64943e0bee6c7926a477d91e2eb86ee8"
+        },
+        "translation.json": {
+          "bytes": 151362,
+          "sha256": "4ac3906cbde986a4cb42a92959822acf1a13296ac8ab5f39fd89cb2888c218a3"
+        }
+      }
+    },
+    "translation": {
+      "argv": [
+        "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--ro-bind",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/translator",
+        "/translator",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/framing302.llbc",
+        "/framing302.llbc",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/generated",
+        "/output",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/tmp",
+        "/tmp",
+        "--chdir",
+        "/output",
+        "--setenv",
+        "TMPDIR",
+        "/tmp",
+        "--setenv",
+        "TZ",
+        "UTC",
+        "--setenv",
+        "LC_ALL",
+        "C.UTF-8",
+        "--setenv",
+        "OCAMLRUNPARAM",
+        "o=20,v=0x420",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+        "--",
+        "/translator",
+        "-backend",
+        "lean",
+        "-warnings-as-errors",
+        "-emit-json",
+        "-strict-joins",
+        "-split-files",
+        "-gen-lib-entry",
+        "-dest",
+        "/output",
+        "/framing302.llbc"
+      ],
+      "exit": 0,
+      "wall_seconds": 25.52270846399915,
+      "stop": null,
+      "stdout": {
+        "bytes": 434,
+        "sha256": "954d23f99637ca93cc86be48f80c63e61be0e4327db287353d016d3bac38520a"
+      },
+      "stderr": {
+        "bytes": 3943,
+        "sha256": "69d8a49eb5ac04e6956fffc1ae53b57b079bdfa1f277922d67d0b8ba4263544d"
+      }
+    }
+  },
+  "native": {
+    "composition": {
+      "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "parent_tree": "11b99d7d1e78b2a3d4bf7603997eab1cca48bc22",
+      "tree": "601e22b29950143c558f927922fadb3620e6fc1a",
+      "paths": [
+        "crates/behavior-core/src/admit/bounds.rs",
+        "crates/behavior-core/src/admit/graph.rs",
+        "crates/behavior-core/src/admit/hash.rs",
+        "crates/behavior-core/src/admit/mod.rs",
+        "crates/behavior-core/src/admit/resolve.rs",
+        "crates/behavior-core/src/admit/typecheck.rs",
+        "crates/behavior-core/src/decimal.rs",
+        "crates/behavior-core/src/exact.rs",
+        "crates/behavior-core/src/lib.rs",
+        "crates/behavior-core/src/pretty.rs",
+        "crates/behavior-core/src/semantic/expr.rs",
+        "crates/behavior-core/src/semantic/module.rs",
+        "crates/behavior-core/src/semantic/types.rs",
+        "crates/behavior-core/src/wire.rs"
+      ]
+    },
+    "build": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "build",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core",
+        "--message-format=json"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 1.112526657001581,
+      "log": {
+        "bytes": 41286,
+        "sha256": "21913b91fe8e34ebee0dc709b3ebdfd761b411b9e58449d0b02c38e727f8e695"
+      }
+    },
+    "baseline": {
+      "build": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "overflow-checks=on",
+          "-C",
+          "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-L",
+          "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+          "--extern",
+          "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "--extern",
+          "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+          "--extern",
+          "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/command_observations.rs",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_observations"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.123233591999451,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "run": {
+        "argv": [
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_observations"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.0634942239994416,
+        "log": {
+          "bytes": 125636,
+          "sha256": "e301acd106cbfee6df130d77cc0d8c9690e6b990a3217027114b8dcee23e9048"
+        }
+      },
+      "executable": {
+        "bytes": 7744400,
+        "sha256": "860aeed667a770daf7c3baca2480611b041758f2bda036897eff9d31d4ba4322"
+      },
+      "accepted": 32,
+      "refusals": 1
+    },
+    "variant": {
+      "build": {
+        "argv": [
+          "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+          "--edition=2024",
+          "-C",
+          "opt-level=3",
+          "-C",
+          "overflow-checks=on",
+          "-C",
+          "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+          "-L",
+          "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+          "--extern",
+          "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+          "--extern",
+          "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+          "--extern",
+          "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/command_observations.rs",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_observations"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 2.2379533529965556,
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "run": {
+        "argv": [
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_observations"
+        ],
+        "exit": 0,
+        "elapsed_seconds": 1.1101448949993937,
+        "log": {
+          "bytes": 125636,
+          "sha256": "e301acd106cbfee6df130d77cc0d8c9690e6b990a3217027114b8dcee23e9048"
+        }
+      },
+      "executable": {
+        "bytes": 7744544,
+        "sha256": "4da77552cf6f92fbd6116c1d8bb3ee2ebeed5251f345f8daebe15d03157b9ef9"
+      },
+      "accepted": 32,
+      "refusals": 1
+    },
+    "library": {
+      "bytes": 15618102,
+      "sha256": "f46f811846001b2a5d9dc9efff9a43bfb8f59aa3cbdae2a00a3c980bd05f7b88"
+    },
+    "tests": {
+      "command_identity": {
+        "baseline": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_identity.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_identity"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.2600936730013927,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_identity",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1113158340012887,
+            "log": {
+              "bytes": 767,
+              "sha256": "caeaa4d285f7a9e29a4a95c49c2dc458acb1599cc0eda9b972d20dced5ff4af2"
+            }
+          },
+          "passed": 9
+        },
+        "variant": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_identity.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_identity"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.299806738999905,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_identity",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1079443359994912,
+            "log": {
+              "bytes": 767,
+              "sha256": "caeaa4d285f7a9e29a4a95c49c2dc458acb1599cc0eda9b972d20dced5ff4af2"
+            }
+          },
+          "passed": 9
+        }
+      },
+      "command_admission": {
+        "baseline": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_admission.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_admission"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 3.3342184749999433,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_admission",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.22345072600001,
+            "log": {
+              "bytes": 1273,
+              "sha256": "45c21bb65b45ad1ae27bf777fb4d929e35716988aafb7e026a80356ba64acdc1"
+            }
+          },
+          "passed": 17
+        },
+        "variant": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_admission.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_admission"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 3.3199001980028697,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_admission",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.221805916997255,
+            "log": {
+              "bytes": 1273,
+              "sha256": "fa52ceb4c96ddab0241b583155d6360ba9dda77a612325d9fc0acd8fef877da6"
+            }
+          },
+          "passed": 17
+        }
+      },
+      "command_evaluation": {
+        "baseline": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_evaluation.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_evaluation"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.237681344995508,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_evaluation",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1076794280015747,
+            "log": {
+              "bytes": 981,
+              "sha256": "2afbf74a4b0ccf1a2f35f766a61955af24b3281f78a657b96ecf21526fa2986c"
+            }
+          },
+          "passed": 11
+        },
+        "variant": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_evaluation.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_evaluation"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.249848369996471,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_evaluation",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1132561389968032,
+            "log": {
+              "bytes": 981,
+              "sha256": "2afbf74a4b0ccf1a2f35f766a61955af24b3281f78a657b96ecf21526fa2986c"
+            }
+          },
+          "passed": 11
+        }
+      },
+      "command_replay": {
+        "baseline": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_replay.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_replay"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.2631284189992584,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-command_replay",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1083020189980743,
+            "log": {
+              "bytes": 729,
+              "sha256": "fc985bbb85922de61339fe56b665eba9a9d08cfe6324a8d5c47f3872880ab6e5"
+            }
+          },
+          "passed": 8
+        },
+        "variant": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/command_replay.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_replay"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.3025648490001913,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-command_replay",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1034151610001572,
+            "log": {
+              "bytes": 729,
+              "sha256": "fc985bbb85922de61339fe56b665eba9a9d08cfe6324a8d5c47f3872880ab6e5"
+            }
+          },
+          "passed": 8
+        }
+      },
+      "legacy_intents_frozen": {
+        "baseline": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/legacy_intents_frozen.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-legacy_intents_frozen"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.3506569840028533,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-legacy_intents_frozen",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1101765149942366,
+            "log": {
+              "bytes": 1161,
+              "sha256": "e943e690553f7de23c39e3355bf3b25c538ba91bec7fb1d924463ab6fa9b1a5d"
+            }
+          },
+          "passed": 13
+        },
+        "variant": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/legacy_intents_frozen.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-legacy_intents_frozen"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 2.3453255130007165,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-legacy_intents_frozen",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1142461010022089,
+            "log": {
+              "bytes": 1161,
+              "sha256": "e943e690553f7de23c39e3355bf3b25c538ba91bec7fb1d924463ab6fa9b1a5d"
+            }
+          },
+          "passed": 13
+        }
+      },
+      "hash_vectors": {
+        "baseline": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated296/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/hash_vectors.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-hash_vectors"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1287251790054142,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/baseline-hash_vectors",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1152037209976697,
+            "log": {
+              "bytes": 148,
+              "sha256": "d94ab99e63c2fcd43f9e4b0d0db97bcac83fb665f9c7e85596de1bbc0acf5ada"
+            }
+          },
+          "passed": 1
+        },
+        "variant": {
+          "compile": {
+            "argv": [
+              "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/rustc",
+              "--edition=2024",
+              "-C",
+              "opt-level=3",
+              "-C",
+              "overflow-checks=on",
+              "-C",
+              "linker=/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0/bin/cc",
+              "-L",
+              "dependency=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps",
+              "--test",
+              "--extern",
+              "behavior_core=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libbehavior_core-c4ee2ee10761cf30.rlib",
+              "--extern",
+              "serde_json=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libserde_json-aaa9a84b4c5e3f4e.rlib",
+              "--extern",
+              "sha2=/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/native-target/release/deps/libsha2-6506606d9f891637.rlib",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/source/crates/behavior-core/tests/hash_vectors.rs",
+              "-o",
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-hash_vectors"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1137366510010906,
+            "log": {
+              "bytes": 0,
+              "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            }
+          },
+          "run": {
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated299/variant-hash_vectors",
+              "--test-threads=1"
+            ],
+            "exit": 0,
+            "elapsed_seconds": 1.1114464809943456,
+            "log": {
+              "bytes": 148,
+              "sha256": "d94ab99e63c2fcd43f9e4b0d0db97bcac83fb665f9c7e85596de1bbc0acf5ada"
+            }
+          },
+          "passed": 1
+        }
+      }
+    }
+  },
+  "matched_emitted_declarations": 10,
+  "wide_lean_failure": {
+    "exit": 1,
+    "elapsed_seconds": 8.401312497997424,
+    "argv": [
+      "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+      "-j2",
+      "-s131072",
+      "-M6144",
+      "-DwarningAsError=true",
+      "-R",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/project",
+      "-o",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/compiled/Framing302/Funs.olean",
+      "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/project/Framing302/Funs.lean"
+    ],
+    "log": {
+      "bytes": 3540,
+      "sha256": "69c3dee9e7047cadc84178b7b0e2b31e81283a7160393f83b10235aa244856e0"
+    },
+    "source": {
+      "bytes": 905704,
+      "sha256": "58b3b112ff38013751b51f8210e01a7deeb7b0f7c9ef74f3166e3e8ebc55f97c"
+    }
+  },
+  "roots": 5,
+  "declarations": 4626,
+  "kernel": {
+    "fresh": {
+      "exit": 0,
+      "elapsed_seconds": 9.964581264001026,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/project/ReplayFraming.lean"
+      ],
+      "log": {
+        "bytes": 118,
+        "sha256": "ff328c4085308eebf7b580a68f88c572c3940fa7eee62e3b515f7d6f39f966a8"
+      }
+    },
+    "invalid": {
+      "exit": 1,
+      "elapsed_seconds": 8.605348446995777,
+      "argv": [
+        "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+        "-j2",
+        "-s131072",
+        "-M6144",
+        "-DwarningAsError=true",
+        "--run",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated302/project/ReplayFraming.lean",
+        "--wrong-proof"
+      ],
+      "log": {
+        "bytes": 950,
+        "sha256": "01d74115a8b2c36d7f1f2dedbdea011be72e8bc3348cd609a124ed057e1be3f0"
+      }
+    }
+  },
+  "wrong_payload_append": {
+    "bytes": 724,
+    "sha256": "2e4162689353e7c95c9c63f264e0b7e7195c2771d775e7af3a4091b1ad71d6a2"
+  },
+  "whole": {
+    "scope": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "601e22b29950143c558f927922fadb3620e6fc1a"
+      },
+      "start_from": "crate::admit::admit_wire",
+      "acquisition_wall_seconds": 600,
+      "translation_wall_seconds": 720,
+      "acquisition_file_bytes": 402653184,
+      "translation_address_bytes": 8589934592,
+      "max_owned_bytes": 3221225472,
+      "root_floor_bytes": 335544320,
+      "data_floor_bytes": 21474836480,
+      "translator": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "opaque_native_serde_wrappers": "crate::wire::admission_json::leaf"
+    },
+    "result": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "601e22b29950143c558f927922fadb3620e6fc1a"
+      },
+      "input": {
+        "bytes": 252620317,
+        "sha256": "f8a0dae075c3bd4d4f38a536e57f52e2bece3bf4c5d707498830eb4a8635357c"
+      },
+      "exit": 2,
+      "products": {}
+    },
+    "translation": {
+      "argv": [
+        "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--ro-bind",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated303/translator",
+        "/translator",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated303/whole303.llbc",
+        "/whole303.llbc",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated303/generated",
+        "/output",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated303/tmp",
+        "/tmp",
+        "--chdir",
+        "/output",
+        "--setenv",
+        "TMPDIR",
+        "/tmp",
+        "--setenv",
+        "TZ",
+        "UTC",
+        "--setenv",
+        "LC_ALL",
+        "C.UTF-8",
+        "--setenv",
+        "OCAMLRUNPARAM",
+        "o=20,v=0x420",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+        "--",
+        "/translator",
+        "-backend",
+        "lean",
+        "-warnings-as-errors",
+        "-emit-json",
+        "-strict-joins",
+        "-split-files",
+        "-gen-lib-entry",
+        "-dest",
+        "/output",
+        "/whole303.llbc"
+      ],
+      "exit": 2,
+      "wall_seconds": 196.7338225440035,
+      "stop": null,
+      "stdout": {
+        "bytes": 43348,
+        "sha256": "487e54ac4f8c200de7e0edef1df2a691c85e70e621105aa33fbb1f6103c69f69"
+      },
+      "stderr": {
+        "bytes": 31058,
+        "sha256": "d85a4cfd3ffc9e7e40c2a660fc6ec71f1e488d7a0ffb58bb9fe73304d4ce67a5"
+      }
+    }
+  },
+  "whole_diagnostics": {
+    "progress": {
+      "Applied prepasses": [
+        1195,
+        1195
+      ],
+      "Translated globals": [
+        117,
+        529
+      ],
+      "Translated opaque functions": [
+        475,
+        475
+      ],
+      "Translated transparent functions": [
+        433,
+        557
+      ]
+    },
+    "primary_diagnostics": [
+      {
+        "message": "Can't end abstraction 8 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::hash::expr::{core::ops::function::FnMut<behavior_core::admit::hash::expr::closure#2<'0, '1>, (&'0 behavior_core::semantic::expr::Expr), &'1 [u8; 32]>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 236:33-236:44"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 8 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::hash::expr::{core::ops::function::FnMut<behavior_core::admit::hash::expr::closure#1<'0, '1>, (&'0 behavior_core::semantic::expr::Expr), &'1 [u8; 32]>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 232:33-232:44"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 25 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::closure#1<'0, '1, '2, '3>, (&'2 alloc::string::String), &'3 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 939:17-939:39"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 9 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module::{core::ops::function::FnMut<behavior_core::admit::typecheck::build_module::closure#3<'0, '1>, (&'0 alloc::string::String), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1605:21-1605:43"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 9 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module::{core::ops::function::FnMut<behavior_core::admit::typecheck::build_module::closure#2<'0, '1>, (&'0 behavior_core::commands::CommandField), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1601:46-1601:65"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 9 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::lifecycle::{core::ops::function::FnMut<behavior_core::admit::typecheck::lifecycle::closure<'0, '1>, (&'0 (alloc::string::String, behavior_core::semantic::types::Type)), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2027:25-2027:44"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 6 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::effect_target::{core::ops::function::FnOnce<behavior_core::admit::typecheck::effect_target::closure<'0, '1, '2>, (&'0 behavior_core::semantic::module::EntityItem), core::option::Option<&'1 behavior_core::semantic::types::Type>>}::call_once"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2225:18-2225:41"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1345:4-1353:5"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 12 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module::{core::ops::function::FnMut<behavior_core::admit::typecheck::build_module::closure<'0, '1, '2>, (&'0 behavior_core::wire::WDerived), (&'1 str, &'2 behavior_core::wire::WDerived)>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1343:29-1343:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::collect_candidate_dependencies::{core::ops::function::FnMut<behavior_core::admit::typecheck::collect_candidate_dependencies::closure#1<'0>, (&'0 alloc::string::String), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 161:44-161:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::closure#1<'0, '1, '2>, (&'2 alloc::string::String), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 548:75-548:84"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::resolve::params::{core::ops::function::FnMut<behavior_core::admit::resolve::params::closure#2<'0>, (&'0 behavior_core::semantic::module::Param), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/resolve.rs', lines 692:58-692:74"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 21 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::{core::ops::function::FnOnce<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::closure<'0, '1, '2, '3, '4>, (&'2 behavior_core::semantic::module::EntityItem), core::option::Option<&'3 behavior_core::semantic::types::Type>>}::call_once"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 465:30-465:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::closure<'0, '1, '2, '3, '4, '5>, (&'6 &'2 alloc::string::String), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 938:20-938:53"
+        ]
+      },
+      {
+        "message": "Joining region abstractions containing shared loans whose shared value contains borrows is not supported yet",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::projection"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1158:29-1167:33"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::closure#2<'0, '1, '2, '3, '4, '5>, (&'2 alloc::string::String), core::option::Option<(alloc::string::String, alloc::string::String)>>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 954:24-954:83"
+        ]
+      },
+      {
+        "message": "Nested borrows are not supported yet",
+        "owners": [
+          "behavior_core::admit::typecheck::lifecycle"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1995:16-2022:17"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 486:19-486:50"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue.",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 912:8-931:9"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::pretty::text_in::{core::ops::function::FnMut<behavior_core::pretty::text_in::closure<'0, '1, '2, '3>, (&'0 alloc::string::String), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/pretty.rs', lines 127:28-127:37"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::named_param"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 323:4-328:5"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::semantic::module::{behavior_core::semantic::module::EntityItem}::field_type"
+        ],
+        "source": [
+          "'crates/behavior-core/src/semantic/module.rs', lines 130:8-135:9"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::resolve::declarations"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/resolve.rs', lines 252:8-265:9"
+        ]
+      },
+      {
+        "message": "Unexpected",
+        "owners": [
+          "behavior_core::admit::hash::derived"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 411:9-413:30"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::pretty::text_in"
+        ],
+        "source": [
+          "'crates/behavior-core/src/pretty.rs', lines 202:16-206:17"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::resolve::params"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/resolve.rs', lines 674:31-674:60"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::lifecycle::{core::ops::function::FnMut<behavior_core::admit::typecheck::lifecycle::closure#4<'0, '1>, (&'0 (alloc::string::String, behavior_core::semantic::types::Type)), core::option::Option<(alloc::string::String, behavior_core::semantic::expr::Expr)>>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2061:24-2066:25"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::typecheck::derived_item"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2322:26-2322:59"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::derived_signature"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 131:14-133:61"
+        ]
+      },
+      {
+        "message": "Unsupported operation: &raw const (*_14.0) with_metadata(read _14.0.metadata)",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::finish_operator"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 771:17-771:30"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::bounds::historical_facts"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/bounds.rs', lines 246:26-248:25"
+        ]
+      },
+      {
+        "message": "Unexpected",
+        "owners": [
+          "behavior_core::admit::hash::expr"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 303:23-303:56"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::read_item"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2274:8-2274:12"
+        ]
+      },
+      {
+        "message": "Joining region abstractions containing shared loans whose shared value contains borrows is not supported yet",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::type_error"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 421:41-430:13"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::typecheck::rename_candidate::walk"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 71:16-73:17"
+        ]
+      }
+    ],
+    "loop_owners": [],
+    "mixed_groups": [],
+    "owner_families": {
+      "behavior_core::admit::hash": 4,
+      "behavior_core::admit::typecheck": 24,
+      "behavior_core::admit::resolve": 3,
+      "behavior_core::pretty::text_in": 2,
+      "behavior_core::semantic::module": 1,
+      "behavior_core::admit::bounds": 1
+    },
+    "terminal_exception": [
+      "exception Aeneas.Errors.CFailure(_)"
+    ]
+  },
+  "whole_removed": [
+    {
+      "message": "Internal error, please file an issue",
+      "owner": "behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::refs"
+    },
+    {
+      "message": "Unreachable",
+      "owner": "behavior_core::admit::hash::action_v2"
+    },
+    {
+      "message": "Unreachable",
+      "owner": "behavior_core::admit::hash::command_declaration"
+    },
+    {
+      "message": "Unreachable",
+      "owner": "behavior_core::admit::hash::command_emission"
+    },
+    {
+      "message": "Unreachable",
+      "owner": "behavior_core::admit::hash::module_v2"
+    },
+    {
+      "message": "Unreachable",
+      "owner": "behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::params"
+    },
+    {
+      "message": "Unreachable",
+      "owner": "behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::str"
+    }
+  ]
+}
