@@ -1,0 +1,9 @@
+# Stage 414 — Explicit domain separator in lifecycle hashing
+
+The staged Rust source places the one-byte separator in the generated encoder. It passes the borrowed tag, a one-byte array containing zero and the borrowed body to one streaming SHA-256 function. The three updates use the original order and borrow the original body. The staged tree `f10484ad107898a3bbf440d50a6019003875afd2` changes only `admit/hash.rs` relative to the integrated release.
+
+Strict extraction leaves the streaming SHA-256 function opaque and translates the actual caller, including construction of the zero byte. The ten generated encoding declarations from Stage 406 are byte-identical in the new scope. All three generated Lean modules pass checking. A fresh kernel checks three theorem roots and a closure of 4,861 declarations. The proofs derive the create and remove identity laws from the contract of the streaming function and the existing string and vector contracts. Both a changed separator in the expected theorem and a substituted proof fail. [Prior encoding proof](status-406-lifecycle-encoding-proof.md)
+
+The separately compiled staged source matches the full public outcomes of the integrated release over 184 original and generated modules. All 43 accepted lifecycle digests match their original preimages. Recomputing each digest with separator byte one produces a different result. The existing Core crate suite passes 568 tests with two existing ignores. [Native identity cases](status-404-lifecycle-identity-oracle.md)
+
+The mathematical refinement of the SHA-256 library and the surrounding lifecycle caller remain open. The staged digest change is a research candidate with scoped native and formal evidence. [Production-readiness matrix](readiness.md) · [Sources, proofs and verifier](evidence/lifecycle-digest414/)
