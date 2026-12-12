@@ -1,0 +1,10 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -98,6 +98,7 @@
+ 
+ /// The unit of an exact value.
+ #[derive(Debug, Clone, PartialEq, Eq)]
++#[cfg_attr(core038_analysis, aeneas::rename("ExactUnit"))]
+ pub enum Unit {
+     /// A dimensionless exact number (`Exact<Decimal>`), e.g. a ratio of two amounts.
+     Dimensionless,

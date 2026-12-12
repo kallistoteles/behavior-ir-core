@@ -1,0 +1,17 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -358,11 +358,12 @@
+             } else {
+                 let mut lifted = Vec::with_capacity(operands.len());
+                 for operand in operands {
+-                    lifted.push(if is_plain_int(operand) {
++                    let conversion = if is_plain_int(operand) {
+                         Conv::ToDecimal
+                     } else {
+                         Conv::Keep
+-                    });
++                    };
++                    lifted.push(conversion);
+                 }
+                 lifted
+             };
