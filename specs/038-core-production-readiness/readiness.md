@@ -344,6 +344,8 @@ Stage 398 proves exact first-supplied lookup, declaration order after the leadin
 
 Stage 404 independently reconstructs the exact native v1 preimages for 39 creation and four removal identities on the integrated release, with byte-identical results on the staged source. Whole lifecycle translation still stops at the creation-field join. [Native lifecycle identities](status-404-lifecycle-identity-oracle.md)
 
+Stage 406 proves the exact tagged v1 inputs at the digest boundary for the integrated release's generated create and remove identity encoders, under the named primitive contracts. Three kernel roots pass and three controls reject. [Lifecycle identity encoding](status-406-lifecycle-encoding-proof.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
