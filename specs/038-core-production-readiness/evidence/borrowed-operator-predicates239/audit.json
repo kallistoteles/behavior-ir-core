@@ -1,0 +1,1010 @@
+{
+  "format": "core038-borrowed-operator-predicates-v1",
+  "tree": {
+    "tested_variant_tree": "32b2eaa6e175a0bfc4388181837d14c12d880086",
+    "parent_tree": "1b96ce221e48f1b3b325c841c0720bff340571ea",
+    "type_source": {
+      "bytes": 23429,
+      "sha256": "029eb87042e348b06d4f91ded2d982b37a58d54b72bdcd29bd8e4ed131053fa2"
+    },
+    "parent_type_source": {
+      "bytes": 23349,
+      "sha256": "17140a0a0ca0c617539b6b7962ca1bed9dac3d3f2155e4c371e5a3b4bd9a7f01"
+    },
+    "type_blob": "75fbd8ee17df10b23dc6d78e14947fdbb2425407"
+  },
+  "whole_admission": {
+    "parent": {
+      "tree": "5b622774a8cf483724080b1951a6ce28367afd09",
+      "exit": 2,
+      "files": 0,
+      "total": 80,
+      "selector": [
+        {
+          "message": "Internal error, please file an issue",
+          "source": [
+            "'crates/behavior-core/src/semantic/types.rs', lines 457:36-457:61"
+          ],
+          "owners": [
+            "'behavior_core::semantic::types::exact_op_inner'"
+          ]
+        }
+      ],
+      "owner_counts": {
+        "behavior_core::admit::decode_failure": 3,
+        "behavior_core::admit::hash": 12,
+        "behavior_core::admit::resolve": 13,
+        "behavior_core::admit::typecheck": 25,
+        "behavior_core::admit::graph": 2,
+        "behavior_core::semantic::types": 7,
+        "behavior_core::pretty::text_in": 2,
+        "behavior_core::semantic::module": 1,
+        "behavior_core::admit::bounds": 1,
+        "behavior_core::wire::checked_wire_lengths": 1,
+        "behavior_core::wire::admission_json": 13
+      },
+      "mixed_groups": 0
+    },
+    "candidate": {
+      "tree": "32b2eaa6e175a0bfc4388181837d14c12d880086",
+      "exit": 137,
+      "files": 0,
+      "total": 51,
+      "selector": [],
+      "owner_counts": {
+        "behavior_core::admit::decode_failure": 2,
+        "behavior_core::admit::hash": 6,
+        "behavior_core::admit::resolve": 13,
+        "behavior_core::admit::typecheck": 21,
+        "behavior_core::admit::graph": 2,
+        "behavior_core::semantic::types": 4,
+        "behavior_core::pretty::text_in": 1,
+        "behavior_core::admit::bounds": 1,
+        "behavior_core::wire::checked_wire_lengths": 1
+      },
+      "mixed_groups": 0
+    }
+  },
+  "diagnostic_delta": {
+    "missing": [
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::semantic::types::exact_op_inner'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::pretty::text_in::{core::ops::function::FnMut<behavior_core::pretty::text_in::closure<'0, '1, '2, '3>, (&'0 alloc::string::String), &'1 str>}::call_mut'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unsupported operation: &raw const (*(*_1)._0) with_metadata(read (*_1)._0.metadata)",
+        "owners": [
+          "'behavior_core::semantic::types::type_of_op::{core::ops::function::Fn<behavior_core::semantic::types::type_of_op::closure<'0, '1, '2>, (), core::result::Result<(&'0 behavior_core::semantic::types::Type, &'1 behavior_core::semantic::types::Type), behavior_core::semantic::types::TypeCode>>}::call'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::typecheck::named_param'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::semantic::module::{behavior_core::semantic::module::EntityItem}::field_type'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unexpected",
+        "owners": [
+          "'behavior_core::admit::hash::derived'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::str'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::refs'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "'behavior_core::semantic::types::exact_op'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::typecheck::lifecycle::{core::ops::function::FnMut<behavior_core::admit::typecheck::lifecycle::closure#4<'0, '1>, (&'0 (alloc::string::String, behavior_core::semantic::types::Type)), core::option::Option<(alloc::string::String, behavior_core::semantic::expr::Expr)>>}::call_mut'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::decode_failure::{core::ops::function::FnMut<behavior_core::admit::decode_failure::closure<'0, '1>, ((usize, &'0 (&'1 str, behavior_core::wire::ModuleDecoderProfile))), alloc::string::String>}::call_mut'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::admit::typecheck::derived_signature'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_btreemap_string_wexpr'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::hash::command_emission'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wderived'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_winvariant'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wglobalinvariant'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wconstraint'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_waction'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wread'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wcond'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_weffect'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wlifecycle'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wcommandemission'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_wexpr'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "'behavior_core::wire::admission_json::encode_vec_tuple_string_wexpr'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::typecheck::rename_candidate::walk'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "'behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::params'"
+        ],
+        "count": 1
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "'behavior_core::admit::hash::projection'"
+        ],
+        "count": 1
+      }
+    ],
+    "new": [],
+    "both": 51
+  },
+  "focus": {
+    "run": {
+      "test_tree": "32b2eaa6e175a0bfc4388181837d14c12d880086",
+      "root": [
+        [
+          "behavior_core::semantic::types::exact_op_inner",
+          [
+            "Structured"
+          ]
+        ]
+      ],
+      "source": {
+        "bytes": 23429,
+        "sha256": "029eb87042e348b06d4f91ded2d982b37a58d54b72bdcd29bd8e4ed131053fa2"
+      },
+      "input": {
+        "bytes": 2499058,
+        "sha256": "5b7e7cf742a694d5076d8df3e5c57608ae1832000e71e5f795d1189d1c1e0252"
+      },
+      "compiler": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "exit": 2,
+      "products": {}
+    },
+    "diagnostics": {
+      "primary": [
+        {
+          "message": "Internal error",
+          "source": [
+            "'crates/behavior-core/src/semantic/types.rs', lines 125:23-125:32"
+          ],
+          "owners": []
+        }
+      ],
+      "categories": {
+        "Internal error": 1
+      },
+      "reported_owner_counts": {},
+      "mixed_recursive_groups": 0,
+      "observed_progress": {
+        "Applied prepasses": [
+          90,
+          90
+        ],
+        "Translated globals": [
+          10,
+          10
+        ],
+        "Translated transparent functions": [
+          23,
+          23
+        ]
+      }
+    }
+  },
+  "original_match_reconstructed": true,
+  "previous_exact_selector": {
+    "run": {
+      "test_tree": "1b96ce221e48f1b3b325c841c0720bff340571ea",
+      "root": [
+        [
+          "behavior_core::semantic::types::exact_op_inner",
+          [
+            "Structured"
+          ]
+        ]
+      ],
+      "source": {
+        "bytes": 23349,
+        "sha256": "17140a0a0ca0c617539b6b7962ca1bed9dac3d3f2155e4c371e5a3b4bd9a7f01"
+      },
+      "input": {
+        "bytes": 2605926,
+        "sha256": "d88344038f3efa3b9b57292e45a7cf99888f12c1e519bdbb2319db6c0a9f1d56"
+      },
+      "compiler": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "exit": 2,
+      "products": {}
+    },
+    "diagnostics": {
+      "primary": [
+        {
+          "message": "Not allowed to expand enumerations with several variants",
+          "source": [
+            "'crates/behavior-core/src/semantic/types.rs', lines 410:15-410:70"
+          ],
+          "owners": [
+            "'behavior_core::semantic::types::exact_op_inner'"
+          ]
+        }
+      ],
+      "categories": {
+        "Not allowed to expand enumerations with several variants": 1
+      },
+      "reported_owner_counts": {
+        "behavior_core::semantic::types": 1
+      },
+      "mixed_recursive_groups": 0,
+      "observed_progress": {
+        "Applied prepasses": [
+          88,
+          88
+        ],
+        "Translated globals": [
+          10,
+          10
+        ],
+        "Translated transparent functions": [
+          20,
+          21
+        ]
+      }
+    }
+  },
+  "predicate_leaves": {
+    "run": {
+      "test_tree": "32b2eaa6e175a0bfc4388181837d14c12d880086",
+      "root": [
+        [
+          "behavior_core::semantic::types::is_exact_ratio",
+          [
+            "Structured"
+          ]
+        ],
+        [
+          "behavior_core::semantic::types::is_exact_type",
+          [
+            "Structured"
+          ]
+        ]
+      ],
+      "source": {
+        "bytes": 23429,
+        "sha256": "029eb87042e348b06d4f91ded2d982b37a58d54b72bdcd29bd8e4ed131053fa2"
+      },
+      "input": {
+        "bytes": 208196,
+        "sha256": "db65270234ea9bce5af629e8c4e1b216f8f4b1fe78d460d6c46fb0a9129525b3"
+      },
+      "compiler": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "exit": 0,
+      "products": {
+        "Funs.lean": {
+          "bytes": 2314,
+          "sha256": "e410af8ec2414d6cbfd6d708d3aacbcc04c034c94188c1f0bef937f340234c1f"
+        },
+        "Translate-predicates239.lean": {
+          "bytes": 50,
+          "sha256": "20afefe557a740108ed4a661371dd36fc30f3daa82e38c896b7865711b2fe41d"
+        },
+        "Types.lean": {
+          "bytes": 2685,
+          "sha256": "8a76729830d21c1daa3fac5234c50307da87d5fc4c575a36cc074767a408b1ce"
+        },
+        "TypesExternal_Template.lean": {
+          "bytes": 998,
+          "sha256": "0ec7fa7b57c565dfddbdb9c4406fc85becc56ae5bcd29ad23348716c819274c2"
+        },
+        "translation.json": {
+          "bytes": 3234,
+          "sha256": "698fc317250054a727cbce79831c28068956659eb38015f2aba9ce5fc2e53e20"
+        }
+      }
+    },
+    "diagnostics": {
+      "primary": [],
+      "categories": {},
+      "reported_owner_counts": {},
+      "mixed_recursive_groups": 0,
+      "observed_progress": {
+        "Applied prepasses": [
+          21,
+          21
+        ],
+        "Translated globals": [
+          0,
+          0
+        ],
+        "Translated transparent functions": [
+          2,
+          2
+        ]
+      }
+    },
+    "proof": {
+      "normalization": {
+        "input": {
+          "bytes": 208196,
+          "sha256": "db65270234ea9bce5af629e8c4e1b216f8f4b1fe78d460d6c46fb0a9129525b3"
+        },
+        "compiler": {
+          "bytes": 51553864,
+          "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+        },
+        "exit": 0,
+        "products": {
+          "Funs.lean": {
+            "bytes": 2304,
+            "sha256": "03f21dde854da1a73c6db2e05604a762e27394d2d3b5e7c5dd6bac5760a9ca26"
+          },
+          "Predicates239.lean": {
+            "bytes": 40,
+            "sha256": "6f9941e1fdaa6b7a4b699cf14d3ac2d8db131e8923cfc62a563518dc3382264f"
+          },
+          "Types.lean": {
+            "bytes": 2675,
+            "sha256": "6e56568d4d5cb7eacfc7c9eb5760572d270db61184e1a51b75f639c072403783"
+          },
+          "TypesExternal_Template.lean": {
+            "bytes": 998,
+            "sha256": "0ec7fa7b57c565dfddbdb9c4406fc85becc56ae5bcd29ad23348716c819274c2"
+          },
+          "translation.json": {
+            "bytes": 3234,
+            "sha256": "698fc317250054a727cbce79831c28068956659eb38015f2aba9ce5fc2e53e20"
+          }
+        }
+      },
+      "binding": {
+        "tree": "32b2eaa6e175a0bfc4388181837d14c12d880086",
+        "generated": {
+          "Types.lean": {
+            "bytes": 2675,
+            "sha256": "6e56568d4d5cb7eacfc7c9eb5760572d270db61184e1a51b75f639c072403783"
+          },
+          "Funs.lean": {
+            "bytes": 2304,
+            "sha256": "03f21dde854da1a73c6db2e05604a762e27394d2d3b5e7c5dd6bac5760a9ca26"
+          }
+        },
+        "representation": {
+          "bytes": 259,
+          "sha256": "df188abcc05a8b36fc028fd73b6d3bed48ebb0b2d71551fa2d2ab4e4373b142f"
+        },
+        "negative_source": {
+          "bytes": 2305,
+          "sha256": "4af3cb84d899a7eefa18aed20b6e353e388fb50b6515d3e482244cbe78c33490"
+        },
+        "rejected": {
+          "bytes": 325,
+          "sha256": "2d330e1b7542edb3c2f5ef75a1c175376d79c73efecee7a037dfb0e608146f04"
+        }
+      },
+      "kernel": {
+        "roots": 4,
+        "dependency_closure": 2508,
+        "program": {
+          "bytes": 2918,
+          "sha256": "609b6109f87f69e22e797cbe385a74320d42b1138ed5a84d89c713fd95bf416c"
+        },
+        "positive": {
+          "exit": 0,
+          "elapsed_seconds": 8.989031035998778,
+          "argv": [
+            "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+            "-j2",
+            "-s131072",
+            "-M6144",
+            "-DwarningAsError=true",
+            "--run",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/project/ReplayExactPredicates.lean"
+          ],
+          "log": {
+            "bytes": 118,
+            "sha256": "0773d27483e6fc5307e3ca4da0518369ae62a5eef904b1063b6fe3b8ae7ada64"
+          }
+        },
+        "negative": {
+          "exit": 1,
+          "elapsed_seconds": 8.911630388000049,
+          "argv": [
+            "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+            "-j2",
+            "-s131072",
+            "-M6144",
+            "-DwarningAsError=true",
+            "--run",
+            "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/project/ReplayExactPredicates.lean",
+            "--wrong-proof"
+          ],
+          "log": {
+            "bytes": 663,
+            "sha256": "93e2870baa9b5722f087f95558276ad02c10e0ab620a79220d29ead15be1378d"
+          }
+        }
+      }
+    }
+  },
+  "integer_tag": {
+    "tree": {
+      "tested_variant_tree": "efa19a97fc07c6feb070ca4680a8dd558ef4742b",
+      "parent_tree": "32b2eaa6e175a0bfc4388181837d14c12d880086",
+      "type_source": {
+        "bytes": 23495,
+        "sha256": "cb75e1bef1bc92fbbe46c7d96bf47af466740a04e3f161b7d6b57948d0f30864"
+      },
+      "parent_type_source": {
+        "bytes": 23429,
+        "sha256": "029eb87042e348b06d4f91ded2d982b37a58d54b72bdcd29bd8e4ed131053fa2"
+      },
+      "type_blob": "327fec7dfbab166c3636840ad1ce6cac0e89aefc"
+    },
+    "focus": {
+      "run": {
+        "test_tree": "efa19a97fc07c6feb070ca4680a8dd558ef4742b",
+        "root": [
+          [
+            "behavior_core::semantic::types::exact_op_inner",
+            [
+              "Structured"
+            ]
+          ]
+        ],
+        "source": {
+          "bytes": 23495,
+          "sha256": "cb75e1bef1bc92fbbe46c7d96bf47af466740a04e3f161b7d6b57948d0f30864"
+        },
+        "input": {
+          "bytes": 2302369,
+          "sha256": "42d24c57c6f7fdbe6fef789738eae3ee3a585796387f8b17dd174bd33efec393"
+        },
+        "compiler": {
+          "bytes": 51553864,
+          "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+        },
+        "exit": 0,
+        "products": {
+          "Exact239int.lean": {
+            "bytes": 38,
+            "sha256": "161d8b65ae4643333a0ce21d863fff3191183c9b25b31db9c0e9f9ff108fc4dc"
+          },
+          "Funs.lean": {
+            "bytes": 58775,
+            "sha256": "b6eda41355834483d2fbd1582409b6e5ae5ac27bd0249ab08428778966a803ad"
+          },
+          "FunsExternal_Template.lean": {
+            "bytes": 4072,
+            "sha256": "90c0189c0235599a3350ae9b834eafcf918af0cc60105040b6f4d34f437c5cf7"
+          },
+          "Types.lean": {
+            "bytes": 6166,
+            "sha256": "8e0b3dfcca48219564faa47d64c8c5a5a95307964e146fd3bc1d384b1c34da97"
+          },
+          "TypesExternal_Template.lean": {
+            "bytes": 1315,
+            "sha256": "8d895290df46f9b7a008726d95affc9c0c7451c6ab2116cd72476ea409b72493"
+          },
+          "translation.json": {
+            "bytes": 20214,
+            "sha256": "c3fe1f9c84e7b0af6913b7480d3869402c24b3ac4ab6043b41670faa9c6bdfdd"
+          }
+        }
+      },
+      "diagnostics": {
+        "primary": [],
+        "categories": {},
+        "reported_owner_counts": {},
+        "mixed_recursive_groups": 0,
+        "observed_progress": {
+          "Applied prepasses": [
+            81,
+            81
+          ],
+          "Translated globals": [
+            7,
+            7
+          ],
+          "Translated transparent functions": [
+            18,
+            18
+          ]
+        }
+      }
+    },
+    "lean_compilation": {
+      "TypesExternal": {
+        "exit": 0,
+        "elapsed_seconds": 2.5291709159973834,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "-R",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/compiled/Exact239int/TypesExternal.olean",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project/Exact239int/TypesExternal.lean"
+        ],
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "source": {
+          "bytes": 257,
+          "sha256": "30b9be964dc51d28b7e305858a04a761cdc13fd8734bd7f271a56c25fe9fd3e7"
+        },
+        "product": {
+          "bytes": 4200,
+          "sha256": "4e8ec18a033a6bbd0782d6198b7064d8141bbc4ac084058e65dec6d7e3ca440f"
+        }
+      },
+      "Types": {
+        "exit": 0,
+        "elapsed_seconds": 3.081386925998231,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "-R",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/compiled/Exact239int/Types.olean",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project/Exact239int/Types.lean"
+        ],
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "source": {
+          "bytes": 6166,
+          "sha256": "8e0b3dfcca48219564faa47d64c8c5a5a95307964e146fd3bc1d384b1c34da97"
+        },
+        "product": {
+          "bytes": 523776,
+          "sha256": "515cd5885caeed91bdd1f18b5f6f23cc7f52e392b6f31c41753d1f2389073d3e"
+        }
+      },
+      "FunsExternal": {
+        "exit": 0,
+        "elapsed_seconds": 2.7306620389972522,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "-R",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/compiled/Exact239int/FunsExternal.olean",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project/Exact239int/FunsExternal.lean"
+        ],
+        "log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "source": {
+          "bytes": 1247,
+          "sha256": "b3ad4a54696e5615d550c370360860dd447542313e4bdb1ad8b56bd76e44efb0"
+        },
+        "product": {
+          "bytes": 41528,
+          "sha256": "76ac525d703634b620eaf4ff0b228b50ae35f4ea7e67ac8098ebb72cba024dd2"
+        }
+      },
+      "Funs": {
+        "exit": 1,
+        "elapsed_seconds": 5.84506799799783,
+        "argv": [
+          "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+          "-j2",
+          "-s131072",
+          "-M6144",
+          "-DwarningAsError=true",
+          "-R",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project",
+          "-o",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/compiled/Exact239int/Funs.olean",
+          "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/project/Exact239int/Funs.lean"
+        ],
+        "log": {
+          "bytes": 25767,
+          "sha256": "9e21728aeb817dfe93a6b76e2910c330b7f4412ddb3024c64937dcc70f9c54be"
+        },
+        "source": {
+          "bytes": 58775,
+          "sha256": "b6eda41355834483d2fbd1582409b6e5ae5ac27bd0249ab08428778966a803ad"
+        }
+      }
+    },
+    "native": {
+      "matrix": {
+        "tests": 198672,
+        "source": {
+          "bytes": 4107,
+          "sha256": "ea0e85404096a2641c050111070e06f91d6dc301bbdf67ce836efbed2132491c"
+        },
+        "arms": {
+          "parent": {
+            "core": {
+              "bytes": 15700488,
+              "sha256": "6b69d665679873aab7d462a4eda7420c437c3893284825c2ca0fdf8f9687227a"
+            },
+            "binary": {
+              "bytes": 4915576,
+              "sha256": "fc5ec8e5325e9d95d3f97d0287948a198c5f2bb2a5fbac9cddddcd86bafa565b"
+            },
+            "run": {
+              "exit": 0,
+              "elapsed_seconds": 0.12539036700036377,
+              "argv": [
+                "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/typed-parent"
+              ],
+              "log": {
+                "bytes": 5408249,
+                "sha256": "fe26abe4c3ddcbd25f669bfa5199a3c39c64110a3abb97a34796a41a22c514fd"
+              }
+            }
+          },
+          "candidate": {
+            "core": {
+              "bytes": 15701196,
+              "sha256": "26f0a301785f6858f76b320c70d235975dd6bda892e08f4a62c628253e289684"
+            },
+            "binary": {
+              "bytes": 4915408,
+              "sha256": "30fda2443c672697f938bd427a72e948b19406bf565aa2305d3be0dc09970b70"
+            },
+            "run": {
+              "exit": 0,
+              "elapsed_seconds": 0.08264402799977688,
+              "argv": [
+                "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/typed-candidate"
+              ],
+              "log": {
+                "bytes": 5408249,
+                "sha256": "fe26abe4c3ddcbd25f669bfa5199a3c39c64110a3abb97a34796a41a22c514fd"
+              }
+            }
+          }
+        },
+        "original_types": {
+          "bytes": 23429,
+          "sha256": "029eb87042e348b06d4f91ded2d982b37a58d54b72bdcd29bd8e4ed131053fa2"
+        },
+        "candidate_types": {
+          "bytes": 23495,
+          "sha256": "cb75e1bef1bc92fbbe46c7d96bf47af466740a04e3f161b7d6b57948d0f30864"
+        },
+        "control": {
+          "variant": {
+            "core": {
+              "bytes": 15702970,
+              "sha256": "81373734ec5e5b43081b3eae34f0de5ee92c595052aba9d5e6d3301dd7845b04"
+            },
+            "binary": {
+              "bytes": 4915432,
+              "sha256": "fa9ba3c8c73be753f01ee2993eaf688b638007fb6021109556930a552988ded5"
+            },
+            "run": {
+              "exit": 0,
+              "elapsed_seconds": 0.11849413799791364,
+              "argv": [
+                "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/typed-mutant"
+              ],
+              "log": {
+                "bytes": 5408314,
+                "sha256": "d3670db7eba180bcc1fe3949cad524e68f3c66d0db3e75e014dbef25058df041"
+              }
+            }
+          },
+          "source": {
+            "bytes": 23511,
+            "sha256": "645e9f25e4926b276b664838438ef3916781b20e091b3deded6e406b0b608b89"
+          },
+          "changed_outcomes": 23,
+          "witness": [
+            66423,
+            "8 2 11 Ok((Exact(Nominal(NominalInfo { name: \"Money\", underlying: Decimal, ops: 15, scale: Some(2), hash: [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17] })), [Keep, Keep]))",
+            "8 2 11 Ok((Nominal(NominalInfo { name: \"Money\", underlying: Decimal, ops: 15, scale: Some(2), hash: [17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17, 17] }), [Keep, Keep]))"
+          ]
+        }
+      },
+      "libraries": {
+        "parent": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/native-target/release/libbehavior_core.rlib",
+          "pin": {
+            "bytes": 15700488,
+            "sha256": "6b69d665679873aab7d462a4eda7420c437c3893284825c2ca0fdf8f9687227a"
+          }
+        },
+        "candidate": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/native-target/release/libbehavior_core.rlib",
+          "pin": {
+            "bytes": 15701196,
+            "sha256": "26f0a301785f6858f76b320c70d235975dd6bda892e08f4a62c628253e289684"
+          }
+        },
+        "mutant": {
+          "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239_plain_int/mutation-target/release/libbehavior_core.rlib",
+          "pin": {
+            "bytes": 15702970,
+            "sha256": "81373734ec5e5b43081b3eae34f0de5ee92c595052aba9d5e6d3301dd7845b04"
+          }
+        }
+      },
+      "module_cases": 202,
+      "graphs": 512,
+      "focused_tests": 91
+    }
+  },
+  "native": {
+    "matrix": {
+      "tests": 198672,
+      "source": {
+        "bytes": 4107,
+        "sha256": "ea0e85404096a2641c050111070e06f91d6dc301bbdf67ce836efbed2132491c"
+      },
+      "arms": {
+        "parent": {
+          "core": {
+            "bytes": 15701806,
+            "sha256": "8f3ee063976e979dbeeff0e4c3f643bd06f176a5fc20a0e787b47c4478ccb742"
+          },
+          "binary": {
+            "bytes": 4915600,
+            "sha256": "c5cce115307abaff3b653b476a3e5efc7ff9515d731097bde98ff55b42b08ba8"
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 0.06719437599895173,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/typed-parent"
+            ],
+            "log": {
+              "bytes": 5408249,
+              "sha256": "fe26abe4c3ddcbd25f669bfa5199a3c39c64110a3abb97a34796a41a22c514fd"
+            }
+          }
+        },
+        "candidate": {
+          "core": {
+            "bytes": 15700488,
+            "sha256": "6b69d665679873aab7d462a4eda7420c437c3893284825c2ca0fdf8f9687227a"
+          },
+          "binary": {
+            "bytes": 4915576,
+            "sha256": "cecad2d1e275c97cd0ec00e9f05f2ed872c4e1ac7f343558fc58330b9f1cc22f"
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 0.06784675100061577,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/typed-candidate"
+            ],
+            "log": {
+              "bytes": 5408249,
+              "sha256": "fe26abe4c3ddcbd25f669bfa5199a3c39c64110a3abb97a34796a41a22c514fd"
+            }
+          }
+        }
+      },
+      "original_types": {
+        "bytes": 23349,
+        "sha256": "17140a0a0ca0c617539b6b7962ca1bed9dac3d3f2155e4c371e5a3b4bd9a7f01"
+      },
+      "candidate_types": {
+        "bytes": 23429,
+        "sha256": "029eb87042e348b06d4f91ded2d982b37a58d54b72bdcd29bd8e4ed131053fa2"
+      },
+      "control": {
+        "variant": {
+          "core": {
+            "bytes": 15702028,
+            "sha256": "e12cd185be6d7736a0dc06bb7eee2183c8b7664c71a5341a05a3aa47941d3212"
+          },
+          "binary": {
+            "bytes": 4915600,
+            "sha256": "d5b6abb5af4d6f943306cf94f5680c1892620d288e009c2a810e6f76957bdaa5"
+          },
+          "run": {
+            "exit": 0,
+            "elapsed_seconds": 0.0704598829979659,
+            "argv": [
+              "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/typed-mutant"
+            ],
+            "log": {
+              "bytes": 5416946,
+              "sha256": "4caa787cfd055f601a132378e10dc563a8046cd0c68b91783bbab10d99666217"
+            }
+          }
+        },
+        "source": {
+          "bytes": 23411,
+          "sha256": "da4f39fd565e207f21e2e60305361cace4dbc8ddc58ae4219523924406e17fce"
+        },
+        "changed_outcomes": 39,
+        "witness": [
+          175048,
+          "21 13 Err(TypeMismatch)",
+          "21 13 Ok((Exact(Nominal(NominalInfo { name: \"Unscaled\", underlying: Decimal, ops: 0, scale: None, hash: [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32] })), [Keep]))"
+        ]
+      }
+    },
+    "libraries": {
+      "parent": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission238_scalar/native-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15701806,
+          "sha256": "8f3ee063976e979dbeeff0e4c3f643bd06f176a5fc20a0e787b47c4478ccb742"
+        }
+      },
+      "candidate": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/native-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15700488,
+          "sha256": "6b69d665679873aab7d462a4eda7420c437c3893284825c2ca0fdf8f9687227a"
+        }
+      },
+      "mutant": {
+        "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/admission239/mutation-target/release/libbehavior_core.rlib",
+        "pin": {
+          "bytes": 15702028,
+          "sha256": "e12cd185be6d7736a0dc06bb7eee2183c8b7664c71a5341a05a3aa47941d3212"
+        }
+      }
+    },
+    "module_cases": 202,
+    "graphs": 512,
+    "focused_tests": 91
+  }
+}

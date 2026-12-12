@@ -1,0 +1,42 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -370,6 +370,14 @@
+     }))
+ }
+ 
++fn is_exact_type(t: &Type) -> bool {
++    matches!(t, Type::Exact(_))
++}
++
++fn is_exact_ratio(t: &Type) -> bool {
++    matches!(t, Type::Exact(Unit::Dimensionless))
++}
++
+ fn exact_op_inner(sig: &OpSig, operands: &[Type]) -> Option<Typed> {
+     use TypeCode::*;
+     let keep2 = || vec![Conv::Keep, Conv::Keep];
+@@ -406,10 +414,7 @@
+                 _ => Err(TypeMismatch),
+             })
+         }
+-        (OpSig::Wrap(n), 1)
+-            if matches!(operands[0], Type::Exact(Unit::Dimensionless))
+-                && n.underlying == Prim::Decimal =>
+-        {
++        (OpSig::Wrap(n), 1) if is_exact_ratio(&operands[0]) && n.underlying == Prim::Decimal => {
+             Some(Ok((exact_of(n), vec![Conv::Keep])))
+         }
+         (OpSig::Cmp(_), _) if !cmp_engaged => None,
+@@ -499,10 +504,10 @@
+             })
+         }
+         // Erasing the nominal unit of an exact value is not an implicit coercion (research R2).
+-        (OpSig::Unwrap | OpSig::Some, 1) if matches!(operands[0], Type::Exact(_)) => {
++        (OpSig::Unwrap | OpSig::Some, 1) if is_exact_type(&operands[0]) => {
+             Some(Err(LossyConversion))
+         }
+-        (OpSig::ValueOr, 2) if matches!(operands[1], Type::Exact(_)) => Some(Err(LossyConversion)),
++        (OpSig::ValueOr, 2) if is_exact_type(&operands[1]) => Some(Err(LossyConversion)),
+         _ if any_exact => Some(Err(TypeMismatch)),
+         _ => None,
+     }

@@ -1,0 +1,31 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -378,6 +378,10 @@
+     matches!(t, Type::Exact(Unit::Dimensionless))
+ }
+ 
++fn is_plain_int(t: &Type) -> bool {
++    matches!(t, Type::Int)
++}
++
+ fn exact_op_inner(sig: &OpSig, operands: &[Type]) -> Option<Typed> {
+     use TypeCode::*;
+     let keep2 = || vec![Conv::Keep, Conv::Keep];
+@@ -406,7 +410,7 @@
+             let a = &operands[0];
+             Some(match kind(a) {
+                 // An integer is on every grid (range-checked at runtime).
+-                _ if *a == Type::Int => Ok((Type::Nominal(n.clone()), vec![Conv::ToDecimal])),
++                _ if is_plain_int(a) => Ok((Type::Nominal(n.clone()), vec![Conv::ToDecimal])),
+                 // Attaching the unit to an exact ratio is lossless (the result stays exact).
+                 K::Ratio => Ok((exact_of(n), vec![Conv::Keep])),
+                 // A decimal or exact value may be off the grid: narrowing needs a rescale.
+@@ -459,7 +463,7 @@
+             let b = &operands[1];
+             Some(match (kind(a), kind(b)) {
+                 (K::Unit(n, e), K::Num) | (K::Num, K::Unit(n, e)) => {
+-                    let scalar_is_int = *a == Type::Int || *b == Type::Int;
++                    let scalar_is_int = is_plain_int(a) || is_plain_int(b);
+                     if !n.has(ops::SCALE) {
+                         Err(OpNotAllowed)
+                     } else if !e && scalar_is_int && n.scale.is_some() {
