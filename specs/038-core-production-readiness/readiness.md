@@ -208,6 +208,8 @@ Stage 222 repeats fresh-process recovery after 1, 8, 32 and 128 operations in al
 
 Stage 223 rebinds three archived lifecycle drivers to the optimized guarded Journal source. Sixteen process outcomes and 48 complete original membership observations pass the native and independent checks. [Lifecycle controls](status-223-guarded-journal-lifecycle-controls.md)
 
+Stage 224 checks preservation of the original response bytes from a typed Journal document through Session recovery and acknowledged delivery. Four fresh-process responses match the originals. Two JSON-equivalent changes are rejected without output or any journal change. [Exact recovered replies](status-224-exact-recovered-replies.md)
+
 ## Immediate implementation boundary
 
 The complete native product already works in the tested scenarios; actual-source correspondence and the full latency target remain major unfinished requirements. Whole admission extraction090 contains1240 functions and694 local Structured bodies across18 exact source files. Aeneas exits2 on Iterator associated-type constraints. Separate roots reproduce eight further missing method-model fields; six translation exits0 do not establish proof and include external axiom templates. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
