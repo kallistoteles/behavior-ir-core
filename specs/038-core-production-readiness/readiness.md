@@ -1,8 +1,10 @@
 # Current production-readiness assessment
 
-**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-11. Historical checkpoints describe their own sources.
+**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-12. Historical checkpoints describe their own sources.
 
 [Current candidate acceptance](status-225-current-candidate-acceptance.md) · [Historical Stage 206 audit](status-206-current-release-audit.md) · [Current latency criterion](status-208-resident-latency-target.md)
+
+The production-readiness target for complete resident LegacySync operations is **p95 ≤ 65 ms in each frozen workload cell**. The guarded Journal candidate passes all five measured cohorts on the ext4 guest, with a highest p95 of 62.10 ms. Continue qualifying this candidate for release. The latency check still needs reproduction on the intended deployment configuration. [SC-005](spec.md#success-criteria) · [Measured cohorts](status-221-guarded-journal-resident-latency.md)
 
 The earlier Native954 checkpoint used [this source inventory](evidence/source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json),1631 files. [Quality022](evidence/current-native-quality-022.json) completes the13 unchanged applicable canonical gates on that source:2000 Rust pass occurrences,42 Python checks and150 public-surface items. The34 preexisting ignored occurrences are retained as such. This is native quality evidence, not whole-source proof or release acceptance.
 
