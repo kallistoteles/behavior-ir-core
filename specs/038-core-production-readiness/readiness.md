@@ -402,9 +402,11 @@ Stage 491 compares the recursive trial directly with the integrated release on 3
 
 Stage 492 moves the sole strict recursive translator diagnostic from derived-argument checking to the membership literal loop and binds 14 actual call routes. The trial agrees with 432 complete integrated-release observations, plus 356 prior comparisons and all 39 targeted tests. [Ordered derived-call admission](status-492-derived-admission-order.md)
 
+Stage 493 proves the actual ordered derived-argument scanner on the isolated trial. Ten roots pass fresh kernel replay, including first refusal and complete refusal payloads under named library primitives. A separate recursive trial reproduces 432 release cases and 39 tests and localizes the membership and rescale diagnostics. [Actual derived-argument proof](status-493-ordered-argument-proof.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. On the admission proof, the operator routes, error products and Count result are linked under the named child expression and query obligations. The latest strict recursive acquisition localizes one primary translator diagnostic in the membership literal loop. [Current recursive result](status-492-derived-admission-order.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. On the admission proof, the operator routes, error products and Count result are linked under the named child expression and query obligations. The derived-argument scanner has a checked ordered refusal theorem; recursive caller composition still requires the membership and rescale translation joins. [Current recursive result](status-493-ordered-argument-proof.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
