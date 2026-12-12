@@ -1,0 +1,580 @@
+{
+  "format": "core038.integrated-projection-validation261.v1",
+  "source": {
+    "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+  },
+  "quality": {
+    "receipt": {
+      "phase": "canonical",
+      "pid": 460037,
+      "status": "finished",
+      "exit": 0,
+      "stop": null,
+      "peak_bytes": 3119263744,
+      "wall_seconds": 1428.1930385969972,
+      "wall_limit_seconds": 3000
+    },
+    "steps": {
+      "cargo fmt": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "clippy": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "cargo test": {
+        "passed": 1797,
+        "ignored": 29
+      },
+      "prepared state work": {
+        "passed": 15,
+        "ignored": 0
+      },
+      "incremental validation work": {
+        "passed": 55,
+        "ignored": 5
+      },
+      "cargo build": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "determinism check": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "boundary": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "public surface": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "external consumer": {
+        "passed": 143,
+        "ignored": 0
+      },
+      "workflows": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "terms": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "script tests": {
+        "passed": 0,
+        "ignored": 0
+      },
+      "OK": {
+        "passed": 0,
+        "ignored": 0
+      }
+    },
+    "locked_metadata": {
+      "workspace": {
+        "bytes": 635660,
+        "sha256": "2fc6af45e8c36652e9a328340c149cd76b636c4c13897d049a471c2dd2cfa2fb"
+      },
+      "consumer": {
+        "bytes": 466172,
+        "sha256": "7926c7feb68eb1c4b0dda6c4474d96a7cc3f37b4b44598efb98e6094c6ffb296"
+      }
+    }
+  },
+  "resident": {
+    "format": "core038.admitted-projection-latency258.v1",
+    "source": {
+      "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+    },
+    "p95_limit_ns": 65000000,
+    "calculated_passes": 5,
+    "measured_trials": 5,
+    "trials": [
+      {
+        "trial": "01-smoke-candidate",
+        "case": "smoke",
+        "config": [
+          2,
+          8,
+          0,
+          2
+        ],
+        "p50_ns": 22881271,
+        "p95_ns": 23384383,
+        "smoke": true,
+        "p95_target_met": null,
+        "products": 21,
+        "observations": 2,
+        "recoveries_without_append": 1,
+        "cold_recovery_ns": 58886585,
+        "establishment_ns": 32081152,
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 22881271,
+            "95": 23384383
+          },
+          "prepare_ns": {
+            "50": 1144112,
+            "95": 1236892
+          },
+          "commit_with_recovery_ns": {
+            "50": 18239658,
+            "95": 18674344
+          },
+          "delivery_ns": {
+            "50": 3416677,
+            "95": 3463633
+          },
+          "audit_ns": {
+            "50": 68544967,
+            "95": 68773881
+          },
+          "reference_ns": {
+            "50": 68517904,
+            "95": 96436646
+          },
+          "product_plus_audit_ns": {
+            "50": 91655152,
+            "95": 91929350
+          }
+        },
+        "history_acquisition_ns": 131963177,
+        "peak_sampled_memory": {}
+      },
+      {
+        "trial": "02-n2-h8-candidate",
+        "case": "n2-h8",
+        "config": [
+          2,
+          8,
+          8,
+          128
+        ],
+        "p50_ns": 22637296,
+        "p95_ns": 24284821,
+        "smoke": false,
+        "p95_target_met": true,
+        "products": 692,
+        "observations": 136,
+        "recoveries_without_append": 1,
+        "cold_recovery_ns": 598221762,
+        "establishment_ns": 31900901,
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 22637296,
+            "95": 24284821
+          },
+          "prepare_ns": {
+            "50": 1237497,
+            "95": 1401723
+          },
+          "commit_with_recovery_ns": {
+            "50": 17743602,
+            "95": 18712411
+          },
+          "delivery_ns": {
+            "50": 3469379,
+            "95": 4463589
+          },
+          "audit_ns": {
+            "50": 69340959,
+            "95": 71970944
+          },
+          "reference_ns": {
+            "50": 69184068,
+            "95": 73428755
+          },
+          "product_plus_audit_ns": {
+            "50": 91837131,
+            "95": 96250383
+          }
+        },
+        "history_acquisition_ns": 126592791,
+        "peak_sampled_memory": {
+          "VmHWM_bytes": 26705920,
+          "VmRSS_bytes": 26705920
+        }
+      },
+      {
+        "trial": "03-n256-h8-candidate",
+        "case": "n256-h8",
+        "config": [
+          256,
+          8,
+          8,
+          128
+        ],
+        "p50_ns": 56721883,
+        "p95_ns": 58776488,
+        "smoke": false,
+        "p95_target_met": true,
+        "products": 692,
+        "observations": 136,
+        "recoveries_without_append": 1,
+        "cold_recovery_ns": 9492010815,
+        "establishment_ns": 688438273,
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 56721883,
+            "95": 58776488
+          },
+          "prepare_ns": {
+            "50": 13120335,
+            "95": 13489661
+          },
+          "commit_with_recovery_ns": {
+            "50": 39191869,
+            "95": 40777654
+          },
+          "delivery_ns": {
+            "50": 4390583,
+            "95": 4787794
+          },
+          "audit_ns": {
+            "50": 179512470,
+            "95": 184877016
+          },
+          "reference_ns": {
+            "50": 126048560,
+            "95": 130426555
+          },
+          "product_plus_audit_ns": {
+            "50": 236443388,
+            "95": 242297120
+          }
+        },
+        "history_acquisition_ns": 567484990,
+        "peak_sampled_memory": {
+          "VmHWM_bytes": 524951552,
+          "VmRSS_bytes": 518963200
+        }
+      },
+      {
+        "trial": "04-n2-h128-candidate",
+        "case": "n2-h128",
+        "config": [
+          2,
+          128,
+          8,
+          128
+        ],
+        "p50_ns": 21205744,
+        "p95_ns": 29209548,
+        "smoke": false,
+        "p95_target_met": true,
+        "products": 812,
+        "observations": 136,
+        "recoveries_without_append": 1,
+        "cold_recovery_ns": 1065240262,
+        "establishment_ns": 485309945,
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 21205744,
+            "95": 29209548
+          },
+          "prepare_ns": {
+            "50": 1208987,
+            "95": 1359599
+          },
+          "commit_with_recovery_ns": {
+            "50": 16751471,
+            "95": 21896003
+          },
+          "delivery_ns": {
+            "50": 3101596,
+            "95": 3844894
+          },
+          "audit_ns": {
+            "50": 68740760,
+            "95": 71902088
+          },
+          "reference_ns": {
+            "50": 68730987,
+            "95": 70886036
+          },
+          "product_plus_audit_ns": {
+            "50": 89940033,
+            "95": 103500202
+          }
+        },
+        "history_acquisition_ns": 1963389760,
+        "peak_sampled_memory": {
+          "VmHWM_bytes": 36089856,
+          "VmRSS_bytes": 36089856
+        }
+      },
+      {
+        "trial": "05-n256-h128-candidate",
+        "case": "n256-h128",
+        "config": [
+          256,
+          128,
+          8,
+          128
+        ],
+        "p50_ns": 55532709,
+        "p95_ns": 57519169,
+        "smoke": false,
+        "p95_target_met": true,
+        "products": 812,
+        "observations": 136,
+        "recoveries_without_append": 1,
+        "cold_recovery_ns": 17031468661,
+        "establishment_ns": 8344379784,
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 55532709,
+            "95": 57519169
+          },
+          "prepare_ns": {
+            "50": 13089491,
+            "95": 13449974
+          },
+          "commit_with_recovery_ns": {
+            "50": 38211653,
+            "95": 39524243
+          },
+          "delivery_ns": {
+            "50": 4185725,
+            "95": 4565615
+          },
+          "audit_ns": {
+            "50": 177261800,
+            "95": 181309411
+          },
+          "reference_ns": {
+            "50": 124312435,
+            "95": 127898842
+          },
+          "product_plus_audit_ns": {
+            "50": 232985895,
+            "95": 238020453
+          }
+        },
+        "history_acquisition_ns": 8256308195,
+        "peak_sampled_memory": {
+          "VmHWM_bytes": 915566592,
+          "VmRSS_bytes": 912289792
+        }
+      },
+      {
+        "trial": "06-n256-h8-candidate",
+        "case": "n256-h8",
+        "config": [
+          256,
+          8,
+          8,
+          128
+        ],
+        "p50_ns": 56653896,
+        "p95_ns": 58672453,
+        "smoke": false,
+        "p95_target_met": true,
+        "products": 692,
+        "observations": 136,
+        "recoveries_without_append": 1,
+        "cold_recovery_ns": 9395694389,
+        "establishment_ns": 685041868,
+        "phase_quantiles_ns": {
+          "complete_ns": {
+            "50": 56653896,
+            "95": 58672453
+          },
+          "prepare_ns": {
+            "50": 13305111,
+            "95": 13834494
+          },
+          "commit_with_recovery_ns": {
+            "50": 38975505,
+            "95": 40423595
+          },
+          "delivery_ns": {
+            "50": 4214675,
+            "95": 4721372
+          },
+          "audit_ns": {
+            "50": 181978409,
+            "95": 186904581
+          },
+          "reference_ns": {
+            "50": 126864892,
+            "95": 129565167
+          },
+          "product_plus_audit_ns": {
+            "50": 238423243,
+            "95": 244731922
+          }
+        },
+        "history_acquisition_ns": 561609113,
+        "peak_sampled_memory": {
+          "VmHWM_bytes": 521560064,
+          "VmRSS_bytes": 521560064
+        }
+      }
+    ],
+    "boot": "ac21c6a8-e99a-4451-9944-c13f3024cbf0",
+    "contract_binding": {
+      "bytes": 12880,
+      "sha256": "e00810760b49acd7ca2e8958d13bd22facb83642dd2c1a7660548b556f2f8dcc"
+    },
+    "admission_binding": {
+      "bytes": 9727,
+      "sha256": "ae55f7fdb575d4adece784ff853307e7ba71a1877601f02200878e9677af313c"
+    },
+    "whole_release_qualified": false,
+    "elapsed_seconds": 274.53782582799613
+  },
+  "package": {
+    "receipt": {
+      "status": "finished",
+      "pid": 497382,
+      "command": [
+        "./isolated.sh",
+        "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15/bin/python3",
+        "-B",
+        "package_release.py"
+      ],
+      "exit": 0,
+      "stop": null,
+      "before_bytes": 139468800,
+      "max_sampled_bytes": 648400896,
+      "wall_seconds": 362.05857920199924
+    },
+    "package": {
+      "format": "core038.release-package210.v1",
+      "source": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929",
+      "quality_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+      "quality_scope": "Exact candidate repository and consumer gates. The frozen resident run finishes before independent package builds start.",
+      "version": "0.16.0",
+      "pins": {
+        "Cargo.lock": {
+          "bytes": 28176,
+          "sha256": "aefc6064e1356119d6969f1e3bf77bc30c525ecd6d8499e9b44b39e4dff85e15"
+        },
+        "rust-toolchain.toml": {
+          "bytes": 225,
+          "sha256": "706f35f67156a1a378d28055a67ba3bf84dac8091968a409fb0c27e7003bd83c"
+        },
+        "flake.lock": {
+          "bytes": 1108,
+          "sha256": "ed16bd3f98b17e19e07d6ecafecdd20897024a170f7f3727ed6565c582a01bbe"
+        },
+        "scripts/release-build.sh": {
+          "bytes": 2961,
+          "sha256": "bb757f9aa1b828668673414bf14d60dd945f29c38276eba87d0c9a06d4b5c712"
+        },
+        "scripts/release-check.sh": {
+          "bytes": 4036,
+          "sha256": "be9b972480c64e5469446c4f4a096a0334639228919f27d7090c185c1a132da6"
+        },
+        "scripts/tests/slow_release_build.sh": {
+          "bytes": 2679,
+          "sha256": "07c2eaf6d02e83ce196bf6eaeca72bd4274b6bab301c50bbd7b4284c0e8eb418"
+        }
+      },
+      "packages": {
+        "cargo-zigbuild": {
+          "path": "/nix/store/ynl6agsdh6gk6l9k2c9vzqa1jz6krg7h-cargo-zigbuild-0.23.4",
+          "version": "0.23.4"
+        },
+        "cc": {
+          "path": "/nix/store/z4c6k0mrlkwl3s4w9ysxc8vq1wylm3ms-gcc-wrapper-15.3.0",
+          "version": "15.3.0"
+        },
+        "jsonschema": {
+          "path": "/nix/store/9g2n93cban53vwsj47js08sf0309pa9x-python3.13-jsonschema-4.26.0",
+          "version": "4.26.0"
+        },
+        "python": {
+          "path": "/nix/store/wj1f56qky4pmjc7l0r6b6l7whnnw7hp6-python3-3.13.15",
+          "version": "3.13.15"
+        },
+        "ripgrep": {
+          "path": "/nix/store/hkclq7d0j10l7gk1v2hpif398dvnq6lz-ripgrep-15.2.0",
+          "version": "15.2.0"
+        },
+        "rust": {
+          "path": "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1",
+          "version": "1.98.1"
+        },
+        "z3": {
+          "path": "/nix/store/rx0qkfh4zcf1lp9i94kq04yh149w10a1-z3-4.16.0",
+          "version": "4.16.0"
+        },
+        "zig": {
+          "path": "/nix/store/83qs3ksyjclr149vpxbaz1z18wvi9rms-zig-0.16.0",
+          "version": "0.16.0"
+        }
+      },
+      "release_check": "pass",
+      "network": "isolated",
+      "independent_release_build": "byte-identical",
+      "elf": "ELF64 x86-64, no program interpreter or DT_NEEDED entries",
+      "assets": {
+        "SHA256SUMS": {
+          "bytes": 289,
+          "sha256": "0798a8656ff275f566c38e7d0e96fb772d8da30ef05bb1cdfc251f37dca76d8a"
+        },
+        "behavior-0.16.0-x86_64-linux-musl": {
+          "bytes": 7116120,
+          "sha256": "86a4dab309ffdcf02ad143ee81fffb16f7eabe2b87ba80e7576566a2f1f05180"
+        },
+        "behavior-conformance-0.16.0.tar.gz": {
+          "bytes": 549833,
+          "sha256": "d86b6859514a287d5e1ceb57b1134e0e1a245a6bea3d74578c4b1ca32302df09"
+        },
+        "release-manifest.json": {
+          "bytes": 1336,
+          "sha256": "8d46ce942828dbc4d8fadba0bffe0e4c1a6d6c0b4765f4cc4a1eb1c065766aa6"
+        }
+      }
+    },
+    "conformance_cases": [
+      {
+        "id": "invoice/allowed",
+        "record_sha256": "fe64e337b4541044e56fa6d1898ccddd19108606202ccd4507cfb937d72a76f6"
+      },
+      {
+        "id": "invoice/refused",
+        "record_sha256": "322355e42678bdc8f70510c383f784f74a348a9b9af2b231868971bf16ee4405"
+      },
+      {
+        "id": "project_margin/allowed",
+        "record_sha256": "344042387155d9f8eff733d6e577c77094a264cd8f1ed0fd69a76c9ff56b2a60"
+      },
+      {
+        "id": "project_margin/refused",
+        "record_sha256": "07c3c77f495538284d4b20da5da08c1b1febca4ffbf945c546aa46e5bd3a427c"
+      },
+      {
+        "id": "accounts/allowed",
+        "record_sha256": "2733d089dfc6a5e8ffd08fced781c3f8debc2baa019eb132e99e7fa35c5a37d5"
+      },
+      {
+        "id": "accounts/refused",
+        "record_sha256": "8f24b2972580355e44a7f797e668c85fba35bbbf46304a65d30f8096ffc0aa41"
+      },
+      {
+        "id": "ledger/allowed",
+        "record_sha256": "1263c7fe8f07489521e878141565223e17ca92e91f58877fdb3456fb9d1af63a"
+      },
+      {
+        "id": "ledger/refused",
+        "record_sha256": "382c4593db18413117620c2bc903a248d61ed5812c703a456b3c8d578a069a48"
+      },
+      {
+        "id": "orders/allowed",
+        "record_sha256": "acdb39e5e86315c30cdfc715e2b34418d8770896e40f6c7735c42c9e0bd0b6ec"
+      },
+      {
+        "id": "orders/refused",
+        "record_sha256": "2d841185f1d21f1e697f1e46eb0bca5d90c36cc358b5b84b35b88398a5f5dc32"
+      }
+    ]
+  }
+}
