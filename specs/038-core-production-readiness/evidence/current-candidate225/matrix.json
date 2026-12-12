@@ -1,0 +1,220 @@
+{
+  "format": "core038.release-readiness225.v1",
+  "evidence_commit": "6de9a24a007a3448d37345de8f75c9c114928203",
+  "source": {
+    "commit": "92376ff45bd1af663613ea731f96867998e3df04",
+    "tree": "ebc8b1256d3907aafe90f78db8ee03a8472f75da"
+  },
+  "prior_evidence": {
+    "disk": {
+      "path": "evidence/guarded-journal-recovery219/audit.json",
+      "sha256": "6fde20b0a003c392533ed247acf885dd759406824499ec5de7c22cb3bb519c12"
+    },
+    "quality": {
+      "path": "evidence/guarded-journal-release220/audit.json",
+      "sha256": "1461ee0e38d6af3be7f526b78f68e6a8879cfe6e657762aaf135674df5affe4b"
+    },
+    "latency": {
+      "path": "evidence/guarded-journal-latency221/audit.json",
+      "sha256": "61b4892cb929138bd40878d0975713cfcbe73d6b48420d33e86c8ee597dfd466"
+    },
+    "restart": {
+      "path": "evidence/guarded-journal-lifecycle222/audit.json",
+      "sha256": "f108700f3eb37ef01974f906f47db2f0185deaf3c92000d670326b66213f00d9"
+    },
+    "lifecycle": {
+      "path": "evidence/guarded-journal-lifecycle-controls223/audit.json",
+      "sha256": "763e6f002aa864b1c49f793701c05dff4c71d94a0b982be3188e69e62ffe428b"
+    },
+    "reply": {
+      "path": "evidence/exact-recovered-replies224/audit.json",
+      "sha256": "4d6c0a840e363d2d0314e489d9221d16a85ef00b9bee8d52c16b5f2a790d7bca"
+    }
+  },
+  "requirements": {
+    "FR-001": [
+      "partial",
+      "Format/operator/schema inventory, canonical tests and focused lifecycle runs",
+      "Link each catalog item to its complete observable comparison and source relation"
+    ],
+    "FR-002": [
+      "partial",
+      "682 full observation pairs in the resident campaign and 48 additional membership comparisons",
+      "Establish the exact reference relation across all language paths and original diagnostics"
+    ],
+    "FR-003": [
+      "partial",
+      "Changed-program, profile, policy, cross-release and membership controls",
+      "Prove complete dependency and retained-ground correctness through every native reuse and fallback"
+    ],
+    "FR-004": [
+      "open",
+      "Independent model and source-associated scoped theorems",
+      "Discharge P1\u2013P8 with exact compiler, library, representation and effect dependencies"
+    ],
+    "FR-005": [
+      "partial",
+      "Public facade, Session lifecycle and 143 external consumer tests",
+      "Close full release admission/authority and native Session correspondence"
+    ],
+    "FR-006": [
+      "partial",
+      "Guarded typed Journal, 188 ext4 images and concurrent writer controls",
+      "Close native repository correspondence and run the interruption matrix on the intended device"
+    ],
+    "FR-007": [
+      "partial",
+      "History-backed outbox and prior exact duplicate-occurrence comparisons",
+      "Extend multiplicity and original command correspondence to the full supported surface"
+    ],
+    "FR-008": [
+      "partial",
+      "Origin, exact expected head and archive guards exercised in recovery and lifecycle",
+      "Close full native prefix semantics under existing legacy and v2 evidence policies"
+    ],
+    "FR-009": [
+      "tested candidate scope",
+      "LegacySync retained in candidate and exact original comparisons",
+      "Prove preservation of the unchanged trust, finality and identity contracts in P8"
+    ],
+    "FR-010": [
+      "partial",
+      "Exact response recovery, failed write/flush and fresh retries",
+      "Close all eight observation and output failure relations at the actual adapter"
+    ],
+    "FR-011": [
+      "partial",
+      "13 unchanged gates, external consumer, native controls and two reproducible packages",
+      "Check complete proof closure and per-construct native controls for the release"
+    ],
+    "FR-012": [
+      "tested candidate scope",
+      "Five complete timing cohorts, four lifecycles and their recovery/memory/storage measurements",
+      "Confirm the same workloads on the intended host configuration and finish coverage of remaining operation families"
+    ],
+    "FR-013": [
+      "tested candidate scope",
+      "Bounded runs, retained failures, and exact locked-input reproduction on two checkouts",
+      "Keep the same resource and evidence constraints for final qualification"
+    ],
+    "FR-014": [
+      "partial",
+      "Exact-source result matrix and public candidate/evidence heads",
+      "Verify and publish final release disposition after all required gates pass"
+    ]
+  },
+  "criteria": {
+    "SC-001": [
+      "open",
+      "P1\u2013P8 and complete per-construct exact comparisons"
+    ],
+    "SC-002": [
+      "candidate native pass",
+      "Carry canonical gates forward to the final shipped tree"
+    ],
+    "SC-003": [
+      "guest recovery pass",
+      "Confirm the actual deployment device and close checked repository composition"
+    ],
+    "SC-004": [
+      "partial",
+      "Extend discriminating actual-source controls and theorem checks across P1\u2013P8"
+    ],
+    "SC-005": [
+      "guest latency pass",
+      "Reproduce the numeric pass on the intended deployment configuration"
+    ],
+    "SC-006": [
+      "reproducible candidate packages",
+      "Qualify deployment and all native source/effect correspondence"
+    ]
+  },
+  "whole_source_roots": {
+    "P1": "open",
+    "P2": "open",
+    "P3": "open",
+    "P4": "open",
+    "P5": "open",
+    "P6": "open",
+    "P7": "open",
+    "P8": "open"
+  },
+  "tasks": {
+    "complete": 15,
+    "open": 37
+  },
+  "physical_device": "unqualified",
+  "release_ready": false,
+  "latency": {
+    "scope": "guest ext4 complete resident transitions",
+    "limit_ns": 65000000,
+    "cohorts": [
+      {
+        "trial": "02-n2-h8-candidate",
+        "config": [
+          2,
+          8,
+          8,
+          128
+        ],
+        "p95_ns": 23948725,
+        "p50_ns": 22679404
+      },
+      {
+        "trial": "03-n256-h8-candidate",
+        "config": [
+          256,
+          8,
+          8,
+          128
+        ],
+        "p95_ns": 58496922,
+        "p50_ns": 55993515
+      },
+      {
+        "trial": "04-n2-h128-candidate",
+        "config": [
+          2,
+          128,
+          8,
+          128
+        ],
+        "p95_ns": 30690360,
+        "p50_ns": 22566465
+      },
+      {
+        "trial": "05-n256-h128-candidate",
+        "config": [
+          256,
+          128,
+          8,
+          128
+        ],
+        "p95_ns": 62096055,
+        "p50_ns": 57019502
+      },
+      {
+        "trial": "06-n256-h8-candidate",
+        "config": [
+          256,
+          8,
+          8,
+          128
+        ],
+        "p95_ns": 59908153,
+        "p50_ns": 57956052
+      }
+    ],
+    "max_p95_ns": 62096055
+  },
+  "positive_results": {
+    "native_gates": 13,
+    "workspace_tests": 1797,
+    "external_consumer_tests": 143,
+    "packaged_conformance_cases": 10,
+    "ext4_reconstructed_images": 188,
+    "exact_restarts": 16,
+    "lifecycle_processes": 16,
+    "exact_membership_observations": 48
+  }
+}

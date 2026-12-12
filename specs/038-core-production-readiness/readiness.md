@@ -2,7 +2,7 @@
 
 **Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-11. Historical checkpoints describe their own sources.
 
-[Latest source-bound acceptance matrix](status-206-current-release-audit.md) · [Current latency criterion](status-208-resident-latency-target.md)
+[Current candidate acceptance](status-225-current-candidate-acceptance.md) · [Historical Stage 206 audit](status-206-current-release-audit.md) · [Current latency criterion](status-208-resident-latency-target.md)
 
 The earlier Native954 checkpoint used [this source inventory](evidence/source-inputs-954a9ad44d75c3180537fd21bbaf87e19d288bbb124211099f50da94affaa1ec.json),1631 files. [Quality022](evidence/current-native-quality-022.json) completes the13 unchanged applicable canonical gates on that source:2000 Rust pass occurrences,42 Python checks and150 public-surface items. The34 preexisting ignored occurrences are retained as such. This is native quality evidence, not whole-source proof or release acceptance.
 
@@ -210,9 +210,11 @@ Stage 223 rebinds three archived lifecycle drivers to the optimized guarded Jour
 
 Stage 224 checks preservation of the original response bytes from a typed Journal document through Session recovery and acknowledged delivery. Four fresh-process responses match the originals. Two JSON-equivalent changes are rejected without output or any journal change. [Exact recovered replies](status-224-exact-recovered-replies.md)
 
+Stage 225 binds the current disposition to the exact guarded candidate, including the 65 ms guest result, canonical gates, reproducible packages, guest recovery and the still-open whole-source and deployment requirements. [Candidate acceptance](status-225-current-candidate-acceptance.md)
+
 ## Immediate implementation boundary
 
-The complete native product already works in the tested scenarios; actual-source correspondence and the full latency target remain major unfinished requirements. Whole admission extraction090 contains1240 functions and694 local Structured bodies across18 exact source files. Aeneas exits2 on Iterator associated-type constraints. Separate roots reproduce eight further missing method-model fields; six translation exits0 do not establish proof and include external axiom templates. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
+The current guarded candidate passes the frozen resident latency limit on guest ext4. The formal correspondence and qualification of the intended durable deployment remain major unfinished requirements. Whole admission extraction090 contains1240 functions and694 local Structured bodies across18 exact source files. Aeneas exits2 on Iterator associated-type constraints. Separate roots reproduce eight further missing method-model fields; six translation exits0 do not establish proof and include external axiom templates. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
