@@ -314,6 +314,8 @@ Stages 314–316 prove the bounded exact v1 count and ordered reference bytes of
 
 Stages 317–319 verify the first matching entity field and the unary identity and optional-identity admission rules. Three native builds agree in 52 cases. Whole admission reports 22 primary diagnostics and leaves reference expression construction open. [Field lookup and reference operands](status-319-reference-operands.md)
 
+Stages 321–323 isolate the borrowed projection guard in the translator. The guard trial passes the diagnosed assertion and reaches Lean export, where the model of `Iterator.zip` is missing. [Compiler diagnosis](status-323-projector-guard.md)
+
 ## Immediate implementation boundary
 
 The integrated candidate passes the frozen resident latency limit on guest ext4. Continue with formal correspondence and qualification of the intended durable deployment. Stage 226 now supplies a complete strict Charon input from the exact candidate. The strict translation exits 2 after 8 primary diagnostics and 6 wrapper messages. It emits 0 files. The historical 090 results remain available for the private source subject. Precise actual-source Map.next/type acquisition now closes eight step equations under imported model premises, with fresh semantic/audit controls. Private model092 now supplies a checked candidate interface and constructor/override equations, but the existing binary still fails all four constructor roots. Native dictionary/representation binding, compatible downstream library/registry/tool build, other missing Iterator fields and whole admission remain open. Replacing `cloned` with `map` alone does not solve it.

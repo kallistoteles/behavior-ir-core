@@ -1,0 +1,13 @@
+--- a/aeneas/interp/InterpExpansion.ml
++++ b/aeneas/interp/InterpExpansion.ml
+@@ -122,7 +122,9 @@
+                by region abstractions, and is thus inaccessible: such a value can't
+                be expanded)
+             *)
+-            [%cassert] span (loans = []) "Unreachable";
++            [%cassert] span
++              (proj.sv_id <> original_sv.sv_id || loans = [])
++              "Selected borrow projection has retained loans";
+             (* Check if this is the symbolic value we are looking for *)
+             if proj.sv_id = original_sv.sv_id then
+               (* Convert the symbolic expansion to a value on which we can
