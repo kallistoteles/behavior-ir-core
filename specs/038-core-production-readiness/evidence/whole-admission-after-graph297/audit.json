@@ -1,0 +1,577 @@
+{
+  "composition": {
+    "base": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "parent_tree": "51acd982eb143401aeb0722999d86dc602002fbd",
+    "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0",
+    "paths": [
+      "crates/behavior-core/src/admit/bounds.rs",
+      "crates/behavior-core/src/admit/graph.rs",
+      "crates/behavior-core/src/admit/hash.rs",
+      "crates/behavior-core/src/admit/mod.rs",
+      "crates/behavior-core/src/admit/resolve.rs",
+      "crates/behavior-core/src/admit/typecheck.rs",
+      "crates/behavior-core/src/decimal.rs",
+      "crates/behavior-core/src/exact.rs",
+      "crates/behavior-core/src/lib.rs",
+      "crates/behavior-core/src/pretty.rs",
+      "crates/behavior-core/src/semantic/expr.rs",
+      "crates/behavior-core/src/semantic/module.rs",
+      "crates/behavior-core/src/semantic/types.rs",
+      "crates/behavior-core/src/wire.rs"
+    ]
+  },
+  "translation": {
+    "scope": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0"
+      },
+      "start_from": "crate::admit::admit_wire",
+      "acquisition_wall_seconds": 600,
+      "translation_wall_seconds": 720,
+      "acquisition_file_bytes": 402653184,
+      "translation_address_bytes": 8589934592,
+      "max_owned_bytes": 3221225472,
+      "root_floor_bytes": 335544320,
+      "data_floor_bytes": 21474836480,
+      "translator": {
+        "bytes": 51553864,
+        "sha256": "e856a643058bcf75116746220ba56bd4024fc640f4cd33e04ef031aa253f7632"
+      },
+      "opaque_native_serde_wrappers": "crate::wire::admission_json::leaf"
+    },
+    "result": {
+      "source": {
+        "parent_commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+        "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0"
+      },
+      "input": {
+        "bytes": 252636435,
+        "sha256": "3974a1add5ebfcdc7b498ae2b17ba7f83149002502c20eb8c5a36145079b56f7"
+      },
+      "exit": 2,
+      "products": {}
+    },
+    "translation": {
+      "argv": [
+        "/nix/store/dk88liwfgr1c3zgv1ic54kd01x58if5q-bubblewrap-0.13.1/bin/bwrap",
+        "--unshare-all",
+        "--die-with-parent",
+        "--new-session",
+        "--clearenv",
+        "--dev",
+        "/dev",
+        "--proc",
+        "/proc",
+        "--ro-bind",
+        "/nix/store",
+        "/nix/store",
+        "--ro-bind",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated297/translator",
+        "/translator",
+        "--ro-bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated297/whole297.llbc",
+        "/whole297.llbc",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated297/generated",
+        "/output",
+        "--bind",
+        "/data/repos/core038-endpoint207-resumed.MbI7XU/integrated297/tmp",
+        "/tmp",
+        "--chdir",
+        "/output",
+        "--setenv",
+        "TMPDIR",
+        "/tmp",
+        "--setenv",
+        "TZ",
+        "UTC",
+        "--setenv",
+        "LC_ALL",
+        "C.UTF-8",
+        "--setenv",
+        "OCAMLRUNPARAM",
+        "o=20,v=0x420",
+        "--setenv",
+        "LD_LIBRARY_PATH",
+        "/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/39vv2pf64gd8li48a4hpbhw2crzd8z5p-gmp-with-cxx-6.3.0/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/34dkjp1wxxh6djsvxk8nhvzp0izasds0-glibc-2.42-67/lib:/var/tmp/behavior-ir-core036-v2/w039/ocaml096-private-store001/nix/store/n35z8vvlr7c5k1406n5bwd0f8h2hgj1j-gcc-15.2.0-lib/lib",
+        "--",
+        "/translator",
+        "-backend",
+        "lean",
+        "-warnings-as-errors",
+        "-emit-json",
+        "-strict-joins",
+        "-split-files",
+        "-gen-lib-entry",
+        "-dest",
+        "/output",
+        "/whole297.llbc"
+      ],
+      "exit": 2,
+      "wall_seconds": 193.25475422500313,
+      "stop": null,
+      "stdout": {
+        "bytes": 49072,
+        "sha256": "d9241a896444173472115be24ffb69dfcf6af8a5a0a4158e8321b1ae4db7a166"
+      },
+      "stderr": {
+        "bytes": 28538,
+        "sha256": "4fa54581fdeea003e27cca8238ffcbfc528875a6a989945ca6d840c092836675"
+      }
+    }
+  },
+  "diagnostics": {
+    "progress": {
+      "Applied prepasses": [
+        1194,
+        1194
+      ],
+      "Translated globals": [
+        117,
+        529
+      ],
+      "Translated opaque functions": [
+        475,
+        475
+      ],
+      "Translated transparent functions": [
+        390,
+        556
+      ]
+    },
+    "primary_diagnostics": [
+      {
+        "message": "Can't end abstraction 8 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::hash::expr::{core::ops::function::FnMut<behavior_core::admit::hash::expr::closure#2<'0, '1>, (&'0 behavior_core::semantic::expr::Expr), &'1 [u8; 32]>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 236:33-236:44"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 8 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::hash::expr::{core::ops::function::FnMut<behavior_core::admit::hash::expr::closure#1<'0, '1>, (&'0 behavior_core::semantic::expr::Expr), &'1 [u8; 32]>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 232:33-232:44"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 25 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::closure#1<'0, '1, '2, '3>, (&'2 alloc::string::String), &'3 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 939:17-939:39"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 9 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module::{core::ops::function::FnMut<behavior_core::admit::typecheck::build_module::closure#3<'0, '1>, (&'0 alloc::string::String), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1605:21-1605:43"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 9 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module::{core::ops::function::FnMut<behavior_core::admit::typecheck::build_module::closure#2<'0, '1>, (&'0 behavior_core::commands::CommandField), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1601:46-1601:65"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 9 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::lifecycle::{core::ops::function::FnMut<behavior_core::admit::typecheck::lifecycle::closure<'0, '1>, (&'0 (alloc::string::String, behavior_core::semantic::types::Type)), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2027:25-2027:44"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 6 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::effect_target::{core::ops::function::FnOnce<behavior_core::admit::typecheck::effect_target::closure<'0, '1, '2>, (&'0 behavior_core::semantic::module::EntityItem), core::option::Option<&'1 behavior_core::semantic::types::Type>>}::call_once"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2225:18-2225:41"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1345:4-1353:5"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 12 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::build_module::{core::ops::function::FnMut<behavior_core::admit::typecheck::build_module::closure<'0, '1, '2>, (&'0 behavior_core::wire::WDerived), (&'1 str, &'2 behavior_core::wire::WDerived)>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1343:29-1343:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::collect_candidate_dependencies::{core::ops::function::FnMut<behavior_core::admit::typecheck::collect_candidate_dependencies::closure#1<'0>, (&'0 alloc::string::String), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 161:44-161:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::closure#1<'0, '1, '2>, (&'2 alloc::string::String), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 548:75-548:84"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::resolve::params::{core::ops::function::FnMut<behavior_core::admit::resolve::params::closure#2<'0>, (&'0 behavior_core::semantic::module::Param), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/resolve.rs', lines 692:58-692:74"
+        ]
+      },
+      {
+        "message": "Can't end abstraction 21 as it is set as non-endable",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::{core::ops::function::FnOnce<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator::closure<'0, '1, '2, '3, '4>, (&'2 behavior_core::semantic::module::EntityItem), core::option::Option<&'3 behavior_core::semantic::types::Type>>}::call_once"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 465:30-465:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::closure<'0, '1, '2, '3, '4, '5>, (&'6 &'2 alloc::string::String), bool>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 938:20-938:53"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::{core::ops::function::FnMut<behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map::closure#2<'0, '1, '2, '3, '4, '5>, (&'2 alloc::string::String), core::option::Option<(alloc::string::String, alloc::string::String)>>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 954:24-954:83"
+        ]
+      },
+      {
+        "message": "Joining region abstractions containing shared loans whose shared value contains borrows is not supported yet",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::projection"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1158:29-1167:33"
+        ]
+      },
+      {
+        "message": "Nested borrows are not supported yet",
+        "owners": [
+          "behavior_core::admit::typecheck::lifecycle"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 1995:16-2022:17"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::non_operator"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 486:19-486:50"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::pretty::text_in::{core::ops::function::FnMut<behavior_core::pretty::text_in::closure<'0, '1, '2, '3>, (&'0 alloc::string::String), &'1 str>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/pretty.rs', lines 127:28-127:37"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue.",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::enum_map"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 912:8-931:9"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::named_param"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 323:4-328:5"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::semantic::module::{behavior_core::semantic::module::EntityItem}::field_type"
+        ],
+        "source": [
+          "'crates/behavior-core/src/semantic/module.rs', lines 130:8-135:9"
+        ]
+      },
+      {
+        "message": "Unexpected",
+        "owners": [
+          "behavior_core::admit::hash::derived"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 411:9-413:30"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::str"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 461:8-461:16"
+        ]
+      },
+      {
+        "message": "Unsupported operation: &raw const (*_14.0) with_metadata(read _14.0.metadata)",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::finish_operator"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 771:17-771:30"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::resolve::declarations"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/resolve.rs', lines 252:8-265:9"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::pretty::text_in"
+        ],
+        "source": [
+          "'crates/behavior-core/src/pretty.rs', lines 202:16-206:17"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::resolve::params"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/resolve.rs', lines 674:31-674:60"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::typecheck::derived_item"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2322:26-2322:59"
+        ]
+      },
+      {
+        "message": "Could not match the contexts",
+        "owners": [
+          "behavior_core::admit::bounds::historical_facts"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/bounds.rs', lines 246:26-248:25"
+        ]
+      },
+      {
+        "message": "Unexpected",
+        "owners": [
+          "behavior_core::admit::hash::expr"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 303:23-303:56"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::read_item"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2274:8-2274:12"
+        ]
+      },
+      {
+        "message": "Joining region abstractions containing shared loans whose shared value contains borrows is not supported yet",
+        "owners": [
+          "behavior_core::admit::typecheck::{behavior_core::admit::typecheck::Ctx<'0>}::type_error"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 421:41-430:13"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::hash::command_declaration"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 533:34-533:38"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::hash::action_v2"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 582:4-588:1"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::hash::module_v2"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 599:7-599:39"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::hash::command_emission"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 555:14-555:15"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::typecheck::rename_candidate::walk"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 71:16-73:17"
+        ]
+      },
+      {
+        "message": "Unreachable",
+        "owners": [
+          "behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::params"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 514:21-514:22"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::derived_signature"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 131:14-133:61"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::typecheck::lifecycle::{core::ops::function::FnMut<behavior_core::admit::typecheck::lifecycle::closure#4<'0, '1>, (&'0 (alloc::string::String, behavior_core::semantic::types::Type)), core::option::Option<(alloc::string::String, behavior_core::semantic::expr::Expr)>>}::call_mut"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/typecheck.rs', lines 2061:24-2066:25"
+        ]
+      },
+      {
+        "message": "Internal error, please file an issue",
+        "owners": [
+          "behavior_core::admit::hash::{behavior_core::admit::hash::CheckedEnc}::refs"
+        ],
+        "source": [
+          "'crates/behavior-core/src/admit/hash.rs', lines 503:8-505:9"
+        ]
+      }
+    ],
+    "loop_owners": [],
+    "mixed_groups": [],
+    "owner_families": {
+      "behavior_core::admit::hash": 11,
+      "behavior_core::admit::typecheck": 24,
+      "behavior_core::admit::resolve": 3,
+      "behavior_core::pretty::text_in": 2,
+      "behavior_core::semantic::module": 1,
+      "behavior_core::admit::bounds": 1
+    },
+    "terminal_exception": [
+      "exception Aeneas.Errors.CFailure(_)"
+    ]
+  },
+  "previous_count": 44,
+  "removed": [
+    {
+      "message": "Can't end abstraction 12 as it is set as non-endable",
+      "owner": "behavior_core::admit::graph::evaluation_order::closure#3::{core::ops::function::FnOnce<behavior_core::admit::graph::evaluation_order::closure#3::closure<'0, '1, '2>, (&'0 alloc::string::String), core::option::Option<&'1 behavior_core::wire::Loc>>}::call_once"
+    },
+    {
+      "message": "Internal error, please file an issue",
+      "owner": "behavior_core::admit::graph::path_back_to"
+    }
+  ],
+  "core_tests": {
+    "tree": "0b4cd72726f72614bb351f16b4f3dc788d6d5dd0",
+    "result": {
+      "argv": [
+        "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+        "test",
+        "--release",
+        "--offline",
+        "--locked",
+        "--jobs",
+        "2",
+        "-p",
+        "behavior-core"
+      ],
+      "exit": 0,
+      "elapsed_seconds": 295.04055298800085,
+      "log": {
+        "bytes": 62722,
+        "sha256": "292a56c46e362d09aee4364b5563dbd0fd45d1ab17ba00830f8fd97f3fbd1857"
+      }
+    },
+    "passed": 568,
+    "ignored": 2
+  },
+  "scoped_graph_kernel_roots": 4,
+  "scoped_native_graphs": 512
+}
