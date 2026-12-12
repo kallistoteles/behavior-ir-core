@@ -1,0 +1,263 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -343,31 +343,39 @@
+ /// general rules apply (integers, comparisons without exact or fixed-scale operands, non-numeric
+ /// operations).
+ fn exact_op(sig: &OpSig, operands: &[Type]) -> Option<Typed> {
+-    let r = exact_op_inner(sig, operands)?;
+-    // Outside fixed-scale contexts (typed as in feature 003) integer operands are lifted with an
+-    // explicit `ToDecimal`, so `x + 1` and `x + 1.0`, or `r < 1` and `r < 1.0`, keep one identity.
+-    let fixed_context = operands.iter().any(|t| match t {
+-        Type::Exact(Unit::Nominal(n)) => n.scale.is_some(),
+-        t => fixed_scale(t).is_some(),
+-    });
+-    let lift = matches!(sig, OpSig::Arith(_) | OpSig::Cmp(_)) && !fixed_context;
+-    Some(r.map(|(t, convs)| {
+-        let convs = if lift {
+-            operands
+-                .iter()
+-                .map(|o| {
+-                    if *o == Type::Int {
++    match exact_op_inner(sig, operands) {
++        Some(Ok((result, original))) if matches!(sig, OpSig::Arith(_) | OpSig::Cmp(_)) => {
++            // Fixed-scale contexts keep the original conversions. Elsewhere integer operands
++            // are lifted explicitly so integer and decimal spellings keep one identity.
++            let mut fixed_context = false;
++            for operand in operands {
++                match operand {
++                    Type::Exact(Unit::Nominal(n)) | Type::Nominal(n) => {
++                        fixed_context |= n.scale.is_some();
++                    }
++                    _ => {}
++                }
++                if fixed_context {
++                    break;
++                }
++            }
++            let conversions = if fixed_context {
++                original
++            } else {
++                let mut lifted = Vec::with_capacity(operands.len());
++                for operand in operands {
++                    lifted.push(if is_plain_int(operand) {
+                         Conv::ToDecimal
+                     } else {
+                         Conv::Keep
+-                    }
+-                })
+-                .collect()
+-        } else {
+-            convs
+-        };
+-        (t, convs)
+-    }))
++                    });
++                }
++                lifted
++            };
++            Some(Ok((result, conversions)))
++        }
++        original => original,
++    }
+ }
+ 
+ fn is_exact_type(t: &Type) -> bool {
+@@ -523,23 +531,24 @@
+     }
+ }
+ 
++fn check_arity(operands: &[Type], expected: usize) -> Result<(), TypeCode> {
++    if operands.len() == expected {
++        Ok(())
++    } else {
++        Err(TypeCode::TypeMismatch)
++    }
++}
++
+ /// The result type of an operation and the conversions to apply to its operands.
+ pub fn type_of_op(sig: &OpSig, operands: &[Type]) -> Typed {
+     use TypeCode::*;
+-    let two = || match operands {
+-        [a, b] => Ok((a, b)),
+-        _ => Err(TypeMismatch),
+-    };
+-    let one = || match operands {
+-        [a] => Ok(a),
+-        _ => Err(TypeMismatch),
+-    };
+     if let Some(r) = exact_op(sig, operands) {
+         return r;
+     }
+     match sig {
+         OpSig::Cmp(CmpOp::Eq | CmpOp::Ne) => {
+-            let (a, b) = two()?;
++            check_arity(operands, 2)?;
++            let (a, b) = (&operands[0], &operands[1]);
+             if matches!(a, Type::Entity(_)) || matches!(b, Type::Entity(_)) {
+                 return Err(TypeMismatch);
+             }
+@@ -560,7 +569,8 @@
+             }
+         }
+         OpSig::Cmp(_) => {
+-            let (a, b) = two()?;
++            check_arity(operands, 2)?;
++            let (a, b) = (&operands[0], &operands[1]);
+             if a.is_numeric() && b.is_numeric() {
+                 return Ok((Type::Bool, promote(a, b)));
+             }
+@@ -571,8 +581,9 @@
+             }
+         }
+         OpSig::Arith(ArithOp::Add | ArithOp::Sub) => {
+-            let (a, b) = two()?;
+-            if *a == Type::Int && *b == Type::Int {
++            check_arity(operands, 2)?;
++            let (a, b) = (&operands[0], &operands[1]);
++            if is_plain_int(a) && is_plain_int(b) {
+                 return Ok((Type::Int, vec![Conv::Keep, Conv::Keep]));
+             }
+             if a.is_numeric() && b.is_numeric() {
+@@ -585,8 +596,9 @@
+             }
+         }
+         OpSig::Arith(ArithOp::Mul) => {
+-            let (a, b) = two()?;
+-            if *a == Type::Int && *b == Type::Int {
++            check_arity(operands, 2)?;
++            let (a, b) = (&operands[0], &operands[1]);
++            if is_plain_int(a) && is_plain_int(b) {
+                 return Ok((Type::Int, vec![Conv::Keep, Conv::Keep]));
+             }
+             if a.is_numeric() && b.is_numeric() {
+@@ -600,7 +612,7 @@
+             if !n.has(ops::SCALE) {
+                 return Err(OpNotAllowed);
+             }
+-            if *scalar == Type::Decimal && n.underlying != Prim::Decimal {
++            if matches!(scalar, Type::Decimal) && n.underlying != Prim::Decimal {
+                 return Err(TypeMismatch);
+             }
+             let c = scale_conv(n, scalar);
+@@ -612,7 +624,8 @@
+             Ok((Type::Nominal(n.clone()), convs))
+         }
+         OpSig::Arith(ArithOp::Div) => {
+-            let (a, b) = two()?;
++            check_arity(operands, 2)?;
++            let (a, b) = (&operands[0], &operands[1]);
+             // I ÷ I and integer-nominal ratios are exact ratios (decimal operands are typed by
+             // `exact_op`).
+             let ratio = Type::Exact(Unit::Dimensionless);
+@@ -641,18 +654,31 @@
+             }
+         }
+         OpSig::And | OpSig::Or => {
+-            if operands.len() >= 2 && operands.iter().all(|t| *t == Type::Bool) {
++            let mut all_bool = operands.len() >= 2;
++            if all_bool {
++                for operand in operands {
++                    if !matches!(operand, Type::Bool) {
++                        all_bool = false;
++                        break;
++                    }
++                }
++            }
++            if all_bool {
+                 Ok((Type::Bool, vec![Conv::Keep; operands.len()]))
+             } else {
+                 Err(TypeMismatch)
+             }
+         }
+-        OpSig::Not => match one()? {
+-            Type::Bool => Ok((Type::Bool, vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
++        OpSig::Not => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Bool => Ok((Type::Bool, vec![Conv::Keep])),
++                _ => Err(TypeMismatch),
++            }
++        }
+         OpSig::In { count } => {
+-            let a = one()?;
++            check_arity(operands, 1)?;
++            let a = &operands[0];
+             if *count == 0 {
+                 return Err(EmptyIn);
+             }
+@@ -661,12 +687,16 @@
+                 _ => Ok((Type::Bool, vec![Conv::Keep])),
+             }
+         }
+-        OpSig::IsNone | OpSig::IsSome => match one()? {
+-            Type::Option(_) => Ok((Type::Bool, vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
++        OpSig::IsNone | OpSig::IsSome => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Option(_) => Ok((Type::Bool, vec![Conv::Keep])),
++                _ => Err(TypeMismatch),
++            }
++        }
+         OpSig::ValueOr => {
+-            let (a, b) = two()?;
++            check_arity(operands, 2)?;
++            let (a, b) = (&operands[0], &operands[1]);
+             match a {
+                 Type::Option(inner) => match coerce(inner, b) {
+                     Some(c @ (Conv::Keep | Conv::ToDecimal)) => {
+@@ -677,25 +707,35 @@
+                 _ => Err(TypeMismatch),
+             }
+         }
+-        OpSig::Some => match one()? {
+-            Type::Option(_) => Err(NestedOption),
+-            Type::Entity(_) => Err(TypeMismatch),
+-            t => Ok((Type::Option(Box::new(t.clone())), vec![Conv::Keep])),
+-        },
+-        OpSig::ToDecimal => match one()? {
+-            Type::Int => Ok((Type::Decimal, vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
++        OpSig::Some => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Option(_) => Err(NestedOption),
++                Type::Entity(_) => Err(TypeMismatch),
++                t => Ok((Type::Option(Box::new(t.clone())), vec![Conv::Keep])),
++            }
++        }
++        OpSig::ToDecimal => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Int => Ok((Type::Decimal, vec![Conv::Keep])),
++                _ => Err(TypeMismatch),
++            }
++        }
+         OpSig::Wrap(n) => {
+-            let a = one()?;
++            check_arity(operands, 1)?;
++            let a = &operands[0];
+             match coerce(&n.underlying.to_type(), a) {
+                 Some(c @ (Conv::Keep | Conv::ToDecimal)) => Ok((Type::Nominal(n.clone()), vec![c])),
+                 _ => Err(TypeMismatch),
+             }
+         }
+-        OpSig::Unwrap => match one()? {
+-            Type::Nominal(n) => Ok((n.underlying.to_type(), vec![Conv::Keep])),
+-            _ => Err(TypeMismatch),
+-        },
+-    }
+-}
++        OpSig::Unwrap => {
++            check_arity(operands, 1)?;
++            match &operands[0] {
++                Type::Nominal(n) => Ok((n.underlying.to_type(), vec![Conv::Keep])),
++                _ => Err(TypeMismatch),
++            }
++        }
++    }
++}

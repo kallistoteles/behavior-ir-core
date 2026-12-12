@@ -1,0 +1,66 @@
+--- a/crates/behavior-core/src/semantic/types.rs
++++ b/crates/behavior-core/src/semantic/types.rs
+@@ -348,16 +348,10 @@
+             // Fixed-scale contexts keep the original conversions. Elsewhere integer operands
+             // are lifted explicitly so integer and decimal spellings keep one identity.
+             let mut fixed_context = false;
+-            for operand in operands {
+-                match operand {
+-                    Type::Exact(Unit::Nominal(n)) | Type::Nominal(n) => {
+-                        fixed_context |= n.scale.is_some();
+-                    }
+-                    _ => {}
+-                }
+-                if fixed_context {
+-                    break;
+-                }
++            let mut index = 0;
++            while !fixed_context && index < operands.len() {
++                fixed_context = has_exact_scale(&operands[index]);
++                index += 1;
+             }
+             let conversions = if fixed_context {
+                 original
+@@ -375,6 +369,13 @@
+             Some(Ok((result, conversions)))
+         }
+         original => original,
++    }
++}
++
++fn has_exact_scale(operand: &Type) -> bool {
++    match operand {
++        Type::Exact(Unit::Nominal(n)) | Type::Nominal(n) => n.scale.is_some(),
++        _ => false,
+     }
+ }
+ 
+@@ -531,6 +532,10 @@
+     }
+ }
+ 
++fn is_boolean_operand(operand: &Type) -> bool {
++    matches!(operand, Type::Bool)
++}
++
+ fn check_arity(operands: &[Type], expected: usize) -> Result<(), TypeCode> {
+     if operands.len() == expected {
+         Ok(())
+@@ -655,13 +660,10 @@
+         }
+         OpSig::And | OpSig::Or => {
+             let mut all_bool = operands.len() >= 2;
+-            if all_bool {
+-                for operand in operands {
+-                    if !matches!(operand, Type::Bool) {
+-                        all_bool = false;
+-                        break;
+-                    }
+-                }
++            let mut index = 0;
++            while all_bool && index < operands.len() {
++                all_bool = is_boolean_operand(&operands[index]);
++                index += 1;
+             }
+             if all_bool {
+                 Ok((Type::Bool, vec![Conv::Keep; operands.len()]))
