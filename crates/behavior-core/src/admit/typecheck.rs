@@ -2201,15 +2201,7 @@ pub(crate) fn read_item(
                 Over::Query(q) => hash::ProjectionSource::Query(&q.hash),
                 Over::Param { name, .. } => hash::ProjectionSource::Param(name),
             };
-            let item_hashes: Vec<hash::ProjectionItem<'_>> = p
-                .items
-                .iter()
-                .map(|i| match i {
-                    Item::Field(f) => hash::ProjectionItem::Field(f),
-                    Item::Derived { name, target } => hash::ProjectionItem::Derived(name, target),
-                })
-                .collect();
-            let ph = hash::projection(source, &p.entity, &item_hashes);
+            let ph = hash::admitted_projection(source, &p.entity, &p.items);
             let h = hash::read(&param_triples(&ps), hash::ReadBodyHash::Projection(&ph));
             (ReadBody::Project(p), h)
         }
