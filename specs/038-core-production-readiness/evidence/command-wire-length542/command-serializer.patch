@@ -1,0 +1,28 @@
+diff --git a/crates/behavior-core/src/admit/mod.rs b/crates/behavior-core/src/admit/mod.rs
+index 1ea250c9c..ff6fba071 100644
+--- a/crates/behavior-core/src/admit/mod.rs
++++ b/crates/behavior-core/src/admit/mod.rs
+@@ -182,15 +182,19 @@ fn validate_wire_profile(w: &wire::WModule) -> Result<(), AdmissionResult> {
+ }
+ 
+ fn validate_command_wire_limits(w: &wire::WModule) -> Result<(), AdmissionResult> {
+-    let raw = serde_json::to_value(w).map_err(|e| {
++    let raw = serialize_command_wire(w)?;
++    wire::checked_wire_lengths(&raw, "$").map_err(decode_failure)?;
++    Ok(())
++}
++
++fn serialize_command_wire(w: &wire::WModule) -> Result<serde_json::Value, AdmissionResult> {
++    serde_json::to_value(w).map_err(|e| {
+         AdmissionResult::failed(vec![AdmissionError::new(
+             "ENCODING_LIMIT",
+             e.to_string(),
+             None,
+         )])
+-    })?;
+-    wire::checked_wire_lengths(&raw, "$").map_err(decode_failure)?;
+-    Ok(())
++    })
+ }
+ 
+ /// The single entry point into the semantic IR, shared by JSON decoding and the builder
