@@ -1,0 +1,9 @@
+# Stage 581 — Public admission through all declaration sections
+
+The public Rust text entry now composes the command, enum, nominal, entity, derived, invariant and constraint declarations on one exact emitted source tree. It retains each field's typed result and updated root, including the first refusal when several sections are malformed. The proof derives the slot bound from the actual root constructor and version read. Each declaration uses one additional allowed key. The command profile uses seven slots and legacy profiles use six.
+
+This binds the unchanged Stage 580 trial source at commit `a4a26247c32c06f9a6f268862b1dda8ce4534f74`, tree `e488df7a89b628867c275e97495b8d06869170a8`. The proof retains the stated primitive library and declaration helper contracts. Action decoding, read items, later module checks and semantic admission stages remain behind their explicit contracts. The production integration and qualification remain open.
+
+The fresh Lean kernel accepted seven roots, including the theorem for public text. It rejected a wrong public proof. The source correspondence proof rejected using six slots as sufficient in both profiles. The native comparison checked all pairs of declaration sections in each of the five versions. In all 81 malformed pairs the earlier decoder's refusal matched exactly. Five documents combining declaration kinds were accepted and returned the expected ordered products. Both binaries' complete wire products and public reports were byte-identical across the 86 observations.
+
+The [archived evidence](evidence/public-declarations581/archive-index.json) includes the scoped source bindings, the proofs and replay controls, and the complete native comparison. Run `python3 -B verify_packet.py` from that directory to recheck the archived bindings.
