@@ -436,9 +436,11 @@ Stage 517 checks recursive ordinary operator bodies from the reached child decis
 
 Stage 518 checks the generated acyclic graph preparation and least-ready selection through ordered registration of the ordinary fragment. Six theorem roots pass fresh kernel replay, and 596 public cases agree with the release. Source graph acquisition and general cycle correspondence remain open. [Derived dependency order and registration](status-518-derived-dependency-registry.md)
 
+Stage 519 proves the emitted reference scan and source graph fold, including exact known-name filtering and first diagnostic locations. The source-to-registry composition takes the acyclic cycle-gate outcome as a premise. Eight fresh proof roots and 165 native reference comparisons pass. [Source graph and registration](status-519-source-derived-dependency-graph.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The checked ordering pass now feeds the exact ordinary registry and preserves earlier references. Establish the connection from source declarations to the graph and its cycle check. Extend the expression relation to the remaining constructors and declaration sites. [Current admission work](status-518-derived-dependency-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The checked source graph now feeds the acyclic ordering and ordinary registry under named cycle and collection premises. Discharge the cycle-gate assumptions and establish exact refusal diagnostics and original-source correspondence. Extend the expression relation to the remaining declaration sites. [Current admission work](status-519-source-derived-dependency-graph.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
