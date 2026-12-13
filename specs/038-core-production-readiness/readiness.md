@@ -524,6 +524,10 @@ Stage 562 composes concrete enum decoding with the public admission entry on the
 
 Stage 565 reruns the real Journal process-exit matrix and integration suite on the exact Stage 553 baseline and Stage 556 single-normalization trial. Each release-profile build passes nine Journal unit cases and 28 integration cases. Independent syscall exit traces confirm all 72 forced process exits and four injected error returns per build. Device power-loss qualification remains open. [Exact-source Journal process recovery](status-565-exact-journal-process-recovery.md)
 
+Stage 564 composes the compiled enum route with the bounded actual opening, version read and concrete command root update on one extraction. The public theorem derives availability for the enum field from the reached root, across both the ordinary and strict paths. The selected candidate is the same Stage 551 ordered-list source. Remaining field, lookup, formatting and semantic/profile contracts are explicit. [Bounded public enum admission](status-564-bounded-public-enum.md)
+
+Stage 566 proves ordered nominal declarations and exact optional-scale handling on the same Rust source. It retains explicit lower-level type and JSON-number contracts. Thirty-two focused native comparisons match across the two source trials, including 20 ordered refusal controls and the distinction between wire decoding and semantic scale limits. [Nominal decoder](status-566-nominal-decoder.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
