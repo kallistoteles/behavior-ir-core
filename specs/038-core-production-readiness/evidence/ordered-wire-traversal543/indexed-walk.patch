@@ -1,0 +1,38 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 881631954..d3a245d27 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1334,16 +1334,28 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+         Value::String(s) => check(s.len())?,
+         Value::Array(a) => {
+             check(a.len())?;
+-            for (i, v) in a.iter().enumerate() {
+-                checked_wire_lengths(v, &format!("{path}[{i}]"))?;
++            let mut index = 0;
++            let mut result = Ok(());
++            while index < a.len() && result.is_ok() {
++                result = checked_wire_lengths(&a[index], &format!("{path}[{index}]"));
++                index += 1;
+             }
++            result?;
+         }
+         Value::Object(o) => {
+             check(o.len())?;
+-            for (k, v) in o {
+-                check(k.len())?;
+-                checked_wire_lengths(v, &format!("{path}.{k}"))?;
++            let mut entries = o.iter();
++            let mut result = Ok(());
++            while result.is_ok() {
++                let Some((key, child)) = entries.next() else {
++                    break;
++                };
++                result = check(key.len());
++                if result.is_ok() {
++                    result = checked_wire_lengths(child, &format!("{path}.{key}"));
++                }
+             }
++            result?;
+         }
+         _ => {}
+     }
