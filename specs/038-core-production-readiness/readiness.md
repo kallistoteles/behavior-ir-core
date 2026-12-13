@@ -418,9 +418,11 @@ Stage 507 emits and builds the complete recursive expression scope with named fo
 
 Stage 509 connects counter preparation and graph selection to exact registry construction, and connects actual derived-call admission to the native registry traversal. Eight roots pass fresh kernels under the stated premises. The Stage 508 trial reproduces 384 parameter and type precedence cases. [Derived calls and graph selection](status-509-derived-call-and-graph-order.md)
 
+Stage 510 strictly translates and compiles the complete typed declaration path. The state-scan trial reproduces 414 targeted and 356 earlier native observations. Two fresh graph roots establish the counter-refresh step and loop invariant under valid cursor premises. [Typed registry translation and graph refresh](status-510-complete-typed-registry-translation.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Compose graph edge construction and inner updates with the checked selection loop. Establish the declaration and remaining recursive expression relations from their actual bodies, then discharge the registry and traversal premises. [Current admission work](status-509-derived-call-and-graph-order.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The complete typed registry path now builds as Lean definitions. Establish the exact declaration and recursive expression relations, and derive the graph counter-refresh premises from the evolving edge and ready-state invariant. [Current admission work](status-510-complete-typed-registry-translation.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
