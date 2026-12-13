@@ -1,0 +1,9 @@
+# Verified dependency graph on the integrated release
+
+This release variant replaces only `crates/behavior-core/src/admit/graph.rs` with the exact source checked in [Stage 536](status-536-cycle-completeness.md). It starts at the integrated release `ae316a7ae4d1e1a6d19cdbce369498aabdff9095`. The resulting tree is `4e4d08f01c3e906771434fac7e30c6c6325212ba`. All 1,683 preceding tracked inputs were checked against their Git blobs. The staged graph patch reproduces the one-file change from the pinned release. [Patch](evidence/release-graph537/graph-source.patch)
+
+Extraction from the exact variant matches 30 checked graph definitions and all three emitted type and library boundary files. A fresh Lean kernel accepted all ten graph proof roots and rejected the wrong-theorem control. The graph proof retains the same explicit representation, collection and formatting laws. This variant binds the existing proof to the release-compatible source without requiring a second proof of the older iterator implementation.
+
+The locked release build matches the prior integrated release byte for byte on all 65,536 four-vertex graph cases. Another 1,752 complete public admission observations match the frozen references across 14 matrices. These observations cover all four-vertex directed graphs and the selected wider admission cases. [Evidence verifier](evidence/release-graph537/verify_packet.py)
+
+The canonical gates and resident campaign for this exact tree are separate qualification work. The initial gate attempt was stopped during the debug build before its storage limit. The reproducible cache was reclaimed after closure, and the run was restarted with the previous release profile. The 65 ms p95 requirement remains applicable to the changed tree. Whole-Core correspondence and target storage qualification remain open. [Production-readiness assessment](readiness.md)
