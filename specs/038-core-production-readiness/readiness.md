@@ -414,9 +414,11 @@ Stage 503 emits the complete transitive-use scope with the actual `Vec::from_ite
 
 Stage 505 proves the complete actual transitive traversal under the named dependency and stack premises. Nine roots pass fresh kernel replay, including the independent classification and the derived decreasing measure. The `WType` clone trial matches 175 native cases and moves broader translation to missing iterator support. [Complete transitive-use traversal](status-505-complete-universe-traversal.md)
 
+Stage 507 emits and builds the complete recursive expression scope with named formatter and hash boundaries. Eleven fresh kernel roots on a second same-source extraction compose the actual ordered registry and full transitive-use traversal. Native comparison reproduces 336 targeted and 356 earlier public observations. [Recursive admission and registry](status-507-recursive-admission-registry.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The complete actual transitive-use traversal has checked correspondence relative to the explicit admitted graph, work-list and native library contracts. Discharge those premises from actual admission and follow the current whole-expression iterator boundary. [Current recursive result](status-505-complete-universe-traversal.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Recursive expression, operator and query bodies now elaborate as Lean definitions. The ordered registry is composed with the native traversal under explicit premises. Bind the declaration checker and sorted graph output to those premises and prove the other recursive semantic relations. [Current recursive result](status-507-recursive-admission-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
