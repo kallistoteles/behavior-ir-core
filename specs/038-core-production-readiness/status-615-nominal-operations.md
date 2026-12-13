@@ -1,0 +1,9 @@
+# Stage 615 — Exact nominal operation folding
+
+The Rust nominal declaration now calls an isolated operation fold. Its strict Lean extraction agrees with the mathematical fold for the four supported operation bits, including repetitions, arbitrary order and every unknown word. It preserves the incoming diagnostics, appends each unknown-operation diagnostic at the declared location, and retains the accumulated bits even when some operations fail. The proof uses explicit contracts for native string comparison, formatting and copying and establishes the diagnostic space bound over the reached suffix.
+
+Four roots passed fresh kernel replay. The kernel refused a substituted proof. Changing the emitted ratio bit to the order bit failed the exact correspondence theorem. The exact native build matched 126 frozen observations, including 14 refusals. The independent expectations distinguish all 16 bit sets and compare each complete public result through text and decoded-wire admission.
+
+The preceding trial reused the public namespace and parameter code from the earlier typed registry trial. It matched 60 directed observations, including all declaration category pairs. Both trial builds matched all 67,288 earlier public observations and passed scoped release Clippy.
+
+The attempt to extract the complete declaration stage now reaches entity field processing. The pinned extractor reports a nested-borrow limitation there. Moving entity checking to a separate function exposes the entity loop and the CommandIntents namespace call as two remaining translation boundaries. This evidence covers the nominal operation fold. The complete semantic declaration stage, its link through public admission and integrated release qualification remain open. [Evidence index](evidence/nominal-operations615/archive-index.json)
