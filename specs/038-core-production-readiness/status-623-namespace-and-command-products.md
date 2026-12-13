@@ -1,0 +1,9 @@
+# Stage 623 — Exact public namespace and command declaration products
+
+The extracted public namespace scan agrees with one ordered fold through all ten declaration categories. The proof covers which occurrence owns each name and the exact identifier and duplicate diagnostics at their reached locations. It uses named contracts for identifier testing, owned strings, ordered set membership and insertion, formatting and initial slice cursors. Three roots replayed in a fresh default Lean kernel. The source control that visits global invariants before local invariants fails correspondence.
+
+The same scan body matched all 60 directed native namespace cases on the earlier trial. The entity and profile update matched 38 more complete observations, including 27 refusals. Those cases preserve diagnostic priority for reserved and repeated field names, the distinction between stored references and inert identities, and the early failure of a broken information model.
+
+The command declaration encoder now reads the checked field slice directly during admission and when decoding historical command archives. The prior temporary vector and its field-name and type copies are gone. The encoder retains the field count, order, type encoding and existing hash domain. All 54 existing admission, identity, record, replay and Legacy compatibility tests passed on the exact trial. The first test launch lacked the pinned schema-validation Python executable. The rerun used the existing canonical Python environment. Both Rust trial trees also preserved all 67,288 earlier public observations and passed scoped release Clippy.
+
+The borrowed encoder gets the broader declaration extraction past the derived Clone boundary. The strict translator then reports a missing built-in model for iterator collection. Full semantic declaration correspondence and integrated release qualification remain open. [Evidence index](evidence/namespace-and-command-products623/archive-index.json)
