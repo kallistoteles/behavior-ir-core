@@ -502,6 +502,8 @@ Stage 549 proves the first unknown-key refusal in the actual `Obj::finish` metho
 
 Stage 550 composes checked root closure with the public decoder and read block on the same Rust tree. Seven roots replay in a fresh kernel. The theorem covers exact unknown-key selection and structural reporting under the listed iterator and formatting contracts. The downstream profile check retains its separate Stage 548 correspondence. The exact candidate passed workspace tests and its frozen guest latency run is queued after all canonical gates. [Public decoder and object closure](status-550-public-decoder-and-object-closure.md)
 
+Stage 551 checks a small ordered-list candidate on tree `d5700c0ecc138a5844cc7483d35c69566b473240`. The current Rust collection expression reaches an unsupported iterator method in extraction. The explicit loop proves indexed callback order, successful prefix accumulation, and the first refusal. Three roots replay in a fresh kernel. Native comparisons preserve 67,288 complete reports and 65 focused cases. The trial remains separate from the preceding source qualification. [Ordered list decoder](status-551-ordered-list-decoder.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)

@@ -1,0 +1,22 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 935c1b4..91649cb 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -632,11 +632,12 @@ pub(crate) fn decode_list<T>(
+     path: &str,
+     f: impl Fn(&Value, &str) -> R<T>,
+ ) -> R<Vec<T>> {
+-    items
+-        .iter()
+-        .enumerate()
+-        .map(|(i, v)| f(v, &format!("{path}[{i}]")))
+-        .collect()
++    let mut decoded = Vec::new();
++    for (index, item) in items.iter().enumerate() {
++        let item_path = format!("{path}[{index}]");
++        decoded.push(f(item, &item_path)?);
++    }
++    Ok(decoded)
+ }
+ 
+ pub(crate) fn decode_strings(v: &Value, path: &str, identifiers: bool) -> R<Vec<String>> {
