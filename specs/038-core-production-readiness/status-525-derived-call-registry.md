@@ -1,0 +1,11 @@
+# Stage 525 — Derived calls in the ordered registry
+
+The trial preserves the names, argument counts and types used in seven derived-call diagnostics through Rust-to-Lean translation. The Rust change reuses the existing rendering helper and adds two small helpers for the messages with multiple arguments. Successful call construction and the ordering of checks are byte-identical outside the changed message assembly. [Previous expression work](status-524-leaf-expression-registry.md) · [Source and proof archive](evidence/derived-call-registry525/archive-index.json)
+
+The checked translation starts at the native expression dispatcher. The call theorem covers read-only entry points, unknown derived names, arity, the first invalid binding, query policy, candidate locality and the successful result. On success it preserves the chosen target identity, argument order, type, location and incoming diagnostics. The registry theorem covers parameter, field and derived-call bodies together, plus literal bodies with the explicit decoder contract. A reached call takes its target from the same registry used by dependency traversal. Successful registration preserves the earlier-reference invariant. The result has explicit conditions for the primitive string and display operations, collection representation, digest, traversal correspondence and bounded capacity.
+
+Nine roots pass replay in a fresh Lean kernel. The independent rebindings reject using the expected count in place of the actual count and displaying the actual type in both positions. The substituted registry proof is also rejected. [Archive verifier](evidence/derived-call-registry525/verify_packet.py)
+
+The candidate preserves all 1,834 complete public comparisons and passes all 31 tests in six existing native suites. The additional comparisons include 72 ordered-call cases, 168 transitive query-policy cases and four cases distinguishing a declared read from a missing derived value. The policy comparisons cover 64 query refusals and 16 locality refusals.
+
+The remaining recursive expression branches, literal decoder correspondence and general cycle-search completeness are open. This trial leaves the measured release candidate and the 65 ms p95 acceptance criterion in place. The intended deployment qualification remains open. [Production-readiness assessment](readiness.md)

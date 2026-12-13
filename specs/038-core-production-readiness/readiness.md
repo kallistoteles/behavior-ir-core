@@ -448,9 +448,11 @@ Stage 523 removes the erased declaration formatter from the candidate and checks
 
 Stage 524 binds the emitted expression dispatcher and closes the reached parameter and field expression proofs into ordered registration. The literal wrapper uses the checked wire-type resolver and an explicit reached decoder contract. Nine fresh kernel roots and 1,590 exact native comparisons support the scoped trial. The old derived-call reporter still erases the dynamic name. [Leaf expression and registry correspondence](status-524-leaf-expression-registry.md)
 
+Stage 525 preserves dynamic call diagnostics and connects the exact native call decision through declaration admission and the same earlier-reference registry invariant. The registry theorem combines leaf and derived-call bodies. Nine fresh kernel roots and 1,834 exact public comparisons cover the bounded trial. [Derived calls in the ordered registry](status-525-derived-call-registry.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified admission trial now connects exact parameter and field bodies, and literals with a reached decoder contract, through ordered registration. Repair the derived-call formatter and discharge the remaining recursive expression cases against the same candidate. General cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-524-leaf-expression-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified admission trial covers parameter, field and derived-call bodies through ordered registration, with the explicit reached decoder contract for literals. Recursive operators, the remaining expression cases, general cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-525-derived-call-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
