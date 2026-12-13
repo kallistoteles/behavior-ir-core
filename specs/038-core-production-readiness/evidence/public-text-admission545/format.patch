@@ -1,0 +1,14 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index eac39eb..257230a 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1352,7 +1352,8 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+                 };
+                 result = check(key.len());
+                 if result.is_ok() {
+-                    result = checked_wire_lengths(child, &object_child_wire_path(path, key.as_str()));
++                    result =
++                        checked_wire_lengths(child, &object_child_wire_path(path, key.as_str()));
+                 }
+             }
+             result?;
