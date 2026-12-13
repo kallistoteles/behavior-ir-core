@@ -450,9 +450,11 @@ Stage 524 binds the emitted expression dispatcher and closes the reached paramet
 
 Stage 525 preserves dynamic call diagnostics and connects the exact native call decision through declaration admission and the same earlier-reference registry invariant. The registry theorem combines leaf and derived-call bodies. Nine fresh kernel roots and 1,834 exact public comparisons cover the bounded trial. [Derived calls in the ordered registry](status-525-derived-call-registry.md)
 
+Stage 526 moves unchanged operand checking into one native recursive helper and binds its emitted argument loop. Exact operand ordering, diagnostic text, typing and construction compose with nested trees and ordered declaration registration. Nine fresh kernel roots and 1,890 public comparisons cover the scoped trial. [Recursive ordinary operators](status-526-ordinary-operator-registry.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified admission trial covers parameter, field and derived-call bodies through ordered registration, with the explicit reached decoder contract for literals. Recursive operators, the remaining expression cases, general cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-525-derived-call-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified admission trial now binds recursive ordinary operators and the earlier leaf and call proofs into ordered registration. Query and reference operators, other expression cases, the literal decoder, general cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-526-ordinary-operator-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
