@@ -1,0 +1,30 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index 097dc72..5973f3c 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1039,14 +1039,18 @@ pub fn decode_module(text: &str) -> R<WModule> {
+             .ok_or_else(|| DecodeError::UnsupportedVersion(v.clone()))?,
+         _ => return fail("$.ir_version", "expected a string"),
+     };
+-    if matches!(decoder_profile, ModuleDecoderProfile::Commands) {
+-        let strict_root = read_strict_module_json(text)?;
+-        checked_wire_lengths(&strict_root, "$")?;
+-        let mut strict = Obj::new(&strict_root, "$")?;
+-        let _ = strict.get("ir_version")?;
+-        return decode_module_body(strict, decoder_profile, true);
++    match decoder_profile {
++        ModuleDecoderProfile::Commands => decode_strict_command_module(text),
++        _ => decode_module_body(o, decoder_profile, false),
+     }
+-    decode_module_body(o, decoder_profile, false)
++}
++
++fn decode_strict_command_module(text: &str) -> R<WModule> {
++    let strict_root = read_strict_module_json(text)?;
++    checked_wire_lengths(&strict_root, "$")?;
++    let mut strict = Obj::new(&strict_root, "$")?;
++    let _ = strict.get("ir_version")?;
++    decode_module_body(strict, ModuleDecoderProfile::Commands, true)
+ }
+ 
+ fn read_module_json(text: &str) -> R<Value> {
