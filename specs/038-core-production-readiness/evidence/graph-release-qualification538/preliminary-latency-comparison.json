@@ -1,0 +1,248 @@
+{
+  "scope": "Comparison across separate guest campaigns. Each tail statistic uses the operations that were slowest by total latency in that campaign.",
+  "threshold_ns": 65000000,
+  "baseline": {
+    "commit": "ae316a7ae4d1e1a6d19cdbce369498aabdff9095",
+    "tree": "6380aa7156439f62404ac45faeab2ddeb52e4929"
+  },
+  "trial": {
+    "commit": "1ddaa7bef353a3bdc21b14c9389fdbe88c568ac8",
+    "tree": "4e4d08f01c3e906771434fac7e30c6c6325212ba"
+  },
+  "comparative_runs_interleaved": false,
+  "exact_products": 3721,
+  "original_observation_pairs": 682,
+  "exact_restarts": 6,
+  "cohorts": [
+    {
+      "trial": "02-n2-h8-candidate",
+      "config": [
+        2,
+        8,
+        8,
+        128
+      ],
+      "old": {
+        "timing_binding": {
+          "bytes": 240062,
+          "sha256": "a9c816fffd2025acd98e5d7316d8dbc311f4ecbf0fbcb63452f00c3019401b9d"
+        },
+        "product_binding": {
+          "bytes": 102292,
+          "sha256": "ea35a3c805c51568979fe5fe2b1ae8bb047f0712f83779a9c4816ae37b0c48a5"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 1256037,
+          "commit_with_recovery_ns": 19435575,
+          "delivery_ns": 3716989
+        },
+        "p50_ns": 22637296,
+        "p95_ns": 24284821
+      },
+      "current": {
+        "timing_binding": {
+          "bytes": 240109,
+          "sha256": "7a912ca00ca1aea9458a6e13a8765c1331dda22cb56d93c4e92a49994e7ef035"
+        },
+        "product_binding": {
+          "bytes": 102292,
+          "sha256": "ea35a3c805c51568979fe5fe2b1ae8bb047f0712f83779a9c4816ae37b0c48a5"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 1263422,
+          "commit_with_recovery_ns": 28931852,
+          "delivery_ns": 4007775
+        },
+        "p50_ns": 22892405,
+        "p95_ns": 34131656,
+        "passes": true
+      }
+    },
+    {
+      "trial": "03-n256-h8-candidate",
+      "config": [
+        256,
+        8,
+        8,
+        128
+      ],
+      "old": {
+        "timing_binding": {
+          "bytes": 241915,
+          "sha256": "6d89a5a57451f426229c354f652beaa57d0ad511c4d0698853a979c27875154c"
+        },
+        "product_binding": {
+          "bytes": 103263,
+          "sha256": "2ec6a71b8da02f0d684bc99bc2866058ebbacc96b3f7199a2e29a0815c22d429"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 13163692,
+          "commit_with_recovery_ns": 41461984,
+          "delivery_ns": 4810471
+        },
+        "p50_ns": 56721883,
+        "p95_ns": 58776488
+      },
+      "current": {
+        "timing_binding": {
+          "bytes": 241930,
+          "sha256": "0fae0f100ae6566b67454d14301a382c8a41c5123d8ee3ead80e9660191d577a"
+        },
+        "product_binding": {
+          "bytes": 103263,
+          "sha256": "2ec6a71b8da02f0d684bc99bc2866058ebbacc96b3f7199a2e29a0815c22d429"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 14205904,
+          "commit_with_recovery_ns": 50053100,
+          "delivery_ns": 17802588
+        },
+        "p50_ns": 60020492,
+        "p95_ns": 72507936,
+        "passes": false
+      }
+    },
+    {
+      "trial": "04-n2-h128-candidate",
+      "config": [
+        2,
+        128,
+        8,
+        128
+      ],
+      "old": {
+        "timing_binding": {
+          "bytes": 240434,
+          "sha256": "ae10cf0dbe9a44f8543ce076fe372ad4995d8986f9d1389c577e2d86819f072c"
+        },
+        "product_binding": {
+          "bytes": 120772,
+          "sha256": "36b5b5a63205d4500f551e5cd467f7718d1f0b0007ce403ca0203d12f7042536"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 1217351,
+          "commit_with_recovery_ns": 29805630,
+          "delivery_ns": 3412923
+        },
+        "p50_ns": 21205744,
+        "p95_ns": 29209548
+      },
+      "current": {
+        "timing_binding": {
+          "bytes": 240517,
+          "sha256": "c5e540ebd9aef468d94e7a8ffdee7053c091a955ea96000ffdcb7d8fd8fb2d31"
+        },
+        "product_binding": {
+          "bytes": 120772,
+          "sha256": "36b5b5a63205d4500f551e5cd467f7718d1f0b0007ce403ca0203d12f7042536"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 1318027,
+          "commit_with_recovery_ns": 42083439,
+          "delivery_ns": 6747675
+        },
+        "p50_ns": 22671800,
+        "p95_ns": 44377600,
+        "passes": true
+      }
+    },
+    {
+      "trial": "05-n256-h128-candidate",
+      "config": [
+        256,
+        128,
+        8,
+        128
+      ],
+      "old": {
+        "timing_binding": {
+          "bytes": 242273,
+          "sha256": "f31c5bad3ba6542ce5c93b7d595f9d9ff7117f5e08af13658bb849d6a4eb9946"
+        },
+        "product_binding": {
+          "bytes": 121983,
+          "sha256": "5b636098467c08d0d5d80bb5c0f14da0ff1b7db5a99dc9dd51c17e31cd7210cb"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 13306277,
+          "commit_with_recovery_ns": 39637831,
+          "delivery_ns": 4515301
+        },
+        "p50_ns": 55532709,
+        "p95_ns": 57519169
+      },
+      "current": {
+        "timing_binding": {
+          "bytes": 242293,
+          "sha256": "3ff10aae70793f87de64af1fd70e7b9b9e12cb52d8fcc2e8a8b50e203506f406"
+        },
+        "product_binding": {
+          "bytes": 121983,
+          "sha256": "5b636098467c08d0d5d80bb5c0f14da0ff1b7db5a99dc9dd51c17e31cd7210cb"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 13586504,
+          "commit_with_recovery_ns": 62797341,
+          "delivery_ns": 10717275
+        },
+        "p50_ns": 58192118,
+        "p95_ns": 80223454,
+        "passes": false
+      }
+    },
+    {
+      "trial": "06-n256-h8-candidate",
+      "config": [
+        256,
+        8,
+        8,
+        128
+      ],
+      "old": {
+        "timing_binding": {
+          "bytes": 241913,
+          "sha256": "d5a5f9a9cb7e745c90127a3c1e73ee897957392fc2c588a9a7bb2c7823c3b26b"
+        },
+        "product_binding": {
+          "bytes": 103263,
+          "sha256": "2ec6a71b8da02f0d684bc99bc2866058ebbacc96b3f7199a2e29a0815c22d429"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 13418400,
+          "commit_with_recovery_ns": 40308320,
+          "delivery_ns": 5587026
+        },
+        "p50_ns": 56653896,
+        "p95_ns": 58672453
+      },
+      "current": {
+        "timing_binding": {
+          "bytes": 241922,
+          "sha256": "4d11e85a4513851b0b03d44450daf9e5c67da3ba8c6f7cc4abdc41acc32fe3f5"
+        },
+        "product_binding": {
+          "bytes": 103263,
+          "sha256": "2ec6a71b8da02f0d684bc99bc2866058ebbacc96b3f7199a2e29a0815c22d429"
+        },
+        "tail_samples": 7,
+        "tail_phase_median_ns": {
+          "prepare_ns": 13920064,
+          "commit_with_recovery_ns": 52690789,
+          "delivery_ns": 4243617
+        },
+        "p50_ns": 59043173,
+        "p95_ns": 68951830,
+        "passes": false
+      }
+    }
+  ]
+}
