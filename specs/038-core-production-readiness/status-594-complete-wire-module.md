@@ -1,0 +1,11 @@
+# Stage 594 — Declarations, actions and reads on one module decoder tree
+
+One strict Rust-to-Lean extraction now composes the declaration, action and read blocks through the exact module decoder body. The combined source retains the ordered products, root state, first refusal and root closure. The theorem needs ten remaining root slots to cover the longest profile path, including the optional double read of the `reads` key. The public text route still needs to establish that bound and use this composition on the same trial tree.
+
+The combined action/read trial is commit `4a07456d5bbe736eb8932126150b65ff136200ef`, tree `d008a556bd670d5f7226eee09fc912eeb6e66457`. The branch retains contracts for lower-level parameter, condition, effect, payload, location and expression decoders, profile checks and semantic admission. The action and read-list blocks are concrete functions within the composed theorem.
+
+A fresh kernel accepted five roots and rejected a wrong module-decoder proof. A model that fixes the action reader to the legacy profile fails the command-profile correspondence. The same combined build reproduced the 65,536 graph observations and 1,752 additional public admission observations. It reproduced 68 directed action and 44 projection observations. A further 13 complete module observations exercised actions and reads together, including 11 exact refusals and two accepted products.
+
+Scoped release Clippy reported the explicit `decode_read` callback as a redundant closure. The follow-up trial adds one lint allowance to that function with the extraction reason documented. It passes scoped release Clippy with warnings denied and reproduces all 67,288 regression and 125 directed observations. Its four emitted Lean modules are byte-identical after normalizing the generated module name and documented source spans. The fresh proof replay is bound to the original combined trial, with the equality of emitted declarations recorded for the lint-annotated trial.
+
+The [archived evidence](evidence/complete-wire-module594/archive-index.json) includes the scoped source and generated bindings, the composed theorem, replay controls, and the original and candidate observations. Run `python3 -B verify_packet.py` from that directory to recheck the archived bindings.
