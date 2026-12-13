@@ -512,6 +512,10 @@ Stage 552 proves the exact ordered array of enums and the consumed root key on t
 
 Stage 555 adds internal timing to the original action path and matches all 692 frozen products, 136 original observations and one exact fresh-process no-append restart. Complete p95 is 71.99 ms for the diagnostic cohort. Recovery provenance, event hashing and work following the hash each account for persistent work, while support saving shows the largest increase in the seven slowest transitions of this run. [Resident commit phases](status-555-resident-commit-phases.md)
 
+Stage 556 removes a duplicate MuHash normalization from action commit on a two-file trial. Both paired orders preserve all 692 original products per run and exact no-append recovery. Median complete latency falls by 3.03 ms and 2.13 ms. The two candidate runs measure 68.20 ms and 88.39 ms p95, with opposite p95 effects relative to their paired baseline. The trial does not qualify the release. [Single action normalization](status-556-one-action-normalization.md)
+
+Stage 557 composes object opening, identifier and location reads with the extracted enum section. The required getter returns the same selected value or missing-key diagnostic and records exactly one consumed key when there is room in the vector. The proof leaves the map lookup, path formatting, identifier predicate and location decoder as explicit lower-level contracts. [Enum accessor correspondence](status-557-enum-accessor-correspondence.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
