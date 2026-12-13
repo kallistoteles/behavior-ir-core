@@ -424,9 +424,11 @@ Stage 511 checks complete derived declaration control and diagnostic priority an
 
 Stage 512 checks the full ordered parameter prefix, all four sites and the action arity gate. The composed derived declaration uses the actual parameter resolver. Ten fresh roots, source and kernel controls and 40 public comparisons pass. [Ordered parameter correspondence](status-512-ordered-parameter-correspondence.md)
 
+Stage 513 checks the complete wire-type resolver and composes that resolver with both parameter validation and declared annotations in the actual derived-item function. Six fresh roots, source and kernel controls and 68 public comparisons pass. [Wire-type correspondence](status-513-wire-type-resolution-correspondence.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The exact declaration check now uses the actual parameter resolver under named type-resolution, collection and formatting premises. Establish complete type resolution, recursive expression and reference binding. Derive the graph refresh premise from unresolved edges. [Current admission work](status-512-ordered-parameter-correspondence.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The exact declaration check uses the actual wire-type resolver at both parameter and annotation sites. Close recursive expression admission, type comparison and display, and registry reference binding. Derive the graph refresh premise from unresolved edges. [Current admission work](status-513-wire-type-resolution-correspondence.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
