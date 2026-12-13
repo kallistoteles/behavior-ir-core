@@ -1,0 +1,37 @@
+diff --git a/crates/behavior-core/src/wire.rs b/crates/behavior-core/src/wire.rs
+index d3a245d27..eac39ebea 100644
+--- a/crates/behavior-core/src/wire.rs
++++ b/crates/behavior-core/src/wire.rs
+@@ -1337,7 +1337,7 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+             let mut index = 0;
+             let mut result = Ok(());
+             while index < a.len() && result.is_ok() {
+-                result = checked_wire_lengths(&a[index], &format!("{path}[{index}]"));
++                result = checked_wire_lengths(&a[index], &array_child_wire_path(path, index));
+                 index += 1;
+             }
+             result?;
+@@ -1352,7 +1352,7 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+                 };
+                 result = check(key.len());
+                 if result.is_ok() {
+-                    result = checked_wire_lengths(child, &format!("{path}.{key}"));
++                    result = checked_wire_lengths(child, &object_child_wire_path(path, key.as_str()));
+                 }
+             }
+             result?;
+@@ -1362,6 +1362,14 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
+     Ok(())
+ }
+ 
++fn array_child_wire_path(path: &str, index: usize) -> String {
++    format!("{path}[{index}]")
++}
++
++fn object_child_wire_path(path: &str, key: &str) -> String {
++    format!("{path}.{key}")
++}
++
+ /// Every expression of a module, for form detection.
+ fn module_exprs(m: &WModule) -> Vec<&WExpr> {
+     let mut out: Vec<&WExpr> = Vec::new();
