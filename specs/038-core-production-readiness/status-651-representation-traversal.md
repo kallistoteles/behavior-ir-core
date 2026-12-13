@@ -1,0 +1,9 @@
+# Stage 651 numeric representation traversal
+
+The actual Rust numeric representability pass translates on trial tree dcb43b18438cd55115654d8828e7097b636867b9. Stage 650 extracted the existing pass as one function. Aeneas reached Lean generation for that candidate and reported that its iterator model lacks the chain method. Stage 651 spells out the original precondition-then-postcondition order with two ordinary loops.
+
+The same translation contains the previously checked numeric diagnostic and individual creation-store bodies byte for byte. Lean checks the declaration traversal in dependency order, followed by ordered entity invariants, global invariants and constraints. The theorem connects that declaration prefix to the actual action traversal and the original final append. Separate theorems check both condition traversals and their exact concatenation under the named numeric-analysis premise. The remaining nested action-store traversal, the numeric fact implementation and the final append primitive retain their own proof obligations. [Evidence index](evidence/representation-traversal651/archive-index.json) · [Receipt verifier](evidence/representation-traversal651/verify_packet.py)
+
+Ten roots replay in a fresh default kernel. The substituted proof for the declaration prefix is rejected. Two independently linked release binaries agree on all six directed condition cases, including all 15 diagnostics with the same public sorting key. The independent expectation distinguishes reversed ordering in three cases. All 41 scoped tests, the frozen public corpora and scoped Clippy pass.
+
+The separate Stage 650 outer assembly attempt treats the complete representation pass as an explicit boundary and reaches name-collision checking for declared reads. Whole-module composition and integrated release qualification remain open.
