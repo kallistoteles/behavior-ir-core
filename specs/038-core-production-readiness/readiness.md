@@ -444,9 +444,11 @@ Stage 521 verifies the complete cyclic diagnostic fold with direct string constr
 
 Stage 522 replaces the erased parameter and wire-type formatting calls in a bounded Rust trial. Eight kernel-checked roots cover the emitted text and resolver path, and the trial preserves 1,428 complete public comparisons. The annotation formatter remains independently inconsistent in the older registry proof. [Parameter and type diagnostics](status-522-parameter-and-type-diagnostics.md)
 
+Stage 523 removes the erased declaration formatter from the candidate and checks composition through parameter resolution, the declaration, and both ordered registry loops. Seven fresh kernel roots and 1,498 exact public comparisons cover the scoped trial with explicit reached expression, type display, collection and digest conditions. [Ordered declaration admission](status-523-ordered-declaration-admission.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified trial covers ranked ordering, cyclic diagnostic assembly and the new exact parameter and wire-type resolver. Connect that resolver to declaration admission and repair the separately demonstrated annotation formatter premise. General cycle-search completeness, original release correspondence and the remaining semantic coverage are open. [Current admission work](status-522-parameter-and-type-diagnostics.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified admission trial connects ordered registry traversal to direct parameter resolution and exact declaration diagnostics. The reached expression premise, which covers both results and previously bound references, must now be discharged against the same candidate source. General cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-523-ordered-declaration-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
