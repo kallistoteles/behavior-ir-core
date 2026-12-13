@@ -508,6 +508,10 @@ Stage 553 passes all 13 canonical gates on the exact assembly tree. The frozen r
 
 Stage 554 traces all 136 transitions in the 256-object, 8-step guest cell. The 692 product files, original observations and fresh no-append restart match. Event publication syncs took a median of 16.00 ms among the seven slowest transitions and 6.52 ms among the other 121. A further 32 ms is spread across other commit work in typical transitions. Stage 553 remains the performance qualification. [Resident durability trace](status-554-resident-durability-tail.md)
 
+Stage 552 proves the exact ordered array of enums and the consumed root key on the Stage 551 explicit-list candidate. Each enum entry sequences identifier, values, location and object closure and retains its first refusal. Four roots replay in a fresh kernel. Named external and accessor contracts, and composition with the production admission route, remain open. [Exact enum decoding](status-552-exact-enum-decoding.md)
+
+Stage 555 adds internal timing to the original action path and matches all 692 frozen products, 136 original observations and one exact fresh-process no-append restart. Complete p95 is 71.99 ms for the diagnostic cohort. Recovery provenance, event hashing and work following the hash each account for persistent work, while support saving shows the largest increase in the seven slowest transitions of this run. [Resident commit phases](status-555-resident-commit-phases.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
