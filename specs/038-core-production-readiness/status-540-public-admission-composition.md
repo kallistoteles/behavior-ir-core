@@ -1,0 +1,9 @@
+# Public admission caller composition
+
+The exact extracted caller now has a checked composition theorem. It returns a wire-profile refusal verbatim, handles declaration diagnostics before considering the graph, and refuses a cyclic graph before module construction. A constructed module succeeds exactly when the construction result contains a module and its diagnostics are empty. The proof uses explicit contracts for profile validation, declarations, ordering, module construction and construction of the final error report.
+
+Direct extraction of the release caller encountered recursive Serde declarations. The private trial moves the existing profile and length checks into one helper and leaves the public admission suffix byte for byte. With that helper at an explicit library boundary, strict extraction and all four emitted Lean modules pass. The checked trial is `05b394543acd43600c03d8294fff6e3478fe70e5`, based on the verified graph release tree. [Exact Rust patch](evidence/public-admission-composition540/wire-profile.patch)
+
+A fresh Lean kernel checked two roots, including the early profile refusal with no premises about later stage results. It rejects a substituted theorem value. The rebound caller also fails the composition proof when it accepts the module-building branch with diagnostics and refuses a diagnostic-free result. The public native trial matches all **67,288** checked observations from the graph release variant, including every four-vertex graph.
+
+The helper and the other stage contracts still require source-bound proofs and composition with the corresponding release models. This private trial has its own native validation scope. The release variant's [guest qualification](status-538-verified-graph-release-qualification.md) and [latency diagnosis](status-539-interleaved-latency-diagnosis.md) apply to their separately pinned tree. [Evidence verifier](evidence/public-admission-composition540/verify_packet.py)
