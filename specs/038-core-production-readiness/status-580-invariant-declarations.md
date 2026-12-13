@@ -1,0 +1,11 @@
+# Stage 580 — Exact local and global invariant declarations
+
+The invariant section now has a source-bound proof for the choice between local and global invariants, the exact contents of both outputs in document order, and the first refusal. A global invariant is selected when both scope keys are absent. A present null still goes through the local path and retains the original error. The extracted partition loop consumes each accepted declaration once, appends it to the correct output, and preserves the section's updated root object.
+
+The original short-circuiting expression stopped the strict emitter at the join between its two paths. Replacing the optional reads with immutable lookups preserved the observed result and still reached the same emitter limit. The current isolated candidate evaluates both independent lookups before combining their booleans. It does not record speculative keys in the local object's allowed list. The lookup proofs retain the same map and diagnostics. The closure proofs account for the original extra key on local routes and both absent keys on global routes.
+
+The exact candidate is commit `a4a26247c32c06f9a6f268862b1dda8ce4534f74` and tree `e488df7a89b628867c275e97495b8d06869170a8`. The peer expression decoder, source-location decoder and library operations retain their named interface contracts. The broader public decoder is captured in the extraction. Its complete composition with the invariant section and later stages remains open.
+
+Twelve roots replay in a fresh default Lean kernel. The independent replayer rejects an invalid whole-section theorem, and the correspondence check rejects a change to the expected section key. Exact native output matched across the original implementation and both evaluated candidates for all 130 targeted observations, with 58 checked output orders and 72 exact refusals. The candidate matched all 65,536 graph observations and 1,752 additional admission observations. Scoped release Clippy completed with warnings denied.
+
+The [evidence packet](evidence/invariant-section580/archive-index.json) includes the source changes, scoped original failures, generated translation, proof and replay controls, and both native comparisons. Run `python3 -B verify_packet.py` from that directory to recheck the archived bindings.
