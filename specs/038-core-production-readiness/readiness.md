@@ -430,9 +430,11 @@ Stage 514 checks the complete native derived-call branch with the reached regist
 
 Stage 515 composes the reached parameter prefix, exact derived-call body, declaration result and actual ordered insertion. The same earlier-reference invariant supplies target traversal and is preserved by successful insertion. Seven fresh proof roots and 72 public comparisons pass. [Reached declaration and registry](status-515-reached-declaration-registry.md)
 
+Stage 516 checks parameter expressions and Bool, Int and String literals through the actual expression dispatcher. It proves the whole ordered registry fold from empty for declarations whose bodies are covered leaves or derived calls, with earlier-reference provenance. Eight proof roots and 72 public comparisons pass. [Primitive-to-derived registry](status-516-primitive-to-derived-registry.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The exact declaration and registry step cover a reached declaration with a derived-call body. Extend the expression relation to structural subexpressions and connect the prepared graph and order to the live registry prefix. [Current admission work](status-515-reached-declaration-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The checked registry fold begins with the actual source index and keeps the earlier-reference invariant for its covered leaf and derived-call bodies. Extend the expression relation to structural subexpressions and connect graph preparation to the supplied order. [Current admission work](status-516-primitive-to-derived-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
