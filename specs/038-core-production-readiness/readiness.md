@@ -412,9 +412,11 @@ Stage 499 links the actual Core decimal syntax and precision gate to accepted De
 
 Stage 503 emits the complete transitive-use scope with the actual `Vec::from_iter` child collection. Nine roots pass fresh kernel replay for exact child and query order and the actual traversal step. The trial reproduces 168 direct comparisons, 356 earlier public observations and eight native suites. Whole-expression translation reaches the `WType` derived clone simplification failure. [Native traversal and one-step proof](status-503-universe-traversal-step.md)
 
+Stage 505 proves the complete actual transitive traversal under the named dependency and stack premises. Nine roots pass fresh kernel replay, including the independent classification and the derived decreasing measure. The `WType` clone trial matches 175 native cases and moves broader translation to missing iterator support. [Complete transitive-use traversal](status-505-complete-universe-traversal.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The actual transitive-use scope now builds in Lean and has checked per-step correspondence. Discharge its recursive-result and termination obligations on admitted definitions. The broader actual expression translation reaches the `WType` derived clone trait resolution. [Current recursive result](status-503-universe-traversal-step.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The complete actual transitive-use traversal has checked correspondence relative to the explicit admitted graph, work-list and native library contracts. Discharge those premises from actual admission and follow the current whole-expression iterator boundary. [Current recursive result](status-505-complete-universe-traversal.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
