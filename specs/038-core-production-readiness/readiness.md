@@ -504,6 +504,8 @@ Stage 550 composes checked root closure with the public decoder and read block o
 
 Stage 551 checks a small ordered-list candidate on tree `d5700c0ecc138a5844cc7483d35c69566b473240`. The current Rust collection expression reaches an unsupported iterator method in extraction. The explicit loop proves indexed callback order, successful prefix accumulation, and the first refusal. Three roots replay in a fresh kernel. Native comparisons preserve 67,288 complete reports and 65 focused cases. The trial remains separate from the preceding source qualification. [Ordered list decoder](status-551-ordered-list-decoder.md)
 
+Stage 553 passes all 13 canonical gates on the exact assembly tree. The frozen resident qualification on the guest meets p95 ≤ 65 ms in 2 of 5 cohorts, with a maximum p95 of 93.81 ms. All six exact product comparisons and fresh restarts pass. [Assembly qualification](status-553-assembly-qualification.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
