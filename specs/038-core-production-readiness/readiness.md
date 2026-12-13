@@ -456,9 +456,11 @@ Stage 527 composes the emitted reference and query operator routes with exact di
 
 Stage 528 binds the emitted recursive query checker to Count and preserves ordered query identity, predicate location, and the first reached failure. Eleven theorem roots replay in a fresh kernel. All 52 new public comparisons match the integrated release. [Query admission](status-528-query-admission.md)
 
+Stage 529 binds candidate renaming and shadowed-scope setup to the emitted lambda body and composes the reached predicate with query admission through Count. Thirteen fresh kernel roots and 30 additional exact public comparisons qualify this scope on the Stage 528 binary. [Predicate scope](status-529-predicate-context.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now reaches selection, filtering and set algebra through Count, with predicate execution and registry evidence subject to the reached-predicate contract. Predicate scope, other query consumers and expression forms, the literal decoder, general cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-528-query-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now covers the lambda setup through Count, with reached expression and primitive evidence. Query folds, remaining expression forms, the literal decoder, general cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-529-predicate-context.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
