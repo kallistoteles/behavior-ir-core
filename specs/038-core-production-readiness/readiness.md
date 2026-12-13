@@ -428,9 +428,11 @@ Stage 513 checks the complete wire-type resolver and composes that resolver with
 
 Stage 514 checks the complete native derived-call branch with the reached registry and exact argument, policy and diagnostic order. It also composes native structural type operations and the rescale hint with declaration checking. Eight kernel roots and 42 public comparisons pass. [Derived-call correspondence](status-514-derived-call-correspondence.md)
 
+Stage 515 composes the reached parameter prefix, exact derived-call body, declaration result and actual ordered insertion. The same earlier-reference invariant supplies target traversal and is preserved by successful insertion. Seven fresh proof roots and 72 public comparisons pass. [Reached declaration and registry](status-515-reached-declaration-registry.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Compose the exact derived-call result with declaration checking at the reached parameter prefix. Derive registry ordering and lookup from the native admission pass, and close the remaining expression constructors. [Current admission work](status-514-derived-call-correspondence.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The exact declaration and registry step cover a reached declaration with a derived-call body. Extend the expression relation to structural subexpressions and connect the prepared graph and order to the live registry prefix. [Current admission work](status-515-reached-declaration-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
