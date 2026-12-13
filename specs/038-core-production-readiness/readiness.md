@@ -438,9 +438,11 @@ Stage 518 checks the generated acyclic graph preparation and least-ready selecti
 
 Stage 519 proves the emitted reference scan and source graph fold, including exact known-name filtering and first diagnostic locations. The source-to-registry composition takes the acyclic cycle-gate outcome as a premise. Eight fresh proof roots and 165 native reference comparisons pass. [Source graph and registration](status-519-source-derived-dependency-graph.md)
 
+Stage 520 proves that returned search paths follow real dependencies and close at their start. A decreasing rank rules out any returned cycle and supplies the prior cycle-gate premise through ordinary registration. Seven theorem roots pass fresh replay and both Rust searches agree on all 65,536 four-vertex graphs. [Ranked cycle gate](status-520-ranked-source-cycle-gate.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The checked source graph now feeds the acyclic ordering and ordinary registry under named cycle and collection premises. Discharge the cycle-gate assumptions and establish exact refusal diagnostics and original-source correspondence. Extend the expression relation to the remaining declaration sites. [Current admission work](status-519-source-derived-dependency-graph.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified trial now derives the acyclic cycle-gate result under a decreasing rank and explicit collection contracts, through source ordering and ordinary registration. Establish completeness on cyclic graphs and diagnostic correspondence for the release, then extend the expression relation to the remaining sites. [Current admission work](status-520-ranked-source-cycle-gate.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
