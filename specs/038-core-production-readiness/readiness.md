@@ -506,6 +506,8 @@ Stage 551 checks a small ordered-list candidate on tree `d5700c0ecc138a5844cc748
 
 Stage 553 passes all 13 canonical gates on the exact assembly tree. The frozen resident qualification on the guest meets p95 ≤ 65 ms in 2 of 5 cohorts, with a maximum p95 of 93.81 ms. All six exact product comparisons and fresh restarts pass. [Assembly qualification](status-553-assembly-qualification.md)
 
+Stage 554 traces all 136 transitions in the 256-object, 8-step guest cell. The 692 product files, original observations and fresh no-append restart match. Event publication syncs took a median of 16.00 ms among the seven slowest transitions and 6.52 ms among the other 121. A further 32 ms is spread across other commit work in typical transitions. Stage 553 remains the performance qualification. [Resident durability trace](status-554-resident-durability-tail.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
