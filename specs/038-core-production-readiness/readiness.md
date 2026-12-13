@@ -466,9 +466,11 @@ Stage 532 connects the migration enum-map admission method to the normal express
 
 Stage 533 verifies the emitted enum pair scan, exact input offsets, first refusal and complete composition with declaration-order output and the ordinary expression dispatcher. Six roots pass fresh Lean kernel replay, and the trial preserves the 1,036 complete migration observations. [Enum pair validation](status-533-enum-pair-validation.md)
 
+Stage 534 binds the complete scalar and fixed-grid literal decisions to the normal expression dispatcher under the stated JSON, decimal and primitive laws. The ordered refusal text and admitted identity are checked. Eight roots replay in Lean, and 91 new exact native cases pass. [Literal decoding](status-534-literal-decoding.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now also covers membership, wrap, rescale and strict unwrap, with reached operand, literal and primitive evidence. The enum-map pair scan, coverage and ordering now compose through the normal expression route. Scalar and grid literal decoding, general cycle-search completeness, and whole-release correspondence remain open. [Current admission work](status-531-conversion-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now also covers membership, wrap, rescale and strict unwrap, with reached operand, literal and primitive evidence. The enum-map pair scan, coverage and ordering now compose through the normal expression route. The scalar and grid decisions are bound through normal literal admission, under explicit native representation laws. The decimal string parser, general cycle-search completeness, and whole-release correspondence remain open. [Current admission work](status-531-conversion-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
