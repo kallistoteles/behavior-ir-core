@@ -460,9 +460,11 @@ Stage 529 binds candidate renaming and shadowed-scope setup to the emitted lambd
 
 Stage 530 closes the scoped fold admission proof for any, all, sum, min, max and unique through the emitted query and predicate routes with explicit reached-expression premises. Twelve fresh kernel roots and 66 additional exact public comparisons qualify this scope. [Query folds](status-530-query-fold-admission.md)
 
+Stage 531 binds membership, wrap, rescale and strict unwrap to the emitted dispatcher, with ordered value decoding, exact refusal order and canonical product framing. Twenty-one fresh kernel roots, 46 additional exact public comparisons and the migration-admission suite qualify this scope. [Conversions](status-531-conversion-admission.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now covers Count and all six query folds, including their type verdicts, exact diagnostics and query and predicate order, with reached expression and primitive evidence. Other expression forms, the literal decoder, general cycle-search completeness and whole-release correspondence remain open. [Current admission work](status-530-query-fold-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now also covers membership, wrap, rescale and strict unwrap, with reached operand, literal and primitive evidence. Enum mapping, scalar and grid literal decoding, general cycle-search completeness, and whole-release correspondence remain open. [Current admission work](status-531-conversion-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
