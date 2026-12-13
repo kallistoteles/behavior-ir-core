@@ -1,0 +1,11 @@
+# Stage 524 — Leaf expressions in the ordered registry
+
+The trial preserves the names used in parameter and field errors through Rust-to-Lean translation. The Rust change reuses the existing string helper for five diagnostic calls. The rest of the expression checker, including the successful construction paths, is byte-identical to Stage 523. [Previous declaration work](status-523-ordered-declaration-admission.md) · [Source and proof archive](evidence/leaf-expression-registry524/archive-index.json)
+
+The checked translation starts at the native expression dispatcher. The parameter proof selects the first matching binding and preserves the exact missing-parameter or entity-as-scalar rejection. The field proof checks the receiver before the field, uses the first matching field on the declared entity type, and preserves the typed node, digest input, location and diagnostic order. The literal wrapper uses the checked wire-type resolver and an explicit contract for the literal decoder reached after a successful type check. The registry theorem connects these leaves to Stage 523's exact declaration and registry walk. It starts with an empty registry and preserves the earlier-reference invariant. The supported body, primitive operation and capacity conditions are explicit.
+
+All nine theorem roots pass replay in a fresh Lean kernel. The independent rebindings reject dropping the field's spelling or substituting the entity's name for it. The substituted registry proof is also rejected. [Archive verifier](evidence/leaf-expression-registry524/verify_packet.py)
+
+The candidate preserves all 1,590 complete public comparisons. Twenty new comparisons cover accepted reads and three distinct rejection reasons through the text and wire entry points, in both IR versions. All 31 tests in six existing native suites pass.
+
+The older derived-call reporter still erases the dynamic name. A separate theorem shows why its exact-output premise cannot hold. Derived calls, recursive operators, the remaining literal decoder correspondence and general cycle-search completeness are open. This trial leaves the measured release candidate and the 65 ms p95 acceptance criterion in place. The intended deployment qualification remains open. [Production-readiness assessment](readiness.md)
