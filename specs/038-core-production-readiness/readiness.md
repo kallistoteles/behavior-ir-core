@@ -422,9 +422,11 @@ Stage 510 strictly translates and compiles the complete typed declaration path. 
 
 Stage 511 checks complete derived declaration control and diagnostic priority and composes it with the translated ordered registry. Seven fresh kernel roots and two emitted-code changes exercise the correspondence. Twenty-eight targeted public results agree with the integrated release. [Exact declaration and registry](status-511-derived-declaration-registry-proof.md)
 
+Stage 512 checks the full ordered parameter prefix, all four sites and the action arity gate. The composed derived declaration uses the actual parameter resolver. Ten fresh roots, source and kernel controls and 40 public comparisons pass. [Ordered parameter correspondence](status-512-ordered-parameter-correspondence.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The exact declaration check composes with the native registry loops under the named primitive contracts. Establish the ordered parameter, recursive expression and reference-binding premises. Derive the graph refresh premise from the unresolved-edge invariant. [Current admission work](status-511-derived-declaration-registry-proof.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The exact declaration check now uses the actual parameter resolver under named type-resolution, collection and formatting premises. Establish complete type resolution, recursive expression and reference binding. Derive the graph refresh premise from unresolved edges. [Current admission work](status-512-ordered-parameter-correspondence.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
