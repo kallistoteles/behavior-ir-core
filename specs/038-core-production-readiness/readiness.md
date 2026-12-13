@@ -498,6 +498,8 @@ Stage 547 acquires full module assembly from public Rust text admission. The rea
 
 Stage 548 composes the extracted public text decoder with the ordered module assembly and checked reads on one staged tree. Six proof roots replay in a fresh kernel. The mandatory-read control excludes replacing a refusal with an accepted empty array. The native source matches Stage 547’s assembly trial and its exact canonical qualification is running. This narrows the admission proof boundary to individual decoders, object closure, library contracts, diagnostics and the later admission stages. [Public decoder and reads](status-548-public-decoder-and-reads.md)
 
+Stage 549 proves the first unknown-key refusal in the actual `Obj::finish` method and the exact loop membership test. Three roots replay in a fresh kernel. The two native builds use the locked BTreeMap-backed serde_json key iterator and match 180 ordered root and nested cases. The joint public extraction with the original profile checker encounters a formal iterator-library boundary. [Object closure](status-549-object-closure.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
