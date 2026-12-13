@@ -522,6 +522,8 @@ Stage 561 proves the full enum section given one available consumed-key slot on 
 
 Stage 562 composes concrete enum decoding with the public admission entry on the same extracted Stage 551 tree. The scoped extraction keeps the profile check and later admission stages as named premises. A separate Stage 563 extraction shows a returned command section consumes one key in the root, leaving room for the enum read when its initial vector has two available slots. [Public enum admission](status-562-public-enum-admission.md) · [Command root consumption](status-563-command-root-consumption.md)
 
+Stage 565 reruns the real Journal process-exit matrix and integration suite on the exact Stage 553 baseline and Stage 556 single-normalization trial. Each release-profile build passes nine Journal unit cases and 28 integration cases. Independent syscall exit traces confirm all 72 forced process exits and four injected error returns per build. Device power-loss qualification remains open. [Exact-source Journal process recovery](status-565-exact-journal-process-recovery.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
