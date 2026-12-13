@@ -1,0 +1,9 @@
+# Public decoder with the checked read block
+
+The public Rust text-admission extraction now reaches both module assembly and the read block on the same candidate tree `4d83d67745aee32bc76a52f053634beb4f5ae5f1`. Its fresh kernel replay accepts six roots. The composed theorem follows the decoded object through commands, enums, nominals, entities, derived items, invariants, constraints, actions and reads. It passes the resulting decoded module or the first refusal through the actual public admission caller. Both wire-length checks retain their common recursive specification.
+
+The read block checks mandatory presence for commands, verifies the reached array shape, propagates the read-item decoder's result, and threads the consumed keys to the next part of assembly. The semantic control derives a contradiction if a missing mandatory read field is treated as an accepted empty one. The fresh kernel also rejects a substituted proof for the public theorem.
+
+The composition assumes the exact lower-level JSON, map lookup, item decoder, object closure, feature scan, diagnostics, and downstream admission contracts enumerated by the extracted theorem. In particular, `wire.decode_module_reads` is the read-item boundary. The read block that surrounds it is transparent and checked.
+
+The source is byte-for-byte identical to Stage 547's assembly trial, which retained 67,293 reference admission reports and 104 focused field-order cases. The new canonical qualification for that specific tree has reached workspace tests after passing formatting and Clippy. Stage 545's separately qualified predecessor has passed all 13 gates. The intended deployment latency and remaining release correspondence checks are open. [Stage 547 evidence](status-547-module-body-and-reads.md) · [Evidence verifier](evidence/public-decoder-reads548/verify_packet.py)
