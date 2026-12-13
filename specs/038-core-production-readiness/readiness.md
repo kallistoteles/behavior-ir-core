@@ -462,9 +462,11 @@ Stage 530 closes the scoped fold admission proof for any, all, sum, min, max and
 
 Stage 531 binds membership, wrap, rescale and strict unwrap to the emitted dispatcher, with ordered value decoding, exact refusal order and canonical product framing. Twenty-one fresh kernel roots, 46 additional exact public comparisons and the migration-admission suite qualify this scope. [Conversions](status-531-conversion-admission.md)
 
+Stage 532 connects the migration enum-map admission method to the normal expression dispatcher. The emitted declaration-order and missing-value loops and canonical pair encoding have Lean proofs with explicit primitive laws. Both native builds match 1,036 complete migration observations. [Enum mapping](status-532-enum-mapping-admission.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now also covers membership, wrap, rescale and strict unwrap, with reached operand, literal and primitive evidence. Enum mapping, scalar and grid literal decoding, general cycle-search completeness, and whole-release correspondence remain open. [Current admission work](status-531-conversion-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Admission correspondence now also covers membership, wrap, rescale and strict unwrap, with reached operand, literal and primitive evidence. The enum-map pair validation loop and its composition with the coverage and order proofs remain open, along with scalar and grid literal decoding, general cycle-search completeness, and whole-release correspondence. [Current admission work](status-531-conversion-admission.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
