@@ -1,0 +1,9 @@
+# Stage 634 — Joined admission and dependency graph
+
+Declarations and graph selection now share one extracted Lean environment on Rust tree `b5aad2564a6825696806a0593fcfb8cc2a488465`. Strict extraction starts from actual `admit_wire`, the declaration routine, and the graph entry. It retains the expression type and graph implementation in the common environment. All 85 declaration and admission definitions and all 30 graph definitions match their separately extracted bodies before mounting. The mount reuses the established explicit vector and collection representations and repairs the escaped cycle separator in the emitted Lean text.
+
+The joined build recompiles 69 earlier proof modules. Eight roots pass a fresh Lean kernel, and the same kernel refuses an invalid proof of the joined public theorem. The equality between the actual graph entry and the already checked graph outcome is definitional in that environment. The graph capacity condition follows from the same resident wire layout premise used for declarations.
+
+The public theorem preserves the profile and declaration refusal paths. After clean declarations, it uses the checked graph outcome to decide between returning cycle diagnostics and calling the typed module builder with the unique dependency order. The order and cycle witness relation, the diagnostic fields, and their place in the admission control flow are covered. Typed module construction and the final public report operation remain named premises. The exact selected cycle paths were compared independently in the preceding exhaustive native matrix. [Graph evidence](status-633-complete-dependency-graph.md)
+
+The evidence is a scope-specific correctness result on the identified Rust tree. Production qualification, including the final runtime and storage checks, remains open. [Evidence index](evidence/joined-admission-graph634/archive-index.json) · [Archive verifier](evidence/joined-admission-graph634/verify_packet.py)
