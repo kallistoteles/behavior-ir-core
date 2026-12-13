@@ -1,0 +1,9 @@
+# Stage 649 creation-store diagnostics
+
+The actual Rust representation check for a single creation field translates on trial tree 1cf2ab83a83ea5fce9f44520061b2b5f7f16be7a. The trial extracts the existing numeric-facts closure and the creation-specific storage check into separate functions. The caller still gathers immediate bound diagnostics in the existing stream and appends the storage diagnostics after visiting all typed items.
+
+Lean checks that the original facts calculation receives no prior diagnostic and appends its first returned diagnostic exactly once. The creation field passes those facts and the actual expression type to the storage check. A rejected store returns one LOSSY_CONVERSION diagnostic with the creation location and leaves the immediate stream unchanged. A representable store returns no deferred diagnostic. The claims use explicit numeric-facts, representability, formatting and library premises. A fresh kernel checks both roots and rejects a substituted proof for the composition. [Evidence index](evidence/creation-store-diagnostics649/archive-index.json) · [Receipt verifier](evidence/creation-store-diagnostics649/verify_packet.py)
+
+Separately linked release binaries agree byte for byte on all 49 directed public observations, including nine admissions and 40 refusals. An independent expectation checks the exact text and location of 14 bound diagnostics and 56 lossless-storage refusals. All 41 scoped tests, 24 additional numeric and lifecycle tests, the frozen public corpora and scoped Clippy pass.
+
+The wider translation reached 165 of 166 functions before exiting with status 137. Its whole-module output is still pending. The theorem covers one creation field and its immediate diagnostic. The traversal through all typed items and the integration with the final public report remain open.
