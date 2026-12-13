@@ -1,6 +1,6 @@
 # Current production-readiness assessment
 
-**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-12. Historical checkpoints describe their own sources.
+**Core is not production ready. The full goal remains active: 15 tasks complete, 37 open.** This assessment was updated on 2026-12-13. Historical checkpoints describe their own sources.
 
 [Integrated candidate qualification](status-262-integrated-projection-release-validation.md) · [Guest recovery and lifecycle](status-264-integrated-projection-lifecycle.md) · [Latency decision](status-208-resident-latency-target.md)
 
@@ -416,9 +416,11 @@ Stage 505 proves the complete actual transitive traversal under the named depend
 
 Stage 507 emits and builds the complete recursive expression scope with named formatter and hash boundaries. Eleven fresh kernel roots on a second same-source extraction compose the actual ordered registry and full transitive-use traversal. Native comparison reproduces 336 targeted and 356 earlier public observations. [Recursive admission and registry](status-507-recursive-admission-registry.md)
 
+Stage 509 connects counter preparation and graph selection to exact registry construction, and connects actual derived-call admission to the native registry traversal. Eight roots pass fresh kernels under the stated premises. The Stage 508 trial reproduces 384 parameter and type precedence cases. [Derived calls and graph selection](status-509-derived-call-and-graph-order.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Recursive expression, operator and query bodies now elaborate as Lean definitions. The ordered registry is composed with the native traversal under explicit premises. Bind the declaration checker and sorted graph output to those premises and prove the other recursive semantic relations. [Current recursive result](status-507-recursive-admission-registry.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. Compose graph edge construction and inner updates with the checked selection loop. Establish the declaration and remaining recursive expression relations from their actual bodies, then discharge the registry and traversal premises. [Current admission work](status-509-derived-call-and-graph-order.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
