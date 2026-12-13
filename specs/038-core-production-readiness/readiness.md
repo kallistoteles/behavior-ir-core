@@ -440,9 +440,11 @@ Stage 519 proves the emitted reference scan and source graph fold, including exa
 
 Stage 520 proves that returned search paths follow real dependencies and close at their start. A decreasing rank rules out any returned cycle and supplies the prior cycle-gate premise through ordinary registration. Seven theorem roots pass fresh replay and both Rust searches agree on all 65,536 four-vertex graphs. [Ranked cycle gate](status-520-ranked-source-cycle-gate.md)
 
+Stage 521 verifies the complete cyclic diagnostic fold with direct string construction. It also proves that the previous parameter formatter's erased argument makes a premise of the ordinary registry correspondence inconsistent. The separate graph and ordering theorems retain their evidence. All 1,118 cyclic public results agree across three distinct binaries. [Cycle diagnostics and formatter boundary](status-521-cycle-diagnostics-and-formatter-boundary.md)
+
 ## Immediate implementation boundary
 
-The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified trial now derives the acyclic cycle-gate result under a decreasing rank and explicit collection contracts, through source ordering and ordinary registration. Establish completeness on cyclic graphs and diagnostic correspondence for the release, then extend the expression relation to the remaining sites. [Current admission work](status-520-ranked-source-cycle-gate.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
+The integrated candidate meets the frozen p95 ≤ 65 ms target in all five guest ext4 cohorts. Qualify the same interval on the intended durable deployment. The verified trial covers ranked ordering and the cyclic diagnostic fold for supplied witnesses. Repair the parameter formatter premise before relying on ordinary registry correspondence. General search completeness, original release correspondence and the remaining semantic coverage are open. [Current admission work](status-521-cycle-diagnostics-and-formatter-boundary.md) · [Integrated release measurements](status-262-integrated-projection-release-validation.md)
 
 All remaining language/action, authority/Session, exact observation/identity, storage/recovery/deployment, performance/lifecycle and independent release obligations retain their original scope. A component pass, external template or conditional helper theorem cannot close them.
 
