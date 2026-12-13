@@ -1,0 +1,7 @@
+# Stage 640 — Exact reference field source locations
+
+The current assembler trial uses an explicit bounded lookup to obtain the source location of a synthesized reference constraint. The actual Rust lookup translates without local opaque items. Its complete emitted Lean files compile unchanged on tree `aecf772d197ad516d289d0ceb5317b7f68c3dfd4`. Under the named string equality and clone contracts, the proof returns the location of the first matching field after the implicit id, paired with the original location list. When there is no matched pair, it returns the entity location. This includes empty or uneven field and location lists.
+
+Three roots replay in a fresh default Lean kernel. The independent replay rejects a substituted proof of the complete lookup. Separate locked release builds match 65,536 graph reports, 513 directed payload observations and 1,787 further observations. The candidate passes 17 admission, constraint and command identity tests, including the independent byte oracle, and scoped release Clippy.
+
+The wider translation passes the isolated location search and reports the surrounding synthesized reference-constraint traversal. That traversal, the remaining typed assembly and production qualification remain open. [Evidence index](evidence/reference-field-location640/archive-index.json) · [Archive verifier](evidence/reference-field-location640/verify_packet.py)
