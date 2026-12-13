@@ -516,6 +516,10 @@ Stage 556 removes a duplicate MuHash normalization from action commit on a two-f
 
 Stage 557 composes object opening, identifier and location reads with the extracted enum section. The required getter returns the same selected value or missing-key diagnostic and records exactly one consumed key when there is room in the vector. The proof leaves the map lookup, path formatting, identifier predicate and location decoder as explicit lower-level contracts. [Enum accessor correspondence](status-557-enum-accessor-correspondence.md)
 
+Stage 559 binds 2,176 synchronization calls across the baseline and single-normalization binaries. Both traced cohorts preserve all 692 original products, 136 complete observations and exact fresh no-append recovery. Product sync times account for much of the observed tail separation in both runs. Complete traced p95 is 82.87 ms and 81.81 ms respectively. [Paired durable latency](status-559-paired-durable-latency.md)
+
+Stage 561 proves the full enum section given one available consumed-key slot on the supplied root object. Each enum entry starts with an empty local object and establishes the three slots it needs. Four roots replay in a fresh kernel. The attempted joint extraction on the same source reaches an unmodeled Iterator trait method before Lean emission. [Bounded enum consumption](status-561-bounded-enum-consumption.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)
