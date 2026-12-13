@@ -1,0 +1,9 @@
+# Stage 648 command emission assembly
+
+The actual Rust command emitter on trial tree eb0f94fdfcfc726c7a8845485859650963979705 translates through both payload loops and the checked encoder. The source change replaces the iterator callback that collected payload hashes with a capacity-matched ordered loop. Stage 647 first isolates the exact payload-shape check and its diagnostic context.
+
+The composition was independently acquired with the checked encoder as a named boundary. The five emitter and loop bodies match the fuller extraction byte for byte. Nineteen previously checked bodies match their original extractions, including the guard, field selection, shape check and Stage 639 checked encoder. The named boundaries also cover expression checks, conversion, expression identity and standard-library operations. [Checked encoder](status-639-command-emission-framing.md) · [Payload field](status-645-command-payload-field.md)
+
+Lean checks ordered field typing, diagnostic accumulation, the backward error context and the exact ordered label and expression digest projection. The assembled theorem covers the selected declaration, original guard, typed payload, command hash, encoded bytes and source location. It also covers missing commands, failed checks and checked-encoding errors. A fresh kernel checks five roots and rejects a substituted proof for the composition. [Evidence index](evidence/command-emission-assembly648/archive-index.json) · [Receipt verifier](evidence/command-emission-assembly648/verify_packet.py)
+
+The 41 scoped release tests and scoped release Clippy pass. Separately linked builds match all 56 mixed-type command observations and the frozen public corpora of 65,536 graphs, 513 command payloads and 1,787 other admissions. The wider assembly passes the command-emission location and stops at the nested creation-field representability check. Whole-module composition and integrated release qualification remain open.
