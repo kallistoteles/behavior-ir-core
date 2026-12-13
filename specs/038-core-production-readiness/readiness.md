@@ -528,6 +528,8 @@ Stage 564 composes the compiled enum route with the bounded actual opening, vers
 
 Stage 566 proves ordered nominal declarations and exact optional-scale handling on the same Rust source. It retains explicit lower-level type and JSON-number contracts. Thirty-two focused native comparisons match across the two source trials, including 20 ordered refusal controls and the distinction between wire decoding and semantic scale limits. [Nominal decoder](status-566-nominal-decoder.md)
 
+Stage 567 joins the bounded nominal section to public text admission within one extraction that includes the command, enum and nominal bodies. It derives the nominal slot after consuming the version, optional command and enum keys. Six roots replay in a fresh kernel. The theorem retains the named underlying type decision, numeric conversion, remaining field and later admission contracts. [Public nominal admission](status-567-public-nominal-admission.md)
+
 ## Immediate implementation boundary
 
 The earlier integrated candidate met p95 ≤ 65 ms in all five initial guest ext4 cohorts. The more recent graph variant passed 2 of 5 frozen guest cohorts, and both variants missed all four cohorts in the interleaved diagnostic comparison. The graph variant ranged from 66.06 to 73.74 ms p95 in that comparison. Qualification of the selected exact tree on the intended durable deployment remains open. [Frozen graph qualification](status-538-verified-graph-release-qualification.md) · [Interleaved diagnosis](status-539-interleaved-latency-diagnosis.md)

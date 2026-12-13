@@ -1,0 +1,9 @@
+# Stage 567 — Nominal decoding in public admission
+
+The public Rust text-admission proof now includes ordered nominal declarations and their exact first refusal. The proof derives room for the nominal field from the actual earlier root reads. The ordinary path consumes the version and enum keys first. The command path also consumes the command key. Each nominal declaration starts its own local object and establishes capacity for its five reached reads. This retains the exact distinction between absent scale, present null and a non-negative integer scale from the [nominal section proof](status-566-nominal-decoder.md).
+
+The scoped translation includes the public entry and the command, enum and nominal bodies on one exact Rust tree, `d5700c0ecc138a5844cc7483d35c69566b473240`, commit `a8f819ba25fdcc51dea9aab088058f0d146498bd`. There is no new runtime change in this stage. The profile validator, lower-level type and JSON-number decisions, remaining field decoders and later admission stages retain their named contracts. The public theorem composes the checked root prefix, nominal declaration order, final root closure and ordered refusal handling under those contracts.
+
+Six theorem roots replay in a fresh default Lean kernel. The kernel rejects an invalid public proof, and a model that leaves the nominal section unverified fails the public correspondence check. The candidate is the same source as the 67,288 earlier complete native observations and 32 focused nominal observations recorded in Stage 566. The focused set includes 20 first-refusal controls.
+
+The [evidence packet](evidence/public-nominals567/archive-index.json) includes the generated source extraction, proof modules, exact dependency report, replay controls and native comparison. Run `python3 -B verify_packet.py` from that directory to verify the evidence bindings.
