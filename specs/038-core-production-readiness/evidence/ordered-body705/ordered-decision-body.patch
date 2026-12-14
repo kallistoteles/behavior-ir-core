@@ -1,0 +1,56 @@
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1471,18 +1471,37 @@
+ fn validate_common_body(
+     record: Record07,
+ ) -> Result<crate::commands::CommandIntentBag, RecordError> {
+-    let bag = crate::commands::decode_archive(&record.commands)
+-        .map_err(|e| record_error(e.to_string()))?;
++    let bag = match crate::commands::decode_archive(&record.commands) {
++        Ok(bag) => bag,
++        Err(error) => return Err(record_error(error.to_string())),
++    };
++    validate_common_body_prefix(&record, &bag)?;
++    validate_record_evidence(record)?;
++    Ok(bag)
++}
++
++fn validate_common_body_prefix(
++    record: &Record07,
++    bag: &crate::commands::CommandIntentBag,
++) -> Result<(), RecordError> {
+     if record.result != "ALLOW"
+         && (!bag.is_empty() || !record.changes.is_empty() || !record.lifecycle.is_empty())
+     {
+         return Err(record_error("a refused record exposes partial effects"));
+     }
+-    if let Some(facts) = record.facts
+-        && record.result != "INVALID_INPUT"
+-    {
+-        crate::facts::Facts::from_json(&facts).map_err(|e| record_error(e.message))?;
+-    }
++    let Some(facts) = &record.facts else {
++        return Ok(());
++    };
++    if record.result == "INVALID_INPUT" {
++        return Ok(());
++    }
++    match crate::facts::Facts::from_json(facts) {
++        Ok(_) => Ok(()),
++        Err(error) => Err(record_error(error.message)),
++    }
++}
++
++fn validate_record_evidence(record: Record07) -> Result<(), RecordError> {
+     for reason in record.reasons {
+         if reason.code.is_empty() {
+             return Err(record_error("empty reason code"));
+@@ -1565,7 +1584,7 @@
+         record.input,
+         record.context,
+     );
+-    Ok(bag)
++    Ok(())
+ }
+
+ #[cfg(test)]

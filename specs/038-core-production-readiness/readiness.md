@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 705 proves the first shared decision body checks on an exact Rust trial. Archive decoding precedes the partial-effects guard, facts validation and remaining evidence. Six new and 23 rebound roots pass a fresh kernel. Separate optimized builds agree across 432 exact observations in both record formats. Dependent validators and complete production correspondence remain open. [Ordered decision body](status-705-ordered-decision-body.md)
+
 Stage 704 proves the exact lowercase SHA-256 text decoder and connects its diagnostic to the earlier archived action replay proof. Seven new and sixteen rebound roots pass a fresh kernel. Separate optimized builds agree across 10,101 native cases, including exact decoded bytes and public refusals. Whole typed-body and production correspondence remain open. [Canonical hash decoder](status-704-canonical-hash-decoder.md)
 
 Stage 703 checks the shared decision header and composes archived decoding through version selection and action replay on an exact Rust trial. Six new and ten rebound roots pass in a fresh kernel. Separate native builds match 87 full observations across three input routes. Codec, hash, typed body and complete production correspondence remain open. [Shared decision header](status-703-shared-decision-header.md)
