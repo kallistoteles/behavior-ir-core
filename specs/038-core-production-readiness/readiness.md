@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 727 observes guest runnable-thread delay in the two resident tails. The slowest seven operations in each cohort have roughly 12 ms more runnable wait in prepare and 24–26 ms more in commit at the reported medians. All 1,666 frozen products and four restarts match. Original latency and deployment qualification remain open. [Guest scheduler attribution](status-727-guest-scheduler-attribution.md)
+
 Stage 725 checks the current 0.8 record projection, ordered validation composition and JSON shape checks on one isolated Rust trial. Eleven roots pass in a fresh kernel. Separate optimized builds agree across 5,466 public observations and all five existing projection tests pass. Five phase contracts and release qualification remain open. [Current record projection](status-725-current-record-projection.md)
 
 Stage 724 interleaves four runs of each candidate across the two 256-object guest workloads. The earlier qualified source meets 65 ms p95 in 0 runs and the archive candidate in 0 runs. All 6,016 original products and eight restarts match. The original archive acceptance remains open. [Paired latency diagnosis](status-724-paired-resident-archive-diagnosis.md)
