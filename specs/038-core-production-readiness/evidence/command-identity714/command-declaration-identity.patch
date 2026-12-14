@@ -1,0 +1,26 @@
+--- a/crates/behavior-core/src/admit/hash.rs
++++ b/crates/behavior-core/src/admit/hash.rs
+@@ -538,11 +538,18 @@
+     let mut e = CheckedEnc::default();
+     e.str(name)?;
+     e.count(fields.len())?;
+-    for field in fields {
+-        e.str(&field.name)?;
+-        e.ty(&field.ty)?;
+-    }
+-    Ok(e.finish("behavior.command_declaration.v1").0)
++    let mut fields = fields.iter();
++    loop {
++        let Some(field) = fields.next() else {
++            break Ok(e.finish("behavior.command_declaration.v1").0);
++        };
++        if let Err(error) = e.str(&field.name) {
++            break Err(error);
++        }
++        if let Err(error) = e.ty(&field.ty) {
++            break Err(error);
++        }
++    }
+ }
+ pub(crate) fn command_emission(
+     declaration: &Hash,

@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 714 proves the checked command declaration writer and binds the exact digest input to a successfully decoded archive declaration under the named SHA-256 boundary and buffer-capacity premise. Twenty-three new and 123 reused roots pass in a fresh kernel. Separate Rust builds agree across 2,086 archive observations, 28 independent module admission identities, and 75 existing tests pass. Archive JSON shape, typed intent construction and full production qualification remain open. [Command declaration identity](status-714-command-declaration-identity.md)
+
 Stage 713 proves that the direct archived type coverage check accepts precisely the catalog identities used by decoded command fields. Thirteen new and 110 reused roots pass in a fresh kernel. Separate optimized builds agree across 2,030 full public observations and all 74 existing tests pass. Archive JSON shape, declaration hashing and typed intent construction remain open. [Archived type coverage](status-713-archived-type-coverage.md)
 
 Stage 712 proves archived field descriptor resolution through replay on the unchanged Stage 711 Rust trial. Five new and 105 reused roots pass in a fresh kernel. The exact native binary matches 1,928 public observations, including 172 new descriptor cases. Archive JSON shape, declaration hashing and coverage, typed intents and full production qualification remain open. [Archived descriptor resolution](status-712-archived-descriptor-resolution.md)
