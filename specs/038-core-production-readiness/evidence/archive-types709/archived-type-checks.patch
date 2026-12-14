@@ -1,0 +1,195 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -506,71 +506,7 @@
+     let mut names = std::collections::BTreeSet::new();
+     let mut last = None;
+     for value in values {
+-        let ty = match value["kind"].as_str() {
+-            Some("enum") => {
+-                let a: ArchivedEnum = closed(value)?;
+-                checked_name(&a.name)?;
+-                if a.kind != "enum"
+-                    || a.values.is_empty()
+-                    || a.values
+-                        .iter()
+-                        .collect::<std::collections::BTreeSet<_>>()
+-                        .len()
+-                        != a.values.len()
+-                {
+-                    return Err(archive_error("invalid enum domain"));
+-                }
+-                let hash = crate::admit::hash::enum_decl(&a.name, &a.values);
+-                if parse_hash(&a.hash)? != hash || !names.insert(a.name.clone()) {
+-                    return Err(archive_error("enum identity/name mismatch"));
+-                }
+-                Type::Enum(std::sync::Arc::new(crate::semantic::types::EnumInfo {
+-                    name: a.name,
+-                    values: a.values,
+-                    hash,
+-                }))
+-            }
+-            Some("nominal") => {
+-                let a: ArchivedNominal = closed(value)?;
+-                checked_name(&a.name)?;
+-                let underlying = match crate::wire::decode_type(&a.underlying, "underlying")
+-                    .map_err(|e| archive_error(format!("{e:?}")))?
+-                {
+-                    crate::wire::WType::Bool => crate::semantic::types::Prim::Bool,
+-                    crate::wire::WType::Int => crate::semantic::types::Prim::Int,
+-                    crate::wire::WType::Decimal => crate::semantic::types::Prim::Decimal,
+-                    crate::wire::WType::String => crate::semantic::types::Prim::String,
+-                    _ => return Err(archive_error("nominal underlying type must be primitive")),
+-                };
+-                if a.kind != "nominal"
+-                    || value.get("scale").is_none()
+-                    || a.ops > 15
+-                    || (a.ops != 0 && !underlying.is_numeric())
+-                    || a.scale.is_some_and(|s| {
+-                        s > 28 || underlying != crate::semantic::types::Prim::Decimal
+-                    })
+-                {
+-                    return Err(archive_error("invalid nominal operations/scale"));
+-                }
+-                let hash = match a.scale {
+-                    Some(s) => {
+-                        crate::admit::hash::nominal_fixed_decl(&a.name, underlying, a.ops, s)
+-                    }
+-                    None => crate::admit::hash::nominal_decl(&a.name, underlying, a.ops),
+-                };
+-                if parse_hash(&a.hash)? != hash || !names.insert(a.name.clone()) {
+-                    return Err(archive_error("nominal identity/name mismatch"));
+-                }
+-                Type::Nominal(std::sync::Arc::new(crate::semantic::types::NominalInfo {
+-                    name: a.name,
+-                    underlying,
+-                    ops: a.ops,
+-                    scale: a.scale,
+-                    hash,
+-                }))
+-            }
+-            _ => return Err(archive_error("unsupported archived type")),
+-        };
++        let ty = decode_archived_type(value, &mut names)?;
+         let hash = match &ty {
+             Type::Enum(e) => e.hash,
+             Type::Nominal(n) => n.hash,
+@@ -583,6 +519,119 @@
+         types.insert(hash, ty);
+     }
+     Ok(ArchiveTypes { types, names })
++}
++
++fn decode_archived_type(
++    value: &serde_json::Value,
++    names: &mut std::collections::BTreeSet<String>,
++) -> Result<Type, CommandError> {
++    match value["kind"].as_str() {
++        Some("enum") => decode_archived_enum(value, names),
++        Some("nominal") => decode_archived_nominal(value, names),
++        _ => Err(archive_error("unsupported archived type")),
++    }
++}
++
++fn decode_archived_enum(
++    value: &serde_json::Value,
++    names: &mut std::collections::BTreeSet<String>,
++) -> Result<Type, CommandError> {
++    let a = read_archived_enum(value)?;
++    checked_name(&a.name)?;
++    if a.kind != "enum" || a.values.is_empty() || !archive_enum_values_unique(&a.values) {
++        return Err(archive_error("invalid enum domain"));
++    }
++    let hash = crate::admit::hash::enum_decl(&a.name, &a.values);
++    if parse_hash(&a.hash)? != hash || !names.insert(a.name.clone()) {
++        return Err(archive_error("enum identity/name mismatch"));
++    }
++    Ok(Type::Enum(std::sync::Arc::new(
++        crate::semantic::types::EnumInfo {
++            name: a.name,
++            values: a.values,
++            hash,
++        },
++    )))
++}
++
++fn read_archived_enum(value: &serde_json::Value) -> Result<ArchivedEnum, CommandError> {
++    closed(value)
++}
++
++fn read_archived_nominal(value: &serde_json::Value) -> Result<ArchivedNominal, CommandError> {
++    closed(value)
++}
++
++fn archive_enum_values_unique(values: &[String]) -> bool {
++    values
++        .iter()
++        .collect::<std::collections::BTreeSet<_>>()
++        .len()
++        == values.len()
++}
++
++fn decode_archived_nominal(
++    value: &serde_json::Value,
++    names: &mut std::collections::BTreeSet<String>,
++) -> Result<Type, CommandError> {
++    let a = read_archived_nominal(value)?;
++    checked_name(&a.name)?;
++    let underlying = decode_archive_primitive(&a.underlying)?;
++    if a.kind != "nominal"
++        || value.get("scale").is_none()
++        || a.ops > 15
++        || (a.ops != 0 && !underlying.is_numeric())
++        || !archive_scale_allowed(a.scale, underlying)
++    {
++        return Err(archive_error("invalid nominal operations/scale"));
++    }
++    let hash = archived_nominal_identity(&a.name, underlying, a.ops, a.scale);
++    if parse_hash(&a.hash)? != hash || !names.insert(a.name.clone()) {
++        return Err(archive_error("nominal identity/name mismatch"));
++    }
++    Ok(Type::Nominal(std::sync::Arc::new(
++        crate::semantic::types::NominalInfo {
++            name: a.name,
++            underlying,
++            ops: a.ops,
++            scale: a.scale,
++            hash,
++        },
++    )))
++}
++
++fn archive_scale_allowed(scale: Option<u8>, underlying: crate::semantic::types::Prim) -> bool {
++    match scale {
++        None => true,
++        Some(scale) => scale <= 28 && matches!(underlying, crate::semantic::types::Prim::Decimal),
++    }
++}
++
++fn archived_nominal_identity(
++    name: &str,
++    underlying: crate::semantic::types::Prim,
++    ops: u8,
++    scale: Option<u8>,
++) -> Hash {
++    match scale {
++        Some(scale) => crate::admit::hash::nominal_fixed_decl(name, underlying, ops, scale),
++        None => crate::admit::hash::nominal_decl(name, underlying, ops),
++    }
++}
++
++fn decode_archive_primitive(
++    raw: &serde_json::Value,
++) -> Result<crate::semantic::types::Prim, CommandError> {
++    let primitive = match crate::wire::decode_type(raw, "underlying")
++        .map_err(|e| archive_error(format!("{e:?}")))?
++    {
++        crate::wire::WType::Bool => crate::semantic::types::Prim::Bool,
++        crate::wire::WType::Int => crate::semantic::types::Prim::Int,
++        crate::wire::WType::Decimal => crate::semantic::types::Prim::Decimal,
++        crate::wire::WType::String => crate::semantic::types::Prim::String,
++        _ => return Err(archive_error("nominal underlying type must be primitive")),
++    };
++    Ok(primitive)
+ }
+
+ type ArchiveDeclarations = std::collections::BTreeMap<Hash, CommandDeclaration>;
