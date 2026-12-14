@@ -117,6 +117,8 @@ Stage 681 binds every expression and query child selection to ordered traversal 
 Stage 682 composes ordered derived facts, child-to-parent diagnostic preservation and the public representation verdict on one detached Rust tree. Ten roots replay in a fresh kernel. Fourteen native verdicts and fact products match exactly, and 24 verification tests pass. The independent numerical bound relation and final production qualification remain open. [Ordered representation verification](status-682-representation-safety.md)
 
 
+
+Stage 685 composes checked decimal fallback and Sum through the public verifier. On acceptance, every rational partial sum is within the emitted bounds under the named primitive, traversal and row premises. Seven roots replay in a fresh kernel. Nine full native read records agree across both builds, with values and query membership checked independently. [Decimal fallback in Sum](status-685-fallback-sum.md)
 Stage 684 proves the actual `value_or` coefficient bound and its connection to checked parent finalization under the named option primitive contract. Seven roots replay in a fresh kernel. Nine full native verification observations on each build agree with the independent decimal oracle. Integrated production qualification remains open. [Decimal fallback alignment](status-684-decimal-fallback.md)
 Stage 683 proves the finite-decimal Sum bounds for the actual verification entry, under the recorded primitive and coefficient premises. Twelve roots replay in a fresh kernel. Nine exact native sum bounds and verdicts match the independent calculation. The remaining numeric correspondence and production qualification remain open. [Finite decimal Sum bounds](status-683-finite-sum-bounds.md)
 
