@@ -120,6 +120,8 @@ Stage 682 composes ordered derived facts, child-to-parent diagnostic preservatio
 
 
 
+
+Stage 688 checks lazy fallback and error precedence in ordered Sum. A present value avoids evaluating a failing default. The first reached row error or fixed-scale overflow determines the returned diagnostic and observed fields. The evaluator loop proof and production qualification remain open. [Sum default and error order](status-688-sum-default-order.md)
 Stage 687 reproduces complete ordered Sum observations. Exact-result sums preserve values beyond the Decimal type's range. Fixed-scale and integer sums stop at the first failing prefix and preserve the original error and observed fields. The production loop proof and release qualification remain open. [Ordered Sum observations](status-687-fold-order.md)
 Stage 686 binds the actual Rust exact-arithmetic guard and Decimal conversion checks. The runtime limit is 511 bits, and exact accumulation and Decimal conversion have separate acceptance conditions. Eleven roots replay in a fresh kernel. Nineteen native cases match the rational oracle. Runtime evaluator composition remains open. [Exact runtime arithmetic](status-686-exact-runtime.md)
 Stage 685 composes checked decimal fallback and Sum through the public verifier. On acceptance, every rational partial sum is within the emitted bounds under the named primitive, traversal and row premises. Seven roots replay in a fresh kernel. Nine full native read records agree across both builds, with values and query membership checked independently. [Decimal fallback in Sum](status-685-fallback-sum.md)
