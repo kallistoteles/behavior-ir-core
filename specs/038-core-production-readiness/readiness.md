@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 707 proves the direct canonical intent-order comparison through archived replay on an exact Rust trial. It compares lengths and every existing JSON value position without constructing a second array. Nine new and 38 rebound roots pass a fresh kernel. Separate optimized builds agree across 750 observations and 74 existing tests pass. Earlier phase internals and whole production correspondence remain open. [Canonical intent order](status-707-canonical-intent-order.md)
+
 Stage 706 proves the six ordered stages of historical command decoding on an exact Rust trial. Nine new and 29 rebound roots pass in a fresh kernel. Separate optimized builds agree across 502 public decoder observations and 74 existing tests pass. Phase internals and whole production correspondence remain open. [Ordered command archive](status-706-ordered-command-archive.md)
 
 Stage 705 proves the first shared decision body checks on an exact Rust trial. Archive decoding precedes the partial-effects guard, facts validation and remaining evidence. Six new and 23 rebound roots pass a fresh kernel. Separate optimized builds agree across 432 exact observations in both record formats. Dependent validators and complete production correspondence remain open. [Ordered decision body](status-705-ordered-decision-body.md)

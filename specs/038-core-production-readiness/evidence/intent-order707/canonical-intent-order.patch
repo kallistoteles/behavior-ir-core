@@ -1,0 +1,42 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -705,15 +705,28 @@
+     raw: &serde_json::Value,
+     bag: &CommandIntentBag,
+ ) -> Result<(), CommandError> {
+-    if raw["intents"]
+-        != serde_json::json!(
+-            bag.intents()
+-                .iter()
+-                .map(CommandIntent::as_json)
+-                .collect::<Vec<_>>()
+-        )
++    let archived = &raw["intents"];
++    if let serde_json::Value::Array(items) = archived
++        && matches_intent_order(items, bag.intents())
+     {
+-        return Err(archive_error("intent bag is not canonically ordered"));
+-    }
+-    Ok(())
+-}
++        Ok(())
++    } else {
++        Err(archive_error("intent bag is not canonically ordered"))
++    }
++}
++
++fn matches_intent_order(archived: &[serde_json::Value], canonical: &[CommandIntent]) -> bool {
++    if archived.len() != canonical.len() {
++        return false;
++    }
++    let mut remaining = archived.len();
++    loop {
++        if remaining == 0 {
++            break true;
++        }
++        remaining -= 1;
++        if &archived[remaining] != canonical[remaining].as_json() {
++            break false;
++        }
++    }
++}
