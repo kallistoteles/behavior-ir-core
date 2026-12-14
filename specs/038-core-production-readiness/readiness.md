@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 717 checks the exact byte framing and stored scalar encoding used to compute command intent identities. Fifteen new and 174 reused roots pass in a fresh kernel. Separate Rust builds agree across 5,004 public observations and 74 tests. An independent encoder agrees on 1,636 accepted occurrences, and both builds refuse the 96 changed-preimage controls. Constructor, bag and full production qualification remain open. [Command intent identity](status-717-command-intent-identity.md)
+
 Stage 716 checks the ordered archived typed intent and payload traversal, including exact failure precedence and every occurrence passed to the bag constructor. Fourteen new and 160 reused roots pass in a fresh kernel. Separate Rust builds agree across 4,812 public observations, including 118 new cases, and all 74 existing tests pass. Constructor, scalar and decimal correspondence and full production qualification remain open. [Archived typed intents](status-716-archived-typed-intents.md)
 
 Stage 715 checks the historical JSON shape route and records the differences between ordinary closed records and internally tagged descriptors. Fourteen new and 146 reused roots pass in a fresh kernel. The executable model matches 1,494 direct shape observations, and separate Rust builds match 4,694 public record observations and pass 74 tests. The Serde library relation, typed intent construction and full production qualification remain open. [Archive shape route](status-715-archive-shape-route.md)
