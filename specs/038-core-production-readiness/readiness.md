@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 698 composes the actual decision validator version dispatcher with the action replay profile proof. Six new and four rebound roots pass in a fresh kernel. Separate optimized builds agree across all 53 complete native cases from three public input paths. The current and archived typed validator contracts and full Session composition remain open. [Decision validator dispatch](status-698-decision-validator-dispatch.md)
+
 Stage 697 translates the exact action replay selector on a one-file trial and proves the version and profile decision table under named JSON and validator contracts. Four roots replay in a fresh kernel. The independent native build preserves all 16 full action observations byte for byte. Full validator, evaluation, Session and release composition remain open. [Action replay profile selection](status-697-action-replay-profile.md)
 
 Stage 581 links all seven declaration sections to the actual public text entry on the Stage 580 trial tree. The bound comes from the actual root and version read, and each section preserves the exact product, consumed key and first refusal. Seven roots replay in a fresh kernel. Eighty-six full native observations matched, including every ordered pair of malformed sections in each supported version and five accepted mixed modules. Action, read item and later admission contracts remain open. [Public declaration coverage](status-581-public-declarations.md)

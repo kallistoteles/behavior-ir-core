@@ -1,0 +1,28 @@
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -71,7 +71,10 @@
+     }
+
+     fn validate_decoded(json: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+-        match json.get("record_version").and_then(Json::as_str) {
++        let Some(version) = json.get("record_version") else {
++            return Err(record_error("unsupported decision record version"));
++        };
++        match version.as_str() {
+             Some(RECORD_VERSION_COMMANDS) => validate_record07(json),
+             Some(RECORD_VERSION_CURRENT) => validate_record08(json),
+             _ => Err(record_error("unsupported decision record version")),
+@@ -1418,9 +1421,10 @@
+ fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+     #[cfg(test)]
+     LEGACY_CLOSED_DECODES.with(|count| count.set(count.get() + 1));
+-    let record: Record07 =
+-        serde_json::from_value(raw.clone()).map_err(|e| record_error(e.to_string()))?;
+-    validate_common_record(record)
++    match serde_json::from_value::<Record07>(raw.clone()) {
++        Ok(record) => validate_common_record(record),
++        Err(error) => Err(record_error(error.to_string())),
++    }
+ }
+
+ fn validate_common_record(
