@@ -123,6 +123,8 @@ Stage 682 composes ordered derived facts, child-to-parent diagnostic preservatio
 
 
 
+Stage 696 checks exact read replay token construction and module binding on the schema-qualified source. Eleven scoped roots replay in a fresh kernel. Twelve prepared native reads reject a different wire representation at the same semantic hash and profile. The published review patch reconstructs the exact combined candidate from the last measured source. Whole-release correctness and updated timing remain open. [Read replay authority and release patch](status-696-read-authority.md)
+
 Stage 695 corrects nested bound-field lookup in both read formats. The fresh derived and shadowing cases return 14. All six earlier reads still reproduce, including the recorded value 95 in the two shadowing cases. Separate processes recover both old and corrected read responses without changing the Journal head. The 16 action profile products remain byte-identical. Full source correspondence and release qualification remain open. [Read binding and replay](status-695-read-bindings.md)
 
 Stage 694 tests a distinct validation profile for action executions that use the corrected nested binding rule. The 16 old decisions replay exactly, and eight corrected decisions reproduce under their own profile. Both Journal formats retain mixed histories and deliver the exact recovered response after a fresh process restart. Read compatibility, formal correspondence and release qualification remain open. [Bound candidate replay](status-694-bound-replay.md)

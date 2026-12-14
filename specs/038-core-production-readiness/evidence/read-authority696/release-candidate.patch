@@ -1,0 +1,716 @@
+--- a/crates/behavior-core/src/eval.rs
++++ b/crates/behavior-core/src/eval.rs
+@@ -289,10 +289,15 @@
+ #[derive(Clone, Copy, PartialEq, Eq)]
+ pub(crate) enum ActionExecution {
+     Current,
++    CompleteV1,
+     Archived,
+ }
+
+ impl ActionExecution {
++    pub(crate) fn is_complete(self) -> bool {
++        !matches!(self, Self::Archived)
++    }
++
+     fn record(
+         self,
+         module: &Module,
+@@ -300,7 +305,9 @@
+         commands: crate::commands::CommandIntentBag,
+     ) -> DecisionRecord {
+         match self {
+-            Self::Current => DecisionRecord::with_current_profile(module, json, commands),
++            Self::Current | Self::CompleteV1 => {
++                DecisionRecord::with_current_profile(module, json, commands)
++            }
+             Self::Archived => DecisionRecord::with_profile(module, json, commands),
+         }
+     }
+@@ -349,6 +356,9 @@
+     /// Set when a fact could not be obtained: the evaluation error is `UNKNOWN_FACT`.
+     fact_error: Option<String>,
+     world: World,
++    /// Immutable root bindings for current evaluations, independent of temporary lexical parameters.
++    parent_bindings: Option<&'a Vals>,
++    used_nested_bound_field: bool,
+     /// Derived values by (name, argument values, phase), with the reads their body made, in the
+     /// derived value's own parameter names (re-attributed on every hit).
+     memo: BTreeMap<(String, String, Phase), (Value, ObservedReads)>,
+@@ -663,7 +673,7 @@
+                 {
+                     self.query_candidate = Some((q.entity().to_string(), id));
+                 }
+-                let current = self.action_execution == ActionExecution::Current;
++                let current = self.action_execution.is_complete();
+                 if current {
+                     // Keep nested derived reads in the candidate's scope while
+                     // preserving genuine captures in the enclosing scope.
+@@ -712,16 +722,26 @@
+         };
+         let k = (t.clone(), id.clone());
+         if let Some(param) = self.world.bound.get(&k).cloned() {
++            // At root scope vals already holds the phase's invocation values.
++            // Nested scopes can omit or shadow the root binding name.
++            let parent_bindings = self.parent_bindings.filter(|_| self.frames.len() > 1);
++            self.used_nested_bound_field |= parent_bindings.is_some();
+             let src = if phase == Phase::SPrime {
+                 &self.world.s_prime
+             } else {
+-                vals
++                parent_bindings.unwrap_or(vals)
+             };
+             let v = match src.get(&param) {
+                 Some(Value::Entity(fields)) => fields.get(field).cloned().ok_or_else(bad)?,
+                 _ => return Err(bad()),
+             };
+-            self.observe(&param, field);
++            if parent_bindings.is_some() {
++                if let Some(frame) = self.frames.first_mut() {
++                    frame.reads.insert((param, field.to_string()));
++                }
++            } else {
++                self.observe(&param, field);
++            }
+             return Ok(v);
+         }
+         if phase == Phase::SPrime
+@@ -1281,7 +1301,7 @@
+     }
+
+     fn capture_result(&mut self, e: &Expr, result: Result<Json, &str>) {
+-        if self.action_execution != ActionExecution::Current
++        if !self.action_execution.is_complete()
+             && self.module.semantic_profile()
+                 != crate::semantic::types::SemanticProfile::CommandIntents
+         {
+@@ -1355,7 +1375,7 @@
+                     // Facts describe S. A filter may also run on an updated or
+                     // created S' row; that value must not contradict the
+                     // immutable parent universe archived for replay.
+-                    if self.action_execution == ActionExecution::Current {
++                    if self.action_execution.is_complete() {
+                         if let Some(old) = self
+                             .query_universe
+                             .and_then(|u| u.get(entity))
+@@ -1726,6 +1746,8 @@
+             observed: Facts::default(),
+             fact_error: None,
+             world: World::default(),
++            parent_bindings: None,
++            used_nested_bound_field: false,
+             memo: BTreeMap::new(),
+             frames: vec![ReadFrame::default()],
+             derived: Vec::new(),
+@@ -2649,15 +2671,7 @@
+     evaluate_for_purpose(module, request, provider, ActionExecution::Current)
+ }
+
+-pub(crate) fn evaluate_archived(
+-    module: &Module,
+-    request: &str,
+-    provider: Option<&dyn EvaluationFacts>,
+-) -> (DecisionRecord, Observed) {
+-    evaluate_for_purpose(module, request, provider, ActionExecution::Archived)
+-}
+-
+-fn evaluate_for_purpose(
++pub(crate) fn evaluate_for_purpose(
+     module: &Module,
+     request: &str,
+     provider: Option<&dyn EvaluationFacts>,
+@@ -2755,7 +2769,7 @@
+         _ => {}
+     }
+
+-    let current = execution == ActionExecution::Current;
++    let current = execution.is_complete();
+     let new_profile = current
+         || module.semantic_profile() == crate::semantic::types::SemanticProfile::CommandIntents;
+     let refused_original = !problems.is_empty();
+@@ -2925,8 +2939,11 @@
+     ev.prepared = prepared;
+     if current {
+         ev.query_universe = Some(&supplied.facts.universe);
+-    }
+-    let outcome = run_transition(&mut ev, action, vals);
++        if execution == ActionExecution::Current {
++            ev.parent_bindings = Some(&vals);
++        }
++    }
++    let outcome = run_transition(&mut ev, action, &vals);
+     if let (Some(parent), Some(child)) = (prepared, child)
+         && outcome.result == "ALLOW"
+     {
+@@ -2969,10 +2986,11 @@
+         record.insert("lifecycle".into(), Json::Array(outcome.lifecycle));
+     }
+     let fields = ev.frames.pop().map(|f| f.reads).unwrap_or_default();
+-    (
+-        execution.record(module, Json::Object(record), outcome.commands),
+-        Observed { fields, facts },
+-    )
++    let mut record = execution.record(module, Json::Object(record), outcome.commands);
++    if ev.used_nested_bound_field {
++        record.mark_nested_bound_field();
++    }
++    (record, Observed { fields, facts })
+ }
+
+ /// Converts an evaluated value for storage in a field of type `field_ty`: an `Exact<F>` stored
+@@ -3005,7 +3023,7 @@
+     out.reasons.push(reason(code, message, Some(loc)));
+ }
+
+-fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outcome {
++fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: &Vals) -> Outcome {
+     let module = ev.module;
+     let mut out = Outcome {
+         commands: crate::commands::CommandIntentBag::default(),
+@@ -3022,7 +3040,7 @@
+         if p.role() != ParamRole::State {
+             continue;
+         }
+-        if let (Some(entity), Some(id)) = (entity_of(p), param_id(&s, p.name())) {
++        if let (Some(entity), Some(id)) = (entity_of(p), param_id(s, p.name())) {
+             ev.world.bound.insert((entity, id), p.name().to_string());
+         }
+     }
+@@ -3053,7 +3071,7 @@
+         &mut out,
+         &mut stopped,
+         &incoming,
+-        &s,
++        s,
+         Phase::S,
+         "constraint",
+     );
+@@ -3065,7 +3083,7 @@
+         &mut out,
+         &mut stopped,
+         &state_invariants,
+-        &s,
++        s,
+         Phase::S,
+         "invariant_pre",
+     );
+@@ -3139,7 +3157,7 @@
+         &mut out,
+         &mut stopped,
+         &action.preconditions,
+-        &s,
++        s,
+         Phase::S,
+     );
+     if stopped {
+@@ -3163,7 +3181,7 @@
+         let text = format!("{}.{} := {}", e.param, e.field, pretty::text(&e.value));
+         let mut reads = Reads::new();
+         let result = ev
+-            .eval(&e.value, &s, Phase::S, &mut Some(&mut reads))
++            .eval(&e.value, s, Phase::S, &mut Some(&mut reads))
+             .and_then(|v| stored_value(v, &field_ty, &e.value));
+         match result {
+             Ok(v) => {
+@@ -3219,7 +3237,7 @@
+         let text = format!("create {}({})", c.entity, args.join(", "));
+         let mut reads = Reads::new();
+         let mut value = || -> Result<(String, Value), String> {
+-            let id = ev.eval(&c.id, &s, Phase::S, &mut Some(&mut reads))?;
++            let id = ev.eval(&c.id, s, Phase::S, &mut Some(&mut reads))?;
+             let id =
+                 id_text(&id).ok_or_else(|| "internal: identity is not a string".to_string())?;
+             let item = ev
+@@ -3232,7 +3250,7 @@
+                     .field_type(f)
+                     .cloned()
+                     .unwrap_or_else(|| e.ty().clone());
+-                let v = ev.eval(e, &s, Phase::S, &mut Some(&mut reads))?;
++                let v = ev.eval(e, s, Phase::S, &mut Some(&mut reads))?;
+                 fields.insert(f.clone(), stored_value(v, &fty, e)?);
+             }
+             Ok((id, Value::Entity(fields)))
+@@ -3277,7 +3295,7 @@
+             .find(|p| p.name() == r.param)
+             .and_then(entity_of)
+             .unwrap_or_default();
+-        let id = param_id(&s, &r.param).unwrap_or_default();
++        let id = param_id(s, &r.param).unwrap_or_default();
+         out.trace.push(step(
+             "remove",
+             None,
+@@ -3335,7 +3353,7 @@
+     // canonical definition order controls fail-fast evidence, never dispatch.
+     let mut intents = Vec::new();
+     for (index, emission) in action.command_emissions().iter().enumerate() {
+-        let (guard, reads) = ev.predicate(emission.guard(), &s, Phase::S);
++        let (guard, reads) = ev.predicate(emission.guard(), s, Phase::S);
+         let outcome = match &guard {
+             Ok(b) => json!(b),
+             Err(msg) => json!({"error":msg}),
+@@ -3370,7 +3388,7 @@
+         {
+             let mut reads = Reads::new();
+             let value = ev
+-                .eval(expression, &s, Phase::S, &mut Some(&mut reads))
++                .eval(expression, s, Phase::S, &mut Some(&mut reads))
+                 .and_then(|v| stored_value(v, field.ty(), expression));
+             let outcome = match &value {
+                 Ok(v) => json!({"value":encode(field.ty(),v)}),
+@@ -3478,7 +3496,7 @@
+         &s_prime,
+         Phase::SPrime,
+     );
+-    if ev.action_execution == ActionExecution::Current {
++    if ev.action_execution.is_complete() {
+         run_complete_child_rules(ev, &mut out, &mut stopped);
+     } else {
+         // Immutable old decisions retain their original bound/created
+@@ -3868,7 +3886,7 @@
+     for c in checks {
+         let text = pretty::text(&c.body);
+         let loc = c.body.loc().clone();
+-        let current_child = ev.action_execution == ActionExecution::Current
++        let current_child = ev.action_execution.is_complete()
+             && phase == Phase::SPrime
+             && matches!(label, "invariant_post" | "constraint_post");
+         let child_evidence = if current_child {
+@@ -4125,7 +4143,8 @@
+     request: &str,
+     provider: Option<&dyn EvaluationFacts>,
+     current: bool,
+-) -> Map<String, Json> {
++    nested_bindings: bool,
++) -> (Map<String, Json>, bool) {
+     let mut problems = Vec::new();
+     let req = parse_read_request(current, request, &mut problems);
+     let mut record = Map::new();
+@@ -4192,7 +4211,7 @@
+             record.insert("derived".into(), json!([]));
+             record.insert("observed".into(), json!([]));
+             record.insert("facts".into(), absent.to_json());
+-            return record;
++            return (record, false);
+         }
+     }
+
+@@ -4276,7 +4295,7 @@
+         record.insert("reasons".into(), Json::Array(reasons));
+         record.insert("derived".into(), json!([]));
+         record.insert("observed".into(), json!([]));
+-        return record;
++        return (record, false);
+     };
+
+     // Normalized echo of the decoded parameters.
+@@ -4314,6 +4333,9 @@
+     );
+     if current {
+         ev.query_universe = Some(&snapshot.universe);
++    }
++    if nested_bindings {
++        ev.parent_bindings = Some(&vals);
+     }
+     // Bound entities exist at the read's state by binding; queries see their bound values.
+     for p in read.params() {
+@@ -4377,7 +4399,7 @@
+             if let Some(facts) = replay_snapshot {
+                 record.insert("facts".into(), facts);
+             }
+-            return record;
++            return (record, ev.used_nested_bound_field);
+         }
+     }
+     let outcome = match read.body() {
+@@ -4433,7 +4455,7 @@
+     } else if !facts.is_empty() {
+         record.insert("facts".into(), facts.to_json());
+     }
+-    record
++    (record, ev.used_nested_bound_field)
+ }
+
+ /// The record fields of a read request naming an unknown declared read: refused before
+--- a/crates/behavior-core/src/read.rs
++++ b/crates/behavior-core/src/read.rs
+@@ -22,6 +22,15 @@
+ use crate::wire;
+
+ pub(crate) const READ_RECORD_V2: &str = "behavior.read_record.v2";
++const NESTED_BINDINGS_PROFILE: &str = "behavior.nested_bound_fields.v1";
++
++fn uses_nested_bindings(record: &Json) -> Result<bool, String> {
++    match record.get("evaluation_profile") {
++        None => Ok(false),
++        Some(profile) if profile.as_str() == Some(NESTED_BINDINGS_PROFILE) => Ok(true),
++        Some(_) => Err("evaluation_profile: unsupported read evaluation profile".into()),
++    }
++}
+
+ fn current(module: &Module) -> bool {
+     module.semantic_profile() == crate::semantic::types::SemanticProfile::CommandIntents
+@@ -77,6 +86,7 @@
+         request,
+         Some(facts),
+         profile.format(),
++        profile.nested_bindings,
+     ))
+ }
+
+@@ -152,6 +162,7 @@
+ #[derive(Debug, Clone)]
+ pub struct ReadReplayProfile {
+     kind: RecordedReadKind,
++    nested_bindings: bool,
+     behavior: crate::semantic::types::Hash,
+     module_profile: crate::semantic::types::SemanticProfile,
+     module_representation: String,
+@@ -172,6 +183,7 @@
+         };
+         Ok(Self {
+             kind,
++            nested_bindings: uses_nested_bindings(stored)?,
+             behavior: *module.hash(),
+             module_profile: module.semantic_profile(),
+             module_representation: serialize::to_wire_json(module),
+@@ -334,6 +346,7 @@
+         &prepared.request,
+         None,
+         prepared.profile.format(),
++        prepared.profile.nested_bindings,
+     );
+     let comparison = compare_prepared_read_replay(prepared, &replayed);
+     if !comparison.matches {
+@@ -385,6 +398,7 @@
+         &request.to_string(),
+         Some(facts),
+         prepared.profile.format(),
++        prepared.profile.nested_bindings,
+     ))
+ }
+
+@@ -643,6 +657,7 @@
+         } else {
+             READ_RECORD_FORMAT
+         },
++        true,
+     )
+ }
+
+@@ -652,13 +667,15 @@
+     request: &str,
+     provider: Option<&dyn EvaluationFacts>,
+     format: &str,
++    nested_bindings: bool,
+ ) -> ReadExecution {
+     let current = format == READ_RECORD_V2;
+-    let (identity, fields) = match resolve(module, source) {
+-        Some(r) => (
+-            read_identity(r),
+-            evaluate_read_inner(module, r, request, provider, current),
+-        ),
++    let (identity, fields, used_nested_bindings) = match resolve(module, source) {
++        Some(r) => {
++            let (fields, used_nested_bindings) =
++                evaluate_read_inner(module, r, request, provider, current, nested_bindings);
++            (read_identity(r), fields, used_nested_bindings)
++        }
+         None => {
+             let name = match source {
+                 ReadSource::Declared(n) => n.as_str(),
+@@ -667,6 +684,7 @@
+             (
+                 serde_json::json!({"name": name, "declared": true}),
+                 unknown_read_fields(request, name, current),
++                false,
+             )
+         }
+     };
+@@ -678,6 +696,12 @@
+     );
+     record.insert("read".into(), identity);
+     record.extend(fields);
++    if used_nested_bindings {
++        record.insert(
++            "evaluation_profile".into(),
++            Json::String(NESTED_BINDINGS_PROFILE.into()),
++        );
++    }
+     let diagnostics = if current {
+         let diagnostics =
+             serde_json::json!({"reasons":record.get("reasons"),"derived":record.get("derived")});
+@@ -965,8 +989,15 @@
+             "derived",
+             "observed",
+         ],
+-        &["value", "reasons", "facts", "refused_request"],
++        &[
++            "value",
++            "reasons",
++            "facts",
++            "refused_request",
++            "evaluation_profile",
++        ],
+     )?;
++    uses_nested_bindings(v)?;
+     digest(&o["behavior_version"], "sha256:")?;
+     digest(&o["record_id"], "read:sha256:")?;
+     if !o["data_version"].is_string() {
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -7,6 +7,8 @@
+ pub const RECORD_VERSION_COMMANDS: &str = "0.7";
+ pub(crate) const RECORD_VERSION_CURRENT: &str = "0.8";
+ pub(crate) const VALIDATION_PROFILE_CURRENT: &str = "behavior.complete_resulting_state.v1";
++const VALIDATION_PROFILE_NESTED_BINDINGS: &str = "behavior.complete_resulting_state.v2";
++use crate::eval::ActionExecution;
+ use serde::Serialize;
+ use serde_json::{Value as Json, json};
+
+@@ -192,6 +194,10 @@
+         record.json["record_version"] = json!(RECORD_VERSION_CURRENT);
+         record.json["validation_profile"] = json!(VALIDATION_PROFILE_CURRENT);
+         record
++    }
++
++    pub(crate) fn mark_nested_bound_field(&mut self) {
++        self.json["validation_profile"] = json!(VALIDATION_PROFILE_NESTED_BINDINGS);
+     }
+
+     pub fn diagnostics(&self) -> &Json {
+@@ -401,6 +407,19 @@
+     reproduce_record(module, record, Some(provider), None, None).map(Reproduced::into_parts)
+ }
+
++/// Reproduce a live candidate using the active evaluator and exact evidence.
++#[doc(hidden)]
++pub fn reproduce_current_observed_with(
++    module: &Module,
++    record: &str,
++    provider: &dyn crate::EvaluationFacts,
++) -> Result<(DecisionRecord, crate::Observed), RecordError> {
++    let stored = crate::canonical::decode_strict(record)
++        .map_err(|e| record_error(format!("record is not valid JSON: {e}")))?;
++    reproduce_decoded_record_for(module, &stored, Some(provider), None, None, true)
++        .map(Reproduced::into_parts)
++}
++
+ /// Invocation replay evaluates its resolved outer request under the profile
+ /// selected by the immutable inner record. Existing typed decoding establishes
+ /// agreement after canonical normalization, including invalid-input evidence.
+@@ -554,7 +573,29 @@
+     requested: Option<&Json>,
+     prepared: Option<&PreparedReplay<'_>>,
+ ) -> Result<Reproduced, RecordError> {
+-    let execution = replay_profile(module, stored)?;
++    let live = prepared.is_some_and(|replay| matches!(replay.miss, PreparedMiss::AtParent));
++    reproduce_decoded_record_for(module, stored, provider, requested, prepared, live)
++}
++
++fn reproduce_decoded_record_for(
++    module: &Module,
++    stored: &Json,
++    provider: Option<&dyn crate::EvaluationFacts>,
++    requested: Option<&Json>,
++    prepared: Option<&PreparedReplay<'_>>,
++    live: bool,
++) -> Result<Reproduced, RecordError> {
++    let recorded = replay_profile(module, stored)?;
++    let execution = if live {
++        if !recorded.is_complete() {
++            return Err(record_error(
++                "prepared reproduction requires the current profile",
++            ));
++        }
++        ActionExecution::Current
++    } else {
++        recorded
++    };
+     let version = module.behavior_version();
+     if stored["behavior_version"] != json!(version) {
+         return Err(record_error(format!(
+@@ -588,7 +629,7 @@
+             "refused_request requires standalone captured-input replay",
+         ));
+     }
+-    let request_text = if execution == RecordExecution::Current && provider.is_none() {
++    let request_text = if execution.is_complete() && provider.is_none() {
+         stored
+             .get("refused_request")
+             .and_then(Json::as_str)
+@@ -597,40 +638,33 @@
+     } else {
+         request.to_string()
+     };
+-    let replayed = match (execution, provider) {
+-        (RecordExecution::Current, Some(provider)) => {
++    let replayed = match provider {
++        Some(provider) if execution.is_complete() => {
+             let hint = prepared.and_then(|replay| {
+-                replay
+-                    .hint
+-                    .filter(|hint| hint.matches(module, &request_text, replay.parent))
++                replay.hint.filter(|hint| {
++                    hint.record().as_json()["validation_profile"] == stored["validation_profile"]
++                        && hint.matches(module, &request_text, replay.parent)
++                })
+             });
+             match (hint, prepared) {
+                 (Some(hint), _) => Reproduced::Checked(hint.clone()),
+                 (None, Some(replay)) if matches!(replay.miss, PreparedMiss::AtParent) => {
+                     Reproduced::Checked(replay.parent.evaluate(module, &request_text, provider))
+                 }
+-                _ => Reproduced::ordinary(crate::eval::evaluate_with(
++                _ => Reproduced::ordinary(crate::eval::evaluate_for_purpose(
+                     module,
+                     &request_text,
+-                    provider,
++                    Some(provider),
++                    execution,
+                 )),
+             }
+         }
+-        (RecordExecution::Current, None) => {
+-            let (record, fields) = crate::eval::evaluate_observed(module, &request_text);
+-            // Standalone replay exposes only the exact record comparison.
+-            // Provider-backed callers above receive the actual full observer.
+-            Reproduced::ordinary((
+-                record,
+-                crate::Observed {
+-                    fields,
+-                    ..crate::Observed::default()
+-                },
+-            ))
+-        }
+-        (RecordExecution::Archived, provider) => Reproduced::ordinary(
+-            crate::eval::evaluate_archived(module, &request_text, provider),
+-        ),
++        provider => Reproduced::ordinary(crate::eval::evaluate_for_purpose(
++            module,
++            &request_text,
++            provider,
++            execution,
++        )),
+     };
+     match record_difference(stored, replayed.record().as_json()) {
+         None => Ok(replayed),
+@@ -640,13 +674,7 @@
+
+ /// Historical reproduction is selected by validated immutable evidence, never
+ /// by an invocation option or by the module's language version alone.
+-#[derive(Clone, Copy, PartialEq, Eq)]
+-enum RecordExecution {
+-    Current,
+-    Archived,
+-}
+-
+-fn replay_profile(module: &Module, stored: &Json) -> Result<RecordExecution, RecordError> {
++fn replay_profile(module: &Module, stored: &Json) -> Result<ActionExecution, RecordError> {
+     use crate::semantic::types::SemanticProfile;
+     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
+     match stored.get("record_version").and_then(Json::as_str) {
+@@ -657,11 +685,15 @@
+             if command_module != stored.get("semantic_profile").is_some() {
+                 return Err(record_error("record/module profile mismatch"));
+             }
+-            Ok(RecordExecution::Current)
++            match stored["validation_profile"].as_str() {
++                Some(VALIDATION_PROFILE_CURRENT) => Ok(ActionExecution::CompleteV1),
++                Some(VALIDATION_PROFILE_NESTED_BINDINGS) => Ok(ActionExecution::Current),
++                _ => Err(record_error("unsupported record/validation profile pair")),
++            }
+         }
+         Some(RECORD_VERSION_COMMANDS) if command_module => {
+             validate_record07(stored)?;
+-            Ok(RecordExecution::Archived)
++            Ok(ActionExecution::Archived)
+         }
+         Some("0.4" | "0.5" | "0.6") if !command_module => {
+             if [
+@@ -675,7 +707,7 @@
+             {
+                 return Err(record_error("conflicting historical record profile"));
+             }
+-            Ok(RecordExecution::Archived)
++            Ok(ActionExecution::Archived)
+         }
+         _ => Err(record_error("unsupported record/module profile pair")),
+     }
+@@ -1139,11 +1171,24 @@
+     Ok(())
+ }
+
++/// Shape discrimination only. A matching profile does not validate any record claim.
++#[doc(hidden)]
++pub fn has_complete_decision_profile(record: &Json) -> bool {
++    record["record_version"] == RECORD_VERSION_CURRENT
++        && matches!(
++            record["validation_profile"].as_str(),
++            Some(VALIDATION_PROFILE_CURRENT | VALIDATION_PROFILE_NESTED_BINDINGS)
++        )
++}
++
+ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+     let record: Record08 =
+         serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))?;
+     if record.record_version != RECORD_VERSION_CURRENT
+-        || record.validation_profile != VALIDATION_PROFILE_CURRENT
++        || !matches!(
++            record.validation_profile.as_str(),
++            VALIDATION_PROFILE_CURRENT | VALIDATION_PROFILE_NESTED_BINDINGS
++        )
+     {
+         return Err(record_error("unsupported record/validation profile pair"));
+     }
+--- a/crates/behavior-store/src/store.rs
++++ b/crates/behavior-store/src/store.rs
+@@ -3457,8 +3457,7 @@
+             return Err(schema_mismatch(at_schema, &schema(module)));
+         }
+         if matches!(purpose, DecisionPurpose::Current)
+-            && (record["record_version"] != "0.8"
+-                || record["validation_profile"] != CURRENT_VALIDATION_PROFILE)
++            && !behavior_core::record::has_complete_decision_profile(record)
+         {
+             return Err(invalid(
+                 "live commit requires the current validation profile",
+@@ -3545,6 +3544,13 @@
+                 self.retain_checked(&snapshot, checked);
+                 result
+             })
++        } else if matches!(purpose, DecisionPurpose::Current) {
++            behavior_core::record::reproduce_current_observed_with(
++                module,
++                &record.to_string(),
++                &facts,
++            )
++            .map(|(_, observed)| observed)
+         } else {
+             behavior_core::record::reproduce_observed_with(module, &record.to_string(), &facts)
+                 .map(|(_, observed)| observed)
+--- a/schema/decision-record-0.8.schema.json
++++ b/schema/decision-record-0.8.schema.json
+@@ -104,7 +104,10 @@
+       "$ref": "#/$defs/commands"
+     },
+     "validation_profile": {
+-      "const": "behavior.complete_resulting_state.v1"
++      "enum": [
++        "behavior.complete_resulting_state.v1",
++        "behavior.complete_resulting_state.v2"
++      ]
+     },
+     "refused_request": {
+       "type": "string"
+--- a/schema/read-record-v2.schema.json
++++ b/schema/read-record-v2.schema.json
+@@ -408,6 +408,9 @@
+       "required": [],
+       "type": "object"
+     },
++    "evaluation_profile": {
++      "const": "behavior.nested_bound_fields.v1"
++    },
+     "format": {
+       "const": "behavior.read_record.v2"
+     },
