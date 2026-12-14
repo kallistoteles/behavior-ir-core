@@ -1,0 +1,15 @@
+# Joined Rust module admission extraction
+
+Stage 662 translates and compiles the actual in-memory module admission call, declaration resolution, graph ordering and the full `build_module` function together on Rust tree `f646996202fba15a451e0096356b3363f5747e93`. Charon's acquisition and Aeneas's generation complete with the named boundaries in the evidence index. The checked Lean mount applies concrete collection representations and a proven recursion lemma. It also repairs emitted constructor and namespace references, represents the original UTF-8 cycle arrow and uses wildcards for ignored context fields. The failed compilation attempts and the final compiler receipt are retained.
+
+Five roots replay in a fresh kernel on the joined extraction. The public admission proof, rebound from Stage 634, composes the exact branch and diagnostic order through explicit profile, declaration, graph, construction and report premises. A substituted proof of that root is refused. The command key, reference membership and declaration location proofs also bind to the corresponding bodies in this same extraction. The joint proof premise inventory and kernel axiom closure are archived.
+
+The preceding Stage 661 trial on `89e781032e327c398e709efacf4ba944b164a5ad` projects existing command content keys in the original order before validation and sorting. Its two scoped roots replay in a fresh kernel with explicit validation and sorting premises. Four additional command unit tests pass, including the duplicate-key and unequal-content controls. The broad generator moves past collection and identifies the unsupported reference membership iterator call.
+
+Stage 662 spells the existing entity reference test as an early-exit scan. Its two scoped roots replay in a fresh kernel under the existing string equality and iterator-start contracts. In 32 directed public fixtures across wire versions 0.5–0.8, the exact independent expectations match 640 field queries and all 64 synthesized reference constraints. These fixtures cover mandatory and optional references, plain identities, empty reference sets and missing labels. Both checked Rust trees also retain the 35 complete archived module results and 474 identities, all 18 action-domain observations, the larger frozen public corpora, the 41 focused tests and scoped Clippy.
+
+The first unchanged canonical gate run on the Stage 662 Rust tree stopped at `cargo fmt`. The report retains the three required formatting changes and the exact successor tree `f991097c41674442399c5141b2b660d536ddb47b`. A fresh canonical run on that successor is underway.
+
+The result establishes a common source artifact for further proof composition. The complete semantic correspondence of `build_module`, its named lower-level contracts, Session integration and final deployment qualification remain open. The 65 ms p95 acceptance applies to a separately measured complete durable release candidate.
+
+[Evidence index](evidence/command-keys-and-joined-admission662/archive-index.json) · [Receipt verifier](evidence/command-keys-and-joined-admission662/verify_packet.py)
