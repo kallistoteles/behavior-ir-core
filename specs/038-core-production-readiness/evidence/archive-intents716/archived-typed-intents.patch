@@ -1,0 +1,181 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -678,7 +678,7 @@
+     let mut items = items.into_iter();
+     loop {
+         let Some(item) = items.next() else {
+-            if !archive_types_match_use(&catalog.types, &used_types) {
++            if !archive_keys_match_use(&catalog.types, &used_types) {
+                 break Err(archive_error("extra or missing scalar types"));
+             }
+             break Ok(declarations);
+@@ -727,14 +727,14 @@
+     })
+ }
+
+-fn archive_types_match_use(
+-    types: &std::collections::BTreeMap<Hash, Type>,
++fn archive_keys_match_use<T>(
++    entries: &std::collections::BTreeMap<Hash, T>,
+     used: &std::collections::BTreeSet<Hash>,
+ ) -> bool {
+-    if types.len() != used.len() {
++    if entries.len() != used.len() {
+         return false;
+     }
+-    let mut keys = types.keys();
++    let mut keys = entries.keys();
+     loop {
+         let Some(key) = keys.next() else {
+             break true;
+@@ -809,50 +809,110 @@
+ ) -> Result<CommandIntentBag, CommandError> {
+     let mut intents = Vec::new();
+     let mut used_declarations = std::collections::BTreeSet::new();
+-    for a in items {
+-        let declaration = parse_hash(&a.declaration)?;
+-        let product = declarations
+-            .get(&declaration)
+-            .ok_or_else(|| archive_error("missing declaration"))?;
+-        let mut payload = std::collections::BTreeMap::new();
+-        for (name, value) in &a.payload {
+-            let field = product
+-                .fields
+-                .iter()
+-                .find(|f| &f.name == name)
+-                .ok_or_else(|| archive_error("unknown payload field"))?;
+-            let decoded =
+-                crate::semantic::value::decode_scalar(&field.ty, value).map_err(archive_error)?;
+-            if let crate::semantic::value::Value::Dec(decimal) = &decoded {
+-                let ty = match &field.ty {
+-                    Type::Option(t) => t.as_ref(),
+-                    t => t,
+-                };
+-                if let Some(n) = crate::semantic::types::fixed_scale(ty)
+-                    && let Some(scale) = n.scale
+-                    && (!decimal.on_grid(scale) || !decimal.in_fixed_range(scale))
+-                {
+-                    return Err(archive_error("payload is outside its fixed grid/range"));
+-                }
++    let mut items = items.into_iter();
++    loop {
++        let Some(item) = items.next() else {
++            if !archive_keys_match_use(declarations, &used_declarations) {
++                break Err(archive_error("extra or missing command declarations"));
+             }
+-            if crate::semantic::value::encode(&field.ty, &decoded) != *value {
+-                return Err(archive_error(
+-                    "payload scalar representation is not canonical",
+-                ));
+-            }
+-            payload.insert(name.clone(), decoded);
+-        }
+-        let intent = CommandIntent::new(product, payload)?;
+-        if parse_hash(&a.intent_hash)? != intent.hash {
+-            return Err(archive_error("intent hash differs from its typed content"));
+-        }
++            break CommandIntentBag::new(intents);
++        };
++        let (declaration, intent) = match decode_archived_intent(item, declarations) {
++            Ok(entry) => entry,
++            Err(error) => break Err(error),
++        };
+         used_declarations.insert(declaration);
+         intents.push(intent);
+     }
+-    if used_declarations != declarations.keys().copied().collect() {
+-        return Err(archive_error("extra or missing command declarations"));
+-    }
+-    CommandIntentBag::new(intents)
++}
++
++fn decode_archived_intent(
++    item: ArchivedIntent,
++    declarations: &ArchiveDeclarations,
++) -> Result<(Hash, CommandIntent), CommandError> {
++    let declaration = parse_hash(&item.declaration)?;
++    let Some(product) = declarations.get(&declaration) else {
++        return Err(archive_error("missing declaration"));
++    };
++    let payload = decode_archived_payload(item.payload, &product.fields)?;
++    let intent = CommandIntent::new(product, payload)?;
++    if parse_hash(&item.intent_hash)? != intent.hash {
++        return Err(archive_error("intent hash differs from its typed content"));
++    }
++    Ok((declaration, intent))
++}
++
++fn decode_archived_payload(
++    values: std::collections::BTreeMap<String, serde_json::Value>,
++    fields: &[CommandField],
++) -> Result<std::collections::BTreeMap<String, crate::semantic::value::Value>, CommandError> {
++    let mut payload = std::collections::BTreeMap::new();
++    let mut values = values.into_iter();
++    loop {
++        let Some((name, value)) = values.next() else {
++            break Ok(payload);
++        };
++        let decoded = match decode_archived_payload_field(fields, &name, &value) {
++            Ok(decoded) => decoded,
++            Err(error) => break Err(error),
++        };
++        payload.insert(name, decoded);
++    }
++}
++
++fn find_archived_payload_field<'a>(
++    fields: &'a [CommandField],
++    name: &str,
++) -> Option<&'a CommandField> {
++    let mut fields = fields.iter();
++    loop {
++        let Some(field) = fields.next() else {
++            break None;
++        };
++        if field.name == name {
++            break Some(field);
++        }
++    }
++}
++
++fn decode_archived_payload_field(
++    fields: &[CommandField],
++    name: &str,
++    value: &serde_json::Value,
++) -> Result<crate::semantic::value::Value, CommandError> {
++    let Some(field) = find_archived_payload_field(fields, name) else {
++        return Err(archive_error("unknown payload field"));
++    };
++    let decoded = match crate::semantic::value::decode_scalar(&field.ty, value) {
++        Ok(decoded) => decoded,
++        Err(error) => return Err(archive_error(error)),
++    };
++    if !archive_payload_in_grid(&field.ty, &decoded) {
++        return Err(archive_error("payload is outside its fixed grid/range"));
++    }
++    if crate::semantic::value::encode(&field.ty, &decoded) != *value {
++        return Err(archive_error(
++            "payload scalar representation is not canonical",
++        ));
++    }
++    Ok(decoded)
++}
++
++fn archive_payload_in_grid(ty: &Type, value: &crate::semantic::value::Value) -> bool {
++    let crate::semantic::value::Value::Dec(decimal) = value else {
++        return true;
++    };
++    let ty = match ty {
++        Type::Option(inner) => inner.as_ref(),
++        other => other,
++    };
++    let Some(nominal) = crate::semantic::types::fixed_scale(ty) else {
++        return true;
++    };
++    let Some(scale) = nominal.scale else {
++        return true;
++    };
++    decimal.on_grid(scale) && decimal.in_fixed_range(scale)
+ }
+
+ fn check_archive_canonical_order(
