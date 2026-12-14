@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 723 proves the exact semantic failure and operand order on the unchanged Stage 721 source. Thirteen roots pass in a fresh kernel. A separate trace outcome trial matches 5,396 native observations. The parent trace outcome and declared codec boundaries remain open. [Semantic failure order](status-723-semantic-failure-order.md)
+
 Stage 721 checks the shared decision evidence validator and the first refusal through archive replay. Twenty-five new and 242 carried-forward roots pass in a fresh kernel. Separate Rust builds agree across 5,274 public observations, including 142 new focused cases, and 74 existing tests pass. The explicit codec boundaries and full qualification of this trial remain open. [Ordered decision evidence](status-721-ordered-record-evidence.md)
 
 Stage 719 checks stable command ordering and collision refusal through the full archived intent route. Thirty-three new, 202 reused and seven restored roots pass in a fresh kernel. Separate Rust builds match 5,132 public and 9,343 direct bag observations, with 74 existing tests passing. The stable sort contract and earlier codec and storage premises remain explicit. Whole production correspondence and deployment qualification remain open. [Stable command ordering](status-719-archived-intent-bag.md)

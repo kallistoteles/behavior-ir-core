@@ -1,0 +1,26 @@
+diff --git a/crates/behavior-core/src/record.rs b/crates/behavior-core/src/record.rs
+index 55c922de3b84689104917ec92361dd5565a85485..ae1fc7130758b8ad3a8ed6da8d7b561f4f499afe 100644
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1135,17 +1135,15 @@ fn trace_outcome(step: &SemanticTrace) -> Result<(), RecordError> {
+                 .as_object()
+                 .ok_or_else(|| record_error("invalid lifecycle trace identity"))?;
+             if value.len() != 2
+-                || value
+-                    .get("entity")
+-                    .and_then(Json::as_str)
+-                    .is_none_or(str::is_empty)
+-                || value.get("id").and_then(Json::as_str).is_none()
++                || !matches!(value.get("entity"), Some(Json::String(entity)) if !entity.is_empty())
++                || !matches!(value.get("id"), Some(Json::String(_)))
+             {
+                 return Err(record_error("invalid lifecycle trace identity"));
+             }
+         }
+     } else if !step.outcome.is_boolean()
+-        && !(step.phase != "command_guard" && step.outcome == json!("skipped"))
++        && !(step.phase != "command_guard"
++            && matches!(&step.outcome, Json::String(text) if text == "skipped"))
+     {
+         return Err(record_error("invalid predicate outcome"));
+     }
