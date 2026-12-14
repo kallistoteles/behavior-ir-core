@@ -118,6 +118,8 @@ Stage 682 composes ordered derived facts, child-to-parent diagnostic preservatio
 
 
 
+
+Stage 686 binds the actual Rust exact-arithmetic guard and Decimal conversion checks. The runtime limit is 511 bits, and exact accumulation and Decimal conversion have separate acceptance conditions. Eleven roots replay in a fresh kernel. Nineteen native cases match the rational oracle. Runtime evaluator composition remains open. [Exact runtime arithmetic](status-686-exact-runtime.md)
 Stage 685 composes checked decimal fallback and Sum through the public verifier. On acceptance, every rational partial sum is within the emitted bounds under the named primitive, traversal and row premises. Seven roots replay in a fresh kernel. Nine full native read records agree across both builds, with values and query membership checked independently. [Decimal fallback in Sum](status-685-fallback-sum.md)
 Stage 684 proves the actual `value_or` coefficient bound and its connection to checked parent finalization under the named option primitive contract. Seven roots replay in a fresh kernel. Nine full native verification observations on each build agree with the independent decimal oracle. Integrated production qualification remains open. [Decimal fallback alignment](status-684-decimal-fallback.md)
 Stage 683 proves the finite-decimal Sum bounds for the actual verification entry, under the recorded primitive and coefficient premises. Twelve roots replay in a fresh kernel. Nine exact native sum bounds and verdicts match the independent calculation. The remaining numeric correspondence and production qualification remain open. [Finite decimal Sum bounds](status-683-finite-sum-bounds.md)
