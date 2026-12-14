@@ -1,0 +1,16 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -484,7 +484,12 @@
+ }
+
+ fn check_archive_lengths(raw: &serde_json::Value) -> Result<(), CommandError> {
+-    crate::wire::checked_wire_lengths(raw, "commands").map_err(|e| archive_error(format!("{e:?}")))
++    crate::wire::checked_wire_lengths(raw, "commands")
++        .map_err(|error| archive_error(archive_wire_error_message(&error)))
++}
++
++fn archive_wire_error_message(error: &crate::wire::DecodeError) -> String {
++    format!("{error:?}")
+ }
+
+ fn decode_archive_body(raw: &serde_json::Value) -> Result<ArchiveBody, CommandError> {
