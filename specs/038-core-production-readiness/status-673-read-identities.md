@@ -1,0 +1,13 @@
+# Exact read and projection identities
+
+The ordered parameter list, value-versus-projection tag, projection source, projected item order and final domain separation now have source-bound correspondence on the timed Core tree `f991097c41674442399c5141b2b660d536ddb47b` at commit `99f2e724b1f12222a1bbc53a0d779a8625e4dcf5`. The extraction includes the original `param_triples`, `hash::read` and `hash::admitted_projection` bodies. It uses the previously checked projection encoding for the actual source on this tree.
+
+The proof connects the exact ordered parameter triples to the complete read hash preimage. It proves UTF-8 parameter names, all four role tags, framing, value and projection discrimination, and the domain passed to the hash. The projection proof covers query and state-parameter sources, field and derived items, the referenced digest and the complete ordered fold. The proof states its premises for cloning, native type encoding, allocation capacity and the final digest. Fourteen roots replay in a fresh default Lean kernel, which rejects a substituted wrong proof for the composition theorem.
+
+The qualified release reproduced 22 directed public cases via both `admit` and `admit_wire` across 0.7 and 0.8. Fourteen accepted cases matched independently encoded SHA-256 identities. The remaining eight cases matched complete expected diagnostic reports. The native ad-hoc read path matched admissibility and typed read fields for the same cases. Its declared flag was false, the stored read's flag was true and the base module was unchanged.
+
+The exact `read_item` Rust tree reached strict Charon extraction. The Aeneas emitter stopped at an ended-borrow assertion when materializing the read body. A branch-constructor experiment encountered the same assertion earlier. Splitting the expression borrows reached a separate context merge failure while selecting the projection source. Combining the first two rewrites and moving hash calls into the inner match each reproduced that merge failure. These changes remain isolated source trials. The packet preserves their source changes and receipts. The read identity extraction produced Lean declarations after using the already-modelled native type clone boundary.
+
+The full correspondence for `read_item`, including parameter admission and the full expression or projection checker, remains open. This stage leaves the qualified runtime and production readiness status unchanged. [Current production assessment](readiness.md)
+
+[Evidence manifest](evidence/read-identities673/archive-index.json) · [Packet verifier](evidence/read-identities673/verify_packet.py)
