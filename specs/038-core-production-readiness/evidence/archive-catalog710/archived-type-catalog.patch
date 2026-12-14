@@ -1,0 +1,53 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -505,20 +505,40 @@
+     let mut types = std::collections::BTreeMap::new();
+     let mut names = std::collections::BTreeSet::new();
+     let mut last = None;
+-    for value in values {
+-        let ty = decode_archived_type(value, &mut names)?;
+-        let hash = match &ty {
+-            Type::Enum(e) => e.hash,
+-            Type::Nominal(n) => n.hash,
+-            _ => return Err(archive_error("invalid archived type")),
++    let mut index = 0;
++    loop {
++        if index >= values.len() {
++            break Ok(ArchiveTypes { types, names });
++        }
++        let ty = match decode_archived_type(&values[index], &mut names) {
++            Ok(ty) => ty,
++            Err(error) => break Err(error),
+         };
+-        if last.is_some_and(|old| old >= hash) {
+-            return Err(archive_error("type archive is not canonical and unique"));
++        let hash = match archived_type_hash(&ty) {
++            Ok(hash) => hash,
++            Err(error) => break Err(error),
++        };
++        if let Some(old) = last
++            && archive_type_out_of_order(old, hash)
++        {
++            break Err(archive_error("type archive is not canonical and unique"));
+         }
+         last = Some(hash);
+         types.insert(hash, ty);
+-    }
+-    Ok(ArchiveTypes { types, names })
++        index += 1;
++    }
++}
++
++fn archived_type_hash(ty: &Type) -> Result<Hash, CommandError> {
++    match ty {
++        Type::Enum(info) => Ok(info.hash),
++        Type::Nominal(info) => Ok(info.hash),
++        _ => Err(archive_error("invalid archived type")),
++    }
++}
++
++fn archive_type_out_of_order(previous: Hash, current: Hash) -> bool {
++    previous >= current
+ }
+
+ fn decode_archived_type(

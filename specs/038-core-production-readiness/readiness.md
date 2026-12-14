@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 710 verifies the complete archived type catalog loop through replay on an exact Rust trial. Nineteen new and 74 reused roots pass in a fresh kernel. Separate optimized builds agree across 1,664 observations and 74 existing tests pass. Archive declarations, intent construction and full production qualification remain open. [Archived type catalog](status-710-archived-type-catalog.md)
+
 Stage 709 verifies the enum and nominal routes for one archived command type on an exact Rust trial. Twelve new and 62 reused roots pass in a fresh kernel. Separate optimized builds agree across 1,588 observations and 74 existing tests pass. Type catalog traversal and whole production correspondence remain open. [Archived type checks](status-709-archived-type-checks.md)
 
 Stage 708 links the existing recursive wire-length proof to archived command replay on an exact Rust trial. It preserves the first failing path under the named path and formatting contracts. Six new and 56 reused roots pass in a fresh kernel. The builds match 750 full decoder observations, 656 bounded size-check observations and 74 existing tests. The remaining archive phases and whole production correspondence are open. [Recursive archive lengths](status-708-archive-length-route.md)
