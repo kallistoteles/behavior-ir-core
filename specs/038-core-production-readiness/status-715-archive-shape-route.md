@@ -1,0 +1,11 @@
+# Historical command archive JSON shape
+
+The Rust trial `974bef8119ba2ae547cc7d061d65e739571b9fa1` makes the existing Serde reader visible as one concrete operation from a JSON value to an archive body or a diagnostic string. The strict extraction verifies how the decoder passes the cloned value to this reader, retains its typed result and wraps its first diagnostic. Direct extraction of the generic reader and a repeat with a narrower generic Serde boundary both hit the same translator limitation.
+
+The expanded derives and public record tests distinguish historical shape rules. The four ordinary record shapes check names and reject unknown object fields. Unit descriptors such as `bool` accept and discard extra object members, while structured descriptors such as `id` and `option` reject them. Serde handles nested internally tagged content differently from a direct JSON identifier. A numeric variant marker can select a unit inside an option. Positional descriptors and declarations are accepted by the historical reader. A positional intent or root can still fail the later canonical intent-order check. These distinctions also appear through the public 0.7 and 0.8 record paths.
+
+Fourteen new and 146 reused roots pass in a fresh Lean kernel. The executable Lean grammar and an independent Python grammar match all 1,494 direct native shape observations, including the normalized results and diagnostic strings. The original and trial builds agree across 4,694 full public record observations and all 74 existing tests pass. The text, owned and borrowed paths also preserve earlier rejection of noncanonical numeric representations.
+
+The archive composition uses an explicit contract connecting the Serde reader to the modeled visitor behavior. The kernel checks the extracted wrapper, the model's field rules and the replay connection. A machine-checked proof of the Serde library relation remains open. Typed intent construction, complete production correspondence and intended-device durability remain open.
+
+[Review patch](evidence/archive-shape715/archived-shape-route.patch) · [Evidence manifest](evidence/archive-shape715/archive-index.json) · [Packet verifier](evidence/archive-shape715/verify_packet.py) · [Production readiness assessment](readiness.md)

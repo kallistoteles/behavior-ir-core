@@ -1,0 +1,19 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -492,8 +492,15 @@
+     format!("{error:?}")
+ }
+
++fn read_archive_shape(raw: serde_json::Value) -> Result<ArchiveBody, String> {
++    serde_json::from_value(raw).map_err(|error| error.to_string())
++}
++
+ fn decode_archive_body(raw: &serde_json::Value) -> Result<ArchiveBody, CommandError> {
+-    closed(raw)
++    match read_archive_shape(raw.clone()) {
++        Ok(body) => Ok(body),
++        Err(message) => Err(archive_error(message)),
++    }
+ }
+
+ struct ArchiveTypes {
