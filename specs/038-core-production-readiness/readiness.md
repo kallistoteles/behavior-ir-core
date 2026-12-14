@@ -123,6 +123,8 @@ Stage 682 composes ordered derived facts, child-to-parent diagnostic preservatio
 
 
 
+Stage 695 corrects nested bound-field lookup in both read formats. The fresh derived and shadowing cases return 14. All six earlier reads still reproduce, including the recorded value 95 in the two shadowing cases. Separate processes recover both old and corrected read responses without changing the Journal head. The 16 action profile products remain byte-identical. Full source correspondence and release qualification remain open. [Read binding and replay](status-695-read-bindings.md)
+
 Stage 694 tests a distinct validation profile for action executions that use the corrected nested binding rule. The 16 old decisions replay exactly, and eight corrected decisions reproduce under their own profile. Both Journal formats retain mixed histories and deliver the exact recovered response after a fresh process restart. Read compatibility, formal correspondence and release qualification remain open. [Bound candidate replay](status-694-bound-replay.md)
 
 Stage 693 reproduces a bound-candidate evaluation defect on the measured Core tree. Moving the same closed Sum from a predicate into a parameterless derived item causes a precondition error. The parent-binding trial restores all eight intended derived decisions and preserves the eight inline controls. Old affected decisions require versioned replay compatibility before release. [Bound parent candidate defect and trial](status-693-bound-parent.md)
