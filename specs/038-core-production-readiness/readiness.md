@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 706 proves the six ordered stages of historical command decoding on an exact Rust trial. Nine new and 29 rebound roots pass in a fresh kernel. Separate optimized builds agree across 502 public decoder observations and 74 existing tests pass. Phase internals and whole production correspondence remain open. [Ordered command archive](status-706-ordered-command-archive.md)
+
 Stage 705 proves the first shared decision body checks on an exact Rust trial. Archive decoding precedes the partial-effects guard, facts validation and remaining evidence. Six new and 23 rebound roots pass a fresh kernel. Separate optimized builds agree across 432 exact observations in both record formats. Dependent validators and complete production correspondence remain open. [Ordered decision body](status-705-ordered-decision-body.md)
 
 Stage 704 proves the exact lowercase SHA-256 text decoder and connects its diagnostic to the earlier archived action replay proof. Seven new and sixteen rebound roots pass a fresh kernel. Separate optimized builds agree across 10,101 native cases, including exact decoded bytes and public refusals. Whole typed-body and production correspondence remain open. [Canonical hash decoder](status-704-canonical-hash-decoder.md)

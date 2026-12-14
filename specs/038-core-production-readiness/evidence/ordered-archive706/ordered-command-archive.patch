@@ -1,0 +1,118 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -474,13 +474,33 @@
+ }
+ /// Validate a historical command product without resolving any current module.
+ pub(crate) fn decode_archive(raw: &serde_json::Value) -> Result<CommandIntentBag, CommandError> {
+-    crate::wire::checked_wire_lengths(raw, "commands")
+-        .map_err(|e| archive_error(format!("{e:?}")))?;
+-    let body: ArchiveBody = closed(raw)?;
++    check_archive_lengths(raw)?;
++    let body = decode_archive_body(raw)?;
++    let catalog = decode_archive_types(&body.types)?;
++    let declarations = decode_archive_declarations(body.declarations, &catalog)?;
++    let bag = decode_archive_intents(body.intents, &declarations)?;
++    check_archive_canonical_order(raw, &bag)?;
++    Ok(bag)
++}
++
++fn check_archive_lengths(raw: &serde_json::Value) -> Result<(), CommandError> {
++    crate::wire::checked_wire_lengths(raw, "commands").map_err(|e| archive_error(format!("{e:?}")))
++}
++
++fn decode_archive_body(raw: &serde_json::Value) -> Result<ArchiveBody, CommandError> {
++    closed(raw)
++}
++
++struct ArchiveTypes {
++    types: std::collections::BTreeMap<Hash, Type>,
++    names: std::collections::BTreeSet<String>,
++}
++
++fn decode_archive_types(values: &[serde_json::Value]) -> Result<ArchiveTypes, CommandError> {
+     let mut types = std::collections::BTreeMap::new();
+     let mut names = std::collections::BTreeSet::new();
+     let mut last = None;
+-    for value in &body.types {
++    for value in values {
+         let ty = match value["kind"].as_str() {
+             Some("enum") => {
+                 let a: ArchivedEnum = closed(value)?;
+@@ -557,6 +577,16 @@
+         last = Some(hash);
+         types.insert(hash, ty);
+     }
++    Ok(ArchiveTypes { types, names })
++}
++
++type ArchiveDeclarations = std::collections::BTreeMap<Hash, CommandDeclaration>;
++
++fn decode_archive_declarations(
++    items: Vec<ArchivedDeclaration>,
++    catalog: &ArchiveTypes,
++) -> Result<ArchiveDeclarations, CommandError> {
++    let ArchiveTypes { types, names } = catalog;
+     let loc = Loc {
+         file: String::new(),
+         line: 1,
+@@ -564,8 +594,8 @@
+     let mut declarations = std::collections::BTreeMap::new();
+     let mut used_types = std::collections::BTreeSet::new();
+     let mut command_names = std::collections::BTreeSet::new();
+-    last = None;
+-    for a in body.declarations {
++    let mut last = None;
++    for a in items {
+         checked_name(&a.name)?;
+         if !command_names.insert(a.name.clone()) || names.contains(&a.name) {
+             return Err(archive_error("duplicate archived command name"));
+@@ -578,7 +608,7 @@
+                 return Err(archive_error("product fields are not canonical and unique"));
+             }
+             previous = Some(field.name.clone());
+-            let ty = field.ty.resolve(&types)?;
++            let ty = field.ty.resolve(types)?;
+             let scalar = match &ty {
+                 Type::Option(t) => t.as_ref(),
+                 t => t,
+@@ -616,9 +646,16 @@
+     if used_types != types.keys().copied().collect() {
+         return Err(archive_error("extra or missing scalar types"));
+     }
++    Ok(declarations)
++}
++
++fn decode_archive_intents(
++    items: Vec<ArchivedIntent>,
++    declarations: &ArchiveDeclarations,
++) -> Result<CommandIntentBag, CommandError> {
+     let mut intents = Vec::new();
+     let mut used_declarations = std::collections::BTreeSet::new();
+-    for a in body.intents {
++    for a in items {
+         let declaration = parse_hash(&a.declaration)?;
+         let product = declarations
+             .get(&declaration)
+@@ -661,7 +698,13 @@
+     if used_declarations != declarations.keys().copied().collect() {
+         return Err(archive_error("extra or missing command declarations"));
+     }
+-    let bag = CommandIntentBag::new(intents)?;
++    CommandIntentBag::new(intents)
++}
++
++fn check_archive_canonical_order(
++    raw: &serde_json::Value,
++    bag: &CommandIntentBag,
++) -> Result<(), CommandError> {
+     if raw["intents"]
+         != serde_json::json!(
+             bag.intents()
+@@ -672,5 +715,5 @@
+     {
+         return Err(archive_error("intent bag is not canonically ordered"));
+     }
+-    Ok(bag)
+-}
++    Ok(())
++}
