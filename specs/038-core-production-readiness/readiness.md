@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 701 passes the exact combined candidate’s nine Journal process and 28 integration tests on guest ext4 after the complete performance run. Independent tracing verifies 72 forced worker exits and four injected error returns. The physical deployment device and static package remain separate qualification requirements. [Combined Journal recovery](status-701-combined-journal-recovery.md)
+
 Stage 700 measures the exact Stage 699 read and action candidate. It meets p95 ≤ 65 ms in 5 of 5 guest cells, with a highest p95 of 59.014 ms. All 3,721 original products and six fresh no-append restarts match. Journal interruption, packaging, intended-device and full production qualification are separate. [Combined resident measurement](status-700-combined-resident-latency.md)
 
 Stage 699 passes all 13 unchanged canonical gates on the exact Stage 696 read and action release candidate. The single-thread rerun records 1,797 workspace and 143 external consumer passes after the earlier temporary solver fixture failure. The exact resident p95 measurement, interruption tests, package and deployment-device qualification remain open. [Combined candidate quality](status-699-combined-candidate-quality.md)
