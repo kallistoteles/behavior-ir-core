@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 724 interleaves four runs of each candidate across the two 256-object guest workloads. The earlier qualified source meets 65 ms p95 in 0 runs and the archive candidate in 0 runs. All 6,016 original products and eight restarts match. The original archive acceptance remains open. [Paired latency diagnosis](status-724-paired-resident-archive-diagnosis.md)
+
 Stage 723 proves the exact semantic failure and operand order on the unchanged Stage 721 source. Thirteen roots pass in a fresh kernel. A separate trace outcome trial matches 5,396 native observations. The parent trace outcome and declared codec boundaries remain open. [Semantic failure order](status-723-semantic-failure-order.md)
 
 Stage 721 checks the shared decision evidence validator and the first refusal through archive replay. Twenty-five new and 242 carried-forward roots pass in a fresh kernel. Separate Rust builds agree across 5,274 public observations, including 142 new focused cases, and 74 existing tests pass. The explicit codec boundaries and full qualification of this trial remain open. [Ordered decision evidence](status-721-ordered-record-evidence.md)
