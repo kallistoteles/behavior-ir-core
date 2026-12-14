@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 704 proves the exact lowercase SHA-256 text decoder and connects its diagnostic to the earlier archived action replay proof. Seven new and sixteen rebound roots pass a fresh kernel. Separate optimized builds agree across 10,101 native cases, including exact decoded bytes and public refusals. Whole typed-body and production correspondence remain open. [Canonical hash decoder](status-704-canonical-hash-decoder.md)
+
 Stage 703 checks the shared decision header and composes archived decoding through version selection and action replay on an exact Rust trial. Six new and ten rebound roots pass in a fresh kernel. Separate native builds match 87 full observations across three input routes. Codec, hash, typed body and complete production correspondence remain open. [Shared decision header](status-703-shared-decision-header.md)
 
 Stage 702 produces two byte-identical static packages on the exact Stage 701 combined candidate. The independent audit matches 1,192 packaged files and ten conformance outcomes. Canonical gates, the 65 ms guest benchmark, Journal interruptions and packaging share one source tree. Intended-device qualification and the full production proof obligations remain open. [Combined static package](status-702-combined-static-package.md)
