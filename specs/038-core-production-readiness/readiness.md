@@ -8,6 +8,8 @@ Stage 723 proves the exact semantic failure and operand order on the unchanged S
 
 Stage 721 checks the shared decision evidence validator and the first refusal through archive replay. Twenty-five new and 242 carried-forward roots pass in a fresh kernel. Separate Rust builds agree across 5,274 public observations, including 142 new focused cases, and 74 existing tests pass. The explicit codec boundaries and full qualification of this trial remain open. [Ordered decision evidence](status-721-ordered-record-evidence.md)
 
+Stage 726 measures the forwarded sync and lock calls and thread CPU on the same two release trees. Two 128-operation cohorts retain all original products and exact restart. The direct phase timings are diagnostic on guest ext4. [Resident tail attribution](status-726-resident-sync-attribution.md)
+
 Stage 722 adds 16 exact fresh-process prefix restarts and 16 lifecycle control executions on the Stage 720 source. All 48 membership observations match. The measurements retain establishment, continuation, restart, peak RSS and journal byte costs. Physical device qualification and complete source correspondence remain open. [Archive lifecycle](status-722-archive-lifecycle.md)
 
 Stage 720 evaluates the exact Stage 719 archive candidate on guest ext4. The 13 canonical gates pass, with 2 of 5 measured p95 values at or below 65 ms and a highest p95 of 97.080 ms. The native comparison, Journal interruption checks and two reproducible static builds use the same tree. Whole production and device qualification remain open. [Archive release qualification](status-720-archive-release-qualification.md)
