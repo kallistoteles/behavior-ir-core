@@ -1,0 +1,200 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -519,7 +519,7 @@
+             Err(error) => break Err(error),
+         };
+         if let Some(old) = last
+-            && archive_type_out_of_order(old, hash)
++            && archive_hash_out_of_order(old, hash)
+         {
+             break Err(archive_error("type archive is not canonical and unique"));
+         }
+@@ -537,7 +537,7 @@
+     }
+ }
+
+-fn archive_type_out_of_order(previous: Hash, current: Hash) -> bool {
++fn archive_hash_out_of_order(previous: Hash, current: Hash) -> bool {
+     previous >= current
+ }
+
+@@ -660,7 +660,6 @@
+     items: Vec<ArchivedDeclaration>,
+     catalog: &ArchiveTypes,
+ ) -> Result<ArchiveDeclarations, CommandError> {
+-    let ArchiveTypes { types, names } = catalog;
+     let loc = Loc {
+         file: String::new(),
+         line: 1,
+@@ -669,58 +668,121 @@
+     let mut used_types = std::collections::BTreeSet::new();
+     let mut command_names = std::collections::BTreeSet::new();
+     let mut last = None;
+-    for a in items {
+-        checked_name(&a.name)?;
+-        if !command_names.insert(a.name.clone()) || names.contains(&a.name) {
+-            return Err(archive_error("duplicate archived command name"));
+-        }
+-        let mut fields = Vec::new();
+-        let mut previous = None;
+-        for field in a.fields {
+-            checked_name(&field.name)?;
+-            if previous.as_ref().is_some_and(|old| old >= &field.name) {
+-                return Err(archive_error("product fields are not canonical and unique"));
++    let mut items = items.into_iter();
++    loop {
++        let Some(item) = items.next() else {
++            if !archive_types_match_use(&catalog.types, &used_types) {
++                break Err(archive_error("extra or missing scalar types"));
+             }
+-            previous = Some(field.name.clone());
+-            let ty = field.ty.resolve(types)?;
+-            let scalar = match &ty {
+-                Type::Option(t) => t.as_ref(),
+-                t => t,
+-            };
+-            match scalar {
+-                Type::Enum(e) => {
+-                    used_types.insert(e.hash);
+-                }
+-                Type::Nominal(n) => {
+-                    used_types.insert(n.hash);
+-                }
+-                _ => {}
+-            }
+-            fields.push(CommandField {
+-                name: field.name,
+-                ty,
+-                loc: loc.clone(),
+-            });
+-        }
+-        let hash = crate::admit::hash::command_declaration(&a.name, &fields)?;
+-        if parse_hash(&a.declaration_hash)? != hash || last.is_some_and(|old| old >= hash) {
+-            return Err(archive_error("declaration hash/order mismatch"));
+-        }
++            break Ok(declarations);
++        };
++        let declaration = match decode_archived_declaration(
++            item,
++            catalog,
++            &loc,
++            &mut command_names,
++            &mut used_types,
++            last,
++        ) {
++            Ok(declaration) => declaration,
++            Err(error) => break Err(error),
++        };
++        let hash = declaration.hash;
+         last = Some(hash);
+-        declarations.insert(
+-            hash,
+-            CommandDeclaration {
+-                name: a.name,
+-                fields,
+-                hash,
+-                loc: loc.clone(),
+-            },
+-        );
+-    }
+-    if used_types != types.keys().copied().collect() {
+-        return Err(archive_error("extra or missing scalar types"));
+-    }
+-    Ok(declarations)
++        declarations.insert(hash, declaration);
++    }
++}
++
++fn decode_archived_declaration(
++    item: ArchivedDeclaration,
++    catalog: &ArchiveTypes,
++    loc: &Loc,
++    command_names: &mut std::collections::BTreeSet<String>,
++    used_types: &mut std::collections::BTreeSet<Hash>,
++    last: Option<Hash>,
++) -> Result<CommandDeclaration, CommandError> {
++    checked_name(&item.name)?;
++    if !command_names.insert(item.name.clone()) || catalog.names.contains(&item.name) {
++        return Err(archive_error("duplicate archived command name"));
++    }
++    let fields = decode_archived_fields(item.fields, &catalog.types, loc, used_types)?;
++    let hash = crate::admit::hash::command_declaration(&item.name, &fields)?;
++    if parse_hash(&item.declaration_hash)? != hash
++        || (matches!(last, Some(previous) if archive_hash_out_of_order(previous, hash)))
++    {
++        return Err(archive_error("declaration hash/order mismatch"));
++    }
++    Ok(CommandDeclaration {
++        name: item.name,
++        fields,
++        hash,
++        loc: loc.clone(),
++    })
++}
++
++fn archive_types_match_use(
++    types: &std::collections::BTreeMap<Hash, Type>,
++    used: &std::collections::BTreeSet<Hash>,
++) -> bool {
++    *used == types.keys().copied().collect()
++}
++
++fn decode_archived_fields(
++    items: Vec<ArchivedField>,
++    types: &std::collections::BTreeMap<Hash, Type>,
++    loc: &Loc,
++    used_types: &mut std::collections::BTreeSet<Hash>,
++) -> Result<Vec<CommandField>, CommandError> {
++    let mut fields = Vec::new();
++    let mut previous = None;
++    let mut items = items.into_iter();
++    loop {
++        let Some(field) = items.next() else {
++            break Ok(fields);
++        };
++        let field = match decode_archived_field(field, types, loc, &previous, used_types) {
++            Ok(field) => field,
++            Err(error) => break Err(error),
++        };
++        previous = Some(field.name.clone());
++        fields.push(field);
++    }
++}
++
++fn decode_archived_field(
++    field: ArchivedField,
++    types: &std::collections::BTreeMap<Hash, Type>,
++    loc: &Loc,
++    previous: &Option<String>,
++    used_types: &mut std::collections::BTreeSet<Hash>,
++) -> Result<CommandField, CommandError> {
++    checked_name(&field.name)?;
++    if let Some(old) = previous
++        && old >= &field.name
++    {
++        return Err(archive_error("product fields are not canonical and unique"));
++    }
++    let ty = field.ty.resolve(types)?;
++    if let Some(hash) = archived_scalar_hash(&ty) {
++        used_types.insert(hash);
++    }
++    Ok(CommandField {
++        name: field.name,
++        ty,
++        loc: loc.clone(),
++    })
++}
++
++fn archived_scalar_hash(ty: &Type) -> Option<Hash> {
++    let scalar = match ty {
++        Type::Option(inner) => inner.as_ref(),
++        other => other,
++    };
++    match scalar {
++        Type::Enum(info) => Some(info.hash),
++        Type::Nominal(info) => Some(info.hash),
++        _ => None,
++    }
+ }
+
+ fn decode_archive_intents(
