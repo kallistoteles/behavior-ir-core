@@ -1,0 +1,22 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -724,7 +724,18 @@
+     types: &std::collections::BTreeMap<Hash, Type>,
+     used: &std::collections::BTreeSet<Hash>,
+ ) -> bool {
+-    *used == types.keys().copied().collect()
++    if types.len() != used.len() {
++        return false;
++    }
++    let mut keys = types.keys();
++    loop {
++        let Some(key) = keys.next() else {
++            break true;
++        };
++        if !used.contains(key) {
++            break false;
++        }
++    }
+ }
+
+ fn decode_archived_fields(
