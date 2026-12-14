@@ -1,6 +1,6 @@
 # Current production-readiness assessment
 
-**Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-13.
+**Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
 Stage 581 links all seven declaration sections to the actual public text entry on the Stage 580 trial tree. The bound comes from the actual root and version read, and each section preserves the exact product, consumed key and first refusal. Seven roots replay in a fresh kernel. Eighty-six full native observations matched, including every ordered pair of malformed sections in each supported version and five accepted mixed modules. Action, read item and later admission contracts remain open. [Public declaration coverage](status-581-public-declarations.md)
 
@@ -69,6 +69,8 @@ Stage 649 checks the actual creation-field representability operation and its tw
 Stage 651 translates the full numeric representation pass and checks the ordered declaration prefix and condition traversal. Ten roots replay in a fresh kernel. The two native builds agree on six complete directed observations with 15 diagnostics that share their public sorting key. Scoped tests and Clippy pass. [Representation traversal](status-651-representation-traversal.md)
 
 Stage 654 checks the actual declared-read action and derived namespace scans and their priority. Four roots replay in a fresh kernel. The independent expectation checks 16 exact public observations, and the 40 dedicated read tests pass. Whole-module composition reaches the wider declared-read loop. [Declared-read namespace](status-654-read-namespace.md)
+
+Stages 655–656 check one read declaration and the complete ordered Rust read registry traversal on the same trial tree. Eight roots replay in a fresh kernel. The independent expectations cover 22 public observations, including a failed declaration followed by a successful declaration of the same name. The same candidate reproduces 35 complete module observations and their independently encoded identities. [Ordered declared-read admission](status-656-declared-read-traversal.md)
 
 The complete resident LegacySync target is **p95 ≤ 65 ms in each frozen workload cell**. An earlier qualification on the assembly candidate passed all 13 repository quality gates and met the latency target in **2 of 5** timed cells on the ext4 guest. The three 256-object cells measured 66.61, 84.41 and 93.81 ms p95. All six exact product comparisons and fresh no-append restarts passed. The paired follow-up found that reusing one accumulator normalization improves the median, while the p95 remains above target and varies across cohorts. [SC-005](spec.md#success-criteria) · [Assembly qualification](status-553-assembly-qualification.md) · [Paired follow-up](status-556-one-action-normalization.md) · [Durability trace](status-559-paired-durable-latency.md)
 
