@@ -123,6 +123,8 @@ Stage 682 composes ordered derived facts, child-to-parent diagnostic preservatio
 
 
 
+Stage 692 checks every branch of the actual scalar decoder on the Stage 691 Rust trial. Nine roots replay in a fresh kernel. The local composition retains observations when a decoded null selects the default or a decoded error stops evaluation. Both Rust libraries reproduce 41 directed scalar cases. Schema lookup, error formatting and the full evaluator remain open. [Typed scalar and observations](status-692-typed-scalar.md)
+
 Stage 691 composes actual candidate selection, raw field acquisition, lazy fallback and ordered Sum on one detached Rust tree under explicit evaluator and library contracts. Seven roots replay in a fresh kernel. The native trial preserves 35 complete read records. The concrete decoder, evaluator dispatch and release qualification remain open. [Lazy field Sum correspondence](status-691-lazy-field-sum.md)
 
 Stage 690 proves candidate selection and lazy raw field acquisition under named library contracts. Ten public records preserve provider calls, observations and replay results, including the legacy refusal when provider error text was never captured. Concrete evaluator composition and production qualification remain open. [Candidate field observations](status-690-candidate-field.md)
