@@ -1,0 +1,13 @@
+# Exact numeric storage classification and traversal
+
+This qualification uses the measured Core tree `f991097c41674442399c5141b2b660d536ddb47b` at commit `99f2e724b1f12222a1bbc53a0d779a8625e4dcf5`. The transparent Rust owners are `unrepresentable_store`, `record_representation_facts`, `creation_store_problem` and `check_representability`.
+
+The classifier theorem derives when storing an exact number produces a diagnostic. At a fixed scale it accepts a known scale at or below the target, with exact text for a representability refusal. For general decimal it accepts known decimal-place and coefficient-digit bounds of at most 28. Where both bounds are known and the place bound fits, excessive coefficient digits produce the significant-digit diagnostic. All other general decimal refusals use the decimal-place diagnostic. The theorem preserves the numeric formatter and target-name inputs through the emitted branch. The Rust range check at runtime remains a separate condition.
+
+The creation theorem puts the optional numeric diagnostic into the immediate collector and returns the storage refusal separately for the delayed collector. Both the numeric and ordinary traversal proofs refer to one exact emitted tree. The traversal preserves derived order, local and global conditions, entity constraints, and command, assignment and creation processing. Seventeen proof roots replay in a fresh default Lean kernel. The substituted wrong classifier proof is rejected. Computation of numeric facts and the modelled Rust library operations remain explicit premises.
+
+A native test observes the Rust classifier directly with synthetic facts while keeping its source body byte-identical. The independent oracle matches all 294 outcomes, including 130 lossless and 164 lossy decisions. It covers the inclusive 28 cutoff, 29, unknown values, very large bounds represented by one machine word, fixed scales 0, 2 and 28, and an exact nominal without fixed scale. An initial native runner filter selected zero tests. The corrected fully qualified filter ran the one observation test and the receipt verifies all 294 distinct inputs. The earlier full public creation and cross-phase checks remain published. [Exact public traversal and diagnostics](status-672-semantic-assembly.md)
+
+The result leaves the measured runtime unchanged. Full numeric fact derivation, joined release correspondence, Session and authority integration, and independent physical recovery qualification remain open. [Current production assessment](readiness.md)
+
+[Evidence manifest](evidence/exact-storage675/archive-index.json) · [Packet verifier](evidence/exact-storage675/verify_packet.py)
