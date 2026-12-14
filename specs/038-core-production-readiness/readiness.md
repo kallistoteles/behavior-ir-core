@@ -123,6 +123,8 @@ Stage 682 composes ordered derived facts, child-to-parent diagnostic preservatio
 
 
 
+Stage 694 tests a distinct validation profile for action executions that use the corrected nested binding rule. The 16 old decisions replay exactly, and eight corrected decisions reproduce under their own profile. Both Journal formats retain mixed histories and deliver the exact recovered response after a fresh process restart. Read compatibility, formal correspondence and release qualification remain open. [Bound candidate replay](status-694-bound-replay.md)
+
 Stage 693 reproduces a bound-candidate evaluation defect on the measured Core tree. Moving the same closed Sum from a predicate into a parameterless derived item causes a precondition error. The parent-binding trial restores all eight intended derived decisions and preserves the eight inline controls. Old affected decisions require versioned replay compatibility before release. [Bound parent candidate defect and trial](status-693-bound-parent.md)
 
 Stage 692 checks every branch of the actual scalar decoder on the Stage 691 Rust trial. Nine roots replay in a fresh kernel. The local composition retains observations when a decoded null selects the default or a decoded error stops evaluation. Both Rust libraries reproduce 41 directed scalar cases. Schema lookup, error formatting and the full evaluator remain open. [Typed scalar and observations](status-692-typed-scalar.md)
