@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 697 translates the exact action replay selector on a one-file trial and proves the version and profile decision table under named JSON and validator contracts. Four roots replay in a fresh kernel. The independent native build preserves all 16 full action observations byte for byte. Full validator, evaluation, Session and release composition remain open. [Action replay profile selection](status-697-action-replay-profile.md)
+
 Stage 581 links all seven declaration sections to the actual public text entry on the Stage 580 trial tree. The bound comes from the actual root and version read, and each section preserves the exact product, consumed key and first refusal. Seven roots replay in a fresh kernel. Eighty-six full native observations matched, including every ordered pair of malformed sections in each supported version and five accepted mixed modules. Action, read item and later admission contracts remain open. [Public declaration coverage](status-581-public-declarations.md)
 
 Stage 587 binds the optional reads block and final root closure through public text admission on the Stage 580 trial. Six scoped roots replay in a fresh kernel. The theorem preserves the command-profile missing-read refusal and the order of closure errors under the named action, read-item and later-stage contracts. The separate read and action refactoring trials reproduced 60 and 68 full native observations, respectively. [Public read block and closure](status-587-public-module-closing.md)

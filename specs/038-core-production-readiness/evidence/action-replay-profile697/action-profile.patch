@@ -1,0 +1,33 @@
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -677,7 +677,10 @@
+ fn replay_profile(module: &Module, stored: &Json) -> Result<ActionExecution, RecordError> {
+     use crate::semantic::types::SemanticProfile;
+     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
+-    match stored.get("record_version").and_then(Json::as_str) {
++    let Some(version) = stored.get("record_version") else {
++        return Err(record_error("unsupported record/module profile pair"));
++    };
++    match version.as_str() {
+         Some(RECORD_VERSION_CURRENT) => {
+             // The replay entry points already established the strict value
+             // domain before passing this immutable record here.
+@@ -696,14 +699,10 @@
+             Ok(ActionExecution::Archived)
+         }
+         Some("0.4" | "0.5" | "0.6") if !command_module => {
+-            if [
+-                "validation_profile",
+-                "semantic_profile",
+-                "commands",
+-                "refused_request",
+-            ]
+-            .iter()
+-            .any(|key| stored.get(*key).is_some())
++            if stored.get("validation_profile").is_some()
++                || stored.get("semantic_profile").is_some()
++                || stored.get("commands").is_some()
++                || stored.get("refused_request").is_some()
+             {
+                 return Err(record_error("conflicting historical record profile"));
+             }
