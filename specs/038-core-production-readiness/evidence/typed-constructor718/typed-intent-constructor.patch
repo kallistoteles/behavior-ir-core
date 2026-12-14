@@ -1,0 +1,138 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -77,34 +77,12 @@
+         declaration: &CommandDeclaration,
+         payload: std::collections::BTreeMap<String, crate::semantic::value::Value>,
+     ) -> Result<Self, CommandError> {
+-        use crate::semantic::value::{decode_scalar, encode};
+-        let expected: std::collections::BTreeSet<_> =
+-            declaration.fields.iter().map(|f| &f.name).collect();
+-        if expected != payload.keys().collect() {
+-            return Err(CommandError {
+-                code: "COMMAND_PAYLOAD_FIELDS",
+-                message: "payload keys do not match declaration".into(),
+-            });
+-        }
+-        let mut encoded = serde_json::Map::new();
+-        let mut fields = Vec::new();
+-        for field in &declaration.fields {
+-            let value = &payload[&field.name];
+-            let json = encode(&field.ty, value);
+-            if decode_scalar(&field.ty, &json).as_ref() != Ok(value) {
+-                return Err(CommandError {
+-                    code: "INVALID_COMMAND_VALUE",
+-                    message: format!(
+-                        "payload `{}` does not preserve its declared type",
+-                        field.name
+-                    ),
+-                });
+-            }
+-            fields.push((field.name.clone(), field.ty.clone(), value.clone()));
+-            encoded.insert(field.name.clone(), json);
+-        }
++        if !intent_payload_fields_match(&declaration.fields, &payload) {
++            return Err(intent_payload_fields_error());
++        }
++        let (fields, encoded) = encode_intent_payload(&declaration.fields, &payload)?;
+         let (hash, bytes) = crate::admit::hash::command_intent(&declaration.hash, &fields)?;
+-        let json = serde_json::json!({"declaration": crate::semantic::types::hash_display(&declaration.hash), "payload": encoded, "intent_hash": crate::semantic::types::hash_display(&hash)});
++        let json = intent_record(&declaration.hash, encoded, &hash);
+         Ok(Self {
+             declaration: declaration.hash,
+             payload,
+@@ -113,6 +91,95 @@
+             json,
+         })
+     }
++}
++
++fn intent_payload_fields_match(
++    fields: &[CommandField],
++    payload: &std::collections::BTreeMap<String, crate::semantic::value::Value>,
++) -> bool {
++    let mut names = std::collections::BTreeSet::new();
++    let mut fields = fields.iter();
++    loop {
++        let Some(field) = fields.next() else {
++            break names.len() == payload.len();
++        };
++        if !payload.contains_key(&field.name) {
++            break false;
++        }
++        names.insert(&field.name);
++    }
++}
++
++fn intent_payload_fields_error() -> CommandError {
++    CommandError {
++        code: "COMMAND_PAYLOAD_FIELDS",
++        message: "payload keys do not match declaration".into(),
++    }
++}
++
++type IntentValue = crate::semantic::value::Value;
++type IntentPayload = std::collections::BTreeMap<String, IntentValue>;
++type IntentFields = Vec<(String, Type, IntentValue)>;
++type IntentJsonFields = serde_json::Map<String, serde_json::Value>;
++
++fn encode_intent_payload(
++    declaration: &[CommandField],
++    payload: &IntentPayload,
++) -> Result<(IntentFields, IntentJsonFields), CommandError> {
++    let mut encoded = serde_json::Map::new();
++    let mut fields = Vec::new();
++    let mut declared = declaration.iter();
++    loop {
++        let Some(field) = declared.next() else {
++            break Ok((fields, encoded));
++        };
++        let Some(value) = payload.get(&field.name) else {
++            break Err(intent_payload_fields_error());
++        };
++        let json = match encode_intent_field(field, value) {
++            Ok(json) => json,
++            Err(error) => break Err(error),
++        };
++        fields.push((field.name.clone(), field.ty.clone(), value.clone()));
++        encoded.insert(field.name.clone(), json);
++    }
++}
++
++fn encode_intent_field(
++    field: &CommandField,
++    value: &IntentValue,
++) -> Result<serde_json::Value, CommandError> {
++    let json = crate::semantic::value::encode(&field.ty, value);
++    match crate::semantic::value::decode_scalar(&field.ty, &json) {
++        Ok(decoded) if decoded == *value => Ok(json),
++        _ => Err(intent_invalid_value(&field.name)),
++    }
++}
++
++fn intent_invalid_value(name: &str) -> CommandError {
++    CommandError {
++        code: "INVALID_COMMAND_VALUE",
++        message: format!("payload `{name}` does not preserve its declared type"),
++    }
++}
++
++fn intent_record(
++    declaration: &Hash,
++    payload: IntentJsonFields,
++    intent: &Hash,
++) -> serde_json::Value {
++    use serde_json::Value;
++    let mut record = serde_json::Map::new();
++    record.insert(
++        "declaration".into(),
++        Value::String(crate::semantic::types::hash_display(declaration)),
++    );
++    record.insert("payload".into(), Value::Object(payload));
++    record.insert(
++        "intent_hash".into(),
++        Value::String(crate::semantic::types::hash_display(intent)),
++    );
++    Value::Object(record)
+ }
+
+ /// Canonical representation of an unordered finite multiset. The slice order is
