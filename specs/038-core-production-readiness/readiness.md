@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 721 checks the shared decision evidence validator and the first refusal through archive replay. Twenty-five new and 242 carried-forward roots pass in a fresh kernel. Separate Rust builds agree across 5,274 public observations, including 142 new focused cases, and 74 existing tests pass. The explicit codec boundaries and full qualification of this trial remain open. [Ordered decision evidence](status-721-ordered-record-evidence.md)
+
 Stage 719 checks stable command ordering and collision refusal through the full archived intent route. Thirty-three new, 202 reused and seven restored roots pass in a fresh kernel. Separate Rust builds match 5,132 public and 9,343 direct bag observations, with 74 existing tests passing. The stable sort contract and earlier codec and storage premises remain explicit. Whole production correspondence and deployment qualification remain open. [Stable command ordering](status-719-archived-intent-bag.md)
 
 Stage 718 checks the typed command intent constructor through the single archived intent route. Twenty new and 182 reused roots pass in a fresh kernel. Separate Rust builds match 5,004 public and 1,200 private constructor observations, with 74 existing tests passing. The bag constructor, the complete replay composition and final production qualification remain open. [Typed command intent construction](status-718-typed-intent-constructor.md)

@@ -1,0 +1,223 @@
+diff --git a/crates/behavior-core/src/record.rs b/crates/behavior-core/src/record.rs
+index 465a16f111b69c0ea5fecccac9111afb97da88ca..55c922de3b84689104917ec92361dd5565a85485 100644
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1502,89 +1502,149 @@ fn validate_common_body_prefix(
+ }
+
+ fn validate_record_evidence(record: Record07) -> Result<(), RecordError> {
+-    for reason in record.reasons {
+-        if reason.code.is_empty() {
+-            return Err(record_error("empty reason code"));
+-        }
+-        if let Some(detail) = reason.details {
+-            record_failure(&detail)?;
+-        }
+-        for edge in reason.references {
+-            if edge.entity.is_empty() || edge.field.is_empty() {
+-                return Err(record_error("invalid reference edge"));
+-            }
+-            let _ = edge.id;
+-        }
+-        let _ = reason.path;
+-    }
+-    for step in record.trace {
+-        trace_outcome(&step)?;
+-        record_hash(&step.hash)?;
+-        if ![
+-            "constraint",
+-            "invariant_pre",
+-            "precondition",
+-            "effect",
+-            "create",
+-            "remove",
+-            "command_guard",
+-            "command_payload",
+-            "postcondition",
+-            "invariant_post",
+-            "constraint_post",
+-            "invariant_global",
+-        ]
+-        .contains(&step.phase.as_str())
+-        {
+-            return Err(record_error("unknown trace phase"));
++    let _ = (
++        record.data_version,
++        record.git_revision,
++        record.action.name,
++        record.state,
++        record.input,
++        record.context,
++    );
++    validate_record_reasons(record.reasons)?;
++    validate_record_trace(record.trace)?;
++    validate_record_derived(record.derived)?;
++    validate_record_changes(record.changes)?;
++    validate_record_lifecycle(record.lifecycle)
++}
++
++fn validate_record_reasons(reasons: Vec<SemanticReason>) -> Result<(), RecordError> {
++    let mut reasons = reasons.into_iter();
++    loop {
++        let Some(reason) = reasons.next() else {
++            break Ok(());
++        };
++        if let Err(error) = validate_record_reason(reason) {
++            break Err(error);
+         }
+-        if let Some(hash) = step.emission {
+-            record_hash(&hash)?;
++    }
++}
++
++fn validate_record_reason(reason: SemanticReason) -> Result<(), RecordError> {
++    if reason.code.is_empty() {
++        return Err(record_error("empty reason code"));
++    }
++    if let Some(detail) = reason.details {
++        record_failure(&detail)?;
++    }
++    let _ = reason.path;
++    let mut edges = reason.references.into_iter();
++    loop {
++        let Some(edge) = edges.next() else {
++            break Ok(());
++        };
++        if edge.entity.is_empty() || edge.field.is_empty() {
++            break Err(record_error("invalid reference edge"));
+         }
+-        if let Some(role) = step.role
+-            && !["state", "input", "context"].contains(&role.as_str())
++        let _ = edge.id;
++    }
++}
++
++fn validate_record_trace(trace: Vec<SemanticTrace>) -> Result<(), RecordError> {
++    let mut trace = trace.into_iter();
++    loop {
++        let Some(step) = trace.next() else {
++            break Ok(());
++        };
++        if let Err(error) = validate_record_trace_step(step) {
++            break Err(error);
++        }
++    }
++}
++
++fn validate_record_trace_step(step: SemanticTrace) -> Result<(), RecordError> {
++    trace_outcome(&step)?;
++    record_hash(&step.hash)?;
++    if !matches!(
++        step.phase.as_str(),
++        "constraint"
++            | "invariant_pre"
++            | "precondition"
++            | "effect"
++            | "create"
++            | "remove"
++            | "command_guard"
++            | "command_payload"
++            | "postcondition"
++            | "invariant_post"
++            | "constraint_post"
++            | "invariant_global"
++    ) {
++        return Err(record_error("unknown trace phase"));
++    }
++    if let Some(hash) = step.emission {
++        record_hash(&hash)?;
++    }
++    if let Some(role) = step.role
++        && !matches!(role.as_str(), "state" | "input" | "context")
++    {
++        return Err(record_error("invalid trace role"));
++    }
++    let _ = (step.reads, step.param, step.canonical_index, step.field);
++    let mut rescales = step.rescales.into_iter();
++    loop {
++        let Some(rescale) = rescales.next() else {
++            break Ok(());
++        };
++        if rescale.scale > 28
++            || crate::exact::Rounding::parse(&rescale.rounding).is_none()
++            || crate::exact::Exact::parse(&rescale.exact).is_err()
++            || crate::decimal::Dec::parse_str(&rescale.result).is_err()
+         {
+-            return Err(record_error("invalid trace role"));
+-        }
+-        for rescale in step.rescales {
+-            if rescale.scale > 28
+-                || crate::exact::Rounding::parse(&rescale.rounding).is_none()
+-                || crate::exact::Exact::parse(&rescale.exact).is_err()
+-                || crate::decimal::Dec::parse_str(&rescale.result).is_err()
+-            {
+-                return Err(record_error("invalid rescale evidence"));
+-            }
++            break Err(record_error("invalid rescale evidence"));
+         }
+-        let _ = (step.reads, step.param, step.canonical_index, step.field);
+     }
+-    for derived in record.derived {
+-        record_hash(&derived.hash)?;
+-        if !["S", "S'"].contains(&derived.phase_state.as_str()) {
+-            return Err(record_error("invalid derived phase"));
++}
++
++fn validate_record_derived(derived: Vec<SemanticDerived>) -> Result<(), RecordError> {
++    let mut derived = derived.into_iter();
++    loop {
++        let Some(value) = derived.next() else {
++            break Ok(());
++        };
++        if let Err(error) = record_hash(&value.hash) {
++            break Err(error);
++        }
++        if !matches!(value.phase_state.as_str(), "S" | "S'") {
++            break Err(record_error("invalid derived phase"));
+         }
+-        let _ = derived.value;
++        let _ = value.value;
+     }
+-    for change in record.changes {
++}
++
++fn validate_record_changes(changes: Vec<SemanticChange>) -> Result<(), RecordError> {
++    let mut changes = changes.into_iter();
++    loop {
++        let Some(change) = changes.next() else {
++            break Ok(());
++        };
+         if change.entity.is_empty() || change.param.is_empty() || change.field.is_empty() {
+-            return Err(record_error("invalid changed cell"));
++            break Err(record_error("invalid changed cell"));
+         }
+         let _ = (change.id, change.old, change.new);
+     }
+-    for change in record.lifecycle {
+-        if !["create", "remove"].contains(&change.op.as_str()) || change.entity.is_empty() {
+-            return Err(record_error("invalid lifecycle event"));
++}
++
++fn validate_record_lifecycle(lifecycle: Vec<SemanticLifecycle>) -> Result<(), RecordError> {
++    let mut lifecycle = lifecycle.into_iter();
++    loop {
++        let Some(change) = lifecycle.next() else {
++            break Ok(());
++        };
++        if !matches!(change.op.as_str(), "create" | "remove") || change.entity.is_empty() {
++            break Err(record_error("invalid lifecycle event"));
+         }
+         let _ = (change.id, change.value);
+     }
+-    let _ = (
+-        record.data_version,
+-        record.git_revision,
+-        record.action.name,
+-        record.state,
+-        record.input,
+-        record.context,
+-    );
+-    Ok(())
+ }
+
+ #[cfg(test)]
