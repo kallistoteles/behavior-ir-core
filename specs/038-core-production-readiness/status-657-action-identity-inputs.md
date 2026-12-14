@@ -1,0 +1,9 @@
+# Stage 657 action identity inputs
+
+The actual Rust projections that supply action identities translate on trial tree ebbaa4770c46831314d452f4849a50912bd83114. The trial expresses the existing iteration order directly. Parameters keep their original names, roles and types. Assignments precede creations, which precede removals. Each condition sequence keeps its own order. The command digests retain the order returned by canonical command admission.
+
+Lean proves the ordered projections against the emitted Rust bodies, with explicit name and type copy premises and bounds on the destination vector. A fresh kernel checks five roots and rejects a substituted proof for the complete effect projection. [Evidence index](evidence/action-identity-inputs657/archive-index.json) · [Receipt verifier](evidence/action-identity-inputs657/verify_packet.py)
+
+An independent byte oracle reconstructs legacy and 0.8 action identities in 18 exact public observations. The cases distinguish assignments, creates, removes, parameter order, both condition sequences and command multiplicity. Interleaving different lifecycle effect kinds in the wire still gives the original grouped effect sequence. Command emission order is normalized as before. Both Rust builds also reproduce 35 full archived module observations and 474 item identities, the full frozen public corpora, all 41 scoped tests and scoped Clippy.
+
+The outer translation proceeds past the original iterator chain and reports the missing filter model at the module name-table projection. Standalone acquisition of the two action encoders reaches its own limitation in the legacy iterator length model. The action projection proof is scoped to the values delivered to the existing hash encoders. Whole-module composition and integrated release qualification remain open.
