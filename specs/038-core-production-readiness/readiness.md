@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 719 checks stable command ordering and collision refusal through the full archived intent route. Thirty-three new, 202 reused and seven restored roots pass in a fresh kernel. Separate Rust builds match 5,132 public and 9,343 direct bag observations, with 74 existing tests passing. The stable sort contract and earlier codec and storage premises remain explicit. Whole production correspondence and deployment qualification remain open. [Stable command ordering](status-719-archived-intent-bag.md)
+
 Stage 718 checks the typed command intent constructor through the single archived intent route. Twenty new and 182 reused roots pass in a fresh kernel. Separate Rust builds match 5,004 public and 1,200 private constructor observations, with 74 existing tests passing. The bag constructor, the complete replay composition and final production qualification remain open. [Typed command intent construction](status-718-typed-intent-constructor.md)
 
 Stage 717 checks the exact byte framing and stored scalar encoding used to compute command intent identities. Fifteen new and 174 reused roots pass in a fresh kernel. Separate Rust builds agree across 5,004 public observations and 74 tests. An independent encoder agrees on 1,636 accepted occurrences, and both builds refuse the 96 changed-preimage controls. Constructor, bag and full production qualification remain open. [Command intent identity](status-717-command-intent-identity.md)

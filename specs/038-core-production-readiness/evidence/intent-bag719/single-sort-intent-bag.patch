@@ -1,0 +1,69 @@
+--- a/crates/behavior-core/src/commands.rs
++++ b/crates/behavior-core/src/commands.rs
+@@ -197,9 +197,32 @@
+         self.0.is_empty()
+     }
+     pub(crate) fn new(mut intents: Vec<CommandIntent>) -> Result<Self, CommandError> {
+-        canonical_keys(intents.iter().map(|i| (i.hash, i.bytes.clone())).collect())?;
+-        intents.sort_by(|a, b| (a.hash, &a.bytes).cmp(&(b.hash, &b.bytes)));
++        check_command_key_count(intents.len())?;
++        sort_intents_by_hash(&mut intents);
++        check_intent_collisions(&intents)?;
+         Ok(Self(intents))
++    }
++}
++
++fn sort_intents_by_hash(intents: &mut [CommandIntent]) {
++    // Stable ordering retains the original order of equal occurrences. The
++    // subsequent collision check requires all content in each hash group to agree.
++    intents.sort_by_key(|intent| intent.hash);
++}
++
++fn check_intent_collisions(intents: &[CommandIntent]) -> Result<(), CommandError> {
++    let mut ordered = intents.iter();
++    let Some(mut previous) = ordered.next() else {
++        return Ok(());
++    };
++    loop {
++        let Some(next) = ordered.next() else {
++            break Ok(());
++        };
++        if previous.hash == next.hash && previous.bytes != next.bytes {
++            break Err(hash_content_conflict());
++        }
++        previous = next;
+     }
+ }
+ #[derive(Debug, Clone)]
+@@ -245,18 +268,26 @@
+         .map_err(|_| encoding_limit())?
+         .to_be_bytes())
+ }
++fn check_command_key_count(count: usize) -> Result<(), CommandError> {
++    checked_count(u64::try_from(count).map_err(|_| encoding_limit())?)?;
++    Ok(())
++}
++
++fn hash_content_conflict() -> CommandError {
++    CommandError {
++        code: "HASH_CONTENT_CONFLICT",
++        message: "equal command hashes have unequal semantic content".into(),
++    }
++}
+ pub(crate) type ContentKey = (Hash, Vec<u8>);
+ pub(crate) fn canonical_keys(
+     mut entries: Vec<([u8; 32], Vec<u8>)>,
+ ) -> Result<Vec<ContentKey>, CommandError> {
+-    checked_count(u64::try_from(entries.len()).map_err(|_| encoding_limit())?)?;
++    check_command_key_count(entries.len())?;
+     entries.sort();
+     for pair in entries.windows(2) {
+         if pair[0].0 == pair[1].0 && pair[0].1 != pair[1].1 {
+-            return Err(CommandError {
+-                code: "HASH_CONTENT_CONFLICT",
+-                message: "equal command hashes have unequal semantic content".into(),
+-            });
++            return Err(hash_content_conflict());
+         }
+     }
+     Ok(entries)

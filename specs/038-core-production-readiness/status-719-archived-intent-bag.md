@@ -1,0 +1,11 @@
+# Stable command ordering through archived replay
+
+The isolated trial `919aa091db78e3a2331f121c0ccd27f77c0e8010` changes one Rust file. The command bag checks its size, performs one stable sort by the 32-byte intent hash and compares neighboring entries with equal hashes. The earlier constructor sorted a temporary list of copied hashes and content bytes and then sorted the intents. The single sort retains every occurrence and keeps the original order within each equal-hash group. Different content under the same hash still yields the original `HASH_CONTENT_CONFLICT` error.
+
+The proof connects the exact Rust guard to the condition that all occurrences with the same hash have equal bytes. It checks the byte comparisons, the count bound and the relationship between unsigned hash rank and lexicographic byte order. It also proves that the accepted stable order is unique and carries every occurrence from the decoded archive. Thirty-three new, 202 reused and seven restored proof roots pass fresh Lean kernel replay. The full archived intent route uses the checked constructor and bag in the same extraction. The proof names the standard stable sort contract and retains the previously stated codec, digest, representation and capacity premises. A model that ignores equal-hash content disagreements and a substituted proof both fail checking.
+
+Two separate optimized Rust libraries agree on 5,132 public record observations and all 74 existing tests pass. Both builds match an independent model on 9,343 direct bag inputs. The model accepts 4,073 and rejects 5,270 with the exact conflict error. Accepted inputs include up to 1,024 occurrences and mark each position independently so that a dropped duplicate or a changed tie order is observable. The 128 new public cases exercise mixed multiplicities and canonical ordering in historical and current record formats.
+
+This completes the scoped composition of archived intent reading, typed construction, ordering and multiplicity. Whole production correspondence and deployment qualification remain open. The isolated trial has no new release latency measurement.
+
+[Evidence index](evidence/intent-bag719/archive-index.json) · [Independent packet verifier](evidence/intent-bag719/verify_packet.py) · [Exact review patch](evidence/intent-bag719/single-sort-intent-bag.patch)
