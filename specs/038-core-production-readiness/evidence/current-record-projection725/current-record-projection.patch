@@ -1,0 +1,303 @@
+diff --git a/crates/behavior-core/src/record.rs b/crates/behavior-core/src/record.rs
+index 55c922de3b84689104917ec92361dd5565a85485..3c35025eca8e07d2108232b7750513b0f1f032db 100644
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1167,7 +1167,7 @@ fn record_identifier(value: &str) -> Result<(), RecordError> {
+ fn reject_null_fields(raw: &Json, fields: &[&str]) -> Result<(), RecordError> {
+     if fields
+         .iter()
+-        .any(|field| raw.get(*field).is_some_and(Json::is_null))
++        .any(|field| matches!(raw.get(*field), Some(Json::Null)))
+     {
+         return Err(record_error("null is not an omitted evidence field"));
+     }
+@@ -1185,8 +1185,18 @@ pub fn has_complete_decision_profile(record: &Json) -> bool {
+ }
+
+ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+-    let record: Record08 =
+-        serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))?;
++    let record = decode_record08(raw)?;
++    validate_current_header(&record, raw)?;
++    validate_current_reason_fields(raw)?;
++    validate_current_trace_fields(&record.trace, raw)?;
++    validate_common_record(project_current_common(record))
++}
++
++fn decode_record08(raw: &Json) -> Result<Record08, RecordError> {
++    serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))
++}
++
++fn validate_current_header(record: &Record08, raw: &Json) -> Result<(), RecordError> {
+     if record.record_version != RECORD_VERSION_CURRENT
+         || !matches!(
+             record.validation_profile.as_str(),
+@@ -1213,14 +1223,7 @@ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
+             ));
+         }
+     }
+-    if record.result != "INVALID_INPUT"
+-        && record
+-            .facts
+-            .as_ref()
+-            .and_then(|facts| facts.get("universe"))
+-            .and_then(Json::as_array)
+-            .is_none()
+-    {
++    if record.result != "INVALID_INPUT" && !complete_parent_universe(&record.facts) {
+         return Err(record_error(
+             "current evaluation has no complete parent universe",
+         ));
+@@ -1237,103 +1240,142 @@ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
+         ));
+     }
+     reject_null_fields(&raw["action"], &["hash"])?;
++    Ok(())
++}
++
++fn complete_parent_universe(facts: &Option<Json>) -> bool {
++    let Some(facts) = facts else {
++        return false;
++    };
++    matches!(facts.get("universe"), Some(Json::Array(_)))
++}
++
++fn validate_current_reason_fields(raw: &Json) -> Result<(), RecordError> {
+     for reason in raw["reasons"].as_array().into_iter().flatten() {
+         reject_null_fields(reason, &["path", "details"])?;
+     }
+-    for (step, raw_step) in record
+-        .trace
++    Ok(())
++}
++
++fn validate_current_trace_fields(trace: &[CurrentTrace], raw: &Json) -> Result<(), RecordError> {
++    let mut trace = trace
+         .iter()
+-        .zip(raw["trace"].as_array().into_iter().flatten())
+-    {
+-        reject_null_fields(
+-            raw_step,
+-            &[
+-                "param",
+-                "role",
+-                "emission",
+-                "canonical_index",
+-                "field",
+-                "subject",
+-                "obligation",
+-                "observations",
+-            ],
+-        )?;
+-        let child_kind = match step.phase.as_str() {
+-            "invariant_post" => Some(ObligationKind::Invariant),
+-            "constraint_post" => Some(ObligationKind::Constraint),
+-            _ => None,
++        .zip(raw["trace"].as_array().into_iter().flatten());
++    loop {
++        let Some((step, raw_step)) = trace.next() else {
++            break Ok(());
+         };
+-        if let Some(expected_kind) = child_kind {
+-            let subject = step
+-                .subject
+-                .as_ref()
+-                .ok_or_else(|| record_error("child validity step has no typed subject"))?;
+-            record_identifier(&subject.entity)?;
+-            let _ = &subject.id;
+-            let obligation = step
+-                .obligation
+-                .as_ref()
+-                .ok_or_else(|| record_error("child validity step has no semantic obligation"))?;
+-            let (kind, hash) = match obligation {
+-                ChildObligation::Declared { kind, name, hash } => {
+-                    record_identifier(name)?;
+-                    (*kind, hash)
+-                }
+-                ChildObligation::SynthesizedReference {
+-                    kind,
+-                    entity_declaration,
+-                    field,
+-                    hash,
+-                } => {
+-                    if *kind != ObligationKind::Constraint {
+-                        return Err(record_error("a reference obligation is a constraint"));
+-                    }
+-                    record_hash(entity_declaration)?;
+-                    record_identifier(field)?;
+-                    (*kind, hash)
+-                }
+-            };
+-            record_hash(hash)?;
+-            if kind != expected_kind || hash != &step.hash {
+-                return Err(record_error(
+-                    "child obligation does not match trace phase/hash",
+-                ));
+-            }
+-            let observations = step
+-                .observations
+-                .as_ref()
+-                .ok_or_else(|| record_error("child validity step has no observations"))?;
+-            if step.outcome == json!("skipped") && !observations.is_empty() {
+-                return Err(record_error("skipped child step has observations"));
+-            }
+-            for observation in observations {
+-                if observation.field.is_empty() || observation.phase_state != "S'" {
+-                    return Err(record_error("invalid child field observation"));
+-                }
+-                crate::canonical::to_canonical_string(&observation.value)
+-                    .map_err(|error| record_error(error.to_string()))?;
++        if let Err(error) = validate_current_trace_field(step, raw_step) {
++            break Err(error);
++        }
++    }
++}
++
++fn validate_current_trace_field(step: &CurrentTrace, raw_step: &Json) -> Result<(), RecordError> {
++    reject_null_fields(
++        raw_step,
++        &[
++            "param",
++            "role",
++            "emission",
++            "canonical_index",
++            "field",
++            "subject",
++            "obligation",
++            "observations",
++        ],
++    )?;
++    let child_kind = match step.phase.as_str() {
++        "invariant_post" => Some(ObligationKind::Invariant),
++        "constraint_post" => Some(ObligationKind::Constraint),
++        _ => None,
++    };
++    if let Some(expected_kind) = child_kind {
++        validate_current_child(step, expected_kind)?;
++    } else if ["subject", "obligation", "observations"]
++        .iter()
++        .any(|field| raw_step.get(*field).is_some())
++    {
++        return Err(record_error(
++            "child evidence outside the child validity phase",
++        ));
++    }
++    // Common outcome, hash, role and rescale checks use the same validator
++    // below; the closed typed parse has already rejected unknown fields.
++    let _ = (
++        &step.reads,
++        &step.param,
++        &step.role,
++        &step.rescales,
++        &step.emission,
++        step.canonical_index,
++        &step.field,
++    );
++    Ok(())
++}
++
++fn validate_current_child(
++    step: &CurrentTrace,
++    expected_kind: ObligationKind,
++) -> Result<(), RecordError> {
++    let subject = step
++        .subject
++        .as_ref()
++        .ok_or_else(|| record_error("child validity step has no typed subject"))?;
++    record_identifier(&subject.entity)?;
++    let _ = &subject.id;
++    let obligation = step
++        .obligation
++        .as_ref()
++        .ok_or_else(|| record_error("child validity step has no semantic obligation"))?;
++    let (kind, hash) = match obligation {
++        ChildObligation::Declared { kind, name, hash } => {
++            record_identifier(name)?;
++            (*kind, hash)
++        }
++        ChildObligation::SynthesizedReference {
++            kind,
++            entity_declaration,
++            field,
++            hash,
++        } => {
++            if *kind != ObligationKind::Constraint {
++                return Err(record_error("a reference obligation is a constraint"));
+             }
+-        } else if ["subject", "obligation", "observations"]
+-            .iter()
+-            .any(|field| raw_step.get(*field).is_some())
+-        {
+-            return Err(record_error(
+-                "child evidence outside the child validity phase",
+-            ));
++            record_hash(entity_declaration)?;
++            record_identifier(field)?;
++            (*kind, hash)
++        }
++    };
++    record_hash(hash)?;
++    if kind != expected_kind || hash != &step.hash {
++        return Err(record_error(
++            "child obligation does not match trace phase/hash",
++        ));
++    }
++    let observations = step
++        .observations
++        .as_ref()
++        .ok_or_else(|| record_error("child validity step has no observations"))?;
++    if step.outcome == json!("skipped") && !observations.is_empty() {
++        return Err(record_error("skipped child step has observations"));
++    }
++    validate_child_observations(observations)
++}
++
++fn validate_child_observations(observations: &[ChildObservation]) -> Result<(), RecordError> {
++    let mut observations = observations.iter();
++    loop {
++        let Some(observation) = observations.next() else {
++            break Ok(());
++        };
++        if observation.field.is_empty() || observation.phase_state != "S'" {
++            break Err(record_error("invalid child field observation"));
++        }
++        if let Err(error) = crate::canonical::to_canonical_string(&observation.value) {
++            break Err(record_error(error.to_string()));
+         }
+-        // Common outcome, hash, role and rescale checks use the same validator
+-        // below; the closed typed parse has already rejected unknown fields.
+-        let _ = (
+-            &step.reads,
+-            &step.param,
+-            &step.role,
+-            &step.rescales,
+-            &step.emission,
+-            step.canonical_index,
+-            &step.field,
+-        );
+     }
+-    validate_common_record(project_current_common(record))
+ }
+
+ /// The current closed codec has already checked every common field and all
+@@ -1363,6 +1405,11 @@ fn project_current_common(record: Record08) -> Record07 {
+         commands,
+         refused_request: _,
+     } = record;
++    let mut projected = Vec::with_capacity(trace.len());
++    let mut trace = trace.into_iter();
++    while let Some(step) = trace.next() {
++        projected.push(project_current_trace(step));
++    }
+     Record07 {
+         record_version: RECORD_VERSION_COMMANDS.into(),
+         semantic_profile: "0.8".into(),
+@@ -1376,7 +1423,7 @@ fn project_current_common(record: Record08) -> Record07 {
+         facts,
+         result,
+         reasons,
+-        trace: trace.into_iter().map(project_current_trace).collect(),
++        trace: projected,
+         derived,
+         changes,
+         lifecycle,
