@@ -1,0 +1,72 @@
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1421,15 +1421,21 @@
+ fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+     #[cfg(test)]
+     LEGACY_CLOSED_DECODES.with(|count| count.set(count.get() + 1));
+-    match serde_json::from_value::<Record07>(raw.clone()) {
+-        Ok(record) => validate_common_record(record),
+-        Err(error) => Err(record_error(error.to_string())),
+-    }
++    validate_common_record(decode_record07(raw)?)
++}
++
++fn decode_record07(raw: &Json) -> Result<Record07, RecordError> {
++    serde_json::from_value(raw.clone()).map_err(|error| record_error(error.to_string()))
+ }
+
+ fn validate_common_record(
+     record: Record07,
+ ) -> Result<crate::commands::CommandIntentBag, RecordError> {
++    validate_common_header(&record)?;
++    validate_common_body(record)
++}
++
++fn validate_common_header(record: &Record07) -> Result<(), RecordError> {
+     if record.record_version != RECORD_VERSION_COMMANDS || record.semantic_profile != "0.8" {
+         return Err(record_error("unsupported record/profile pair"));
+     }
+@@ -1440,21 +1446,30 @@
+     if record.result == "ALLOW" && record.action.hash.is_none() {
+         return Err(record_error("allowed record has no action identity"));
+     }
+-    if ![
+-        "ALLOW",
+-        "DENY",
+-        "ERROR",
+-        "INVALID_INPUT",
+-        "INVALID_STATE",
+-        "INVALID_CONTEXT",
+-        "INVALID_BINDING",
+-        "ENTITY_ID_ALREADY_USED",
+-        "LIFECYCLE_CONFLICT",
+-    ]
+-    .contains(&record.result.as_str())
+-    {
++    if !known_decision_result(record.result.as_str()) {
+         return Err(record_error("unknown result"));
+     }
++    Ok(())
++}
++
++fn known_decision_result(result: &str) -> bool {
++    matches!(
++        result,
++        "ALLOW"
++            | "DENY"
++            | "ERROR"
++            | "INVALID_INPUT"
++            | "INVALID_STATE"
++            | "INVALID_CONTEXT"
++            | "INVALID_BINDING"
++            | "ENTITY_ID_ALREADY_USED"
++            | "LIFECYCLE_CONFLICT"
++    )
++}
++
++fn validate_common_body(
++    record: Record07,
++) -> Result<crate::commands::CommandIntentBag, RecordError> {
+     let bag = crate::commands::decode_archive(&record.commands)
+         .map_err(|e| record_error(e.to_string()))?;
+     if record.result != "ALLOW"

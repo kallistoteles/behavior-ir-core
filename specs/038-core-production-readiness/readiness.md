@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
 
+Stage 703 checks the shared decision header and composes archived decoding through version selection and action replay on an exact Rust trial. Six new and ten rebound roots pass in a fresh kernel. Separate native builds match 87 full observations across three input routes. Codec, hash, typed body and complete production correspondence remain open. [Shared decision header](status-703-shared-decision-header.md)
+
 Stage 702 produces two byte-identical static packages on the exact Stage 701 combined candidate. The independent audit matches 1,192 packaged files and ten conformance outcomes. Canonical gates, the 65 ms guest benchmark, Journal interruptions and packaging share one source tree. Intended-device qualification and the full production proof obligations remain open. [Combined static package](status-702-combined-static-package.md)
 
 Stage 701 passes the exact combined candidate’s nine Journal process and 28 integration tests on guest ext4 after the complete performance run. Independent tracing verifies 72 forced worker exits and four injected error returns. The physical deployment device and static package remain separate qualification requirements. [Combined Journal recovery](status-701-combined-journal-recovery.md)
