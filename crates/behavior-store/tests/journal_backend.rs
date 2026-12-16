@@ -1616,3 +1616,83 @@ fn raw_intent_session_preserves_original_response_across_restart() {
     assert!(allowed > 0);
     assert!(noncommitting > 0);
 }
+
+#[test]
+fn journal_rejects_a_transition_that_its_typed_reader_cannot_reproduce() {
+    let root = Root::new();
+    let module = common::accounts();
+    let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(&common::read(
+        &common::fixtures().join("governance-v2/evidence-policy-none.json"),
+    ))
+    .unwrap();
+    let genesis =
+        behavior_store::store::genesis_v2_for(&module, policy, common::accounts_seed()).unwrap();
+    let mut reference = Store::create(
+        behavior_store::InMemoryBackend::new(),
+        &module,
+        genesis.clone(),
+    )
+    .unwrap();
+    let bundle = common::act(
+        &reference,
+        "deposit",
+        &[("account", "a1")],
+        serde_json::json!({"amount":"1.00"}),
+    )
+    .bundle
+    .unwrap();
+    reference
+        .commit(&module, &bundle.evaluated_state, &bundle)
+        .unwrap();
+    let original = reference.backend().record(1).unwrap().unwrap();
+    let accepted_head = reference.backend().head().unwrap().unwrap();
+
+    let mut nonrepresentable = original.clone();
+    let carried = nonrepresentable.bundle.as_mut().unwrap();
+    carried.authorization_context = Some(serde_json::Value::Null);
+    nonrepresentable.bundle_hash = carried.hash().unwrap();
+    let mut head = accepted_head.clone();
+    head.last_record = nonrepresentable.hash().unwrap();
+
+    let parent = Store::create(root.backend(), &module, genesis)
+        .unwrap()
+        .current_history()
+        .unwrap();
+    let mut backend = root.backend();
+    let failure = backend.commit(
+        &parent.record,
+        &nonrepresentable.new_versions,
+        &[],
+        &nonrepresentable.ref_changes,
+        &nonrepresentable,
+        &head,
+    );
+    if failure.is_ok() {
+        let reopened = JournalBackend::open(&root.0);
+        panic!(
+            "Journal acknowledged a typed transition with an unreadable identity: {}",
+            reopened.err().unwrap()
+        );
+    }
+
+    assert_eq!(backend.head().unwrap().unwrap().last_record, parent.record);
+    assert!(backend.record(1).unwrap().is_none());
+    assert!(!root.0.join("journal-00000000000000000001.json").exists());
+    assert_eq!(
+        backend
+            .commit(
+                &parent.record,
+                &original.new_versions,
+                &[],
+                &original.ref_changes,
+                &original,
+                &accepted_head,
+            )
+            .unwrap(),
+        behavior_store::CasOutcome::Applied
+    );
+    drop(backend);
+    let reopened = root.backend();
+    assert_eq!(reopened.record(1).unwrap().as_ref(), Some(&original));
+    assert_eq!(reopened.head().unwrap().as_ref(), Some(&accepted_head));
+}

@@ -338,13 +338,24 @@ impl JournalBackend {
         {
             return self.publish_bytes(&filename, &bytes, || Ok(()));
         }
-        self.publish_document(
-            &filename,
-            &Entry::Transition {
-                record: input.record(),
-                head: head.clone(),
-            },
-        )
+        let bytes = behavior_core::canonical::canonical(&Entry::Transition {
+            record: input.record(),
+            head: head.clone(),
+        })
+        .map_err(error)?;
+        self.publish_bytes(&filename, &bytes, || {
+            // The closed reader must reconstruct the exact product before
+            // these bytes can become an authoritative journal publication.
+            let decoded: Entry<Box<TransitionRecord>> =
+                behavior_core::canonical::decode_closed(&bytes).map_err(error)?;
+            match decoded {
+                Entry::Transition {
+                    record,
+                    head: decoded_head,
+                } if record.as_ref() == input.record() && decoded_head == *head => Ok(()),
+                _ => Err(error("journal transition differs after decoding")),
+            }
+        })
     }
     fn publish_document<T: Serialize>(
         &self,
