@@ -1,0 +1,101 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 126532,
+    "sha256": "1b623c4ff79a6b4222c4e4dfe48350d9374fa02e1c81562e000eb7b3b1368003"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 13 roots and their declaration dependencies",
+      "Selected closure contained 674 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "compares null after defaulting a missing field": [
+        "ReplayMigration.lean:131:58: error: unsolved goals",
+        "ReplayMigration.lean:134:99: error: unsolved goals",
+        "ReplayMigration.lean:137:101: error: unsolved goals"
+      ],
+      "indexes the next row at a different replay position": [
+        "ReplayMigration.lean:98:45: error: Application type mismatch: The argument"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 854,
+      "sha256": "0f7e03d5609eef67e1e19665031ec8fd223d473ae8bc9ec46d35109b1e0fb930"
+    },
+    "lean/ExpectedMigration.lean": {
+      "bytes": 3121,
+      "sha256": "69bce8a7980de6064f99dcc53fda533553b071baa81476b774b4f97686e2867a"
+    },
+    "lean/ReplayMigration.lean": {
+      "bytes": 9304,
+      "sha256": "4d805b465e906a36394f0ba7bf92aec711e0bf814eeb260418bfcc3adc1ec358"
+    },
+    "lean/ReplayMigrationKernel.lean": {
+      "bytes": 3584,
+      "sha256": "9c340c0cca3e6875666ee0f93f2c86de2bf5c9b1d9233dfb6d371b7d5f79faca"
+    },
+    "native/check_migration.py": {
+      "bytes": 8775,
+      "sha256": "776ccb2d761f15f793f03e9796f632094dce9165365afa4a9843a28ed116f6b3"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/migration-native.ir.txt": {
+      "bytes": 2189007,
+      "sha256": "9bc9ef7a54b58a68d70a63c392e06005628365c6f77362d07fba3da8c701b8cb"
+    },
+    "native/migration-native.json": {
+      "bytes": 476,
+      "sha256": "dcca52f84bf8c90f75e731a89273e773a7476ab9686a5fc5d2e31262b80a2ff0"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3665,
+      "sha256": "412a06d3e7499d29f3d1651cad82e8a26d64f68c7730dc498ea4979bb1243319"
+    },
+    "tests/a_history_across_three_migrations_replays_without_divergence.log": {
+      "bytes": 186,
+      "sha256": "fa723f6144ef55119554beec0b7ce0c33a337875797da83ceed932ea74e0cd46"
+    },
+    "tests/receipts.json": {
+      "bytes": 1398,
+      "sha256": "43df9a5e83be424615aa1a716cf560e10ff266c6f86fc998222f92c8541dd77a"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2334,
+      "sha256": "e9ae8cf714abc7f6c2c7366f0ec909662a440231d04d9c8df459f4505059685d"
+    },
+    "tests/signed09_migration_history_replays_without_rewriting.log": {
+      "bytes": 178,
+      "sha256": "32cf2a27fa948cd41f031b0d7f62eff75f90dfc367ff757276c1276160c9cceb"
+    },
+    "tests/v2_migration_replays_explicit_null_and_the_exact_preceding_schema.log": {
+      "bytes": 191,
+      "sha256": "a830b5031c7e82282a6e54d0c2173356cc87209c3cdd10371c2b66b29a141aba"
+    }
+  }
+}

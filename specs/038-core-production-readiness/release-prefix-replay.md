@@ -157,6 +157,40 @@ correspondence.
 [Manifest](evidence/release-replay-validation/replay-validation.json) ·
 [Verifier](evidence/release-replay-validation/verify-replay-validation.py)
 
+## Reconstructing a migration under its target schema
+
+Data replay determines the expected version keys from the live rows and
+the changed declarations in the target schema. It requires the complete
+ordered distinct key projection to match. It refuses a populated retired
+type. The v2 candidate projection takes the first version for each key,
+and the later version-validation loop visits every archived row.
+
+For v2 records, the compiled route reconstructs the source declarations,
+parent history reference, read set, write set and transformed entity list.
+It compares field presence before converting absent old or new values to
+wire nulls. Adding or removing an explicit null therefore still emits a
+write. The field domain comes from the keys on both sides of the migration.
+
+Every archived version is checked against the old row, the checked next
+revision, the migration position, the target declaration and the exact
+stored version. The working schema history receives the target declaration
+set at this position with the exact migration record identity. The caller
+checks the resulting state reference before advancing its replay endpoint.
+The checked model uses the standard collection, JSON representation,
+backend lookup and existing identity operation contracts.
+
+Thirteen Lean roots passed fresh kernel replay, with eight compiler
+controls and two changed model routes rejected. Three tests from the
+locked Nix build passed. They cover more than one schema generation in a
+history of at least 1,000 positions, v2 explicit null with the exact
+preceding schema, and an original signed 0.9 migration. This packet
+covers the data projection and its completion guards. P7 still requires
+complete archive evidence and behavior correspondence.
+
+[Reproduction archive](evidence/release-data-migration/data-migration.tar.xz) ·
+[Manifest](evidence/release-data-migration/data-migration.json) ·
+[Verifier](evidence/release-data-migration/verify-data-migration.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under
