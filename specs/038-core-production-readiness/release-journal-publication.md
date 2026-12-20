@@ -189,6 +189,46 @@ remain open.
 [Manifest](evidence/release-block-cut-migration/migration-cut-replay.json) ·
 [Receipt verifier](evidence/release-block-cut-migration/verify-migration-cuts.py)
 
+## Migration with required approval
+
+The frozen release also replayed all 82 images from the
+[approved migration capture](status-198-signed-migration-recovery.md),
+including 34 complete block prefixes and 48 incomplete-write images.
+The test exercised its existing Ed25519 verification through the public
+migration recovery path. Forty images kept the original parent alone,
+40 retained support and retried the migration once, and two delivered
+the original accepted response without appending.
+
+Each recovered operation confirmed authenticated evidence and produced
+the expected event, exact response, all 256 original target rows and a
+ready Session at the exact migrated head. The before-and-after Journal
+files matched the archived results. Missing support and a missing
+historical migration were refused. This replay covers the single approval
+policy exercised by the archived fixture. The device qualification must
+still run under the interruption model of the intended storage stack.
+
+[Reproduction archive](evidence/release-block-cut-signed/signed-cut-replay.tar.xz) ·
+[Manifest](evidence/release-block-cut-signed/signed-cut-replay.json) ·
+[Receipt verifier](evidence/release-block-cut-signed/verify-signed-cuts.py)
+
+## Evidence from the deployment device
+
+For the interruption test in the [deployment runbook](../../docs/production.md#backup-restore-and-incident-procedure),
+record the filesystem, mount options, storage and cache configuration, and
+the host's interruption method. Keep the expected complete origin, parent,
+operation ID, event and original response outside the device under test.
+Use the deployed write and recovery entrypoints for creation, actions and
+migrations under the advertised profiles.
+
+Retain the recovered Journal inventory before retrying. An independently
+recorded successful acknowledgement requires the committed event and its
+original recovery support to survive together. For an interrupted attempt,
+compare the recovered state with the independently retained parent and
+committed result. When only support survives, recover at the expected parent
+and verify one exact publication on retry. When the complete event
+survives, recover the original response without appending. The archived
+runs above give concrete receipts for all three cases.
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
