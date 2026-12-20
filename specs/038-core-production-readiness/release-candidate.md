@@ -44,7 +44,7 @@ nix develop --offline --no-write-lock-file --command bash -c 'rustc --version &&
 The initial guest offline preflight stopped at a missing stage0 bootstrap
 source. After fetching from the signed Nix cache, the unchanged flake opened
 offline on x86-64 Linux. Nix verified all 99 paths referenced by the shell
-profile. The complete release check from that shell is underway in a new
+profile. The complete release check also passed from that shell in a new
 checkout restored from the same archive.
 
 [Offline toolchain log](evidence/release-nix-closure/offline-toolchain.log) ·
@@ -142,7 +142,18 @@ These are results for the observed guest conditions. [Original campaign](status-
 
 ## Candidate verification
 
-A fresh checkout restored from the published archive passed all 13
+The full release check passed in a fresh checkout under the locked Nix
+shell with offline Cargo dependencies and an empty target directory. All
+13 canonical gates passed, including 1,797 workspace tests and 143
+external consumer tests. All five release steps passed. The rebuilt
+executable, conformance archive, manifest and checksums matched the
+qualified files byte for byte.
+
+[Full release log](evidence/release-locked-nix/release.log) ·
+[Release receipt](evidence/release-locked-nix/release-receipt.json) ·
+[Receipt verifier](evidence/release-locked-nix/verify-locked-release.py)
+
+A separate fresh checkout restored from the published archive passed all 13
 unchanged canonical gates using the pinned, installed toolchain and a
 new Cargo target with locked offline dependency archives. It matched
 Stage 720 on all gate counts, including 1,797 workspace tests and
