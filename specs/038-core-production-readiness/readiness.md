@@ -2,7 +2,7 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
-The current candidate missed the 65 ms p95 criterion in the complete frozen guest rerun. 4 of 5 cases passed, with a highest p95 of 403.346 ms. The candidate assessment binds performance, compatibility, recovery and package evidence to one source tree. Complete source correspondence and deployment qualification remain open. [Release candidate assessment](release-candidate.md)
+The current candidate missed the 65 ms p95 criterion in the complete frozen guest rerun. 4 of 5 cases passed, with a highest p95 of 403.346 ms. The release decision binds performance, compatibility, recovery and package evidence to one source tree and provides an exact restorable checkout. Complete source correspondence and deployment qualification remain open. [Release decision and source checkout](release-candidate.md)
 
 Stage 731 checks the exact current-record reason scan and its first error on the isolated Rust trial. Twenty statements replay in a fresh kernel, 5,498 complete record cases match, and scoped Clippy passes. Three application phase contracts remain. [Ordered current-record reasons](status-731-current-record-reasons.md)
 

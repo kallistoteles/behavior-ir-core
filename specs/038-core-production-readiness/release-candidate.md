@@ -1,10 +1,33 @@
-# Core release candidate assessment
+# Core release decision
 
-**The complete guest rerun missed the 65 ms p95 criterion. 4 of 5 measured cases passed. The full production contract remains open.**
+**Hold production release.** The source below is ready for review and deployment qualification. The complete guest rerun missed the 65 ms p95 criterion in one of five cases.
 
 The review candidate is source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
 `919aa091db78e3a2331f121c0ccd27f77c0e8010`. The quality, compatibility, package, recovery
 and latency evidence below refers to this candidate. [Source patch and qualification](status-720-archive-release-qualification.md)
+
+## Reproduce the candidate
+
+Download the [candidate source archive](evidence/release-candidate-source/candidate-source.tar.gz).
+The included script verifies the pack and creates a clean, shallow checkout of the
+exact candidate, including its original commit and all 1,683 tracked files. Git and
+Python 3.11 or later are sufficient for restoration. The build uses the pinned Nix shell.
+[Restore script](evidence/release-candidate-source/restore-source.py) · [Source manifest](evidence/release-candidate-source/source-manifest.json)
+
+```sh
+mkdir core-candidate-inputs
+tar -xzf candidate-source.tar.gz -C core-candidate-inputs
+python3 core-candidate-inputs/restore-source.py core-candidate
+cd core-candidate
+nix develop --command bash scripts/gates.sh
+nix develop --command bash scripts/release-check.sh --skip-gates ../core-candidate-dist
+(cd ../core-candidate-dist && sha256sum --check --strict SHA256SUMS)
+```
+
+Use a new output directory. Compare the package with the
+[qualified checksums](evidence/archive-release-qualification720/SHA256SUMS).
+The build version is `0.16.0`. The existing `v0.16.0` release tag identifies older
+source. Use the full candidate commit above to identify this build.
 
 ## Resident performance
 
@@ -48,8 +71,9 @@ These are results for the observed guest conditions. [Original campaign](status-
   journal. The longest of those restarts took 15.973 seconds. [Lifecycle and recovery](status-722-archive-lifecycle.md)
 - Two independent builds produced byte-identical static Linux x86-64 packages.
   The checksums were rechecked, and `engine-info` reported the versions in
-  the release manifest. All ten packaged conformance cases passed in the
-  original qualification. [Package manifest](evidence/archive-release-qualification720/release-manifest.json) · [Checksums](evidence/archive-release-qualification720/SHA256SUMS)
+  the release manifest. A third build from the restored source matched all four
+  package files byte for byte and passed all ten packaged conformance cases.
+  [Package manifest](evidence/archive-release-qualification720/release-manifest.json) · [Restored build](evidence/release-candidate-source/build-result.json)
 
 ## Production release criteria still open
 
@@ -58,13 +82,14 @@ These are results for the observed guest conditions. [Original campaign](status-
   storage publication, observation delivery and origin-to-head replay. The
   later record-validation proof trial has a separate exact source tree.
   [Correspondence requirements](contracts/correspondence.md) · [Record trial](status-725-current-record-projection.md)
-- Durability qualification on the intended filesystem and physical storage
-  stack under its claimed interruption model, plus a complete latency and
-  recovery run on the intended deployment configuration. The Linux adapter
-  is embedded through the Rust facade with the host's independently expected
+- On the intended deployment host, qualify the filesystem and storage under
+  the claimed interruption model and run the complete frozen latency and recovery
+  campaign. The gate requires every p95 at or below 65 ms. The host embeds the
+  Linux adapter through the Rust facade and provides the independently expected
   origin and head. [Deployment runbook](../../docs/production.md)
-- Independent qualification of the final production tree once the open
-  correspondence and deployment requirements are satisfied. [Task ledger](tasks.md)
+- Independently reproduce the final production tree, including canonical
+  quality, exact results, recovery, correspondence and deployment acceptance.
+  The detailed task ledger records 15 complete and 37 open. [Task ledger](tasks.md)
 
 The [machine-readable summary](evidence/release-candidate-reproduction/measurement-summary.json)
 and [offline verifier](evidence/release-candidate-reproduction/verify_packet.py)

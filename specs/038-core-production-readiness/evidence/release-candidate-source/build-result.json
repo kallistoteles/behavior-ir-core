@@ -1,0 +1,54 @@
+{
+  "source": "42003d56d72d38ef83177634b52a956372626cd4",
+  "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010",
+  "cargo_offline": true,
+  "command": [
+    "bash",
+    "scripts/release-build.sh",
+    "0.16.0",
+    "<output directory>"
+  ],
+  "exit": 0,
+  "elapsed_seconds": 174.369,
+  "assets": {
+    "behavior-0.16.0-x86_64-linux-musl": {
+      "bytes": 7036872,
+      "sha256": "98c4982c45909e67a53729183a385c644bc72a8403168a778dafde8e3878bb25"
+    },
+    "behavior-conformance-0.16.0.tar.gz": {
+      "bytes": 549754,
+      "sha256": "90e4e8eaa4cf650ad896920fa9e34bc19a0f60eb690fed457fb4055962808b3d"
+    },
+    "release-manifest.json": {
+      "bytes": 1336,
+      "sha256": "e2a0f6e8bf68fdb684f672ee6a097d66449bf938e266ee13c9f51708ec2d9d7a"
+    },
+    "SHA256SUMS": {
+      "bytes": 289,
+      "sha256": "b84e2c3dc068e978579674cb31359fae02affbc624907df242f22e298f8ff64c"
+    }
+  },
+  "matches_qualified_package": true,
+  "conformance": {
+    "passed": 10,
+    "cases": [
+      "invoice/allowed",
+      "invoice/refused",
+      "project_margin/allowed",
+      "project_margin/refused",
+      "accounts/allowed",
+      "accounts/refused",
+      "ledger/allowed",
+      "ledger/refused",
+      "orders/allowed",
+      "orders/refused"
+    ]
+  },
+  "checksums_verified": true,
+  "setup": {
+    "first_attempt_exit": 101,
+    "first_attempt_error": "Pinned cargo-zigbuild was absent from the host store.",
+    "recovery": "Reused the approved locked toolchain store in an offline mount namespace."
+  },
+  "linker_warning": "The pinned linker ignored a deprecated linker optimization setting '1'."
+}
