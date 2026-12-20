@@ -1,0 +1,184 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "source_files": {
+    "crates/behavior-core/src/eval/prepared.rs": {
+      "object": "f5b6b88fbda7c340e74059adcb83bebb7a30a828",
+      "bytes": 19643,
+      "sha256": "9fab02161b450361788f5d24f99a07dad671ab09770e57f1a48042f7fc3b6290"
+    },
+    "crates/behavior-core/src/record.rs": {
+      "object": "465a16f111b69c0ea5fecccac9111afb97da88ca",
+      "bytes": 72600,
+      "sha256": "fb311869de66cf7934cf6823335a830f105791d49e1225cf7adf86c020ddee07"
+    },
+    "crates/behavior-store/src/store.rs": {
+      "object": "e813e76948b8f85911ea46e0253f92b0b9680856",
+      "bytes": 155591,
+      "sha256": "f33c66b1684b96415cec68d902edcd3b19cd4a14ef57a63802f92cb0808ae962"
+    },
+    "crates/behavior-store/src/store/incremental/mod.rs": {
+      "object": "df0f1fbfcf49474d4e56e8ee05f67e26ed5a97ba",
+      "bytes": 11114,
+      "sha256": "523f2b5f405bd77f93948ffd59ecdb8c9094341e9c534fec15bee230ab1ee677"
+    },
+    "crates/behavior-store/src/store/incremental/tests.rs": {
+      "object": "e71ad06681ec570741e165a48958acb69bb67f2e",
+      "bytes": 30866,
+      "sha256": "fa96213bc9257505052e318232c832247e8e452e9e9c1459eb25ce78a1ba3a19"
+    }
+  },
+  "checks": {
+    "normal_blocks": 667,
+    "rejected_controls": [
+      {
+        "item": "constructor",
+        "block": 1,
+        "rejected": "bb1: branch does not match switchInt(move _3) -> [0: bb3, otherwise: bb2];"
+      },
+      {
+        "item": "hint",
+        "block": 15,
+        "rejected": "bb15: branch does not match switchInt(move _5) -> [0: bb7, otherwise: bb2];"
+      },
+      {
+        "item": "hint",
+        "block": 2,
+        "rejected": "bb2: branch does not match switchInt(move _9) -> [0: bb8, otherwise: bb3];"
+      },
+      {
+        "item": "hint",
+        "block": 4,
+        "rejected": "bb4: branch does not match switchInt(move _10) -> [0: bb8, otherwise: bb5];"
+      },
+      {
+        "item": "hint",
+        "block": 18,
+        "rejected": "bb18: branch does not match switchInt(move _11) -> [0: bb8, otherwise: bb6];"
+      },
+      {
+        "item": "hint",
+        "block": 6,
+        "rejected": "bb6: branch does not match switchInt(move _53) -> [0: bb19, 1: bb20, otherwise: bb10];"
+      },
+      {
+        "item": "profile_filter",
+        "block": 3,
+        "rejected": "bb3: branch does not match switchInt(move _3) -> [0: bb5, otherwise: bb4];"
+      },
+      {
+        "item": "reproduce",
+        "block": 67,
+        "rejected": "bb67: branch does not match switchInt(move _86) -> [0: bb69, 1: bb68, otherwise: bb2];"
+      },
+      {
+        "item": "difference",
+        "block": 4,
+        "rejected": "bb4: branch does not match switchInt(move _3) -> [0: bb2, otherwise: bb1];"
+      },
+      {
+        "item": "rederive",
+        "block": 129,
+        "rejected": "bb129: branch does not match switchInt(copy _12) -> [0: bb48, otherwise: bb52];"
+      },
+      {
+        "item": "child",
+        "block": 3,
+        "rejected": "bb3: branch does not match switchInt(move _8) -> [0: bb4, otherwise: bb5];"
+      },
+      {
+        "item": "carry",
+        "block": 94,
+        "rejected": "bb94: branch does not match switchInt(move _10) -> [1: bb2, 0: bb62, otherwise: bb36];"
+      }
+    ]
+  },
+  "archive": {
+    "bytes": 59104,
+    "sha256": "e6cad726eb77fb58ed380ee3c4af29c32f80c607f466119f8392477b846344e9"
+  },
+  "files": {
+    "native/build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/check_fallback.py": {
+      "bytes": 12205,
+      "sha256": "6725243cb11294d2f5f44473657051533baf68999882787f9eae0da61548f16d"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1221,
+      "sha256": "b978a455f7a719e2e66d8fad88cbc936b2b89f2079b7e556d2b902a6fe8a2618"
+    },
+    "native/core-compiler.log": {
+      "bytes": 204,
+      "sha256": "70e26123559c924eb238540f05a012a425fa0500fbfc28168afae17fa47d45a8"
+    },
+    "native/core-fallback.ir.txt": {
+      "bytes": 184575,
+      "sha256": "a35a405abae3296c6ad12e1434c215a6f7f2a7c70b092b0a2695f8060a65296b"
+    },
+    "native/creation-label.ir.txt": {
+      "bytes": 270,
+      "sha256": "9966c7fc0c5838b0cab6b0dea216d42de3ae4884bd5b67c563b89039abeaf3a3"
+    },
+    "native/fallback-checks.json": {
+      "bytes": 1917,
+      "sha256": "b557c79f0b3cbfe1fd6af41a0122135bf84562cf4c9b6cf6278bf70da6257043"
+    },
+    "native/fixture-receipt.json": {
+      "bytes": 5153,
+      "sha256": "959231e315e46d1d30c849ee33c1cee1cbaec37fbf1f8e12deada99c72012b69"
+    },
+    "native/history-facts.json": {
+      "bytes": 1317,
+      "sha256": "7e5f0c512a2f232a7ca22540f02ec62c07128f50e5be696fea4c6da2b7add673"
+    },
+    "native/main.rs": {
+      "bytes": 4759,
+      "sha256": "c4f0305e1a752b4fdb44b5b111f4de46c80778b9af56a0b6983d1db4cef1b6af"
+    },
+    "native/retest.py": {
+      "bytes": 3018,
+      "sha256": "fce048ea484a83c507ad3a98f83251a5297f4baed4e6b6b7634c2f06a7d051b3"
+    },
+    "native/run.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/store-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/store-compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/store-fallback.ir.txt": {
+      "bytes": 375492,
+      "sha256": "6949c2d8a7d6c43fc958c70d4afa78817cc6bf6d083102773ed7e59e9c0a218e"
+    },
+    "native/tests/borrowed_replay.log": {
+      "bytes": 457,
+      "sha256": "850ec429e7b59f5e9fab0e57096d77617302d7b3c3142f881a441f8959ead4a2"
+    },
+    "native/tests/test-receipts.json": {
+      "bytes": 1928,
+      "sha256": "84a548a7a9e22abc1d95a9e6460fa0f4587d211b0632214e3655e70b459eaa0c"
+    },
+    "native/tests/unsupported_carry.log": {
+      "bytes": 600,
+      "sha256": "70428e947247235aa5df89f5798cbd45b4e7bee097c8f4ed6d15d21a01926aeb"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    }
+  }
+}
