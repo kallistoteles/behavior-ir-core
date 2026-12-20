@@ -237,6 +237,38 @@ representation relations.
 [Manifest](evidence/release-journal-cut-proof/journal-cut-proof.json) ·
 [Verifier](evidence/release-journal-cut-proof/verify-cut-proof.py)
 
+## Reconstruction after reopening a Journal
+
+The frozen reader projection covers eleven exits. A decoded entry reaches
+refresh only after a bounded read of the original file, closed decoding,
+file sync and directory sync. Only the original NotFound route returns an
+absent entry. The refresh projection covers seven entry routes and nine
+loop routes after either initialization or warm-cache entry. Each successful
+iteration reads the checked successor of the current head and applies its
+exact parent, event, new head, versions, removals and references.
+
+The optimized Store captures establish position agreement for action and
+migration writers. Both use the same checked successor in the event and in
+the state reference cloned into the event and head. This supplies the
+position premise for original Store-written Legacy records as well as v2.
+The remaining read and storage premises are those of the deployment contract.
+
+The checked composition extends the original prefix by exactly one position
+per accepted entry. A normal terminal read requires a missing successor.
+A refresh or callback error clears the private cache before returning,
+and a successful callback only sees the rebuilt head. The lock and
+Memory product checkers are included in reproduction.
+
+A fresh Lean kernel accepted twelve roots. Four altered control routes
+and four altered native constructor projections were rejected. These
+checks cover the original Store publication and recovery path with the
+named I/O, decoding and Memory operations. Whole-repository correspondence
+and deployment-device qualification remain open.
+
+[Reproduction archive](evidence/release-journal-refresh-proof/journal-refresh-proof.tar.xz) ·
+[Manifest](evidence/release-journal-refresh-proof/journal-refresh-proof.json) ·
+[Verifier](evidence/release-journal-refresh-proof/verify-refresh-proof.py)
+
 ## Evidence from the deployment device
 
 For the interruption test in the [deployment runbook](../../docs/production.md#backup-restore-and-incident-procedure),
