@@ -7,6 +7,9 @@ campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
 gates are the complete P1–P8 correspondence, qualification on the intended
 production host, and independent acceptance of the final evidence.
 
+The [release acceptance matrix](release-acceptance.md) maps all functional
+requirements and success criteria to the exact candidate and its evidence.
+
 The review candidate is source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
 `919aa091db78e3a2331f121c0ccd27f77c0e8010`. The quality, compatibility, package, recovery
 and latency evidence below refers to this candidate. [Source patch and qualification](status-720-archive-release-qualification.md)
@@ -28,6 +31,12 @@ nix develop --command bash scripts/gates.sh
 nix develop --command bash scripts/release-check.sh --skip-gates ../core-candidate-dist
 (cd ../core-candidate-dist && sha256sum --check --strict SHA256SUMS)
 ```
+
+For offline reproduction, prepare the pinned Nix closure and Cargo registry
+archives before starting. On the guest used for this review, the offline Nix
+shell stopped before running any gate because the stage0 bootstrap source was
+missing. The qualified build records identify the exact tools and release
+inputs. [Build inputs and receipts](status-720-archive-release-qualification.md)
 
 Use a new output directory. Compare the package with the
 [qualified checksums](evidence/archive-release-qualification720/SHA256SUMS).

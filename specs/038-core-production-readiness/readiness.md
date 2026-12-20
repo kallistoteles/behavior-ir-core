@@ -2,6 +2,9 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The [release acceptance matrix](release-acceptance.md) records the current
+candidate's verdict for every functional requirement and success criterion.
+
 On the frozen candidate, compiled checks bind the old and new reference projections to the live action and migration deltas. The nullable reference corpus matched 840 historical answers across both language profiles, including two schema changes and two fresh Journal processes. Eight model theorems passed fresh kernel replay. [Reference delta construction](release-reference-delta.md)
 
 The historical reference index matched 1,918 independent comparisons across 26 commits, six refusals and two fresh Journal processes on the frozen source. Compiled checks cover the inclusive creation and exclusive removal boundaries, exact edge selection and cached reference updates. Six model theorems passed fresh kernel replay. [Historical reference index](release-reference-index.md)
