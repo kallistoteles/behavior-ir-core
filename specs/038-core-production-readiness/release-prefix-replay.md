@@ -126,6 +126,37 @@ still requires the full archived validation and behavior relation.
 [Manifest](evidence/release-replay-lifecycle/replay-lifecycle.json) ·
 [Verifier](evidence/release-replay-lifecycle/verify-replay-lifecycle.py)
 
+## Reusing validation of the same immutable action record
+
+Data replay starts with an empty memo specific to the call. The range pass
+can retain a successful v2 action check after archived validation, record
+identity calculation and validation of the resulting history reference.
+The memo covers positions after the requested start and holds at most
+1,024 entries.
+
+The data pass consumes the entry for the current position. It can reuse
+the saved identity only when the weak reference upgrades and identifies
+the same immutable allocation as the new backend read. Missing or expired
+entries, and independently allocated copies of equal records, follow the
+fresh check path. The default Backend method preserves the original
+read and error behavior and allocates an owned copy for each returned
+record. Memory and Journal can provide shared ownership. Data replay
+requires the range pass to succeed before it returns an accepted report.
+
+Nine Lean roots passed fresh kernel replay under the immutable allocation,
+deterministic validation and standard library operation premises. The
+compiled checks cover the memo producer, consumer, read adapters and final
+range gate. Six changed compiled routes and two changed model routes were
+rejected. For two original archived action fixtures, the actual release
+library produced the exact archived report with both fresh and shared
+allocation reads. Two existing history tests also passed. Archived policy,
+behavior and the remaining backend premises are still part of P7
+correspondence.
+
+[Reproduction archive](evidence/release-replay-validation/replay-validation.tar.xz) ·
+[Manifest](evidence/release-replay-validation/replay-validation.json) ·
+[Verifier](evidence/release-replay-validation/verify-replay-validation.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under

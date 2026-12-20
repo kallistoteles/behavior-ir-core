@@ -1,0 +1,113 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 98252,
+    "sha256": "dfd4847635f6d764b0243142681ccd6ccf38c3e310117202afbdf25713d58311"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 9 roots and their declaration dependencies",
+      "Selected closure contained 1652 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "uses the same position in place of the live owner": [
+        "ReplayValidation.lean:39:9: error: Application type mismatch: The argument",
+        "ReplayValidation.lean:65:67: error: unsolved goals",
+        "ReplayValidation.lean:66:25: error: This simp argument is unused:"
+      ],
+      "drops the range validation requirement": [
+        "ReplayValidation.lean:130:9: error: unsolved goals"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 858,
+      "sha256": "f37cebd71e4aaa062067bb7c066370ee0ce90acb78dbc0984dcbbc289474dc2c"
+    },
+    "lean/ExpectedValidation.lean": {
+      "bytes": 2208,
+      "sha256": "1f15fb1a08cf83c1c756e4747a9421638194a4f68768fa138ebfc6847258a5fe"
+    },
+    "lean/ReplayValidation.lean": {
+      "bytes": 5275,
+      "sha256": "29ab90d18ae9e31f99f4c8070da1f28659eb8d9464f14174ec2347da05b965d0"
+    },
+    "lean/ReplayValidationKernel.lean": {
+      "bytes": 3326,
+      "sha256": "0dd5ace3f43ff6f2d933abeab73d6bb888b55257dd97299d594b96b977386205"
+    },
+    "native/check_validation.py": {
+      "bytes": 9168,
+      "sha256": "3cdec0d235bcf166bc0ad73ade69001c584a6c15e755ec2138e597899625d8f1"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/validation-native.ir.txt": {
+      "bytes": 1513264,
+      "sha256": "d051ffb9e80b4dc1af424ffa282af9bcf7967d9f03be976f31fce16d782a2511"
+    },
+    "native/validation-native.json": {
+      "bytes": 330,
+      "sha256": "34b9f70326d51ce5990c58b41a47dac00fa37bff9a3c16823a099dbfe0649a4d"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3508,
+      "sha256": "1c6048c8524b226ed4b856c7a1f87c64063953421ca963672e7bde7dd6b1f628"
+    },
+    "tests/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/counted_backend.rs": {
+      "bytes": 2389,
+      "sha256": "89cfb10870d3105096fb8815889a13e16383afaf5d5a5f7bb6f88219e284873c"
+    },
+    "tests/equivalence.log": {
+      "bytes": 946,
+      "sha256": "e84e9cc8abc3f09fe91d29992be950c696295d104aa70f5bbeba9700b3432ab8"
+    },
+    "tests/equivalence.rs": {
+      "bytes": 3159,
+      "sha256": "8a7f8f0addb3efc346a153fa4f210625b11abd2e3947b335b2d4b467b3097b8d"
+    },
+    "tests/receipts.json": {
+      "bytes": 2809,
+      "sha256": "5932efdf5cdfc51c326ae606905d83d7925895ae28a06a59858955c3ce1da32f"
+    },
+    "tests/run_equivalence.py": {
+      "bytes": 5136,
+      "sha256": "dfc0fc94a7542c4c675ade4c81bd9b1486b7dc4d06ef920a52948b9c4ca437c8"
+    },
+    "tests/signed09_action_history_replays_without_rewriting.log": {
+      "bytes": 175,
+      "sha256": "3044b5aa99565a87c7e567ff8849b1a834ee3b2f1a02dfd2b2f33368185411d4"
+    },
+    "tests/signed10_action_and_migration_preserve_archive_replay_and_exact_recovery.log": {
+      "bytes": 198,
+      "sha256": "0c526b05bbc6a4face1e7d3e94c6ff8009348954ace18ef5a176c84a1cd79e71"
+    }
+  }
+}
