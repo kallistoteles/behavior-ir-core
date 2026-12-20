@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+Store migration publication now has source-bound checks for the exact archived result, fresh publication against the original parent, and the backend CAS result. The checker walked 133 prepared migration and five CAS paths. Seven controls were rejected, three CAS roots passed independent kernel replay, and 130 native tests passed. Journal and backend effects remain explicit obligations. [Store migration publication](release-store-migration.md)
+
 Migration restart on the frozen candidate now has 132 abstract normal-exit checks and seven rejected guard bypasses. Six separate producer exits and eight fresh recovery processes reproduced the original migration bytes on legacy and trusted-none policy fixtures. Published migrations and refusals preserved all Journal files, and a pending restart published one event before idempotent recovery. [Migration restart verification](release-migration-restart.md)
 
 Migration Session evidence on the frozen candidate now covers 1,750 protocol and 5,776 support-retention cases. Seven bounded correspondence roots pass in a fresh Lean kernel, eight bypassed guards are rejected, and 126 native tests passed again. The Store and deployment obligations remain open. [Migration Session verification](release-migration-session.md)
