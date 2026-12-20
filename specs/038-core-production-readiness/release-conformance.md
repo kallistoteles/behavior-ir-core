@@ -323,3 +323,45 @@ composition remains open under P2.
 [Reproduction archive](evidence/release-exact-rounding/exact-rounding.tar.xz) ·
 [Manifest](evidence/release-exact-rounding/exact-rounding.json) ·
 [Verifier](evidence/release-exact-rounding/verify-exact-rounding.py)
+
+## Standalone read decoding and admission
+
+The compiled standalone document decoder accepts the exact wire 0.7
+header. It decodes the JSON, opens the outer object, checks the
+version, decodes the read body, and finishes the closed outer object
+in that order. The public read request selects the transport codec
+from the module's profile. An ad-hoc selector must have one member
+named `definition`. Its admission error returns through the public
+request path before expression evaluation starts.
+
+The standalone JSON and Builder routes use the same read typechecker
+with the ad-hoc flag. Each route supplies the admitted module's enum,
+nominal and entity declarations, read names and derived definitions,
+with an empty command declaration map. The Builder retains those
+declarations and normalizes locations in its copied input. Both
+routes return the typechecker's complete diagnostics and return
+a typed read only after it supplies a candidate without errors.
+
+A fresh Lean kernel checked thirteen statements about the extracted
+decisions and the generic stage relations. They include version
+equality, profile dispatch, first-error precedence, the exact named
+selector, and equivalent JSON and Builder admission on the same
+decoded and normalized subject. An isolated Rust compilation changed
+the standalone version to 0.8. The projected version then failed the
+unchanged expected statement. Six altered compiler routes, three
+other changed projections and a substituted proof also failed.
+
+All 30 native tests in the five read suites passed on the locked Nix
+build. The separate timing campaign covers complete ad-hoc outcomes
+and admission reports across all five enclosing module profiles.
+[Standalone read measurements](release-deployment-lifecycle.md#standalone-read-admission-costs)
+
+The proof composes the checked routes under the named JSON, map,
+source-location normalization and typechecker relations. It covers
+the selected native admission boundary. Representation and
+typechecking for every read body and complete read execution
+remain open under P1 and P2.
+
+[Reproduction archive](evidence/release-standalone-read/standalone-read.tar.xz) ·
+[Manifest](evidence/release-standalone-read/standalone-read.json) ·
+[Verifier](evidence/release-standalone-read/verify-standalone-read.py)
