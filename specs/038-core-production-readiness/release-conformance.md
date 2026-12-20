@@ -44,6 +44,45 @@ python3 -B verify_evidence.py release-conformance-evidence.tar.xz coverage-relea
 
 [Evidence archive](evidence/release-conformance/release-conformance-evidence.tar.xz) · [Results and checksums](evidence/release-conformance/release-conformance-evidence.json)
 
+## Exact wire dispatch and admission stage order
+
+The frozen Core compiler output contains five exact byte matches for
+fresh module versions. They select Exact, Lifecycle, Queries, Reads
+and Commands in wire-version order from 0.4 through 0.8. The verifier
+projects each compiled literal and discriminant case, including the
+length check, both compare operands and both branch destinations.
+The generated Lean data is compared with an independently specified
+five-version decoder for every byte list. The compiled feature flags
+are also compared with their declared profile rules.
+
+Module decoding checks its dispatch header before it selects a
+body decoder. The Commands route reparses under strict JSON, checks
+wire lengths and calls the command body decoder. The four earlier
+profiles use their respective legacy body routes. JSON admission
+and builder completion call the same semantic admission routine.
+Its success requires the profile check, absence of declaration
+errors, a completed dependency order, and a built module with no
+diagnostics. Failure at a stage prevents advancement to the next.
+
+Nineteen existing tests passed from the locked Nix build. They include
+all five accepted versions, unsupported headers, exact diagnostics,
+duplicate version keys, command payloads, and builder parity. Ten Lean
+statements passed fresh kernel replay. Seven changed compiler checks
+were rejected. A separate compilation changed the Rust command version
+from 0.8 to 0.9. Its actual projected table then failed the unchanged
+Lean contract.
+
+The projection covers eight frozen compiler bodies. The version and
+feature checks use UTF-8 bytes and the ordinary semantics of the
+compiler's string and discriminant operations. The routing evidence
+uses existing JSON, declaration, dependency, typing and diagnostic
+functions as stage boundaries. Their complete semantics and the
+native representation of the normalized module remain open under P1.
+
+[Reproduction archive](evidence/release-admission-dispatch/admission-dispatch.tar.xz) ·
+[Manifest](evidence/release-admission-dispatch/admission-dispatch.json) ·
+[Verifier](evidence/release-admission-dispatch/verify-admission-dispatch.py)
+
 ## Public Session lifecycle across wire versions
 
 The frozen candidate admitted modules through the public Rust facade and

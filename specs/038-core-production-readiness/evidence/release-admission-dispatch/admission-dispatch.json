@@ -1,0 +1,198 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 31456,
+    "sha256": "a58e57ea77f7381d46d625ccb7a31e4aaf7ea46fbce972fb88bdedfb8d71db37"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 10 roots and their declaration dependencies",
+      "Selected closure contained 1731 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "accepts declaration errors into dependency analysis": [
+        "AdmissionDispatch.lean:122:84: error: unsolved goals",
+        "AdmissionDispatch.lean:129:80: error: unsolved goals",
+        "AdmissionDispatch.lean:130:46: error: This simp argument is unused:",
+        "AdmissionDispatch.lean:145:24: error: unsolved goals",
+        "AdmissionDispatch.lean:148:67: error: This simp argument is unused:"
+      ],
+      "drops the original dependency diagnostics": [
+        "AdmissionDispatch.lean:129:80: error: unsolved goals"
+      ]
+    },
+    "changed_native_version_rejected": [
+      "AdmissionDispatch.lean:27:47: error: unsolved goals"
+    ]
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 1089,
+      "sha256": "4a9d8b779875c7d677942e2d6e7a2af9b525e1ea8aa6dceb29eb73ff0c91cbb1"
+    },
+    "lean/AdmissionDispatch.lean": {
+      "bytes": 6829,
+      "sha256": "c317c7f1038d098796ea1dc055c38b6ed1f7fca1085966fe7f77c083d24e4408"
+    },
+    "lean/AdmissionDispatchKernel.lean": {
+      "bytes": 3513,
+      "sha256": "3d6f4dcd9faac2e57ba5a1b25c5617ae96678ecbd8cc9d8ef8d6c5bddc683d85"
+    },
+    "lean/CompiledAdmission.lean": {
+      "bytes": 735,
+      "sha256": "c3c5f14d0b18c81e6231649aa9b7075a56e7ceb0d04f31645c1e24321d42d2bd"
+    },
+    "lean/ExpectedAdmission.lean": {
+      "bytes": 2936,
+      "sha256": "855d54cb10943c84c8b032a9ae39347ca27dbd64e3fc61c7134b5a4a7c705794"
+    },
+    "native/admission-native.ir.txt": {
+      "bytes": 105917,
+      "sha256": "2c77b44a812aa977246954ee8520d3bc03a7fd3c77ca86a0c800ff05cc10d052"
+    },
+    "native/admission-native.json": {
+      "bytes": 995,
+      "sha256": "4b06a77cb98272a21179946d44cb152ea8c8680c8062e903741fc55fbe7cde77"
+    },
+    "native/check_admission.py": {
+      "bytes": 11666,
+      "sha256": "8ece7c4d7024907083d347cd614d1e3341f3266b0fb4168c466965c21bc174ce"
+    },
+    "native/compile_version_control.py": {
+      "bytes": 4264,
+      "sha256": "7665b8bc7535c5c846a5f900e3ff4889c350d2f9e8504897800bb496226aafd2"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1009,
+      "sha256": "badecb2b0870d68a5f4afa9614a2d67db178e1303929ba2961b6ed37612ca43c"
+    },
+    "native/core-compiler.log": {
+      "bytes": 1103,
+      "sha256": "80f6411bb95198fe87ecd4303926900dd392f0b58c4f7f84c2437fae050ad125"
+    },
+    "native/profile-enum.rs": {
+      "bytes": 105,
+      "sha256": "2bb1940a21d24ef6de0616810bab035aa88a8a1648cf316a13964f5bb58129b5"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "native/wrong-version-compiler.json": {
+      "bytes": 1277,
+      "sha256": "6aae1c499a06d3b2a7eb3adc7b263ef5d660578926d41794d98c11aa3e3dcd79"
+    },
+    "native/wrong-version-native.ir.txt": {
+      "bytes": 105917,
+      "sha256": "28001c6b46a81a67da92db7b1ab68137759a74605a389579cf44371cb354859d"
+    },
+    "native/wrong-version.log": {
+      "bytes": 1118,
+      "sha256": "38e97061471c4ded1e5f33a8d6783492b6397390ddeb3d67a6aa7350692db912"
+    },
+    "native/wrong-version.patch": {
+      "bytes": 647,
+      "sha256": "3d43824bab9911aff81bdd45810ce912e82c5e663a79280753c3ec4b16a804bc"
+    },
+    "reproduce.py": {
+      "bytes": 4797,
+      "sha256": "772291ddd663b13fc371cb50c32e21b31d0e20d18ca0cba21444c8a0a9711f7f"
+    },
+    "tests/a_module_with_reads_round_trips_at_0_7.log": {
+      "bytes": 163,
+      "sha256": "10149dc12e335a03054be7eb2edade1151f12340c97431dd502c4f06ed05946d"
+    },
+    "tests/admission_controls_duplicate_dispatch_keys_refuse_before_body_selection.log": {
+      "bytes": 196,
+      "sha256": "43140852b2422dc5a854ee0d7e2e361c26b67ff267d55940e22931b1b8af28d1"
+    },
+    "tests/admission_controls_excluded_versions_never_select_a_decoder.log": {
+      "bytes": 184,
+      "sha256": "ae537b7e694faa82cecf455607deca4726bdf46783e211e9a5fa488c539a0d1b"
+    },
+    "tests/admission_controls_structural_headers_and_body_errors_remain_distinct.log": {
+      "bytes": 194,
+      "sha256": "a13c94aac72091be1a0c72db5f7d0a6e3a25da93b4ec8afd0578898bc33ddfd8"
+    },
+    "tests/admission_metadata_agrees_with_real_version_witnesses.log": {
+      "bytes": 178,
+      "sha256": "f1831bae1d1e0387bfc27fb5c1f64aa307dc42ff62047a5a810dde74c8089a2b"
+    },
+    "tests/admission_output_is_byte_identical_across_runs.log": {
+      "bytes": 171,
+      "sha256": "c5225eac400bb205284cc21d471f7fb67351475f505a3eccd69362dbfad9f066"
+    },
+    "tests/admission_refusal_support_clause_is_complete_and_preserves_other_text.log": {
+      "bytes": 194,
+      "sha256": "ad00f3720c9acf6753e02caad64d47768bec8ac9e6d6cad06c1f9b204140f1ed"
+    },
+    "tests/builder_and_wire_json_give_the_same_identity.log": {
+      "bytes": 169,
+      "sha256": "cb3658ed1fd9788b41d6524df6101b2ae512a22c6d063ce79af32a6e714adeb0"
+    },
+    "tests/constraints_built_through_the_builder_match_the_wire_fixture.log": {
+      "bytes": 185,
+      "sha256": "f3dd1814ad46a44c2a16260efec6be566631577701f1f7f5f7ad4eaa564bddde"
+    },
+    "tests/cycle_error_names_the_full_cycle.log": {
+      "bytes": 157,
+      "sha256": "572cb74e587b42035d4c76c71633be4dbc45140da1dafa342a10b38b1f317fc0"
+    },
+    "tests/cycles_are_reported_by_finish.log": {
+      "bytes": 154,
+      "sha256": "246b6bfb5242471d612ed93906061f29ec874dc41ba0e6d3ba113cc32bd863bf"
+    },
+    "tests/direct_wire_construction_cannot_hide_commands_in_a_legacy_profile.log": {
+      "bytes": 191,
+      "sha256": "74dd239c993fc9dad831f80df32110f29325c72f28083d2c0998faa6c830d0fd"
+    },
+    "tests/format_versions_report_the_implemented_constants.log": {
+      "bytes": 173,
+      "sha256": "74cf842b28eb43569090b7450df2426f7f535382188e397ad6ea7b5f70f341ac"
+    },
+    "tests/invalid_fixtures_report_exact_errors.log": {
+      "bytes": 161,
+      "sha256": "3976e5bb39bbfe26e43474b6586658a2adfea81ceff7816eccaea97096bb10f3"
+    },
+    "tests/invalid_read_fixtures_report_their_codes.log": {
+      "bytes": 165,
+      "sha256": "2e29b84453a8adb93024098c8b900987da0cf9ec034577db83ca7538ce70d1d2"
+    },
+    "tests/new_arrays_are_required_even_when_empty.log": {
+      "bytes": 165,
+      "sha256": "48793e4c9d1b54ea8a3ce475cdcfffd39de69b6322dc86915858a9d67af6736a"
+    },
+    "tests/old_versions_reject_both_new_keys_including_empty_arrays.log": {
+      "bytes": 182,
+      "sha256": "a77864118ff11934776a6f8c77c99a3ee63e04448f31ad2f8aa5f15317ba4ec9"
+    },
+    "tests/receipts.json": {
+      "bytes": 7721,
+      "sha256": "9aeefa8b427631be9c6745fee9d46c77ec3650ece23b899407a507fcf8740855"
+    },
+    "tests/run_targets.py": {
+      "bytes": 3753,
+      "sha256": "fb7969c873299e6667add1d7ee93e90882de95da980812a608116ca4f4bdca26"
+    },
+    "tests/strict_new_wire_does_not_reduce_duplicate_payload_or_version_keys.log": {
+      "bytes": 191,
+      "sha256": "e0cb8dea4d0e4649bcb1cf659624b112efc1f2118dd957c3ec63deb44b0af691"
+    },
+    "tests/valid_fixtures_are_admitted.log": {
+      "bytes": 152,
+      "sha256": "7404b0234b98fda017ff4c32b810285158358140736ed8381bbca6b4590d7927"
+    }
+  }
+}
