@@ -549,3 +549,28 @@ requires the original parent from an independent source. Preserve invocation
 envelopes when the original caller used the invocation interface.
 
 [Original files, native probe and results](evidence/release-archived-uniqueness/archived-binding-boundary.tar.gz)
+
+## Equality of complete recorded results
+
+On source `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`, the compiled decision and
+read comparator returns a match only when its recursive difference check
+returns no mismatch, or when the complete equality shortcut succeeds. The native
+route check binds both inputs at the public entry, array traversal up to the
+longer length, both objects' key sets, missing-child handling, and propagation
+of a recursive mismatch. The same four compiler bodies were extracted byte
+for byte under the default and checked-overflow resident release profiles.
+
+The Lean model proves that the difference walk returns no mismatch exactly
+when the two finite trees agree on their scalar values, every array index and
+every object key. It also proves that the first returned mismatch in a scan
+has no preceding mismatch. The fresh kernel checked ten roots. The bridge
+uses the native collection traversal, complete key enumeration, lookup,
+scalar comparison and equality shortcut contracts. Library refinement,
+rendered text for arbitrary values and whole P6/P7 remain open.
+
+The optimized native probe matched an independent diagnostic oracle across
+1,521 complete comparisons, including 1,480 unequal pairs with exact
+diagnostic text. The generated-code checks rejected six changed routes.
+The theorem checks rejected two changed walks and a substituted proof.
+
+[Evidence archive](evidence/release-observation-comparison/comparison-evidence.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/comparison-evidence.json)
