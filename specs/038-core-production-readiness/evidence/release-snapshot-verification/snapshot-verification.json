@@ -1,0 +1,132 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 56832,
+    "sha256": "e41130a8bc58c08d27491c675e5f6034b1fbb31ae13f444f0109229e207e2368"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Classical.choice",
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 10 roots and their declaration dependencies",
+      "Selected closure contained 624 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "skips the exact successor event": [
+        "SnapshotVerification.lean:28:65: error: unsolved goals"
+      ],
+      "drops original version metadata": [
+        "SnapshotVerification.lean:134:2: error: Type mismatch: After simplification, term"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 759,
+      "sha256": "e573a606f67881534d27146d5cf033d3920cae559f73a5c9620b3a52ac9e8fa4"
+    },
+    "lean/ExpectedSnapshot.lean": {
+      "bytes": 2570,
+      "sha256": "e8fe51eac1935f459fbb7b987acc223581f441e1e3c0529301d324307a85133e"
+    },
+    "lean/SnapshotVerification.lean": {
+      "bytes": 6578,
+      "sha256": "4ed44e1e9acb2447c4155f8fdcbb4165bab97ffa00a862e790104fbf5ea5b36f"
+    },
+    "lean/SnapshotVerificationKernel.lean": {
+      "bytes": 3562,
+      "sha256": "65607d5ed3135239e3e8711685f9d641e594fed071250e8a0d51dfbd3ca2ccce"
+    },
+    "native/check_snapshot.py": {
+      "bytes": 8658,
+      "sha256": "5d4ab7269fca683aac24506d1289ee64812dfa5ada4d81e2531eccf9bdf8e38a"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/snapshot-native.ir.txt": {
+      "bytes": 558709,
+      "sha256": "98c6e66b64bb12587828d07a6f943253851ced891b13060dc0ffa26e8d868cd0"
+    },
+    "native/snapshot-native.json": {
+      "bytes": 518,
+      "sha256": "04e7c3ed7dc47e0a2caed5b7e819ee55b74e9c359e826ff651d69bb61e031db7"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3544,
+      "sha256": "be9dd4f2d3ab9f30cb32e67ad6c53d9be30a071cf1be7480ba86d2d7cdbe8bb9"
+    },
+    "tests/archived_snapshots.log": {
+      "bytes": 1656,
+      "sha256": "ae8e47efe76e809d8743a1b22f321c3a55598c8c81d6cca7b86a7eec55e05c6d"
+    },
+    "tests/archived_snapshots.rs": {
+      "bytes": 3323,
+      "sha256": "d041b7199edc71a3ee7270dfd120af9f204dfc5e88915be4a651e9b9c275f132"
+    },
+    "tests/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "tests/counted_backend.rs": {
+      "bytes": 2389,
+      "sha256": "89cfb10870d3105096fb8815889a13e16383afaf5d5a5f7bb6f88219e284873c"
+    },
+    "tests/establishment_rejects_another_valid_branch_with_the_same_state_and_position.log": {
+      "bytes": 201,
+      "sha256": "f740f7da33160d09b4efa9cfc1016f6a9e36e6aac5c0dbfbd1e9c568b694349e"
+    },
+    "tests/exclusive_whole_event_pages_pin_history_and_preserve_duplicate_counts.log": {
+      "bytes": 194,
+      "sha256": "547c93245c0a99c24f3a91f879da77da63c503e73d7a6814fd8d772d7b7645e5"
+    },
+    "tests/probe-receipts.json": {
+      "bytes": 4074,
+      "sha256": "686f03edd18bf087069839c85add5798395503ebda0ede0d3d5b02ddc9638ce7"
+    },
+    "tests/receipts.json": {
+      "bytes": 2220,
+      "sha256": "d0899f936623f0485ffa2ed29ff3afdd678b104e0bb9132d4de663eec38ff5e4"
+    },
+    "tests/run_probe.py": {
+      "bytes": 4685,
+      "sha256": "a56d47c4c7f8679d353dca094d8fad68eba11781a831f476461d4264faeb9723"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2544,
+      "sha256": "2f20bfbd1dd09ca1f249701c378d4b5535b1ccf9fdab66ec87c4848bd3792f43"
+    },
+    "tests/same_content_at_different_positions_keeps_distinct_lifetime_facts.log": {
+      "bytes": 191,
+      "sha256": "9a13f627d22945d9fe64abae7a6bb6229b725dee62a86c6c1d23a4926230c1d6"
+    },
+    "tests/snapshots_are_verified_not_trusted.log": {
+      "bytes": 159,
+      "sha256": "4f7f52a29351187c9af2bb5c06706d64c83726c545bb859a61e980d008e058a7"
+    },
+    "tests/v2_migration_replays_explicit_null_and_the_exact_preceding_schema.log": {
+      "bytes": 191,
+      "sha256": "c53d5db29210f03f7c4ede07a623b6f07d75bdf54799b10971890ff0c6856c74"
+    }
+  }
+}

@@ -11,6 +11,7 @@ The checks bind the compiled Rust replay paths to source
 | Reference-index replay | Successful data replay precedes rebuilding the reverse-reference index. Replay checks the original sorted delta and the stored incoming buckets at the relevant historical positions. [Reference replay checks](#rebuilding-the-historical-reference-index) |
 | Archived policy | The event retains the genesis policy, original store and parent, canonical recorded time, and exact original authorization reference. [Archived policy checks](#checking-the-original-policy-and-authorization) |
 | Committed command pages | Whole-event pages preserve duplicate intents and pin their cursor to the original history interval, including events with no commands and events that leave entity state unchanged. [Command occurrence checks](#counting-command-occurrences-in-pinned-history) |
+| Historical snapshots | The snapshot names an exact state position and checks every supplied row under its creation schema. Command paging additionally compares each live version against the pinned archive. [Historical snapshots](#checking-snapshots-against-their-original-state-positions) |
 | Legacy Session evidence | The audit consumes the validated transition range. Action evidence is checked against its bundle. Migration evidence is located under the exact record identity and checked against the exact migration and parent. The compiled checks require the original verification summary and authorization reference. |
 
 The five compiler routes contain 1,458 reachable normal blocks. Nine changes
@@ -358,6 +359,43 @@ Full P6 and P7 correspondence remains open.
 [Reproduction archive](evidence/release-command-occurrence/command-occurrence.tar.xz) ·
 [Manifest](evidence/release-command-occurrence/command-occurrence.json) ·
 [Verifier](evidence/release-command-occurrence/verify-command-occurrence.py)
+
+## Checking snapshots against their original state positions
+
+The verifier obtains the committed state at the requested position.
+It takes the captured state at the head. For an earlier position it
+takes the successor event's committed parent. A future position is
+refused. The schema walk follows the original migration parents and
+orders the declarations by their activation positions.
+
+The verifier checks each supplied version's content under the
+declaration at its creation position. It folds the checked identities
+and compares the resulting state identity with the original. This
+result establishes the snapshot's state binding. Event lineage and
+whole-version equality have their own checks.
+
+Before returning commands, the paging path validates its pinned
+history and replays its data. It verifies the materialized snapshot,
+then compares the live rows against the latest versions recorded up
+to that endpoint. The row key and complete version must match when
+a row has a recorded version. A seed row must have revision one
+and creation position zero.
+
+Ten Lean statements passed fresh kernel replay. The projection from
+the frozen Store build covered seven functions and rejected seven
+changed checks. Five native tests passed. An independent native caller
+loaded exact versions before and after the migration in both original
+0.9 and 0.10 archives, matched the full original replay reports, and
+verified that neither probe changed its repository.
+
+The laws model the position, row and version checks. They use the
+existing content and identity operations and the lawful Store-written
+archive and schema lineage. Complete source correspondence and
+physical P7 support remain open.
+
+[Reproduction archive](evidence/release-snapshot-verification/snapshot-verification.tar.xz) ·
+[Manifest](evidence/release-snapshot-verification/snapshot-verification.json) ·
+[Verifier](evidence/release-snapshot-verification/verify-snapshot-verification.py)
 
 ## Fresh-process replay across a schema change
 
