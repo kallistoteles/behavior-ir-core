@@ -1,0 +1,399 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "checks": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "model": {
+      "memory": {
+        "product": {
+          "all reference changes": 1,
+          "all removed entity keys": 1,
+          "all versions and created entities": 1,
+          "committed-on state": 1,
+          "digestError": 1,
+          "evaluated state": 1,
+          "head event identity": 1,
+          "head result state": 1,
+          "head state commitment": 1,
+          "headMoved": 1,
+          "migrationExactProduct": 1,
+          "migrationSchemaMismatch": 1,
+          "noHead": 1,
+          "ordinaryExactProduct": 1,
+          "ordinarySchemaMismatch": 1,
+          "predecessor record": 1,
+          "stateCommitmentError": 1,
+          "successor position": 1
+        },
+        "publication": {
+          "applied": 1,
+          "headMoved": 1,
+          "productRejected": 1,
+          "publicationFailed": 1
+        }
+      },
+      "bytePublication": {
+        "wrapper": {
+          "beforeStageFailed": 1,
+          "existingDestination": 1,
+          "metadataError": 1,
+          "oversize": 1,
+          "readerValidationFailed": 1,
+          "stageOpenFailed": 1,
+          "writeAcknowledged": 1,
+          "writeFailedAfterOwnership": 1
+        },
+        "writer": {
+          "afterCompleteWriteError": 1,
+          "afterDirectorySync": 1,
+          "afterFileSyncError": 1,
+          "afterPartialWriteError": 1,
+          "afterRenameError": 1,
+          "afterStageCreateError": 1,
+          "beforeDirectorySyncError": 1,
+          "beforeRenameError": 1,
+          "directorySyncError": 1,
+          "fileSyncError": 1,
+          "renameError": 1,
+          "writeFirstHalfError": 1,
+          "writeSecondHalfError": 1
+        }
+      },
+      "writerCacheScope": {
+        "writerLock": {
+          "nonRegularFile": 1,
+          "lockedOriginalFile": 1,
+          "lockError": 1,
+          "metadataError": 1,
+          "openError": 1
+        },
+        "cacheScope": {
+          "successPreservesCache": 1,
+          "errorResetsCache": 1,
+          "writerLockError": 1,
+          "cacheLockError": 1
+        },
+        "forwarding": 3,
+        "publicationCallbackExits": 2
+      }
+    },
+    "controls": [
+      "version list mismatch",
+      "schema head mismatch",
+      "moved head",
+      "entry size limit",
+      "metadata error",
+      "regular lock file",
+      "original rename operands"
+    ],
+    "native": {
+      "native_passed": 9,
+      "trace_passed": 9,
+      "forced_worker_exits": 72
+    }
+  },
+  "captures": {
+    "memory-publication-scoped": {
+      "file": {
+        "bytes": 20533,
+        "sha256": "58e39fd28c6d0e930c7ba165567353669a1244cd285757b7a2d34db21e438f88"
+      },
+      "roots": {
+        "commit_with_publication": {
+          "function_id": 11,
+          "path": "crates/behavior-store/src/memory.rs",
+          "start": {
+            "line": 181,
+            "col": 4
+          },
+          "end": {
+            "line": 217,
+            "col": 5
+          },
+          "bytes": 1247,
+          "sha256": "e28a33039ffab84ea59826255142059852299ff4a792e1ba432ba7a1dcdd4c47"
+        },
+        "check_commit_product": {
+          "function_id": 12,
+          "path": "crates/behavior-store/src/memory.rs",
+          "start": {
+            "line": 108,
+            "col": 4
+          },
+          "end": {
+            "line": 174,
+            "col": 5
+          },
+          "bytes": 2793,
+          "sha256": "53e628c3165c4e35648dca6c5fb900bad7831d547d6f074db3f1c59fcdc0f106"
+        }
+      },
+      "direct_aeneas_exit": 2
+    },
+    "journal-bytes-scoped": {
+      "file": {
+        "bytes": 56965,
+        "sha256": "e382529151d430b5cacfc9ddd48424aeb5cfbe2329b4e0b8de4caaa042cf34cc"
+      },
+      "roots": {
+        "publish_bytes": {
+          "function_id": 11,
+          "path": "crates/behavior-store/src/journal.rs",
+          "start": {
+            "line": 379,
+            "col": 4
+          },
+          "end": {
+            "line": 430,
+            "col": 5
+          },
+          "bytes": 2103,
+          "sha256": "c5c234efb3f0465dd7f33ec21988b9a07e67b7fcbed1b3392f7a4fff04f1672a"
+        }
+      },
+      "direct_aeneas_exit": 2
+    },
+    "journal-lock-scoped": {
+      "file": {
+        "bytes": 56965,
+        "sha256": "e382529151d430b5cacfc9ddd48424aeb5cfbe2329b4e0b8de4caaa042cf34cc"
+      },
+      "roots": {
+        "lock": {
+          "function_id": 11,
+          "path": "crates/behavior-store/src/journal.rs",
+          "start": {
+            "line": 207,
+            "col": 4
+          },
+          "end": {
+            "line": 222,
+            "col": 5
+          },
+          "bytes": 525,
+          "sha256": "8a729ef7224820435c5ed2f8f9a33b1fa83817c16896f1b8a8664a1a323e88b7"
+        },
+        "with_cache": {
+          "function_id": 12,
+          "path": "crates/behavior-store/src/journal.rs",
+          "start": {
+            "line": 303,
+            "col": 4
+          },
+          "end": {
+            "line": 314,
+            "col": 5
+          },
+          "bytes": 414,
+          "sha256": "a2f594d1fe6c83f0fe9b8c3a9ab3466295df0155866cd7ad3ab45e22f64ef1c8"
+        },
+        "commit_record": {
+          "function_id": 13,
+          "path": "crates/behavior-store/src/journal.rs",
+          "start": {
+            "line": 316,
+            "col": 4
+          },
+          "end": {
+            "line": 333,
+            "col": 5
+          },
+          "bytes": 619,
+          "sha256": "e0a4dda8ec62aefa94e35dab9728c8dd7e3e348f1a0b3e8f62395d4bc960957d"
+        }
+      },
+      "direct_aeneas_exit": 2
+    }
+  },
+  "archive": {
+    "bytes": 365536,
+    "sha256": "c0411958367b168603b69596019fd6ceb365acc25bd57c3f9e369bcb156f859e"
+  },
+  "files": {
+    "attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "journal-bytes-scoped/DirectReleaseJournalBytesScoped-receipt.json": {
+      "bytes": 2319,
+      "sha256": "c1aab225a6e35a2cffeca7c72dcb2f1e90e816ec6d12fdc82498f0a9c704e952"
+    },
+    "journal-bytes-scoped/DirectReleaseJournalBytesScoped.stderr": {
+      "bytes": 27069,
+      "sha256": "e52a17169c05ee155522f8d842ef74c520216569931a5a5374752576863a3686"
+    },
+    "journal-bytes-scoped/DirectReleaseJournalBytesScoped.stdout": {
+      "bytes": 66,
+      "sha256": "81b744bedfd8ce5c047f49cf136ffc6efa4be2ec8ebaedbc04ed7efe166fcc59"
+    },
+    "journal-bytes-scoped/ReleaseJournalBytesScoped-receipt.json": {
+      "bytes": 1477,
+      "sha256": "bd8cf31af97f5036d6cede5337261a58d0c22a4bacf41f228d38b317a5eb8787"
+    },
+    "journal-bytes-scoped/ReleaseJournalBytesScoped.llbc": {
+      "bytes": 1527056,
+      "sha256": "6d3cc9a42aa7f63fd4e22bd43df6868b26c177cf8307acb8856339825b109685"
+    },
+    "journal-bytes-scoped/ReleaseJournalBytesScoped.stderr": {
+      "bytes": 1726,
+      "sha256": "97d1940ff71522ef71484666e9bda7d12f3ac0b35dc83ec4fed1ce16901c6309"
+    },
+    "journal-bytes-scoped/check_journal_bytes.py": {
+      "bytes": 6481,
+      "sha256": "3be3e670cf3a6b97bcf8d3bf3fcc0591281eef91597b3fe6a5a508a15d281a66"
+    },
+    "journal-bytes-scoped/read_journal_bytes.py": {
+      "bytes": 4434,
+      "sha256": "2744df66da7a4101ae34b432956fbbdc23adc506e83b7d177d8bf49def9a9a18"
+    },
+    "journal-bytes-scoped/result-with-format.json": {
+      "bytes": 283,
+      "sha256": "2775623713e0005a8d83f3f2058a13967bc866d73614d9e5cb47dcc0ed6fb662"
+    },
+    "journal-bytes-scoped/scope-with-format.json": {
+      "bytes": 2192,
+      "sha256": "378068f92be00ff0768a963f85e590385a62f7c1a24a6be1224e46638cddb53c"
+    },
+    "journal-bytes-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "journal-lock-scoped/DirectReleaseJournalLockScoped-receipt.json": {
+      "bytes": 2313,
+      "sha256": "474f6c3b23a094b38422742ee47d900fbfd3d63056b453342a9edf4ca745064a"
+    },
+    "journal-lock-scoped/DirectReleaseJournalLockScoped.stderr": {
+      "bytes": 2666,
+      "sha256": "3139c7bf165104463119ace7662266bcabe9526d93a83d92453730319de7deaf"
+    },
+    "journal-lock-scoped/DirectReleaseJournalLockScoped.stdout": {
+      "bytes": 1121,
+      "sha256": "9ee2d324976aeb7baf937cd98dcae7f099966fbdf446dec9a1a8930948b9d7dc"
+    },
+    "journal-lock-scoped/ReleaseJournalLockScoped-receipt.json": {
+      "bytes": 1711,
+      "sha256": "3ddf5f756a761d9487813ea5c070c2129e11f4bc88c9ce6f7ac8e4dd89d08a83"
+    },
+    "journal-lock-scoped/ReleaseJournalLockScoped.llbc": {
+      "bytes": 1349141,
+      "sha256": "7801c977ccc00578d28700aad55a29ab7ae9bf92bf3786708dbb480e0e9dadfe"
+    },
+    "journal-lock-scoped/ReleaseJournalLockScoped.stderr": {
+      "bytes": 1726,
+      "sha256": "57cb10b94a7ec544bafea9d30e77be888352f0f2f334be2700ac966c44fceccd"
+    },
+    "journal-lock-scoped/check_journal_lock.py": {
+      "bytes": 5265,
+      "sha256": "0c22e783b3a456b783213ad52633461d3f58d3febdb311494cf5fa8df7595dc3"
+    },
+    "journal-lock-scoped/read_journal_lock.py": {
+      "bytes": 5311,
+      "sha256": "d747af95c76b4b2b16fe0c2e546eaf80596563ea2d2104cea6228bf79953eb94"
+    },
+    "journal-lock-scoped/result-with-format.json": {
+      "bytes": 283,
+      "sha256": "70706b7185b7b35a4446859d8c6a7d40196842d0f24ec600b2a584d4f45a6bbe"
+    },
+    "journal-lock-scoped/scope-with-format.json": {
+      "bytes": 2356,
+      "sha256": "a7c70673793bcdaa6149b985453ae98fb59b3b7f8586f24ac0e054cc1cf47d0c"
+    },
+    "journal-lock-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "journal-publication-scoped/crash-trace/exit.log": {
+      "bytes": 14559,
+      "sha256": "c2c30daec37a7cfcefad9d79716b4441642877c5d1335a4dc9cd169f3f29d4b7"
+    },
+    "journal-publication-scoped/crash-trace/result.json": {
+      "bytes": 425,
+      "sha256": "eb03fcc877a156804628ab0d72e82f6aaa46ddff4def9e15e0cc2597ae9b506e"
+    },
+    "journal-publication-scoped/crash-trace/tests.log": {
+      "bytes": 827,
+      "sha256": "edd00eb4e1f400c9afe00e8d5701fa0ffe084cef73210249eb84a515bf898f1a"
+    },
+    "journal-publication-scoped/native/session-tests.json": {
+      "bytes": 755,
+      "sha256": "715aa92565c93a788d8fee4ec8f3d56be9b364b7471d88384cc78493c016857f"
+    },
+    "journal-publication-scoped/native/session-tests.log": {
+      "bytes": 1210,
+      "sha256": "69a26acb01d2a75253115812f829098a7d68091f84a0145ea6dffe36d668282b"
+    },
+    "memory-publication-scoped/DirectReleaseMemoryPublicationScoped-receipt.json": {
+      "bytes": 2354,
+      "sha256": "674f71e9557174d152957a16923677fe6d09a0fc9bd17eaad7cc567b8a140e12"
+    },
+    "memory-publication-scoped/DirectReleaseMemoryPublicationScoped.stderr": {
+      "bytes": 2109,
+      "sha256": "b93d4c9ba1f3533cddbe024710f580e86f2d06f6546fed84cbfb50d3284f8bb2"
+    },
+    "memory-publication-scoped/DirectReleaseMemoryPublicationScoped.stdout": {
+      "bytes": 969,
+      "sha256": "a92e4ce3b534d06e5db3063e5902ea279b4de91e9b9c82a77b61200432fdd929"
+    },
+    "memory-publication-scoped/ReleaseMemoryPublicationScoped-receipt.json": {
+      "bytes": 1548,
+      "sha256": "d20ed40c14a63d608f6777705a42c400e99b9784e21ce929833e373fde8c29d0"
+    },
+    "memory-publication-scoped/ReleaseMemoryPublicationScoped.llbc": {
+      "bytes": 3873021,
+      "sha256": "40c1640b244782ca5eaecfd183c6b27739bf2bf2955b1529e545220742c6a36f"
+    },
+    "memory-publication-scoped/ReleaseMemoryPublicationScoped.stderr": {
+      "bytes": 1726,
+      "sha256": "ca54f661841ebf5349e546f4504c2bd2358bf8b13bce564edf266c73fa5372df"
+    },
+    "memory-publication-scoped/check_memory.py": {
+      "bytes": 7795,
+      "sha256": "97d3354b0f1bb5db7c58f6ac6e1e48d499c3c05695c82b896d62e5621debbb6a"
+    },
+    "memory-publication-scoped/read_memory.py": {
+      "bytes": 4948,
+      "sha256": "4da16511005db4f3a4748c6a08d5555459a0bd18676cd21b5469ad29790c3476"
+    },
+    "memory-publication-scoped/result-with-format.json": {
+      "bytes": 283,
+      "sha256": "797e5bf33ab1ba032cd1b4f6767b31820e580ecb214de4150521f3b5510ccc7b"
+    },
+    "memory-publication-scoped/scope-with-format.json": {
+      "bytes": 2282,
+      "sha256": "b50b203e9c9408116078d1df60d0f818cc6102e2c7d3deba0a01a685ed5dabf6"
+    },
+    "memory-publication-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "publication-replay/publication-checks.json": {
+      "bytes": 2430,
+      "sha256": "2a8f83b843e8174b8b7cb7ed0c6884ecbb1fdb7f411367b526e3e65429a405fd"
+    },
+    "publication-replay/verify_publication.py": {
+      "bytes": 5846,
+      "sha256": "1228dcd045951c4ee88d59b52846f5f6e9aa03225667175463f2bed816691d74"
+    },
+    "recover-restart/check_restart.py": {
+      "bytes": 12797,
+      "sha256": "7797133bcf3e0d9e31db4d2539b7052852b9cbc8c1e9c5f9c6206eccc977f018"
+    },
+    "recover-restart/read_restart.py": {
+      "bytes": 14844,
+      "sha256": "163777d9ab8dded7737d1b71969360a23814165ec9c4e31cbfdca7c53fe50461"
+    },
+    "source-binding.json": {
+      "bytes": 3207,
+      "sha256": "38cd8927286df50812aa6f3f2ca63cdd655524cfce77fef95efb209646d1ac75"
+    },
+    "store-migration-cas/read_store_paths.py": {
+      "bytes": 3226,
+      "sha256": "8b9d13ee2e1c2cfc23e47b2a2dba6cbaf05e5bc9e28ef0931f92b99097c268f8"
+    }
+  }
+}

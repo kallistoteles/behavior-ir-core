@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The frozen Journal publication checks cover exact in-memory products, application after acknowledgement, writer lock and cache scope, and write, file sync, rename and directory sync ordering. Seven controls were rejected. A fresh nine-test run and a traced rerun passed, with 72 forced worker exits in the trace. [Journal publication evidence](release-journal-publication.md)
+
 Store migration publication now has source-bound checks for the exact archived result, fresh publication against the original parent, and the backend CAS result. The checker walked 133 prepared migration and five CAS paths. Seven controls were rejected, three CAS roots passed independent kernel replay, and 130 native tests passed. Journal and backend effects remain explicit obligations. [Store migration publication](release-store-migration.md)
 
 Migration restart on the frozen candidate now has 132 abstract normal-exit checks and seven rejected guard bypasses. Six separate producer exits and eight fresh recovery processes reproduced the original migration bytes on legacy and trusted-none policy fixtures. Published migrations and refusals preserved all Journal files, and a pending restart published one event before idempotent recovery. [Migration restart verification](release-migration-restart.md)
