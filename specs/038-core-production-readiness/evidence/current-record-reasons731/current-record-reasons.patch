@@ -1,0 +1,44 @@
+diff --git a/crates/behavior-core/src/record.rs b/crates/behavior-core/src/record.rs
+index 5962fc98361da1f53d007061877c3521f9173b3a..a8ad064684bd8b8a2bd9f9937cb0a7bae6fca126 100644
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1259,10 +1259,26 @@ fn complete_parent_universe(facts: &Option<Json>) -> bool {
+ }
+
+ fn validate_current_reason_fields(raw: &Json) -> Result<(), RecordError> {
+-    for reason in raw["reasons"].as_array().into_iter().flatten() {
+-        reject_null_fields(reason, &["path", "details"])?;
++    match &raw["reasons"] {
++        Json::Array(reasons) => validate_reason_entries(reasons),
++        _ => Ok(()),
+     }
+-    Ok(())
++}
++
++fn validate_reason_entries(reasons: &[Json]) -> Result<(), RecordError> {
++    let mut index = 0;
++    loop {
++        match validate_reason_entry_at(reasons, index) {
++            None => break Ok(()),
++            Some(Err(error)) => break Err(error),
++            Some(Ok(())) => index += 1,
++        }
++    }
++}
++
++fn validate_reason_entry_at(reasons: &[Json], index: usize) -> Option<Result<(), RecordError>> {
++    let reason = reasons.get(index)?;
++    Some(reject_null_fields(reason, &["path", "details"]))
+ }
+
+ fn validate_current_trace_fields(trace: &[CurrentTrace], raw: &Json) -> Result<(), RecordError> {
+@@ -1414,8 +1430,7 @@ fn project_current_common(record: Record08) -> Record07 {
+         refused_request: _,
+     } = record;
+     let mut projected = Vec::with_capacity(trace.len());
+-    let mut trace = trace.into_iter();
+-    while let Some(step) = trace.next() {
++    for step in trace {
+         projected.push(project_current_trace(step));
+     }
+     Record07 {
