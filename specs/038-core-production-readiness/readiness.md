@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The frozen dependency guards have compiled checks for scalar traversal, bound derived arguments, cycle rejection and the selected global count form. Ten changed compiler captures were refused. Five model theorems passed a fresh Lean kernel check and 62 standard native tests passed. An isolated source control confirmed that omitting an existence dependency changes classification even inside a suppressed derived branch. [Dependency closure](release-dependency-closure.md)
+
 On the frozen runtime, the invalidation matrix measured 432 invocations over the four frozen population and history pairs. Changing the program or profile rebuilt the exact basis with two membership scans, while the subsequent warm invocation used none. At 256 objects the first invocation after either change was about 30 ms versus about 6.3 ms warm. All 280 untouched Journal files matched the frozen originals. [Invalidation measurements](release-invalidation.md)
 
 An offline reviewer checked the complete retained files for both controlled guest campaigns. Each review independently recomputed all five latency results, matched 3,721 original product bindings and verified six resident restarts and 16 lifecycle recoveries. Eight altered output controls were refused. The same reviewer can check the intended deployment host's output without access to the build environment. [Host evidence review](release-host-review.md)

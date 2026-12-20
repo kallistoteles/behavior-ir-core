@@ -1,0 +1,414 @@
+{
+  "source": {
+    "subject": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-core/src/eval.rs": {
+        "object": "f7dac6405f6a90dc3e91c74a8ec9884a9b68f173",
+        "bytes": 171769,
+        "sha256": "e6a72705d91284c70c89be0d63ebddf6057e49a8b1e7d0ba96c7d734817809c9"
+      },
+      "crates/behavior-core/src/eval/prepared.rs": {
+        "object": "f5b6b88fbda7c340e74059adcb83bebb7a30a828",
+        "bytes": 19643,
+        "sha256": "9fab02161b450361788f5d24f99a07dad671ab09770e57f1a48042f7fc3b6290"
+      },
+      "crates/behavior-core/src/eval/prepared_tests.rs": {
+        "object": "0e8ce02bb4c0049a1952875a0ebd9a455c7635af",
+        "bytes": 24761,
+        "sha256": "6b7807fab44f1a06cd2eba06a93f3a39f2410b528a68d0408312fb7435d12762"
+      },
+      "crates/behavior-core/src/semantic/expr.rs": {
+        "object": "4a8309fe693188a7c2ea28652d6e52e4010d2b90",
+        "bytes": 7329,
+        "sha256": "e84d6b965c20e49330ad6ef719ee86a85143901b338a6079b4387bcce1311da7"
+      },
+      "crates/behavior-core/src/semantic/types.rs": {
+        "object": "0f301923064fc2f7cc795dfedad58f2a3044f4cf",
+        "bytes": 22565,
+        "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+      },
+      "crates/behavior-core/src/semantic/value.rs": {
+        "object": "986d2d9e0c84b1679f97cbdd6d259586a612700f",
+        "bytes": 4202,
+        "sha256": "0d650ff3a27551e0d4abaa8eb49cef7ef358166e2b0ce0ef8a8a202ead66c282"
+      },
+      "crates/behavior-core/src/semantic/module.rs": {
+        "object": "e1b43e993bc768644807f63773ff89b7bb8e51ec",
+        "bytes": 18539,
+        "sha256": "32bb3f52214b73482a2fbe3bc2a3102475aeaad032ae58a4145116a5b3b4433d"
+      },
+      "crates/behavior-store/src/store/incremental/mod.rs": {
+        "object": "df0f1fbfcf49474d4e56e8ee05f67e26ed5a97ba",
+        "bytes": 11114,
+        "sha256": "523f2b5f405bd77f93948ffd59ecdb8c9094341e9c534fec15bee230ab1ee677"
+      },
+      "crates/behavior-store/src/store/incremental/dependency.rs": {
+        "object": "224be1304fe99d544479b78f15473313ab8da33f",
+        "bytes": 3336,
+        "sha256": "a29cfbb4a764b15921968e10d2bd92b04ecacbd8ae26bc3713333a7259418c48"
+      },
+      "crates/behavior-store/src/store/incremental/dependency/tests.rs": {
+        "object": "3c64dfa1b90b0e0484b4bd03b3ad8c8bfd8385a2",
+        "bytes": 8521,
+        "sha256": "4665f8291fb8e0d5371a96cce3a010e7ba6881731ba6073aa2b4a55aa130aa52"
+      },
+      "crates/behavior-store/src/store/incremental/global_tests.rs": {
+        "object": "70ffbedb6639131c0f3079fa579ed3ce778dcc21",
+        "bytes": 3475,
+        "sha256": "6a889de87b2cd27976e8c0a82d1ba05270c310f866289769a00876dd177d1963"
+      },
+      "crates/behavior-store/tests/result_state_props.rs": {
+        "object": "d6c8b78fc8e5c42884c438967bc1d952cea79427",
+        "bytes": 9237,
+        "sha256": "5c97a526266f3b309c4cd41ba3b8d3535cd7455d41cabe131af9895efacd0d1b"
+      },
+      "crates/behavior-store/tests/references.rs": {
+        "object": "3cbedec4f8faf1fa03b8b79dd2590b03a030258c",
+        "bytes": 6847,
+        "sha256": "79d5f71f6ae089da311dae7e25b7cf6ab746edc5cf1b87776abcb6d26cc91574"
+      }
+    },
+    "compiler_captures": {
+      "core": {
+        "bytes": 50134412,
+        "sha256": "a370eb036d8014534fbc295f313008f15e4b501327be4813cce8165c3387ff77"
+      },
+      "store": {
+        "bytes": 38173226,
+        "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+      }
+    }
+  },
+  "native": {
+    "core_functions": 14,
+    "store_functions": 11,
+    "expression_tags": [
+      "Lit",
+      "Field",
+      "Param",
+      "DerivedRef",
+      "Cmp",
+      "Arith",
+      "And",
+      "Or",
+      "Not",
+      "In",
+      "IsNone",
+      "IsSome",
+      "ValueOr",
+      "Some",
+      "ToDecimal",
+      "Wrap",
+      "Unwrap",
+      "Rescale",
+      "Exists",
+      "Referenced",
+      "Count",
+      "Fold",
+      "StrictUnwrap",
+      "EnumMap"
+    ],
+    "rejected_controls": [
+      "omit right binary operand",
+      "allow external membership in Core row",
+      "accept wrong Core derived arity",
+      "allow Core recursive reentry",
+      "accept filtered global count",
+      "allow derived expression in scalar template",
+      "ignore failed global obligation",
+      "allow external membership in Store row",
+      "ignore unbound Store call argument",
+      "allow local Store classification with globals"
+    ],
+    "captures": {
+      "core": {
+        "bytes": 158041,
+        "sha256": "028d13032e0ebd0f0807898b634f8dfc087ab1a0bc1dd1fba2a0f43c8972886c"
+      },
+      "store": {
+        "bytes": 127451,
+        "sha256": "6d6062839c693c9f95270e6335ce41610f9151b8b76ef0dd2f2d82d4734de96d"
+      }
+    }
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "proof_roots": 5,
+    "axioms": [
+      "'ReleaseDependencyClosure.aliasProjection' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ReleaseDependencyClosure.localObservation' depends on axioms: [propext, Classical.choice, Quot.sound]",
+      "'ReleaseDependencyClosure.templateRejectsCall' depends on axioms: [propext]",
+      "'ReleaseDependencyClosure.guardRejectsExternal' depends on axioms: [propext]",
+      "'ReleaseDependencyClosure.exactFrame' depends on axioms: [propext, Classical.choice, Quot.sound]"
+    ],
+    "fresh_kernel": [
+      "Declared axiom in closure Classical.choice",
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 5 roots and their declaration dependencies",
+      "Selected closure contained 955 declarations"
+    ],
+    "rejected_substituted_proof": true,
+    "expected_types_and_examples_checked": true,
+    "proof_files": {
+      "DependencyClosure.lean": "77222d7d960f4d6fe26e4cf61f150861b81c0d30a9a14bd02702d527136a22df",
+      "ExpectedDependencyClosure.lean": "db19ce70195c161e91400d74ab5a50273aa9f6033c7ee276ec0bb8e78e13e705",
+      "ReplayDependencyClosure.lean": "0290dbfbda93eebae452923a87b9901c84e294e2a552bf6e89c5b1a67b8a308e"
+    }
+  },
+  "lean_executable": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+  "native_tests": 62,
+  "existing_ignores": 6,
+  "source_controls": {
+    "subject": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "relative_path": "crates/behavior-store/src/store/incremental/dependency.rs",
+    "test_name": "store::incremental::dependency::tests::complete_three_level_closure_includes_suppressed_cross_entity_dependencies",
+    "runs": {
+      "original": {
+        "source": {
+          "bytes": 3336,
+          "sha256": "a29cfbb4a764b15921968e10d2bd92b04ecacbd8ae26bc3713333a7259418c48"
+        },
+        "test": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+            "test",
+            "--release",
+            "--offline",
+            "--locked",
+            "--jobs",
+            "2",
+            "-p",
+            "behavior-store",
+            "--lib",
+            "--",
+            "--test-threads=1",
+            "--exact",
+            "store::incremental::dependency::tests::complete_three_level_closure_includes_suppressed_cross_entity_dependencies"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 219.0669578500092,
+          "log": {
+            "bytes": 3009,
+            "sha256": "75ee72abbc11edf0910e38c5851ee02e02350604f67c3e08dc4d53901a70ecb0"
+          }
+        },
+        "test_binary": {
+          "bytes": 14805960,
+          "sha256": "8fa409bdbf5b8efd0d2ccdb165e19586bd7319c275f651960d76c78a2f67e438"
+        },
+        "expected_exit": 0
+      },
+      "format_only": {
+        "source": {
+          "bytes": 3339,
+          "sha256": "d478a655bf29f62ab232721e93b15a4d7f7fb61fcf35a9b31ddeb67f8f4a0308"
+        },
+        "test": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+            "test",
+            "--release",
+            "--offline",
+            "--locked",
+            "--jobs",
+            "2",
+            "-p",
+            "behavior-store",
+            "--lib",
+            "--",
+            "--test-threads=1",
+            "--exact",
+            "store::incremental::dependency::tests::complete_three_level_closure_includes_suppressed_cross_entity_dependencies"
+          ],
+          "exit": 0,
+          "elapsed_seconds": 69.69653801503591,
+          "log": {
+            "bytes": 660,
+            "sha256": "566b57b1a6ea7ddf4297d9f5128ecba24ee2eef2feeea08bce6422168e897a55"
+          }
+        },
+        "test_binary": {
+          "bytes": 14806048,
+          "sha256": "b1863f0aa48dfe428153cef15af5ad2cd85d7af4f296e7f478f987d25d8d7fa7"
+        },
+        "expected_exit": 0
+      },
+      "omit_existence_dependency": {
+        "source": {
+          "bytes": 3343,
+          "sha256": "3c7a25ddb42976ac63b1abb2ff86502b3ed3aaf8aaf4e0b50a0f8b33f46281fd"
+        },
+        "test": {
+          "argv": [
+            "/nix/store/6w2dzfizkrgkjz3bgb9mm8y0fb4pmizq-rust-minimal-1.98.1/bin/cargo",
+            "test",
+            "--release",
+            "--offline",
+            "--locked",
+            "--jobs",
+            "2",
+            "-p",
+            "behavior-store",
+            "--lib",
+            "--",
+            "--test-threads=1",
+            "--exact",
+            "store::incremental::dependency::tests::complete_three_level_closure_includes_suppressed_cross_entity_dependencies"
+          ],
+          "exit": 101,
+          "elapsed_seconds": 69.65703296207357,
+          "log": {
+            "bytes": 1400,
+            "sha256": "802d6fbd62de286ced58493d536d2d84cd5e5f3f92c9798a28ed6a41e5c38924"
+          }
+        },
+        "test_binary": {
+          "bytes": 14805720,
+          "sha256": "b69be59cd49d6c9096b86a9d6b6777d4784f945e1266cd3ecc561cb3f74c0724"
+        },
+        "expected_exit": 101
+      }
+    }
+  },
+  "archive": {
+    "bytes": 44620,
+    "sha256": "93626cb4ae32f01a84b0b9b1822f52205a53aaa5972cbc55a904deba6d4c8396"
+  },
+  "files": {
+    "native/core-compiler.json": {
+      "bytes": 1221,
+      "sha256": "b978a455f7a719e2e66d8fad88cbc936b2b89f2079b7e556d2b902a6fe8a2618"
+    },
+    "native/core-compiler.log": {
+      "bytes": 204,
+      "sha256": "70e26123559c924eb238540f05a012a425fa0500fbfc28168afae17fa47d45a8"
+    },
+    "native/core-guard.ir.txt": {
+      "bytes": 158041,
+      "sha256": "028d13032e0ebd0f0807898b634f8dfc087ab1a0bc1dd1fba2a0f43c8972886c"
+    },
+    "native/dependency-checks.json": {
+      "bytes": 1129,
+      "sha256": "b74cbf28d0d7489b63e38477c36710811d77aaf202bc8952f651bbda44df6056"
+    },
+    "native/lean/DependencyClosure.lean": {
+      "bytes": 7833,
+      "sha256": "77222d7d960f4d6fe26e4cf61f150861b81c0d30a9a14bd02702d527136a22df"
+    },
+    "native/lean/ExpectedDependencyClosure.lean": {
+      "bytes": 2014,
+      "sha256": "db19ce70195c161e91400d74ab5a50273aa9f6033c7ee276ec0bb8e78e13e705"
+    },
+    "native/lean/ReplayDependencyClosure.lean": {
+      "bytes": 3149,
+      "sha256": "0290dbfbda93eebae452923a87b9901c84e294e2a552bf6e89c5b1a67b8a308e"
+    },
+    "native/lean/kernel-replay.json": {
+      "bytes": 1363,
+      "sha256": "c5707d014923a9cbfebeefff9131443f5276c321e6df25703f782313bcb4fe0a"
+    },
+    "native/lean/reproduce.py": {
+      "bytes": 2395,
+      "sha256": "e824b9b68c9d6603534cd30e431898484e70e116fbe33460e7d595a07a30c35c"
+    },
+    "native/retest.py": {
+      "bytes": 2989,
+      "sha256": "9f58134798751300fa2f0d7ec9ea5fb5eb142531bf3125f64c2b13700cce8971"
+    },
+    "native/source-controls/format_only.log": {
+      "bytes": 660,
+      "sha256": "566b57b1a6ea7ddf4297d9f5128ecba24ee2eef2feeea08bce6422168e897a55"
+    },
+    "native/source-controls/format_only.rs": {
+      "bytes": 3339,
+      "sha256": "d478a655bf29f62ab232721e93b15a4d7f7fb61fcf35a9b31ddeb67f8f4a0308"
+    },
+    "native/source-controls/omit_existence_dependency.log": {
+      "bytes": 1400,
+      "sha256": "802d6fbd62de286ced58493d536d2d84cd5e5f3f92c9798a28ed6a41e5c38924"
+    },
+    "native/source-controls/omit_existence_dependency.rs": {
+      "bytes": 3343,
+      "sha256": "3c7a25ddb42976ac63b1abb2ff86502b3ed3aaf8aaf4e0b50a0f8b33f46281fd"
+    },
+    "native/source-controls/original.log": {
+      "bytes": 3009,
+      "sha256": "75ee72abbc11edf0910e38c5851ee02e02350604f67c3e08dc4d53901a70ecb0"
+    },
+    "native/source-controls/original.rs": {
+      "bytes": 3336,
+      "sha256": "a29cfbb4a764b15921968e10d2bd92b04ecacbd8ae26bc3713333a7259418c48"
+    },
+    "native/source-controls/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native/source-controls/receipts.json": {
+      "bytes": 3540,
+      "sha256": "3f00b8444f3dbfb1b946278e1f8c9c4a46556cba6feb4f6e129b11f416e776ba"
+    },
+    "native/source_controls.py": {
+      "bytes": 4394,
+      "sha256": "f37eed0eb3b159c3a287783341bcb5e34b76ceedff6c0844731b569828458727"
+    },
+    "native/store-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/store-compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/store-guard.ir.txt": {
+      "bytes": 127451,
+      "sha256": "6d6062839c693c9f95270e6335ce41610f9151b8b76ef0dd2f2d82d4734de96d"
+    },
+    "native/tests/prepared_core.log": {
+      "bytes": 1540,
+      "sha256": "96f2309a76a12d9cb4be3efd86f5d0bb7b0c573bad4a8aacd1ef8a82b8ff8505"
+    },
+    "native/tests/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native/tests/state_properties.log": {
+      "bytes": 682,
+      "sha256": "4a724e4a194da1a2311b98bceea9bbedac8898b0073e900ffcf41d288330de4f"
+    },
+    "native/tests/store_incremental.log": {
+      "bytes": 5893,
+      "sha256": "4f798a5494a36a79d3e76ee197aab12ca543e55ccd477aeb57af1949a14635a8"
+    },
+    "native/tests/store_references.log": {
+      "bytes": 725,
+      "sha256": "f3ff2bd51392dfb43613b97e6649634447e741423d305184e60f3fab74308adb"
+    },
+    "native/tests/test-receipts.json": {
+      "bytes": 3042,
+      "sha256": "36ae4f60136b8049f6408a42bf1d7596b6bf5ad26f83239bb5f7da0d31c6e62a"
+    },
+    "native/verify_dependency.py": {
+      "bytes": 14504,
+      "sha256": "c535df52908f17ebb0c94fa27622ad342b688ffa6c53c9aa38bb00f4238a43db"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 3408,
+      "sha256": "93080a1adeb476090cb1fbdd20390a424d04e9d7b2bc6196186c4acb22aa44d2"
+    }
+  }
+}
