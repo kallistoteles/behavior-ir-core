@@ -1,0 +1,251 @@
+{
+  "source_binding": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-store/src/replay.rs": {
+        "object": "eb30e8fa16d2f18caedd7e6287822ae59ae895f1",
+        "bytes": 63495,
+        "sha256": "d7800bef7f141ec66d40e249c21f9b9b99b26b01fb83c744ee602eaad1df3d9a"
+      },
+      "crates/behavior-store/src/store/session.rs": {
+        "object": "71ab2267730f6955bdab13b1e6c1b59db4bf5949",
+        "bytes": 39443,
+        "sha256": "b10d589d56bf9e6136dd70a76ddddf7f74f639ced33b708bf98b0edf656f625f"
+      },
+      "crates/behavior-store/src/store/initialization.rs": {
+        "object": "9e37cd496a8149c59bc6d247e9fdeb389105fcd7",
+        "bytes": 14007,
+        "sha256": "a181280803f78dc0d76aa2c6b4509d3a42c110a677c2496a7ba6c79345974948"
+      },
+      "crates/behavior-store/src/store.rs": {
+        "object": "e813e76948b8f85911ea46e0253f92b0b9680856",
+        "bytes": 155591,
+        "sha256": "f33c66b1684b96415cec68d902edcd3b19cd4a14ef57a63802f92cb0808ae962"
+      },
+      "crates/behavior-store/src/documents.rs": {
+        "object": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+        "bytes": 41686,
+        "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+      },
+      "crates/behavior-store/tests/replay.rs": {
+        "object": "dae1f6bdbe77592987fdfd45cf80dfd6b710bd36",
+        "bytes": 17277,
+        "sha256": "a9ef4a8489ff83f9d55c05aa116919506abc095a64e4a0b4d7fccb390ee06a03"
+      },
+      "crates/behavior-store/tests/command_replay.rs": {
+        "object": "08cfc4f522a4ab4dcf55a102928ae68de9cfdbe8",
+        "bytes": 5048,
+        "sha256": "be6791f269d83f5d889b9c9dd8836fc4f3c00f4d2ecb8ed00bbe0088d3e3d691"
+      },
+      "crates/behavior-store/tests/migration_store.rs": {
+        "object": "73fb28ee459130dbf7f318ecf11fc27d467494cb",
+        "bytes": 24349,
+        "sha256": "74b78ad6e479ee9fbf57bb89b1ee1cd28fa6f9bb6a23c8409394e20e2d89f569"
+      },
+      "crates/behavior-store/tests/migration_replay.rs": {
+        "object": "24898a662934d00fa26348537c7becf0bdde771e",
+        "bytes": 13363,
+        "sha256": "5c05ca803bd40194a8f693c6de9abe8b15528d4e8249885f0b729af4296b1e25"
+      },
+      "crates/behavior-store/tests/strict_profile_replay.rs": {
+        "object": "7c1fd0a63843a635f3a4cf759497951736535b0c",
+        "bytes": 83036,
+        "sha256": "e2c080bbfb601b2c0aa4686688ff2c4ceb6f091f9370edbbfe4eb8a875d591b7"
+      },
+      "crates/behavior-store/tests/session_protocol.rs": {
+        "object": "7e6379676e3e1db9f6e960ed90813f3de37e1e4d",
+        "bytes": 49458,
+        "sha256": "73d7947b1babffb0ba745349e3f15370594a0d47d5e4ac37f0f28dadc751b251"
+      },
+      "crates/behavior-store/tests/replay_evidence_authority.rs": {
+        "object": "29b571737fb32107a84729f57b19bdb07a88ce6e",
+        "bytes": 103000,
+        "sha256": "0f573096e00e08ae9bed57abbb614b94b4b6f27e5cbfdd6ad08cdd3f60441868"
+      },
+      "crates/behavior-store/tests/lifecycle_replay.rs": {
+        "object": "a4bfb3ee7c53a6eaf2261c6e4893f8094e96d440",
+        "bytes": 9043,
+        "sha256": "f2e52f43e3a53efd26881f7226bd456cab8fa1d0c1eb6714a10edf9cfd6759a9"
+      }
+    },
+    "complete_native_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "native": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "normal_reachable_blocks": {
+      "validate_range": 210,
+      "replay_data": 803,
+      "replay_behavior_with": 302,
+      "transitions": 29,
+      "audit_legacy": 114
+    },
+    "controls": [
+      "future endpoint bypass",
+      "previous record bytes bypass",
+      "range walk omits a returned position",
+      "reconstructed head bypass",
+      "data integrity failure promoted",
+      "observed facts mismatch accepted",
+      "archived behavior refusal accepted",
+      "legacy verification summary mismatch accepted",
+      "legacy authorization mismatch accepted"
+    ],
+    "capture": {
+      "bytes": 2110721,
+      "sha256": "d817d33133d7abf55dfee79555a81b2a893d2a83f94c75c416aaba5d4a2fe2fc"
+    },
+    "legacy_policy_capture": {
+      "bytes": 217,
+      "sha256": "3886fde97158b4915d6b72f53366442772e57269d08c6c135a4bc0f20aeb453f"
+    }
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "proof_roots": 4,
+    "axioms": [
+      "'ReleasePrefixReplay.sound' depends on axioms: [propext]",
+      "'ReleasePrefixReplay.exactLength' depends on axioms: [propext, Quot.sound]",
+      "'ReleasePrefixReplay.accepted' depends on axioms: [propext]",
+      "'ReleasePrefixReplay.exactEmpty' depends on axioms: [propext]"
+    ],
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 4 roots and their declaration dependencies",
+      "Selected closure contained 1485 declarations"
+    ],
+    "rejected_substituted_proof": true,
+    "expected_types_and_examples_checked": true,
+    "proof_files": {
+      "PrefixReplay.lean": "006068b3c94912ea8ae166937d5dc0428d85ad72349cadd407a817d62a5c1c17",
+      "ExpectedPrefixReplay.lean": "c5de22c0254a63daec9e82b31535b02d843debc15d5168c429bedffd80e578f2",
+      "ReplayPrefixReplay.lean": "faa25a3b3ae47275a50349cef7f189b29ad82c97d5cdfffbdbb526df0431d09b"
+    }
+  },
+  "lean_executable": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+  "test_total": 139,
+  "test_ignored": 3,
+  "archive": {
+    "bytes": 134340,
+    "sha256": "695aee84c2aae561b12317cf194da1381c9bcdcd4ed5fb16de9f20282e4b1076"
+  },
+  "files": {
+    "native/acquire.py": {
+      "bytes": 2022,
+      "sha256": "5035cd86e9467cc32b9760fb481a339af52a52d74864084a8c5d1ea415e42277"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/lean/ExpectedPrefixReplay.lean": {
+      "bytes": 1485,
+      "sha256": "c5de22c0254a63daec9e82b31535b02d843debc15d5168c429bedffd80e578f2"
+    },
+    "native/lean/PrefixReplay.lean": {
+      "bytes": 2856,
+      "sha256": "006068b3c94912ea8ae166937d5dc0428d85ad72349cadd407a817d62a5c1c17"
+    },
+    "native/lean/ReplayPrefixReplay.lean": {
+      "bytes": 3045,
+      "sha256": "faa25a3b3ae47275a50349cef7f189b29ad82c97d5cdfffbdbb526df0431d09b"
+    },
+    "native/lean/kernel-replay.json": {
+      "bytes": 1091,
+      "sha256": "e3ed6506cbb163a0a99fe9876c9e9cabd7e983f6e59b48e2a72b5a4c4b7cba8c"
+    },
+    "native/lean/reproduce.py": {
+      "bytes": 2349,
+      "sha256": "1efa960cbb5c27d8acecdb81f40adebbf9cb666c2bb1c35015defab823cd2e8f"
+    },
+    "native/legacy-policy.ir.txt": {
+      "bytes": 217,
+      "sha256": "3886fde97158b4915d6b72f53366442772e57269d08c6c135a4bc0f20aeb453f"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/prefix-checks.json": {
+      "bytes": 941,
+      "sha256": "d2253e34cce56129017565aa3f461664969396bdcd58fdd9a61c9394f704dd2e"
+    },
+    "native/prefix-native.ir.txt": {
+      "bytes": 2110721,
+      "sha256": "d817d33133d7abf55dfee79555a81b2a893d2a83f94c75c416aaba5d4a2fe2fc"
+    },
+    "native/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native/retest_replay.py": {
+      "bytes": 2819,
+      "sha256": "e5ff94e69d90877a0bdd50950f5236c6af9930b5d2089fbe98330421317e8e89"
+    },
+    "native/tests/command_replay.log": {
+      "bytes": 768,
+      "sha256": "1810770c0b8aef88c44370dc08ba80b0fe1bd7cdfc3115c39c46d259a9170fc4"
+    },
+    "native/tests/lifecycle_replay.log": {
+      "bytes": 696,
+      "sha256": "177481bc802e183265159e4bf3cc85ac811318ecc7308bedf94cf412f964f7a7"
+    },
+    "native/tests/migration_replay.log": {
+      "bytes": 764,
+      "sha256": "518c5e4fbf54cd13d7516d4cdba089d72d585d313cad828fdfa64a87b7ab17eb"
+    },
+    "native/tests/migration_store.log": {
+      "bytes": 1423,
+      "sha256": "5a1a6598655d3a7b74ffbed3069ab480401d4380ee4f47773063cd63657e6148"
+    },
+    "native/tests/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native/tests/replay.log": {
+      "bytes": 892,
+      "sha256": "2d3f871f065b433b63d394e313db1ae608e17b93242a2c7d19a7eb219697179b"
+    },
+    "native/tests/replay_evidence_authority.log": {
+      "bytes": 4635,
+      "sha256": "5263423bb01ee1ebf995d423d0eee4af328e049bd7ed5674b4ad49deb9424c9e"
+    },
+    "native/tests/session_protocol.log": {
+      "bytes": 2240,
+      "sha256": "d2c4e2bd829542191aa4f55d0e90bb9ff03b2c829a04a947aa5403793b3662ae"
+    },
+    "native/tests/strict_profile_replay.log": {
+      "bytes": 2640,
+      "sha256": "2255f7cbf3d0b7f975f14bff9054bbae451a702459a412a1da3faf79d93aa3f7"
+    },
+    "native/tests/test-receipts.json": {
+      "bytes": 5748,
+      "sha256": "e3cec031c92bfbf976bd6ec405e697fc53f644a9deee6d1f51d6dae4914ddb4a"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_prefix.py": {
+      "bytes": 23130,
+      "sha256": "698def72e1b63f46dbfa766b850272b0b84d5f821160b1ea57fd12dbb5535df3"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 3228,
+      "sha256": "c470d0fabff015160c09cf13880dd1b4c84bbd6b152efc8ff122a152e80b09c5"
+    }
+  }
+}

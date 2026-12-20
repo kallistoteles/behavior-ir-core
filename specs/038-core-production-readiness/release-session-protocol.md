@@ -32,3 +32,6 @@ Unpack the [replay archive](evidence/release-session-protocol/session-protocol-e
 and run `python3 -B protocol-replay/replay_protocol.py`. The output matches
 `protocol-replay/protocol-controls-final.json`. The [evidence index](evidence/release-session-protocol/session-protocol-evidence.json)
 binds both captures, the source spans and the native test log.
+
+The frozen range, behavior replay success and legacy evidence audit now have
+separate compiled route checks. [Origin-to-endpoint replay](release-prefix-replay.md)
