@@ -52,9 +52,40 @@ Direct Aeneas translation of this generic reader stopped on its function type.
 Run `python3 -B journal-refresh-scoped/verify_refresh.py` from the extracted
 archive and compare the output with `journal-refresh-scoped/refresh-checks.json`.
 
+## Exact transition serialization
+
+The pinned native compiler's intermediate representation covers eight
+normal-return paths through the transition writer and five decisions in the
+fallback validator. The writer selects retained bytes only after the Hashed
+input and envelope checks. The fallback constructs the original record and head,
+then requires closed decoding to reconstruct both before staging. Three altered
+routes were rejected.
+
+The retained-byte envelope has four checked entry outcomes and nine checked
+loop cases. They cover the eligible placeholder, ordered fields, exact record
+byte insertion, field separators and serialization errors. Two altered paths
+were rejected. The checks use the named JSON and Rust library operations.
+The broad translation of the writer hit its memory limit. Strict extraction
+of the envelope succeeded. Direct Aeneas translation stopped at an early
+return from the loop and the generic JSON callback. The archive retains
+both tool outcomes.
+
+An independent encoder reconstructed all 682 warmup and measured transition
+envelopes from the original reference observations and matched the actual
+published bytes. It also checked the canonical encoding, parent continuity
+and frozen file bindings for 976 entries across the six guest trials.
+
+[Serialization evidence archive](evidence/release-journal-serialization/journal-serialization-evidence.tar.xz) · [Checks and checksums](evidence/release-journal-serialization/journal-serialization-evidence.json)
+
+Extract the archive and run `python3 -B journal-refresh-scoped/verify_envelope.py`
+and `python3 -B journal-refresh-scoped/native-writer/verify_writer_ir.py`.
+The included `audit_published_journal.py` reproduces the byte comparison when
+given a completed run directory from the [qualification kit](evidence/release-candidate-qualification/qualification-kit.md).
+
 ## Release decision
 
-The source correspondence still needs the named codec and projection refinements,
-both transition serialization routes and the complete P1–P8 argument. Process-interruption
+The source correspondence still needs the retained-record producer, the named
+codec and projection refinements, complete initialization and support
+publication, and the complete P1–P8 argument. Process-interruption
 evidence comes from the test guest. Filesystem and storage survival must be
 qualified under the intended deployment interruption model. [Production release decision](release-candidate.md)
