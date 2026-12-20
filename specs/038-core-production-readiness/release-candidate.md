@@ -102,7 +102,7 @@ These are results for the observed guest conditions. [Original campaign](status-
   semantics across the supported language, verified reuse, Session authority,
   storage publication, observation delivery and origin-to-head replay. The
   later record-validation proof trial has a separate exact source tree.
-  [Correspondence requirements](contracts/correspondence.md) · [Checked Session publication and receipt routes](release-session-chain.md) · [Checked preparation and authorization routes](release-session-preparation.md) · [Checked recovery support routes](release-session-recovery.md) · [Checked restart routes](release-session-restart.md) · [Checked establishment and delivery routes](release-session-protocol.md) · [Checked migration protocol and support](release-migration-session.md) · [Record trial](status-725-current-record-projection.md)
+  [Correspondence requirements](contracts/correspondence.md) · [Checked Session publication and receipt routes](release-session-chain.md) · [Checked preparation and authorization routes](release-session-preparation.md) · [Checked recovery support routes](release-session-recovery.md) · [Checked restart routes](release-session-restart.md) · [Checked establishment and delivery routes](release-session-protocol.md) · [Checked migration protocol and support](release-migration-session.md) · [Checked migration restart](release-migration-restart.md) · [Record trial](status-725-current-record-projection.md)
 - On the intended deployment host, qualify the filesystem and storage under
   the claimed interruption model and run the complete frozen latency and recovery
   campaign. The gate requires every p95 at or below 65 ms. The host embeds the

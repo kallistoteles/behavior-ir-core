@@ -1,0 +1,493 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "model": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "normal_exits": {
+      "acceptedOriginal": 8,
+      "quarantinedOriginal": 4,
+      "refuseBeforeStore": 102,
+      "refuseStoreOutcome": 16,
+      "undeliveredRefusal": 2
+    },
+    "rejected_guards": {
+      "retained ID matches requested ID": 1,
+      "full retained parent equality": 2,
+      "exact original migration response bytes": 2,
+      "exact reproduced migration candidate": 2,
+      "exact prior record": 8,
+      "Store recognized original publication": 8,
+      "unpublished migration exact current source": 4
+    }
+  },
+  "native_process_checks": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "fixture": {
+      "bytes": 54375,
+      "sha256": "ccf845dc9ab6cd0d7e989bf831f544a2a557c047477d639987493d9ce6bb9aaf"
+    },
+    "probe_source": {
+      "bytes": 13854,
+      "sha256": "3be463eaa7aa6fd4bc56cc119fc6fddbf0731673a79849c31b297fa1c8843f00"
+    },
+    "rustc": {
+      "bytes": 656848,
+      "sha256": "0beece94b8c81cc784a21a1d556c5915275072e767d34d0d32276af329e97250"
+    },
+    "dependencies": {
+      "behavior_core": {
+        "bytes": 15364378,
+        "sha256": "13ab8388a850149236c4e24555de5bcc62e8c129faa5f2b4691d38e5280c50fc"
+      },
+      "behavior_store": {
+        "bytes": 13964750,
+        "sha256": "a071535af484dd5446a28f9540421e3e4721758265bcac4e49aa892f06155c63"
+      },
+      "behavior_verify": {
+        "bytes": 9922640,
+        "sha256": "86dc4de95065b3e09ae3bd122608902f33db275ab54120c21f4f0b85ff0de689"
+      },
+      "serde_json": {
+        "bytes": 2089702,
+        "sha256": "7c35c861c5a09b252b888ba988e6eb56639650957cc741aa78eb420e1e66d6c0"
+      }
+    },
+    "binary": {
+      "bytes": 14397336,
+      "sha256": "ef65f36260c68800ea0fafdf690e4ef7c3961d67a598ccfa87f1719785daa53e"
+    },
+    "compile_seconds": 7.247000165050849,
+    "cases": {
+      "legacy-accepted": {
+        "producer_exit": 86,
+        "producer_seconds": 0.058213211013935506,
+        "recovery_seconds": 0.025483503006398678,
+        "oracle": {
+          "bytes": 1363,
+          "sha256": "a0bd1649c39dc15f3566b4785ba23aa76f0566da6981aa1faba00f05e5657503"
+        },
+        "journals_before": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2822,
+            "sha256": "211776b2902fc61e366af34a2f034c22e06dbcb72c049cf80631de72e9a84869"
+          },
+          "journal-00000000000000000001.json": {
+            "bytes": 3199,
+            "sha256": "e15d61a7977d0e4666a5ccf185d0232cab497ea57f3733c39c4f9c0da48441be"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "969163573d92682d048f4c9328a7be0255a7bd89682b9aafefd2c765fe80f2c1"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "journals_after": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2822,
+            "sha256": "211776b2902fc61e366af34a2f034c22e06dbcb72c049cf80631de72e9a84869"
+          },
+          "journal-00000000000000000001.json": {
+            "bytes": 3199,
+            "sha256": "e15d61a7977d0e4666a5ccf185d0232cab497ea57f3733c39c4f9c0da48441be"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "969163573d92682d048f4c9328a7be0255a7bd89682b9aafefd2c765fe80f2c1"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "response": {
+          "bytes": 611,
+          "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+        }
+      },
+      "legacy-pending": {
+        "producer_exit": 86,
+        "producer_seconds": 0.04130685608834028,
+        "recovery_seconds": 0.03881537890993059,
+        "oracle": {
+          "bytes": 1363,
+          "sha256": "c4951de3ed478f33efe084a08d675643a73106180b08b8a1eb491377729423be"
+        },
+        "journals_before": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2822,
+            "sha256": "211776b2902fc61e366af34a2f034c22e06dbcb72c049cf80631de72e9a84869"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "969163573d92682d048f4c9328a7be0255a7bd89682b9aafefd2c765fe80f2c1"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "journals_after": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2822,
+            "sha256": "211776b2902fc61e366af34a2f034c22e06dbcb72c049cf80631de72e9a84869"
+          },
+          "journal-00000000000000000001.json": {
+            "bytes": 3199,
+            "sha256": "e15d61a7977d0e4666a5ccf185d0232cab497ea57f3733c39c4f9c0da48441be"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "969163573d92682d048f4c9328a7be0255a7bd89682b9aafefd2c765fe80f2c1"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "response": {
+          "bytes": 611,
+          "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+        },
+        "second_recovery": {
+          "seconds": 0.02585197694133967,
+          "oracle": {
+            "bytes": 1363,
+            "sha256": "a0bd1649c39dc15f3566b4785ba23aa76f0566da6981aa1faba00f05e5657503"
+          }
+        }
+      },
+      "legacy-refusal": {
+        "producer_exit": 86,
+        "producer_seconds": 0.04163517302367836,
+        "recovery_seconds": 0.022313153953291476,
+        "oracle": {
+          "bytes": 866,
+          "sha256": "3735f5b0e943ff91a1f08cf2d4b1ca317f83583199bd003b6ea464eb25c6f553"
+        },
+        "journals_before": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2822,
+            "sha256": "211776b2902fc61e366af34a2f034c22e06dbcb72c049cf80631de72e9a84869"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 22176,
+            "sha256": "03bfdb33715a0ab115dc9348799703adce85233597e52067244ab217a9bd41e4"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "journals_after": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2822,
+            "sha256": "211776b2902fc61e366af34a2f034c22e06dbcb72c049cf80631de72e9a84869"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 22176,
+            "sha256": "03bfdb33715a0ab115dc9348799703adce85233597e52067244ab217a9bd41e4"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "response": {
+          "bytes": 224,
+          "sha256": "67817b91b6c24a9e0c63921202e406552d60f3fd4334c6619169db6af9659b29"
+        }
+      },
+      "trusted-accepted": {
+        "producer_exit": 86,
+        "producer_seconds": 0.04608562309294939,
+        "recovery_seconds": 0.03033855406101793,
+        "oracle": {
+          "bytes": 1363,
+          "sha256": "55172515d9f5fba675b7cfc22507b6271ab1d486fad64637a7c30b99e1ed32c9"
+        },
+        "journals_before": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2871,
+            "sha256": "d75a894aa9369ce51e2e3dfb3c52b0d43a5df2a9dbb936a7bad6436de2ccd51b"
+          },
+          "journal-00000000000000000001.json": {
+            "bytes": 5740,
+            "sha256": "bddba3a1cce2eb94b53f65dae559094c8bbc43cb122ec7fd9226f7a825fddb17"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "5d0f8b76f07abd959fa2eb9ed992f086d31c1406df0ee4dc2a82d8bb81c56146"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "journals_after": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2871,
+            "sha256": "d75a894aa9369ce51e2e3dfb3c52b0d43a5df2a9dbb936a7bad6436de2ccd51b"
+          },
+          "journal-00000000000000000001.json": {
+            "bytes": 5740,
+            "sha256": "bddba3a1cce2eb94b53f65dae559094c8bbc43cb122ec7fd9226f7a825fddb17"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "5d0f8b76f07abd959fa2eb9ed992f086d31c1406df0ee4dc2a82d8bb81c56146"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "response": {
+          "bytes": 611,
+          "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+        }
+      },
+      "trusted-pending": {
+        "producer_exit": 86,
+        "producer_seconds": 0.0378126900177449,
+        "recovery_seconds": 0.03825336997397244,
+        "oracle": {
+          "bytes": 1363,
+          "sha256": "e01ad4837a2c0600c17f1fe3927beee09115883d3d126c98d945a25e45a5efaa"
+        },
+        "journals_before": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2871,
+            "sha256": "d75a894aa9369ce51e2e3dfb3c52b0d43a5df2a9dbb936a7bad6436de2ccd51b"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "5d0f8b76f07abd959fa2eb9ed992f086d31c1406df0ee4dc2a82d8bb81c56146"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "journals_after": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2871,
+            "sha256": "d75a894aa9369ce51e2e3dfb3c52b0d43a5df2a9dbb936a7bad6436de2ccd51b"
+          },
+          "journal-00000000000000000001.json": {
+            "bytes": 5740,
+            "sha256": "bddba3a1cce2eb94b53f65dae559094c8bbc43cb122ec7fd9226f7a825fddb17"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 24942,
+            "sha256": "5d0f8b76f07abd959fa2eb9ed992f086d31c1406df0ee4dc2a82d8bb81c56146"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "response": {
+          "bytes": 611,
+          "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+        },
+        "second_recovery": {
+          "seconds": 0.03035298699978739,
+          "oracle": {
+            "bytes": 1363,
+            "sha256": "55172515d9f5fba675b7cfc22507b6271ab1d486fad64637a7c30b99e1ed32c9"
+          }
+        }
+      },
+      "trusted-refusal": {
+        "producer_exit": 86,
+        "producer_seconds": 0.0379094360396266,
+        "recovery_seconds": 0.01965109398588538,
+        "oracle": {
+          "bytes": 866,
+          "sha256": "04d999f236f8cb5aeea959df541a583bfa77b3f4bda99e88d9ab0efff2caf2ab"
+        },
+        "journals_before": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2871,
+            "sha256": "d75a894aa9369ce51e2e3dfb3c52b0d43a5df2a9dbb936a7bad6436de2ccd51b"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 22176,
+            "sha256": "be8c3a791abff2b0dce1edbfa75844e7788fb37b420c48b7d7c942bd62bb0cd8"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "journals_after": {
+          "journal-00000000000000000000.json": {
+            "bytes": 2871,
+            "sha256": "d75a894aa9369ce51e2e3dfb3c52b0d43a5df2a9dbb936a7bad6436de2ccd51b"
+          },
+          "operation-migration-restart-release.json": {
+            "bytes": 22176,
+            "sha256": "be8c3a791abff2b0dce1edbfa75844e7788fb37b420c48b7d7c942bd62bb0cd8"
+          },
+          "writer.lock": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        },
+        "response": {
+          "bytes": 224,
+          "sha256": "67817b91b6c24a9e0c63921202e406552d60f3fd4334c6619169db6af9659b29"
+        }
+      }
+    }
+  },
+  "archive": {
+    "bytes": 828488,
+    "sha256": "9a5c4d4f7e865c78dfc158e58ef7438d03abfb2a79596b0f145958f7a1efa1fd"
+  },
+  "files": {
+    "attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "migration-restart-scoped/DirectReleaseSessionMigrationRestartScoped.stdout": {
+      "bytes": 868,
+      "sha256": "857e322fae4be55ad54cce4620b75509a74b0bcd3276afdd80470ffcdb6580eb"
+    },
+    "migration-restart-scoped/ReleaseSessionMigrationRestartScoped-receipt.json": {
+      "bytes": 2081,
+      "sha256": "79e328ebd7979589348506fa77a2638e2bd3f8e4a4f27a14a79e75f5d762c4e6"
+    },
+    "migration-restart-scoped/ReleaseSessionMigrationRestartScoped.llbc": {
+      "bytes": 39146269,
+      "sha256": "f1a588595700cb97b33f174794fec55ecd930f9022af5db228eb903bb05d5648"
+    },
+    "migration-restart-scoped/ReleaseSessionMigrationRestartScoped.stderr": {
+      "bytes": 1726,
+      "sha256": "91d1a660a1389d6a047cd54694c4afea2139e421eb85b9be0c751c0e3f266b40"
+    },
+    "migration-restart-scoped/check_migration_restart.py": {
+      "bytes": 10897,
+      "sha256": "e0057c5470a740f91367b15fa534c5797b07ee667dbbac66e5c6da21cd3903c7"
+    },
+    "migration-restart-scoped/check_restart_controls.py": {
+      "bytes": 2660,
+      "sha256": "c464ef826b444840c1b0eb4b3abf7bf102adecc5ec065984ceab6048f9b845df"
+    },
+    "migration-restart-scoped/migration-restart-checks.json": {
+      "bytes": 642,
+      "sha256": "92aaee82d98e6efaa84cbbd3428534ec13cb65d7c1dec894e861ac37e18602e6"
+    },
+    "migration-restart-scoped/migration_restart_probe.rs": {
+      "bytes": 6928,
+      "sha256": "7d5ae77005107faa03295af4e51c808c0d9a6c21ac5ed035b2be587229bb9915"
+    },
+    "migration-restart-scoped/process-probe/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "migration-restart-scoped/process-probe/legacy-accepted/expected.json": {
+      "bytes": 1363,
+      "sha256": "a0bd1649c39dc15f3566b4785ba23aa76f0566da6981aa1faba00f05e5657503"
+    },
+    "migration-restart-scoped/process-probe/legacy-accepted/original-response.json": {
+      "bytes": 611,
+      "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+    },
+    "migration-restart-scoped/process-probe/legacy-pending/after-pending.json": {
+      "bytes": 1363,
+      "sha256": "a0bd1649c39dc15f3566b4785ba23aa76f0566da6981aa1faba00f05e5657503"
+    },
+    "migration-restart-scoped/process-probe/legacy-pending/expected.json": {
+      "bytes": 1363,
+      "sha256": "c4951de3ed478f33efe084a08d675643a73106180b08b8a1eb491377729423be"
+    },
+    "migration-restart-scoped/process-probe/legacy-pending/original-response.json": {
+      "bytes": 611,
+      "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+    },
+    "migration-restart-scoped/process-probe/legacy-refusal/expected.json": {
+      "bytes": 866,
+      "sha256": "3735f5b0e943ff91a1f08cf2d4b1ca317f83583199bd003b6ea464eb25c6f553"
+    },
+    "migration-restart-scoped/process-probe/legacy-refusal/original-response.json": {
+      "bytes": 224,
+      "sha256": "67817b91b6c24a9e0c63921202e406552d60f3fd4334c6619169db6af9659b29"
+    },
+    "migration-restart-scoped/process-probe/process-result.json": {
+      "bytes": 11578,
+      "sha256": "afad341dbb89ffb20569a45e7f6a98af9381a493cfc0eef96975f51ba96672b0"
+    },
+    "migration-restart-scoped/process-probe/trusted-accepted/expected.json": {
+      "bytes": 1363,
+      "sha256": "55172515d9f5fba675b7cfc22507b6271ab1d486fad64637a7c30b99e1ed32c9"
+    },
+    "migration-restart-scoped/process-probe/trusted-accepted/original-response.json": {
+      "bytes": 611,
+      "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+    },
+    "migration-restart-scoped/process-probe/trusted-pending/after-pending.json": {
+      "bytes": 1363,
+      "sha256": "55172515d9f5fba675b7cfc22507b6271ab1d486fad64637a7c30b99e1ed32c9"
+    },
+    "migration-restart-scoped/process-probe/trusted-pending/expected.json": {
+      "bytes": 1363,
+      "sha256": "e01ad4837a2c0600c17f1fe3927beee09115883d3d126c98d945a25e45a5efaa"
+    },
+    "migration-restart-scoped/process-probe/trusted-pending/original-response.json": {
+      "bytes": 611,
+      "sha256": "0a45589144822c1ec0df422372043383740c69d8d25d9efca5dd9eb84df090b5"
+    },
+    "migration-restart-scoped/process-probe/trusted-refusal/expected.json": {
+      "bytes": 866,
+      "sha256": "04d999f236f8cb5aeea959df541a583bfa77b3f4bda99e88d9ab0efff2caf2ab"
+    },
+    "migration-restart-scoped/process-probe/trusted-refusal/original-response.json": {
+      "bytes": 224,
+      "sha256": "67817b91b6c24a9e0c63921202e406552d60f3fd4334c6619169db6af9659b29"
+    },
+    "migration-restart-scoped/read_migration_restart.py": {
+      "bytes": 4923,
+      "sha256": "1ae6e3644d0795d86e9ad9d5e33ed1c0eb960eb58a2410583901a7f5a0f26a9b"
+    },
+    "migration-restart-scoped/result-with-format.json": {
+      "bytes": 284,
+      "sha256": "63ef97f9c80383abcf76724daeb829fcf6b8555a9abbc1781560b655bc4505ca"
+    },
+    "migration-restart-scoped/run_process_probe.py": {
+      "bytes": 6928,
+      "sha256": "d0460665a18dfc9f6e3de370db72b2f35e49a6a1bfcaa379638239cd5944bb64"
+    },
+    "migration-restart-scoped/scope-with-format.json": {
+      "bytes": 2690,
+      "sha256": "5e58bc4a5a7a3480ba18a91f99fc0955784e15ad54307e5e9717b28142fe7815"
+    },
+    "migration-restart-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "recover-restart/check_restart.py": {
+      "bytes": 12797,
+      "sha256": "7797133bcf3e0d9e31db4d2539b7052852b9cbc8c1e9c5f9c6206eccc977f018"
+    },
+    "recover-restart/read_restart.py": {
+      "bytes": 14087,
+      "sha256": "8fb86452572177074240baff317363c061b0e816a303c059e7faa42d98608221"
+    },
+    "source-binding.json": {
+      "bytes": 572,
+      "sha256": "8a9f1e1dc9c1e95ffe5aecc16829d3e155eb748fa22ec95479c621afb69aa1e6"
+    }
+  }
+}
