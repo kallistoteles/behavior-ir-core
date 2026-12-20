@@ -34,6 +34,11 @@ def changed_json(path, change, saved):
     return altered(path, as_json, saved)
 
 
+def overlong_decode(report):
+    row = report['all_samples'][0]
+    row['decode_ns'] = row['complete_ns'] + 1
+
+
 def run(kit, original_resident, original_lifecycle, label, directory):
     options = (kit, original_resident, original_lifecycle, label)
     before = verifier.review(*options)
@@ -59,6 +64,8 @@ def run(kit, original_resident, original_lifecycle, label, directory):
             expect('removed final timing trial', 'frozen resident schedule differs')
         with changed_json(measured / 'work/case/result.json', lambda obj: obj.update(p95_ns=1), saved):
             expect('reported p95 inconsistent with retained timings', 'nearest-rank quantiles differ')
+        with changed_json(measured / 'work/case/result.json', overlong_decode, saved):
+            expect('operation steps exceed complete time', 'operation phases exceed complete time')
         with altered(measured / 'work/case/responses/response-0135.json', lambda data: data + b'\n', saved):
             expect('changed resident reply', 'original bytes differ at responses/response-0135.json')
         with changed_json(measured / 'restart-receipt.json', lambda obj: obj.update(exit=1), saved):

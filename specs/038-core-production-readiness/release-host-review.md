@@ -21,7 +21,9 @@ The reviewer checks the fixed workload and original product manifests against
 the extracted kit. It reads all five measured cases and the smoke case,
 including files and receipts from the repeated final case. It compares all
 eight observations for every retained operation and recalculates nearest-rank
-quantiles over the 128 measured operations per case. It checks each recovery
+quantiles over the 128 measured operations per case. The total product interval
+must cover decoding, preparation, durable commit with recovery support, and
+delivery including the sink flush. It checks each recovery
 receipt against the original response bytes and full history identity and
 reads every preserved Journal file in the 16 lifecycle cases. It checks the
 binding between the two runs, the recorded runtime, mount and CPU assignment.
@@ -32,11 +34,13 @@ binding between the two runs, the recorded runtime, mount and CPU assignment.
 | Extracted kit run | 3,721 | 6 | 16 | 63.063 ms |
 
 Both datasets contain 682 complete compared operations, including warmups
-and smoke. Eight controls changed the expected host, removed the repeated
+and smoke. Nine controls changed the expected host, removed the repeated
 case, changed p95, changed a resident reply, made a restart receipt fail,
-changed Journal bytes, changed a recovered reply or changed the recovery
-CPU declaration. All eight were rejected. The controls used private copies
-and the original dataset passed again afterwards.
+changed Journal bytes, changed a recovered reply, changed the recovery
+CPU declaration, or made one warmup decode take longer than the entire operation.
+The previous reviewer accepted the inconsistent timing record. The current reviewer
+rejects all nine controls. The original guest dataset and the separately extracted
+kit dataset both pass with their existing timings.
 [Original guest review](evidence/release-host-review/guest-host-review.json) · [Extracted kit review](evidence/release-host-review/packaged-host-review.json) · [Control results](evidence/release-host-review/host-review-controls.json) · [Control runner](evidence/release-host-review/test_host_review.py)
 
 The review establishes the consistency of the retained files and the scoped

@@ -1,5 +1,258 @@
 {
   "format": "core038.complete-performance-workload.v1",
+  "selected_release_campaign": {
+    "frozen_workload_already_in_use": true,
+    "production_host_qualification": "pending",
+    "subject": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "lock_and_source_inputs": {
+      "Cargo.lock": {
+        "bytes": 28176,
+        "sha256": "aefc6064e1356119d6969f1e3bf77bc30c525ecd6d8499e9b44b39e4dff85e15"
+      },
+      "flake.lock": {
+        "bytes": 1108,
+        "sha256": "ed16bd3f98b17e19e07d6ecafecdd20897024a170f7f3727ed6565c582a01bbe"
+      }
+    },
+    "kit": {
+      "path": "evidence/release-candidate-qualification/qualification-kit.tar.xz",
+      "bytes": 3199708,
+      "sha256": "482101e20dbe1bb6c875b1795d131f3171ce0a9466181867f30b184fb4dad7ea"
+    },
+    "endpoint": {
+      "bytes": 12720768,
+      "sha256": "f769e72c28b2850ddd88ef2626ebfcb14387d7f8099d960571f1b5b9cd33d2af"
+    },
+    "compiler": {
+      "version": "rustc 1.98.1 (48a229cea 2026-09-01)",
+      "binding": {
+        "bytes": 656848,
+        "sha256": "0beece94b8c81cc784a21a1d556c5915275072e767d34d0d32276af329e97250"
+      },
+      "flags": [
+        "opt-level=3",
+        "codegen-units=16",
+        "overflow-checks=on",
+        "strip=debuginfo",
+        "target-cpu=x86-64"
+      ],
+      "captured_endpoint_source": {
+        "bytes": 15766,
+        "sha256": "35a7dbf0512f7e61f2fc8e1e0561753addd2a143f3b1cd59ce1207b971bd8129"
+      }
+    },
+    "profile": {
+      "wire": "0.8",
+      "semantic": "CommandIntents",
+      "completion": "LegacySync",
+      "production_host": "x86_64 Linux and intended ext4 volume with documented durability assumptions",
+      "runner_profile": {
+        "bytes": 899,
+        "sha256": "74bcf55f3393249f7847bb4d991eb4b60de54bc2ee6140dbb3f47e5e71b0a9b1"
+      }
+    },
+    "runners": {
+      "qualify.py": {
+        "bytes": 4013,
+        "sha256": "307f4116a9c70ec46584013e9e16c282dea5bb4789d01c38aafc6af3bff47e59"
+      },
+      "measure.py": {
+        "bytes": 14433,
+        "sha256": "3adbad307b3e3bfe874e42bc1bd400b4c22b9787d6bbb3994692e4b2308353c8"
+      },
+      "qualify_lifecycle.py": {
+        "bytes": 12795,
+        "sha256": "1110b1a0ff3bdd4579ba8ce8123456a91f87ebf1c6084dcea52b06efac576c7c"
+      },
+      "nix-runtime-paths.txt": {
+        "bytes": 176,
+        "sha256": "dea0b1e5026ec6ea358c8136e2da970748f9c9a3816e234b9445374dfe59d445"
+      }
+    },
+    "scope": {
+      "affected_entities": 1,
+      "operation_sequence": [
+        "finish",
+        "activate"
+      ],
+      "require_all_eight_original_observations": true,
+      "p95_limit_ns": 65000000,
+      "quantiles": "nearest rank on all 128 post-warmup operations per measured trial"
+    },
+    "resident_trials": [
+      {
+        "cell": "smoke",
+        "population": 2,
+        "initial_history": 8,
+        "warmup": 0,
+        "measured": 2,
+        "latency_acceptance": false,
+        "expected_products": {
+          "file": "qualify191/expected/smoke.json",
+          "entries": 21,
+          "bytes": 3133,
+          "sha256": "87e64544ec191592a4989e104120c809c36ca5f6e1f803e5511f64f5206555f1"
+        }
+      },
+      {
+        "cell": "n2-h8",
+        "population": 2,
+        "initial_history": 8,
+        "warmup": 8,
+        "measured": 128,
+        "latency_acceptance": true,
+        "expected_products": {
+          "file": "qualify191/expected/n2-h8.json",
+          "entries": 692,
+          "bytes": 102292,
+          "sha256": "d648dc189825327caee5d088d13901f7ce381b7ec204ade8459e6fd9738ac6ea"
+        }
+      },
+      {
+        "cell": "n256-h8",
+        "population": 256,
+        "initial_history": 8,
+        "warmup": 8,
+        "measured": 128,
+        "latency_acceptance": true,
+        "expected_products": {
+          "file": "qualify191/expected/n256-h8.json",
+          "entries": 692,
+          "bytes": 103263,
+          "sha256": "590dc3bf3ea5c180cff95bff9f626660ef53175be727111bc753c1d8b8cc9230"
+        }
+      },
+      {
+        "cell": "n2-h128",
+        "population": 2,
+        "initial_history": 128,
+        "warmup": 8,
+        "measured": 128,
+        "latency_acceptance": true,
+        "expected_products": {
+          "file": "qualify191/expected/n2-h128.json",
+          "entries": 812,
+          "bytes": 120772,
+          "sha256": "85eae0834c25722811374b2916d3e20a32a1eb197275d4c4a60f5fb34e24e38c"
+        }
+      },
+      {
+        "cell": "n256-h128",
+        "population": 256,
+        "initial_history": 128,
+        "warmup": 8,
+        "measured": 128,
+        "latency_acceptance": true,
+        "expected_products": {
+          "file": "qualify191/expected/n256-h128.json",
+          "entries": 812,
+          "bytes": 121983,
+          "sha256": "475b12e769e9e89ca19011d9760f7179341a2f9b08f461ee91d1034728acad6f"
+        }
+      },
+      {
+        "cell": "n256-h8",
+        "population": 256,
+        "initial_history": 8,
+        "warmup": 8,
+        "measured": 128,
+        "latency_acceptance": true,
+        "expected_products": {
+          "file": "qualify191/expected/n256-h8.json",
+          "entries": 692,
+          "bytes": 103263,
+          "sha256": "590dc3bf3ea5c180cff95bff9f626660ef53175be727111bc753c1d8b8cc9230"
+        }
+      }
+    ],
+    "lifecycle_prefixes": {
+      "operations_after_establishment": [
+        1,
+        8,
+        32,
+        128
+      ],
+      "population_history_pairs": [
+        "n2-h8",
+        "n256-h8",
+        "n2-h128",
+        "n256-h128"
+      ],
+      "exact_original_reply_and_no_append": true
+    },
+    "time_intervals": {
+      "resident_product": [
+        "decode",
+        "prepare",
+        "commit_with_recovery",
+        "delivery_and_sink_flush"
+      ],
+      "reported_separately": [
+        "program_construction",
+        "analysis",
+        "journal_creation",
+        "history_acquisition",
+        "establishment",
+        "observation_comparison_audit",
+        "reference_execution",
+        "fresh_process_recovery",
+        "sampled_process_memory",
+        "journal_storage"
+      ],
+      "open": [
+        "complete admission channel measurements",
+        "separate observation and identity product costs",
+        "combined lifecycle matrix with competing writers, uncertainty and delivery failures",
+        "physical recovery on the intended deployment storage"
+      ]
+    },
+    "observed_guest_environments": [
+      {
+        "receipt": "evidence/release-host-review/guest-host-review.json",
+        "sha256": "99c2d05325cb162174889454fa932a4b1a5796cd570dd3cea22a376ecc868122",
+        "host_label": "guest-kvm-vdb-ext4",
+        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+        "kernel": "6.18.66",
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "worker_cpu": 4,
+        "controller_cpus": [
+          6,
+          7
+        ]
+      },
+      {
+        "receipt": "evidence/release-host-review/packaged-host-review.json",
+        "sha256": "0195bed68b4d858511b92c53198fd7706a891e05fd466ffe8806a4325d9df49d",
+        "host_label": "guest-kvm-vdb-ext4-packaged",
+        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+        "kernel": "6.18.66",
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "worker_cpu": 4,
+        "controller_cpus": [
+          6,
+          7
+        ]
+      }
+    ],
+    "historical_contract": {
+      "revision": "9390085c12f8b6d5083851bbee9ef5ec54ae0529",
+      "path": "specs/038-core-production-readiness/inputs/performance.json",
+      "sha256": "e00810760b49acd7ca2e8958d13bd22facb83642dd2c1a7660548b556f2f8dcc"
+    }
+  },
   "declared_before_new_measurements": true,
   "status": "Frozen workload/acceptance contract; complete harness source and execution still required. No SLO or production acceptance.",
   "source_parent": "533b7b2329c5746cf0146c3057662fe4427438cf",

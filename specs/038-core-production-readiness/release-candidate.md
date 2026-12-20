@@ -41,6 +41,12 @@ contains the exact endpoint executable, pinned Nix runtime identities, frozen in
 comparison runner. Use the [run instructions](evidence/release-candidate-qualification/qualification-kit.md)
 and [archive checksum](evidence/release-candidate-qualification/qualification-kit.sha256).
 
+The selected release campaign in the [performance input](inputs/performance.json)
+binds that kit to the candidate source, ordered trials, original product
+manifests, 65 ms p95 criterion and 1-, 8-, 32- and 128-operation recovery cases.
+The deployment environment is pending. The recorded guest CPU, kernel and
+mount describe the two completed guest campaigns.
+
 The full guest validation of the kit used worker CPU 4 and controller CPUs 6 and 7
 on `/dev/vdb` ext4. It matched 3,721 original product bindings and all six fresh
 restarts. The earlier CPU 0 miss remains part of the performance evidence.

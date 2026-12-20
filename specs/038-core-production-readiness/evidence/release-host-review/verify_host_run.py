@@ -33,7 +33,8 @@ MAX_BYTES = 32 * 1024**2
 LIMIT_NS = 65_000_000
 SETUP = ('program_ns', 'analysis_ns', 'journal_creation_ns', 'history_acquisition_ns', 'establishment_ns')
 PREFIX_PHASES = ('complete_ns', 'product_plus_audit_ns', 'total_with_reference_ns')
-PHASES = ('complete_ns', 'prepare_ns', 'commit_with_recovery_ns', 'delivery_ns',
+PRODUCT_PHASES = ('prepare_ns', 'commit_with_recovery_ns', 'delivery_ns')
+PHASES = ('complete_ns', *PRODUCT_PHASES,
           'audit_ns', 'reference_ns', 'product_plus_audit_ns')
 
 
@@ -168,10 +169,13 @@ def resident_case(resident, number, cell, config, original, endpoint, smoke_rest
               (previous is None or observed['before_history'] == previous) and
               observed['invocation'] == load(case, reply_path), f'complete observation differs for {name} row {index}')
         previous = row['history']
-        check(all(type(row[key]) is int and row[key] >= 0 for key in (*PHASES, 'total_with_reference_ns')) and
+        check(all(type(row[key]) is int and row[key] >= 0
+                  for key in (*PHASES, 'decode_ns', 'total_with_reference_ns')) and
               row['complete_ns'] > 0 and row['product_plus_audit_ns'] == row['complete_ns'] + row['audit_ns'] and
               row['total_with_reference_ns'] == row['product_plus_audit_ns'] + row['reference_ns'],
               f'timing interval differs for {name} row {index}')
+        check(row['decode_ns'] + sum(row[key] for key in PRODUCT_PHASES) <= row['complete_ns'],
+              f'operation phases exceed complete time for {name} row {index}')
     contract = load(case, 'restart-contract.json')
     check(raw['final_history'] == contract['head'] == previous and
           contract['operation_id'] == f'operation-{len(rows)-1:04}' and
