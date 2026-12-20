@@ -103,6 +103,40 @@ also contains the support checks. Run
 `python3 -B journal-refresh-scoped/native-writer/verify_support_ir.py`
 from the extracted directory.
 
+## Competing Session processes
+
+Two independently opened Session processes prepared against the same full
+history reference in each trial. The native harness used the frozen release
+libraries, the public Rust facade and the guest ext4 Journal. Each operation
+updated a counter and produced two identical command intents.
+
+| Schedule | Trials | Observed losing attempt |
+| --- | ---: | --- |
+| Different originals with either writer released first | 2 | Head moved |
+| Different originals with both writers released before waiting | 4 | State conflict |
+| Same original and operation ID | 2 | State conflict |
+| Different requests with the same operation ID | 2 | Support write refused |
+
+Exactly one event was published per trial. A fresh process recovered its
+original response and both command occurrences, with distinct occurrence
+identities and no new publication. All 46 Journal, recovery-support and lock
+files kept their original bytes. In all six trials with distinct operation
+IDs, the other writer's request remained in its original support record and
+recovery refused it against the competing event.
+
+A state conflict was observable even when the requests and operation ID were
+identical. Checked recovery under that ID recognized the already-published
+original and returned its response. The two ID-reuse trials with different
+requests preserved the accepted original's support.
+
+These process schedules supplement the injected interruption cases and the
+repository proof. The intended production storage and interruption model
+remain separate requirements. [Production release acceptance](release-acceptance.md)
+
+    python3 -B verify-journal-race.py journal-race-evidence.tar.xz journal-race-evidence.json
+
+[Verifier](evidence/release-journal-race/verify-journal-race.py) · [Evidence archive](evidence/release-journal-race/journal-race-evidence.tar.xz) · [Evidence index](evidence/release-journal-race/journal-race-evidence.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
