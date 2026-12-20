@@ -1,0 +1,115 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 45768,
+    "sha256": "ac5e289029bc1ac6e27d2f51ff2adbbb7073e08beffd0c5b673c4c92fda2c8e7"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 10 roots and their declaration dependencies",
+      "Selected closure contained 660 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "allows no evidence under a required policy": [
+        "ArchivedPolicy.lean:80:2: error: unsolved goals",
+        "ArchivedPolicy.lean:86:67: error: unsolved goals",
+        "ArchivedPolicy.lean:92:70: error: unsolved goals",
+        "ArchivedPolicy.lean:202:11: error: Application type mismatch: The argument"
+      ],
+      "drops the original authorization reference check": [
+        "ArchivedPolicy.lean:185:21: error: Application type mismatch: The argument",
+        "ArchivedPolicy.lean:202:36: error: Application type mismatch: The argument"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 1007,
+      "sha256": "231a6bb55895d417ea610a72576668e774a1bd4fc694bc2ff76272f55bec2a0e"
+    },
+    "lean/ArchivedPolicy.lean": {
+      "bytes": 8932,
+      "sha256": "ae4e532928a00243f1d962835a49c905a43bd245d702fe85707ff18a7224ed15"
+    },
+    "lean/ArchivedPolicyKernel.lean": {
+      "bytes": 3564,
+      "sha256": "8ece4de4875673d2c0170acf9b888940085a5a8dc40afdc27d180fbfbaf22fca"
+    },
+    "lean/ExpectedPolicy.lean": {
+      "bytes": 3518,
+      "sha256": "7fe782114dfa7b829e979a01ff40c9d6175951d822afdc9ee30a8fee203f48f2"
+    },
+    "native/check_policy.py": {
+      "bytes": 9292,
+      "sha256": "2807c195b54d64ec97ea66abad85907bc693a0f76eaf3511b77585a144e6ab16"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/policy-native.ir.txt": {
+      "bytes": 465081,
+      "sha256": "a402e7550443a6edcb5b537fb18c752f9c02fa97f3c22b90aa9490c96071300a"
+    },
+    "native/policy-native.json": {
+      "bytes": 460,
+      "sha256": "21604188fa42f2de5087c4a4067dfdeeceeb8d4872602a1e5254eb7d060669a6"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3569,
+      "sha256": "230b2c29ce626b33138abf8bbc8663ae5a23118aea33c9478317d78edb6555ea"
+    },
+    "tests/actual_v2_prepared_migration_has_empty_facts_and_matching_archive.log": {
+      "bytes": 191,
+      "sha256": "ed98f54a18aa5772668b75de9d6f558d7ce8f9cbd1b6a9f8fea427ac6a8a99da"
+    },
+    "tests/genuine_signed_08_behavior_replay_uses_the_archived_proof_manifest.log": {
+      "bytes": 192,
+      "sha256": "8fd639c6d2d719a6de29dd75c61cf8188853e1333e14a8c8144ea9399550ddda"
+    },
+    "tests/genuine_signed_08_history_data_replay_authenticates_original_evidence.log": {
+      "bytes": 195,
+      "sha256": "f58e0bfab70c519d295ecc7cc2b9cc6a2584c62b3c86e859628f77a7df190771"
+    },
+    "tests/migration_uses_the_same_trusted_relation_and_independent_context.log": {
+      "bytes": 190,
+      "sha256": "b2b97500edab0a57b25a91752dfa3ead3d44602c3a836efdda1671798db311f0"
+    },
+    "tests/receipts.json": {
+      "bytes": 2699,
+      "sha256": "deeabe4f4b96706088bae896b356367c84dbc6f65c9dfb1145a04972282a7ad0"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2710,
+      "sha256": "13b26e4b4560f6be83062c0e9af4b1aa7771314b14e3e3ab381fb2be2bba6e7d"
+    },
+    "tests/signed09_action_history_replays_without_rewriting.log": {
+      "bytes": 175,
+      "sha256": "3044b5aa99565a87c7e567ff8849b1a834ee3b2f1a02dfd2b2f33368185411d4"
+    },
+    "tests/signed10_action_and_migration_preserve_archive_replay_and_exact_recovery.log": {
+      "bytes": 198,
+      "sha256": "0c526b05bbc6a4face1e7d3e94c6ff8009348954ace18ef5a176c84a1cd79e71"
+    }
+  }
+}

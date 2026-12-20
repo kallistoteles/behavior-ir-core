@@ -9,6 +9,7 @@ The checks bind the compiled Rust replay paths to source
 | Range validation | The compiled walk starts at position zero under one captured head. It checks each position, the full parent state, the previous record identity and the resulting position. It validates the archived record before advancing and requires the complete reconstructed endpoint and both requested state references to match. |
 | Data and behavior reports | Successful data replay requires range validation and the exact reconstructed state. Behavior replay can work through a deferred data failure to locate a refusal. It can return success only after successful data replay and after exhausting the behavior walk. The action path checks the archived evaluation, observed facts, replay on recorded facts, reads and writes. The migration path requires the archived migration replay to succeed. |
 | Reference-index replay | Successful data replay precedes rebuilding the reverse-reference index. Replay checks the original sorted delta and the stored incoming buckets at the relevant historical positions. [Reference replay checks](#rebuilding-the-historical-reference-index) |
+| Archived policy | The event retains the genesis policy, original store and parent, canonical recorded time, and exact original authorization reference. [Archived policy checks](#checking-the-original-policy-and-authorization) |
 | Legacy Session evidence | The audit consumes the validated transition range. Action evidence is checked against its bundle. Migration evidence is located under the exact record identity and checked against the exact migration and parent. The compiled checks require the original verification summary and authorization reference. |
 
 The five compiler routes contain 1,458 reachable normal blocks. Nine changes
@@ -289,6 +290,37 @@ P7's complete archive and physical backend correspondence remains open.
 [Reproduction archive](evidence/release-reference-replay/reference-replay.tar.xz) ·
 [Manifest](evidence/release-reference-replay/reference-replay.json) ·
 [Verifier](evidence/release-reference-replay/verify-reference-replay.py)
+
+## Checking the original policy and authorization
+
+Range validation compares the event's policy and version with the
+original genesis policy. It compares the archived bundle identity and
+validates the recorded commit time. The action path also checks the
+bundle's evaluated parent and store. For trusted archives the candidate
+must name the same store, and the context is parsed under the execution
+policy in its trusted evidence.
+
+Actions and migrations use their respective authorization requirements.
+An archive with optional authorization and no supplied evidence must
+have an absent context and authorization reference. Supplied evidence
+is checked even under an optional policy. The trusted route checks
+the recorded time against the context, calls the existing archive
+validator and compares the resulting original authorization reference
+with the event. The reproduced decision and migration routes call the
+profiled checker with historical purpose.
+
+Ten Lean statements passed fresh kernel replay, with seven compiler
+controls and two changed model routes rejected. Six native tests from
+the locked Nix build passed. They cover original signed action and
+migration histories, exact recovery, independent context and migration
+preparation. This evidence checks policy selection and use of the
+archive validator. The model takes the existing parser, identities and
+validator as named operations. Complete policy verifier correspondence
+and P7 composition remain open.
+
+[Reproduction archive](evidence/release-archived-policy/archived-policy.tar.xz) ·
+[Manifest](evidence/release-archived-policy/archived-policy.json) ·
+[Verifier](evidence/release-archived-policy/verify-archived-policy.py)
 
 ## Fresh-process replay across a schema change
 
