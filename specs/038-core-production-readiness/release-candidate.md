@@ -153,6 +153,12 @@ These are results for the observed guest conditions. [Original campaign](status-
 
 ## Candidate verification
 
+A new checkout restored from the published corrected source archive passed all 13 quality
+gates and all five release checks in one locked offline run with an empty build target.
+All four package files matched the preceding qualified candidate byte for byte.
+The packed log and receipts can be checked with `python3 verify.py .` after extraction.
+[Fresh corrected-source reproduction](evidence/release-archived-uniqueness/continuous-locked-run.tar.gz)
+
 The full release check passed in a fresh checkout under the locked Nix
 shell with offline Cargo dependencies and an empty target directory. All
 13 canonical gates passed, including 1,797 workspace tests and 143
