@@ -450,3 +450,80 @@ open under P2 and P3.
 [Reproduction archive](evidence/release-query-fold/query-fold.tar.xz) ·
 [Manifest](evidence/release-query-fold/query-fold.json) ·
 [Verifier](evidence/release-query-fold/verify-query-fold.py)
+
+## Archived CommandIntents uniqueness replay
+
+The released v0.12.0 evaluator recorded one query per affected key when
+checking an inherited uniqueness invariant. In a historical CommandIntents
+decision the captured evidence also includes the complete parent universe.
+The previous Core038 candidate rejected 20 of 150 genuine v0.12.0 records.
+It fed those internal query observations to the input validator, which
+only recognizes query definitions declared in the module.
+
+The correction reconstructs historical standalone query observations from
+the validated parent universe. Replay compares the complete recreated
+decision with the original, including every query and its result. An
+archived input refusal retains its original submitted facts. The
+provider-backed path continues to establish observations from its historical
+provider and compare the complete result.
+
+The corrected Linux release CLI reproduced all 150 original records and
+returned byte-identical fresh decisions against the previous candidate
+in all 150 cases. The provider-backed public
+invocation route replayed 150 original invocation envelopes, and all 150
+fresh invocation envelopes matched the previous candidate byte for byte.
+The corrected package also matches all 433 cases in the previous public
+conformance campaign, including 122 follow-up replays. The rebound source
+inventory identifies one changed implementation file and the same 19
+schema documents.
+
+The uniqueness matrix includes entering and leaving filtered membership,
+simultaneous updates, creation, removal, replacement, and
+uniqueness nested under conjunction, negation and disjunction. An added
+regression test covers genuine allowed, denied and invalid archived
+records, a changed query result, and an omitted query.
+
+The compiled replay guard removes only the query section from the cloned
+request facts for a historical CommandIntents decision. The compiled
+return checks the original decision against the complete recreated value.
+A fresh Lean kernel checked eleven scoped statements about these decisions
+and the abstract exact comparison. The compiler route checks reject three
+changed routes, and the Lean checks reject three changed projection inputs
+and a substituted theorem proof.
+
+Re-extraction on the corrected tree matches nine prior scoped compiler
+groups byte for byte. Among the seven selected Core action-replay bodies,
+the correction changes `reproduce_decoded_record_for`. The updated guard
+and return checks above cover that function's changed boundary.
+The corrected endpoint's Store compiler output matches fourteen prior
+groups, including Journal publication, recovery support and archived
+action replay. Those groups use the same checked-overflow release
+profile. The comparison retains the four differences seen when compiling
+Store with the default Cargo release profile.
+
+The correction is commit `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` on
+the previous candidate. All 13 canonical gates and all five release checks
+passed for its tree. The first run reached determinism and stopped because
+the launcher had placed the built CLI outside the path expected by the
+script. The remaining gates ran after the target directory was restored
+to the expected path. The archive retains both runs along with the source
+patch, original records and exact comparisons.
+
+The corrected endpoint completed the frozen ext4 guest campaign. Its five p95 measurements were 23.973, 70.135, 23.173, 62.928, 58.630 ms. 4 of 5 met the 65 ms limit. The offline review matched 3,721 original products, including all eight observations for 682 operations, and checked 22 process restarts. Recovery matched the previous results for 280 archived interruption images and 10 negative controls.
+
+The controlled guest and archived images establish scoped recovery evidence.
+Physical interruption qualification on the intended device, complete source
+correspondence for P1–P8 and independent release acceptance remain open.
+The qualification kit uses the corrected endpoint and preserves the
+original workload and expected products byte for byte.
+
+[Qualification kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz) ·
+[Kit manifest](evidence/release-archived-uniqueness/kit-manifest.json) ·
+[Host result verifier](evidence/release-archived-uniqueness/verify_host_run.py)
+
+[Exact source checkout](evidence/release-archived-uniqueness/archived-uniqueness-source.tar.gz) ·
+[Source patch](evidence/release-archived-uniqueness/archived-uniqueness.patch) ·
+[Reproduction archive](evidence/release-archived-uniqueness/archived-uniqueness.tar.xz) ·
+[Manifest](evidence/release-archived-uniqueness/archived-uniqueness.json) ·
+[Verifier](evidence/release-archived-uniqueness/verify-archived-uniqueness.py) ·
+[v0.12.0 release](https://github.com/kallistoteles/behavior-ir-core/releases/tag/v0.12.0)

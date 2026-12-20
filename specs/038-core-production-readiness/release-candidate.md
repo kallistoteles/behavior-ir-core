@@ -1,11 +1,10 @@
 # Core release decision
 
-**Production release remains on hold.** The original candidate has a confirmed archived replay defect.
-The correction passed the targeted replay checks and the locked release check is in progress.
-The earlier qualification receipts below apply to the original tree. [Replay correction](release-archived-uniqueness.md)
+**Production release remains on hold.** Use corrected candidate `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` for the next acceptance run. Its locked release checks passed and it reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
-The same
-frozen binary passed all five latency cases in each of two controlled guest
+The corrected endpoint met the 65 ms p95 limit in 4 of 5 measured cases in the controlled ext4 guest. The highest measured p95 was 70.135 ms. The linked report includes the exactness and recovery results.
+
+The original frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
 65 ms limit. Earlier guest campaigns recorded latency misses. The open release
 gates are the complete P1–P8 correspondence, qualification on the intended
@@ -14,21 +13,18 @@ production host, and independent acceptance of the final evidence.
 The [release acceptance matrix](release-acceptance.md) maps all functional
 requirements and success criteria to the exact candidate and its evidence.
 
-The review candidate is source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
-`919aa091db78e3a2331f121c0ccd27f77c0e8010`. The quality, compatibility, package, recovery
-and latency evidence below refers to this candidate. [Source patch and qualification](status-720-archive-release-qualification.md)
+The original candidate was source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
+`919aa091db78e3a2331f121c0ccd27f77c0e8010`. Its qualification receipts remain linked below. [Source patch and qualification](status-720-archive-release-qualification.md)
 
 ## Reproduce the candidate
 
-Download the [candidate source archive](evidence/release-candidate-source/candidate-source.tar.gz).
+Download the [corrected source archive](evidence/release-archived-uniqueness/archived-uniqueness-source.tar.gz).
 The included script verifies the pack and creates a clean, shallow checkout of the
-exact candidate, including its original commit and all 1,683 tracked files. Git and
+exact candidate, including the corrected commit and all 1,687 tracked files. Git and
 Python 3.11 or later are sufficient for restoration. The build uses the pinned Nix shell.
-[Restore script](evidence/release-candidate-source/restore-source.py) · [Source manifest](evidence/release-candidate-source/source-manifest.json)
-
 ```sh
 mkdir core-candidate-inputs
-tar -xzf candidate-source.tar.gz -C core-candidate-inputs
+tar -xzf archived-uniqueness-source.tar.gz -C core-candidate-inputs
 python3 core-candidate-inputs/restore-source.py core-candidate
 cd core-candidate
 nix develop --no-write-lock-file --command bash scripts/release-check.sh ../core-candidate-dist
@@ -47,19 +43,23 @@ nix develop --offline --no-write-lock-file --command bash -c 'rustc --version &&
 The initial guest offline preflight stopped at a missing stage0 bootstrap
 source. After fetching from the signed Nix cache, the unchanged flake opened
 offline on x86-64 Linux. Nix verified all 99 paths referenced by the shell
-profile. The complete release check also passed from that shell in a new
-checkout restored from the same archive.
+profile. The corrected candidate passed the release checks with the same locked inputs.
 
 [Offline toolchain log](evidence/release-nix-closure/offline-toolchain.log) ·
 [Store verification](evidence/release-nix-closure/store-verify.log) ·
 [Closure manifest](evidence/release-nix-closure/closure.json)
 
 Use a new output directory. Compare the package with the
-[qualified checksums](evidence/archive-release-qualification720/SHA256SUMS).
+[corrected checksums](evidence/release-archived-uniqueness/SHA256SUMS) and
+[build manifest](evidence/release-archived-uniqueness/release-manifest.json).
 The build version is `0.16.0`. The existing `v0.16.0` release tag identifies older
 source. Use the full candidate commit above to identify this build.
 
 ## Run the frozen campaign on the deployment host
+
+Extract the [corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz) and follow its included README. Use the [corrected host verifier](evidence/release-archived-uniqueness/verify_host_run.py) to review both output directories. [Kit manifest](evidence/release-archived-uniqueness/kit-manifest.json)
+
+## Qualification history for the original candidate
 
 Use the [portable qualification kit](evidence/release-cold-host-runtime/qualification-kit.tar.xz)
 with its [run instructions](evidence/release-cold-host-runtime/qualification-kit.md)
@@ -210,9 +210,10 @@ check. [Recovery through delivery](release-session-restart.md#recovery-through-d
 
 ## Finish the production release
 
-Keep the frozen source, LegacySync contract and 65 ms p95 gate as the
-review baseline. The next performance verdict comes from the intended
-deployment host.
+Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
+run. Preserve LegacySync, the original observation contract and the 65 ms p95 gate.
+The qualification kit now contains the endpoint compiled from the corrected tree.
+Run it on the intended deployment host. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay) · [Corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz)
 
 | Open item | Evidence required to close it |
 | --- | --- |

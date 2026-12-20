@@ -19,8 +19,7 @@ The regression failed before the correction and passed afterward.
 All 101 tests in the six targeted suites passed. A separate CLI built
 from the corrected tree reproduced every original decision in the 150-case
 matrix and returned byte-identical fresh decisions against the original
-candidate. The locked full release check and the rebuild of the
-qualification endpoint are in progress.
+candidate. The locked full release check passed, and the packaged CLI reproduced the same matrix. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay).
 
 The correction is commit `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`
 and tree `3071b6b162bee496eb075737a2b9c31be7c64d3d`.
