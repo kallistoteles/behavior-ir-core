@@ -118,6 +118,18 @@ These are results for the observed guest conditions. [Original campaign](status-
 
 ## Candidate verification
 
+A fresh checkout restored from the published archive passed all 13
+unchanged canonical gates using the pinned, installed toolchain and a
+new Cargo target with locked offline dependency archives. It matched
+Stage 720 on all gate counts, including 1,797 workspace tests and
+143 external consumer tests. The candidate tree, lockfiles and gate
+script rechecked unchanged after the run. The separate offline Nix
+bootstrap and independent production acceptance remain open.
+
+[Canonical log](evidence/release-fresh-quality/canonical.log) ·
+[Run receipt](evidence/release-fresh-quality/receipt.json) ·
+[Receipt verifier](evidence/release-fresh-quality/verify-quality.py)
+
 - All 13 canonical gates passed. The workspace passed 1,797 tests, and the
   external consumer passed 143. The public record comparison reproduced all
   5,132 original results. [Quality and compatibility](status-720-archive-release-qualification.md)
