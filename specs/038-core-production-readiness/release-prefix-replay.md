@@ -36,6 +36,34 @@ test receipts. Extract it and run `python3 -B native/verify_prefix.py`. The
 [evidence index](evidence/release-prefix-replay/prefix-replay-evidence.json)
 records the source bindings and the Lean version for the kernel replay.
 
+## Reconstructing the initial world for replay
+
+The frozen replay reconstructs the live keys and every previously used
+identity from the original genesis and events through the requested
+starting position. The compiled checks show that creation adds to both
+sets, removal changes the live set, and every live version is requested
+at the exact starting position. A missing event or version refuses the
+reconstruction.
+
+Replay reads only the schema history through that position. Each stored
+version selects its declaration under the schema in force at the
+version's own creation position. An introduction at that position is
+included. A later introduction cannot affect the lookup, and a missing
+declaration in the selected schema does not inherit from an older one.
+
+Twelve Lean roots passed fresh kernel replay. The model establishes exact
+live rows and lifetime membership under the native iterator and version
+lookup premises. Six compiled-route mutations and two modeled membership
+mutations were refused. Five focused tests from the locked Nix build
+passed, including equal-content histories with distinct lifetime facts
+and Session refusal of a different valid branch. This covers the starting
+world and declaration selection. P7 still requires the complete native
+data, behavior and policy relation.
+
+[Reproduction archive](evidence/release-replay-initial/replay-initial.tar.xz) ·
+[Manifest](evidence/release-replay-initial/replay-initial.json) ·
+[Verifier](evidence/release-replay-initial/verify-replay-initial.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under

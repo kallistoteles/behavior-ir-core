@@ -1,0 +1,117 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 89776,
+    "sha256": "80bd42fc34c532a8532fc523a04836a1d9fac7ddd6c89224da089734dd97aa83"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 12 roots and their declaration dependencies",
+      "Selected closure contained 773 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "creation omits the lifetime registry": [
+        "ExactUniverse.lean:29:18: error: Application type mismatch: The argument",
+        "ExactUniverse.lean:91:78: error: unsolved goals"
+      ],
+      "removal leaves its row live": [
+        "ExactUniverse.lean:34:9: error: Application type mismatch: The argument",
+        "ExactUniverse.lean:91:78: error: unsolved goals"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 832,
+      "sha256": "60c45e945783c629b3948809c0d73f584a0726bdc82f68c77085f9449b8a794b"
+    },
+    "lean/CapturedUniverse.lean": {
+      "bytes": 251,
+      "sha256": "1aa207c8cd672e13d126be1d4515946ddf07b96cadb65d889ac91adb8f18dded"
+    },
+    "lean/ExactUniverse.lean": {
+      "bytes": 4610,
+      "sha256": "ae51711f21fb91d457bb479d06f17cbd23ce330884274b42c43095b5b8712251"
+    },
+    "lean/ExpectedUniverse.lean": {
+      "bytes": 2118,
+      "sha256": "d3524117bb7efa0a0da13ad6ef4edd6dd7b691e724dd71cea4ffcd38839c8931"
+    },
+    "lean/ReplayUniverse.lean": {
+      "bytes": 5353,
+      "sha256": "0fb6fd8f4f280472020d4c1120de482a1e144431058625693da2dcf2f57950d2"
+    },
+    "lean/ReplayUniverseKernel.lean": {
+      "bytes": 3462,
+      "sha256": "9af11dd34589ddba45b2873ae8c02131b7b4fd751932a25244a6b5395c6c3b61"
+    },
+    "native/check_initial.py": {
+      "bytes": 7147,
+      "sha256": "e774e8d1358b47e23bd25f67b9f6fde3ddd8d847b5e305da27120fa49c5fa369"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/initial-native.ir.txt": {
+      "bytes": 1390859,
+      "sha256": "0f6078009663f049e72e23af47190a64e7cccab82d0663ab06a6f5e1b2533d55"
+    },
+    "native/initial-native.json": {
+      "bytes": 1252,
+      "sha256": "132d7f2cd4844e9b42771d70f8d7261f21c73c966cf373089ec6a02b534d1240"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3896,
+      "sha256": "83adb832eeb22b0cb08873b5a48bf3cd39fbb7a24c8e1886080d9f6f8aa60d66"
+    },
+    "tests/accepted_snapshot_universe_matches_history.log": {
+      "bytes": 168,
+      "sha256": "f077685a995ecfae4d4b1c257115b231e56ead09a6fdcacc89628c6bc74c66a2"
+    },
+    "tests/accepted_snapshot_used_matches_retired_identity_history.log": {
+      "bytes": 181,
+      "sha256": "1d58fdc57eeb3f631bb79f7078b6d140f5928555127f16aa020abcd68ce43ac9"
+    },
+    "tests/equal_state_content_at_another_history_position_keeps_distinct_identity_lifetime.log": {
+      "bytes": 206,
+      "sha256": "5deb2c2566b6e75670c78c9d1e6626201fb1431e192211dc6afcf9826bfb0335"
+    },
+    "tests/establishment_rejects_another_valid_branch_with_the_same_state_and_position.log": {
+      "bytes": 201,
+      "sha256": "f740f7da33160d09b4efa9cfc1016f6a9e36e6aac5c0dbfbd1e9c568b694349e"
+    },
+    "tests/receipts.json": {
+      "bytes": 2265,
+      "sha256": "b1cc773352723f87752e822921473e7bb5ebbc4fbf3eb6b4e33635a871120ff6"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2588,
+      "sha256": "d1209cc88f87055f336ecb4f5df8cb2165008341115bbe494ca04d085f0eb91f"
+    },
+    "tests/same_content_at_different_positions_keeps_distinct_lifetime_facts.log": {
+      "bytes": 191,
+      "sha256": "9a13f627d22945d9fe64abae7a6bb6229b725dee62a86c6c1d23a4926230c1d6"
+    }
+  }
+}
