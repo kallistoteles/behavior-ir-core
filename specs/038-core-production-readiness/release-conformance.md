@@ -365,3 +365,43 @@ remain open under P1 and P2.
 [Reproduction archive](evidence/release-standalone-read/standalone-read.tar.xz) ·
 [Manifest](evidence/release-standalone-read/standalone-read.json) ·
 [Verifier](evidence/release-standalone-read/verify-standalone-read.py)
+
+## Read projection order and failed rows
+
+The selected compiler routes sort query members by string identity before
+walking the result. They walk projected items in the admitted sequence,
+encode successful items, and append a completed object only after the
+item loop finishes. A failed item restores the previous candidate and
+returns through the error path. The empty and successful query paths
+restore that candidate and return one array. A bound projection returns
+one object. Both successful paths insert the identity under `id`.
+
+The read evaluator passes the complete projected value to the result
+record or passes a single evaluation reason. Both branches reach derived
+and observed record assembly. The record tests cover LegacySync and
+CommandIntents conventions, including the first member and item in
+LegacySync diagnostics and the corresponding overflow operands in
+CommandIntents reason details.
+
+The locked release candidate and the earlier published CLI returned
+the same exit status and byte-identical complete record in all 252
+public cases. Independent expectations checked 176 values and 76
+evaluation errors, including sorted and empty queries, filtering, item
+order and a failed row after an earlier completed row.
+
+A fresh Lean kernel checked eleven statements about the extracted keys
+and abstract row and item traversal. The compiled check also rejected
+five changed branches or operations. An isolated Rust recompilation
+changed the query identity key to `member`. The extracted key then
+failed the original Lean statement, while the bound identity key stayed
+`id`.
+
+The check covers the selected normal compiler routes and the stated
+row and item model. It uses admitted queries, member ordering,
+expression results, encoding and map behavior at those boundaries.
+Whole-language execution and public observation correspondence
+remain open under P2 and P6.
+
+[Reproduction archive](evidence/release-read-projection/read-projection.tar.xz) ·
+[Manifest](evidence/release-read-projection/read-projection.json) ·
+[Verifier](evidence/release-read-projection/verify-read-projection.py)
