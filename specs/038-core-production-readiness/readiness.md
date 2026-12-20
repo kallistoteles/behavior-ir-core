@@ -4,7 +4,7 @@
 
 The portable qualification kit passed all five frozen cases on guest CPU 4, with a highest p95 of 61.422 ms. All 3,721 original product bindings and all six fresh restarts matched. The earlier guest failures, complete source correspondence and physical deployment qualification remain open. [Release decision and qualification kit](release-candidate.md)
 
-The frozen release source now has checked normal-return commit and retry routes. Six kernel statements cover 90 structured IR cases, three altered guards are rejected, and 126 existing native tests pass. Whole P4 remains open at the actual head and Store attempt boundaries. [Session entry checks](release-session-entry.md)
+The frozen release source now has checked Session commit, retry, exact-head, Store-attempt and acceptance routes. Twenty-one kernel statements cover 315 structured IR cases, including all 32 history-coordinate combinations. Nine altered control flows are rejected and 126 existing native tests pass. Store callbacks, additional Session paths and whole P4 remain open. [Session publication and receipt checks](release-session-chain.md)
 
 Stage 731 checks the exact current-record reason scan and its first error on the isolated Rust trial. Twenty statements replay in a fresh kernel, 5,498 complete record cases match, and scoped Clippy passes. Three application phase contracts remain. [Ordered current-record reasons](status-731-current-record-reasons.md)
 

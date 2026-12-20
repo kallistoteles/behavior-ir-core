@@ -33,6 +33,8 @@ protocol, Session documents, replay authority, migration response and the
 journal backend. The tests exercise failed and uncertain publication,
 retry, authorization and recovery through the existing public paths.
 
+The [Session publication and receipt checks](release-session-chain.md) extend this evidence through the exact-head, attempt and acceptance phases on the same release source.
+
 The [evidence index](evidence/release-session-entry/session-entry-evidence.json)
 binds the [replay archive](evidence/release-session-entry/session-entry-evidence.tar.xz)
 to the captured IR, six checked statements, negative controls and native receipts.
