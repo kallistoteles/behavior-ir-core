@@ -527,3 +527,25 @@ original workload and expected products byte for byte.
 [Manifest](evidence/release-archived-uniqueness/archived-uniqueness.json) ·
 [Verifier](evidence/release-archived-uniqueness/verify-archived-uniqueness.py) ·
 [v0.12.0 release](https://github.com/kallistoteles/behavior-ir-core/releases/tag/v0.12.0)
+
+### Archived binding refusals and missing parent facts
+
+A standalone v0.7 decision from the published v0.12.0 evaluator can refuse two
+state bindings to the same entity and omit the parent universe. The original
+CLI and both 038 candidates refused standalone replay of that decision because
+the recorded input lacked the complete parent. The refusal predates the
+uniqueness correction.
+
+The corrected native Core reproduced the exact archived decision bytes with
+the complete original parent supplied through the historical fact provider.
+It refused both a missing parent and a changed parent. The public invocation
+envelope from the same historical release carries the original binding
+refusal and replays successfully. The current v0.8 standalone decision retains
+the complete parent and replays successfully using that evidence.
+
+Do not treat an omitted parent as an empty world or infer a historical parent
+from the two recorded bindings. Exact reproduction of this standalone decision
+requires the original parent from an independent source. Preserve invocation
+envelopes when the original caller used the invocation interface.
+
+[Original files, native probe and results](evidence/release-archived-uniqueness/archived-binding-boundary.tar.gz)
