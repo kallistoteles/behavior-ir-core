@@ -48,3 +48,5 @@ validation dependency under immutable history. [Schema continuity](release-store
 
 Seed validation and the history and codec helpers remain dependencies.
 Whole P1–P8 correspondence and deployment qualification remain open. [Production release decision](release-candidate.md)
+
+The captured history lookup and retained record checks cover the named local history dependency. [Captured history and retained record reuse](release-captured-history.md)

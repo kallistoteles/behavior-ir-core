@@ -1,0 +1,199 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "sourceBinding": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-store/src/store.rs": {
+        "object": "e813e76948b8f85911ea46e0253f92b0b9680856",
+        "bytes": 155591,
+        "sha256": "f33c66b1684b96415cec68d902edcd3b19cd4a14ef57a63802f92cb0808ae962"
+      },
+      "crates/behavior-store/src/documents.rs": {
+        "object": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+        "bytes": 41686,
+        "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+      },
+      "crates/behavior-store/tests/history_integrity.rs": {
+        "object": "fa389c5a20d17efa953c186ca296e13cf0279b25",
+        "bytes": 8434,
+        "sha256": "bae303f7c95f5e417b8a9b529c248d09109074a24273ac79b1d7ca0f8d6c8990"
+      },
+      "crates/behavior-store/tests/history_identity_reuse.rs": {
+        "object": "4d8671ab0ff989d7c0edfea8492a35cbff2f0261",
+        "bytes": 12005,
+        "sha256": "6aff1062d20b74ffd9d29dbae5172a44e5bfe24bf06aee04bcd3aba001443440"
+      },
+      "crates/behavior-store/tests/proof_version_history.rs": {
+        "object": "4681d70fa286ed565b047b7c95de6a976e49239b",
+        "bytes": 18245,
+        "sha256": "2ec2ed76c3ddf3342b56378efdd24b9eaa4490780cfd75b106b710ac0ac2eb26"
+      }
+    },
+    "complete_native_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "checks": {
+    "captured-history": {
+      "source": {
+        "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+        "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+      },
+      "model": {
+        "nativeReachableBlocks": 144,
+        "refusalDestinationsChecked": 19,
+        "successSites": 1
+      },
+      "controls": [
+        "history lookup cannot exceed the captured head",
+        "legacy origin must read the persisted seed value",
+        "historical parent must be freshly acquired",
+        "event must match the exact parent record identity",
+        "captured head state must match",
+        "captured head record must match"
+      ],
+      "capture": {
+        "bytes": 191238,
+        "sha256": "9b190d1bf45064f6119221170b7112545f7e655960ddb3ff6c3dae67d12db782"
+      },
+      "complete_ir": {
+        "bytes": 38173226,
+        "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+      }
+    },
+    "retained-history": {
+      "source": {
+        "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+        "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+      },
+      "model": {
+        "wholeRecordFields": 16,
+        "matchingPredicates": 3,
+        "cacheEffectsChecked": 3
+      },
+      "controls": [
+        "different owners require complete record equality",
+        "unmatched history requires an actual kind check",
+        "cache identity requires a matching complete record",
+        "at capacity the oldest entry must be removed"
+      ],
+      "captures": {
+        "retained-history.ir.txt": {
+          "bytes": 83031,
+          "sha256": "29560162192793d4dde5edbc7216cf395a723f60c872d31d2403a24012ff16fb"
+        },
+        "transition-record-equality.ir.txt": {
+          "bytes": 90037,
+          "sha256": "9230f3b55bacd222d3172d1b1ce23ab4b19c1d8680229bcbd923fef55daf8ffb"
+        }
+      },
+      "complete_ir": {
+        "bytes": 38173226,
+        "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+      }
+    }
+  },
+  "solver": {
+    "version": "Z3 version 4.16.0 - 64 bit",
+    "bytes": 37432592,
+    "sha256": "cb263da4d94f48e2ab4c7d56dc1583a7ccd6ad795fcee59c97e1a91482c79fc8"
+  },
+  "nativeTestExecutions": 41,
+  "archive": {
+    "bytes": 38524,
+    "sha256": "5660948649587da49953298f5238ccc3f804ed34b80eb53fa289513cbea0c87c"
+  },
+  "files": {
+    "native-writer/acquire.py": {
+      "bytes": 2022,
+      "sha256": "5035cd86e9467cc32b9760fb481a339af52a52d74864084a8c5d1ea415e42277"
+    },
+    "native-writer/captured-history-checks.json": {
+      "bytes": 811,
+      "sha256": "2322eac906c4f706cc202a543694041b689b74b11f06557a3e53f3b97becd5ab"
+    },
+    "native-writer/captured-history.ir.txt": {
+      "bytes": 191238,
+      "sha256": "9b190d1bf45064f6119221170b7112545f7e655960ddb3ff6c3dae67d12db782"
+    },
+    "native-writer/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native-writer/history-native/archived_profiles.log": {
+      "bytes": 1481,
+      "sha256": "e41a699f33a8cc73dcf0055eeac5edbcfb8a8f7660a5f3a2200169dd1638b74a"
+    },
+    "native-writer/history-native/history_integrity.log": {
+      "bytes": 1177,
+      "sha256": "e22e2ad234ec81734ccca50034962eca034f16bd905ad7286618194832d168bf"
+    },
+    "native-writer/history-native/identity_counters.log": {
+      "bytes": 1554,
+      "sha256": "ae5df2f3e513a3b9fe8a7f4f53bc613f1394565dc090f3407e945e4badefb69a"
+    },
+    "native-writer/history-native/identity_reuse.log": {
+      "bytes": 1032,
+      "sha256": "04d44bebc91362fe0aa695234bbd745aec7aadfd1026b680fbbc14c6a9bb01dd"
+    },
+    "native-writer/history-native/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native-writer/history-native/test-receipts.json": {
+      "bytes": 3039,
+      "sha256": "f533362dffc59f2a072ea5cbeae71f5c29e0153f556c38af903616873b05fe86"
+    },
+    "native-writer/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native-writer/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native-writer/retained-history-checks.json": {
+      "bytes": 930,
+      "sha256": "6d7585f7b9cba4579dd2237f3dedbf034a49eb64651455bf70396a2bd168dbcc"
+    },
+    "native-writer/retained-history.ir.txt": {
+      "bytes": 83031,
+      "sha256": "29560162192793d4dde5edbc7216cf395a723f60c872d31d2403a24012ff16fb"
+    },
+    "native-writer/retest_history.py": {
+      "bytes": 2831,
+      "sha256": "da3783356405f803429115f70756dcb0bec7e421952bf2f34c798dd55eb0242e"
+    },
+    "native-writer/transition-record-equality.ir.txt": {
+      "bytes": 90037,
+      "sha256": "9230f3b55bacd222d3172d1b1ce23ab4b19c1d8680229bcbd923fef55daf8ffb"
+    },
+    "native-writer/verify_captured_history.py": {
+      "bytes": 14957,
+      "sha256": "597b4d75e38ccfaa84bad40d460d75473a743738c755f04a1c74925039d8420b"
+    },
+    "native-writer/verify_memory_creation.py": {
+      "bytes": 19034,
+      "sha256": "27d50c25c911df8a17c1582fc1c9bfabba95c89fd6a25534ad5d85030d3b7201"
+    },
+    "native-writer/verify_retained_history.py": {
+      "bytes": 11496,
+      "sha256": "6d4409b7a93f93c8afa96215739dfa2c6725ba17863b2f1d532f53993fdb63fa"
+    },
+    "native-writer/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 1422,
+      "sha256": "9d192a46fc478a72c67c0b7d3927983fa0877344e7506239a82d99cfd94d0a6b"
+    }
+  }
+}
