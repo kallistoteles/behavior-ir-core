@@ -39,3 +39,63 @@ The intended deployment host still needs to pass the resident campaign and
 qualify its storage under the declared interruption model. The fault scenarios
 and whole-source correspondence remain governed by the release criteria.
 [Release decision](release-candidate.md)
+
+## Program and policy admission costs
+
+Two serial guest runs each measured 43 cells, with eight recorded
+warmups and 128 measured calls in each cell. The workload covers five
+wire versions, a rejected derived dependency cycle, builder cases with
+one and 128 entity declarations, accepted and rejected migrations, and
+an archived execution and evidence policy pair.
+
+The distributed CLI measures process launch, file reads, admission and
+complete output capture. The resident harness links the exact optimized
+musl libraries from the locked release build. It starts with the input
+already in memory and measures the indicated public operation and its
+returned product. Separate cells record predecoded wire admission,
+report encoding, builder completion, and migration with preadmitted
+modules. The policy cell parses the two original policy documents,
+checks their recorded link and emits their complete canonical documents.
+
+Every sample checked the complete product and exit code against the
+previously published CLI or the archived policy documents. Each run
+preserved all 5,848 comparisons, including warmups, and every raw
+timing. Both ran on guest CPU 4. Values are diagnostic nearest-rank
+p95 in milliseconds. Each cell has its own independent samples.
+
+| Operation | Run 1 p95 (ms) | Run 2 p95 (ms) |
+| --- | ---: | ---: |
+| 0.6 module via the packaged CLI | 5.864 | 6.035 |
+| 0.6 module from JSON, resident | 5.995 | 6.066 |
+| 0.6 module from decoded wire, resident | 1.798 | 1.807 |
+| 0.6 admission report encoding only | 0.059 | 0.055 |
+| 0.8 module from JSON, resident | 0.464 | 0.480 |
+| 128 declarations, builder construction and finish | 2.429 | 2.426 |
+| Migration including both module admissions | 3.296 | 3.323 |
+| Migration with both modules already admitted | 1.204 | 1.194 |
+| Archived execution and evidence policy pair | 0.282 | 0.280 |
+
+The largest measured p95 across either run was 6.066 ms. These
+intervals describe admission and encoding. The 65 ms release gate
+applies to the full resident durable transition. The deployment host,
+standalone read-document admission, remaining admission combinations,
+and other lifecycle cost categories retain their existing qualification
+requirements.
+
+The archive contains the frozen workload, original outputs, raw
+per-call timings, compile receipt and resident worker. The verifier
+recomputes all quantiles from the raw rows and checks the exact
+frozen release candidate and inputs. It can be run with Python 3.
+To repeat the timed campaign, use the candidate CLI with its original
+checksum and the worker in the archive. Choose a CPU available on the
+measurement host.
+
+```bash
+python3 -B verify-admission-costs.py admission-costs.tar.xz admission-costs.json
+tar -xJf admission-costs.tar.xz
+python3 -B campaign.py measure frozen rerun --cli /path/to/behavior --worker ./admission_worker --cpu 4
+```
+
+[Reproduction archive](evidence/release-admission-costs/admission-costs.tar.xz) ·
+[Manifest](evidence/release-admission-costs/admission-costs.json) ·
+[Verifier](evidence/release-admission-costs/verify-admission-costs.py)
