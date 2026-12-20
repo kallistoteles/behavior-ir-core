@@ -239,3 +239,51 @@ P6.
 [Reproduction archive](evidence/release-selective-evaluation/selective-evaluation.tar.xz) ·
 [Manifest](evidence/release-selective-evaluation/selective-evaluation.json) ·
 [Verifier](evidence/release-selective-evaluation/verify-selective-evaluation.py)
+
+## Query predicates and resulting-state membership
+
+The frozen evaluator evaluates the left query first and, if it
+succeeds, evaluates the right query before combining the two
+membership results. This preserves a right-side error even when
+the left result alone determines the Boolean result of the set
+operation. A `where` evaluates its base first and skips the
+predicate on a nonmember. When the predicate runs, the evaluator
+restores its saved candidate context before returning either its
+value or error.
+
+On the fresh membership route the compiled evaluator sorts and
+deduplicates the identities before recording the query fact. The
+resulting-state route uses the captures from the requested phase
+for the parent query, discards parent membership for removed or
+bound rows, and reevaluates remaining bound and created candidates.
+The ordered view includes only reevaluated members and unaffected
+parent members.
+
+A fresh Lean kernel checked fourteen statements. The compiler-derived
+truth table agrees with union, intersection and difference, including
+the direction of subtraction. The model preserves the first error,
+exact membership and the effect of replacing an individual row.
+Seven changed compiler routes and two changed Lean models were
+rejected. An isolated Rust change introduced an early success for
+union. The mutated compiler output exposed a true-return path that
+skipped the right query, which the frozen route excludes.
+
+The packaged CLI matched 207 complete results against the earlier
+release byte for byte and against independent outcomes. The corpus
+includes ordered projections, empty queries, left and right errors,
+edits, removals and creations. Each action count also has wrong-count
+controls. A threshold-edit case exercises a resulting-state capture
+that changes the parent query's membership. The published record
+keeps the resulting-state threshold and its corresponding ordered
+parent membership, and the postcondition counts the resulting
+members.
+
+The checks establish selected native routes and membership laws.
+The model uses the existing ordered container operations and exact
+candidate predicate results as premises. Complete data
+representation, query dependency and whole-evaluator composition
+remain open under P2 and P3.
+
+[Reproduction archive](evidence/release-query-membership/query-membership.tar.xz) ·
+[Manifest](evidence/release-query-membership/query-membership.json) ·
+[Verifier](evidence/release-query-membership/verify-query-membership.py)

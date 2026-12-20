@@ -1,0 +1,142 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 63956,
+    "sha256": "c48f27ef7e68a7a5ed65036574803658f5b090cba0b470bfc710362d745fab69"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 14 roots and their declaration dependencies",
+      "Selected closure contained 1975 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "skips a right-side error after a true union operand": [
+        "QueryMembership.lean:27:74: error: unsolved goals",
+        "QueryMembership.lean:37:64: error: unsolved goals"
+      ],
+      "retains a removed parent member": [
+        "QueryMembership.lean:117:58: error: unsolved goals"
+      ]
+    },
+    "wrong_rust_union_rejected": {
+      "stage": "compiled query-membership control flow",
+      "compiled_mutation": {
+        "source_left_call": 2,
+        "source_right_call": 40,
+        "early_true_without_right": [
+          39
+        ]
+      }
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 994,
+      "sha256": "68e594beaa6175927939b7110cf140bdbe5c579c26cce11409336d41d7a8ad3b"
+    },
+    "lean/CompiledMembership.lean": {
+      "bytes": 686,
+      "sha256": "cef6694ae513f4cc7809b9d23b00f6206eeadbc422aab1d56240dadacef5b28d"
+    },
+    "lean/ExpectedMembership.lean": {
+      "bytes": 2526,
+      "sha256": "f6a0ccfdce4a8b481479a6bc62cb50811939d8a146b5380a40e6f5f626d3df59"
+    },
+    "lean/QueryMembership.lean": {
+      "bytes": 5465,
+      "sha256": "4d9472fce7c0ca460b57fd882b9dbba889b6003e3700490540ba90c1cd59ae04"
+    },
+    "lean/QueryMembershipKernel.lean": {
+      "bytes": 3747,
+      "sha256": "61396f874e2c71dc9a2de9f2d7c41589e8147ae69018d9806838166052fd71b9"
+    },
+    "native/check_membership.py": {
+      "bytes": 10322,
+      "sha256": "02ff0e8780fa737416004093772c48481161dc092c1568cb37650327b472f75e"
+    },
+    "native/compile_membership_control.py": {
+      "bytes": 4515,
+      "sha256": "3f14194a4870626713d3234b5d8f9549d9cf805a1811efbccc0c30d8c1ac4c6e"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1009,
+      "sha256": "badecb2b0870d68a5f4afa9614a2d67db178e1303929ba2961b6ed37612ca43c"
+    },
+    "native/core-compiler.log": {
+      "bytes": 1103,
+      "sha256": "80f6411bb95198fe87ecd4303926900dd392f0b58c4f7f84c2437fae050ad125"
+    },
+    "native/membership-native.ir.txt": {
+      "bytes": 315827,
+      "sha256": "768ada362e38923680c0bb7f076804cfb332331eabf2c080fb2377066c1e0290"
+    },
+    "native/membership-native.json": {
+      "bytes": 721,
+      "sha256": "1919f6c366350ad4c023aca0331dfce7d340651388644a2b381b03ff6a217de5"
+    },
+    "native/query-enums.rs": {
+      "bytes": 428,
+      "sha256": "1b65c526a6f6d111b6c171553f1a0a8ddfdc2860972cfdcb8b8084ee8c6daa89"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "native/wrong-membership-compiler.json": {
+      "bytes": 1272,
+      "sha256": "0e1226f11cf8a5b78dfa9c752429638793a0acc76ce8b0036d723fb21c74921f"
+    },
+    "native/wrong-membership-extraction.json": {
+      "bytes": 432,
+      "sha256": "cd69fc312ef59ab0a76bf30466e94f342f23b6d0e21d16a3001b9d948229426d"
+    },
+    "native/wrong-membership-native.ir.txt": {
+      "bytes": 316223,
+      "sha256": "8c4ce405b7cad0562181e6e67adfc0af1671d5246230a1aaca728c68a26655ed"
+    },
+    "native/wrong-membership.log": {
+      "bytes": 1116,
+      "sha256": "560fa54561acaa8c1f4bf77bf930812da72f976708f713f768658cfc762ab34a"
+    },
+    "native/wrong-membership.patch": {
+      "bytes": 622,
+      "sha256": "fc8822c5785996904a460221daf009a76217ba20fc6439c29f3e7c91a102fb1e"
+    },
+    "reproduce.py": {
+      "bytes": 4372,
+      "sha256": "32398ad6419636888ab460bb8257e180c30a4a86f72bf7f5596fddf8f4b99273"
+    },
+    "tests/corpus.py": {
+      "bytes": 13618,
+      "sha256": "50eaab2e451a42f31ef0f3578030f808a0bd709473304b1b55862863dc8c3cac"
+    },
+    "tests/corpus/cases.json": {
+      "bytes": 107347,
+      "sha256": "2e960cfd65c6a25e7b5e021d1a36bb7184b2486adb6ca8cd6eeee2e4796c90bf"
+    },
+    "tests/corpus/observations.jsonl": {
+      "bytes": 506374,
+      "sha256": "369a1dda8d1f3b5ffd110ba10279369d2af3f65fc182df75e642bf8dcec53b0f"
+    },
+    "tests/corpus/program.json": {
+      "bytes": 19257,
+      "sha256": "b9ee619536637aeb4afb122ee935c523cad5d0fb7c87546c3294fd9500d0f972"
+    },
+    "tests/corpus/receipt.json": {
+      "bytes": 650,
+      "sha256": "21a91715775c76e5e48258ad4acad9cf7ae13e1b7a23a12191f50a110255c772"
+    }
+  }
+}
