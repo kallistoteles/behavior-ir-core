@@ -1,6 +1,6 @@
 # Core release decision
 
-**Hold production release.** The source below is ready for review and deployment qualification. The complete guest rerun missed the 65 ms p95 criterion in one of five cases.
+**Hold production release pending deployment qualification and P1–P8 correspondence.** The complete frozen campaign passed all five latency cases on guest CPU 4, with a highest p95 of 61.422 ms. Earlier guest campaigns recorded latency misses.
 
 The review candidate is source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
 `919aa091db78e3a2331f121c0ccd27f77c0e8010`. The quality, compatibility, package, recovery
@@ -29,7 +29,28 @@ Use a new output directory. Compare the package with the
 The build version is `0.16.0`. The existing `v0.16.0` release tag identifies older
 source. Use the full candidate commit above to identify this build.
 
-## Resident performance
+## Run the frozen campaign on the deployment host
+
+The [qualification kit](evidence/release-candidate-qualification/qualification-kit.tar.xz)
+contains the exact endpoint executable, pinned Nix runtime identities, frozen inputs and
+comparison runner. Use the [run instructions](evidence/release-candidate-qualification/qualification-kit.md)
+and [archive checksum](evidence/release-candidate-qualification/qualification-kit.sha256).
+
+The full guest validation of the kit used worker CPU 4 and controller CPUs 6 and 7
+on `/dev/vdb` ext4. It matched 3,721 original product bindings and all six fresh
+restarts. The earlier CPU 0 miss remains part of the performance evidence.
+
+| Order | Workload | p50 (ms) | p95 (ms) |
+| --- | --- | ---: | ---: |
+| 1 | `n2-h8` | 21.676 | 35.143 |
+| 2 | `n256-h8` | 57.148 | 61.422 |
+| 3 | `n2-h128` | 21.863 | 23.829 |
+| 4 | `n256-h128` | 55.550 | 57.527 |
+| 5 | `n256-h8` | 55.519 | 58.078 |
+
+[Run summary](evidence/release-candidate-qualification/guest-result.json) · [Raw timings and receipts](evidence/release-candidate-qualification/guest-evidence.tar.xz)
+
+## Earlier resident performance on guest CPU 0
 
 The complete repeat used the existing frozen inputs, smoke test and five
 measured cases. Each measured case contains 128 operations after eight

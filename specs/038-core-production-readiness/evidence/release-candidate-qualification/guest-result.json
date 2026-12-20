@@ -1,0 +1,128 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "endpoint": {
+    "path": "/data/repos/core038-endpoint207-resumed.MbI7XU/release-qualification-handoff/kit/endpoint",
+    "bytes": 12720768,
+    "sha256": "f769e72c28b2850ddd88ef2626ebfcb14387d7f8099d960571f1b5b9cd33d2af"
+  },
+  "environment": {
+    "host_label": "guest-kvm-vdb-ext4",
+    "mount": [
+      "/data",
+      "ext4",
+      "/dev/vdb",
+      "rw,relatime"
+    ],
+    "worker_cpus": [
+      4
+    ],
+    "controller_cpus": [
+      6,
+      7
+    ],
+    "kernel": "6.18.66"
+  },
+  "latency": {
+    "limit_ns": 65000000,
+    "passing": 5,
+    "measured": 5,
+    "passed": true
+  },
+  "trials": [
+    {
+      "trial": "01-smoke-candidate",
+      "p50_ns": 21113094,
+      "p95_ns": 21407418,
+      "p95_operation": {
+        "index": 0,
+        "prepare_ns": 1219282,
+        "commit_with_recovery_ns": 17025334,
+        "delivery_ns": 3121388
+      },
+      "measured_samples": 2,
+      "exact_products": 21,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "02-n2-h8-candidate",
+      "p50_ns": 21676278,
+      "p95_ns": 35143100,
+      "p95_operation": {
+        "index": 107,
+        "prepare_ns": 1263687,
+        "commit_with_recovery_ns": 18575355,
+        "delivery_ns": 15239683
+      },
+      "measured_samples": 128,
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "03-n256-h8-candidate",
+      "p50_ns": 57148187,
+      "p95_ns": 61421970,
+      "p95_operation": {
+        "index": 97,
+        "prepare_ns": 13531533,
+        "commit_with_recovery_ns": 43285063,
+        "delivery_ns": 4564933
+      },
+      "measured_samples": 128,
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "04-n2-h128-candidate",
+      "p50_ns": 21863242,
+      "p95_ns": 23828769,
+      "p95_operation": {
+        "index": 106,
+        "prepare_ns": 1096662,
+        "commit_with_recovery_ns": 19196239,
+        "delivery_ns": 3510955
+      },
+      "measured_samples": 128,
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "05-n256-h128-candidate",
+      "p50_ns": 55550419,
+      "p95_ns": 57526876,
+      "p95_operation": {
+        "index": 81,
+        "prepare_ns": 12637180,
+        "commit_with_recovery_ns": 40196023,
+        "delivery_ns": 4659785
+      },
+      "measured_samples": 128,
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "06-n256-h8-candidate",
+      "p50_ns": 55518907,
+      "p95_ns": 58077643,
+      "p95_operation": {
+        "index": 59,
+        "prepare_ns": 12701663,
+        "commit_with_recovery_ns": 40634888,
+        "delivery_ns": 4683635
+      },
+      "measured_samples": 128,
+      "exact_products": 692,
+      "exact_restarts": 1
+    }
+  ],
+  "products": 3721,
+  "fresh_restarts": 6,
+  "elapsed_seconds": 273.3262849380262,
+  "production_qualification": false,
+  "raw_evidence": {
+    "bytes": 195356,
+    "sha256": "93e3d299640db64d66a3233785c7f0aa8dd74a729db4e01c1f6b3aa2fac5a674"
+  }
+}
