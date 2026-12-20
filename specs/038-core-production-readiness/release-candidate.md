@@ -27,8 +27,7 @@ mkdir core-candidate-inputs
 tar -xzf candidate-source.tar.gz -C core-candidate-inputs
 python3 core-candidate-inputs/restore-source.py core-candidate
 cd core-candidate
-nix develop --command bash scripts/gates.sh
-nix develop --command bash scripts/release-check.sh --skip-gates ../core-candidate-dist
+nix develop --no-write-lock-file --command bash scripts/release-check.sh ../core-candidate-dist
 (cd ../core-candidate-dist && sha256sum --check --strict SHA256SUMS)
 ```
 
@@ -205,25 +204,21 @@ the exact head gates required to resume work. The joined checks cover 1,050
 normal-return combinations, and four statements passed a fresh Lean kernel
 check. [Recovery through delivery](release-session-restart.md#recovery-through-delivery)
 
-## Production release criteria still open
+## Finish the production release
 
-Use the frozen candidate for final qualification. The controlled guest
-campaigns meet the latency target, so the next performance decision belongs
-to the full campaign on the intended deployment host.
+Keep the frozen source, LegacySync contract and 65 ms p95 gate as the
+review baseline. The next performance verdict comes from the intended
+deployment host.
 
-- Complete P1–P8 correspondence on the shipped Rust tree, including exact
-  semantics across the supported language, verified reuse, Session authority,
-  storage publication, observation delivery and origin-to-head replay. The
-  later record-validation proof trial has a separate exact source tree.
-  [Correspondence requirements](contracts/correspondence.md) · [Checked Session publication and receipt routes](release-session-chain.md) · [Checked preparation and authorization routes](release-session-preparation.md) · [Checked recovery support routes](release-session-recovery.md) · [Checked restart routes](release-session-restart.md) · [Checked establishment and delivery routes](release-session-protocol.md) · [Checked migration protocol and support](release-migration-session.md) · [Checked migration restart](release-migration-restart.md) · [Checked Store migration publication](release-store-migration.md) · [Checked Journal publication order](release-journal-publication.md) · [Record trial](status-725-current-record-projection.md)
-- On the intended deployment host, qualify the filesystem and storage under
-  the claimed interruption model and run the complete frozen latency and recovery
-  campaign. The gate requires every p95 at or below 65 ms. The host embeds the
-  Linux adapter through the Rust facade and provides the independently expected
-  origin and head. [Deployment runbook](../../docs/production.md)
-- Independently reproduce the final production tree, including canonical
-  quality, exact results, recovery, correspondence and deployment acceptance.
-  The detailed task ledger records 15 complete and 37 open. [Task ledger](tasks.md)
+| Open item | Evidence required to close it |
+| --- | --- |
+| Source correspondence | Close P1–P8 on the same shipped tree with the complete language and compatibility coverage and discriminating controls specified in the contract. The acceptance matrix links directly to the checks already reproduced. [Correspondence requirements](contracts/correspondence.md) · [Acceptance matrix](release-acceptance.md) |
+| Deployment qualification | Run the five frozen trials on the intended host and storage. Each p95 must be at most 65 ms with the original products and recovery results intact. Qualify interrupted publication on that storage and record the independently expected origin and head. [Portable campaign](#run-the-frozen-campaign-on-the-deployment-host) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
+| Independent acceptance | Reproduce the final shipped tree, exact results, closed proofs and deployment evidence. Record acceptance against that tree. [Acceptance matrix](release-acceptance.md) · [Task ledger](tasks.md) |
+
+The task ledger has 15 complete and 37 open rows. Several rows track the
+same obligation from implementation, proof and acceptance. The locked
+build and controlled guest campaigns already have reproducible evidence.
 
 The [machine-readable summary](evidence/release-candidate-reproduction/measurement-summary.json)
 and [offline verifier](evidence/release-candidate-reproduction/verify_packet.py)

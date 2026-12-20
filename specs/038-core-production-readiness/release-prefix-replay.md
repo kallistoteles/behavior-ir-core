@@ -64,6 +64,37 @@ data, behavior and policy relation.
 [Manifest](evidence/release-replay-initial/replay-initial.json) ·
 [Verifier](evidence/release-replay-initial/verify-replay-initial.py)
 
+## Applying an archived action's field writes
+
+Data replay compares every write's old value with the row at the start of
+the action. It collects new values in a private map. Multiple writes to the
+same row preserve untouched fields and use the final assignment at each
+written field. The model tests repeated fields to distinguish the two
+maps. Admission and behavior replay still determine which bundles are
+legal.
+
+The compiled write stage skips a row whose resulting value equals its
+starting value. It constructs each changed version from the checked next
+revision, key, replay position and effective declaration. It checks the
+entire ordered archived version vector, then reads each stored version by
+its key and revision and checks full equality before updating the replay
+working state. The projection uses the standard map, JSON object, iterator,
+equality and Backend lookup contracts and treats the existing identity
+calls as primitives.
+
+Nine Lean roots passed fresh kernel replay, including the frame rule for
+untouched fields, exact revision and position, and refusal when revision
+is exhausted. Six compiler projection controls and two model changes were
+rejected. Three tests from the locked Nix build passed, covering clean data
+and behavior replay, stored values, and the original command-only commit
+with no new entity versions. This evidence covers the field-write stage.
+The lifecycle effects, evidence policy and behavior evaluator still need
+their complete source correspondence for P7.
+
+[Reproduction archive](evidence/release-replay-writes/replay-writes.tar.xz) ·
+[Manifest](evidence/release-replay-writes/replay-writes.json) ·
+[Verifier](evidence/release-replay-writes/verify-replay-writes.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under
