@@ -1,0 +1,252 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "p95_target_ns": 65000000,
+  "repeat": [
+    {
+      "trial": "01-smoke-candidate",
+      "cell": "smoke",
+      "cpu": 0,
+      "samples": 2,
+      "p50_ns": 23489271,
+      "p95_ns": 23522206,
+      "within_target": null,
+      "p95_operation": {
+        "index": 1,
+        "prepare_ns": 1186894,
+        "commit_with_recovery_ns": 18687889,
+        "delivery_ns": 3596865
+      },
+      "exact_products": 21,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "02-n2-h8-candidate",
+      "cell": "n2-h8",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 22017349,
+      "p95_ns": 23641034,
+      "within_target": true,
+      "p95_operation": {
+        "index": 115,
+        "prepare_ns": 1255033,
+        "commit_with_recovery_ns": 18439167,
+        "delivery_ns": 3868926
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "03-n256-h8-candidate",
+      "cell": "n256-h8",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 54902253,
+      "p95_ns": 59771277,
+      "within_target": true,
+      "p95_operation": {
+        "index": 71,
+        "prepare_ns": 14599127,
+        "commit_with_recovery_ns": 40710919,
+        "delivery_ns": 4426632
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "04-n2-h128-candidate",
+      "cell": "n2-h128",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 21391356,
+      "p95_ns": 22731023,
+      "within_target": true,
+      "p95_operation": {
+        "index": 121,
+        "prepare_ns": 1266841,
+        "commit_with_recovery_ns": 17610975,
+        "delivery_ns": 3784613
+      },
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "05-n256-h128-candidate",
+      "cell": "n256-h128",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 56906715,
+      "p95_ns": 403346349,
+      "within_target": false,
+      "p95_operation": {
+        "index": 62,
+        "prepare_ns": 12917600,
+        "commit_with_recovery_ns": 332598584,
+        "delivery_ns": 57798087
+      },
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "06-n256-h8-candidate",
+      "cell": "n256-h8",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 56084362,
+      "p95_ns": 59375250,
+      "within_target": true,
+      "p95_operation": {
+        "index": 127,
+        "prepare_ns": 15930131,
+        "commit_with_recovery_ns": 38969818,
+        "delivery_ns": 4443452
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    }
+  ],
+  "alternating": [
+    {
+      "trial": "01-n256-h8-baseline",
+      "cell": "n256-h8",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 56750721,
+      "p95_ns": 60843349,
+      "within_target": true,
+      "p95_operation": {
+        "index": 69,
+        "prepare_ns": 13302580,
+        "commit_with_recovery_ns": 42879729,
+        "delivery_ns": 4623772
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "02-n256-h8-alternate",
+      "cell": "n256-h8",
+      "cpu": 4,
+      "samples": 128,
+      "p50_ns": 55727697,
+      "p95_ns": 57665919,
+      "within_target": true,
+      "p95_operation": {
+        "index": 56,
+        "prepare_ns": 12739345,
+        "commit_with_recovery_ns": 40543884,
+        "delivery_ns": 4348204
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "03-n256-h8-alternate",
+      "cell": "n256-h8",
+      "cpu": 4,
+      "samples": 128,
+      "p50_ns": 55453229,
+      "p95_ns": 57271345,
+      "within_target": true,
+      "p95_operation": {
+        "index": 47,
+        "prepare_ns": 13210669,
+        "commit_with_recovery_ns": 39625697,
+        "delivery_ns": 4399668
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "04-n256-h8-baseline",
+      "cell": "n256-h8",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 54879218,
+      "p95_ns": 58311986,
+      "within_target": true,
+      "p95_operation": {
+        "index": 67,
+        "prepare_ns": 15411332,
+        "commit_with_recovery_ns": 38465108,
+        "delivery_ns": 4402946
+      },
+      "exact_products": 692,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "05-n256-h128-alternate",
+      "cell": "n256-h128",
+      "cpu": 4,
+      "samples": 128,
+      "p50_ns": 56237220,
+      "p95_ns": 58200809,
+      "within_target": true,
+      "p95_operation": {
+        "index": 105,
+        "prepare_ns": 12787113,
+        "commit_with_recovery_ns": 40415144,
+        "delivery_ns": 4937697
+      },
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "06-n256-h128-baseline",
+      "cell": "n256-h128",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 54755188,
+      "p95_ns": 56225783,
+      "within_target": true,
+      "p95_operation": {
+        "index": 130,
+        "prepare_ns": 12755127,
+        "commit_with_recovery_ns": 37046666,
+        "delivery_ns": 6393071
+      },
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "07-n256-h128-baseline",
+      "cell": "n256-h128",
+      "cpu": 0,
+      "samples": 128,
+      "p50_ns": 54363877,
+      "p95_ns": 55963617,
+      "within_target": true,
+      "p95_operation": {
+        "index": 97,
+        "prepare_ns": 12847576,
+        "commit_with_recovery_ns": 38626455,
+        "delivery_ns": 4446896
+      },
+      "exact_products": 812,
+      "exact_restarts": 1
+    },
+    {
+      "trial": "08-n256-h128-alternate",
+      "cell": "n256-h128",
+      "cpu": 4,
+      "samples": 128,
+      "p50_ns": 55960141,
+      "p95_ns": 57888359,
+      "within_target": true,
+      "p95_operation": {
+        "index": 109,
+        "prepare_ns": 13524048,
+        "commit_with_recovery_ns": 38215361,
+        "delivery_ns": 6099988
+      },
+      "exact_products": 812,
+      "exact_restarts": 1
+    }
+  ],
+  "original_passed": 2,
+  "original_measured": 5,
+  "production_qualified": false
+}

@@ -1,6 +1,8 @@
 # Current production-readiness assessment
 
-**Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-14.
+**Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
+
+The current candidate missed the 65 ms p95 criterion in the complete frozen guest rerun. 4 of 5 cases passed, with a highest p95 of 403.346 ms. The candidate assessment binds performance, compatibility, recovery and package evidence to one source tree. Complete source correspondence and deployment qualification remain open. [Release candidate assessment](release-candidate.md)
 
 Stage 727 observes guest runnable-thread delay in the two resident tails. The slowest seven operations in each cohort have roughly 12 ms more runnable wait in prepare and 24–26 ms more in commit at the reported medians. All 1,666 frozen products and four restarts match. Original latency and deployment qualification remain open. [Guest scheduler attribution](status-727-guest-scheduler-attribution.md)
 
