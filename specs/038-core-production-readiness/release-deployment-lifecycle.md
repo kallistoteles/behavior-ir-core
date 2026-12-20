@@ -154,3 +154,68 @@ open, as do the other lifecycle and deployment qualifications.
 [Reproduction archive](evidence/release-observation-costs/observation-costs.tar.xz) ·
 [Manifest](evidence/release-observation-costs/observation-costs.json) ·
 [Verifier](evidence/release-observation-costs/verify-observation-costs.py)
+
+## Combined publication and delivery failures
+
+Two separate writer processes prepare from the same expected parent.
+One case returns a storage error before Journal publication. The
+other returns a storage error after the real Journal has applied the
+event. In both cases the affected Session sees an uncertain outcome.
+A later independent writer then advances the Journal before the
+original Session retries.
+
+The retry recovered the already committed event when acknowledgment
+was lost. Its older history carried no authority to continue from the
+new head. When the first writer failed before publication, the writer
+prepared at the same parent successfully committed instead. The retry
+and fresh-process recovery refused the first writer's unaccepted
+operation.
+
+Each fresh verifier used the independently expected origin and latest
+head. It recovered the earlier accepted response, performed a partial
+write and a final flush failure, and delivered the complete original
+bytes to a new sink. It also checked that the latest accepted result
+could continue, verified the whole data and behavior prefix, and
+compared the exact command stream against the ordinary InMemory
+reference. The Journal had identical file bytes before and after each
+fresh-process recovery. Failed sinks retained the exact written bytes
+and each retry used its own sink.
+
+The matrix places the fault at operations 1, 8, 32 and 128 with two
+entities, and at operation 8 with 256 entities. Each cell has one
+deterministically ordered fault schedule. The later writer adds one
+event after the selected operation. Across the ten cells there were
+364 verified events, 728 exact command occurrences and 20 performed
+delivery failures. Both command occurrences for every event survived,
+with their original common intent and distinct occurrence identities.
+
+The cells record individual elapsed intervals in milliseconds. Fresh
+recovery includes loading the saved response and establishing the
+current prefix. The preceding 344 contiguous transitions also retain
+a combined prepare, commit and durable reply interval for each call. These
+are observed schedule timings. The production 65 ms p95 gate still
+uses its frozen resident workload.
+
+| Uncertain outcome | Entities | Operation | Faulted commit | Original retry | Fresh recovery | Complete delivery retry |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Before publication | 2 | 1 | 16.45 | 4.99 | 21.52 | 3.80 |
+| Lost acknowledgment | 2 | 1 | 22.58 | 7.78 | 21.59 | 3.56 |
+| Before publication | 2 | 8 | 14.24 | 5.37 | 74.93 | 3.44 |
+| Lost acknowledgment | 2 | 8 | 20.48 | 6.41 | 72.47 | 3.66 |
+| Before publication | 2 | 32 | 13.55 | 5.11 | 187.37 | 3.62 |
+| Lost acknowledgment | 2 | 32 | 18.82 | 6.03 | 188.12 | 3.84 |
+| Before publication | 2 | 128 | 13.65 | 4.63 | 969.35 | 4.33 |
+| Lost acknowledgment | 2 | 128 | 18.68 | 6.42 | 984.20 | 3.87 |
+| Before publication | 256 | 8 | 20.84 | 20.42 | 663.32 | 4.34 |
+| Lost acknowledgment | 256 | 8 | 27.12 | 37.49 | 664.82 | 3.92 |
+
+The injection is in the host adapter around the unchanged Journal.
+The artifact contains the complete Journal, retained support, delivered
+bytes and process receipts. A first harness attempt was refused
+because its newly created Journal directory exposed group permissions.
+The corrected harness creates a private directory. Physical
+interruption qualification on the deployment device remains open.
+
+[Reproduction archive](evidence/release-combined-lifecycle/combined-lifecycle.tar.xz) ·
+[Manifest](evidence/release-combined-lifecycle/combined-lifecycle.json) ·
+[Verifier](evidence/release-combined-lifecycle/verify-combined-lifecycle.py)
