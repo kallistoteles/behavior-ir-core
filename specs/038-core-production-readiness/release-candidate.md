@@ -1,6 +1,10 @@
 # Core release decision
 
-**Release candidate verified. Production release remains on hold.** The same
+**Production release remains on hold.** The original candidate has a confirmed archived replay defect.
+The correction passed the targeted replay checks and the locked release check is in progress.
+The earlier qualification receipts below apply to the original tree. [Replay correction](release-archived-uniqueness.md)
+
+The same
 frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
 65 ms limit. Earlier guest campaigns recorded latency misses. The open release

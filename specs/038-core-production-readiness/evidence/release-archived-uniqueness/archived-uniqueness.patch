@@ -1,0 +1,102 @@
+From 5d4e3c5a577e9419ea7337163afbbe7a9889e3ef Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Sun, 20 Dec 2026 21:40:55 +0000
+Subject: [PATCH] Reproduce archived uniqueness observations from the complete
+ universe
+
+---
+ crates/behavior-core/src/record.rs            | 12 +++++++++-
+ crates/behavior-core/tests/command_replay.rs  | 24 +++++++++++++++++++
+ .../commands/archived_unique/allowed.json     |  1 +
+ .../commands/archived_unique/denied.json      |  1 +
+ .../commands/archived_unique/invalid.json     |  1 +
+ .../commands/archived_unique/module.json      |  1 +
+ 6 files changed, 39 insertions(+), 1 deletion(-)
+ create mode 100644 tests/fixtures/commands/archived_unique/allowed.json
+ create mode 100644 tests/fixtures/commands/archived_unique/denied.json
+ create mode 100644 tests/fixtures/commands/archived_unique/invalid.json
+ create mode 100644 tests/fixtures/commands/archived_unique/module.json
+
+diff --git a/crates/behavior-core/src/record.rs b/crates/behavior-core/src/record.rs
+index 465a16f..2b4e548 100644
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -625,7 +625,17 @@ fn reproduce_decoded_record_for(
+     if provider.is_none()
+         && let (Some(f), Json::Object(m)) = (stored.get("facts"), &mut request)
+     {
+-        m.insert("facts".into(), f.clone());
++        let mut facts = f.clone();
++        if stored["record_version"] == RECORD_VERSION_COMMANDS
++            && stored["result"] != "INVALID_INPUT"
++            && let Json::Object(facts) = &mut facts
++        {
++            // Archived CommandIntents decisions carry a complete universe. The
++            // evaluator recreates query observations from it, including the
++            // per-key queries built during archived uniqueness checks.
++            facts.remove("queries");
++        }
++        m.insert("facts".into(), facts);
+     }
+     if provider.is_some() && requested.is_none() && stored.get("refused_request").is_some() {
+         return Err(record_error(
+diff --git a/crates/behavior-core/tests/command_replay.rs b/crates/behavior-core/tests/command_replay.rs
+index a3fbeb5..3c874c8 100644
+--- a/crates/behavior-core/tests/command_replay.rs
++++ b/crates/behavior-core/tests/command_replay.rs
+@@ -194,3 +194,27 @@ fn receipt_golden_roundtrip_and_both_record_forms_replay() {
+     let envelope: serde_json::Value = serde_json::from_str(invocation).unwrap();
+     assert_eq!(envelope["record_id"], golden["invocation_record_id"]);
+ }
++
++#[test]
++fn archived_uniqueness_query_replays_from_the_complete_universe() {
++    // These records were emitted by the published 0.12.0 CLI.
++    let m = admit(include_str!(
++        "../../../tests/fixtures/commands/archived_unique/module.json"
++    ))
++    .unwrap();
++    let allowed = include_str!("../../../tests/fixtures/commands/archived_unique/allowed.json");
++    let denied = include_str!("../../../tests/fixtures/commands/archived_unique/denied.json");
++    let invalid = include_str!("../../../tests/fixtures/commands/archived_unique/invalid.json");
++    for text in [allowed, denied, invalid] {
++        let result = replay(&m, text);
++        assert!(result.matches, "{:?}", result.diff);
++    }
++
++    let mut observed: serde_json::Value = serde_json::from_str(allowed).unwrap();
++    observed["facts"]["queries"][0]["members"] = json!([]);
++    assert!(!replay(&m, &observed.to_string()).matches);
++
++    let mut omitted: serde_json::Value = serde_json::from_str(denied).unwrap();
++    omitted["facts"].as_object_mut().unwrap().remove("queries");
++    assert!(!replay(&m, &omitted.to_string()).matches);
++}
+diff --git a/tests/fixtures/commands/archived_unique/allowed.json b/tests/fixtures/commands/archived_unique/allowed.json
+new file mode 100644
+index 0000000..c950a56
+--- /dev/null
++++ b/tests/fixtures/commands/archived_unique/allowed.json
+@@ -0,0 +1 @@
++{"action":{"hash":"sha256:832c154cb825c1b12b6a7773cc3ecc455d3378215ed5dc16ab11933b09c4b1de","name":"update"},"behavior_version":"sha256:501427e6ce2bd461dd549af58712bda2a211306deeb5c4f7dc987598af178d25","changes":[{"entity":"Row","field":"key","id":"a","new":8,"old":8,"param":"left"},{"entity":"Row","field":"active","id":"a","new":true,"old":true,"param":"left"},{"entity":"Row","field":"note","id":"a","new":2,"old":0,"param":"left"}],"commands":{"declarations":[],"intents":[],"types":[]},"context":{},"data_version":"unique-replay:1","derived":[],"facts":{"queries":[{"captures":[],"definition":"sha256:e43a98f260197c7a5f822b36ab6e3d28d5577cefff2a8b217f5001ba43a5e856","entity":"Row","instance":"sha256:7bd605124ab289399f66b76fa6a45c2de30495846bfe612dd16d058efc356712","members":[{"id":"a"}]}],"universe":[{"entity":"Row","members":[{"active":true,"id":"a","key":8,"note":0},{"active":false,"id":"b","key":8,"note":0},{"active":true,"id":"m","key":10,"note":0},{"active":true,"id":"z","key":11,"note":0}]}]},"input":{"active":true,"key":8,"note":2},"reasons":[],"record_version":"0.7","result":"ALLOW","semantic_profile":"0.8","state":{"left":{"active":true,"id":"a","key":8,"note":0}},"trace":[{"hash":"sha256:7afc9751a0068cca216e81416541b51e7e46192f1ac162e4efb4f4721dc5d69a","outcome":{"assigned":8},"phase":"effect","reads":{"key":8}},{"hash":"sha256:87e408e18d2c8443ad8ebeb2863fb177eec4676853cdf1d10956c3f8703df17d","outcome":{"assigned":true},"phase":"effect","reads":{"active":true}},{"hash":"sha256:a7ca492357bb36dc5276cd9cfd7189e404f30f8ec53e6106951f1228af5347a6","outcome":{"assigned":2},"phase":"effect","reads":{"note":2}},{"hash":"sha256:ade5ecbea0ba26fc0a92c724c71628c6c97f7a0bb238792a17f34704e382ddfb","outcome":true,"phase":"invariant_global","reads":{"node:sha256:44b31ac2e1a188a9159370937d5d8f6dfe06b60b1bc87d15d64bb4463fcc6ed8":true}}]}
+diff --git a/tests/fixtures/commands/archived_unique/denied.json b/tests/fixtures/commands/archived_unique/denied.json
+new file mode 100644
+index 0000000..ca2412a
+--- /dev/null
++++ b/tests/fixtures/commands/archived_unique/denied.json
+@@ -0,0 +1 @@
++{"action":{"hash":"sha256:832c154cb825c1b12b6a7773cc3ecc455d3378215ed5dc16ab11933b09c4b1de","name":"update"},"behavior_version":"sha256:501427e6ce2bd461dd549af58712bda2a211306deeb5c4f7dc987598af178d25","changes":[],"commands":{"declarations":[],"intents":[],"types":[]},"context":{},"data_version":"unique-replay:1","derived":[],"facts":{"queries":[{"captures":[],"definition":"sha256:41adeb1e11a51fd659339e3245f06bc10af46781b5fe5a05af8c3979d7d09227","entity":"Row","instance":"sha256:81b1d24199feed05d85cef1581cc3248e8a8fad0354ad4f62d44940b67dc8a72","members":[{"id":"z"}]}],"universe":[{"entity":"Row","members":[{"active":true,"id":"a","key":8,"note":0},{"active":false,"id":"b","key":8,"note":0},{"active":true,"id":"m","key":10,"note":0},{"active":true,"id":"z","key":11,"note":0}]}]},"input":{"active":true,"key":11,"note":0},"reasons":[{"code":"INVARIANT_VIOLATED"}],"record_version":"0.7","result":"DENY","semantic_profile":"0.8","state":{"left":{"active":true,"id":"a","key":8,"note":0}},"trace":[{"hash":"sha256:7afc9751a0068cca216e81416541b51e7e46192f1ac162e4efb4f4721dc5d69a","outcome":{"assigned":11},"phase":"effect","reads":{"key":11}},{"hash":"sha256:87e408e18d2c8443ad8ebeb2863fb177eec4676853cdf1d10956c3f8703df17d","outcome":{"assigned":true},"phase":"effect","reads":{"active":true}},{"hash":"sha256:a7ca492357bb36dc5276cd9cfd7189e404f30f8ec53e6106951f1228af5347a6","outcome":{"assigned":0},"phase":"effect","reads":{"note":0}},{"hash":"sha256:ade5ecbea0ba26fc0a92c724c71628c6c97f7a0bb238792a17f34704e382ddfb","outcome":false,"phase":"invariant_global","reads":{"node:sha256:44b31ac2e1a188a9159370937d5d8f6dfe06b60b1bc87d15d64bb4463fcc6ed8":false}}]}
+diff --git a/tests/fixtures/commands/archived_unique/invalid.json b/tests/fixtures/commands/archived_unique/invalid.json
+new file mode 100644
+index 0000000..5ed6b34
+--- /dev/null
++++ b/tests/fixtures/commands/archived_unique/invalid.json
+@@ -0,0 +1 @@
++{"action":{"hash":"sha256:832c154cb825c1b12b6a7773cc3ecc455d3378215ed5dc16ab11933b09c4b1de","name":"update"},"behavior_version":"sha256:501427e6ce2bd461dd549af58712bda2a211306deeb5c4f7dc987598af178d25","changes":[],"commands":{"declarations":[],"intents":[],"types":[]},"context":{},"data_version":"unique-replay:1","derived":[],"facts":{"queries":[{"captures":[],"definition":"sha256:e43a98f260197c7a5f822b36ab6e3d28d5577cefff2a8b217f5001ba43a5e856","entity":"Row","instance":"sha256:7bd605124ab289399f66b76fa6a45c2de30495846bfe612dd16d058efc356712","members":[{"id":"a"}]}],"universe":[{"entity":"Row","members":[{"active":true,"id":"a","key":8,"note":0},{"active":false,"id":"b","key":8,"note":0},{"active":true,"id":"m","key":10,"note":0},{"active":true,"id":"z","key":11,"note":0}]}]},"input":{"active":true,"key":8,"note":2},"reasons":[{"code":"INCONSISTENT_FACTS"}],"record_version":"0.7","result":"INVALID_INPUT","semantic_profile":"0.8","state":{"left":{"active":true,"id":"a","key":8,"note":0}},"trace":[]}
+diff --git a/tests/fixtures/commands/archived_unique/module.json b/tests/fixtures/commands/archived_unique/module.json
+new file mode 100644
+index 0000000..382bac4
+--- /dev/null
++++ b/tests/fixtures/commands/archived_unique/module.json
+@@ -0,0 +1 @@
++{"actions":[{"command_effects":[],"effects":[{"loc":{"file":"uniqueness-replay.beh","line":1},"target":{"field":"key","param":"left"},"value":{"loc":{"file":"uniqueness-replay.beh","line":1},"op":"param","param":"key"}},{"loc":{"file":"uniqueness-replay.beh","line":1},"target":{"field":"active","param":"left"},"value":{"loc":{"file":"uniqueness-replay.beh","line":1},"op":"param","param":"active"}},{"loc":{"file":"uniqueness-replay.beh","line":1},"target":{"field":"note","param":"left"},"value":{"loc":{"file":"uniqueness-replay.beh","line":1},"op":"param","param":"note"}}],"loc":{"file":"uniqueness-replay.beh","line":1},"name":"update","params":[{"name":"left","role":"state","type":{"name":"Row","t":"entity"}},{"name":"key","role":"input","type":{"t":"int"}},{"name":"active","role":"input","type":{"t":"bool"}},{"name":"note","role":"input","type":{"t":"int"}}],"postconditions":[],"preconditions":[]}],"commands":[],"constraints":[],"derived":[],"entities":[{"fields":[{"loc":{"file":"uniqueness-replay.beh","line":1},"name":"key","type":{"t":"int"}},{"loc":{"file":"uniqueness-replay.beh","line":1},"name":"active","type":{"t":"bool"}},{"loc":{"file":"uniqueness-replay.beh","line":1},"name":"note","type":{"t":"int"}}],"loc":{"file":"uniqueness-replay.beh","line":1},"name":"Row"}],"enums":[],"invariants":[{"body":{"args":[{"args":[{"entity":"Row","loc":{"file":"uniqueness-replay.beh","line":1},"op":"select"}],"body":{"field":"active","loc":{"file":"uniqueness-replay.beh","line":1},"op":"field","param":"r"},"loc":{"file":"uniqueness-replay.beh","line":1},"op":"where","param":"r"}],"body":{"field":"key","loc":{"file":"uniqueness-replay.beh","line":1},"op":"field","param":"r"},"loc":{"file":"uniqueness-replay.beh","line":1},"op":"unique","param":"r"},"loc":{"file":"uniqueness-replay.beh","line":1},"name":"keys"}],"ir_version":"0.8","nominals":[],"reads":[]}
