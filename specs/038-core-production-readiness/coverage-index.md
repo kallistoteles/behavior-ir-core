@@ -1,12 +1,20 @@
 # Core038 source and schema inventory
 
-## Current merged runtime and tested combined tree
+## Frozen release candidate
+
+The catalog now binds the exact measured release tree to 71 Rust source files,
+19 schemas, and 15 semantic and interface families. The optimized default
+build's 70 Core, Store and Verify source paths all match. The accompanying
+comparison binds 433 complete public CLI cases to the same candidate.
+[Current candidate catalog](coverage-release-candidate.json.gz) · [Conformance evidence](release-conformance.md)
+
+## Earlier merged runtime and tested combined tree
 
 The source scan of merged runtime 395c6fc2296c reproduces the previous PR 46 catalog. The combined tree b760632c3e56 was separately scanned against the same pinned generator. Its two changed catalog source bindings are the Journal implementation and integration test. The syntax and schema catalog carries no whole-Core certification. [Stage 206 evidence](evidence/release-audit206/archive-index.json) · [Readiness audit](status-206-current-release-audit.md)
 
 ## PR 46 release-candidate inventory
 
-The catalog covers 71 Rust source files, 19 schemas and 15 semantic and interface families at commit `12f26d89817208b801660a1cfc5b6e6d84981f7b`. A fresh scan verified 180 pinned inputs and included the source and regression from the exact Session recovery fix. The two invocation replay source identities are recorded individually. [Candidate catalog](coverage-release-candidate.json.gz) · [Verification receipt](evidence/session-source202/coverage-release-candidate.json) · [Exact source](https://github.com/kallistoteles/behavior-ir-core/tree/12f26d89817208b801660a1cfc5b6e6d84981f7b)
+The catalog covers 71 Rust source files, 19 schemas and 15 semantic and interface families at commit `12f26d89817208b801660a1cfc5b6e6d84981f7b`. A fresh scan verified 180 pinned inputs and included the source and regression from the exact Session recovery fix. The two invocation replay source identities are recorded individually. [Candidate catalog](https://github.com/kallistoteles/behavior-ir-core/blob/a420c3b35563d82c8dfc8e4291f610ed9baeb130/specs/038-core-production-readiness/coverage-release-candidate.json.gz) · [Verification receipt](evidence/session-source202/coverage-release-candidate.json) · [Exact source](https://github.com/kallistoteles/behavior-ir-core/tree/12f26d89817208b801660a1cfc5b6e6d84981f7b)
 
 The catalog records source declarations and schema structure. Per-construct outcome comparisons, Safety evidence and P1–P8 correspondence remain open under T016 and T047. [Correspondence requirements](contracts/correspondence.md)
 

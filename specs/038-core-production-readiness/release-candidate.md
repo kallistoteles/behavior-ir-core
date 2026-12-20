@@ -101,6 +101,11 @@ These are results for the observed guest conditions. [Original campaign](status-
   package files byte for byte and passed all ten packaged conformance cases.
   [Package manifest](evidence/archive-release-qualification720/release-manifest.json) · [Restored build](evidence/release-candidate-source/build-result.json)
 
+The packaged CLI also matches the published v0.16.0 binary across 433 complete
+public cases. Both binaries pass the ten full-record binding expectations.
+The current catalog ties the tested release tree to the optimized Core, Store
+and Verify sources. [CLI conformance and exact source inventory](release-conformance.md)
+
 ## Production release criteria still open
 
 - Complete P1–P8 correspondence on the shipped Rust tree, including exact
