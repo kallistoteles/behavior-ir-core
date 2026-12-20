@@ -222,6 +222,38 @@ refinement and P7 composition remain open.
 [Manifest](evidence/release-behavior-migration/behavior-migration.json) ·
 [Verifier](evidence/release-behavior-migration/verify-behavior-migration.py)
 
+## Re-executing the archived action
+
+Behavior replay selects the archived behavior version and the schema
+established at the committed parent. Store rederives the action for
+historical purpose. It uses full validation at the parent position and
+checks the snapshot identity for record 0.8. Each entity parameter with
+a state or read role must be covered by the active declaration and
+refer to the exact live row at that position. The compiled historical
+route avoids the current prepared snapshot and promotion paths.
+
+Core chooses the execution profile from the decoded archive. In Store
+reproduction the actual parent supplies the facts. In the separate
+standalone check the archived record supplies them. The compiled guards
+require exact decision reproduction, agreement with the archived facts,
+the standalone check, and complete matching write and read sets. The
+v2 route additionally checks the reproduced decision's archived evidence
+before it advances. A behavior replay report still requires successful
+data replay.
+
+Ten Lean statements passed fresh kernel replay. Eight changes to the
+compiled routes and two changes to the models were rejected. Six native
+tests from the locked Nix build passed. They cover query replay,
+archived record 0.5, command occurrences in record 0.7, signed record
+0.8 evidence, an action followed by a schema change, and the original
+0.10 verifier archive. The models use named strict decode, value
+comparison, evaluator, backend and evidence contracts. Complete
+refinement of those operations and P7 composition remain open.
+
+[Reproduction archive](evidence/release-action-replay/action-replay.tar.xz) ·
+[Manifest](evidence/release-action-replay/action-replay.json) ·
+[Verifier](evidence/release-action-replay/verify-action-replay.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under

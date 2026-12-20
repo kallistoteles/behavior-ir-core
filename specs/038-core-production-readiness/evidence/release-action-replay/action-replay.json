@@ -1,0 +1,125 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 73724,
+    "sha256": "74c4ab80e75a742b16fd4c36e14b5c31665a60322eeeb890c97655f6345b5671"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 10 roots and their declaration dependencies",
+      "Selected closure contained 756 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "uses recorded facts despite a historical provider": [
+        "ActionReplay.lean:159:96: error: unsolved goals"
+      ],
+      "omits independent standalone reproduction": [
+        "ActionReplay.lean:175:69: error: Variable name `standaloneMatches` is not explicitly referenced.",
+        "ActionReplay.lean:221:40: error: Type mismatch: After simplification, term",
+        "ActionReplay.lean:232:89: error: unsolved goals"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 886,
+      "sha256": "4450c686ac32c8b5b6a98bfa5c8b2a5b6da897795f652f61ed605ac449b3b9c6"
+    },
+    "lean/ActionReplay.lean": {
+      "bytes": 8589,
+      "sha256": "8adb4dfb82e431abdfeca8953f295e5e7f548c0a29804a4c8ade2f645d20963a"
+    },
+    "lean/ActionReplayKernel.lean": {
+      "bytes": 3396,
+      "sha256": "7370c3807f8fae6f29661348faecbd66a48edeb405dc35d37537f2ac4afea2e7"
+    },
+    "lean/ExpectedAction.lean": {
+      "bytes": 2880,
+      "sha256": "71ecc0e7438184d32cc4ac6ab5f098f046ed90b76c1722e0f946bdac9277e1d4"
+    },
+    "native/action-native.json": {
+      "bytes": 470,
+      "sha256": "e2a09fa6c34289abe0ae449bb53ffe2d1743ea088d042e75eaffd170fe5022e8"
+    },
+    "native/check_action.py": {
+      "bytes": 10841,
+      "sha256": "ade0d8e465ab0a28935c6b3d72cdcbb84e2785cbd2a1c1da6a2fe6794e518271"
+    },
+    "native/core-action-native.ir.txt": {
+      "bytes": 145945,
+      "sha256": "222219db7171caeaefae84f4467a3ca21555842c21ace51dc199b712aa12b120"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1009,
+      "sha256": "badecb2b0870d68a5f4afa9614a2d67db178e1303929ba2961b6ed37612ca43c"
+    },
+    "native/core-compiler.log": {
+      "bytes": 1103,
+      "sha256": "80f6411bb95198fe87ecd4303926900dd392f0b58c4f7f84c2437fae050ad125"
+    },
+    "native/store-action-native.ir.txt": {
+      "bytes": 747995,
+      "sha256": "19d135d63971e0b5a8beef15a55461c5d0b5970d3f8fcde176f316994c56c13b"
+    },
+    "native/store-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/store-compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3566,
+      "sha256": "40760dae8c0477113726dbb9a2a3c4af204327439df0388a1685422c1b12f325"
+    },
+    "tests/a_query_history_replays_both_ways.log": {
+      "bytes": 159,
+      "sha256": "cb52c09dd0dcc98d568086d1e7d7ffdde0d2c5e6a6a5bd1563ea39545f27a49d"
+    },
+    "tests/frozen_unsigned_command_07_behavior_replay_preserves_occurrence_identity.log": {
+      "bytes": 198,
+      "sha256": "d4a50e1099d0c676a4bb51321c7a6e66d69036ef014d04c9c9c25302a85d0b8a"
+    },
+    "tests/frozen_valid_05_behavior_history_preserves_original_computation.log": {
+      "bytes": 189,
+      "sha256": "d5ec5695bcae336cbda9a4cdf3b4f03230bb0d2f07900f971df98dbc4c2b7ca8"
+    },
+    "tests/genuine_signed_08_behavior_replay_uses_the_archived_proof_manifest.log": {
+      "bytes": 192,
+      "sha256": "8fd639c6d2d719a6de29dd75c61cf8188853e1333e14a8c8144ea9399550ddda"
+    },
+    "tests/old_action_invocation_replays_at_its_original_position_after_schema_change.log": {
+      "bytes": 200,
+      "sha256": "1805eaeb6b4601421825ff987f6c6b51cf1a96dc19430c66cfbdec54a904b5b8"
+    },
+    "tests/receipts.json": {
+      "bytes": 2691,
+      "sha256": "b8e939ecaa936ad914b0a54e2d36296767fc8647b0c23e4ffc665f26f7221fe2"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2711,
+      "sha256": "c3f38a4171897b060b1816e12652efaecb599b29309f5357d27b5bc442da3145"
+    },
+    "tests/signed10_action_and_migration_preserve_archive_replay_and_exact_recovery.log": {
+      "bytes": 198,
+      "sha256": "2eeae1d7cfed8c78ce995a17239c10c7cdf64fe2b1bfcf78f5c372acfece036e"
+    }
+  }
+}
