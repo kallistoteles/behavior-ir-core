@@ -32,11 +32,24 @@ nix develop --command bash scripts/release-check.sh --skip-gates ../core-candida
 (cd ../core-candidate-dist && sha256sum --check --strict SHA256SUMS)
 ```
 
-For offline reproduction, prepare the pinned Nix closure and Cargo registry
-archives before starting. On the guest used for this review, the offline Nix
-shell stopped before running any gate because the stage0 bootstrap source was
-missing. The qualified build records identify the exact tools and release
-inputs. [Build inputs and receipts](status-720-archive-release-qualification.md)
+For offline reproduction, populate the locked Nix closure and the Cargo
+registry archives while connected. Create an owned shell profile and verify
+that the checkout opens the pinned shell offline before starting the gates.
+
+```sh
+nix develop --no-write-lock-file --profile ../core-candidate-shell --command true
+nix develop --offline --no-write-lock-file --command bash -c 'rustc --version && "$BEHAVIOR_Z3" --version'
+```
+
+The initial guest offline preflight stopped at a missing stage0 bootstrap
+source. After fetching from the signed Nix cache, the unchanged flake opened
+offline on x86-64 Linux. Nix verified all 99 paths referenced by the shell
+profile. The complete release check from that shell is underway in a new
+checkout restored from the same archive.
+
+[Offline toolchain log](evidence/release-nix-closure/offline-toolchain.log) ·
+[Store verification](evidence/release-nix-closure/store-verify.log) ·
+[Closure manifest](evidence/release-nix-closure/closure.json)
 
 Use a new output directory. Compare the package with the
 [qualified checksums](evidence/archive-release-qualification720/SHA256SUMS).
@@ -123,8 +136,8 @@ unchanged canonical gates using the pinned, installed toolchain and a
 new Cargo target with locked offline dependency archives. It matched
 Stage 720 on all gate counts, including 1,797 workspace tests and
 143 external consumer tests. The candidate tree, lockfiles and gate
-script rechecked unchanged after the run. The separate offline Nix
-bootstrap and independent production acceptance remain open.
+script rechecked unchanged after the run. The locked Nix shell now starts
+offline. Independent production acceptance remains open.
 
 [Canonical log](evidence/release-fresh-quality/canonical.log) ·
 [Run receipt](evidence/release-fresh-quality/receipt.json) ·
