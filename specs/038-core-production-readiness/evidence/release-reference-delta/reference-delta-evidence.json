@@ -1,0 +1,426 @@
+{
+  "source": {
+    "subject": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-store/src/documents.rs": {
+        "object": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+        "bytes": 41686,
+        "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+      },
+      "crates/behavior-store/src/journal.rs": {
+        "object": "5b1688a5ee8f88ebfdebc2ab20480f10253c5afe",
+        "bytes": 56965,
+        "sha256": "e382529151d430b5cacfc9ddd48424aeb5cfbe2329b4e0b8de4caaa042cf34cc"
+      },
+      "crates/behavior-store/src/store.rs": {
+        "object": "e813e76948b8f85911ea46e0253f92b0b9680856",
+        "bytes": 155591,
+        "sha256": "f33c66b1684b96415cec68d902edcd3b19cd4a14ef57a63802f92cb0808ae962"
+      },
+      "crates/behavior-store/src/store/incremental/mod.rs": {
+        "object": "df0f1fbfcf49474d4e56e8ee05f67e26ed5a97ba",
+        "bytes": 11114,
+        "sha256": "523f2b5f405bd77f93948ffd59ecdb8c9094341e9c534fec15bee230ab1ee677"
+      },
+      "crates/behavior-core/src/facts.rs": {
+        "object": "0764ab2fcbeb593ef5be51bf20be4bce7c452bf0",
+        "bytes": 26194,
+        "sha256": "388a46dd2821c605b43bec597bde7c6072a5df5ec393a90325042a68763c0d48"
+      },
+      "crates/behavior-core/src/eval.rs": {
+        "object": "f7dac6405f6a90dc3e91c74a8ec9884a9b68f173",
+        "bytes": 171769,
+        "sha256": "e6a72705d91284c70c89be0d63ebddf6057e49a8b1e7d0ba96c7d734817809c9"
+      },
+      "crates/behavior-core/src/semantic/types.rs": {
+        "object": "0f301923064fc2f7cc795dfedad58f2a3044f4cf",
+        "bytes": 22565,
+        "sha256": "737d207e279cc8f30337d6205fc618a8a9b5551b5f7d7bafe5c0fcbd8e276d2f"
+      },
+      "crates/behavior-core/src/semantic/module.rs": {
+        "object": "e1b43e993bc768644807f63773ff89b7bb8e51ec",
+        "bytes": 18539,
+        "sha256": "32bb3f52214b73482a2fbe3bc2a3102475aeaad032ae58a4145116a5b3b4433d"
+      },
+      "crates/behavior-core/src/admit/typecheck.rs": {
+        "object": "044fd7863583f0a0800d49303970f8f08498bfc1",
+        "bytes": 88375,
+        "sha256": "a3e2ee9dd061f10229c1ae7dd827dde7d957ea5284c0250092cd952f3cccc5cf"
+      },
+      "crates/behavior-store/tests/migration_store.rs": {
+        "object": "73fb28ee459130dbf7f318ecf11fc27d467494cb",
+        "bytes": 24349,
+        "sha256": "74b78ad6e479ee9fbf57bb89b1ee1cd28fa6f9bb6a23c8409394e20e2d89f569"
+      }
+    },
+    "complete_compiler_outputs": {
+      "store": {
+        "bytes": 38173226,
+        "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+      },
+      "core": {
+        "bytes": 50134412,
+        "sha256": "a370eb036d8014534fbc295f313008f15e4b501327be4813cce8165c3387ff77"
+      }
+    }
+  },
+  "native": {
+    "compiled_functions": 9,
+    "rejected_controls": [
+      "classify a plain optional identity as a reference",
+      "project explicit null as an edge",
+      "derive the action addition from the old value",
+      "drop an unchanged edge in an action",
+      "allow publication after failed reference integrity check",
+      "derive new migration edges using the source schema",
+      "add an unchanged migration edge",
+      "publish a migration removal as an addition"
+    ],
+    "captures": {
+      "store": {
+        "bytes": 2000935,
+        "sha256": "7a7c06f27f8b903509d7a78f3d62318979cd99d0447839c03dd6b0492e02a675"
+      },
+      "core": {
+        "bytes": 10316,
+        "sha256": "26c12ddab00d3f84c5748cb97448bf440c6a6e6cb66e6b1d19abad1c44d0ae00"
+      }
+    }
+  },
+  "measured": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "profiles": {
+      "0.7": {
+        "commits": 11,
+        "migrations": 1,
+        "refusals": 2,
+        "reference_delta_elements": 11,
+        "historical_index_answers": 420,
+        "journal_files": 13
+      },
+      "0.8": {
+        "commits": 11,
+        "migrations": 1,
+        "refusals": 2,
+        "reference_delta_elements": 11,
+        "historical_index_answers": 420,
+        "journal_files": 13
+      }
+    },
+    "historical_index_answers": 840
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "proof_roots": 8,
+    "axioms": [
+      "'ReleaseProjectionDelta.optionalProjection' depends on axioms: [propext]",
+      "'ReleaseProjectionDelta.plainIdentityIsUntracked' depends on axioms: [propext]",
+      "'ReleaseProjectionDelta.exactProjection' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseProjectionDelta.exactAdditions' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseProjectionDelta.exactDrops' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseProjectionDelta.replaceByDelta' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseProjectionDelta.nullRename' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseProjectionDelta.presentRename' depends on axioms: [propext, Quot.sound]"
+    ],
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 8 roots and their declaration dependencies",
+      "Selected closure contained 781 declarations"
+    ],
+    "rejected_substituted_proof": true,
+    "expected_types_and_examples_checked": true,
+    "proof_files": {
+      "ProjectionDelta.lean": "37403a72cedf56c55d36b3776f3bdd268c1ea9099d65e4ae33851abc8fb5c8b2",
+      "ExpectedProjectionDelta.lean": "b524079b0e5959b9c62ddd15e2943542aafeb4232a78d5759541b7e9aec01901",
+      "ReplayProjectionDelta.lean": "fdec6931d83b0f9358dbb195f12989916b21a6e7ced8c469ad5941fbccf2526d"
+    }
+  },
+  "lean_executable": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+  "audit_controls": [
+    "omit renamed reference",
+    "turn migrated null into a reference",
+    "report historical plain identity as a reference",
+    "advance history after refusal"
+  ],
+  "archive": {
+    "bytes": 144952,
+    "sha256": "3ab8d44d803d93f2bae2cb16aa9c418e05f942ff8b127559d944fcf7d3301488"
+  },
+  "files": {
+    "native/audit.py": {
+      "bytes": 10889,
+      "sha256": "853fafc73a616d0efbc965bf41819008f8aa6b82d3dbd26a61f1bf3d154bee61"
+    },
+    "native/build.json": {
+      "bytes": 5977,
+      "sha256": "66b5f95532d488196cfb5cf72ceb239df6105f7bc21c3b875a4b0eabee017eab"
+    },
+    "native/build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1221,
+      "sha256": "b978a455f7a719e2e66d8fad88cbc936b2b89f2079b7e556d2b902a6fe8a2618"
+    },
+    "native/core-compiler.log": {
+      "bytes": 204,
+      "sha256": "70e26123559c924eb238540f05a012a425fa0500fbfc28168afae17fa47d45a8"
+    },
+    "native/core-delta.ir.txt": {
+      "bytes": 10316,
+      "sha256": "26c12ddab00d3f84c5748cb97448bf440c6a6e6cb66e6b1d19abad1c44d0ae00"
+    },
+    "native/harness/main.rs": {
+      "bytes": 10943,
+      "sha256": "ad8fe98168ffa2856c6ebd5413f5bbf07b0805bd338061e2eea496dcfc3b448b"
+    },
+    "native/harness/plan.json": {
+      "bytes": 1267,
+      "sha256": "acfa2e28b7341faac30c237ab0b8397547e99801a930eccf37a2771a8669b965"
+    },
+    "native/lean/ExpectedProjectionDelta.lean": {
+      "bytes": 2790,
+      "sha256": "b524079b0e5959b9c62ddd15e2943542aafeb4232a78d5759541b7e9aec01901"
+    },
+    "native/lean/ProjectionDelta.lean": {
+      "bytes": 4507,
+      "sha256": "37403a72cedf56c55d36b3776f3bdd268c1ea9099d65e4ae33851abc8fb5c8b2"
+    },
+    "native/lean/ReplayProjectionDelta.lean": {
+      "bytes": 3263,
+      "sha256": "fdec6931d83b0f9358dbb195f12989916b21a6e7ced8c469ad5941fbccf2526d"
+    },
+    "native/lean/kernel-replay.json": {
+      "bytes": 1503,
+      "sha256": "659399840254029dd1444e3ea033a39a0904811be2ba11cc4780b0ac03b63d4a"
+    },
+    "native/lean/reproduce.py": {
+      "bytes": 2376,
+      "sha256": "4f3bc1e311fce0a40b01642990fae233348dd0c4ad849a1b277ea14b88fb5e5a"
+    },
+    "native/matrix/0.7/journal-inventory.json": {
+      "bytes": 3992,
+      "sha256": "365fc158f902020911f99c510d8869d4e3935a7ecbfd87cdeef52cf1c717f39c"
+    },
+    "native/matrix/0.7/reopen-receipt.json": {
+      "bytes": 1353,
+      "sha256": "673138e7d14329710371df61ed91d99ab2ed6ac0ce9c4caaf5ec067fb83effcb"
+    },
+    "native/matrix/0.7/reopen.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.7/reopen.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.7/run-receipt.json": {
+      "bytes": 1350,
+      "sha256": "58858566a79d027774c9d959ea4954afb02e8a2147c79f077971d26e573704a8"
+    },
+    "native/matrix/0.7/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.7/run.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000000.json": {
+      "bytes": 2986,
+      "sha256": "65a139004c5910f90abca042dbe373c979f67fda7567f680e991b1c396456010"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000001.json": {
+      "bytes": 6059,
+      "sha256": "a0608b965c07e42775b93034c6de33ec6bf2c3a007dee361026e6d4735c03cad"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000002.json": {
+      "bytes": 6315,
+      "sha256": "fe766afe7f5c2f2e4ff5d246a5b714366138a90f5cddc184a82e6b3001d71c9f"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000003.json": {
+      "bytes": 6140,
+      "sha256": "f4907a3da7fb24798c6293e647642102b514802a88800d04e6f1393f6246e4e9"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000004.json": {
+      "bytes": 6223,
+      "sha256": "be4afe79c0c35bf399618e712e3938159815cde01d1520a2b06b760d0715741a"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000005.json": {
+      "bytes": 6426,
+      "sha256": "07fd326c894b883f775b7c52c79d00639345bf0c44c31717ea0188572c74b093"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000006.json": {
+      "bytes": 3964,
+      "sha256": "42be9f064ed7e1ea511d6aab462d5e2e85790fa777f4c2c3981fcbf0495fa0e7"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000007.json": {
+      "bytes": 6444,
+      "sha256": "83270b2ea0cddee82648495d736e268d62ce7219ff8469503f64cb579552f0ef"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000008.json": {
+      "bytes": 6362,
+      "sha256": "87d40318f59ddd95d43fd3ebab5758808b401b163e9b292664e974f117d293eb"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000009.json": {
+      "bytes": 6104,
+      "sha256": "11268ad4797b91476480af870f6cf8ef9450b770320378332c3be328e35bc07a"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000010.json": {
+      "bytes": 5508,
+      "sha256": "6237afab0905c0d12d8ea0d4e10358811be84acaabd18910a7f0e8929ffbf47a"
+    },
+    "native/matrix/0.7/work/case/journal/journal-00000000000000000011.json": {
+      "bytes": 5467,
+      "sha256": "2e4025e087882d576c6343afe116561bac4b3bf71b86b392168334a881e8f136"
+    },
+    "native/matrix/0.7/work/case/journal/writer.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.7/work/case/reopened.json": {
+      "bytes": 5215,
+      "sha256": "84b7ad0c1fc4f1cf49517211645c3eb372d7caa2234c8abe737497ea938b9776"
+    },
+    "native/matrix/0.7/work/case/result.json": {
+      "bytes": 190083,
+      "sha256": "b541c856f3d9cbf26d45fa405d40b07734767216268ea622336d2937acc5530a"
+    },
+    "native/matrix/0.8/journal-inventory.json": {
+      "bytes": 3992,
+      "sha256": "bfb19853ff99c344196716b0c53e8050d7740f40bfd5f1af531deac07ca60482"
+    },
+    "native/matrix/0.8/reopen-receipt.json": {
+      "bytes": 1353,
+      "sha256": "1a9aeefd2ed421e5d2bac73a355ff9a0012f22e23a8948aa75110c41ed224e1f"
+    },
+    "native/matrix/0.8/reopen.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.8/reopen.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.8/run-receipt.json": {
+      "bytes": 1350,
+      "sha256": "575400191b969ee7f46cd9a62e7f6a322e5a1d2119325c07fcd7cd12a7a90101"
+    },
+    "native/matrix/0.8/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.8/run.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000000.json": {
+      "bytes": 3035,
+      "sha256": "d6d7c7573ee20df0be905a0bee443f92334d64f7e23721a3e2a7ec04078fa2d0"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000001.json": {
+      "bytes": 6472,
+      "sha256": "d147c162b66f2ec73bd37b7a82a0a7d2a8f95b5f3619a569eadf1d5f53222f2a"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000002.json": {
+      "bytes": 6728,
+      "sha256": "a16756d2ec7d6bd8b5faa54cb534ee8510fba89b2487996e7a0f4f5f0b917a46"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000003.json": {
+      "bytes": 6553,
+      "sha256": "47349597bad9fa7684ad8589ac4006e8cb070acf67b073288ef73ec3cafaac15"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000004.json": {
+      "bytes": 6636,
+      "sha256": "cee8ee61ce92f6bc14aea921483601f37639f63277724f30e8ed52d1a6cdfd6b"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000005.json": {
+      "bytes": 6839,
+      "sha256": "46cd7157c645b23e5e813095f5ac7ec2766018e8eb756253ecc80357af1d55a1"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000006.json": {
+      "bytes": 6919,
+      "sha256": "177d06616fe6bdc27907be2a3eb5cd343d64a73a523ad33155d7f9ca1fd6dfe7"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000007.json": {
+      "bytes": 6857,
+      "sha256": "586c04f45fa557d355f9aef6ea8ec08f1916d5478045cf3c6a76aa35760d8b96"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000008.json": {
+      "bytes": 6775,
+      "sha256": "7d29c88802c0f5bcb7721ffcfba60532c9f055fef6c24eac39de625a1ebb890f"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000009.json": {
+      "bytes": 6517,
+      "sha256": "e170f63da3024c018f3b2f165ea1e5a0987ad21a5994f2af1917f4ae748e9a4b"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000010.json": {
+      "bytes": 5921,
+      "sha256": "1cfdabff815901daa68c10f9845b0c59ef4ec711ed5ea3eb3c27f20da51e512a"
+    },
+    "native/matrix/0.8/work/case/journal/journal-00000000000000000011.json": {
+      "bytes": 5881,
+      "sha256": "6ac934fbca5f11fccb3584da3b5f0900e845dd360d7674695b5312648509d46b"
+    },
+    "native/matrix/0.8/work/case/journal/writer.lock": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/matrix/0.8/work/case/reopened.json": {
+      "bytes": 5215,
+      "sha256": "afae47542ce9a340567467aa225414658928f8fba4febf72bc7cc4cb6e580b4c"
+    },
+    "native/matrix/0.8/work/case/result.json": {
+      "bytes": 202244,
+      "sha256": "d3af29ceb165e4379dabad105fb49198a9390fc5b5391bf36cbff60c633a9f81"
+    },
+    "native/matrix/profile.json": {
+      "bytes": 610,
+      "sha256": "6667830abd6a8fce67d0fd84ff6df3da0dd805a9c5880276381ef60d29587833"
+    },
+    "native/reference-delta-checks.json": {
+      "bytes": 738,
+      "sha256": "aadd0869e88f96bb6f7c913f029f9c8e063ee6c250ab3ce68a680804f4a4fff1"
+    },
+    "native/run.py": {
+      "bytes": 5768,
+      "sha256": "77517dfd6cf6bb8fad3618a4e622536894e18ddb119e188f8508a06963e290e6"
+    },
+    "native/store-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/store-compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/store-delta.ir.txt": {
+      "bytes": 2000935,
+      "sha256": "7a7c06f27f8b903509d7a78f3d62318979cd99d0447839c03dd6b0492e02a675"
+    },
+    "native/verify_delta.py": {
+      "bytes": 11790,
+      "sha256": "b321628d5a57edbff37d0955dc52bd68b4a3797de59473759089c2ff1d9eab4c"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 2668,
+      "sha256": "39a5597c327b8a709da526a2cf6deee273ad389d562a3c2cfd5b0e11790aae8d"
+    }
+  }
+}

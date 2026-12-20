@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+On the frozen candidate, compiled checks bind the old and new reference projections to the live action and migration deltas. The nullable reference corpus matched 840 historical answers across both language profiles, including two schema changes and two fresh Journal processes. Eight model theorems passed fresh kernel replay. [Reference delta construction](release-reference-delta.md)
+
 The historical reference index matched 1,918 independent comparisons across 26 commits, six refusals and two fresh Journal processes on the frozen source. Compiled checks cover the inclusive creation and exclusive removal boundaries, exact edge selection and cached reference updates. Six model theorems passed fresh kernel replay. [Historical reference index](release-reference-index.md)
 
 The frozen dependency guards have compiled checks for scalar traversal, bound derived arguments, cycle rejection and the selected global count form. Ten changed compiler captures were refused. Five model theorems passed a fresh Lean kernel check and 62 standard native tests passed. An isolated source control confirmed that omitting an existence dependency changes classification even inside a suppressed derived branch. [Dependency closure](release-dependency-closure.md)
