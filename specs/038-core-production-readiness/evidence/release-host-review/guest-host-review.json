@@ -1,0 +1,55 @@
+{
+  "format": "core038.offline-host-review.v1",
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "endpoint": {
+    "bytes": 12720768,
+    "sha256": "f769e72c28b2850ddd88ef2626ebfcb14387d7f8099d960571f1b5b9cd33d2af"
+  },
+  "host_label": "guest-kvm-vdb-ext4",
+  "mount": [
+    "/data",
+    "ext4",
+    "/dev/vdb",
+    "rw,relatime"
+  ],
+  "kernel": "6.18.66",
+  "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+  "worker_cpu": 4,
+  "controller_cpus": [
+    6,
+    7
+  ],
+  "resident_admission": {
+    "bytes": 3883,
+    "sha256": "b7bf33a3d75b24048c3e43735bbabe86fb6ff9ab777ca6d29dc928c6f2b2df7a"
+  },
+  "resident_summary": {
+    "bytes": 9740,
+    "sha256": "e01ab720837b92c4d7f683ca44cf9eb5767e6d96a282c4086f54f3146e48cc8c"
+  },
+  "lifecycle_summary": {
+    "bytes": 19378,
+    "sha256": "72b0e12185da7dbc3a98d118f34129137d9bcee2b558ad27a369d2e00232fcc2"
+  },
+  "products": 3721,
+  "all_eight_compared_operations": 682,
+  "resident_restarts": 6,
+  "prefix_restarts": 16,
+  "p95_ns": [
+    35143100,
+    61421970,
+    23828769,
+    57526876,
+    58077643
+  ],
+  "latency": {
+    "limit_ns": 65000000,
+    "passing": 5,
+    "measured": 5,
+    "passed": true
+  },
+  "coverage": "resident latency and process recovery"
+}

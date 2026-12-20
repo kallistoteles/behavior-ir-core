@@ -60,6 +60,11 @@ a highest p95 of 63.063 ms. A separate lifecycle run recovered byte-exact
 results in all 16 cases at 1, 8, 32 and 128 operations across the four
 population and history pairs. [Packaged campaign and recovery results](release-deployment-lifecycle.md)
 
+The offline host reviewer recomputes the latency verdict and checks the full
+resident and recovery files against the unchanged qualification kit. It ran
+successfully on both guest datasets. Preserve both result directories from
+the deployment host for the same review. [Independent evidence review](release-host-review.md)
+
 
 ## Earlier resident performance on guest CPU 0
 

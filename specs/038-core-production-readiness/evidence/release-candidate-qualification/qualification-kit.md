@@ -57,3 +57,21 @@ miss can still supply evidence for the lifecycle checks. The latency verdict
 remains in the resident result. These are fresh process checks under normal
 filesystem cache conditions. Device interruption and the fault scenarios
 described in the deployment runbook require separate evidence.
+
+
+## Review the retained files
+
+Use the separately published [offline reviewer](../release-host-review/verify_host_run.py)
+with the extracted qualification kit and both output directories. Supply the
+same operator identifier from the independently recorded deployment setup.
+
+```sh
+python3 -B verify_host_run.py /path/to/extracted-kit \
+    /path/to/core-qualification /path/to/core-lifecycle \
+    --host-label your-host-and-storage
+```
+
+The reviewer needs only Python 3.11 or later. It returns 0 for consistent
+evidence meeting the latency target, 2 for a consistent latency miss, and
+1 for rejected evidence. Keep its JSON alongside the raw output directories.
+[Checks and guest results](../../release-host-review.md)

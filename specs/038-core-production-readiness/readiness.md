@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+An offline reviewer checked the complete retained files for both controlled guest campaigns. Each review independently recomputed all five latency results, matched 3,721 original product bindings and verified six resident restarts and 16 lifecycle recoveries. Eight altered output controls were refused. The same reviewer can check the intended deployment host's output without access to the build environment. [Host evidence review](release-host-review.md)
+
 The frozen prepared views have compiled checks for epoch binding, removal fallback, template invalidation, canonical row order, count observations and prospective child issuance after an ordinary `ALLOW`. Eight altered routes were rejected, 57 native test executions passed, and four separate model statements passed fresh Lean kernel replay. The full view relation to the independent reference remains open. [Prepared views](release-prepared-views.md)
 
 The frozen release CLI matched all 433 public cases against the published v0.16.0 binary, including 106 immutable archived replay cases. The refreshed catalog binds both invocation owners and all 70 compiled default Core, Store and Verify source paths. [Public conformance and exact inventory](release-conformance.md)
