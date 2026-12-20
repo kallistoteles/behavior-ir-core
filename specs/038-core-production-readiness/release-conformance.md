@@ -287,3 +287,39 @@ remain open under P2 and P3.
 [Reproduction archive](evidence/release-query-membership/query-membership.tar.xz) ·
 [Manifest](evidence/release-query-membership/query-membership.json) ·
 [Verifier](evidence/release-query-membership/verify-query-membership.py)
+
+## Exact rational bounds and explicit rounding
+
+Core checks each reduced rational component against a 511-bit
+limit. A larger unreduced fraction can fit after cancellation.
+Division by a zero right operand returns the division error before
+rational division. Explicit rescale uses the requested grid and
+rounding mode, then checks that the result fits the decimal
+representation and the target nominal's fixed range.
+
+The compiled selection was extracted from the frozen source.
+A fresh Lean kernel checked twelve statements covering the selected
+floor or ceiling, signed ties, exact grid points, the half-grid
+error bound for nearest rounding, and both component limits.
+A build of an isolated Rust change reversed the parity test for
+half-even ties. The unchanged Lean specification rejected all four
+altered tie selections. It also rejected changed projections that
+moved exact grid points or raised the component limit to 512.
+
+A runner linked to the optimized Core library from the locked Nix
+release matched an independent fraction oracle in 1,987 cases.
+The packaged CLI matched 306 complete public reads byte for byte
+with the earlier release, including 36 exact division-by-zero and
+fixed-range error records. The public cases cover all six modes at
+three fixed scales and compare the reported value or first
+diagnostic against independent expectations.
+
+The compiler projection uses the library representations and
+operations for reduced rationals, signed floor, parity and decimal
+parsing as premises. The native corpus exercises selected exact
+arithmetic and conversion boundaries. Whole-evaluator numeric
+composition remains open under P2.
+
+[Reproduction archive](evidence/release-exact-rounding/exact-rounding.tar.xz) ·
+[Manifest](evidence/release-exact-rounding/exact-rounding.json) ·
+[Verifier](evidence/release-exact-rounding/verify-exact-rounding.py)

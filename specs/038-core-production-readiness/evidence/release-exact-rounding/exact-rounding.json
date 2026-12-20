@@ -1,0 +1,199 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 71220,
+    "sha256": "5d76365591527ed09f90f2523ce5294d0e19687debf21766866fc9879ab044ed"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Classical.choice",
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 12 roots and their declaration dependencies",
+      "Selected closure contained 1916 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "reverses half-even ties in compiled Rust": "compiledChoiceMatches",
+      "increments integers already on the grid": "integralGridIsFixed",
+      "accepts a 512-bit component": "completeReducedBound"
+    },
+    "compiled_tie_changes": [
+      {
+        "input": [
+          "halfEven",
+          "tie",
+          false,
+          false
+        ],
+        "frozen": true,
+        "changed": false
+      },
+      {
+        "input": [
+          "halfEven",
+          "tie",
+          false,
+          true
+        ],
+        "frozen": false,
+        "changed": true
+      },
+      {
+        "input": [
+          "halfEven",
+          "tie",
+          true,
+          false
+        ],
+        "frozen": true,
+        "changed": false
+      },
+      {
+        "input": [
+          "halfEven",
+          "tie",
+          true,
+          true
+        ],
+        "frozen": false,
+        "changed": true
+      }
+    ]
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 1333,
+      "sha256": "4be89c65de9ccb8c8ae1c159e5884d37a7d0eb43ebc1fa28e2039ad0352a19ec"
+    },
+    "lean/CompiledRounding.lean": {
+      "bytes": 3306,
+      "sha256": "ce782c82240f560ef7303d6b9a48918cc44de1f48a6661a245f22e5e1077046b"
+    },
+    "lean/ExactRounding.lean": {
+      "bytes": 5904,
+      "sha256": "2f3ade6ccc7d0d128f116519483d516062c068a6dc6195d024b3347527c3a425"
+    },
+    "lean/ExpectedRounding.lean": {
+      "bytes": 809,
+      "sha256": "26f01a8992da84a55cc5909f39493517eb8069789e9a5d0e478e099d9b6d7bb4"
+    },
+    "lean/RoundingKernel.lean": {
+      "bytes": 3395,
+      "sha256": "c884ee7b4f19df28f4c9a0edfa98355dd8791cf0711626aa2ce5b940bb80fb68"
+    },
+    "native/check_rounding.py": {
+      "bytes": 11330,
+      "sha256": "0c59fa1d3bbaf4f16e319c8660b1eecd38fc0b35c2f505a890b687ddf0133a1d"
+    },
+    "native/compile_rounding_control.py": {
+      "bytes": 4070,
+      "sha256": "1c30f71da1b25e876f9e927d500ff57362703485fb3711aac241a33131734ccb"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1009,
+      "sha256": "badecb2b0870d68a5f4afa9614a2d67db178e1303929ba2961b6ed37612ca43c"
+    },
+    "native/core-compiler.log": {
+      "bytes": 1103,
+      "sha256": "80f6411bb95198fe87ecd4303926900dd392f0b58c4f7f84c2437fae050ad125"
+    },
+    "native/extraction.json": {
+      "bytes": 569,
+      "sha256": "905608fa83080d77298ba8dc0d6207c5dddcbb20f8b8937a421472bced313d6c"
+    },
+    "native/rounding-enum.rs": {
+      "bytes": 90,
+      "sha256": "3b92dc8936a094a3241c0dee4f7ecabba5f6f3e43d43ac13f18913e2bc8c9b13"
+    },
+    "native/rounding-native.ir.txt": {
+      "bytes": 102691,
+      "sha256": "51c3aba80714b32d5a303a657592bb0d2379f6a4e33e7c8f98fea6a1aebeca28"
+    },
+    "native/rounding-native.json": {
+      "bytes": 5829,
+      "sha256": "6c4f60d002746e885005fab2017b940274a91ffae2487e85517bb3fa7d306b76"
+    },
+    "native/wrong-rounding-compiler.json": {
+      "bytes": 1269,
+      "sha256": "379e136ac6af6fc560c0c25c10887a3a248b26482042c40d21d91ad5f0ca45a5"
+    },
+    "native/wrong-rounding-native.ir.txt": {
+      "bytes": 102691,
+      "sha256": "a7070cc37cd53b5cafa7511f64d3b5e6131ecdc0bd9715db6bfff29ae6691184"
+    },
+    "native/wrong-rounding-native.json": {
+      "bytes": 5829,
+      "sha256": "45264b65afcf134c70e7ef6a351e66f93e270183673d73e8657bcc8a30bff101"
+    },
+    "native/wrong-rounding.log": {
+      "bytes": 1114,
+      "sha256": "7c610d601564778b615a28658973f7a64519de8fa918982fd9e89abcc86b8d0d"
+    },
+    "native/wrong-rounding.patch": {
+      "bytes": 535,
+      "sha256": "61d66081c0b5f44d5ca70e2dccb060e87c6d5606b0cb12096d84c4330bd1b861"
+    },
+    "reproduce.py": {
+      "bytes": 4933,
+      "sha256": "b6c73aa729861fe17ba938ff3d8f5f09ed2ace93fb69d367f3d0f3ab0014bf82"
+    },
+    "tests/build_worker.py": {
+      "bytes": 2700,
+      "sha256": "23995561d41ca28f8fd97c791c8f56458352348c50832a60e3f2b91cf1f43015"
+    },
+    "tests/corpus.py": {
+      "bytes": 7433,
+      "sha256": "c2f7b318e082167939cd47322d60d51d3869257de140e4e14ac11861ace5e055"
+    },
+    "tests/corpus/cases.jsonl": {
+      "bytes": 250893,
+      "sha256": "58eb566a117f320a7d1fb4157708443db51437a0fc9d8eb8bed719002f4cab08"
+    },
+    "tests/corpus/observations.jsonl": {
+      "bytes": 109714,
+      "sha256": "d6cc7a9d9db57631f9a218e91d2934107a8b1f744032fca1f70ce5d90c8c2e6a"
+    },
+    "tests/public-results.json": {
+      "bytes": 564,
+      "sha256": "d5bb906143a5af77f0ab04f9734cd7193e8f43764ef3c70e08105ac5452be297"
+    },
+    "tests/public/cases.jsonl": {
+      "bytes": 60493,
+      "sha256": "8926cb4f8f6d1276aab58f73cdc5aea17b611e882f3cfd080d402e51b3e6432e"
+    },
+    "tests/public/observations.jsonl": {
+      "bytes": 251455,
+      "sha256": "5bf84ce0af1f618525d2029478bf0cade6eac1d6d1cd8f6a05f98993d61fa56d"
+    },
+    "tests/public/program.json": {
+      "bytes": 10230,
+      "sha256": "b28b0fe7862b6bca1c1438062d864c432c68982a46192b8f08618f9f3890182c"
+    },
+    "tests/public_reads.py": {
+      "bytes": 5605,
+      "sha256": "ba9476bc01974b20e31b541c981ee37871e6ac6f351c0ce627c0e7c9a9499015"
+    },
+    "tests/release-status.json": {
+      "bytes": 4710,
+      "sha256": "dd0008f6c5f76ef5ee6423c0bcd0ffdf7201607ea78bb5c1e054b37eee7f21da"
+    },
+    "tests/rounding_worker.rs": {
+      "bytes": 2171,
+      "sha256": "abc422c23bb84123e27ac07cf7ea5a25792d266e61926f9ce97c7c1f340197e6"
+    },
+    "tests/test-results.json": {
+      "bytes": 527,
+      "sha256": "90685f78877349d77765632e27f962cb2cc7198ecf80fbcd2581aded045b7294"
+    },
+    "tests/worker-build.json": {
+      "bytes": 2241,
+      "sha256": "b2d7210f1175b51264e959b97964ba9ef67c84498aa27fa0b6db9c8f2593dc56"
+    }
+  }
+}
