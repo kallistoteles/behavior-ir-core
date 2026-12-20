@@ -137,6 +137,32 @@ remain separate requirements. [Production release acceptance](release-acceptance
 
 [Verifier](evidence/release-journal-race/verify-journal-race.py) · [Evidence archive](evidence/release-journal-race/journal-race-evidence.tar.xz) · [Evidence index](evidence/release-journal-race/journal-race-evidence.json)
 
+## Archived ext4 block cuts on the frozen candidate
+
+The current release libraries recovered the original action on all 34
+images from the [ext4 block-write capture](status-196-ext4-block-cut-recovery.md).
+The controller verified each reconstructed image against the original
+image digest, replayed the ext4 journal on a disposable regular-file copy,
+and extracted the original Journal entries. The frozen public Session
+recovery ran in a fresh process against those extracted files.
+
+| Recovered files | Images | Observed outcome |
+| --- | ---: | --- |
+| Neither support nor event | 16 | Refused the absent ID and preserved the parent. |
+| Support only | 16 | Retried once and delivered the exact original response. |
+| Support and event | 2 | Delivered the exact original response without appending. |
+
+Every before-and-after authoritative file matched the baseline. Both
+controls rejected an accepted image with missing support or an altered
+retained response and preserved the published event. These experiments
+use an earlier block trace with the current release recovery functions.
+The target host still needs its own interruption qualification for
+the advertised filesystem and storage stack.
+
+[Reproduction archive](evidence/release-block-cut-replay/block-cut-replay.tar.xz) ·
+[Manifest](evidence/release-block-cut-replay/block-cut-replay.json) ·
+[Receipt verifier](evidence/release-block-cut-replay/verify-block-cuts.py)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
