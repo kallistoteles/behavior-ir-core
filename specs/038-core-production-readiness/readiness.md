@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The frozen structural inspection now has scoped checks for the original seed, key sets, position-zero and revision-one views, captured head and endpoint parent. Six additional altered guards were rejected. Schema-chain and seed validation remain named dependencies. [Original Store creation and recovery](release-store-creation.md)
+
 The frozen Store creation checks cover private candidate construction, equivalent retry, structural open, exact post-publication recovery and the complete-head guard on the initial validity cache. Ten altered guards were rejected and 49 native tests passed. [Original Store creation and recovery](release-store-creation.md)
 
 The frozen Journal creation and recovery support checks cover early ID refusal, first creation, exact typed document validation and preservation of an existing original. Five altered routes were rejected, and 37 native tests passed. [Journal creation and recovery support evidence](release-journal-publication.md)

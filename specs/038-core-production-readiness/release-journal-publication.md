@@ -109,8 +109,8 @@ The in-memory and Store creation checks now cover exact installation and
 equivalent retry. [Original Store creation and recovery](release-store-creation.md)
 
 The source correspondence still needs the retained-record producer, the
-internal structural inspection and seed validation bodies, the named codec
-and projection refinements, and the complete P1–P8 argument.
+schema-chain and seed validation bodies, the named history, codec and
+projection refinements, and the complete P1–P8 argument.
 Process-interruption evidence comes from the test guest. Filesystem and storage
 survival must be qualified under the intended deployment interruption model.
 [Production release decision](release-candidate.md)

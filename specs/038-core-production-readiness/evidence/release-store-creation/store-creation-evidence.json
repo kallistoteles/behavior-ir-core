@@ -82,6 +82,38 @@
       "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
     }
   },
+  "structuralPublication": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "model": {
+      "nativeReachableBlocks": 248,
+      "successSites": 1,
+      "seedAndKeyLoopsChecked": 2,
+      "refusalDestinationsChecked": 12
+    },
+    "controls": [
+      "duplicated original seed identity must stop",
+      "position-zero and revision-one views must agree",
+      "published key set must equal exactly the original universe",
+      "original state identity must match seed",
+      "captured endpoint must have the canonical parent",
+      "schema inspection must succeed before opening"
+    ],
+    "profileConstant": {
+      "bytes": 287,
+      "sha256": "b3bf24154e7b6aa2076ee39bcc5f949f17f75858542408eff2537244dd2e64ed"
+    },
+    "capture": {
+      "bytes": 355389,
+      "sha256": "9514ebbcab97afeea10b9acda5647f3ec16bb2622b8bd8de820f52905cd57c11"
+    },
+    "complete_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
   "sourceBinding": {
     "source": {
       "commit": "42003d56d72d38ef83177634b52a956372626cd4",
@@ -126,8 +158,8 @@
   },
   "nativePasses": 49,
   "archive": {
-    "bytes": 38192,
-    "sha256": "cd2a94415f16f33abb64d3a38b663ae685325bdfe96b913ae1fe7e76250f78c2"
+    "bytes": 57888,
+    "sha256": "811d307ddd9386a21c7f5628a29598d3fbc8031aa91d3e48c5e53da18cf5dcc2"
   },
   "files": {
     "native-writer/acquire.py": {
@@ -182,6 +214,18 @@
       "bytes": 27720,
       "sha256": "35d0a46ce316956493d8baf9d8f7b1c16d883db2310f99e0400133e678e484e7"
     },
+    "native-writer/structural-profile-constant.ir.txt": {
+      "bytes": 287,
+      "sha256": "b3bf24154e7b6aa2076ee39bcc5f949f17f75858542408eff2537244dd2e64ed"
+    },
+    "native-writer/structural-publication-checks.json": {
+      "bytes": 1005,
+      "sha256": "e0a34fa6e7f6f1d7d24eefa677632013991f3bd2dbd59748dcf895f42ca31805"
+    },
+    "native-writer/structural-publication.ir.txt": {
+      "bytes": 355389,
+      "sha256": "9514ebbcab97afeea10b9acda5647f3ec16bb2622b8bd8de820f52905cd57c11"
+    },
     "native-writer/verify_memory_creation.py": {
       "bytes": 18853,
       "sha256": "9210dd60999da8fd75ce00b72ad93d2920bd06e2db9eb1db5161738f8deff737"
@@ -189,6 +233,10 @@
     "native-writer/verify_store_creation.py": {
       "bytes": 14310,
       "sha256": "aa7b06a88f4f80dbd1ad895c93f4fb80563ce932da22a8b278629d9449be36d9"
+    },
+    "native-writer/verify_structural_publication.py": {
+      "bytes": 13771,
+      "sha256": "62af34e203ca2739ea80a84923ad05d9314c10eeafec9e7bbf3a71cc7c50b69e"
     },
     "native-writer/verify_writer_ir.py": {
       "bytes": 12376,

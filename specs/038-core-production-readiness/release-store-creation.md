@@ -27,6 +27,22 @@ the complete compiler output through `--extract`, checks its identity and
 reconstructs the selected functions. For the structural-open extract, add
 `--open` to the memory verifier.
 
-The internal structural inspection and seed validation bodies remain named
-dependencies of these checks. Whole P1–P8 correspondence and deployment
+## Structural inspection
+
+The compiled inspection checks the complete original seed and declared key
+sets at position zero, compares the initial version with revision one, and
+requires original content, identity, lifetime and state checks to succeed.
+The captured head must pass its state binding, endpoint, exact parent and
+schema checks before the function returns that same head.
+
+The checker covers 248 reachable normal blocks and the seed and key-set
+loop bodies. Six additional controls were rejected, including a duplicate
+seed identity, disagreement between the two original version views, a
+changed endpoint parent and a bypassed schema check. The same archive
+includes `python3 -B native-writer/verify_structural_publication.py`.
+Use `--profile-constant` with `--extract` to reproduce the pinned profile
+constant from the complete compiler output.
+
+Seed validation, schema-chain validation and the history and codec helpers
+remain named dependencies. Whole P1–P8 correspondence and deployment
 qualification remain open. [Production release decision](release-candidate.md)
