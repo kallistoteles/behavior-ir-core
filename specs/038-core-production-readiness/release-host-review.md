@@ -1,5 +1,10 @@
 # Offline review of Core deployment evidence
 
+For runs made with the portable host kit, use the updated
+[offline reviewer](evidence/release-cold-host-runtime/verify_host_run.py).
+It checks the pinned sandbox paths in each worker receipt and also accepts
+the original kit for historical results.
+
 The reviewer checks retained output from the frozen candidate
 `42003d56d72d38ef83177634b52a956372626cd4`. It reads the separately pinned
 qualification kit and the complete resident and lifecycle result directories.

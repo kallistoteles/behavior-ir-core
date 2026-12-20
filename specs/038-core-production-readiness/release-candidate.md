@@ -58,14 +58,25 @@ source. Use the full candidate commit above to identify this build.
 
 ## Run the frozen campaign on the deployment host
 
-The [qualification kit](evidence/release-candidate-qualification/qualification-kit.tar.xz)
-contains the exact endpoint executable, pinned Nix runtime identities, frozen inputs and
-comparison runner. Use the [run instructions](evidence/release-candidate-qualification/qualification-kit.md)
-and [archive checksum](evidence/release-candidate-qualification/qualification-kit.sha256).
+Use the [portable qualification kit](evidence/release-cold-host-runtime/qualification-kit.tar.xz)
+with its [run instructions](evidence/release-cold-host-runtime/qualification-kit.md)
+and [archive checksum](evidence/release-cold-host-runtime/qualification-kit.sha256).
+It restores the pinned Python needed to write audit files on a fresh host.
+The endpoint and frozen product manifests match the original kit byte
+for byte. A run with only the declared sandbox closure reproduced all 21
+smoke products and recovered the exact original response. On a subsequent
+guest run during the separate Nix release build, the portable kit matched
+all 3,721 original product bindings and recovered every resident and
+lifecycle prefix. Two of five latency trials met 65 ms. The highest p95
+was 82.41 ms. Production latency still requires a run on the intended
+host.
+
+[Cold runtime check](evidence/release-cold-host-runtime/cold-runtime-check.json) ·
+[Original measurement kit](evidence/release-candidate-qualification/qualification-kit.tar.xz)
 
 The selected release campaign in the [performance input](inputs/performance.json)
-binds that kit to the candidate source, ordered trials, original product
-manifests, 65 ms p95 criterion and 1-, 8-, 32- and 128-operation recovery cases.
+defines the candidate source, ordered trials, original product manifests,
+65 ms p95 criterion and 1-, 8-, 32- and 128-operation recovery cases.
 The deployment environment is pending. The recorded guest CPU, kernel and
 mount describe the two completed guest campaigns.
 
@@ -89,7 +100,7 @@ results in all 16 cases at 1, 8, 32 and 128 operations across the four
 population and history pairs. [Packaged campaign and recovery results](release-deployment-lifecycle.md)
 
 The offline host reviewer recomputes the latency verdict and checks the full
-resident and recovery files against the unchanged qualification kit. It ran
+resident and recovery files against the kit used by the campaign. It ran
 successfully on both guest datasets. Preserve both result directories from
 the deployment host for the same review. [Independent evidence review](release-host-review.md)
 
