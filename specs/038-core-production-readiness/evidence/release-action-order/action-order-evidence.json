@@ -1,0 +1,161 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "source_files": {
+    "crates/behavior-core/src/eval.rs": {
+      "object": "f7dac6405f6a90dc3e91c74a8ec9884a9b68f173",
+      "bytes": 171769,
+      "sha256": "e6a72705d91284c70c89be0d63ebddf6057e49a8b1e7d0ba96c7d734817809c9"
+    },
+    "crates/behavior-core/tests/resulting_state_order.rs": {
+      "object": "68893ba44922d3f881399218eb097d77f7678ad7",
+      "bytes": 8587,
+      "sha256": "064ff686bf66a76a6abc36126c1f214d50de17ab1d34072868c1733959128441"
+    },
+    "crates/behavior-core/tests/command_evaluation.rs": {
+      "object": "ec7c76c81b61e6e8fcef84099b7ae6e6466b3651",
+      "bytes": 7844,
+      "sha256": "4bb57ca4b9d81e1f6101b145e0e67623a095f159de9e7ca66dbc864c5aa0de3f"
+    }
+  },
+  "checks": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "reachable_normal_blocks": 785,
+    "rejected_controls": [
+      {
+        "method": "run_transition",
+        "block": 44,
+        "rejected": "bb44: expected switchInt(move _73) -> [0: bb46, otherwise: bb45];"
+      },
+      {
+        "method": "run_transition",
+        "block": 50,
+        "rejected": "bb50: expected switchInt(move _86) -> [0: bb52, otherwise: bb51];"
+      },
+      {
+        "method": "run_transition",
+        "block": 56,
+        "rejected": "bb56: expected one occurrence of >::eval(copy _1, move _114, copy _3, const eval::Phase::S, move _115)"
+      },
+      {
+        "method": "run_transition",
+        "block": 135,
+        "rejected": "bb135: expected one occurrence of >::predicate(copy _1, move _378, copy _3, const eval::Phase::S)"
+      },
+      {
+        "method": "run_transition",
+        "block": 175,
+        "rejected": "bb175: expected one occurrence of >::eval(copy _1, copy _433, copy _3, const eval::Phase::S, move _438)"
+      },
+      {
+        "method": "run_transition",
+        "block": 876,
+        "rejected": "native writer input dataflow differs at _619\\ =\\ \\&_511;"
+      },
+      {
+        "method": "run_transition",
+        "block": 282,
+        "rejected": "bb282: expected switchInt(move _620) -> [0: bb285, otherwise: bb283];"
+      },
+      {
+        "method": "run_transition",
+        "block": 303,
+        "rejected": "bb303: expected switchInt(move _649) -> [0: bb310, otherwise: bb304];"
+      },
+      {
+        "method": "run_transition",
+        "block": 293,
+        "rejected": "bb293: expected switchInt(move _709) -> [0: bb342, otherwise: bb341];"
+      },
+      {
+        "method": "run_transition",
+        "block": 361,
+        "rejected": "bb361: expected switchInt(move _758) -> [0: bb363, 1: bb362, otherwise: bb4];"
+      },
+      {
+        "method": "run_transition::{closure#0}",
+        "block": 7,
+        "rejected": "bb7: expected switchInt(move _16) -> [0: bb13, otherwise: bb8];"
+      }
+    ]
+  },
+  "archive": {
+    "bytes": 95220,
+    "sha256": "3d3bdd85296c11bfe84b3c52c63c8b04c1893a714caca8c89fc9e8f94ff59a2a"
+  },
+  "files": {
+    "native/action-order-checks.json": {
+      "bytes": 2012,
+      "sha256": "fb82e9053a36f6145f39183a811560515911b353822f4a529e12410bb7064e68"
+    },
+    "native/action-order.ir.txt": {
+      "bytes": 1506415,
+      "sha256": "0a47c4f152230ec89dd0f20092677b3c2a12e227d122b461c6a6b9283e35d794"
+    },
+    "native/action-results.json": {
+      "bytes": 17570,
+      "sha256": "45c463b2c18c52b05a546b0a8b2cf4d20c49de6ef2592566f64e75f08862cd19"
+    },
+    "native/build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/check_action_order.py": {
+      "bytes": 7548,
+      "sha256": "96578012541fdff814901fec848b684ae1650e7a9e9d2e415ec252ba6366f1dc"
+    },
+    "native/check_workspace.py": {
+      "bytes": 2820,
+      "sha256": "c2c77f06f19022cd7d3ea8969da36493ecd685ece5fc97666de4b41c1f0c1b85"
+    },
+    "native/compiler.log": {
+      "bytes": 204,
+      "sha256": "70e26123559c924eb238540f05a012a425fa0500fbfc28168afae17fa47d45a8"
+    },
+    "native/fixture-receipt.json": {
+      "bytes": 5263,
+      "sha256": "45bee75673ea5daa7253bda5918b2dd2fefe489eb2cc64fa23316f880c34a62a"
+    },
+    "native/main.rs": {
+      "bytes": 7763,
+      "sha256": "f96f9fdf1b2f2e76d52f3c6e626734777570df72f795a99b6e7a373435caa8d5"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1221,
+      "sha256": "b978a455f7a719e2e66d8fad88cbc936b2b89f2079b7e556d2b902a6fe8a2618"
+    },
+    "native/run.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/run_fixture.py": {
+      "bytes": 2816,
+      "sha256": "d0420212b5027f203cea9bbb5a597d2a60e0aa203a34921680d898e4adde0b5d"
+    },
+    "native/tests/command_evaluation.log": {
+      "bytes": 1373,
+      "sha256": "eecd20cfdf635a5aeb7c268f704ecac120231ff982b3bdd480dbc8060c009abf"
+    },
+    "native/tests/resulting_state_order.log": {
+      "bytes": 897,
+      "sha256": "ce74b1e3d31a349b2f493e86c8b57cd2294d07138a1ebac61fb258e99ae55260"
+    },
+    "native/tests/test-receipts.json": {
+      "bytes": 1701,
+      "sha256": "e764dd6e9cc0d4c78a36b2f909535d80b94eda5ede233bbb274b869b00035e47"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    }
+  }
+}

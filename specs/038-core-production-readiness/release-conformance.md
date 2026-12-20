@@ -83,3 +83,37 @@ python3 -B verify-public-profiles.py public-profiles-evidence.tar.xz public-prof
 ```
 
 [Verifier](evidence/release-public-profiles/verify-public-profiles.py) · [Evidence archive](evidence/release-public-profiles/public-profiles-evidence.tar.xz) · [Evidence index](evidence/release-public-profiles/public-profiles-evidence.json)
+
+## Action ordering and first failure
+
+The frozen Core evaluator was checked across incoming constraints and invariants,
+preconditions, effects, command guards and payloads, and resulting-state checks.
+The compiled checks bind effect and command evaluation to the original state,
+postconditions to the resulting state, and final command, change, and lifecycle
+output to the successful command-bag branch after the resulting-state guard.
+The checker inspected 785 reachable normal-return compiler blocks and rejected
+11 altered routes, including changes to the state phase and bypasses of
+first-failure and output guards.
+
+The ordinary evaluator and prepared evaluator agreed on complete records,
+diagnostics and observed fields and facts in all seven fixtures.
+
+| Fixture | Observed result |
+| --- | --- |
+| Swap two fields | The fields became 9 and 4 from an original 4 and 9. The command payload retained the original value 4. |
+| Failed precondition with a later overflowing effect | The precondition was the first failure. |
+| Intermediate Int overflow | The addition of 1 to the maximum signed 64-bit integer produced the numeric overflow, before subtraction or the later effect could run. |
+| Command payload error and a false postcondition | The payload error was the first failure. |
+| False postcondition and failed child constraint | The postcondition was the first failure. |
+| Child constraint and global invariant both fail | The child constraint was the first failure. |
+| Global invariant fails after creation | The resulting-state global invariant was the first failure. |
+
+The six failed fixtures returned empty change, lifecycle and command products.
+The existing action-order and command suites passed all 17 native tests.
+These checks use the frozen current 0.8 evaluator and preserve its named
+expression, binding, rule and record-encoding obligations. Full P2 remains
+open. [Production release acceptance](release-acceptance.md)
+
+    python3 -B verify-action-order.py action-order-evidence.tar.xz action-order-evidence.json
+
+[Verifier](evidence/release-action-order/verify-action-order.py) · [Evidence archive](evidence/release-action-order/action-order-evidence.tar.xz) · [Evidence index](evidence/release-action-order/action-order-evidence.json)
