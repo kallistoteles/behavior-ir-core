@@ -65,6 +65,10 @@ resident and recovery files against the unchanged qualification kit. It ran
 successfully on both guest datasets. Preserve both result directories from
 the deployment host for the same review. [Independent evidence review](release-host-review.md)
 
+The candidate also has a measured invalidation matrix for program and profile
+changes and library cache invalidation. It isolates the first invocation and
+the warm invocation that follows. [Invalidation measurements](release-invalidation.md)
+
 
 ## Earlier resident performance on guest CPU 0
 

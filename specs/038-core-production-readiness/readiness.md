@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+On the frozen runtime, the invalidation matrix measured 432 invocations over the four frozen population and history pairs. Changing the program or profile rebuilt the exact basis with two membership scans, while the subsequent warm invocation used none. At 256 objects the first invocation after either change was about 30 ms versus about 6.3 ms warm. All 280 untouched Journal files matched the frozen originals. [Invalidation measurements](release-invalidation.md)
+
 An offline reviewer checked the complete retained files for both controlled guest campaigns. Each review independently recomputed all five latency results, matched 3,721 original product bindings and verified six resident restarts and 16 lifecycle recoveries. Eight altered output controls were refused. The same reviewer can check the intended deployment host's output without access to the build environment. [Host evidence review](release-host-review.md)
 
 The frozen prepared views have compiled checks for epoch binding, removal fallback, template invalidation, canonical row order, count observations and prospective child issuance after an ordinary `ALLOW`. Eight altered routes were rejected, 57 native test executions passed, and four separate model statements passed fresh Lean kernel replay. The full view relation to the independent reference remains open. [Prepared views](release-prepared-views.md)
