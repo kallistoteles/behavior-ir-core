@@ -1,0 +1,248 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "migration": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "outcomes": {
+      "attach_authorization": {
+        "SESSION_PENDING_FROZEN": 76,
+        "ok": 4
+      },
+      "commit": {
+        "SESSION_NOT_PREPARED": 576,
+        "ok": 16,
+        "original head error": 32,
+        "original publication error": 16
+      },
+      "deliver": {
+        "exact": 5
+      },
+      "deliver_observation": {
+        "exact": 5
+      },
+      "into_session": {
+        "SESSION_NOT_READY": 256,
+        "SESSION_PROGRAM_MISMATCH": 60,
+        "ok": 2,
+        "original head error": 2
+      },
+      "prepare_migration": {
+        "SESSION_NOT_READY": 48,
+        "ok": 2,
+        "original head error": 6,
+        "original preparation error": 4
+      },
+      "retry_pending": {
+        "SESSION_NO_PENDING": 16,
+        "SESSION_NO_RETRY": 608,
+        "ok": 8,
+        "original publication error": 8
+      }
+    },
+    "controls": {
+      "ready migration source": "prepare: ordered gates or preparation output differ",
+      "frozen authorization": "authorize: unattempted preparation guard or exact binding differs",
+      "frozen retry": "retry_pending: authority or publication sequence differs",
+      "exact continuation wire": "continue: exact checked program, current head or outcome differs",
+      "exact continuation schema": "continue: exact checked program, current head or outcome differs"
+    }
+  },
+  "retention": {
+    "outcomes": {
+      "action": {
+        "SESSION_NOT_PREPARED": 1332,
+        "SESSION_OPERATION_ID_INVALID": 720,
+        "SESSION_OPERATION_ID_MISMATCH": 720,
+        "SESSION_OPERATION_MISMATCH": 12,
+        "SESSION_OPERATION_OBSERVATION_INVALID": 36,
+        "ok": 16,
+        "original history error": 12,
+        "original reproduction error": 12,
+        "original seal error": 12,
+        "uncertain support acknowledgement": 16
+      },
+      "observation": {
+        "SESSION_NO_OBSERVATION": 1386,
+        "SESSION_OPERATION_ID_INVALID": 720,
+        "SESSION_OPERATION_ID_MISMATCH": 720,
+        "SESSION_OPERATION_MISMATCH": 6,
+        "SESSION_OPERATION_OBSERVATION_INVALID": 18,
+        "ok": 10,
+        "original history error": 6,
+        "original reproduction error": 6,
+        "original seal error": 6,
+        "uncertain support acknowledgement": 10
+      }
+    },
+    "controls": {
+      "original operation ID": "commit_with_recovery: original support result or operation order differs",
+      "original response bytes": "commit_with_recovery: original support result or operation order differs",
+      "noncommitting refusal only": "retain_observation: original support result or operation order differs"
+    }
+  },
+  "checked_kernel_roots": 7,
+  "fresh_native_tests": 126,
+  "archive": {
+    "bytes": 320200,
+    "sha256": "2bc2c002dab3bdad093f438e3debbea95a7719823f987b7d500323e01158582f"
+  },
+  "files": {
+    "attempt/read_attempt.py": {
+      "bytes": 11132,
+      "sha256": "5e3904efe94e8d20002e5a16986862e63d5965646abdefd73ba238f7a62e7b9d"
+    },
+    "attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "delivery/check_delivery.py": {
+      "bytes": 11541,
+      "sha256": "5d6ae2da9d6695040589287a66ebbffa61072ea8801528a993ce05c6edc0d1da"
+    },
+    "history/read_history.py": {
+      "bytes": 10857,
+      "sha256": "608a1be0b5bd3adf828089837a4426da058a5f1cae6bf1f16c50320434b1fd8e"
+    },
+    "migration-protocol-scoped/DirectReleaseSessionMigrationScoped.stdout": {
+      "bytes": 975,
+      "sha256": "fa7aa81adc20cb0c1ad05bf367b5887dfcd6b1192a4144f7917aee6227cdbc43"
+    },
+    "migration-protocol-scoped/ReleaseSessionMigrationScoped-receipt.json": {
+      "bytes": 2460,
+      "sha256": "67ecf41a2e69319f08dd43124124b07741d25f2375b04935c6bece98377a93f0"
+    },
+    "migration-protocol-scoped/ReleaseSessionMigrationScoped.llbc": {
+      "bytes": 2691772,
+      "sha256": "a2fdefdd5b9cc3b43c8821ba5ffbb8c4439d8720be2575cc32d0af959d2edc50"
+    },
+    "migration-protocol-scoped/ReleaseSessionMigrationScoped.stderr": {
+      "bytes": 1726,
+      "sha256": "fbf57b4ea1c1b587bdd99ac79f7cedd55b00f10cf11cfb53fd8c99c6ef3a150b"
+    },
+    "migration-protocol-scoped/check_migration.py": {
+      "bytes": 19524,
+      "sha256": "a7c8dc54361052476336de8de18c1fc00056f0745fc6979fe25d81e4ae6c2f9a"
+    },
+    "migration-protocol-scoped/check_migration_controls.py": {
+      "bytes": 3055,
+      "sha256": "a94db3cae38ca0d65ed88990772a5655842d27aacca88795d261132c3187ffd7"
+    },
+    "migration-protocol-scoped/lean/ReplayMigration.lean": {
+      "bytes": 3229,
+      "sha256": "6599b58e08f9a2cae79d3cb03480ce7266f2d084eddf9c92a7fee08fdd4a1b6d"
+    },
+    "migration-protocol-scoped/lean/logs/fresh-kernel.json": {
+      "bytes": 505,
+      "sha256": "42280d9d383e3a698aeb2bf53f5d651c9d9e1383e7dfa18803782cc9cea8c74d"
+    },
+    "migration-protocol-scoped/lean/logs/fresh-kernel.log": {
+      "bytes": 117,
+      "sha256": "f992d934adcdd34b6c6f72ed40eadedf5002f3e0bd35d08ef937a9613e843c8e"
+    },
+    "migration-protocol-scoped/lean/logs/wrong-proof.json": {
+      "bytes": 526,
+      "sha256": "37ffed8ddf92b22878c21bd651ea611943ed6b62a64237a90d5fa33623b3999a"
+    },
+    "migration-protocol-scoped/lean/logs/wrong-proof.log": {
+      "bytes": 376,
+      "sha256": "8129ef394b8b141b50e7ae6f07b0e2b8fef34dce89327f82e717b628f0e9dd53"
+    },
+    "migration-protocol-scoped/lean/project/ExtractedMigration.lean": {
+      "bytes": 3324,
+      "sha256": "2ec32fea7e432630067e0d15029ad14cb035e8a90d2e1f9f30b0edcbc8115fa2"
+    },
+    "migration-protocol-scoped/lean/project/MigrationCorrespondence.lean": {
+      "bytes": 1304,
+      "sha256": "3c2e5c20c41d06bdbf8030f0cf8f0806d9ee9c2b40fb4ffa194eb2e97919f3d2"
+    },
+    "migration-protocol-scoped/lean/project/MigrationModel.lean": {
+      "bytes": 1637,
+      "sha256": "60ccb020d8469b809f821d5ea76e1778a58347780cc76700e80ade80298a0e75"
+    },
+    "migration-protocol-scoped/migration-checks.json": {
+      "bytes": 1405,
+      "sha256": "f7e748aae7d303a7e37bd2de06287b19e45a62ded511ea478277872c85ac1cca"
+    },
+    "migration-protocol-scoped/native/session-tests.json": {
+      "bytes": 1011,
+      "sha256": "420639aced0efa397302e52720ab327dcdf263b2eca0be6c6d30b225fc073406"
+    },
+    "migration-protocol-scoped/native/session-tests.log": {
+      "bytes": 11295,
+      "sha256": "7f7ff7aead8d93b89514432ac02bacbfc58545337f77deaada9e349a1ecfc13d"
+    },
+    "migration-protocol-scoped/render_migration.py": {
+      "bytes": 3164,
+      "sha256": "7d04089d179adf85598d7ea7e63499e0bb04c50c4b6e36456fcd9cf071d6b751"
+    },
+    "migration-protocol-scoped/result-with-format.json": {
+      "bytes": 283,
+      "sha256": "2c97af292f601c5ecce41868eaeeb5c062090d429ebafffa386ef16a85099993"
+    },
+    "migration-protocol-scoped/scope-with-format.json": {
+      "bytes": 2980,
+      "sha256": "2d0fea8377cd384e023a7413debd1132979fa39b92bd85ff020f8d5a3cee7478"
+    },
+    "migration-protocol-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "migration-replay/reproduce.py": {
+      "bytes": 3883,
+      "sha256": "753a0cdba56eb588f9d056253597f3d732589616abe0642ac6a4351f264d3e52"
+    },
+    "migration-retention-scoped/DirectReleaseSessionMigrationRetentionScoped.stdout": {
+      "bytes": 1279,
+      "sha256": "0e82a75a72c2d1def1476d39caf24c25fdeb1425f8b722de61a827f379053957"
+    },
+    "migration-retention-scoped/ReleaseSessionMigrationRetentionScoped-receipt.json": {
+      "bytes": 1992,
+      "sha256": "f4881fce6e12127faff106f8094947f5cc69b73176a8ecb9e98b66c121a2f8fc"
+    },
+    "migration-retention-scoped/ReleaseSessionMigrationRetentionScoped.llbc": {
+      "bytes": 3007447,
+      "sha256": "09950861674c07922277e01e9f964053868cb57196196d0bf70b0935b6a3f6ba"
+    },
+    "migration-retention-scoped/ReleaseSessionMigrationRetentionScoped.stderr": {
+      "bytes": 1726,
+      "sha256": "6fa1ee2d2bde8716ed24d64b3a21ba7330e26c4b5291e5313b009ce5abc40bb4"
+    },
+    "migration-retention-scoped/check_retention.py": {
+      "bytes": 15037,
+      "sha256": "8590e2fcd4cc6bb85ce5651d85cf6b72647e70ca9384687b724a15894845b54d"
+    },
+    "migration-retention-scoped/result-with-format.json": {
+      "bytes": 283,
+      "sha256": "7264efedd7381b90048998307c2b8e2db4330b163bac7f2cc83f5aad651f75c3"
+    },
+    "migration-retention-scoped/retention-checks.json": {
+      "bytes": 1184,
+      "sha256": "1c24871ea90b6b0ce49b5c47626d82e7411e0959bf460222b2f0383dbb9318cb"
+    },
+    "migration-retention-scoped/scope-with-format.json": {
+      "bytes": 2618,
+      "sha256": "8733d5edbc42d46b87e76da4210adda078ad693205e47651ece3dd4e16cd5e99"
+    },
+    "migration-retention-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "preparation/read_preparation.py": {
+      "bytes": 18368,
+      "sha256": "113be6cccb12837f8c2e324c64c4eccd073e9cc5dc135cec3e45bb8194e94aa9"
+    },
+    "recovery-scoped/read_recovery.py": {
+      "bytes": 17382,
+      "sha256": "042887d4fac962e275233f8ef6dd1bbd1a67fb6ff40545df7cbaf021a545fbf5"
+    },
+    "source-binding.json": {
+      "bytes": 5542,
+      "sha256": "044546cf76ae7338efebdd9862e1a62e57b8233def6e630f1d70cc217c7c739f"
+    }
+  }
+}

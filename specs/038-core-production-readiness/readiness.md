@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+Migration Session evidence on the frozen candidate now covers 1,750 protocol and 5,776 support-retention cases. Seven bounded correspondence roots pass in a fresh Lean kernel, eight bypassed guards are rejected, and 126 native tests passed again. Migration restart reconstruction and the Store and deployment obligations remain open. [Migration Session verification](release-migration-session.md)
+
 Session establishment and delivery on the frozen candidate now have 122 establishment and 3,360 delivery checks over strict compiler captures. Six bypassed guards are rejected and 126 native tests passed again. The evidence covers complete origin and head checks, first refusal, exact byte forwarding and preservation across write and flush failures. [Session establishment and delivery](release-session-protocol.md)
 
 Session restart on the frozen candidate now has compiler-derived checks over 305 abstract normal-return branches, with five changed guards rejected and all 126 native Session and Journal tests passing in a fresh run. The checks cover archive matches, original pending retries and observation-only restoration. Store and establishment refinements remain open. [Session restart recovery](release-session-restart.md)
