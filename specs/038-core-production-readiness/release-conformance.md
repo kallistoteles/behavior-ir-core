@@ -198,3 +198,44 @@ domains and complete P2 composition remain open.
 [Reproduction archive](evidence/release-integer-evaluation/integer-evaluation.tar.xz) ·
 [Manifest](evidence/release-integer-evaluation/integer-evaluation.json) ·
 [Verifier](evidence/release-integer-evaluation/verify-integer-evaluation.py)
+
+## Selective evaluation and observed reads
+
+The frozen evaluator walks the children of Boolean expressions in
+order. `and` stops on false and `or` stops on true. It returns an
+earlier child error immediately. The corresponding `all` and `any`
+folds apply their respective stop values to the supplied sequence of
+members. Exhaustion returns true for `and` and `all`, and false for
+`or` and `any`. A `value_or` default runs only after a successful
+absent result. An existing value or an earlier argument error returns
+directly.
+
+The compiler projection checks the actual iteration steps, child and
+predicate error returns, Boolean stop and exhaustion values, and the
+optional default branch. The Lean model checks the compiled flags and
+proves that a decisive child or member error excludes later reads.
+A continuing branch preserves the reads that it performed. The option
+laws preserve the earlier reads and add the default's reads only
+when the original value is absent.
+
+Ten statements passed fresh kernel replay, with seven changed compiler
+routes and two changed Lean models refused. A separate compilation
+changed the Rust present-value branch to evaluate the default. Its
+actual compiler output showed default evaluation in both branches,
+contradicting the frozen route.
+
+All 76 public reads matched the complete earlier release bytes and
+an independent oracle for results, errors and observed fields. The
+corpus includes skipped overflowing operands and defaults, a present
+zero, empty sets, first errors and early termination over reversed
+input members. All eighteen forward and reversed query pairs retained
+identical complete records.
+
+The proofs relate these compiled control paths to ordered calls and
+their observations. Complete typed child evaluation, query
+materialization and observation composition remain open under P2 and
+P6.
+
+[Reproduction archive](evidence/release-selective-evaluation/selective-evaluation.tar.xz) ·
+[Manifest](evidence/release-selective-evaluation/selective-evaluation.json) ·
+[Verifier](evidence/release-selective-evaluation/verify-selective-evaluation.py)
