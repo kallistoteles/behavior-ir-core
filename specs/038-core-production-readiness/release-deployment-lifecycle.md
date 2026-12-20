@@ -367,3 +367,71 @@ completion contract.
 [Reproduction archive](evidence/release-policy-admission/policy-admission.tar.xz) ·
 [Manifest](evidence/release-policy-admission/policy-admission.json) ·
 [Verifier](evidence/release-policy-admission/verify-policy-admission.py)
+
+## Migration recovery across program and profile changes
+
+Ten guest Journal schedules exercise migration from the legacy
+semantic profile to the command profile. The source arrives as wire
+0.7, and its canonical retained program uses the compatible wire
+0.4 format. The target uses wire 0.8. The migration adds an empty
+entity type, so the state identity stays equal while the schema and
+history advance. The schedules cover prefixes of 1, 8, 32 and 128
+actions at two entities, with two more runs at 256 entities and
+eight actions. The endpoint links the optimized libraries from the
+locked Nix release.
+
+The harness exercises a refusal before Journal compare-and-set and
+a lost acknowledgment after actual publication. Reopening the Journal
+either retries the original uncommitted migration or recognizes the
+already published event. A separate process prepares an old-program
+action at the shared parent. Its commit is refused after the
+migration. After restart the retained old action is refused again
+because a different event follows its parent.
+
+Continuation from the migrated head checks the exact target metadata.
+Fresh establishment also checks the snapshot for a different program
+under the same schema. The alternate legacy profile establishes its
+own Session and reproduces the ordinary reference observation. The
+stricter program's constraint rejects that snapshot. A separate
+Journal with the same initial data and a different evidence policy
+has a different origin and refuses the original Session basis.
+
+All 374 events matched reference execution through the ordinary
+InMemory Store, including 354 prefix actions, ten migrations, and
+ten successor actions, with 20 distinct command occurrences. The
+new process reproduces the original migration reply after the later
+target action. Both injected delivery failures retain that reply
+for exact retry. After delivery, the older migration stays
+quarantined. The latest target action recovers with a current
+continuation. Both Journals retain their exact file inventories
+across restart, and data and behavior replay pass through the final
+head.
+
+Each row below gives the observed range in milliseconds across the
+applicable schedules. The runs retain one observation per
+fault-path interval and reported prefix operation.
+
+| Interval | Lowest observed | Highest observed |
+| --- | ---: | ---: |
+| Source Session establishment | 5.941 | 700.291 |
+| Migration preparation | 0.786 | 46.328 |
+| Initial publication attempt with injected fault | 8.599 | 168.656 |
+| Reconciliation after reopening the Journal | 8.626 | 943.893 |
+| Retry after refusal before publication | 7.494 | 106.412 |
+| Fresh establishment under the alternate profile | 12.383 | 693.580 |
+| Refusal of the stricter program under the same schema | 12.047 | 647.527 |
+| Cold recovery of the original migration after the target action | 32.639 | 990.330 |
+| Delivery with an injected partial write failure | 0.029 | 0.068 |
+| Delivery with an injected flush failure | 0.014 | 0.044 |
+| Durable delivery retry of the original response | 3.042 | 4.401 |
+
+The archive includes raw Journal files, delivery bytes, complete
+original outcomes, timing receipts and the reproducible harness.
+The verifier rejects changed acceptance, duplicate occurrence collapse
+and changed delivery bytes. These are elapsed guest process and I/O
+observations. The deployment device procedure covers physical
+interruption and durability.
+
+[Reproduction archive](evidence/release-migration-lifecycle/migration-lifecycle.tar.xz) ·
+[Manifest](evidence/release-migration-lifecycle/migration-lifecycle.json) ·
+[Verifier](evidence/release-migration-lifecycle/verify-migration-lifecycle.py)
