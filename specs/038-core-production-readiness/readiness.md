@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The frozen Store has compiled checks for exact snapshot identity, private prepared work, and promotion only after an applied commit. Seven altered routes were rejected, 76 native test executions passed, and four model statements passed fresh Lean kernel replay. [Verified snapshot reuse](release-snapshot-reuse.md)
+
 The frozen replay path has source-bound checks for the exact range and final identity, the data and behavior success gates, and legacy Session evidence. Nine changed routes were rejected, 139 native tests passed and four independent model statements passed fresh Lean kernel replay. [Origin-to-endpoint replay](release-prefix-replay.md)
 
 The deployment kit now verifies fresh-process recovery after 1, 8, 32 and 128 operations for each frozen population and history pair. On guest ext4, all 16 cases preserved every journal file and reproduced the original response bytes. [Portable lifecycle qualification](release-deployment-lifecycle.md)
