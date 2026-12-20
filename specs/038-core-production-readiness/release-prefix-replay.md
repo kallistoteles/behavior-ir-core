@@ -10,6 +10,7 @@ The checks bind the compiled Rust replay paths to source
 | Data and behavior reports | Successful data replay requires range validation and the exact reconstructed state. Behavior replay can work through a deferred data failure to locate a refusal. It can return success only after successful data replay and after exhausting the behavior walk. The action path checks the archived evaluation, observed facts, replay on recorded facts, reads and writes. The migration path requires the archived migration replay to succeed. |
 | Reference-index replay | Successful data replay precedes rebuilding the reverse-reference index. Replay checks the original sorted delta and the stored incoming buckets at the relevant historical positions. [Reference replay checks](#rebuilding-the-historical-reference-index) |
 | Archived policy | The event retains the genesis policy, original store and parent, canonical recorded time, and exact original authorization reference. [Archived policy checks](#checking-the-original-policy-and-authorization) |
+| Committed command pages | Whole-event pages preserve duplicate intents and pin their cursor to the original history interval, including events with no commands and events that leave entity state unchanged. [Command occurrence checks](#counting-command-occurrences-in-pinned-history) |
 | Legacy Session evidence | The audit consumes the validated transition range. Action evidence is checked against its bundle. Migration evidence is located under the exact record identity and checked against the exact migration and parent. The compiled checks require the original verification summary and authorization reference. |
 
 The five compiler routes contain 1,458 reachable normal blocks. Nine changes
@@ -321,6 +322,42 @@ and P7 composition remain open.
 [Reproduction archive](evidence/release-archived-policy/archived-policy.tar.xz) ·
 [Manifest](evidence/release-archived-policy/archived-policy.json) ·
 [Verifier](evidence/release-archived-policy/verify-archived-policy.py)
+
+## Counting command occurrences in pinned history
+
+The read-only command stream captures a head and resolves both requested
+endpoints as full committed history references. It checks the entire
+selected interval with data replay, verifies the materialized endpoint
+snapshot and compares the live versions with the original history before
+returning a page. An equal state identity alone cannot stand in for a
+different history record.
+
+Each page counts whole events. It uses the lesser of the remaining
+events and the request limit, and constructs the next cursor from the
+same captured history. Command-free events and migrations still
+advance that cursor. Deliberate repetitions produce separate history
+events. Exact retries recover the original occurrences.
+
+The checked archive decoder supplies each intent to the canonical bag
+constructor. Encoding order retains every entry. The stream starts a
+new counter map per event, groups by the checked intent identity and
+increments once per occurrence. Each returned occurrence retains the
+unchanged intent and uses the original store, record, intent identity
+and multiplicity index as its existing identifier inputs. The earlier
+proof covers stable ordering of the archived bag. [Archived command ordering](status-719-archived-intent-bag.md)
+
+Thirteen Lean statements passed fresh kernel replay, with eight compiler
+controls and two changed model routes rejected. Eight native tests passed
+from the locked Nix build. They include archived 0.7 pages, current
+0.8 duplicates, exact retries, unchanged-state commits, and a pinned
+page resumed after a later commit. The model establishes exact counts,
+counter bounds, per-event identity inputs and cursor bounds. It uses the
+standard sort and collection contracts and existing identity primitives.
+Full P6 and P7 correspondence remains open.
+
+[Reproduction archive](evidence/release-command-occurrence/command-occurrence.tar.xz) ·
+[Manifest](evidence/release-command-occurrence/command-occurrence.json) ·
+[Verifier](evidence/release-command-occurrence/verify-command-occurrence.py)
 
 ## Fresh-process replay across a schema change
 

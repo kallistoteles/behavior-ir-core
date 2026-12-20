@@ -1,0 +1,134 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 49764,
+    "sha256": "428304f934038b7df49858b8cef0d6e7fe77449d4438ae9f04da2d2f3e6cea1f"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Classical.choice",
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 13 roots and their declaration dependencies",
+      "Selected closure contained 2004 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "reuses the index for a repeated intent": [
+        "CommandOccurrence.lean:99:4: error: unsolved goals"
+      ],
+      "moves the cursor past the pinned endpoint": [
+        "CommandOccurrence.lean:155:33: error: omega could not prove the goal:",
+        "CommandOccurrence.lean:158:30: error: Variable name `nonempty` is not explicitly referenced.",
+        "CommandOccurrence.lean:166:2: error: omega could not prove the goal:"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 941,
+      "sha256": "0d4e34f039967c3fe0130c0f1187ae8e1a52fb8897217e9c42156a1049b24ae2"
+    },
+    "lean/CommandOccurrence.lean": {
+      "bytes": 7024,
+      "sha256": "9871ec2b49e02f75735ab240b010a1585816eaf06d84e47202ff6615bdbed2d9"
+    },
+    "lean/CommandOccurrenceKernel.lean": {
+      "bytes": 3663,
+      "sha256": "eb01a8069a1136b55ffeceb4f1946f75a7ce5535b6a23a8e2462c2ab1f6a6fd0"
+    },
+    "lean/ExpectedCommand.lean": {
+      "bytes": 2717,
+      "sha256": "372ce7837efde22b862cf42f50aad8aabfd89a947cf1038e62ab725d42c5e9b0"
+    },
+    "native/check_occurrence.py": {
+      "bytes": 8443,
+      "sha256": "f497d1eb417ac9188c45c31f6c681ed2a2a8ea51c0151707430f794e0204ea09"
+    },
+    "native/command-native.json": {
+      "bytes": 446,
+      "sha256": "27777142867da57770c9d69767baf7d1d06705296768d05e9d1511f07e0863b6"
+    },
+    "native/core-command-native.ir.txt": {
+      "bytes": 41395,
+      "sha256": "d1926bd51ed0c853d178823875125a1d339109aa7762b8a3a86d8476ebf038dc"
+    },
+    "native/core-compiler.json": {
+      "bytes": 1009,
+      "sha256": "badecb2b0870d68a5f4afa9614a2d67db178e1303929ba2961b6ed37612ca43c"
+    },
+    "native/core-compiler.log": {
+      "bytes": 1103,
+      "sha256": "80f6411bb95198fe87ecd4303926900dd392f0b58c4f7f84c2437fae050ad125"
+    },
+    "native/store-command-native.ir.txt": {
+      "bytes": 455647,
+      "sha256": "86b068ee8952f54d97576fed3fc8e0f90a4b361c3f89b3e0e84c7e474a70000b"
+    },
+    "native/store-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/store-compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3569,
+      "sha256": "e29325a1936d1dc919370529cfe22d7aea030b3e7b424ba965208daf3db5c54e"
+    },
+    "tests/bags_and_product_fields_have_one_semantic_identity.log": {
+      "bytes": 175,
+      "sha256": "95ab89d087103f53dfb5328610be71cb03d4c3e1e096cc52cfb5f3976ef72f9d"
+    },
+    "tests/command_only_commits_advance_history_and_preserve_versions_universe_and_indexes.log": {
+      "bytes": 204,
+      "sha256": "f5e4160368d9a5e0d31167c3710de1a358b3120414fcf91f6ba114d2f1287ccd"
+    },
+    "tests/current_command08_bag_multiplicity_requires_commit_and_retries_keep_occurrences.log": {
+      "bytes": 205,
+      "sha256": "b89a03ca8c3fa371791b74bba10e3886cbee682ac0eacd814db7942d0d1932bc"
+    },
+    "tests/deliberate_repeat_is_new_history_and_old_resubmission_recovers_original_event.log": {
+      "bytes": 202,
+      "sha256": "e18448d505f8d408600df62f7904a1c2b1f1d5a78dda0c4d27806d47dbadd20e"
+    },
+    "tests/empty_realized_commands_advance_without_splitting_events.log": {
+      "bytes": 181,
+      "sha256": "85e3c8a89cceaa8d249e9a451c1ecebbbfedd51b16c6f1345899613756d80fb3"
+    },
+    "tests/exclusive_whole_event_pages_pin_history_and_preserve_duplicate_counts.log": {
+      "bytes": 194,
+      "sha256": "998d9a91673a9bdc9d6a205d5ce7ed76efcbe9b9bba9cf0e3dacea022b78cee9"
+    },
+    "tests/frozen_command07_reader_preserves_exact_page_and_occurrence_identity.log": {
+      "bytes": 194,
+      "sha256": "9d04c4d2b1b99e62362c1be3ad523e4c2de413b5f88626f443ff32ad946a68fa"
+    },
+    "tests/migration_is_an_empty_whole_history_event.log": {
+      "bytes": 166,
+      "sha256": "5d7a22da8fffa6840b52271252f0bb7b4b96bf24fe7a75724f14a9bf8931a5e9"
+    },
+    "tests/receipts.json": {
+      "bytes": 3526,
+      "sha256": "fba0fbad7d977c2cb90c3bddc08a82f0c4f0074e853d6ea35ac0aed7c2e1ada5"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2925,
+      "sha256": "4a34341bdaccabbb32a9d8accbea881b156040e7dcf0a1d4d77498913174fd87"
+    }
+  }
+}
