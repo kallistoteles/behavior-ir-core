@@ -95,6 +95,37 @@ their complete source correspondence for P7.
 [Manifest](evidence/release-replay-writes/replay-writes.json) ·
 [Verifier](evidence/release-replay-writes/verify-replay-writes.py)
 
+## Applying lifecycle changes and advancing replay
+
+Data replay applies lifecycle decisions to its private working rows after
+field writes. Creation requires a new lifetime identity and constructs
+revision one from the exact position, value and active declaration.
+Removal consumes the live row, takes its last revision and content identity
+from that row, and checks the archival retirement position. The lifetime
+registry retains the identity.
+
+The compiled guards compare the complete ordered creation and removal
+vectors. Every recorded creation is checked against the stored revision-one
+row. Replay then compares the full resulting state reference, obtains the
+identity of the checked record, updates its running endpoint and increments
+the count. The checked refusal routes cannot reach the action success count
+or an accepted replay report. These checks cover admitted lifecycle
+operations and the action completion route. The model uses the standard
+map, vector, equality and archival lookup contracts, with state and content
+identity calls as existing primitives.
+
+Ten Lean roots passed fresh kernel replay. They include preservation of
+lifetime membership through a batch, refusal of recreation after removal,
+and exact archive, stored versions and endpoint on a successful completion.
+Seven compiler controls and two model changes were rejected. Three tests
+from the locked Nix build passed. The mixed fixture replayed 1,000
+transitions through data, behavior and reference-index verification. P7
+still requires the full archived validation and behavior relation.
+
+[Reproduction archive](evidence/release-replay-lifecycle/replay-lifecycle.tar.xz) ·
+[Manifest](evidence/release-replay-lifecycle/replay-lifecycle.json) ·
+[Verifier](evidence/release-replay-lifecycle/verify-replay-lifecycle.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under

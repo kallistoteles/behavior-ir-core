@@ -1,0 +1,107 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 77940,
+    "sha256": "b337ea945fc4afa55f25bf2bc992379a77c6bdc355cb826bfe0fcd504351b885"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 10 roots and their declaration dependencies",
+      "Selected closure contained 696 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "frees the used identity on removal": [
+        "ReplayLifecycle.lean:80:48: error: Application type mismatch: The argument",
+        "ReplayLifecycle.lean:116:10: error: Type mismatch"
+      ],
+      "ignores the exact stored removal position": [
+        "ReplayLifecycle.lean:79:14: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)",
+        "ReplayLifecycle.lean:81:4: error: unsolved goals",
+        "ReplayLifecycle.lean:81:30: error: This simp argument is unused:",
+        "ReplayLifecycle.lean:88:94: error: unsolved goals",
+        "ReplayLifecycle.lean:89:59: error: This simp argument is unused:",
+        "ReplayLifecycle.lean:112:16: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)",
+        "ReplayLifecycle.lean:117:6: error: unsolved goals",
+        "ReplayLifecycle.lean:117:33: error: This simp argument is unused:"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 1374,
+      "sha256": "566576c5250308bb35eb2988a51d91646019c65ad5e79e2b176a3aaa4a5d0987"
+    },
+    "lean/ExpectedLifecycle.lean": {
+      "bytes": 2924,
+      "sha256": "89e6937c508c1c3afdc0e3ada478793c691aaf6e5b01c154fe6c7e0365b28c60"
+    },
+    "lean/ReplayLifecycle.lean": {
+      "bytes": 9391,
+      "sha256": "4e1362f6c317b2d3ad67dba5ffecd090ff44edd3993cac7b3a6177410e582101"
+    },
+    "lean/ReplayLifecycleKernel.lean": {
+      "bytes": 3342,
+      "sha256": "9937d95056aa0ef3aaa7fb450ed5affb2d833dfc24f7ac02d2f9778a4c939f89"
+    },
+    "native/check_lifecycle.py": {
+      "bytes": 7095,
+      "sha256": "bc85d12ea017691a721a29364dd8e3dd7d3c6f891e729887f9cef9eb79a3d371"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/lifecycle-native.ir.txt": {
+      "bytes": 1244899,
+      "sha256": "3c5cd253d69086fb4cb4f6aa2374ea2437ee4a5138ae55af706e4b106063662a"
+    },
+    "native/lifecycle-native.json": {
+      "bytes": 328,
+      "sha256": "23323019c44c25908bab019add459d031ec1c6be48839a764679a6f4ba8e17d8"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3539,
+      "sha256": "49908b8204174bdc0b59ebada626a779d16d6c11cd0cea73ee61e1372feea7df"
+    },
+    "tests/a_creation_commits_version_one_and_extends_the_state.log": {
+      "bytes": 177,
+      "sha256": "cec21d3929373c61d9e92a30037fac269ee2de6e75e8d6779f92d48caeb2a437"
+    },
+    "tests/a_mixed_history_replays_three_ways.log": {
+      "bytes": 161,
+      "sha256": "bfdbc41e0cc57d1397c793da8630e6bd408a0a670dd7aece648e952c56ac945e"
+    },
+    "tests/a_removal_keeps_history_and_frees_nothing.log": {
+      "bytes": 166,
+      "sha256": "e8ce1989a244647005b8c963022e6e1c7c20ccd7315397d9230207c65d4d93aa"
+    },
+    "tests/receipts.json": {
+      "bytes": 1344,
+      "sha256": "e992a7cf774276dd0b034bd6d383930569dd04bb7871cb6d2888a6d6e5187f1e"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2273,
+      "sha256": "36315c0f1260ab0c401ebc5c8fba3ae26c81ef9fe20e7eaaea8cdbc72b63d69c"
+    }
+  }
+}
