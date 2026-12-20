@@ -43,3 +43,43 @@ python3 -B verify_evidence.py release-conformance-evidence.tar.xz coverage-relea
 ```
 
 [Evidence archive](evidence/release-conformance/release-conformance-evidence.tar.xz) · [Results and checksums](evidence/release-conformance/release-conformance-evidence.json)
+
+## Public Session lifecycle across wire versions
+
+The frozen candidate admitted modules through the public Rust facade and
+ran each fixture on the real Linux Journal adapter. An ordinary in-memory
+Store reference produced the same complete invocation bytes, diagnostics,
+accepted events and history references. Independently specified entity
+values checked the post-state for each operation.
+
+| Wire version | Additional operation exercised | Committed events | Recovered results |
+| --- | --- | ---: | ---: |
+| 0.4 | Local update, unchanged-content update | 2 | 3 |
+| 0.5 | Entity creation | 3 | 4 |
+| 0.6 | Query count stored by an action | 4 | 5 |
+| 0.7 | Declared read with a count result | 4 | 6 |
+| 0.8 | Command-only event retaining two identical intents | 5 | 7 |
+
+All five versions exercised a missing-binding refusal. A sink rejected the
+final flush on each of the 25 original operations. Core reported the failure
+and then delivered the byte-identical result to a fresh sink. A fresh process
+per wire version reestablished the expected history, recovered every original
+response, and preserved all 53 Journal, recovery-support and lock files.
+The tests retained both command occurrences with distinct occurrence identities
+across recovery. The unchanged-content updates advanced history identity while
+retaining state identity.
+
+Each restart refused an older expected head. All 13 previously accepted
+operations whose histories had since advanced could be delivered from their
+original receipts. Those Sessions remained quarantined after delivery.
+
+These are native comparisons for the named operations. Whole-release
+correspondence, additional action/read/migration cases under the applicable
+evidence policies, and production storage qualification remain open.
+[Release criteria](release-candidate.md#production-release-criteria-still-open)
+
+```sh
+python3 -B verify-public-profiles.py public-profiles-evidence.tar.xz public-profiles-evidence.json
+```
+
+[Verifier](evidence/release-public-profiles/verify-public-profiles.py) · [Evidence archive](evidence/release-public-profiles/public-profiles-evidence.tar.xz) · [Evidence index](evidence/release-public-profiles/public-profiles-evidence.json)

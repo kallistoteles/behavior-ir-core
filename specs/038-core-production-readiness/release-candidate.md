@@ -131,6 +131,11 @@ public cases. Both binaries pass the ten full-record binding expectations.
 The current catalog ties the tested release tree to the optimized Core, Store
 and Verify sources. [CLI conformance and exact source inventory](release-conformance.md)
 
+The public Rust Session also passed admission, durable publication, delivery
+retry and fresh-process recovery on fixtures for all five supported wire
+versions. Across 25 recovered results, 13 older accepted operations remained
+deliverable while their Sessions refused continuation. [Public Session lifecycle](release-conformance.md#public-session-lifecycle-across-wire-versions)
+
 ## Production release criteria still open
 
 Use the frozen candidate for final qualification. The controlled guest
