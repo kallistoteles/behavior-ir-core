@@ -163,6 +163,32 @@ the advertised filesystem and storage stack.
 [Manifest](evidence/release-block-cut-replay/block-cut-replay.json) ·
 [Receipt verifier](evidence/release-block-cut-replay/verify-block-cuts.py)
 
+## Archived migration images in both Journal formats
+
+The frozen release recovered the expected migrations from 164 images
+in the [ext4 migration capture](status-197-migration-block-cut-recovery.md).
+Each of the Legacy and v2 fixtures supplied 34 logged prefixes and 48
+incomplete-write images. The replay matched the original image digests,
+ran ext4 journal recovery on private copies, and passed the extracted
+files to the frozen Session implementation in fresh processes.
+
+In each format, 40 images retained the original parent alone, 40
+retained support and retried the migration once, and two delivered the
+already accepted result without appending. The successful cases compared
+the original migration response, complete event and history, and
+continued from the expected target program. The six refusal controls
+covered missing support, an invalid retained binding and an omitted
+historical migration. The authoritative Journal files matched their
+recorded before-and-after contents in every case.
+
+The archived v2 workload uses the existing `none` evidence policy.
+Deployment-device interruption tests and the whole-repository proof
+remain open.
+
+[Reproduction archive](evidence/release-block-cut-migration/migration-cut-replay.tar.xz) ·
+[Manifest](evidence/release-block-cut-migration/migration-cut-replay.json) ·
+[Receipt verifier](evidence/release-block-cut-migration/verify-migration-cuts.py)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
