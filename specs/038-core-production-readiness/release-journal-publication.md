@@ -211,6 +211,32 @@ still run under the interruption model of the intended storage stack.
 [Manifest](evidence/release-block-cut-signed/signed-cut-replay.json) ·
 [Receipt verifier](evidence/release-block-cut-signed/verify-signed-cuts.py)
 
+## Source order and persistence at an interruption
+
+The checked Journal compiler capture supplies the order of the two writes,
+file sync, rename and directory sync. The Session projections separately
+check 2,880 action routes and 2,888 migration routes. Both require a
+successful support write before attempting the event publication.
+
+At each cut in the captured writer order, a visible final name contains
+the original bytes under the named filesystem and device premises. A
+completed file sync preserves the complete bytes, a completed directory
+sync preserves the final name, and a rename before that directory sync
+can survive or disappear. The composed result requires exact recovery
+support to survive whenever the dependent event survives.
+
+A fresh Lean kernel checked ten roots, including the writer result,
+source call order and support preservation. Swapping rename and file sync,
+removing the directory sync, and allowing either Session to commit after
+failed support all made the corresponding checks fail. The proof uses
+the captured call boundaries. Full P5 still requires composition with
+the concrete reader, writer lock, backing device and remaining native
+representation relations.
+
+[Reproduction archive](evidence/release-journal-cut-proof/journal-cut-proof.tar.xz) ·
+[Manifest](evidence/release-journal-cut-proof/journal-cut-proof.json) ·
+[Verifier](evidence/release-journal-cut-proof/verify-cut-proof.py)
+
 ## Evidence from the deployment device
 
 For the interruption test in the [deployment runbook](../../docs/production.md#backup-restore-and-incident-procedure),

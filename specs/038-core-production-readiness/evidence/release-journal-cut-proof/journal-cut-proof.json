@@ -1,0 +1,165 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 437280,
+    "sha256": "c5007415db9139cc97ef9ab244190656fc1cbdbde56475d22b67858a416ca8d4"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 10 roots and their declaration dependencies",
+      "Selected closure contained 789 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "rename before file sync": [
+        "ExactJournalCut.lean:17:2: error: Tactic `decide` proved that the proposition"
+      ],
+      "missing directory barrier": [
+        "ExactJournalCut.lean:22:2: error: Tactic `decide` proved that the proposition"
+      ],
+      "action advances after failed support": [
+        "ExactJournalCut.lean:25:2: error: Tactic `decide` proved that the proposition"
+      ],
+      "migration advances after failed support": [
+        "ExactJournalCut.lean:28:2: error: Tactic `decide` proved that the proposition"
+      ]
+    }
+  },
+  "files": {
+    "compiler/journal/attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "compiler/journal/journal-bytes-scoped/ReleaseJournalBytesScoped-receipt.json": {
+      "bytes": 1477,
+      "sha256": "bd8cf31af97f5036d6cede5337261a58d0c22a4bacf41f228d38b317a5eb8787"
+    },
+    "compiler/journal/journal-bytes-scoped/ReleaseJournalBytesScoped.llbc": {
+      "bytes": 1527056,
+      "sha256": "6d3cc9a42aa7f63fd4e22bd43df6868b26c177cf8307acb8856339825b109685"
+    },
+    "compiler/journal/journal-bytes-scoped/check_journal_bytes.py": {
+      "bytes": 6481,
+      "sha256": "3be3e670cf3a6b97bcf8d3bf3fcc0591281eef91597b3fe6a5a508a15d281a66"
+    },
+    "compiler/journal/journal-bytes-scoped/read_journal_bytes.py": {
+      "bytes": 4434,
+      "sha256": "2744df66da7a4101ae34b432956fbbdc23adc506e83b7d177d8bf49def9a9a18"
+    },
+    "compiler/journal/journal-bytes-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "compiler/journal/recover-restart/check_restart.py": {
+      "bytes": 12797,
+      "sha256": "7797133bcf3e0d9e31db4d2539b7052852b9cbc8c1e9c5f9c6206eccc977f018"
+    },
+    "compiler/journal/recover-restart/read_restart.py": {
+      "bytes": 14844,
+      "sha256": "163777d9ab8dded7737d1b71969360a23814165ec9c4e31cbfdca7c53fe50461"
+    },
+    "compiler/journal/store-migration-cas/read_store_paths.py": {
+      "bytes": 3226,
+      "sha256": "8b9d13ee2e1c2cfc23e47b2a2dba6cbaf05e5bc9e28ef0931f92b99097c268f8"
+    },
+    "compiler/session/attempt/read_attempt.py": {
+      "bytes": 11132,
+      "sha256": "5e3904efe94e8d20002e5a16986862e63d5965646abdefd73ba238f7a62e7b9d"
+    },
+    "compiler/session/delivery/check_delivery.py": {
+      "bytes": 11541,
+      "sha256": "5d6ae2da9d6695040589287a66ebbffa61072ea8801528a993ce05c6edc0d1da"
+    },
+    "compiler/session/history/read_history.py": {
+      "bytes": 10857,
+      "sha256": "608a1be0b5bd3adf828089837a4426da058a5f1cae6bf1f16c50320434b1fd8e"
+    },
+    "compiler/session/migration-protocol-scoped/check_migration.py": {
+      "bytes": 19524,
+      "sha256": "a7c8dc54361052476336de8de18c1fc00056f0745fc6979fe25d81e4ae6c2f9a"
+    },
+    "compiler/session/migration-protocol-scoped/check_migration_controls.py": {
+      "bytes": 3055,
+      "sha256": "a94db3cae38ca0d65ed88990772a5655842d27aacca88795d261132c3187ffd7"
+    },
+    "compiler/session/migration-retention-scoped/ReleaseSessionMigrationRetentionScoped-receipt.json": {
+      "bytes": 1992,
+      "sha256": "f4881fce6e12127faff106f8094947f5cc69b73176a8ecb9e98b66c121a2f8fc"
+    },
+    "compiler/session/migration-retention-scoped/ReleaseSessionMigrationRetentionScoped.llbc": {
+      "bytes": 3007447,
+      "sha256": "09950861674c07922277e01e9f964053868cb57196196d0bf70b0935b6a3f6ba"
+    },
+    "compiler/session/migration-retention-scoped/check_retention.py": {
+      "bytes": 15037,
+      "sha256": "8590e2fcd4cc6bb85ce5651d85cf6b72647e70ca9384687b724a15894845b54d"
+    },
+    "compiler/session/migration-retention-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "compiler/session/preparation/read_preparation.py": {
+      "bytes": 18368,
+      "sha256": "113be6cccb12837f8c2e324c64c4eccd073e9cc5dc135cec3e45bb8194e94aa9"
+    },
+    "compiler/session/recovery-scoped/ReleaseSessionRecoveryScoped-receipt.json": {
+      "bytes": 1747,
+      "sha256": "536ed55fb844b899f4bbe6d340f8694bb08a15ecc3f25ce2cb156a8699237f71"
+    },
+    "compiler/session/recovery-scoped/ReleaseSessionRecoveryScoped.llbc": {
+      "bytes": 3961376,
+      "sha256": "02d324d015815e48ff11d018225d700cde1194c843fffd97773ebb00334a1f7c"
+    },
+    "compiler/session/recovery-scoped/read_recovery.py": {
+      "bytes": 17382,
+      "sha256": "042887d4fac962e275233f8ef6dd1bbd1a67fb6ff40545df7cbaf021a545fbf5"
+    },
+    "compiler/session/recovery-scoped/subject.json": {
+      "bytes": 113,
+      "sha256": "f6140f79686badadf82044971649ee5ad228243a06c6743388148c831a8fdd32"
+    },
+    "kernel-results.json": {
+      "bytes": 995,
+      "sha256": "d6975f4718b3e838adf0d0cd2a9f0251c119d577b61a142d9656b70772aacd4e"
+    },
+    "lean/CapturedJournal.lean": {
+      "bytes": 484,
+      "sha256": "b621c35468317e9305eaacab0588ab4f40b057c6a126fafc8bf37b8957301a98"
+    },
+    "lean/ExactJournalCut.lean": {
+      "bytes": 2718,
+      "sha256": "8be4f8841ab61a587a6dd4a1349b52a484ca6e5bfa9aa3a257f072ec9cc71e18"
+    },
+    "lean/ExpectedJournalCut.lean": {
+      "bytes": 1881,
+      "sha256": "a56a3bcccb7a27030722eb516c8800cc2f9c101904ac3ba8aa27b74046dcff7f"
+    },
+    "lean/JournalCut.lean": {
+      "bytes": 3473,
+      "sha256": "5fbc9faa643413b04a3f24ba4becbb0f9cf2bdb078d3daf04bad06df2d7d244a"
+    },
+    "lean/ReplayJournalCut.lean": {
+      "bytes": 3355,
+      "sha256": "2b2aee1d5d34b0fd22173dbe2472197ca0741124e111e7c22650a92aeabc316c"
+    },
+    "project_capture.py": {
+      "bytes": 7425,
+      "sha256": "2c0aec3cb5d8ecd0559a3072525cbaf8215551d642fc6cb1ec64535b4b6c1576"
+    },
+    "projection.json": {
+      "bytes": 6222,
+      "sha256": "f48a9159ace4dd072950e9ff987937a4e3ec61923a891960e121f04a6f34395a"
+    },
+    "reproduce.py": {
+      "bytes": 4325,
+      "sha256": "7d0a90a329e2f26fad04709bfc42ae5f967f16c10b83b3809b0d2391ece4928e"
+    }
+  }
+}
