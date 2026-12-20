@@ -1,0 +1,202 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "memoryCreation": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "memoryCreation": {
+      "nativeReachableBlocks": 165,
+      "exclusiveInstallation": 1,
+      "existingRetryWithoutAssignment": 1,
+      "seedAndRetryLoopsChecked": 3,
+      "endpointLookupBranches": 2,
+      "refusalsWithNoPathToSuccess": 18
+    },
+    "structuralOpen": {
+      "normalOutcomes": 5,
+      "passedStructuralInspection": 1
+    },
+    "controls": [
+      "out-of-seed references must stop creation",
+      "only an absent genesis may install a new backend",
+      "original reference relation must match",
+      "retry must match the original state anchor",
+      "structural inspection must precede opened success"
+    ],
+    "captures": {
+      "memory-creation.ir.txt": {
+        "bytes": 188475,
+        "sha256": "32c13e4d82667ebd221beb03a0648c9a2ead77686de5b64354ab5fb4a7a5e462"
+      },
+      "structural-open.ir.txt": {
+        "bytes": 27720,
+        "sha256": "35d0a46ce316956493d8baf9d8f7b1c16d883db2310f99e0400133e678e484e7"
+      }
+    },
+    "complete_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "storeCreation": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "model": {
+      "create": {
+        "nativeReachableBlocks": 58,
+        "publicationCallSites": 1,
+        "recoveryCallSites": 2,
+        "failureClassificationCallSites": 1
+      },
+      "recovery": {
+        "nativeReachableBlocks": 30,
+        "successfulReturnSites": 1
+      },
+      "unverified": {
+        "coldValidityCacheReturnSites": 1
+      },
+      "attachment": {
+        "cacheInstallationSites": 1,
+        "originalHeadMismatchInstallsNothing": 1
+      }
+    },
+    "controls": [
+      "invalid original seed must stop before backend access",
+      "different partial initialization cannot become a conflict",
+      "acknowledgement alone cannot authorize recovery",
+      "seed and published product must agree before cache attachment",
+      "private certificate requires the original complete head"
+    ],
+    "capture": {
+      "bytes": 115362,
+      "sha256": "3bdcb2eeabdcd540952073a9fbe9abfb37086feee0beca329875e7834a918d00"
+    },
+    "complete_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "sourceBinding": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-store/src/memory.rs": {
+        "object": "a774c98ba1c0bdb9f79d545bd020386dbd13b561",
+        "bytes": 20533,
+        "sha256": "58e39fd28c6d0e930c7ba165567353669a1244cd285757b7a2d34db21e438f88"
+      },
+      "crates/behavior-store/src/store.rs": {
+        "object": "e813e76948b8f85911ea46e0253f92b0b9680856",
+        "bytes": 155591,
+        "sha256": "f33c66b1684b96415cec68d902edcd3b19cd4a14ef57a63802f92cb0808ae962"
+      },
+      "crates/behavior-store/src/store/initialization.rs": {
+        "object": "9e37cd496a8149c59bc6d247e9fdeb389105fcd7",
+        "bytes": 14007,
+        "sha256": "a181280803f78dc0d76aa2c6b4509d3a42c110a677c2496a7ba6c79345974948"
+      },
+      "crates/behavior-store/src/documents.rs": {
+        "object": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+        "bytes": 41686,
+        "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+      },
+      "crates/behavior-store/tests/creation_contract.rs": {
+        "object": "ae58ffe13203db5eedbe178d8a5fdfc453d0da2d",
+        "bytes": 21413,
+        "sha256": "609a6143e3b6c5359514a14adb66a83544ee99083ffc47b0ece06dfb0ecf3ba0"
+      },
+      "crates/behavior-store/tests/journal_backend.rs": {
+        "object": "1fe95277b11c4e4ad31aa28b5cc0b400fbf52bda",
+        "bytes": 70217,
+        "sha256": "d56a0a1c71117841390fbd95e1d6110db27e8e7dbfc71d78ff86b549c4d73ca7"
+      }
+    },
+    "complete_native_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "nativePasses": 49,
+  "archive": {
+    "bytes": 38192,
+    "sha256": "cd2a94415f16f33abb64d3a38b663ae685325bdfe96b913ae1fe7e76250f78c2"
+  },
+  "files": {
+    "native-writer/acquire.py": {
+      "bytes": 2022,
+      "sha256": "5035cd86e9467cc32b9760fb481a339af52a52d74864084a8c5d1ea415e42277"
+    },
+    "native-writer/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native-writer/creation-native/creation.log": {
+      "bytes": 2279,
+      "sha256": "8da675f60e660b94b28fe780b633cc4124ae56c225ca8807c243995703052cd6"
+    },
+    "native-writer/creation-native/journal.log": {
+      "bytes": 2454,
+      "sha256": "657dc683152ca4c9fc19c53d9f68d8049599f0d76af19de2301ed0d5143d54b2"
+    },
+    "native-writer/creation-native/test-receipts.json": {
+      "bytes": 1467,
+      "sha256": "992c3f9c30fbeaa85cdbc2c01725a63e46767d49ec4cf18a6f4165fb5b2a135f"
+    },
+    "native-writer/memory-creation-checks.json": {
+      "bytes": 1178,
+      "sha256": "8fee25b176251c37dfb301bbe2f9f09149e3acc60381f526f66259659307fa60"
+    },
+    "native-writer/memory-creation.ir.txt": {
+      "bytes": 188475,
+      "sha256": "32c13e4d82667ebd221beb03a0648c9a2ead77686de5b64354ab5fb4a7a5e462"
+    },
+    "native-writer/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native-writer/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native-writer/retest_creation.py": {
+      "bytes": 2406,
+      "sha256": "92c4de7c90d0cac9dc918d7d2cbb5677cb83a1723d3f4149ff30d656cb2a8441"
+    },
+    "native-writer/store-creation-checks.json": {
+      "bytes": 1167,
+      "sha256": "b8d9693836ab40b2680cecc12e4dd25a768f3d19e52d693b12fcbb2e6498e617"
+    },
+    "native-writer/store-creation.ir.txt": {
+      "bytes": 115362,
+      "sha256": "3bdcb2eeabdcd540952073a9fbe9abfb37086feee0beca329875e7834a918d00"
+    },
+    "native-writer/structural-open.ir.txt": {
+      "bytes": 27720,
+      "sha256": "35d0a46ce316956493d8baf9d8f7b1c16d883db2310f99e0400133e678e484e7"
+    },
+    "native-writer/verify_memory_creation.py": {
+      "bytes": 18853,
+      "sha256": "9210dd60999da8fd75ce00b72ad93d2920bd06e2db9eb1db5161738f8deff737"
+    },
+    "native-writer/verify_store_creation.py": {
+      "bytes": 14310,
+      "sha256": "aa7b06a88f4f80dbd1ad895c93f4fb80563ce932da22a8b278629d9449be36d9"
+    },
+    "native-writer/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 1630,
+      "sha256": "e1824da549b523661cf8e409409c9c4e2fcd001366be14c2dc943dc1d3e18ab4"
+    }
+  }
+}
