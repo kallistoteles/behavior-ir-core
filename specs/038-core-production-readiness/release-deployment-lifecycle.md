@@ -99,3 +99,58 @@ python3 -B campaign.py measure frozen rerun --cli /path/to/behavior --worker ./a
 [Reproduction archive](evidence/release-admission-costs/admission-costs.tar.xz) ·
 [Manifest](evidence/release-admission-costs/admission-costs.json) ·
 [Verifier](evidence/release-admission-costs/verify-admission-costs.py)
+
+## Cost of the original observations and identity checks
+
+The diagnostic harness links the exact Core and Store libraries used
+by the frozen endpoint. It adds timers to the experiment and calls the
+existing identity checks after the ordinary audit. The product path and
+public result contracts use the same release source. The smoke case
+and all five measured trials matched the original product bindings.
+Across those trials, all 682 complete observations and 3,721 archived
+product bindings matched. Each of the six fresh-process restarts
+returned the original response without appending another record.
+
+Each measured trial uses eight preserved warmups and 128 samples on the
+ext4 guest. The table shows nearest-rank p95s in milliseconds. There is
+a repeat of the 256-entity, eight-event case. These are individual
+elapsed intervals. The transition-record identity check includes its
+existing bundle validation, so the two identity rows overlap in work.
+
+| Interval | 2 entities, 8 events | 256 entities, 8 events | 2 entities, 128 events | 256 entities, 128 events | 256 entities, 8 events repeat |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Copy of actual commit arguments | 0.033 | 0.529 | 0.029 | 0.456 | 0.498 |
+| Historical head read and check | 10.135 | 30.173 | 3.868 | 24.587 | 25.684 |
+| Original Safety validation | 1.882 | 56.581 | 1.559 | 47.781 | 51.995 |
+| Full post-state export | 0.433 | 30.530 | 0.377 | 25.529 | 28.345 |
+| Encoding the eight-value observation | 0.120 | 2.047 | 0.095 | 1.766 | 1.844 |
+| Compressing and saving the observation | 101.123 | 155.151 | 67.593 | 68.119 | 71.094 |
+| Separate bundle identity check | 0.567 | 9.207 | 0.474 | 7.753 | 8.161 |
+| Separate transition-record identity check | 0.386 | 9.785 | 0.305 | 9.153 | 9.629 |
+| Separate state verification after version reads | 0.192 | 9.604 | 0.170 | 8.159 | 8.882 |
+
+The commit argument copy is a cost of the observation harness inside
+the product interval. The historical head read, Safety validation,
+export, complete encoding, comparisons and evidence retention are
+outside the product interval. Evidence retention includes launching
+the compression helper, writing the file and syncing the file and
+directory. The separate identity checks use the actual captured action
+bundle and record, and verify a separately read state through the
+existing snapshot API. They measure independent checks of those
+objects outside the measured transition and audit.
+
+The archive preserves the separate timers and every recorded warmup.
+It includes both harness sources, the original and observed digest
+manifests, the exact reply and history comparison receipts, and the
+restart receipts. The verifier recomputes the phase quantiles. The
+full Journal and observation files remain in the owned run directory,
+and can also be supplied to the offline verifier.
+
+The instrumented product p95 ranged from 24.32 to 176.54 ms across the five measured trials. The 65 ms release gate uses the frozen uninstrumented endpoint and intended host.
+
+Isolating each identity operation within actual publication remains
+open, as do the other lifecycle and deployment qualifications.
+
+[Reproduction archive](evidence/release-observation-costs/observation-costs.tar.xz) ·
+[Manifest](evidence/release-observation-costs/observation-costs.json) ·
+[Verifier](evidence/release-observation-costs/verify-observation-costs.py)
