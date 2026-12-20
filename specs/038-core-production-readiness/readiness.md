@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The frozen prepared views have compiled checks for epoch binding, removal fallback, template invalidation, canonical row order, count observations and prospective child issuance after an ordinary `ALLOW`. Eight altered routes were rejected, 57 native test executions passed, and four separate model statements passed fresh Lean kernel replay. The full view relation to the independent reference remains open. [Prepared views](release-prepared-views.md)
+
 The frozen release CLI matched all 433 public cases against the published v0.16.0 binary, including 106 immutable archived replay cases. The refreshed catalog binds both invocation owners and all 70 compiled default Core, Store and Verify source paths. [Public conformance and exact inventory](release-conformance.md)
 
 The frozen Store has compiled checks for exact snapshot identity, private prepared work, and promotion only after an applied commit. Seven altered routes were rejected, 76 native test executions passed, and four model statements passed fresh Lean kernel replay. [Verified snapshot reuse](release-snapshot-reuse.md)

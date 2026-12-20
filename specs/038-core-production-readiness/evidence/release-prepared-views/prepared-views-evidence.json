@@ -1,0 +1,216 @@
+{
+  "source_binding": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-core/src/eval.rs": {
+        "object": "f7dac6405f6a90dc3e91c74a8ec9884a9b68f173",
+        "bytes": 171769,
+        "sha256": "e6a72705d91284c70c89be0d63ebddf6057e49a8b1e7d0ba96c7d734817809c9"
+      },
+      "crates/behavior-core/src/eval/prepared.rs": {
+        "object": "f5b6b88fbda7c340e74059adcb83bebb7a30a828",
+        "bytes": 19643,
+        "sha256": "9fab02161b450361788f5d24f99a07dad671ab09770e57f1a48042f7fc3b6290"
+      },
+      "crates/behavior-core/src/eval/prepared_tests.rs": {
+        "object": "0e8ce02bb4c0049a1952875a0ebd9a455c7635af",
+        "bytes": 24761,
+        "sha256": "6b7807fab44f1a06cd2eba06a93f3a39f2410b528a68d0408312fb7435d12762"
+      },
+      "crates/behavior-core/src/facts.rs": {
+        "object": "0764ab2fcbeb593ef5be51bf20be4bce7c452bf0",
+        "bytes": 26194,
+        "sha256": "388a46dd2821c605b43bec597bde7c6072a5df5ec393a90325042a68763c0d48"
+      },
+      "crates/behavior-core/src/semantic/expr.rs": {
+        "object": "4a8309fe693188a7c2ea28652d6e52e4010d2b90",
+        "bytes": 7329,
+        "sha256": "e84d6b965c20e49330ad6ef719ee86a85143901b338a6079b4387bcce1311da7"
+      },
+      "crates/behavior-store/tests/resulting_state_reuse.rs": {
+        "object": "32fd21d96cb43f35572a0ec8bbd88d9abae811cd",
+        "bytes": 20582,
+        "sha256": "71e301f3215d8478e52423d8e0d65c6b0aea832e97a9cc38063b574ac5eb27e6"
+      },
+      "crates/behavior-store/tests/resulting_state_commit_faults.rs": {
+        "object": "7507b340c6bf65e4c1eb80115f9b4fc066c2eac4",
+        "bytes": 16509,
+        "sha256": "76785c726725363cbff12469812fd0590166feb34dfe853485e688b75ed04e9a"
+      },
+      "crates/behavior-store/tests/resulting_state_command_history.rs": {
+        "object": "845e29332cfd2143817a1c372fb7fe83d043a7bb",
+        "bytes": 15167,
+        "sha256": "c5ddd70b2e28e949f82a0d583cae2860df1a0307335d9317d841dc21a43f1e55"
+      }
+    },
+    "complete_native_ir": {
+      "bytes": 50134412,
+      "sha256": "a370eb036d8014534fbc295f313008f15e4b501327be4813cce8165c3387ff77"
+    }
+  },
+  "native": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "normal_reachable_blocks": {
+      "apply": 35,
+      "checked_child": 52,
+      "row_template": 55,
+      "count": 27,
+      "run_child_rules": 106,
+      "eval_inner": 659,
+      "eval::evaluate_decoded_request": 574,
+      "run_complete_child_rules": 22
+    },
+    "controls": [
+      "accept wrong parent epoch",
+      "preserve old epoch after application",
+      "prepare child after entity removal",
+      "skip change-key template invalidation",
+      "accept cached template on a bound row",
+      "skip mandatory member observations",
+      "accept live key as new count member",
+      "continue from failed row preflight"
+    ],
+    "capture": {
+      "bytes": 2100647,
+      "sha256": "50a14231c01d10ffe00fdad084bb172bc946b67768c98a30476bce475a154830"
+    },
+    "allow_constant": {
+      "bytes": 189,
+      "sha256": "73156ec3d085f21c37db9725ab7b7be5e08f069a6b531a0390b3da7815db58fe"
+    }
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "proof_roots": 4,
+    "axioms": [
+      "'ReleasePreparedViews.sameRowOrder' depends on axioms: [propext, Quot.sound]",
+      "'ReleasePreparedViews.sameSelectedCount' depends on axioms: [propext, Quot.sound]",
+      "'ReleasePreparedViews.invalidateChanged' depends on axioms: [propext]",
+      "'ReleasePreparedViews.preservePositiveReferences' depends on axioms: [propext]"
+    ],
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 4 roots and their declaration dependencies",
+      "Selected closure contained 1970 declarations"
+    ],
+    "rejected_substituted_proof": true,
+    "expected_types_and_examples_checked": true,
+    "proof_files": {
+      "PreparedViews.lean": "b5da9dc9d5f33a6ee1908b546d7e3201dacf497b12c766ecac09f4708c16bf4a",
+      "ExpectedPreparedViews.lean": "a568d54437fd3111c7683253d2a3929f12f08425531611d2f6640aed9ea4c7ea",
+      "ReplayPreparedViews.lean": "eadbd3d54af2e51d74524942ed10948d193e661b1a8fe27b95748ab671ac20ce"
+    }
+  },
+  "lean_executable": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+  "test_total": 57,
+  "test_ignored": 0,
+  "archive": {
+    "bytes": 131596,
+    "sha256": "787a5d7584d8ed4fd6bf834d925de01018d33dda5d4123213004fea18742e300"
+  },
+  "files": {
+    "native/acquire.py": {
+      "bytes": 2101,
+      "sha256": "e0a1e84791f404053ecfb7aeb939e1cefd23aa2770bf8b55e6ff9e4336f7aee8"
+    },
+    "native/compiler.log": {
+      "bytes": 204,
+      "sha256": "70e26123559c924eb238540f05a012a425fa0500fbfc28168afae17fa47d45a8"
+    },
+    "native/lean/ExpectedPreparedViews.lean": {
+      "bytes": 2029,
+      "sha256": "a568d54437fd3111c7683253d2a3929f12f08425531611d2f6640aed9ea4c7ea"
+    },
+    "native/lean/PreparedViews.lean": {
+      "bytes": 2627,
+      "sha256": "b5da9dc9d5f33a6ee1908b546d7e3201dacf497b12c766ecac09f4708c16bf4a"
+    },
+    "native/lean/ReplayPreparedViews.lean": {
+      "bytes": 3105,
+      "sha256": "eadbd3d54af2e51d74524942ed10948d193e661b1a8fe27b95748ab671ac20ce"
+    },
+    "native/lean/kernel-replay.json": {
+      "bytes": 1148,
+      "sha256": "4b54a983634804293491c5f47aabeac6efa6978e65dac13fa074d2dfdf647c9f"
+    },
+    "native/lean/reproduce.py": {
+      "bytes": 2370,
+      "sha256": "df8e936e16f604117d7aadd8827157dfd9f2a815343b4365054d5a1bc91d1fc7"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1221,
+      "sha256": "b978a455f7a719e2e66d8fad88cbc936b2b89f2079b7e556d2b902a6fe8a2618"
+    },
+    "native/prepared-allow.ir.txt": {
+      "bytes": 189,
+      "sha256": "73156ec3d085f21c37db9725ab7b7be5e08f069a6b531a0390b3da7815db58fe"
+    },
+    "native/prepared-checks.json": {
+      "bytes": 988,
+      "sha256": "f857cfe3bc026a267f456fb1cf68a1c14a63277b1f5ef5635bd8e67e59159658"
+    },
+    "native/prepared-native.ir.txt": {
+      "bytes": 2100647,
+      "sha256": "50a14231c01d10ffe00fdad084bb172bc946b67768c98a30476bce475a154830"
+    },
+    "native/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native/retest_views.py": {
+      "bytes": 3146,
+      "sha256": "337a921fd57b737b4518c98701d9867a06888efc404dce84bf2d460637e817dc"
+    },
+    "native/tests/command_history.log": {
+      "bytes": 1489,
+      "sha256": "3ddc90df4a68d7ae85ce28beb99b0598b0ab8397138235dbbbd52e6906c83505"
+    },
+    "native/tests/commit_faults.log": {
+      "bytes": 1074,
+      "sha256": "7b9e8b484c9a19354658ee6a2205448077e666c1bed027725d0acae246dd4011"
+    },
+    "native/tests/prepared_core.log": {
+      "bytes": 1540,
+      "sha256": "d932e0d9f06aca0bb3c409fd5425fd5a57de1a6589a4cea06113509eab861830"
+    },
+    "native/tests/prepared_counters.log": {
+      "bytes": 1836,
+      "sha256": "48456f4d9691392a9c4ebbd9cf3c8ed1fda2536e032a66fac2df265419412364"
+    },
+    "native/tests/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native/tests/reuse_integration.log": {
+      "bytes": 1578,
+      "sha256": "f625f3dbb5381c086aff6930e0c6dfd42276029ab9b0c2a9949b0694e694f6ce"
+    },
+    "native/tests/test-receipts.json": {
+      "bytes": 3812,
+      "sha256": "2bc7a670b65afb7da576e5cc3a8320a1afd84aacee93d88427a7427ae0b26356"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_views.py": {
+      "bytes": 14628,
+      "sha256": "38270aa663e1e77d36dde6a284ad90fb6075b8cce15e9e8f13360487b67a8ad5"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 2111,
+      "sha256": "3cc9da30155c4cf2258f29bebe868fcb841115c3d3b46373ca1524b4762b9d3d"
+    }
+  }
+}

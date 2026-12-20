@@ -1,6 +1,11 @@
 # Core release decision
 
-**Hold production release pending deployment qualification and P1–P8 correspondence.** The complete frozen campaign passed all five latency cases on guest CPU 4, with a highest p95 of 61.422 ms. Earlier guest campaigns recorded latency misses.
+**Release candidate verified. Production release remains on hold.** The same
+frozen binary passed all five latency cases in each of two controlled guest
+campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
+65 ms limit. Earlier guest campaigns recorded latency misses. The open release
+gates are the complete P1–P8 correspondence, qualification on the intended
+production host, and independent acceptance of the final evidence.
 
 The review candidate is source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
 `919aa091db78e3a2331f121c0ccd27f77c0e8010`. The quality, compatibility, package, recovery
@@ -50,10 +55,11 @@ restarts. The earlier CPU 0 miss remains part of the performance evidence.
 
 [Run summary](evidence/release-candidate-qualification/guest-result.json) · [Raw timings and receipts](evidence/release-candidate-qualification/guest-evidence.tar.xz)
 
-The same kit now runs fresh-process recovery after 1, 8, 32 and 128 operations
-for each of the four distinct population and history pairs. Run it against the
-output of the resident campaign on the same deployment volume.
-[Lifecycle results and evidence](release-deployment-lifecycle.md)
+A second campaign from the extracted kit passed all five latency cases, with
+a highest p95 of 63.063 ms. A separate lifecycle run recovered byte-exact
+results in all 16 cases at 1, 8, 32 and 128 operations across the four
+population and history pairs. [Packaged campaign and recovery results](release-deployment-lifecycle.md)
+
 
 ## Earlier resident performance on guest CPU 0
 
