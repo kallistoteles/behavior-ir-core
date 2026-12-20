@@ -50,6 +50,11 @@ restarts. The earlier CPU 0 miss remains part of the performance evidence.
 
 [Run summary](evidence/release-candidate-qualification/guest-result.json) · [Raw timings and receipts](evidence/release-candidate-qualification/guest-evidence.tar.xz)
 
+The same kit now runs fresh-process recovery after 1, 8, 32 and 128 operations
+for each of the four distinct population and history pairs. Run it against the
+output of the resident campaign on the same deployment volume.
+[Lifecycle results and evidence](release-deployment-lifecycle.md)
+
 ## Earlier resident performance on guest CPU 0
 
 The complete repeat used the existing frozen inputs, smoke test and five

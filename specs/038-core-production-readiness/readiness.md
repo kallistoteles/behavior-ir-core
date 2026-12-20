@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The deployment kit now verifies fresh-process recovery after 1, 8, 32 and 128 operations for each frozen population and history pair. On guest ext4, all 16 cases preserved every journal file and reproduced the original response bytes. [Portable lifecycle qualification](release-deployment-lifecycle.md)
+
 The frozen history lookup has source-bound checks for a fresh preceding record and the exact captured head. Record reuse checks cover complete record matching and the bounded private cache. Ten changed checks were rejected, and 41 native test executions passed including validation counters. [Captured history and retained record reuse](release-captured-history.md)
 
 The frozen schema walk has source-bound checks for the captured endpoint, exact introduction, strictly earlier predecessor, and complete original schema. Six changed guards were rejected, four Lean roots passed fresh kernel replay, and 63 native tests passed. [Captured schema continuity](release-store-schema-walk.md)

@@ -32,3 +32,28 @@ and 128 timed operations each.
 Process restart verification covers the original observations and journal
 continuation. Device interruption testing and P1–P8 source correspondence
 remain separate production acceptance requirements.
+
+## Verify recovery across the session lifetime
+
+Use the completed resident campaign as input. Keep its original output in
+place. The second command uses the recorded worker and controller CPUs and
+checks the resident outputs against the original frozen manifests.
+
+```sh
+python3 -B qualify_lifecycle.py /path/on/deployment/ext4/core-qualification \
+    /path/on/deployment/ext4/core-lifecycle
+```
+
+The runner copies the exact journal and recovery support for each prefix into
+a separate directory. It starts a fresh process after 1, 8, 32 and 128
+operations for each of the four distinct population and history pairs. Each
+restart must reproduce the original response bytes and preserve all journal
+file names and bytes. It records startup costs, cumulative operation times,
+recovery time, sampled process memory, and journal storage. A short process may
+finish between memory samples.
+
+Retain both output directories. A completed resident campaign with a latency
+miss can still supply evidence for the lifecycle checks. The latency verdict
+remains in the resident result. These are fresh process checks under normal
+filesystem cache conditions. Device interruption and the fault scenarios
+described in the deployment runbook require separate evidence.
