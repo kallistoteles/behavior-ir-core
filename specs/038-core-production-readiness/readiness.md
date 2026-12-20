@@ -2,9 +2,11 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+Session restart on the frozen candidate now has compiler-derived checks over 305 abstract normal-return branches, with five changed guards rejected and all 126 native Session and Journal tests passing in a fresh run. The checks cover archive matches, original pending retries and observation-only restoration. Store and establishment refinements remain open. [Session restart recovery](release-session-restart.md)
+
 The portable qualification kit passed all five frozen cases on guest CPU 4, with a highest p95 of 61.422 ms. All 3,721 original product bindings and all six fresh restarts matched. The earlier guest failures, complete source correspondence and physical deployment qualification remain open. [Release decision and qualification kit](release-candidate.md)
 
-Session action and observation support on the frozen candidate now have ten checked statements across 6,720 normal-return cases. They cover original-ID retention, exact support arguments, acknowledgement before action commit and the separation between noncommitting support and Store publication. Physical persistence and restart reconstruction remain open. [Session recovery support](release-session-recovery.md)
+Session action and observation support on the frozen candidate now have ten checked statements across 6,720 normal-return cases. They cover original-ID retention, exact support arguments, acknowledgement before action commit and the separation between noncommitting support and Store publication. Physical persistence remains open. [Session recovery support](release-session-recovery.md)
 
 Session preparation and authorization on the frozen source now have seven checked statements over 88 normal-return cases and three direct public-wrapper equations. The evidence covers complete current-format parent checks, noncommitting observations, frozen pending actions and input forwarding. Establishment, recovery, delivery and Store refinements remain open. [Session preparation and authorization checks](release-session-preparation.md)
 

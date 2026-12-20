@@ -1,0 +1,115 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "checks": {
+    "original": {
+      "recover": {
+        "acceptedSigned": 8,
+        "acceptedUnsigned": 8,
+        "observationDispatch": 1,
+        "quarantined": 8,
+        "rejectBeforeStore": 197,
+        "rejectStoreOutcome": 32
+      },
+      "recover_observation": {
+        "observationUndelivered": 4,
+        "rejectObservation": 47
+      }
+    },
+    "controls": {
+      "already committed": {
+        "guard_copies": 8,
+        "rejected": "idempotency already flag"
+      },
+      "archive previous record": {
+        "guard_copies": 8,
+        "rejected": "exact previous record"
+      },
+      "historical replay matches": {
+        "guard_copies": 8,
+        "rejected": "historical replay matches"
+      },
+      "current source for pending action": {
+        "guard_copies": 8,
+        "rejected": "retained v2 source exactly matches the current source"
+      },
+      "no allowed action in observation recovery": {
+        "guard_copies": 2,
+        "rejected": "observation cannot recover an allowed action"
+      }
+    }
+  },
+  "fresh_native_tests": 126,
+  "archive": {
+    "bytes": 1098836,
+    "sha256": "d2e77db030a31790b6fe2f0da8f261cb30346223f56b14bd2923d27c895aba60"
+  },
+  "files": {
+    "attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "restart/DirectReleaseSessionRecoverRestart.stderr": {
+      "bytes": 1773,
+      "sha256": "824ade2f7c57d3dfc6bf05e1e2389f5289b919e1cd964fce9366a7898e00dca4"
+    },
+    "restart/DirectReleaseSessionRecoverRestart.stdout": {
+      "bytes": 860,
+      "sha256": "f29fe37c8d311b497fc2ec3d24c61ab9606253e3f762436d2a5bde8d9bdd25fe"
+    },
+    "restart/ReleaseSessionRecoverRestart-receipt.json": {
+      "bytes": 2125,
+      "sha256": "21f7ecd555dae63fd99d911cecba2832b4e85426aac88473a811f9ba4f1b0fa9"
+    },
+    "restart/ReleaseSessionRecoverRestart.llbc": {
+      "bytes": 48038130,
+      "sha256": "bb9d7007465b4da2c76c467289f06c3d592afb8374d24f56ffc96a5f726e561b"
+    },
+    "restart/ReleaseSessionRecoverRestart.stderr": {
+      "bytes": 1726,
+      "sha256": "4dca519e29dc71d03563dc37f34e397cc4623a9c4c6701eeaadf427c63ffe227"
+    },
+    "restart/acquire.py": {
+      "bytes": 6306,
+      "sha256": "6b346c7e0bb33a5f99061c3994c7f33d4af8c11e41f9bd5d9eb128667633aa55"
+    },
+    "restart/check_controls.py": {
+      "bytes": 2339,
+      "sha256": "d29195567017a915ebe15800e8ca55a9dac927af753ac964fadc71fa550c3bdd"
+    },
+    "restart/check_restart.py": {
+      "bytes": 12797,
+      "sha256": "7797133bcf3e0d9e31db4d2539b7052852b9cbc8c1e9c5f9c6206eccc977f018"
+    },
+    "restart/native/session-tests.json": {
+      "bytes": 1011,
+      "sha256": "2361a3e55020dd08485175746468c8c52d40f117a41e03dca6ae4b021c24dbc1"
+    },
+    "restart/native/session-tests.log": {
+      "bytes": 11295,
+      "sha256": "20666fd78eed1481b471e2c8e42f86e8901d333bdb0aede5d4717e70ec4fa95f"
+    },
+    "restart/read_restart.py": {
+      "bytes": 14045,
+      "sha256": "99b86a44ff0b4ee3890b7485f51a5d98e69a2957d9bdccf8e53d3ca3217ea654"
+    },
+    "restart/restart-checks.json": {
+      "bytes": 964,
+      "sha256": "851aed104e2429fc73985b88e8df83ec54773a725f373fab2b08d0e71b9eb817"
+    },
+    "restart/result-with-format.json": {
+      "bytes": 284,
+      "sha256": "d54f64f4c5fbe62869ba3772b5143ec7630c1599bffe74867cff51355065736f"
+    },
+    "restart/scope-with-format.json": {
+      "bytes": 2452,
+      "sha256": "68f907b60cbfc30bebbf3192e7a11703d7de178ca5f0f8f5a417a2fa03781a3e"
+    },
+    "source-binding.json": {
+      "bytes": 896,
+      "sha256": "e25c306a89730883c05cdf73ed4d7e4a3de9f62079514996e79662c66e642b23"
+    }
+  }
+}
