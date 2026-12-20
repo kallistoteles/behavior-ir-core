@@ -2,6 +2,8 @@
 
 **Production qualification remains open. The detailed task ledger records 15 complete and 37 open.** Assessment updated on 2026-12-20.
 
+The frozen Journal creation and recovery support checks cover early ID refusal, first creation, exact typed document validation and preservation of an existing original. Five altered routes were rejected, and 37 native tests passed. [Journal creation and recovery support evidence](release-journal-publication.md)
+
 The frozen transition writer now has scoped checks for the retained-byte and canonical fallback routes. Five altered routes were rejected. An independent encoder reproduced all 682 original transition envelopes and checked 976 published entries across the frozen guest campaign. [Journal publication and serialization evidence](release-journal-publication.md)
 
 The frozen Journal publication checks cover exact in-memory products, application after acknowledgement, writer lock and cache scope, and write, file sync, rename and directory sync ordering. Seven controls were rejected. A fresh nine-test run and a traced rerun passed, with 72 forced worker exits in the trace. Scoped cache replay checks cover seven entry routes and nine loop cases on each of the resident and fresh routes. The reader checks cover 11 exits, including file and directory sync before accepting the decoded entry. Five controls were rejected across both scopes, and 28 integration tests passed. [Journal publication evidence](release-journal-publication.md)

@@ -82,10 +82,31 @@ and `python3 -B journal-refresh-scoped/native-writer/verify_writer_ir.py`.
 The included `audit_published_journal.py` reproduces the byte comparison when
 given a completed run directory from the [qualification kit](evidence/release-candidate-qualification/qualification-kit.md).
 
+## Creation and recovery support
+
+The pinned native compiler's intermediate representation also covers the
+Journal creation call, the generic document writer and validator, and save
+and load for both recovery record types. Creation submits the exact genesis,
+head, seed and reference relation to the in-memory backend. Only confirmed
+first creation can publish position zero. The generic writer validates the
+closed and typed document before staging it.
+
+Both recovery lanes validate the original operation ID before acquiring the
+cache. They read the original operation name and publish only when it is
+absent. An exact match acknowledges the existing document. A different
+original returns an error. Five controls were rejected, including a failed
+ID check reaching the cache and an existing genesis publishing again.
+All nine process tests and 28 integration tests passed in a fresh run.
+
+The [serialization archive](evidence/release-journal-serialization/journal-serialization-evidence.tar.xz)
+also contains the support checks. Run
+`python3 -B journal-refresh-scoped/native-writer/verify_support_ir.py`
+from the extracted directory.
+
 ## Release decision
 
-The source correspondence still needs the retained-record producer, the named
-codec and projection refinements, complete initialization and support
-publication, and the complete P1–P8 argument. Process-interruption
+The source correspondence still needs the retained-record producer, the
+in-memory initialization checks, the named codec and projection refinements,
+and the complete P1–P8 argument. Process-interruption
 evidence comes from the test guest. Filesystem and storage survival must be
 qualified under the intended deployment interruption model. [Production release decision](release-candidate.md)

@@ -66,9 +66,54 @@
     "journal_bytes": 69228342,
     "exact_reference_transitions": 682
   },
+  "support": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "model": {
+      "document": {
+        "writerOutcomes": 3,
+        "validationOutcomes": 4
+      },
+      "creation": {
+        "wrapperOutcomes": 1,
+        "closureOutcomes": 4,
+        "creationNormalRoutes": 5
+      },
+      "operation": {
+        "saveIdOutcomes": 2,
+        "saveOutcomes": 6,
+        "loadIdOutcomes": 2,
+        "loadOutcomes": 1
+      },
+      "migration_operation": {
+        "saveIdOutcomes": 2,
+        "saveOutcomes": 6,
+        "loadIdOutcomes": 2,
+        "loadOutcomes": 1
+      }
+    },
+    "controls": [
+      "invalid operation ID must stop before locking",
+      "only an absent original can publish support",
+      "idempotent support requires exact original equality",
+      "decoded support must equal the original document",
+      "existing genesis must not publish again"
+    ],
+    "capture": {
+      "bytes": 115729,
+      "sha256": "8d3683a0fcf4b918e09255a80bec97c3431bb3c4697069c6c173f2032d2f5209"
+    },
+    "complete_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "support_tests_passed": 37,
   "archive": {
-    "bytes": 231912,
-    "sha256": "0532c569a9417246d22cbe0abcf4c57b8cc3acd3ef601ee4a90fb098e9799c31"
+    "bytes": 242064,
+    "sha256": "324f58751a94ce01a758bb83eabbf5c9f3e08cdf45d8801725604c5bcba15c9d"
   },
   "files": {
     "attempt/route_engine.py": {
@@ -162,6 +207,34 @@
     "journal-refresh-scoped/native-writer/publish-transition.ir.txt": {
       "bytes": 35771,
       "sha256": "f0d85d52e2c1ae8dc51e801981a7e273145d5059b5f88583a7558d712f570bb1"
+    },
+    "journal-refresh-scoped/native-writer/retest_support.py": {
+      "bytes": 2210,
+      "sha256": "faa124d1be17fe32cf9ea9346317944432f294a3ad7e467e27b496e24f27cad3"
+    },
+    "journal-refresh-scoped/native-writer/support-checks.json": {
+      "bytes": 1151,
+      "sha256": "9c779bb760f22331212d43058e7e2bfce6c29920eb5f3943e5c2351d0d4de61a"
+    },
+    "journal-refresh-scoped/native-writer/support-native/integration.log": {
+      "bytes": 2454,
+      "sha256": "cf72dc74a10fa4079627aaa0054fb9469bc7b39d5bdb7d946f862798b3bb5055"
+    },
+    "journal-refresh-scoped/native-writer/support-native/process.log": {
+      "bytes": 1066,
+      "sha256": "fffdff379c7aebb36345e2d8549cf6991b7a9f55dbf462e96caed0743efd2326"
+    },
+    "journal-refresh-scoped/native-writer/support-native/test-receipts.json": {
+      "bytes": 1465,
+      "sha256": "f9edbcac5ed73e2bb0d1f00209507a9b6c78d5ac5b942c52bd5ab15bf8d0882a"
+    },
+    "journal-refresh-scoped/native-writer/support-publications.ir.txt": {
+      "bytes": 115729,
+      "sha256": "8d3683a0fcf4b918e09255a80bec97c3431bb3c4697069c6c173f2032d2f5209"
+    },
+    "journal-refresh-scoped/native-writer/verify_support_ir.py": {
+      "bytes": 14330,
+      "sha256": "be4be2cb55054bfeef7f03899814a8056aa40d05b0a09a2a6a470e5d6ec7c659"
     },
     "journal-refresh-scoped/native-writer/verify_writer_ir.py": {
       "bytes": 12376,
