@@ -26,7 +26,35 @@ retains the native test receipts and process exit trace. The normal-return
 checker models the named Rust collection, mutex, file and result operations.
 Direct Aeneas translation stopped on each capture. Its receipts are included.
 
-The source correspondence still needs the transition serialization and
-refresh/replay bodies and the complete P1–P8 argument. Process-interruption
+## Cache reconstruction
+
+Strict extraction of the actual refresh body passed. The checker covered
+seven entry routes and nine loop cases on each of the resident and fresh
+paths. Cache creation uses the original genesis, head, seed and references
+from position zero. Each step reads the checked successor of the cache head
+and forwards the original parent, event, head and derived products. Only
+`Applied` continues. The three changed controls for initialization position,
+successor selection and a moved head were rejected. A fresh run passed all 28
+native Journal integration tests.
+
+Aeneas emitted identical per-step bodies for both routes. The generated
+bodies retain the named read, product projection and Memory operations as
+external inputs. Both combined reader captures reached the memory limit.
+Their receipts are included.
+
+The reader alone passed strict extraction and all 11 normal-exit checks.
+The checker follows the bytes from the bounded file read through UTF-8 and
+closed decoding, then requires successful file sync and directory sync before
+accepting the decoded entry. It checks refusal of nonregular files and detects
+changes that accept oversized entries or treat other open errors as absence.
+Direct Aeneas translation of this generic reader stopped on its function type.
+
+Run `python3 -B journal-refresh-scoped/verify_refresh.py` from the extracted
+archive and compare the output with `journal-refresh-scoped/refresh-checks.json`.
+
+## Release decision
+
+The source correspondence still needs the named codec and projection refinements,
+both transition serialization routes and the complete P1–P8 argument. Process-interruption
 evidence comes from the test guest. Filesystem and storage survival must be
 qualified under the intended deployment interruption model. [Production release decision](release-candidate.md)
