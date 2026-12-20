@@ -1,0 +1,61 @@
+diff --git a/crates/behavior-core/src/record.rs b/crates/behavior-core/src/record.rs
+index 3c35025eca8e07d2108232b7750513b0f1f032db..5962fc98361da1f53d007061877c3521f9173b3a 100644
+--- a/crates/behavior-core/src/record.rs
++++ b/crates/behavior-core/src/record.rs
+@@ -1197,12 +1197,7 @@ fn decode_record08(raw: &Json) -> Result<Record08, RecordError> {
+ }
+
+ fn validate_current_header(record: &Record08, raw: &Json) -> Result<(), RecordError> {
+-    if record.record_version != RECORD_VERSION_CURRENT
+-        || !matches!(
+-            record.validation_profile.as_str(),
+-            VALIDATION_PROFILE_CURRENT | VALIDATION_PROFILE_NESTED_BINDINGS
+-        )
+-    {
++    if !supported_current_record_profile(&record.record_version, &record.validation_profile) {
+         return Err(record_error("unsupported record/validation profile pair"));
+     }
+     reject_null_fields(
+@@ -1214,14 +1209,10 @@ fn validate_current_header(record: &Record08, raw: &Json) -> Result<(), RecordEr
+             "refused_request",
+         ],
+     )?;
+-    match (&record.semantic_profile, &record.commands) {
+-        (Some(profile), Some(_)) if profile == "0.8" => {}
+-        (None, None) => {}
+-        _ => {
+-            return Err(record_error(
+-                "invalid command-language profile/archive pair",
+-            ));
+-        }
++    if !current_archive_pair(&record.semantic_profile, record.commands.is_some()) {
++        return Err(record_error(
++            "invalid command-language profile/archive pair",
++        ));
+     }
+     if record.result != "INVALID_INPUT" && !complete_parent_universe(&record.facts) {
+         return Err(record_error(
+@@ -1243,6 +1234,23 @@ fn validate_current_header(record: &Record08, raw: &Json) -> Result<(), RecordEr
+     Ok(())
+ }
+
++fn supported_current_record_profile(version: &str, profile: &str) -> bool {
++    if version != RECORD_VERSION_CURRENT {
++        return false;
++    }
++    if profile == VALIDATION_PROFILE_CURRENT {
++        return true;
++    }
++    profile == VALIDATION_PROFILE_NESTED_BINDINGS
++}
++
++fn current_archive_pair(semantic_profile: &Option<String>, has_archive: bool) -> bool {
++    match semantic_profile {
++        Some(profile) => has_archive && profile == "0.8",
++        None => !has_archive,
++    }
++}
++
+ fn complete_parent_universe(facts: &Option<Json>) -> bool {
+     let Some(facts) = facts else {
+         return false;

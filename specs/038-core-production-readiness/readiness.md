@@ -4,6 +4,8 @@
 
 The current candidate missed the 65 ms p95 criterion in the complete frozen guest rerun. 4 of 5 cases passed, with a highest p95 of 403.346 ms. The candidate assessment binds performance, compatibility, recovery and package evidence to one source tree. Complete source correspondence and deployment qualification remain open. [Release candidate assessment](release-candidate.md)
 
+Stage 729 checks the exact current record header and its error order on one isolated Rust trial. Sixteen statements replay in a fresh kernel. Separate optimized builds agree on 5,486 public observations, including 20 competing-error cases. The trial retains four phase contracts. [Current record header](status-729-current-record-header.md)
+
 Stage 727 observes guest runnable-thread delay in the two resident tails. The slowest seven operations in each cohort have roughly 12 ms more runnable wait in prepare and 24–26 ms more in commit at the reported medians. All 1,666 frozen products and four restarts match. Original latency and deployment qualification remain open. [Guest scheduler attribution](status-727-guest-scheduler-attribution.md)
 
 Stage 725 checks the current 0.8 record projection, ordered validation composition and JSON shape checks on one isolated Rust trial. Eleven roots pass in a fresh kernel. Separate optimized builds agree across 5,466 public observations and all five existing projection tests pass. Five phase contracts and release qualification remain open. [Current record projection](status-725-current-record-projection.md)
