@@ -37,6 +37,35 @@ payloads. The packet checks the listed compiled routes and leaves the
 complete native dependency and view relation and its composition with
 language and Store semantics open. See [P3 and the release requirements](contracts/correspondence.md).
 
+## Canonical resulting-state rows and first failure
+
+The frozen compiler capture follows ordinary evaluation through the
+complete parent rows, removal filter, updated bindings and typed ID check.
+It checks that new rows enter the same ordered map and that the ordinary
+path reports materialization errors before starting row rules. Prepared
+evaluation uses its ordered traversal only with no removals. Both paths
+call the same evaluator for edited and created rows, which passes the same
+failure flag to invariants before constraints. The checker inspects 251
+reachable normal blocks across four functions and rejects eight edited checks.
+
+Five admitted native cases compare complete records, diagnostics and
+observed facts and fields. In two cases both an edited and a created row
+would fail. Reversing their roles still makes the newline ID precede the
+space ID in decoded order. Other cases verify the interleaving of new and
+untouched rows, the first failure after earlier successful rows, and exact
+evaluation after a removal. The successful reusable child was also applied
+and its resulting row values were compared with an independently specified
+map.
+
+The capture gives scoped evidence for the actual evaluator on the frozen
+tree. Full correspondence still requires the value decoder, map library
+and provider representation premises, plus their composition with the
+remaining Core semantics.
+
+[Manifest](evidence/release-child-order/child-order-evidence.json) ·
+[Evidence archive](evidence/release-child-order/child-order-evidence.tar.xz) ·
+[Offline verifier](evidence/release-child-order/verify-child-order.py)
+
 ## Reproduce the checks
 
 Verify the archive against the manifest and extract it into a new directory.

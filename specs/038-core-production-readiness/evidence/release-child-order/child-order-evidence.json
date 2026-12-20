@@ -1,0 +1,131 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "source_files": {
+    "crates/behavior-core/src/eval.rs": {
+      "object": "f7dac6405f6a90dc3e91c74a8ec9884a9b68f173",
+      "bytes": 171769,
+      "sha256": "e6a72705d91284c70c89be0d63ebddf6057e49a8b1e7d0ba96c7d734817809c9"
+    },
+    "crates/behavior-core/tests/resulting_state_order.rs": {
+      "object": "68893ba44922d3f881399218eb097d77f7678ad7",
+      "bytes": 8587,
+      "sha256": "064ff686bf66a76a6abc36126c1f214d50de17ab1d34072868c1733959128441"
+    },
+    "crates/behavior-core/src/eval/prepared.rs": {
+      "object": "f5b6b88fbda7c340e74059adcb83bebb7a30a828",
+      "bytes": 19643,
+      "sha256": "9fab02161b450361788f5d24f99a07dad671ab09770e57f1a48042f7fc3b6290"
+    }
+  },
+  "checks": {
+    "normal_blocks": {
+      "run_child_rules": 106,
+      "complete_child": 86,
+      "run_complete_child_rules": 22,
+      "run_child_row": 37
+    },
+    "rejected_controls": [
+      {
+        "function": "complete_child",
+        "block": 67,
+        "rejected": "bb67: expected one occurrence of switchInt(copy _115) -> [1: bb12, otherwise: bb13];"
+      },
+      {
+        "function": "complete_child",
+        "block": 14,
+        "rejected": "bb14: expected one occurrence of switchInt(move _30) -> [1: bb15, 0: bb17, otherwise: bb1];"
+      },
+      {
+        "function": "complete_child",
+        "block": 18,
+        "rejected": "bb18: expected one occurrence of switchInt(move _132) -> [0: bb73, 1: bb72, otherwise: bb1];"
+      },
+      {
+        "function": "complete_child",
+        "block": 83,
+        "rejected": "bb83: expected one occurrence of switchInt(move _48) -> [0: bb25, otherwise: bb23];"
+      },
+      {
+        "function": "complete_child",
+        "block": 36,
+        "rejected": "bb36: expected one occurrence of switchInt(copy _175) -> [1: bb37, otherwise: bb39];"
+      },
+      {
+        "function": "run_complete_child_rules",
+        "block": 1,
+        "rejected": "bb1: expected one occurrence of switchInt(copy _22) -> [0: bb2, otherwise: bb4];"
+      },
+      {
+        "function": "run_child_rules",
+        "block": 110,
+        "rejected": "bb110: expected one occurrence of PartialOrd>::le(move _26, move _27)"
+      },
+      {
+        "function": "run_child_row",
+        "block": 13,
+        "rejected": "bb13: expected one occurrence of run_rules(copy _1, copy _2, copy _3, move _49, move _50, const eval::Phase::SPrime, const \"invariant_post\")"
+      }
+    ]
+  },
+  "archive": {
+    "bytes": 36572,
+    "sha256": "d78cc745a6b63dffa07999f350414f97f58f79d5e4ec678ea013f128c4050f2f"
+  },
+  "files": {
+    "native/build.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/check_child_order.py": {
+      "bytes": 7638,
+      "sha256": "cef6851fa7db5463d6a46485a4c3a34a72e296946b885d55a97d08c77de1a7c9"
+    },
+    "native/child-order-checks.json": {
+      "bytes": 1619,
+      "sha256": "42a8d194d0cbf92b8630399d8d9803c0ad0ff2c3e706898b7f6c7599d3a1c8b2"
+    },
+    "native/child-order.ir.txt": {
+      "bytes": 302938,
+      "sha256": "b1b71d19fc34d8cc2de9bcc3b903a0eef08b5eef06efbd78524a092e3069115b"
+    },
+    "native/child-results.json": {
+      "bytes": 14911,
+      "sha256": "8bcf3a163f0dd91f2ba812c6419c3d25ef27a7effe4e69dfb92ba11f1ce58115"
+    },
+    "native/compiler.log": {
+      "bytes": 204,
+      "sha256": "70e26123559c924eb238540f05a012a425fa0500fbfc28168afae17fa47d45a8"
+    },
+    "native/fixture-receipt.json": {
+      "bytes": 5259,
+      "sha256": "c205d02eebefe9833a381ff7ce772c8bcdb1d01de731b816df11a04b867e8d96"
+    },
+    "native/main.rs": {
+      "bytes": 7154,
+      "sha256": "61e1a8c185abc8eb7a5f559b5fc092d9913b9d554cb91fa70acbd34593017c13"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1221,
+      "sha256": "b978a455f7a719e2e66d8fad88cbc936b2b89f2079b7e556d2b902a6fe8a2618"
+    },
+    "native/run.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native/run_fixture.py": {
+      "bytes": 2812,
+      "sha256": "19011fb8e8533dd5998cb920bf4700806bc5ccc8d7a9c3aa7e371c0f57a42e43"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    }
+  }
+}
