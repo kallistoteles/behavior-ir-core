@@ -35,3 +35,34 @@ includes the exact compiler excerpts, offline checker, Lean proof, and native
 test receipts. Extract it and run `python3 -B native/verify_prefix.py`. The
 [evidence index](evidence/release-prefix-replay/prefix-replay-evidence.json)
 records the source bindings and the Lean version for the kernel replay.
+
+## Fresh-process replay across a schema change
+
+The frozen release libraries reopened two archived journals, one each under
+wire profiles 0.7 and 0.8. Each journal has 11 committed transitions. Position
+6 renames an optional reference field while preserving a separate optional
+identifier field. The independent expected endpoints and original journal
+bytes come from the reference-delta campaign. [Reference-delta fixtures](release-reference-delta.md)
+
+All 78 intervals per profile passed data, behavior and reference-index replay.
+The 468 reports include empty intervals and intervals on either side of the
+migration. A missing migration or target schema produced the first divergence
+at position 6 in the relevant replay path. The public Session opened at the
+expected head and refused both an incomplete migration archive and a prior head.
+All 26 journal files, including the writer locks, retained their exact bytes.
+Reference-index replay was exercised through its Store API.
+
+The native release-mode state property matched full reevaluation in 10,000
+generated sequences with seed `42382213`. The test ran for 1,464 seconds.
+The replay and property checks cover these fixtures and generated sequences.
+The general Rust correspondence and production-host durability remain release
+criteria. [Release decision](release-candidate.md)
+
+The [evidence archive](evidence/release-schema-replay/schema-replay-evidence.tar.xz)
+contains the exact input journals, replay reports, test receipt, source and
+harness. The offline check recomputes the report expectations from the retained
+historical references and checks the journal and receipt bindings. [Verifier](evidence/release-schema-replay/verify-schema-replay.py) · [Evidence index](evidence/release-schema-replay/schema-replay-evidence.json)
+
+```sh
+python3 -B verify-schema-replay.py schema-replay-evidence.tar.xz schema-replay-evidence.json
+```

@@ -115,6 +115,10 @@ These are results for the observed guest conditions. [Original campaign](status-
   the release manifest. A third build from the restored source matched all four
   package files byte for byte and passed all ten packaged conformance cases.
   [Package manifest](evidence/archive-release-qualification720/release-manifest.json) · [Restored build](evidence/release-candidate-source/build-result.json)
+- The extended release-mode property test passed 10,000 generated sequences
+  against full reevaluation. Both archived 0.7 and 0.8 histories also passed
+  data, behavior and reference-index replay across every interval in the
+  migration fixtures. [Schema replay and extended property test](release-prefix-replay.md#fresh-process-replay-across-a-schema-change)
 
 The packaged CLI also matches the published v0.16.0 binary across 433 complete
 public cases. Both binaries pass the ten full-record binding expectations.
@@ -122,6 +126,10 @@ The current catalog ties the tested release tree to the optimized Core, Store
 and Verify sources. [CLI conformance and exact source inventory](release-conformance.md)
 
 ## Production release criteria still open
+
+Use the frozen candidate for final qualification. The controlled guest
+campaigns meet the latency target, so the next performance decision belongs
+to the full campaign on the intended deployment host.
 
 - Complete P1–P8 correspondence on the shipped Rust tree, including exact
   semantics across the supported language, verified reuse, Session authority,
