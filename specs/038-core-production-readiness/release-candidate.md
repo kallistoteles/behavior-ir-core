@@ -74,6 +74,14 @@ host.
 [Cold runtime check](evidence/release-cold-host-runtime/cold-runtime-check.json) ·
 [Original measurement kit](evidence/release-candidate-qualification/qualification-kit.tar.xz)
 
+After the locked Nix release build finished, the portable kit passed
+5 of five latency trials on the same guest, with a highest p95 of
+62.180 ms. It matched 3,721 original product bindings and passed
+all six resident restarts and 16 lifecycle prefix recoveries.
+
+[Fresh portable timing samples](evidence/release-portable-clean/portable-timing.json) ·
+[Timing verifier](evidence/release-portable-clean/verify-timing.py)
+
 The selected release campaign in the [performance input](inputs/performance.json)
 defines the candidate source, ordered trials, original product manifests,
 65 ms p95 criterion and 1-, 8-, 32- and 128-operation recovery cases.
