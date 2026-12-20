@@ -156,3 +156,45 @@ open. [Production release acceptance](release-acceptance.md)
     python3 -B verify-action-order.py action-order-evidence.tar.xz action-order-evidence.json
 
 [Verifier](evidence/release-action-order/verify-action-order.py) · [Evidence archive](evidence/release-action-order/action-order-evidence.tar.xz) · [Evidence index](evidence/release-action-order/action-order-evidence.json)
+
+## Checked integer evaluation and ordered sums
+
+The frozen compiler output binds integer addition, subtraction and
+multiplication to the corresponding signed 64-bit checked operations.
+The left child is evaluated first. A failed child returns its original
+error before the enclosing arithmetic checks its operand types or
+computes its result. The success arm reads the checked value, and the
+overflow arm reports numeric overflow for the original expression.
+
+The integer sum starts at zero and consumes the supplied member order.
+It evaluates each member and checks each intermediate addition before
+continuing. A later member cannot repair an overflow in an earlier
+prefix. The native projection checks the zero initialization, loop
+advance, value and error returns, and the exact operand order in the
+extracted evaluator and sum routes.
+
+A fresh Lean kernel checked eleven statements. They compare the
+compiler-projected operation selector to an independent arithmetic
+specification and prove exact bounded results, first-error precedence,
+and the equivalence between a successful sum and bounded intermediate
+prefixes. Seven changed compiler routes and two changed Lean models
+were rejected. A separate compilation changed the Rust subtraction
+arm to checked addition. Its actual projected selector failed the
+unchanged Lean law.
+
+The locked packaged CLI matched 550 public-read outcomes against a
+separate unbounded integer oracle and the earlier release byte for
+byte. That includes 379 values and 171 complete overflow records.
+The cases cover plain integers, integer nominal addition, both operand
+failures, empty and overflowing sums, and member-order permutations
+with identical original output.
+
+The laws use the compiler's ordinary signed checked-arithmetic
+semantics. The sum law starts from the ordered members supplied to the
+fold and uses the outcomes of their existing evaluation. Complete
+query selection, recursive evaluator correspondence, other numeric
+domains and complete P2 composition remain open.
+
+[Reproduction archive](evidence/release-integer-evaluation/integer-evaluation.tar.xz) ·
+[Manifest](evidence/release-integer-evaluation/integer-evaluation.json) ·
+[Verifier](evidence/release-integer-evaluation/verify-integer-evaluation.py)
