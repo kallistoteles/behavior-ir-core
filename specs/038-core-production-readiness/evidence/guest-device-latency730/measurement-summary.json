@@ -1,0 +1,1230 @@
+{
+  "format": "core038.guest-device-latency730.v1",
+  "scope": "diagnostic guest measurements",
+  "source": {
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010",
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4"
+  },
+  "telemetry": {
+    "bytes": 1715245,
+    "sha256": "626198e5c6f383bdd97bf3497dcba692b4a3aefdcabfc12b0ead8c82da800464"
+  },
+  "rows": [
+    {
+      "trial": "01-smoke-archive",
+      "cell": "smoke",
+      "product_count": 21,
+      "exact_restart": true,
+      "sample_count": 2,
+      "p95_ns": 24431262,
+      "over_65ms": 0,
+      "over_100ms": 0,
+      "over_200ms": 0,
+      "median": {
+        "complete_median_ns": 22967645.0,
+        "commit": {
+          "wall_ns": 18047446.0,
+          "cpu_ns": 5646779.5,
+          "runnable_ns": 16332.5,
+          "sync_ns": 12524530.5,
+          "lock_ns": 40760.5,
+          "wall_outside_recorded_calls_ns": 5482155.0,
+          "guest_io_pressure_some_us": 7610.5
+        },
+        "delivery": {
+          "wall_ns": 3668430.5,
+          "cpu_ns": 241057.5,
+          "runnable_ns": 11771.0,
+          "sync_ns": 3483423.0,
+          "lock_ns": 0.0,
+          "wall_outside_recorded_calls_ns": 185007.5,
+          "guest_io_pressure_some_us": 7610.5
+        }
+      },
+      "slowest_operations": [
+        {
+          "index": 1,
+          "complete_ns": 24431262,
+          "prepare_ns": 1193660,
+          "commit": {
+            "wall_ns": 19217772,
+            "cpu_ns": 5775480,
+            "runnable_ns": 19062,
+            "voluntary": 6,
+            "involuntary": 0,
+            "sync_ns": 13550899,
+            "sync_each_ns": [
+              4048829,
+              2893406,
+              3632626,
+              2976038
+            ],
+            "lock_ns": 50483,
+            "wall_outside_recorded_calls_ns": 5616390,
+            "device_window": {
+              "coverage_ns": 50407049,
+              "start_slack_ns": 25463771,
+              "end_slack_ns": 5725101,
+              "read_wait_ms": 0,
+              "write_completions": 17,
+              "write_sectors": 456,
+              "write_wait_ms": 20,
+              "active_ms": 21,
+              "queue_wait_ms": 31,
+              "flush_completions": 12,
+              "flush_wait_ms": 11,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 7964,
+              "guest_io_pressure_full_us": 7669
+            }
+          },
+          "delivery": {
+            "wall_ns": 3908323,
+            "cpu_ns": 266652,
+            "runnable_ns": 10931,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3692179,
+            "sync_each_ns": [
+              3689686,
+              2493
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 216144,
+            "device_window": {
+              "coverage_ns": 50407049,
+              "start_slack_ns": 44696468,
+              "end_slack_ns": 1801962,
+              "read_wait_ms": 0,
+              "write_completions": 17,
+              "write_sectors": 456,
+              "write_wait_ms": 20,
+              "active_ms": 21,
+              "queue_wait_ms": 31,
+              "flush_completions": 12,
+              "flush_wait_ms": 11,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 7964,
+              "guest_io_pressure_full_us": 7669
+            }
+          }
+        },
+        {
+          "index": 0,
+          "complete_ns": 21504028,
+          "prepare_ns": 1089211,
+          "commit": {
+            "wall_ns": 16877120,
+            "cpu_ns": 5518079,
+            "runnable_ns": 13603,
+            "voluntary": 6,
+            "involuntary": 0,
+            "sync_ns": 11498162,
+            "sync_each_ns": [
+              3760512,
+              2831543,
+              2752372,
+              2153735
+            ],
+            "lock_ns": 31038,
+            "wall_outside_recorded_calls_ns": 5347920,
+            "device_window": {
+              "coverage_ns": 50311353,
+              "start_slack_ns": 14366816,
+              "end_slack_ns": 19066774,
+              "read_wait_ms": 0,
+              "write_completions": 18,
+              "write_sectors": 456,
+              "write_wait_ms": 20,
+              "active_ms": 20,
+              "queue_wait_ms": 31,
+              "flush_completions": 14,
+              "flush_wait_ms": 12,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 7257,
+              "guest_io_pressure_full_us": 6753
+            }
+          },
+          "delivery": {
+            "wall_ns": 3428538,
+            "cpu_ns": 215463,
+            "runnable_ns": 12611,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3274667,
+            "sync_each_ns": [
+              3273028,
+              1639
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 153871,
+            "device_window": {
+              "coverage_ns": 50311353,
+              "start_slack_ns": 31265909,
+              "end_slack_ns": 15616547,
+              "read_wait_ms": 0,
+              "write_completions": 18,
+              "write_sectors": 456,
+              "write_wait_ms": 20,
+              "active_ms": 20,
+              "queue_wait_ms": 31,
+              "flush_completions": 14,
+              "flush_wait_ms": 12,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 7257,
+              "guest_io_pressure_full_us": 6753
+            }
+          }
+        }
+      ]
+    },
+    {
+      "trial": "02-n256-h128-archive",
+      "cell": "n256-h128",
+      "product_count": 812,
+      "exact_restart": true,
+      "sample_count": 128,
+      "p95_ns": 63270215,
+      "over_65ms": 4,
+      "over_100ms": 0,
+      "over_200ms": 0,
+      "median": {
+        "complete_median_ns": 58452817.5,
+        "commit": {
+          "wall_ns": 40036884.5,
+          "cpu_ns": 26419034.0,
+          "runnable_ns": 44007.0,
+          "sync_ns": 13524527.0,
+          "lock_ns": 36770.5,
+          "wall_outside_recorded_calls_ns": 26495696.0,
+          "guest_io_pressure_some_us": 5395.0
+        },
+        "delivery": {
+          "wall_ns": 4499455.5,
+          "cpu_ns": 937933.5,
+          "runnable_ns": 12153.0,
+          "sync_ns": 3644378.5,
+          "lock_ns": 0.0,
+          "wall_outside_recorded_calls_ns": 852969.0,
+          "guest_io_pressure_some_us": 4577.0
+        }
+      },
+      "slowest_operations": [
+        {
+          "index": 24,
+          "complete_ns": 81357219,
+          "prepare_ns": 13402596,
+          "commit": {
+            "wall_ns": 63381169,
+            "cpu_ns": 29091658,
+            "runnable_ns": 817234,
+            "voluntary": 6,
+            "involuntary": 4,
+            "sync_ns": 33193743,
+            "sync_each_ns": [
+              4304999,
+              2673887,
+              22454762,
+              3760095
+            ],
+            "lock_ns": 60521,
+            "wall_outside_recorded_calls_ns": 30126905,
+            "device_window": {
+              "coverage_ns": 100805412,
+              "start_slack_ns": 34001983,
+              "end_slack_ns": 3421254,
+              "read_wait_ms": 0,
+              "write_completions": 46,
+              "write_sectors": 3080,
+              "write_wait_ms": 247,
+              "active_ms": 51,
+              "queue_wait_ms": 259,
+              "flush_completions": 12,
+              "flush_wait_ms": 12,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 35576,
+              "guest_io_pressure_full_us": 34869
+            }
+          },
+          "delivery": {
+            "wall_ns": 4462565,
+            "cpu_ns": 933007,
+            "runnable_ns": 16723,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3624234,
+            "sync_each_ns": [
+              3621484,
+              2750
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 838331,
+            "device_window": {
+              "coverage_ns": 100753187,
+              "start_slack_ns": 46983552,
+              "end_slack_ns": 49306494,
+              "read_wait_ms": 0,
+              "write_completions": 44,
+              "write_sectors": 2272,
+              "write_wait_ms": 246,
+              "active_ms": 49,
+              "queue_wait_ms": 259,
+              "flush_completions": 12,
+              "flush_wait_ms": 12,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 32535,
+              "guest_io_pressure_full_us": 31908
+            }
+          }
+        },
+        {
+          "index": 40,
+          "complete_ns": 78216224,
+          "prepare_ns": 20938418,
+          "commit": {
+            "wall_ns": 50284064,
+            "cpu_ns": 38995196,
+            "runnable_ns": 87345,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 11043278,
+            "sync_each_ns": [
+              3557219,
+              2017619,
+              3268234,
+              2200206
+            ],
+            "lock_ns": 53594,
+            "wall_outside_recorded_calls_ns": 39187192,
+            "device_window": {
+              "coverage_ns": 100825880,
+              "start_slack_ns": 18086554,
+              "end_slack_ns": 32454207,
+              "read_wait_ms": 0,
+              "write_completions": 15,
+              "write_sectors": 1440,
+              "write_wait_ms": 16,
+              "active_ms": 16,
+              "queue_wait_ms": 25,
+              "flush_completions": 12,
+              "flush_wait_ms": 9,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 4071,
+              "guest_io_pressure_full_us": 3830
+            }
+          },
+          "delivery": {
+            "wall_ns": 6865018,
+            "cpu_ns": 1153632,
+            "runnable_ns": 1641162,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 5811829,
+            "sync_each_ns": [
+              5807891,
+              3938
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 1053189,
+            "device_window": {
+              "coverage_ns": 50444481,
+              "start_slack_ns": 18019436,
+              "end_slack_ns": 25558984,
+              "read_wait_ms": 0,
+              "write_completions": 10,
+              "write_sectors": 680,
+              "write_wait_ms": 11,
+              "active_ms": 11,
+              "queue_wait_ms": 17,
+              "flush_completions": 8,
+              "flush_wait_ms": 6,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 2306,
+              "guest_io_pressure_full_us": 2134
+            }
+          }
+        },
+        {
+          "index": 46,
+          "complete_ns": 66215355,
+          "prepare_ns": 15657933,
+          "commit": {
+            "wall_ns": 45589425,
+            "cpu_ns": 28052020,
+            "runnable_ns": 24144,
+            "voluntary": 6,
+            "involuntary": 0,
+            "sync_ns": 17348799,
+            "sync_each_ns": [
+              4704050,
+              6374594,
+              3826305,
+              2443850
+            ],
+            "lock_ns": 41668,
+            "wall_outside_recorded_calls_ns": 28198958,
+            "device_window": {
+              "coverage_ns": 100662459,
+              "start_slack_ns": 7047163,
+              "end_slack_ns": 48024749,
+              "read_wait_ms": 0,
+              "write_completions": 15,
+              "write_sectors": 1432,
+              "write_wait_ms": 22,
+              "active_ms": 24,
+              "queue_wait_ms": 33,
+              "flush_completions": 12,
+              "flush_wait_ms": 10,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 5920,
+              "guest_io_pressure_full_us": 5697
+            }
+          },
+          "delivery": {
+            "wall_ns": 4837118,
+            "cpu_ns": 954124,
+            "runnable_ns": 11240,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3976153,
+            "sync_each_ns": [
+              3973265,
+              2888
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 860965,
+            "device_window": {
+              "coverage_ns": 50330260,
+              "start_slack_ns": 2326415,
+              "end_slack_ns": 43166212,
+              "read_wait_ms": 0,
+              "write_completions": 5,
+              "write_sectors": 304,
+              "write_wait_ms": 6,
+              "active_ms": 7,
+              "queue_wait_ms": 10,
+              "flush_completions": 4,
+              "flush_wait_ms": 3,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 1150,
+              "guest_io_pressure_full_us": 1098
+            }
+          }
+        },
+        {
+          "index": 69,
+          "complete_ns": 65045846,
+          "prepare_ns": 14328843,
+          "commit": {
+            "wall_ns": 45586511,
+            "cpu_ns": 31484782,
+            "runnable_ns": 25078,
+            "voluntary": 6,
+            "involuntary": 0,
+            "sync_ns": 13935668,
+            "sync_each_ns": [
+              4452826,
+              2396020,
+              4238040,
+              2848782
+            ],
+            "lock_ns": 41720,
+            "wall_outside_recorded_calls_ns": 31609123,
+            "device_window": {
+              "coverage_ns": 100781430,
+              "start_slack_ns": 23098756,
+              "end_slack_ns": 32095028,
+              "read_wait_ms": 0,
+              "write_completions": 16,
+              "write_sectors": 1456,
+              "write_wait_ms": 21,
+              "active_ms": 20,
+              "queue_wait_ms": 34,
+              "flush_completions": 14,
+              "flush_wait_ms": 13,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 3636,
+              "guest_io_pressure_full_us": 3477
+            }
+          },
+          "delivery": {
+            "wall_ns": 5015494,
+            "cpu_ns": 1028410,
+            "runnable_ns": 6409,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 4071017,
+            "sync_each_ns": [
+              4067755,
+              3262
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 944477,
+            "device_window": {
+              "coverage_ns": 50402039,
+              "start_slack_ns": 18334266,
+              "end_slack_ns": 27051686,
+              "read_wait_ms": 0,
+              "write_completions": 10,
+              "write_sectors": 672,
+              "write_wait_ms": 12,
+              "active_ms": 13,
+              "queue_wait_ms": 21,
+              "flush_completions": 8,
+              "flush_wait_ms": 8,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 2900,
+              "guest_io_pressure_full_us": 2780
+            }
+          }
+        },
+        {
+          "index": 23,
+          "complete_ns": 64114467,
+          "prepare_ns": 16127054,
+          "commit": {
+            "wall_ns": 43221561,
+            "cpu_ns": 28863879,
+            "runnable_ns": 68217,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 14221193,
+            "sync_each_ns": [
+              4714854,
+              2798791,
+              4123353,
+              2584195
+            ],
+            "lock_ns": 36254,
+            "wall_outside_recorded_calls_ns": 28964114,
+            "device_window": {
+              "coverage_ns": 100773374,
+              "start_slack_ns": 33436024,
+              "end_slack_ns": 24114781,
+              "read_wait_ms": 0,
+              "write_completions": 18,
+              "write_sectors": 1576,
+              "write_wait_ms": 23,
+              "active_ms": 26,
+              "queue_wait_ms": 38,
+              "flush_completions": 14,
+              "flush_wait_ms": 14,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 19853,
+              "guest_io_pressure_full_us": 19180
+            }
+          },
+          "delivery": {
+            "wall_ns": 4654874,
+            "cpu_ns": 939464,
+            "runnable_ns": 15924,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3783581,
+            "sync_each_ns": [
+              3780836,
+              2745
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 871293,
+            "device_window": {
+              "coverage_ns": 50336844,
+              "start_slack_ns": 26244357,
+              "end_slack_ns": 19437012,
+              "read_wait_ms": 0,
+              "write_completions": 11,
+              "write_sectors": 672,
+              "write_wait_ms": 14,
+              "active_ms": 14,
+              "queue_wait_ms": 24,
+              "flush_completions": 9,
+              "flush_wait_ms": 8,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 10802,
+              "guest_io_pressure_full_us": 10429
+            }
+          }
+        },
+        {
+          "index": 22,
+          "complete_ns": 63390084,
+          "prepare_ns": 13595600,
+          "commit": {
+            "wall_ns": 45107544,
+            "cpu_ns": 31274449,
+            "runnable_ns": 83930,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 13600759,
+            "sync_each_ns": [
+              4467679,
+              2278042,
+              4164692,
+              2690346
+            ],
+            "lock_ns": 41603,
+            "wall_outside_recorded_calls_ns": 31465182,
+            "device_window": {
+              "coverage_ns": 100671535,
+              "start_slack_ns": 27578441,
+              "end_slack_ns": 27984538,
+              "read_wait_ms": 0,
+              "write_completions": 18,
+              "write_sectors": 1560,
+              "write_wait_ms": 22,
+              "active_ms": 23,
+              "queue_wait_ms": 36,
+              "flush_completions": 14,
+              "flush_wait_ms": 13,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 17907,
+              "guest_io_pressure_full_us": 17267
+            }
+          },
+          "delivery": {
+            "wall_ns": 4582962,
+            "cpu_ns": 929508,
+            "runnable_ns": 22955,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3701561,
+            "sync_each_ns": [
+              3698882,
+              2679
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 881401,
+            "device_window": {
+              "coverage_ns": 50361739,
+              "start_slack_ns": 22400464,
+              "end_slack_ns": 23377719,
+              "read_wait_ms": 0,
+              "write_completions": 10,
+              "write_sectors": 664,
+              "write_wait_ms": 13,
+              "active_ms": 13,
+              "queue_wait_ms": 20,
+              "flush_completions": 8,
+              "flush_wait_ms": 7,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 9791,
+              "guest_io_pressure_full_us": 9457
+            }
+          }
+        },
+        {
+          "index": 21,
+          "complete_ns": 63270215,
+          "prepare_ns": 16228459,
+          "commit": {
+            "wall_ns": 42288550,
+            "cpu_ns": 28912628,
+            "runnable_ns": 73201,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 13215043,
+            "sync_each_ns": [
+              3848544,
+              2886053,
+              3946830,
+              2533616
+            ],
+            "lock_ns": 35322,
+            "wall_outside_recorded_calls_ns": 29038185,
+            "device_window": {
+              "coverage_ns": 100732667,
+              "start_slack_ns": 19431463,
+              "end_slack_ns": 39011457,
+              "read_wait_ms": 0,
+              "write_completions": 15,
+              "write_sectors": 1432,
+              "write_wait_ms": 18,
+              "active_ms": 19,
+              "queue_wait_ms": 30,
+              "flush_completions": 12,
+              "flush_wait_ms": 11,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 15823,
+              "guest_io_pressure_full_us": 15293
+            }
+          },
+          "delivery": {
+            "wall_ns": 4646687,
+            "cpu_ns": 941483,
+            "runnable_ns": 16937,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3756863,
+            "sync_each_ns": [
+              3754177,
+              2686
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 889824,
+            "device_window": {
+              "coverage_ns": 50358954,
+              "start_slack_ns": 11369741,
+              "end_slack_ns": 34341922,
+              "read_wait_ms": 0,
+              "write_completions": 10,
+              "write_sectors": 664,
+              "write_wait_ms": 12,
+              "active_ms": 13,
+              "queue_wait_ms": 20,
+              "flush_completions": 8,
+              "flush_wait_ms": 7,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 10701,
+              "guest_io_pressure_full_us": 10326
+            }
+          }
+        }
+      ],
+      "slowest_seven_median": {
+        "complete_median_ns": 65045846,
+        "commit": {
+          "wall_ns": 45586511,
+          "cpu_ns": 29091658,
+          "runnable_ns": 73201,
+          "sync_ns": 13935668,
+          "lock_ns": 41668,
+          "wall_outside_recorded_calls_ns": 30126905,
+          "guest_io_pressure_some_us": 15823
+        },
+        "delivery": {
+          "wall_ns": 4654874,
+          "cpu_ns": 941483,
+          "runnable_ns": 16723,
+          "sync_ns": 3783581,
+          "lock_ns": 0,
+          "wall_outside_recorded_calls_ns": 881401,
+          "guest_io_pressure_some_us": 9791
+        }
+      }
+    },
+    {
+      "trial": "03-n256-h128-archive",
+      "cell": "n256-h128",
+      "product_count": 812,
+      "exact_restart": true,
+      "sample_count": 128,
+      "p95_ns": 59941603,
+      "over_65ms": 2,
+      "over_100ms": 0,
+      "over_200ms": 0,
+      "median": {
+        "complete_median_ns": 57471911.5,
+        "commit": {
+          "wall_ns": 39435816.5,
+          "cpu_ns": 26373140.0,
+          "runnable_ns": 60728.0,
+          "sync_ns": 12671805.0,
+          "lock_ns": 35453.0,
+          "wall_outside_recorded_calls_ns": 26507882.5,
+          "guest_io_pressure_some_us": 16046.0
+        },
+        "delivery": {
+          "wall_ns": 4280467.0,
+          "cpu_ns": 922232.0,
+          "runnable_ns": 17611.5,
+          "sync_ns": 3424750.0,
+          "lock_ns": 0.0,
+          "wall_outside_recorded_calls_ns": 851667.5,
+          "guest_io_pressure_some_us": 10995.0
+        }
+      },
+      "slowest_operations": [
+        {
+          "index": 12,
+          "complete_ns": 67970019,
+          "prepare_ns": 14133560,
+          "commit": {
+            "wall_ns": 46447530,
+            "cpu_ns": 33385393,
+            "runnable_ns": 67567,
+            "voluntary": 7,
+            "involuntary": 1,
+            "sync_ns": 12729418,
+            "sync_each_ns": [
+              4230757,
+              2550787,
+              3712091,
+              2235783
+            ],
+            "lock_ns": 39540,
+            "wall_outside_recorded_calls_ns": 33678572,
+            "device_window": {
+              "coverage_ns": 100654672,
+              "start_slack_ns": 35084552,
+              "end_slack_ns": 19121430,
+              "read_wait_ms": 0,
+              "write_completions": 18,
+              "write_sectors": 1560,
+              "write_wait_ms": 21,
+              "active_ms": 21,
+              "queue_wait_ms": 34,
+              "flush_completions": 14,
+              "flush_wait_ms": 12,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 13595,
+              "guest_io_pressure_full_us": 13104
+            }
+          },
+          "delivery": {
+            "wall_ns": 7264251,
+            "cpu_ns": 1467375,
+            "runnable_ns": 23241,
+            "voluntary": 3,
+            "involuntary": 0,
+            "sync_ns": 5905491,
+            "sync_each_ns": [
+              3426352,
+              2479139
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 1358760,
+            "device_window": {
+              "coverage_ns": 50337151,
+              "start_slack_ns": 31247306,
+              "end_slack_ns": 11824717,
+              "read_wait_ms": 0,
+              "write_completions": 12,
+              "write_sectors": 712,
+              "write_wait_ms": 13,
+              "active_ms": 14,
+              "queue_wait_ms": 22,
+              "flush_completions": 10,
+              "flush_wait_ms": 8,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 6773,
+              "guest_io_pressure_full_us": 6520
+            }
+          }
+        },
+        {
+          "index": 40,
+          "complete_ns": 67797914,
+          "prepare_ns": 13736230,
+          "commit": {
+            "wall_ns": 39578275,
+            "cpu_ns": 27638317,
+            "runnable_ns": 65486,
+            "voluntary": 6,
+            "involuntary": 2,
+            "sync_ns": 11803031,
+            "sync_each_ns": [
+              3902049,
+              2140799,
+              3445584,
+              2314599
+            ],
+            "lock_ns": 35624,
+            "wall_outside_recorded_calls_ns": 27739620,
+            "device_window": {
+              "coverage_ns": 50398878,
+              "start_slack_ns": 6834211,
+              "end_slack_ns": 3985486,
+              "read_wait_ms": 0,
+              "write_completions": 11,
+              "write_sectors": 1328,
+              "write_wait_ms": 11,
+              "active_ms": 15,
+              "queue_wait_ms": 18,
+              "flush_completions": 8,
+              "flush_wait_ms": 7,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 6916,
+              "guest_io_pressure_full_us": 6742
+            }
+          },
+          "delivery": {
+            "wall_ns": 14354565,
+            "cpu_ns": 1038916,
+            "runnable_ns": 20297,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 13397886,
+            "sync_each_ns": [
+              13394319,
+              3567
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 956679,
+            "device_window": {
+              "coverage_ns": 100748002,
+              "start_slack_ns": 46447558,
+              "end_slack_ns": 39945017,
+              "read_wait_ms": 0,
+              "write_completions": 15,
+              "write_sectors": 1424,
+              "write_wait_ms": 27,
+              "active_ms": 27,
+              "queue_wait_ms": 37,
+              "flush_completions": 12,
+              "flush_wait_ms": 10,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 12645,
+              "guest_io_pressure_full_us": 12402
+            }
+          }
+        },
+        {
+          "index": 75,
+          "complete_ns": 64685348,
+          "prepare_ns": 13490744,
+          "commit": {
+            "wall_ns": 47330800,
+            "cpu_ns": 36302335,
+            "runnable_ns": 53917,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 10807022,
+            "sync_each_ns": [
+              3570222,
+              1955350,
+              3307219,
+              1974231
+            ],
+            "lock_ns": 53714,
+            "wall_outside_recorded_calls_ns": 36470064,
+            "device_window": {
+              "coverage_ns": 100716730,
+              "start_slack_ns": 14690834,
+              "end_slack_ns": 38694191,
+              "read_wait_ms": 0,
+              "write_completions": 15,
+              "write_sectors": 1440,
+              "write_wait_ms": 16,
+              "active_ms": 15,
+              "queue_wait_ms": 25,
+              "flush_completions": 12,
+              "flush_wait_ms": 10,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 7011,
+              "guest_io_pressure_full_us": 6751
+            }
+          },
+          "delivery": {
+            "wall_ns": 3749940,
+            "cpu_ns": 925732,
+            "runnable_ns": 13108,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 2882439,
+            "sync_each_ns": [
+              2880516,
+              1923
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 867501,
+            "device_window": {
+              "coverage_ns": 50410513,
+              "start_slack_ns": 11737806,
+              "end_slack_ns": 34922051,
+              "read_wait_ms": 0,
+              "write_completions": 10,
+              "write_sectors": 664,
+              "write_wait_ms": 11,
+              "active_ms": 11,
+              "queue_wait_ms": 17,
+              "flush_completions": 8,
+              "flush_wait_ms": 7,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 5422,
+              "guest_io_pressure_full_us": 5215
+            }
+          }
+        },
+        {
+          "index": 20,
+          "complete_ns": 60530906,
+          "prepare_ns": 14260404,
+          "commit": {
+            "wall_ns": 41872944,
+            "cpu_ns": 29158814,
+            "runnable_ns": 60956,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 12513966,
+            "sync_each_ns": [
+              3905074,
+              2425161,
+              3625379,
+              2558352
+            ],
+            "lock_ns": 41136,
+            "wall_outside_recorded_calls_ns": 29317842,
+            "device_window": {
+              "coverage_ns": 100752962,
+              "start_slack_ns": 12546665,
+              "end_slack_ns": 46332353,
+              "read_wait_ms": 0,
+              "write_completions": 15,
+              "write_sectors": 1416,
+              "write_wait_ms": 17,
+              "active_ms": 16,
+              "queue_wait_ms": 28,
+              "flush_completions": 12,
+              "flush_wait_ms": 11,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 8361,
+              "guest_io_pressure_full_us": 8107
+            }
+          },
+          "delivery": {
+            "wall_ns": 4273640,
+            "cpu_ns": 1005238,
+            "runnable_ns": 12801,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3358090,
+            "sync_each_ns": [
+              3356139,
+              1951
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 915550,
+            "device_window": {
+              "coverage_ns": 50377067,
+              "start_slack_ns": 4071357,
+              "end_slack_ns": 42031147,
+              "read_wait_ms": 0,
+              "write_completions": 6,
+              "write_sectors": 312,
+              "write_wait_ms": 7,
+              "active_ms": 6,
+              "queue_wait_ms": 12,
+              "flush_completions": 6,
+              "flush_wait_ms": 5,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 3300,
+              "guest_io_pressure_full_us": 3199
+            }
+          }
+        },
+        {
+          "index": 65,
+          "complete_ns": 60021122,
+          "prepare_ns": 14945001,
+          "commit": {
+            "wall_ns": 40618014,
+            "cpu_ns": 27383486,
+            "runnable_ns": 64009,
+            "voluntary": 6,
+            "involuntary": 0,
+            "sync_ns": 13036570,
+            "sync_each_ns": [
+              4177267,
+              2450088,
+              4118183,
+              2291032
+            ],
+            "lock_ns": 36454,
+            "wall_outside_recorded_calls_ns": 27544990,
+            "device_window": {
+              "coverage_ns": 100702291,
+              "start_slack_ns": 24632028,
+              "end_slack_ns": 35451383,
+              "read_wait_ms": 0,
+              "write_completions": 17,
+              "write_sectors": 1504,
+              "write_wait_ms": 22,
+              "active_ms": 20,
+              "queue_wait_ms": 35,
+              "flush_completions": 14,
+              "flush_wait_ms": 13,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 18245,
+              "guest_io_pressure_full_us": 17537
+            }
+          },
+          "delivery": {
+            "wall_ns": 4350922,
+            "cpu_ns": 895199,
+            "runnable_ns": 11584,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3529790,
+            "sync_each_ns": [
+              3528070,
+              1720
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 821132,
+            "device_window": {
+              "coverage_ns": 50350250,
+              "start_slack_ns": 14922946,
+              "end_slack_ns": 31075766,
+              "read_wait_ms": 0,
+              "write_completions": 10,
+              "write_sectors": 664,
+              "write_wait_ms": 13,
+              "active_ms": 12,
+              "queue_wait_ms": 20,
+              "flush_completions": 8,
+              "flush_wait_ms": 7,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 10391,
+              "guest_io_pressure_full_us": 9975
+            }
+          }
+        },
+        {
+          "index": 10,
+          "complete_ns": 59998561,
+          "prepare_ns": 13515869,
+          "commit": {
+            "wall_ns": 39591519,
+            "cpu_ns": 26074117,
+            "runnable_ns": 66669,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 13358637,
+            "sync_each_ns": [
+              4483528,
+              2697666,
+              3493278,
+              2684165
+            ],
+            "lock_ns": 33308,
+            "wall_outside_recorded_calls_ns": 26199574,
+            "device_window": {
+              "coverage_ns": 100618640,
+              "start_slack_ns": 14482854,
+              "end_slack_ns": 46543358,
+              "read_wait_ms": 0,
+              "write_completions": 17,
+              "write_sectors": 1448,
+              "write_wait_ms": 21,
+              "active_ms": 21,
+              "queue_wait_ms": 34,
+              "flush_completions": 14,
+              "flush_wait_ms": 12,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 14450,
+              "guest_io_pressure_full_us": 14001
+            }
+          },
+          "delivery": {
+            "wall_ns": 6781933,
+            "cpu_ns": 922111,
+            "runnable_ns": 20191,
+            "voluntary": 3,
+            "involuntary": 0,
+            "sync_ns": 5935395,
+            "sync_each_ns": [
+              3434684,
+              2500711
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 846538,
+            "device_window": {
+              "coverage_ns": 50294661,
+              "start_slack_ns": 3774824,
+              "end_slack_ns": 39737231,
+              "read_wait_ms": 0,
+              "write_completions": 8,
+              "write_sectors": 344,
+              "write_wait_ms": 10,
+              "active_ms": 9,
+              "queue_wait_ms": 17,
+              "flush_completions": 8,
+              "flush_wait_ms": 6,
+              "max_inflight": 1,
+              "guest_io_pressure_some_us": 4768,
+              "guest_io_pressure_full_us": 4614
+            }
+          }
+        },
+        {
+          "index": 11,
+          "complete_ns": 59941603,
+          "prepare_ns": 13437744,
+          "commit": {
+            "wall_ns": 42006817,
+            "cpu_ns": 29075786,
+            "runnable_ns": 65686,
+            "voluntary": 6,
+            "involuntary": 1,
+            "sync_ns": 12056218,
+            "sync_each_ns": [
+              3626267,
+              2227743,
+              3599603,
+              2602605
+            ],
+            "lock_ns": 41298,
+            "wall_outside_recorded_calls_ns": 29909301,
+            "device_window": {
+              "coverage_ns": 100647352,
+              "start_slack_ns": 48418330,
+              "end_slack_ns": 10221221,
+              "read_wait_ms": 0,
+              "write_completions": 16,
+              "write_sectors": 1544,
+              "write_wait_ms": 18,
+              "active_ms": 20,
+              "queue_wait_ms": 29,
+              "flush_completions": 12,
+              "flush_wait_ms": 11,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 16068,
+              "guest_io_pressure_full_us": 15534
+            }
+          },
+          "delivery": {
+            "wall_ns": 4380572,
+            "cpu_ns": 977344,
+            "runnable_ns": 19476,
+            "voluntary": 2,
+            "involuntary": 0,
+            "sync_ns": 3474226,
+            "sync_each_ns": [
+              3471453,
+              2773
+            ],
+            "lock_ns": 0,
+            "wall_outside_recorded_calls_ns": 906346,
+            "device_window": {
+              "coverage_ns": 50327684,
+              "start_slack_ns": 40134380,
+              "end_slack_ns": 5812139,
+              "read_wait_ms": 0,
+              "write_completions": 13,
+              "write_sectors": 1408,
+              "write_wait_ms": 14,
+              "active_ms": 15,
+              "queue_wait_ms": 23,
+              "flush_completions": 10,
+              "flush_wait_ms": 8,
+              "max_inflight": 0,
+              "guest_io_pressure_some_us": 12317,
+              "guest_io_pressure_full_us": 11933
+            }
+          }
+        }
+      ],
+      "slowest_seven_median": {
+        "complete_median_ns": 60530906,
+        "commit": {
+          "wall_ns": 41872944,
+          "cpu_ns": 29075786,
+          "runnable_ns": 65486,
+          "sync_ns": 12513966,
+          "lock_ns": 39540,
+          "wall_outside_recorded_calls_ns": 29317842,
+          "guest_io_pressure_some_us": 13595
+        },
+        "delivery": {
+          "wall_ns": 4380572,
+          "cpu_ns": 977344,
+          "runnable_ns": 19476,
+          "sync_ns": 3529790,
+          "lock_ns": 0,
+          "wall_outside_recorded_calls_ns": 906346,
+          "guest_io_pressure_some_us": 6773
+        }
+      }
+    }
+  ]
+}
