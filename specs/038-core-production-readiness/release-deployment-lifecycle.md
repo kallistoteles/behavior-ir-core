@@ -318,3 +318,52 @@ are tracked separately from this completed standalone read workload.
 [Reproduction archive](evidence/release-read-admission/read-admission.tar.xz) ·
 [Manifest](evidence/release-read-admission/read-admission.json) ·
 [Verifier](evidence/release-read-admission/verify-read-admission.py)
+
+## Program and policy preparation costs
+
+The native worker links the optimized libraries from the locked Nix
+release. The corpus crosses five module wire profiles and two
+declaration counts with five policy configurations, including legacy,
+trusted and explicit migration rules. Each of the 50 program-policy
+pairings checks the complete prepared genesis document against its
+input policy and seed and the declaration identities from the earlier
+CLI's full admission report. The earlier and frozen packaged CLIs
+matched byte for byte on all eleven program admission reports.
+
+The policy-only cases check original archived policy documents and
+their configured associations, typed bound and unbound context,
+legacy and strict verification profiles, and exact validation
+diagnostics. The archived action and migration fixtures share one
+origin. Two fresh in-memory initialization calls reproduced that
+genesis, position-zero head and history exactly.
+
+Two serial guest runs of 264 cells measured 128 calls per cell after
+eight recorded warmups. All 71,808 products, including warmups,
+matched the frozen expectations. The table shows the lowest and
+highest cell p95 values in milliseconds. The fresh preparation route
+includes module admission and policy parsing. The retained route
+starts with both objects already admitted. The archive separately
+records strict JSON decoding for applicable case inputs and encoding
+of the admitted products.
+
+| Route | Lowest cell p95 | Highest cell p95 |
+| --- | ---: | ---: |
+| Fresh program admission | 0.089 | 8.191 |
+| Execution policy admission | 0.059 | 0.117 |
+| Evidence policy admission | 0.026 | 0.103 |
+| Execution policy and typed context admission | 0.020 | 0.162 |
+| Typed context admission with a retained policy | 0.003 | 0.057 |
+| Genesis preparation with fresh program and policy | 0.093 | 9.248 |
+| Genesis preparation with retained program and policy | 0.008 | 2.620 |
+| Archived genesis initialization in memory | 2.730 | 2.777 |
+
+The reproduction archive binds the exact source, fixture projections,
+library receipts, independent expected results and raw samples.
+The verifier recomputes quantiles and rejects changed products,
+missing samples and altered quantiles. The device qualification and
+remaining failure and recovery measurements use the production
+completion contract.
+
+[Reproduction archive](evidence/release-policy-admission/policy-admission.tar.xz) ·
+[Manifest](evidence/release-policy-admission/policy-admission.json) ·
+[Verifier](evidence/release-policy-admission/verify-policy-admission.py)
