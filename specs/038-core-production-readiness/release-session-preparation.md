@@ -32,6 +32,8 @@ Store and library refinements. These checks cover the Session's authorization
 attachment rules. The binding policy and trusted-evidence validation remain at
 their existing Store boundary.
 
+The [recovery support checks](release-session-recovery.md) continue this evidence through original-ID retention and the acknowledgement gate on the same release source.
+
 The [evidence index](evidence/release-session-preparation/session-preparation-evidence.json)
 binds the [replay archive](evidence/release-session-preparation/session-preparation-evidence.tar.xz)
 to the captured source and proofs. Run `reproduce_preparation.py` in the archive
