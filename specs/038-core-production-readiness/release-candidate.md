@@ -136,6 +136,11 @@ retry and fresh-process recovery on fixtures for all five supported wire
 versions. Across 25 recovered results, 13 older accepted operations remained
 deliverable while their Sessions refused continuation. [Public Session lifecycle](release-conformance.md#public-session-lifecycle-across-wire-versions)
 
+The compiled recovery and delivery checks now connect the original receipt to
+the exact head gates required to resume work. The joined checks cover 1,050
+normal-return combinations, and four statements passed a fresh Lean kernel
+check. [Recovery through delivery](release-session-restart.md#recovery-through-delivery)
+
 ## Production release criteria still open
 
 Use the frozen candidate for final qualification. The controlled guest

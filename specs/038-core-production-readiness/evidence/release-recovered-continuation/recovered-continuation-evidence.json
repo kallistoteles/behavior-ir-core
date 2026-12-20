@@ -1,0 +1,180 @@
+{
+  "archive": {
+    "bytes": 1235732,
+    "sha256": "60b65d4db65a018616f2d9e3f2ee8d8f56c07687b32e1f85ba06faa237959632"
+  },
+  "capture_inputs": {
+    "session-chain": [
+      "history/read_history.py",
+      "history/ReleaseSessionHistory.llbc",
+      "history/ReleaseSessionHistory-receipt.json",
+      "attempt/route_engine.py",
+      "attempt/read_attempt.py",
+      "entry/read_routes.py"
+    ],
+    "session-protocol": [
+      "delivery/check_delivery.py",
+      "delivery/ReleaseSessionDelivery.llbc",
+      "delivery/ReleaseSessionDelivery-receipt.json",
+      "preparation/read_preparation.py",
+      "recovery-scoped/read_recovery.py"
+    ],
+    "session-restart": [
+      "restart/read_restart.py",
+      "restart/check_restart.py",
+      "restart/ReleaseSessionRecoverRestart.llbc",
+      "restart/ReleaseSessionRecoverRestart-receipt.json"
+    ]
+  },
+  "files": {
+    "captures/CapturedContinuation.lean": {
+      "bytes": 965,
+      "sha256": "9b98bffb6619f17a541c90128b88f3957554ffda3661d7cbe40cf523363d90f1"
+    },
+    "captures/Continuation.lean": {
+      "bytes": 1520,
+      "sha256": "096e80790e4e85a0dd0e602b9a9018c4dc0fddfea55e55998c14ec7268ca33dc"
+    },
+    "captures/ExpectedContinuation.lean": {
+      "bytes": 656,
+      "sha256": "66417d89a83f6e4d86dafa2886299729e659446841100bf831865e412971ee20"
+    },
+    "captures/ReplayContinuation.lean": {
+      "bytes": 3139,
+      "sha256": "fb914863d1234339fd7af917bb06d952078005b5dcc2a754906aff82609f6eeb"
+    },
+    "captures/attempt/read_attempt.py": {
+      "bytes": 11132,
+      "sha256": "5e3904efe94e8d20002e5a16986862e63d5965646abdefd73ba238f7a62e7b9d"
+    },
+    "captures/attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "captures/compose.py": {
+      "bytes": 9105,
+      "sha256": "1f895adf7c3ec7afd68c0238cb477ae3af4d74ab7e6477600e026bc5d15d11ab"
+    },
+    "captures/composition.json": {
+      "bytes": 828,
+      "sha256": "c851c194962051b5195b7cda4b7ccb13c4e30bcf5bd61594b84fed1997e60c4e"
+    },
+    "captures/delivery/ReleaseSessionDelivery-receipt.json": {
+      "bytes": 1657,
+      "sha256": "8d8a92ad4d37ee711fa90a53d2f56cb1fea1ab474eba5c98235c1930983d1cbd"
+    },
+    "captures/delivery/ReleaseSessionDelivery.llbc": {
+      "bytes": 2194476,
+      "sha256": "5e4c66c2569c165a5b7d5386b1b9cd0a0ffb696b461cceba2bc2f51db7e8ee64"
+    },
+    "captures/delivery/check_delivery.py": {
+      "bytes": 11541,
+      "sha256": "5d6ae2da9d6695040589287a66ebbffa61072ea8801528a993ce05c6edc0d1da"
+    },
+    "captures/entry/read_routes.py": {
+      "bytes": 15823,
+      "sha256": "1251c25036c11aff81ed619d73de008544927d7ea228a49182ee84b7c46c0e5d"
+    },
+    "captures/history/ReleaseSessionHistory-receipt.json": {
+      "bytes": 1460,
+      "sha256": "3c5b5fcf09486e62b21e3929028ee02e6a10596fb3cbc1a6d0e75ba549591194"
+    },
+    "captures/history/ReleaseSessionHistory.llbc": {
+      "bytes": 1327453,
+      "sha256": "556513bb7a01f1d58bdee11d5423e0ab52e40cf0318a3e87aa81e7b6e4b129f5"
+    },
+    "captures/history/read_history.py": {
+      "bytes": 10857,
+      "sha256": "608a1be0b5bd3adf828089837a4426da058a5f1cae6bf1f16c50320434b1fd8e"
+    },
+    "captures/kernel-replay.json": {
+      "bytes": 793,
+      "sha256": "0ed9c6b9b7451bb7d6116b188dbb83212185b368bf58d9abd95d73aec93527fb"
+    },
+    "captures/preparation/read_preparation.py": {
+      "bytes": 18368,
+      "sha256": "113be6cccb12837f8c2e324c64c4eccd073e9cc5dc135cec3e45bb8194e94aa9"
+    },
+    "captures/recovery-scoped/read_recovery.py": {
+      "bytes": 17382,
+      "sha256": "042887d4fac962e275233f8ef6dd1bbd1a67fb6ff40545df7cbaf021a545fbf5"
+    },
+    "captures/reproduce.py": {
+      "bytes": 2598,
+      "sha256": "4e08280528e9efc618463f2e03be8cabcde27c52c17d3a301cc38fb2885f5f60"
+    },
+    "captures/restart/ReleaseSessionRecoverRestart-receipt.json": {
+      "bytes": 2125,
+      "sha256": "21f7ecd555dae63fd99d911cecba2832b4e85426aac88473a811f9ba4f1b0fa9"
+    },
+    "captures/restart/ReleaseSessionRecoverRestart.llbc": {
+      "bytes": 48038130,
+      "sha256": "bb9d7007465b4da2c76c467289f06c3d592afb8374d24f56ffc96a5f726e561b"
+    },
+    "captures/restart/check_restart.py": {
+      "bytes": 12797,
+      "sha256": "7797133bcf3e0d9e31db4d2539b7052852b9cbc8c1e9c5f9c6206eccc977f018"
+    },
+    "captures/restart/read_restart.py": {
+      "bytes": 14045,
+      "sha256": "99b86a44ff0b4ee3890b7485f51a5d98e69a2957d9bdccf8e53d3ca3217ea654"
+    },
+    "captures/session-chain-evidence.json": {
+      "bytes": 32306,
+      "sha256": "2f559ae8d8a97d0886dbfba6a260a4366e2214311fa6e6f6b1727ae92949ae17"
+    },
+    "captures/session-protocol-evidence.json": {
+      "bytes": 6631,
+      "sha256": "f841854367e84c9259fac4ee04e2fede8e586f87a1ad88ebe44e1584a93fa860"
+    },
+    "captures/session-restart-evidence.json": {
+      "bytes": 3811,
+      "sha256": "777c6cf855c598ec47a7bad1ccfcba8584ceba5c66b235e754fca375f7f9622a"
+    }
+  },
+  "composition": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "recovery_entry_routes": {
+      "acceptedSigned": 8,
+      "acceptedUnsigned": 8,
+      "quarantined": 8,
+      "observationUndelivered": 4
+    },
+    "action_delivery_outcomes": {
+      "flush failed": 343,
+      "partial write": 343,
+      "quarantined": 342,
+      "ready": 1
+    },
+    "observation_delivery_outcomes": {
+      "flush failed": 7,
+      "partial write": 7,
+      "quarantined": 6,
+      "ready": 1
+    },
+    "receipt_controls": {
+      "ignore receipt continuation": "deliver: sink or state event sequence differs",
+      "ignore final head comparison": "deliver: sink or state event sequence differs",
+      "ignore observation head comparison": "deliver_observation: sink or state event sequence differs"
+    }
+  },
+  "kernel": {
+    "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "proof_roots": 4,
+    "fresh_kernel": [
+      "Fresh default kernel accepted 4 roots and their declaration dependencies",
+      "Selected closure contained 382 declarations"
+    ],
+    "rejected_substituted_proof": true,
+    "expected_types_checked": true,
+    "proof_files": {
+      "CapturedContinuation.lean": "9b98bffb6619f17a541c90128b88f3957554ffda3661d7cbe40cf523363d90f1",
+      "Continuation.lean": "096e80790e4e85a0dd0e602b9a9018c4dc0fddfea55e55998c14ec7268ca33dc",
+      "ExpectedContinuation.lean": "66417d89a83f6e4d86dafa2886299729e659446841100bf831865e412971ee20",
+      "ReplayContinuation.lean": "fb914863d1234339fd7af917bb06d952078005b5dcc2a754906aff82609f6eeb"
+    }
+  }
+}

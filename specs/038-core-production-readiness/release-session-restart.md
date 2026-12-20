@@ -30,3 +30,37 @@ Unpack the [replay archive](evidence/release-session-restart/session-restart-evi
 and run `python3 -B restart/check_controls.py restart/ReleaseSessionRecoverRestart.llbc`.
 The output matches `restart/restart-checks.json`. The [evidence index](evidence/release-session-restart/session-restart-evidence.json)
 binds the captured source, compiler receipts and native test log.
+
+## Recovery through delivery
+
+The composition checks connect the archived recovery route to the actual receipt
+produced by the compiled acceptance handler and then to the public delivery method.
+Each capture is bound to the same frozen source and matched against its earlier
+published evidence index. The earlier recovery checks still require the Store to
+recognize the original publication before the committed route can install a receipt.
+
+The joined reader checked 1,029 committed-delivery combinations and 21
+noncommitting-delivery combinations. It varied the full history coordinates and
+read failures at acceptance and delivery, and distinguished write failures from
+final flush failures. The committed-delivery reader used the actual status,
+history and receipt from the preceding compiled handler. The noncommitting
+delivery reader called the compiled exact-head comparison. Three bypassed
+guards were rejected.
+
+Four statements over the captured committed-delivery table passed a fresh Lean
+kernel check. After a successful flush, a recovered action becomes ready only if
+the accepted event and head matched when acceptance was installed and the head
+still matches at delivery. An older accepted result can still be delivered. A
+failed write or flush retains the original receipt and undelivered state.
+
+These are normal-return Session control-flow checks under the named Store,
+serialization, library and sink contracts. Full Rust correspondence and
+production storage qualification remain release criteria.
+[Production release decision](release-candidate.md#production-release-criteria-still-open)
+
+```sh
+python3 -B verify-recovered-continuation.py recovered-continuation-evidence.tar.xz \
+  recovered-continuation-evidence.json --lean /path/to/lean
+```
+
+[Verifier](evidence/release-recovered-continuation/verify-recovered-continuation.py) · [Evidence archive](evidence/release-recovered-continuation/recovered-continuation-evidence.tar.xz) · [Evidence index](evidence/release-recovered-continuation/recovered-continuation-evidence.json)
