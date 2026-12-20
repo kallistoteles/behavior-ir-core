@@ -148,8 +148,8 @@ and can also be supplied to the offline verifier.
 
 The instrumented product p95 ranged from 24.32 to 176.54 ms across the five measured trials. The 65 ms release gate uses the frozen uninstrumented endpoint and intended host.
 
-Isolating each identity operation within actual publication remains
-open, as do the other lifecycle and deployment qualifications.
+A later diagnostic measures identity work inside the actual Session
+commit. [Publication timings](#identity-work-inside-publication)
 
 [Reproduction archive](evidence/release-observation-costs/observation-costs.tar.xz) ·
 [Manifest](evidence/release-observation-costs/observation-costs.json) ·
@@ -219,3 +219,53 @@ interruption qualification on the deployment device remains open.
 [Reproduction archive](evidence/release-combined-lifecycle/combined-lifecycle.tar.xz) ·
 [Manifest](evidence/release-combined-lifecycle/combined-lifecycle.json) ·
 [Verifier](evidence/release-combined-lifecycle/verify-combined-lifecycle.py)
+
+## Identity work inside publication
+
+The diagnostic build starts from the frozen source and adds exclusive
+elapsed timers inside `Session::commit_with_recovery`. Its publication
+path retains the existing preparation, validation, canonical encodings,
+identity computations, Journal writes and syncs. The instrumentation
+patch and build receipt identify the separate binary used for the
+measurement. The frozen qualification endpoint retains its own build
+identity and 65 ms release gate.
+
+Each measured trial retains eight warmups and 128 samples. The smoke
+case and five measured trials matched all 3,721 archived product
+bindings. All 682 complete observations matched the independent
+ordinary InMemory execution. Each of the six fresh-process restarts
+returned the exact original response without publishing another event.
+
+The table reports nearest-rank p95 in milliseconds from the ext4
+guest. Identity work includes retained history checks, candidate and
+bundle identity, entity content identity, state accumulator updates,
+state identity and new event identity. The individual identity
+intervals shown are included in that row. The two filesystem rows
+separately capture support and event writes, file sync, rename and
+directory sync. Each grouped value is summed per sample before its
+quantile is calculated.
+
+| Interval | 2 entities, 8 events | 256 entities, 8 events | 2 entities, 128 events | 256 entities, 128 events | 256 entities, 8 events repeat |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Identity work inside commit | 3.894 | 9.822 | 3.937 | 9.495 | 9.483 |
+| State identity | 1.843 | 1.834 | 1.853 | 1.979 | 1.823 |
+| State accumulator updates | 1.829 | 1.833 | 1.845 | 1.845 | 1.858 |
+| Commit bundle identity | 0.095 | 2.601 | 0.101 | 2.552 | 2.532 |
+| Canonical encoding of the new event | 0.020 | 0.457 | 0.028 | 0.440 | 0.439 |
+| Recovery support write, rename and sync | 6.778 | 8.840 | 17.928 | 7.654 | 7.479 |
+| Transition write, rename and sync | 6.551 | 8.271 | 16.843 | 7.094 | 6.899 |
+| Complete Session commit with recovery | 18.568 | 44.038 | 34.115 | 42.613 | 40.660 |
+
+The raw samples retain invocation counts and elapsed nanoseconds for
+each interval, along with unassigned commit time. The verifier checks
+the actual route, including one support and one event publication per
+operation and use of the retained canonical record for the Journal
+envelope. It rejects missing support sync, a changed encoding route
+and overlapping elapsed intervals. These elapsed measurements include
+the cost of instrumentation and the existing diagnostic capture. The
+intended host still supplies the production latency and physical
+interruption evidence.
+
+[Reproduction archive](evidence/release-publication-costs/publication-costs.tar.xz) ·
+[Manifest](evidence/release-publication-costs/publication-costs.json) ·
+[Verifier](evidence/release-publication-costs/verify-publication-costs.py)
