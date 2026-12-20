@@ -405,3 +405,48 @@ remain open under P2 and P6.
 [Reproduction archive](evidence/release-read-projection/read-projection.tar.xz) ·
 [Manifest](evidence/release-read-projection/read-projection.json) ·
 [Verifier](evidence/release-read-projection/verify-read-projection.py)
+
+## Reference query folds
+
+The frozen compiler routes distinguish the six fold operators.
+`any` stops after true, `all` stops after false, and reference
+`unique` stops after a duplicate encoded key. Each empty scan
+returns its operator's identity. `min` and `max` retain the
+first value at a tie and return absence for empty membership.
+
+The checked integer path starts at zero and performs one checked
+addition per visited item. It exits on the first overflow even
+when later terms would bring the final mathematical sum back in
+range. The exact path checks addition at each item. A fixed-scale
+total also checks its grid and range on each intermediate sum and
+again at the end. The matching admitted plain-decimal read cases
+keep the exact total and the rational cases preserve the reduced
+value up to the exact bound.
+
+The frozen candidate and the earlier release agreed byte for byte
+on 318 complete public records across the two read profiles,
+including 258 values and 60 evaluation errors. An independent
+ordered calculation checked the returned value or first error,
+every member reported by the query, and every field value
+actually read before completion or failure. The cases include
+empty membership, duplicate short-circuit, signed integer and
+integer-nominal overflow, fixed-scale cancellation after overflow,
+and rational prefix overflow before subsequent cancellation.
+
+A fresh Lean kernel checked eighteen statements about the compiler
+projections and abstract scan. An isolated Rust recompilation
+changed checked integer addition to subtraction and failed the
+same arithmetic statement. Five changed compiler routes and a
+substituted proof were also rejected.
+
+The check assumes the membership input and child evaluation
+relations at the fold boundary. The abstract scan uses explicit
+read events and the checked integer model. The exact rational and
+fixed-scale library results are separately observed in the public
+corpus and bound to the named calls in the compiler check.
+Optimized delta uniqueness and whole-language correspondence remain
+open under P2 and P3.
+
+[Reproduction archive](evidence/release-query-fold/query-fold.tar.xz) ·
+[Manifest](evidence/release-query-fold/query-fold.json) ·
+[Verifier](evidence/release-query-fold/verify-query-fold.py)
