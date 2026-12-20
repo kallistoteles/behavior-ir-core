@@ -1,0 +1,224 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "sourceBinding": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "files": {
+      "crates/behavior-store/src/store.rs": {
+        "object": "e813e76948b8f85911ea46e0253f92b0b9680856",
+        "bytes": 155591,
+        "sha256": "f33c66b1684b96415cec68d902edcd3b19cd4a14ef57a63802f92cb0808ae962"
+      },
+      "crates/behavior-store/src/store/initialization.rs": {
+        "object": "9e37cd496a8149c59bc6d247e9fdeb389105fcd7",
+        "bytes": 14007,
+        "sha256": "a181280803f78dc0d76aa2c6b4509d3a42c110a677c2496a7ba6c79345974948"
+      },
+      "crates/behavior-store/src/documents.rs": {
+        "object": "6271ccc90ef8f87dd7764f7a09a785408fc33c82",
+        "bytes": 41686,
+        "sha256": "cb7614d0dcc092dded2f0e7f8e51c8e122e19c546bea563d350cc4d716c40a46"
+      },
+      "crates/behavior-store/tests/creation_contract.rs": {
+        "object": "ae58ffe13203db5eedbe178d8a5fdfc453d0da2d",
+        "bytes": 21413,
+        "sha256": "609a6143e3b6c5359514a14adb66a83544ee99083ffc47b0ece06dfb0ecf3ba0"
+      },
+      "crates/behavior-store/tests/journal_backend.rs": {
+        "object": "1fe95277b11c4e4ad31aa28b5cc0b400fbf52bda",
+        "bytes": 70217,
+        "sha256": "d56a0a1c71117841390fbd95e1d6110db27e8e7dbfc71d78ff86b549c4d73ca7"
+      },
+      "crates/behavior-store/tests/migration_context.rs": {
+        "object": "8ab87f7203d26b66f1765345a2056cdc0043ad9c",
+        "bytes": 11247,
+        "sha256": "fa34a38d110b99223245b30e4e56c09159a107aa4a22e8aadc712d4a00bc5bb2"
+      },
+      "crates/behavior-store/tests/prepared_migration_parent.rs": {
+        "object": "4e0fdc85f48c8a4f8b1b4a4ca1af65468f104aa5",
+        "bytes": 19102,
+        "sha256": "194d97f38b69ee5e7b93353dc29b7d1abfbac36c054582783ccdcc255b657666"
+      }
+    },
+    "complete_native_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "native": {
+    "source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "model": {
+      "lookups": {
+        "headChoiceSuccessSites": 2,
+        "predecessorSuccessSites": 2
+      },
+      "endpoint": {
+        "headChoice": 2,
+        "endpointBranches": 3
+      },
+      "chain": {
+        "normalReachableBlocks": 125,
+        "refusalDestinationsChecked": 22,
+        "returnSites": 1
+      }
+    },
+    "controls": [
+      "schema position cannot exceed the captured head",
+      "introduction record identity must match",
+      "schema predecessor position must strictly decrease",
+      "migration source must equal the predecessor schema",
+      "complete schema root must equal the original schema",
+      "only a migration can resolve the predecessor schema"
+    ],
+    "captures": {
+      "schema-inspection.ir.txt": {
+        "bytes": 127179,
+        "sha256": "17eeba1e5150bf1101e7b9978aa48fd1c3f2c759b6f55d5a7aabf3562d509831"
+      },
+      "schema-lookups.ir.txt": {
+        "bytes": 29377,
+        "sha256": "054dc1a75288b8cc53409548668b1b419697a0381d54fbcddddad4676a369b60"
+      }
+    },
+    "complete_ir": {
+      "bytes": 38173226,
+      "sha256": "f45c6db883d02cbb5646924cda2c1a4038c9d11d620073e447aeffeb07be68fa"
+    }
+  },
+  "lean": {
+    "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "proof_roots": 4,
+    "axioms": [
+      "'ReleaseSchemaWalk.sound' depends on axioms: [propext]",
+      "'ReleaseSchemaWalk.complete' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseSchemaWalk.traversalLength' depends on axioms: [propext, Quot.sound]",
+      "'ReleaseSchemaWalk.positionBudgetExact' depends on axioms: [propext, Quot.sound]"
+    ],
+    "fresh_kernel": [
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 4 roots and their declaration dependencies",
+      "Selected closure contained 1528 declarations"
+    ],
+    "rejected_substituted_proof": true,
+    "expected_types_and_examples_checked": true,
+    "proof_files": {
+      "SchemaWalk.lean": "a66bee0ba56541f6153b923471b03b5e8c01663305f667edf14a45db870b4b50",
+      "ExpectedSchemaWalk.lean": "75e342698552c8e18e5f4ce77efd22a54421222a99349fbab2d06d4a555d5bde",
+      "ReplaySchemaWalk.lean": "415cb7c7454dc149845b62c9d6e2dbfcacf63c5de6bca766883debd797b20015"
+    }
+  },
+  "leanExecutable": "/var/tmp/behavior-ir-core036-v2/w001/analysis-lean-install/a0051/sdk/lean-4.36.0-rc2-linux/bin/lean",
+  "solver": {
+    "version": "Z3 version 4.16.0 - 64 bit",
+    "bytes": 37432592,
+    "sha256": "cb263da4d94f48e2ab4c7d56dc1583a7ccd6ad795fcee59c97e1a91482c79fc8"
+  },
+  "nativePasses": 63,
+  "archive": {
+    "bytes": 30956,
+    "sha256": "568ceb5d6624ddd4cae7ae88c5d2832fbb6dfd6763ddb56f44261ed970a55e67"
+  },
+  "files": {
+    "native-writer/acquire.py": {
+      "bytes": 2022,
+      "sha256": "5035cd86e9467cc32b9760fb481a339af52a52d74864084a8c5d1ea415e42277"
+    },
+    "native-writer/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native-writer/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native-writer/profile.json": {
+      "bytes": 285,
+      "sha256": "ec21e1595dccf5c9d6a3a1b270cea9406df7399f7df43e910952c956a46c2eba"
+    },
+    "native-writer/retest_schema.py": {
+      "bytes": 2759,
+      "sha256": "9bbd1463fcf648425337c53baee5b5e565caae79c2df029bcef95a68912d6d20"
+    },
+    "native-writer/schema-checks.json": {
+      "bytes": 1237,
+      "sha256": "82c6a35237c8cc415c39142f8d778149c4881d7933bb7595bbb119b1b453933a"
+    },
+    "native-writer/schema-inspection.ir.txt": {
+      "bytes": 127179,
+      "sha256": "17eeba1e5150bf1101e7b9978aa48fd1c3f2c759b6f55d5a7aabf3562d509831"
+    },
+    "native-writer/schema-lean/ExpectedSchemaWalk.lean": {
+      "bytes": 1028,
+      "sha256": "75e342698552c8e18e5f4ce77efd22a54421222a99349fbab2d06d4a555d5bde"
+    },
+    "native-writer/schema-lean/ReplaySchemaWalk.lean": {
+      "bytes": 3055,
+      "sha256": "415cb7c7454dc149845b62c9d6e2dbfcacf63c5de6bca766883debd797b20015"
+    },
+    "native-writer/schema-lean/SchemaWalk.lean": {
+      "bytes": 3925,
+      "sha256": "a66bee0ba56541f6153b923471b03b5e8c01663305f667edf14a45db870b4b50"
+    },
+    "native-writer/schema-lean/kernel-replay.json": {
+      "bytes": 1114,
+      "sha256": "fe9198bea2c59b563b285dfd312f9265fb5b0de6dbdf76c64b54ef8cdf325555"
+    },
+    "native-writer/schema-lean/reproduce.py": {
+      "bytes": 2337,
+      "sha256": "3c8f160e724cc873eeace534cbc066a09e04cb1bf8d23215d70cf28efee78926"
+    },
+    "native-writer/schema-lookups.ir.txt": {
+      "bytes": 29377,
+      "sha256": "054dc1a75288b8cc53409548668b1b419697a0381d54fbcddddad4676a369b60"
+    },
+    "native-writer/schema-native-without-z3/migration.log": {
+      "bytes": 2825,
+      "sha256": "bb83b542985085bcc28c39937a204a4ca614f7db5f09f5b44132fda6699dd071"
+    },
+    "native-writer/schema-native/creation.log": {
+      "bytes": 2136,
+      "sha256": "c18cd3b158bbf3dbffff59454805dbc1cb040c0d67b34ed7583445c1df18974e"
+    },
+    "native-writer/schema-native/journal.log": {
+      "bytes": 2454,
+      "sha256": "56207dbd0d40d3cb84ba70c55c83ab07c4760e4609aab606a5a449a24557d68a"
+    },
+    "native-writer/schema-native/migration.log": {
+      "bytes": 1189,
+      "sha256": "7d0f7e6e7d4c7504a79a043a2ae260c0e141af8c35db0148db3ff4ec76c351a5"
+    },
+    "native-writer/schema-native/prepared_parent.log": {
+      "bytes": 695,
+      "sha256": "c2c4539f15925730ff67497aa582d6522cdd70f3acd39a374295965296bd46f2"
+    },
+    "native-writer/schema-native/test-receipts.json": {
+      "bytes": 2949,
+      "sha256": "3b33589c76383c2838626bba7459400a87ae2f563a05142d57d9de1013e82a39"
+    },
+    "native-writer/verify_memory_creation.py": {
+      "bytes": 18853,
+      "sha256": "9210dd60999da8fd75ce00b72ad93d2920bd06e2db9eb1db5161738f8deff737"
+    },
+    "native-writer/verify_schema_walk.py": {
+      "bytes": 17116,
+      "sha256": "8f5dfe490cc6e204c3e53add66ec14ecd81cc12a7e1abf15cb900a51dc6e691a"
+    },
+    "native-writer/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "source-binding.json": {
+      "bytes": 1881,
+      "sha256": "ffc323e5d8712785e38d6346e09731d6b55e82e69914f0bcfdcf3b725fffb9c3"
+    }
+  }
+}

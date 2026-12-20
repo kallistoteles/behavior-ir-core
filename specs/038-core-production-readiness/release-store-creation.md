@@ -43,6 +43,8 @@ includes `python3 -B native-writer/verify_structural_publication.py`.
 Use `--profile-constant` with `--extract` to reproduce the pinned profile
 constant from the complete compiler output.
 
-Seed validation, schema-chain validation and the history and codec helpers
-remain named dependencies. Whole P1–P8 correspondence and deployment
-qualification remain open. [Production release decision](release-candidate.md)
+The native schema-walk checks and Lean descent proof cover the named schema
+validation dependency under immutable history. [Schema continuity](release-store-schema-walk.md)
+
+Seed validation and the history and codec helpers remain dependencies.
+Whole P1–P8 correspondence and deployment qualification remain open. [Production release decision](release-candidate.md)
