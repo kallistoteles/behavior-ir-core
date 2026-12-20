@@ -269,3 +269,52 @@ interruption evidence.
 [Reproduction archive](evidence/release-publication-costs/publication-costs.tar.xz) ·
 [Manifest](evidence/release-publication-costs/publication-costs.json) ·
 [Verifier](evidence/release-publication-costs/verify-publication-costs.py)
+
+## Standalone read admission costs
+
+A native worker linked to the optimized Core library from the locked
+Nix release measured standalone read admission with all five supported
+module wire profiles. The standalone document uses its own 0.7
+format. The corpus includes scalar and query projections, modules with
+1 and 128 entity declarations, read names shared with a declared
+read, and both wire and semantic refusals. It checks where a valid
+admitted read produces a runtime overflow or rejects its arguments
+or state. The earlier and frozen packaged CLIs matched each other
+byte for byte on all 34 original requests.
+
+The worker timed the applicable routes separately. It compared each
+result after the timed interval, using the admitted read to reproduce
+the original complete record or the returned complete admission
+report. Ad-hoc results retained their undeclared status. The worker
+checked the number of declared reads and module identity before and
+after each cell. The request route includes execution and construction
+of its result record. Serializing the result for comparison and
+process startup are outside the timed interval.
+
+The pinned guest completed two serial runs of 209 cells, one in each
+order. Each cell has eight recorded warmups and 128 measured calls.
+All 56,848 warmup and measured products matched. The table gives the
+lowest and highest individual cell p95 values in milliseconds across
+the two runs. The routes have different applicable cases, and the
+ranges describe this diagnostic workload.
+
+| Route | Lowest cell p95 | Highest cell p95 |
+| --- | ---: | ---: |
+| Standalone document decoding | 0.019 | 0.861 |
+| Read admission against a retained module | 0.003 | 2.692 |
+| Fresh module and standalone read admission | 0.075 | 10.790 |
+| Predecoded read via a new Builder | 0.006 | 1.588 |
+| Predecoded read via a retained Builder | 0.004 | 1.383 |
+| Execution of an already admitted read | 0.107 | 2.889 |
+| Request decoding, standalone admission and execution | 0.021 | 6.751 |
+
+The archive includes the prospective input and outcome plan, the
+frozen earlier products, the locked library and worker receipts,
+and all timing samples. The verifier regenerates the cases and
+rejects changed expected products, missing samples and changed
+quantiles. The remaining program and policy admission combinations
+are tracked separately from this completed standalone read workload.
+
+[Reproduction archive](evidence/release-read-admission/read-admission.tar.xz) ·
+[Manifest](evidence/release-read-admission/read-admission.json) ·
+[Verifier](evidence/release-read-admission/verify-read-admission.py)
