@@ -191,6 +191,37 @@ complete archive evidence and behavior correspondence.
 [Manifest](evidence/release-data-migration/data-migration.json) ·
 [Verifier](evidence/release-data-migration/verify-data-migration.py)
 
+## Re-executing the archived migration
+
+Behavior replay selects the migration and module pair by the archived
+migration identity. Core checks that the pair matches the admitted source
+and target schemas and behaviors. Store reconstructs the complete source
+universe from the committed parent position and passes it to the
+migration. The compiled Core route decodes that universe, checks source
+rules, evaluates requirements, transforms selected rows and checks target
+rules before returning a product. Rows of unchanged types carry over
+with their original values.
+
+Store compares the complete ordered requirement outcomes and the keyed
+map of migrated values to the archived results. For v2 it also prepares
+the migration for the archived history reference using historical
+purpose, compares the full prepared candidate with the archived one and
+runs the existing archived evidence check before accepting.
+
+Eleven Lean statements passed fresh kernel replay, with nine compiler
+controls and two changed model routes rejected. Seven tests from the
+locked Nix build passed. They cover archived migration replay with
+and without its required definition, the exact previous schema,
+stable row identities, and refusal at source and target rule boundaries.
+The model uses named decoding, rule evaluation, transformation, archive
+representation and evidence operations. The guards and data flow were
+checked on the frozen Core and Store code. The evaluator's full semantic
+refinement and P7 composition remain open.
+
+[Reproduction archive](evidence/release-behavior-migration/behavior-migration.tar.xz) ·
+[Manifest](evidence/release-behavior-migration/behavior-migration.json) ·
+[Verifier](evidence/release-behavior-migration/verify-behavior-migration.py)
+
 ## Fresh-process replay across a schema change
 
 The frozen release libraries reopened two archived journals, one each under
