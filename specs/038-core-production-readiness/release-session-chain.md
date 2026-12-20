@@ -29,6 +29,8 @@ those callbacks remain separate obligations. P4 also still requires the
 remaining Session paths, including establishment, preparation, authorization
 attachment and recovery.
 
+The [preparation and authorization evidence](release-session-preparation.md) checks those entry routes on this same candidate.
+
 The [evidence index](evidence/release-session-chain/session-chain-evidence.json)
 binds the [replay archive](evidence/release-session-chain/session-chain-evidence.tar.xz)
 to the exact source, captures, native tests and proofs. Run `reproduce_chain.py`
