@@ -1,0 +1,110 @@
+{
+  "source": {
+    "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+    "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+  },
+  "archive": {
+    "bytes": 52244,
+    "sha256": "05da4f62cd25ea4ad9ffd9bf1737e293497ab6b9b2d0651c593ed68022ba9fe0"
+  },
+  "kernel": {
+    "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+    "expected_types": "checked",
+    "fresh_kernel": [
+      "Declared axiom in closure Classical.choice",
+      "Declared axiom in closure Quot.sound",
+      "Declared axiom in closure propext",
+      "Fresh default kernel accepted 12 roots and their declaration dependencies",
+      "Selected closure contained 684 declarations"
+    ],
+    "wrong_proof_rejected": true,
+    "mutations_rejected": {
+      "replaces all references to the target": [
+        "ReferenceReplay.lean:39:22: error: unsolved goals",
+        "ReferenceReplay.lean:51:16: error: This simp argument is unused:"
+      ],
+      "forgets the endpoint after the last removal": [
+        "ReferenceReplay.lean:189:2: error: Type mismatch",
+        "ReferenceReplay.lean:189:9: error: Invalid `\u27e8...\u27e9` notation: The expected type of this term could not be determined"
+      ]
+    }
+  },
+  "files": {
+    "kernel-results.json": {
+      "bytes": 948,
+      "sha256": "28949ad923c370168fcae11e642cfa313ac6e75271fe6fac45ba317ea5803297"
+    },
+    "lean/ExpectedReference.lean": {
+      "bytes": 3319,
+      "sha256": "801b7c5ee76780092da436e1634054312de38acc7eef034f8be8e2c1ad0276d6"
+    },
+    "lean/ReferenceReplay.lean": {
+      "bytes": 10224,
+      "sha256": "ba72b3e4e2178044b20c119273c92299a9da9aea35ea109177cebbe0d53a624f"
+    },
+    "lean/ReferenceReplayKernel.lean": {
+      "bytes": 3535,
+      "sha256": "a1b58ddbb20430ff28546cb72ba8d0bfff490e9a1dc8c7f92743ae92532fa6c2"
+    },
+    "native/check_reference.py": {
+      "bytes": 8024,
+      "sha256": "7a6e42535cd0ebfed3bebd3e219dd1b8b1307c328c465ca41aa747b6c06e756f"
+    },
+    "native/compiler.log": {
+      "bytes": 206,
+      "sha256": "bc0ff27e1c37c26760f666adefaf63a5d842d9349c11f21f762269fd8481eec0"
+    },
+    "native/native-compiler.json": {
+      "bytes": 1277,
+      "sha256": "d12b549e7aed779e4ea10f8b897fbb186ed5e34b3259397a2086758c4d078b4c"
+    },
+    "native/reference-native.ir.txt": {
+      "bytes": 577108,
+      "sha256": "98892020715fe2c238f28f60c17abcc5353c4008e8f1f8de6ac1d20312d134df"
+    },
+    "native/reference-native.json": {
+      "bytes": 540,
+      "sha256": "67684b9a233a3d9d51e1e366b7498fe19e67a828ce8279879c40288b3b017e6a"
+    },
+    "native/verify_memory_creation.py": {
+      "bytes": 19256,
+      "sha256": "7ee26fc6f86253a5d480c764dc12a3ff0c200c8237020c7c0fb561684526987d"
+    },
+    "native/verify_writer_ir.py": {
+      "bytes": 12376,
+      "sha256": "a7ba3f47aceadef2c38bd9efc63f02ea85b725564f4b7c979a4c2c0af03be75d"
+    },
+    "reproduce.py": {
+      "bytes": 3593,
+      "sha256": "aac9e0553929067b171b13cfc9e1e810af31120233c9a2f3d8b8aa4887e55f88"
+    },
+    "tests/a_mixed_history_replays_three_ways.log": {
+      "bytes": 161,
+      "sha256": "e42f381c0d69e3f0ff3fcdda327237b6a51bf6e45606461f44db5deb5b49ae7b"
+    },
+    "tests/complete_reference_observations_are_type_sensitive_and_replayable.log": {
+      "bytes": 190,
+      "sha256": "f23bdbe0b31b4a478e4cce5b5e8f5abda2be8d38fb78a354b4b28e1397b5de61"
+    },
+    "tests/historical_incoming_reference_contract_detects_current_only_index_answers.log": {
+      "bytes": 199,
+      "sha256": "3704563954603b0dd7392109f80727e7d390e643fe08dd7fb7becd313f3fb066"
+    },
+    "tests/receipts.json": {
+      "bytes": 2196,
+      "sha256": "06362142c12f9e9f3af342763c900a4c33a243ecf0874db731da7c9dd628c525"
+    },
+    "tests/reference_replay_follows_the_schema_of_each_position.log": {
+      "bytes": 178,
+      "sha256": "d1ea7f7a188172799c2112dba79739c190c28b82ba0e988417406e8daa5afa08"
+    },
+    "tests/run_targets.py": {
+      "bytes": 2516,
+      "sha256": "6ce469146fc14f1c251911888afe6f395fa7cd3bf4287b40f67eca3c7a6509d3"
+    },
+    "tests/the_index_follows_creations_retargets_and_removals.log": {
+      "bytes": 175,
+      "sha256": "8e0a369aef66dd89d438b1fc01e68175f17a9de31639af3e07d5988b3bc2a679"
+    }
+  }
+}

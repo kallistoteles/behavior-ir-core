@@ -8,6 +8,7 @@ The checks bind the compiled Rust replay paths to source
 | --- | --- |
 | Range validation | The compiled walk starts at position zero under one captured head. It checks each position, the full parent state, the previous record identity and the resulting position. It validates the archived record before advancing and requires the complete reconstructed endpoint and both requested state references to match. |
 | Data and behavior reports | Successful data replay requires range validation and the exact reconstructed state. Behavior replay can work through a deferred data failure to locate a refusal. It can return success only after successful data replay and after exhausting the behavior walk. The action path checks the archived evaluation, observed facts, replay on recorded facts, reads and writes. The migration path requires the archived migration replay to succeed. |
+| Reference-index replay | Successful data replay precedes rebuilding the reverse-reference index. Replay checks the original sorted delta and the stored incoming buckets at the relevant historical positions. [Reference replay checks](#rebuilding-the-historical-reference-index) |
 | Legacy Session evidence | The audit consumes the validated transition range. Action evidence is checked against its bundle. Migration evidence is located under the exact record identity and checked against the exact migration and parent. The compiled checks require the original verification summary and authorization reference. |
 
 The five compiler routes contain 1,458 reachable normal blocks. Nine changes
@@ -253,6 +254,41 @@ refinement of those operations and P7 composition remain open.
 [Reproduction archive](evidence/release-action-replay/action-replay.tar.xz) ·
 [Manifest](evidence/release-action-replay/action-replay.json) ·
 [Verifier](evidence/release-action-replay/verify-action-replay.py)
+
+## Rebuilding the historical reference index
+
+Reference replay first requires successful data replay. It reconstructs
+the reverse-reference index from the starting rows and checks incoming
+buckets at the requested starting position. Across a migration, old
+references are read under the source module and new references under
+the target module. An update contributes the difference between the
+two edge sets. Creation contributes additions and removal contributes
+drops.
+
+The compiled walk checks the exact sorted delta before applying it.
+It compares each touched target's stored and rebuilt incoming sets at
+that transition's position. At both endpoints it checks the union
+of live identities and rebuilt index targets. An emptied bucket stays
+in the checked domain after its last edge is dropped. A false data
+result, different archived delta or relevant historical bucket
+mismatch prevents a successful report.
+
+Twelve Lean statements passed fresh kernel replay. They establish exact
+add/drop membership, relation reconstruction after sorting and the
+composition of checked touched buckets with the repository frame law.
+Nine compiler controls and two changed model routes were rejected.
+Five tests from the locked Nix build passed. They cover creation,
+retargeting, removal, migrations, 1,000 mixed operations and rejection
+of current-only answers to historical index requests.
+
+The model assumes exact row-to-reference projection, complete deltas
+and unchanged stored answers for untouched targets. The native check
+follows the actual data, schema, delta, update and comparison routes.
+P7's complete archive and physical backend correspondence remains open.
+
+[Reproduction archive](evidence/release-reference-replay/reference-replay.tar.xz) ·
+[Manifest](evidence/release-reference-replay/reference-replay.json) ·
+[Verifier](evidence/release-reference-replay/verify-reference-replay.py)
 
 ## Fresh-process replay across a schema change
 
