@@ -258,6 +258,52 @@ were verified locally. After extraction, recompute the comparison with
 
 [Repeat evidence](evidence/release-archived-uniqueness/corrected-guest-repeat.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/corrected-guest-repeat.json)
 
+## Thread and sync timing in the corrected candidate
+
+The diagnostic relinks the frozen Core, Store and Engine libraries with
+thread CPU, runnable delay and synchronization timing around the same
+prepare, commit with recovery and delivery calls. The original and probed
+endpoints each ran a smoke test and the 256-object, 128-step workload
+on guest CPU 4. Each matched 833 original products across its two runs and
+recovered the two exact responses without appending. The 138 complete
+observations in each arm have identical size and content bindings.
+
+The unchanged endpoint measured 60.522 ms p95 with
+0 operations above 65 ms. The diagnostic measured
+60.169 ms p95 with 2 above 65 ms.
+The unchanged endpoint ran first. Differences between these two timings
+include run order and guest variation.
+
+The table reports each metric's median across the seven slowest diagnostic
+operations minus its median across all 128 operations. The sync wall times
+can overlap runnable delay. The remainder is per operation before taking
+the medians.
+
+| Phase | Wall (ms) | Thread CPU (ms) | Runnable delay (ms) | Wall remainder (ms) | Sync wall (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prepare | 0.269 | 0.303 | 0.000 | -0.017 | — |
+| Commit | 2.797 | 0.491 | 0.007 | 1.269 | 1.217 |
+| Delivery | 0.398 | 0.076 | 0.003 | 0.388 | 0.363 |
+
+Both isolated trials met the p95 criterion. The earlier complete guest
+campaign's 82.785 ms p95 therefore remains the observation to reproduce
+with detailed counters. These measurements describe the smaller tail seen
+in the isolated run.
+
+Across all diagnostic samples, commit syncs had a median elapsed time of
+13.674 ms. The median for
+the 2 operations above 65 ms was
+13.469 ms.
+
+The guest counter responded to controlled CPU contention on the selected
+worker. The audit retains the raw phase rows, context switches, exact
+product and restart checks, and compiler and release-library bindings.
+Run `python3 -B analyze_tail.py . earlier-timing.json` after extraction to
+recheck the comparison. Deployment latency and device interruption
+qualification remain open.
+
+[Attribution archive](evidence/release-archived-uniqueness/corrected-commit-tail.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/corrected-commit-tail.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
