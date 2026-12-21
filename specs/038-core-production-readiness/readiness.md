@@ -1,20 +1,22 @@
 # Current production-readiness assessment
 
 **Production release remains on hold.** The selected Core source is
-`5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` and the tree is
-`3071b6b162bee496eb075737a2b9c31be7c64d3d`. The [release acceptance matrix](release-acceptance.md)
+`02936f349569b0e466331d2ed6f23a57bb824734` and the tree is
+`d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b`. The [release acceptance matrix](release-acceptance.md)
 and [detailed tasks](tasks.md) retain the full requirements.
 
 | Release gate | Verified on the selected source | Remaining decision evidence |
 | --- | --- | --- |
 | Quality and compatibility | All 13 canonical gates passed. The instrumented check reproduced 1,798 workspace tests, 143 consumer tests and 433 complete CLI cases. [Quality](release-candidate.md#candidate-verification) · [Measured coverage](coverage-index.md#execution-coverage-of-the-frozen-candidate) | Close the applicable source correspondence and discriminating controls. |
-| Resident latency and lifecycle | Six controlled guest campaigns retained the five frozen trials. Each campaign had a latency miss. The latest kept 3,721 original products, 682 complete observations, 6 resident restarts and 16 lifecycle recoveries. [Deployment campaign](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) | On the intended host and storage, meet 65 ms p95 on each frozen trial and reproduce the original products and recovery results. |
+| Resident latency and lifecycle | The selected build passed 2 of the five frozen trials on guest ext4. The run kept 3,721 original products, 682 complete observations, 6 resident restarts and 16 lifecycle recoveries. [Deployment campaign](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) | On the intended host and storage, meet 65 ms p95 on each frozen trial and reproduce the original products and recovery results. |
 | Storage interruption | The offline review checked 286 archived recovery receipts. [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) | Qualify interruption and exact recovery on the intended storage. |
 | Independent acceptance | The locked package was reproduced and later source-bound evidence was reviewed. [Reproduction and review](release-candidate.md#reproduce-the-candidate) | Independently assess the complete shipped source, closed proofs and deployment results together. |
 
-The tested package at `02936f349569b0e466331d2ed6f23a57bb824734` includes the consumer fixture correction and passes the full release workflow. The guest measurements below remain bound to their original source. [Checked package and exact source](release-candidate.md#package-with-the-consumer-fixture-correction)
+The tested package at `02936f349569b0e466331d2ed6f23a57bb824734` includes the consumer fixture correction and passes the full release workflow. The new local rehearsal ran on this exact source. The six historical guest campaigns below retain source `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. [Selected guest timings](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit) [Checked package and exact source](release-candidate.md#package-with-the-consumer-fixture-correction)
 
 ## Latency on the selected source
+
+The historical comparison below covers the preceding runtime tree. [Latest guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
 
 Values are p95 in milliseconds. Each measured trial has eight warmups
 and 128 observations. The two 256-object, eight-event trials are distinct
@@ -42,7 +44,7 @@ trials for its own endpoint. [Original guest pass](evidence/release-host-review/
 
 ## Actual-source correspondence
 
-The links identify scoped evidence on the selected tree. Each full
+The links identify scoped evidence on the preceding runtime tree. Each full
 obligation remains open. [Required relations and premises](contracts/correspondence.md#expected-roots)
 
 | Root | Verified scope | Remaining work |

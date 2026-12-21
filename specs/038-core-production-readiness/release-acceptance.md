@@ -1,8 +1,7 @@
 # Core release acceptance
 
-**Production release remains on hold.** The current candidate is source
-`5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` and tree
-`3071b6b162bee496eb075737a2b9c31be7c64d3d`. The replay correction report
+**Production release remains on hold.** The selected package and kit use `02936f349569b0e466331d2ed6f23a57bb824734`. The earlier runtime evidence below uses
+`5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` and tree `3071b6b162bee496eb075737a2b9c31be7c64d3d`. The replay correction report
 records its source, release and controlled guest receipts. The underlying
 requirement evidence below includes checks from the preceding candidate.
 Full source correspondence, qualification on the intended production
@@ -11,6 +10,8 @@ storage and independent acceptance remain open. [Archived CommandIntents uniquen
 The fixture-corrected package at `02936f349569b0e466331d2ed6f23a57bb824734` also passed all 13 quality gates and all five stages of the release workflow. The acceptance evidence below remains bound to the frozen candidate and its executed campaigns. [Fixture-corrected package](release-candidate.md#package-with-the-consumer-fixture-correction)
 
 A clean rebuild from the published archive reproduced the four distribution files. The exact rebuilt CLI also reproduced 433 frozen comparisons, and a probe linked to the rebuilt libraries reproduced the v0.16.0 upgrade and Journal recovery. [Clean rebuild record](release-candidate.md#rebuild-the-fixture-corrected-candidate)
+
+The selected kit matched all original products and recoveries in the guest rehearsal. 2 of five guest trials met the latency limit. [Selected kit and guest report](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
 
 ## Functional requirements
 

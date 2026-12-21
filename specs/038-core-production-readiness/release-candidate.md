@@ -1,6 +1,6 @@
 # Core release decision
 
-**Production release remains on hold.** The checked release package for review is `02936f349569b0e466331d2ed6f23a57bb824734`. The existing qualification kit and guest results use `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Both builds reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
+**Production release remains on hold.** The checked release package for review is `02936f349569b0e466331d2ed6f23a57bb824734`. The earlier qualification kit and its guest results use `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Both builds reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
 All six recorded guest campaigns on the corrected endpoint had at least one p95 miss. The first 256-object, eight-event trial missed in every campaign. [Source-bound guest matrix](readiness.md#latency-on-the-selected-source)
 
@@ -230,7 +230,32 @@ the same versioned filename.
 
 [Review command](evidence/release-independent-verification/README.md) · [Results](evidence/release-independent-verification/results.json) · [Package control](evidence/release-independent-verification/control.json)
 
+## Guest rehearsal for the fixture-corrected kit
+
+| Frozen trial | Guest p95 (ms) |
+| --- | ---: |
+| `02-n2-h8` | 34.500 |
+| `03-n256-h8` | 90.796 |
+| `04-n2-h128` | 41.954 |
+| `05-n256-h128` | 86.171 |
+| `06-n256-h8` | 86.760 |
+
+2 of five trials met 65 ms p95 on the diagnostic ext4 volume.
+The frozen comparison matched all 3,721 products and all eight
+original observations after 682 operations. All six resident
+recoveries and sixteen fresh-process prefix recoveries preserved the original
+results and Journal. The independent repetition of the offline review returned
+the same report and refused a changed expected CPU. Production qualification
+still requires the intended deployment host and volume.
+
+[Guest timings and lifecycle receipts](evidence/release-patched-deployment/guest-rehearsal.tar.xz) · [Manifest](evidence/release-patched-deployment/guest-rehearsal.json)
+
 ## Run the frozen campaign on the deployment host
+
+The selected kit binds the fixture-corrected release source `02936f349569b0e466331d2ed6f23a57bb824734`
+and its newly compiled resident endpoint. The original cases and their
+expected outputs, recovery prefixes and 65 ms p95 threshold retain their
+frozen input bindings.
 
 Capture the intended environment from the designated ext4 test volume and
 keep the expected profile under the reviewer's control. Use the same
@@ -238,7 +263,7 @@ profile to run the selected campaign from this checkout.
 
 ```sh
 spec=specs/038-core-production-readiness
-python3 -B "$spec/evidence/release-archived-uniqueness/verify_deployment_run.py" \
+python3 -B "$spec/evidence/release-patched-deployment/verify_deployment_run.py" \
     capture /path/on/test/ext4 --host-label your-host-and-storage \
     --worker-cpu 4 --controller-cpus 6 7 > expected-deployment.json
 
@@ -253,23 +278,23 @@ receipts. A latency miss still runs lifecycle recovery and returns exit
 a stage or the expected environment did not verify. Keep the output
 directory and the separately retained profile.
 
-The [qualification kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz)
+The [qualification kit](evidence/release-patched-deployment/qualification-kit.tar.xz)
 requires Linux x86-64, Python 3.11 or later, findmnt, and bubblewrap with
 unprivileged user namespaces. Choose available CPUs and keep at least
 20 GiB available on the test volume. If needed, realise the pinned Nix
 runtime from an approved store or cache.
 
 ```sh
-tar -xOf "$spec/evidence/release-archived-uniqueness/qualification-kit.tar.xz" \
+tar -xOf "$spec/evidence/release-patched-deployment/qualification-kit.tar.xz" \
     qualification-kit/nix-runtime-paths.txt | xargs nix-store --realise
 ```
 
 The [frozen workload
 input](inputs/performance.json) pins the original observations, trial order
 and executable. The [selection verifier](inputs/verify-performance-campaign.py)
-can also check the existing archived guest comparisons.
+also checks the guest receipt for this exact candidate.
 
-A command test on the guest's root ext4 volume matched all 3,721
+An earlier command test on the guest's root ext4 volume matched all 3,721
 original products and all 682 complete observations. All 22 restarts
 matched. Its measured p95 values were 73.908, 93.308, 23.105, 57.111, 62.953 ms in frozen order.
 The smallest short-history case had a 68.61 ms commit-with-recovery
