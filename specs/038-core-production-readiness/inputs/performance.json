@@ -167,27 +167,27 @@
       ]
     },
     "subject": {
-      "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
-      "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
+      "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+      "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
     },
     "kit": {
-      "path": "evidence/release-patched-deployment/qualification-kit.tar.xz",
-      "bytes": 2874304,
-      "sha256": "8802cf51b066f6f6241814daa4fceebeda5cb2b1eb6ee1af11a89916be702031"
+      "path": "evidence/release-backend-predecessor-deployment/qualification-kit.tar.xz",
+      "bytes": 2874984,
+      "sha256": "5e8b2de28c9e51ba8d79f8f9d5436331dbdc089e4ddffb47a7388ff41600611f"
     },
     "kit_manifest": {
-      "path": "evidence/release-patched-deployment/kit-manifest.json",
+      "path": "evidence/release-backend-predecessor-deployment/kit-manifest.json",
       "bytes": 2924,
-      "sha256": "d97d33b5bacfc4b0da2329267db874b0e6c262ef2b0fb273dc4f622d7df34b48"
+      "sha256": "574a1a30075d2dff06ed33e68a721cd5d8b71a1d26c0af7203d5b6df533593f8"
     },
     "release_manifest": {
-      "path": "evidence/release-patched-deployment/release-manifest.json",
+      "path": "evidence/release-backend-predecessor-deployment/release-manifest.json",
       "bytes": 1336,
-      "sha256": "9855178a2c1971ac00141fd563ddbfdd99057977c12ba5584c9f2edf3329ac6b"
+      "sha256": "611a69e563a9bffacf6c689afaf797244c78831344a336ac1629c5201d3753cd"
     },
     "endpoint": {
       "bytes": 12733056,
-      "sha256": "5d19485d43d489bf3fea80f5ee006c7880d6508ceed8e7946998a27eae9f3e00"
+      "sha256": "cc3c22bef468b88a5794ad0c8b4c968cd0733e6b5d6b8694c64b8284757bf8b6"
     },
     "profile": {
       "wire": "0.8",
@@ -196,17 +196,17 @@
       "production_host": "x86_64 Linux and intended ext4 volume with documented durability assumptions",
       "runner_profile": {
         "bytes": 899,
-        "sha256": "3c3c26923769187f0219060e557f482c1c5ea680b875acfae2df98dc217c8f55"
+        "sha256": "ee81426ac497bea5c939b06fd5d8097f5c62e7852a544afc1b6e3bf81a291333"
       }
     },
     "runners": {
       "qualify.py": {
         "bytes": 5372,
-        "sha256": "d3d256c8ecc15dabad38a5923a8050ad1a2dc109b6de3563e21abb99bae6a5ea"
+        "sha256": "48b20ae4a2011c671c4af4960e46ddb606ec7009c70bead3d50843ef7aa8164e"
       },
       "measure.py": {
         "bytes": 14851,
-        "sha256": "97601c444db12ecf6aef3edebec95fdc327e44676e3992d5ddc893b08004563f"
+        "sha256": "ba6bb7c74eecf0349a8de225320a6216cf14da8cba5b8b78bdd19f23a5443da1"
       },
       "qualify_lifecycle.py": {
         "bytes": 12889,
@@ -218,26 +218,26 @@
       }
     },
     "reviewers": {
-      "evidence/release-patched-deployment/verify_host_run.py": {
+      "evidence/release-backend-predecessor-deployment/verify_host_run.py": {
         "bytes": 22012,
-        "sha256": "b715dbdf82b2938dfe27b5b1ea31ef30e4b68157a63d40b203c308617ceb585f"
+        "sha256": "08a69d2b5e2d96af6f873202af235b5717597d9ec1c5155b951a27c3c198599a"
       },
-      "evidence/release-patched-deployment/verify_deployment_run.py": {
+      "evidence/release-backend-predecessor-deployment/verify_deployment_run.py": {
         "bytes": 4907,
         "sha256": "c0657846a4f2e01a68b9209bd9fd51799a84aad957787f0253ff56ae95591173"
       }
     },
     "observed_guest_environments": {
-      "fixture-corrected-guest": {
-        "manifest": "evidence/release-patched-deployment/guest-rehearsal.json",
-        "archive": "evidence/release-patched-deployment/guest-rehearsal.tar.xz",
+      "backend-predecessor-guest": {
+        "manifest": "evidence/release-backend-predecessor-deployment/guest-rehearsal.json",
+        "archive": "evidence/release-backend-predecessor-deployment/guest-rehearsal.tar.xz",
         "member": "review.json",
         "receipt": {
-          "bytes": 1638,
-          "sha256": "b098d4af9f2dae0d0182ccbcb4cf7c2a1f5a80e98185816385bd45f4eac4204d"
+          "bytes": 1642,
+          "sha256": "29f5ed5b8f8f198e3bb6e96b895abb0ed5714d9f7e44c1b0c99d9e58d74d7cbd"
         },
         "diagnostic_guest_only": true,
-        "host_label": "diagnostic-guest-data-dec21-patched",
+        "host_label": "diagnostic-guest-data-dec21-predecessor",
         "mount": [
           "/data",
           "ext4",
@@ -252,11 +252,11 @@
           7
         ],
         "p95_ns": [
-          34500147,
-          90796492,
-          41953563,
-          86171302,
-          86760456
+          32541898,
+          77055065,
+          23525773,
+          73361202,
+          70768609
         ],
         "latency": {
           "limit_ns": 65000000,
@@ -603,15 +603,15 @@
   },
   "previous_release_campaign": {
     "subject": {
-      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
-      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+      "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
+      "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
     },
     "contract": {
-      "revision": "45abffeef9291e0031d6eea78ad288585b8a9a5f",
+      "revision": "3cd5ec3daa930081663c9286e83b3f21ea3f2d09",
       "path": "specs/038-core-production-readiness/inputs/performance.json",
-      "bytes": 24220,
-      "sha256": "f56d3803529724e370809c7a9b12af01ee04d19b505166ba458b1eee825aacf4"
+      "bytes": 21550,
+      "sha256": "9bfe6275696ac011585dae3d0c415c2bbc80d2ea6ee6f7998fb06f29e0725bad"
     },
-    "scope": "Earlier exact source, frozen guest campaigns and prior lifecycle fault schedules"
+    "scope": "Earlier exact source and its frozen guest measurements"
   }
 }

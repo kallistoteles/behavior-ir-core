@@ -1014,7 +1014,7 @@ validation identities that depend on the pinned build. All other fields in
 the captured receipts and Safety references match.
 
 The unchanged downstream Python suite recorded 757 passes and
-5 skips on published Core. The selected candidate recorded
+5 skips on published Core. Candidate `02936f349569b0e466331d2ed6f23a57bb824734` recorded
 756 passes, the same skips, and one failure. The exact backend
 manifest test counts three Rust default hooks as Python callbacks.
 Existing Python backends still use their original `commit` and `record`

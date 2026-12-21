@@ -649,7 +649,7 @@ contracts. Full P7 and qualification on deployment storage remain open.
 
 ## Historical read replay authority
 
-The selected release source resolves the recorded position before entering
+At `02936f349569b0e466331d2ed6f23a57bb824734`, Store resolves the recorded position before entering
 historical read replay. The compiled Store route binds the schema, checks
 the snapshot and verifies history in that order. The exact
 `refused_request` branch runs after those checks. Ordinary reads reach
@@ -666,7 +666,7 @@ A fresh Lean 4.30.0 kernel checked 23 path statements from the
 selected Rust compiler output. When an isolated Rust build swapped snapshot
 validation and history verification, the original ordering statement failed.
 The fresh kernel also rejected a substituted theorem proof. All 98
-existing Core and Store replay tests passed on the selected source.
+existing Core and Store replay tests passed on that source.
 
 The correspondence here covers the order of the normal replay branches.
 The representation of historical state and bindings, completeness of the
@@ -696,7 +696,7 @@ A fresh Lean 4.30.0 kernel checked 32 statements covering the
 compiled route and the numeric and state-reference relation. An isolated
 Rust build tightened the future-position bound to exclude the head. It
 compiled, then failed the inclusive-bound statements and the existing
-native read replay test at that position. The selected source passed all
+native read replay test at that position. The fixture-corrected source passed all
 24 native history tests. The fresh kernel also
 rejected a substituted proof.
 

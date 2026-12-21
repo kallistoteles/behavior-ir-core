@@ -1,8 +1,13 @@
 # Core release decision
 
-**Production release remains on hold.** The checked release package for review is `02936f349569b0e466331d2ed6f23a57bb824734`. The earlier qualification kit and its guest results use `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Both builds reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
+**Production release remains on hold.** The selected qualification source is
+`3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`. The checked package, fresh rebuild and deployment
+kit are bound to that source. Its diagnostic ext4 rehearsal matched every
+frozen product and restart. Two of five measured cells met 65 ms p95.
+[Checked package](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) · [Fresh rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) · [Selected deployment kit](#run-the-frozen-campaign-on-the-deployment-host)
 
-All six recorded guest campaigns on the corrected endpoint had at least one p95 miss. The first 256-object, eight-event trial missed in every campaign. [Source-bound guest matrix](readiness.md#release-closeout)
+The fixture-corrected predecessor and earlier guest runs retain the source
+identities recorded in their original reports. [Earlier package](#package-with-the-consumer-fixture-correction) · [Earlier guest comparisons](readiness.md#earlier-guest-latency-comparisons) · [Archived CommandIntents replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
 The original frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
@@ -48,7 +53,7 @@ After applying the patch to an isolated test checkout, all
 143 external consumer tests passed against the actual GitHub
 review commit `d6558a2396ec1a6c242a4bf9892ca9659f701bc5`. The
 downloaded tree matched all 1,687
-tracked entries of the selected candidate, all four Core crates
+tracked entries of the earlier candidate, all four Core crates
 resolved from that Git commit, and the 80
 locked registry packages retained their versions and checksums.
 The tests used the packaged candidate CLI. The empty Git cache
@@ -107,7 +112,12 @@ The deployment host and full source-correspondence requirements remain open.
 
 ## Download the candidate package
 
-The frozen Linux x86-64 candidate is available as a single download.
+Download the checked package from the selected source. Its README links the
+exact source bundle and records the quality and release checks. The fresh
+rebuild reproduced all four distribution files and the 433 frozen public
+CLI cases. [Selected package](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) · [Rebuild evidence](evidence/release-predecessor-closeout/clean-rebuild.tar.xz)
+
+The earlier frozen Linux x86-64 candidate is available as a single download.
 Its four files are byte-identical across the locked build and an
 independent rebuild. The downloaded static CLI passed the packaged
 admission, evaluation and replay checks from an empty environment.
@@ -252,7 +262,7 @@ still requires the intended deployment host and volume.
 
 ## Run the frozen campaign on the deployment host
 
-The selected kit binds the fixture-corrected release source `02936f349569b0e466331d2ed6f23a57bb824734`
+The selected kit binds the predecessor-corrected release source `3c5e126609f2c3785505667619fb3a4cffbfa5df`
 and its newly compiled resident endpoint. The original cases and their
 expected outputs, recovery prefixes and 65 ms p95 threshold retain their
 frozen input bindings.
@@ -263,7 +273,7 @@ profile to run the selected campaign from this checkout.
 
 ```sh
 spec=specs/038-core-production-readiness
-python3 -B "$spec/evidence/release-patched-deployment/verify_deployment_run.py" \
+python3 -B "$spec/evidence/release-backend-predecessor-deployment/verify_deployment_run.py" \
     capture /path/on/test/ext4 --host-label your-host-and-storage \
     --worker-cpu 4 --controller-cpus 6 7 > expected-deployment.json
 
@@ -278,14 +288,14 @@ receipts. A latency miss still runs lifecycle recovery and returns exit
 a stage or the expected environment did not verify. Keep the output
 directory and the separately retained profile.
 
-The [qualification kit](evidence/release-patched-deployment/qualification-kit.tar.xz)
+The [qualification kit](evidence/release-backend-predecessor-deployment/qualification-kit.tar.xz)
 requires Linux x86-64, Python 3.11 or later, findmnt, and bubblewrap with
 unprivileged user namespaces. Choose available CPUs and keep at least
 20 GiB available on the test volume. If needed, realise the pinned Nix
 runtime from an approved store or cache.
 
 ```sh
-tar -xOf "$spec/evidence/release-patched-deployment/qualification-kit.tar.xz" \
+tar -xOf "$spec/evidence/release-backend-predecessor-deployment/qualification-kit.tar.xz" \
     qualification-kit/nix-runtime-paths.txt | xargs nix-store --realise
 ```
 
@@ -327,7 +337,7 @@ failed. Pair the latency result with the independently selected
 production environment and separate interruption receipts when reviewing
 release acceptance.
 
-The saved diagnostic guest campaign reverified 3,721 original products, 682 complete observations and 22 restarts from a transferred copy. 2 of the five measured trials met the limit, so the review returned exit 2. [Review and control results](evidence/release-patched-deployment/offline-campaign-checks.json)
+The saved diagnostic guest campaign reverified 3,721 original products, 682 complete observations and 22 restarts from a transferred copy. 2 of the five measured trials met the limit, so the review returned exit 2. [Review and control results](evidence/release-backend-predecessor-deployment/offline-campaign-checks.json)
 
 ## Qualification history for the original candidate
 
@@ -358,8 +368,8 @@ all six resident restarts and 16 lifecycle prefix recoveries.
 The selected release campaign in the [performance input](inputs/performance.json)
 defines the candidate source, ordered trials, original product manifests,
 65 ms p95 criterion and 1-, 8-, 32- and 128-operation recovery cases.
-The deployment environment is pending. The recorded guest CPU, kernel and
-mount describe the two completed guest campaigns.
+The deployment environment is pending. The archived guest CPU, kernel and
+mount entries below describe the two earlier guest campaigns.
 
 The full guest validation of the kit used worker CPU 4 and controller CPUs 6 and 7
 on `/dev/vdb` ext4. It matched 3,721 original product bindings and all six fresh
@@ -1077,10 +1087,10 @@ power-loss qualification open. [Rust file synchronization](https://doc.rust-lang
 
 ## Finish the production release
 
-Use the selected source `02936f349569b0e466331d2ed6f23a57bb824734` and tree
-`d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b` for the next acceptance run. The matching qualification kit
+Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree
+`b22a1ce389bca34605a6e798ed94f186453a5ad5` for the next acceptance run. The matching qualification kit
 retains LegacySync, the original observations and the 65 ms p95 gate. Run it on
-the intended deployment host. [Selected deployment kit](evidence/release-patched-deployment/qualification-kit.tar.xz) · [Guest rehearsal](#guest-rehearsal-for-the-fixture-corrected-kit)
+the intended deployment host. [Selected deployment kit](evidence/release-backend-predecessor-deployment/qualification-kit.tar.xz) · [Guest rehearsal](#deployment-kit-for-the-exact-predecessor-check-candidate)
 
 | Open item | Evidence required to close it |
 | --- | --- |

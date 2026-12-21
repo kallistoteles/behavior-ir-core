@@ -398,7 +398,7 @@ before reading their contents. Preserve the recorded device and mount
 configuration, interruption method, and acknowledgement separately with
 the captured snapshots.
 
-Six native recovery cases on the selected source reproduced the original
+Six native recovery cases at `02936f349569b0e466331d2ed6f23a57bb824734` reproduced the original
 decisions with both review entrypoints. Across wire profiles 0.7 and 0.8,
 an absent operation published nothing, a support-only operation
 published its exact original event once on retry, and an accepted
@@ -578,7 +578,7 @@ checks bind the record to the exact predecessor and its successor position,
 and bind the replacement head to the exact result. Journal refresh uses
 the same check for each entry it appends to the cache.
 
-The candidate is `3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`, derived from the selected source
+The candidate is `3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`, derived from the fixture-corrected source
 `02936f349569b0e466331d2ed6f23a57bb824734` by a one-line Rust change. It passed all
 13 canonical quality gates, including
 1,798 workspace tests and

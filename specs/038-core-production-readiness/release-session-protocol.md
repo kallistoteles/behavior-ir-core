@@ -62,7 +62,7 @@ remain open.
 
 ## Fragmented migration delivery and interrupted flush
 
-On the selected source `02936f349569b0e466331d2ed6f23a57bb824734`, both public
+On the fixture-corrected source `02936f349569b0e466331d2ed6f23a57bb824734`, both public
 migration delivery methods pass the original text to the respective
 Session byte helper. The optimized compiler captures bind the complete
 byte slice, including the original final newline. Both byte helpers

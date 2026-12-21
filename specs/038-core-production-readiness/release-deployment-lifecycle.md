@@ -481,7 +481,7 @@ python3 -B review.py --repo /path/to/evidence-checkout \
 
 ## Composed failure runs with 256 objects
 
-The selected release source `02936f349569b0e466331d2ed6f23a57bb824734` ran the
+The fixture-corrected source `02936f349569b0e466331d2ed6f23a57bb824734` ran the
 existing action and migration harnesses with 256 objects on guest ext4.
 Both suites use the existing 1, 8, 32 and 128 operation points. At each
 point one schedule refuses the first publication attempt and one loses

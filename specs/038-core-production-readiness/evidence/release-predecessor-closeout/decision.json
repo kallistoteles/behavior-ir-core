@@ -1,0 +1,61 @@
+{
+  "canonical_quality_gates": 13,
+  "decision": "hold",
+  "discriminating_controls": [
+    "other-source",
+    "changed-limit",
+    "dropped-repeat",
+    "relabeled-guest"
+  ],
+  "endpoint": {
+    "bytes": 12733056,
+    "sha256": "cc3c22bef468b88a5794ad0c8b4c968cd0733e6b5d6b8694c64b8284757bf8b6"
+  },
+  "guest_rehearsal": {
+    "exact_products": 3721,
+    "exact_restarts": 22,
+    "guest_only": true,
+    "measured": 5,
+    "p95_limit_ns": 65000000,
+    "p95_ns": {
+      "02-n2-h8": 32541898,
+      "03-n256-h8": 77055065,
+      "04-n2-h128": 23525773,
+      "05-n256-h128": 73361202,
+      "06-n256-h8": 70768609
+    },
+    "passing": 2
+  },
+  "independent_exact_public_cli_cases": 433,
+  "independent_final_acceptance": "pending",
+  "independently_rebuilt_distribution_assets": 4,
+  "open_whole_source_roots": [
+    "P1",
+    "P2",
+    "P3",
+    "P4",
+    "P5",
+    "P6",
+    "P7",
+    "P8"
+  ],
+  "production_host_and_device": "pending",
+  "quality_tests": {
+    "external_consumer": {
+      "ignored": 0,
+      "passed": 143
+    },
+    "workspace": {
+      "ignored": 29,
+      "passed": 1798
+    }
+  },
+  "scoped_predecessor_proof": {
+    "checked_roots": 33,
+    "review": "fresh-replay"
+  },
+  "source": {
+    "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+    "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+  }
+}
