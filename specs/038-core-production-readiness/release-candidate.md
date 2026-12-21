@@ -544,6 +544,47 @@ the intended host and storage.
 
 [Reproduction archive](evidence/release-matched-commit-phases/matched-commit-phases.tar.gz) · [Artifact manifest](evidence/release-matched-commit-phases/matched-commit-phases.json)
 
+## Latency with writes on the same ext4 volume
+
+The corrected endpoint ran the frozen 256-object, 8-event case on the
+guest's root ext4 volume. A separately built diagnostic traced the
+same Core libraries and workload. Two unloaded diagnostic runs bracketed
+two runs with a worker on another CPU overwriting and syncing a private
+64 KiB file. The worker paused 8 ms between writes and stopped before the
+restart checks.
+
+The seven runs matched 3,502 original products, including
+all eight observations for 684 operations. All seven
+fresh processes reproduced the original final responses without appending.
+The five measured runs each retained eight warmups and 128 samples.
+
+| Run | Complete p95 (ms) | Six sync calls p95 (ms) | Thread CPU p95 (ms) | Runnable delay p95 (ms) | Operations over 65 ms |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Uninstrumented release | 72.416 | — | — | — | 16 |
+| Without added writer, first | 84.183 | 43.743 | 42.053 | 0.119 | 46 |
+| Same-volume writes 1 | 64.160 | 22.799 | 42.218 | 0.122 | 6 |
+| Same-volume writes 2 | 64.079 | 21.308 | 43.883 | 0.179 | 3 |
+| Without added writer, last | 62.988 | 17.890 | 41.083 | 0.226 | 5 |
+
+The bounded writer produced smaller tails than the first run without it.
+The large original tail was visible in the sync calls; its reproducible
+trigger remains open. The phase totals are computed per operation before ranking.
+The sync wall intervals can include time spent runnable.
+
+In the first run without an added writer, the median total sync time
+was 16.784 ms across all operations and 43.892 ms across
+the seven slowest. The corresponding summed thread CPU medians were
+39.952 ms and 40.581 ms.
+
+Replacing the measured sync walls with the means of the runs without
+the added writer at matching operation positions gives p95 values of
+70.837 and
+71.875 ms for the two writing runs. This calculation holds the
+rest of each sample fixed. The release gate still uses the unchanged
+endpoint in the full frozen order on the intended deployment device.
+
+[Reproduction archive](evidence/release-tail-persistence/same-volume-tail.tar.gz) · [Artifact manifest](evidence/release-tail-persistence/same-volume-tail.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
