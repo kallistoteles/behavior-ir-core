@@ -777,3 +777,26 @@ surrounding writer and the whole observation and delivery composition
 remain open under P6.
 
 [Binary64 layout evidence](evidence/release-observation-comparison/binary64-layout.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/binary64-layout.json)
+
+### Complete replay comparison response
+
+The diagnostic model now composes the typed equality shortcut and ordered
+first difference with both original payloads, compact streaming, and
+the outer replay response's string escaping and field omission. Its
+comparison and rendering bounds follow from the complete input trees.
+Thirteen statements pass a fresh Lean kernel, including invariance for
+adequately covered depths.
+
+A new probe links the earlier optimized Core libraries and matched all
+26,145 complete response comparisons. This includes 25,210 previously
+checked binary64 values embedded in compound diagnostics, signed zeros,
+control characters, UTF-8 keys, and payloads up to 513 levels deep.
+The explicit response serializer, the derived field order and the
+original error text matched independently checked output. Three
+separately built controls and a substituted proof were rejected.
+
+The check covers the comparison and response boundary. It retains a
+named premise for the native float writer and leaves full adapter
+composition, physical delivery and P7 replay open.
+
+[Replay response evidence](evidence/release-observation-comparison/replay-response.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/replay-response.json)
