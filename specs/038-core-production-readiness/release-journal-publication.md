@@ -425,3 +425,31 @@ matched the corresponding no-fault run.
 This exercises Linux syscall error handling on the guest filesystem.
 The actual deployment mount still requires interruption qualification.
 [Reproduction archive](evidence/release-support-retry-barriers/support-retry-barriers.tar.xz) · [Artifact manifest](evidence/release-support-retry-barriers/support-retry-barriers.json)
+
+## Completing the predecessor barrier before the next write
+
+The frozen release exercised an action and a migration as the first
+event in separate Journals. Each event's directory sync returned an
+error after its rename. The resident writer remained quarantined
+and its first event already appeared in the directory. Separate
+opening attempts by the next writer failed the predecessor file
+sync and the predecessor directory sync. Neither failed attempt
+changed the Journal or accepted a following operation.
+
+A later open completed both barriers under the writer lock and the
+new process appended an action from the exact predecessor. The
+first resident Session retried with the original operation and
+returned the exact accepted result without continuing at its older
+head. A new process then replayed the two-event prefix and delivered
+both original replies. The complete Journals matched the equivalent
+uninterrupted comparisons byte for byte.
+
+Four Lean theorems extend the prior cut model. Before any accepted
+successor, a successful reader must complete the original event's
+barriers. If the successor survives a cut, the predecessor and both
+recovery support records survive under the stated filesystem
+premises. The native trace checks the gate against actual syscall
+results. The fresh kernel rejected an omitted reader directory gate
+and a substituted theorem proof. Complete reader/storage refinement
+and the actual deployment device remain release obligations.
+[Reproduction archive](evidence/release-uncertain-event-successor/uncertain-event-successor.tar.xz) · [Artifact manifest](evidence/release-uncertain-event-successor/uncertain-event-successor.json)
