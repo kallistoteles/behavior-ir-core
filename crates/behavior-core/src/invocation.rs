@@ -694,13 +694,95 @@ pub fn resolve<'a>(
     }
 }
 
-#[derive(Debug, Clone)]
+#[derive(Clone)]
 pub struct InvocationRecord {
     json: Json,
     record_id: String,
     diagnostics: Json,
+    evaluated_text: Option<std::sync::Arc<String>>,
+}
+impl std::fmt::Debug for InvocationRecord {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        formatter
+            .debug_struct("InvocationRecord")
+            .field("json", &self.json)
+            .field("record_id", &self.record_id)
+            .field("diagnostics", &self.diagnostics)
+            .finish()
+    }
 }
 impl InvocationRecord {
+    /// Restores an original record only after reproducing its complete Core
+    /// observation. Historical Store facts require Store::replay_invocation too.
+    /// Diagnostics are recomputed from the supplied module provenance; they
+    /// are detached from the semantic record bytes and identity.
+    pub fn from_replay(module: &Module, text: &str) -> Result<Self, ReplayError> {
+        let prepared = prepare_invocation_replay(module, text)?;
+        let checked = reproduce_invocation_replay(module, &prepared)?;
+        Self::from_reproduced(checked)
+    }
+    /// Resident Store integration only. The sealed evaluation can save repeated
+    /// computation at its exact private parent/request/module binding. Every
+    /// record/envelope comparison and diagnostic reconstruction still executes.
+    /// Ordinary and independent replay keep their original full computation.
+    #[doc(hidden)]
+    pub fn from_replay_retained(
+        module: &Module,
+        text: &str,
+        parent: &crate::eval::prepared::PreparedSnapshot,
+        hint: &crate::eval::prepared::CheckedEvaluation,
+    ) -> Result<Self, ReplayError> {
+        let prepared = prepare_invocation_replay(module, text)?;
+        let checked =
+            replay::reproduce_invocation_replay_retained(module, &prepared, parent, hint)?;
+        Self::from_reproduced(checked)
+    }
+    /// Checks the current evaluated action's complete recovery observation
+    /// directly from this immutable record. A false result selects text replay.
+    /// This confirms reconstruction only. Store must still check its parent,
+    /// its authorization and the result of the physical publication.
+    #[doc(hidden)]
+    pub fn check_retained_recovery(
+        &self,
+        module: &Module,
+        parent: &crate::eval::prepared::PreparedSnapshot,
+        hint: &crate::eval::prepared::CheckedEvaluation,
+    ) -> Result<bool, ReplayError> {
+        if module.semantic_profile() != crate::semantic::types::SemanticProfile::CommandIntents
+            || self.json["kind"] != "action"
+            || self.json["outcome"]["kind"] != "evaluated"
+            || self.json["outcome"]["record_kind"] != "decision"
+            || self.json["outcome"].get("decode_evidence").is_some()
+            || self.json["outcome"]["record"]["record_version"] != "0.8"
+        {
+            return Ok(false);
+        }
+        let Some(stored) = crate::canonical::borrow_strict_value(&self.json) else {
+            return Ok(false);
+        };
+        let reproduced =
+            reproduce_record_with_retained(module, stored, Some((parent, hint)), Some(self))?;
+        replay::check_reproduced_observation(stored, reproduced.as_json())?;
+        if reproduced.diagnostics() != self.diagnostics() {
+            return Err(ReplayError::InvalidRecord(
+                "original invocation diagnostics differ".into(),
+            ));
+        }
+        Ok(true)
+    }
+    fn from_reproduced(checked: ReproducedInvocationReplay) -> Result<Self, ReplayError> {
+        let (json, diagnostics) = checked.into_original_parts();
+        let record_id = json["record_id"]
+            .as_str()
+            .ok_or_else(|| ReplayError::InvalidRecord("missing invocation identity".into()))?
+            .to_owned();
+        Ok(Self {
+            json,
+            record_id,
+            diagnostics,
+            evaluated_text: None,
+        })
+    }
     /// Detached provenance; never a field of the semantic invocation record.
     pub fn diagnostics(&self) -> &Json {
         &self.diagnostics
@@ -709,7 +791,10 @@ impl InvocationRecord {
         &self.json
     }
     pub fn to_json_string(&self) -> String {
-        self.json.to_string()
+        match &self.evaluated_text {
+            Some(text) => (**text).clone(),
+            None => self.json.to_string(),
+        }
     }
     pub fn record_id(&self) -> &str {
         &self.record_id
@@ -738,6 +823,7 @@ fn finish_record(mut json: Json) -> Result<InvocationRecord, TransportError> {
         json,
         record_id,
         diagnostics: Json::Null,
+        evaluated_text: None,
     })
 }
 
@@ -747,14 +833,24 @@ fn finish_evaluated_record(
 ) -> Result<InvocationRecord, TransportError> {
     // The private caller obtained inner_text from the very record moved into
     // outcome.record. Reuse those exact canonical bytes rather than serialize
-    // the complete inner evidence a second time. Both maps have UTF-8 key order.
+    // the complete inner evidence a second time. The envelope is freshly
+    // constructed without a record_id. Reserve its position in the actual
+    // map ordering, then omit the placeholder when rendering the hash input.
+    record["record_id"] = Json::Null;
     let mut text = String::with_capacity(inner_text.len().saturating_add(1024));
     text.push('{');
+    let mut identity_offset = 1;
+    let mut has_fields = false;
     if let Some(fields) = record.as_object() {
-        for (index, (key, value)) in fields.iter().enumerate() {
-            if index > 0 {
+        for (key, value) in fields {
+            if key == "record_id" {
+                identity_offset = text.len();
+                continue;
+            }
+            if has_fields {
                 text.push(',');
             }
+            has_fields = true;
             text.push_str(&serde_json::to_string(key)?);
             text.push(':');
             if key == "outcome" {
@@ -785,10 +881,21 @@ fn finish_evaluated_record(
         crate::canonical::tagged_hash_canonical_text("behavior.invocation_record.v1", &text)
     );
     record["record_id"] = json!(record_id);
+    // The identity consists of a fixed ASCII tag and lower-case hex. At a
+    // noninitial position the existing suffix already has its separator.
+    let identity_field = if identity_offset > 1 {
+        format!(",\"record_id\":\"{record_id}\"")
+    } else if has_fields {
+        format!("\"record_id\":\"{record_id}\",")
+    } else {
+        format!("\"record_id\":\"{record_id}\"")
+    };
+    text.insert_str(identity_offset, &identity_field);
     Ok(InvocationRecord {
         json: record,
         record_id,
         diagnostics: Json::Null,
+        evaluated_text: Some(std::sync::Arc::new(text)),
     })
 }
 
@@ -943,7 +1050,10 @@ pub fn prepare_intent(
     }
 }
 
-fn prepare_invocation(
+/// Shared raw invocation boundary for Store integration. Semantic decode
+/// refusals retain original evidence; strict transport errors remain errors.
+#[doc(hidden)]
+pub fn prepare_invocation(
     module: &Module,
     text: &str,
     data_version: &str,
@@ -1089,7 +1199,39 @@ pub fn invoke_resolved(
     resolved: ResolvedInvocation<'_>,
     facts: &dyn crate::EvaluationFacts,
 ) -> Result<(InvocationRecord, crate::eval::Observed), TransportError> {
-    invoke_resolved_version(module, resolved, facts, None, None)
+    invoke_resolved_version(module, resolved, facts, None, None, None)
+}
+
+/// Narrow Store integration for a complete privately prepared parent. Only the
+/// actual resolved action is evaluated; callers cannot supply a decision or a
+/// checked flag. Reads keep the ordinary route. The returned evaluation remains
+/// bound to the exact module, request and private parent epoch. The caller must
+/// bind resolved inputs and facts to this parent; Store uses one validated snapshot.
+#[doc(hidden)]
+pub fn invoke_resolved_prepared(
+    module: &Module,
+    resolved: ResolvedInvocation<'_>,
+    facts: &dyn crate::EvaluationFacts,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+) -> Result<
+    (
+        InvocationRecord,
+        crate::Observed,
+        Option<crate::eval::prepared::CheckedEvaluation>,
+    ),
+    TransportError,
+> {
+    if resolved.kind != "action" {
+        let (record, observed) = invoke_resolved(module, resolved, facts)?;
+        return Ok((record, observed, None));
+    }
+    let mut request = resolved_request(&resolved);
+    request["action"] = json!(resolved.requested.capability);
+    let checked = parent.evaluate_value(module, request, facts);
+    let decision = (checked.record().clone(), checked.observed().clone());
+    let (record, observed) =
+        invoke_resolved_version(module, resolved, facts, None, Some(decision), None)?;
+    Ok((record, observed, Some(checked)))
 }
 
 /// Narrow internal Store integration. Archived read evidence cannot authorize
@@ -1112,7 +1254,7 @@ pub fn invoke_resolved_read_replay(
         facts,
         profile,
     )?;
-    invoke_resolved_version(module, resolved, facts, Some(execution), None)
+    invoke_resolved_version(module, resolved, facts, Some(execution), None, None)
         .map_err(ReplayError::from)
 }
 
@@ -1127,60 +1269,121 @@ fn invoke_resolved_version(
     facts: &dyn crate::EvaluationFacts,
     read_execution: Option<crate::read::ReadExecution>,
     reproduced_decision: Option<(crate::DecisionRecord, crate::Observed)>,
+    original: Option<&InvocationRecord>,
 ) -> Result<(InvocationRecord, crate::eval::Observed), TransportError> {
     let raw = resolved.requested.as_json();
     let mut request = resolved_request(&resolved);
-    let (inner, inner_text, identity, record_kind, observed, diagnostics) =
-        if resolved.kind == "action" {
-            request["action"] = json!(resolved.requested.capability);
-            // The optional decision comes only from replay's evidence-bound
-            // reproduction after resolving this exact outer request. Fresh
-            // public invocation always evaluates the current profile.
-            let (record, observed) = reproduced_decision
-                .unwrap_or_else(|| crate::eval::evaluate_with_value(module, request, facts));
-            let inner_text = crate::canonical::to_canonical_string(record.as_json())?;
-            let identity = if record.as_json().get("hash").is_some() {
-                crate::canonical::tagged_hash("behavior.transition.v1", record.as_json())?
-            } else {
-                crate::canonical::tagged_hash_canonical_text("behavior.transition.v1", &inner_text)
-            };
-            let diagnostics = record.diagnostics().clone();
-            (
-                record.into_json(),
-                inner_text,
-                identity,
-                "decision",
-                observed,
-                diagnostics,
-            )
-        } else {
-            let source = crate::read::ReadSource::Declared(resolved.requested.capability.clone());
-            let execution = read_execution.unwrap_or_else(|| {
-                crate::read::evaluate_read_with(module, &source, &request.to_string(), facts)
-            });
-            (
-                execution.record.as_json().clone(),
-                crate::canonical::to_canonical_string(execution.record.as_json())?,
-                execution.record.record_id().into(),
-                "read",
-                crate::eval::Observed::default(),
-                execution.record.diagnostics().clone(),
-            )
-        };
-    let mut outcome = json!({"kind":"evaluated","record_kind":record_kind,"record_id":identity});
+    let (inner, read_identity, record_kind, observed, diagnostics) = if resolved.kind == "action" {
+        request["action"] = json!(resolved.requested.capability);
+        // The optional decision comes from evidence-bound replay or the
+        // actual prepared evaluation of this exact resolved outer request.
+        // No public entrypoint accepts an arbitrary supplied decision.
+        let (record, observed) = reproduced_decision
+            .unwrap_or_else(|| crate::eval::evaluate_with_value(module, request, facts));
+        let diagnostics = record.diagnostics().clone();
+        (record.into_json(), None, "decision", observed, diagnostics)
+    } else {
+        let source = crate::read::ReadSource::Declared(resolved.requested.capability.clone());
+        let execution = read_execution.unwrap_or_else(|| {
+            crate::read::evaluate_read_with(module, &source, &request.to_string(), facts)
+        });
+        (
+            execution.record.as_json().clone(),
+            Some(execution.record.record_id().to_owned()),
+            "read",
+            crate::eval::Observed::default(),
+            execution.record.diagnostics().clone(),
+        )
+    };
+    let mut outcome = json!({"kind":"evaluated","record_kind":record_kind,"record_id":null});
     outcome["record"] = inner;
-    let mut record = finish_evaluated_record(
-        envelope(
-            module,
-            &raw,
-            &resolved.data_version,
-            &resolved.binding_facts,
-            outcome,
-        ),
-        &inner_text,
-    )?;
+    let mut frame = envelope(
+        module,
+        &raw,
+        &resolved.data_version,
+        &resolved.binding_facts,
+        outcome,
+    );
+    if let Some(record) =
+        original.and_then(|original| reuse_evaluated_identities(&mut frame, original))
+    {
+        return Ok((
+            InvocationRecord {
+                diagnostics,
+                ..record
+            },
+            observed,
+        ));
+    }
+
+    let inner = &frame["outcome"]["record"];
+    let inner_text = crate::canonical::to_canonical_string(inner)?;
+    let identity = match read_identity {
+        Some(id) => id,
+        None if inner.get("hash").is_some() => {
+            crate::canonical::tagged_hash("behavior.transition.v1", inner)?
+        }
+        None => crate::canonical::tagged_hash_canonical_text("behavior.transition.v1", &inner_text),
+    };
+    frame["outcome"]["record_id"] = json!(identity);
+    let mut record = finish_evaluated_record(frame, &inner_text)?;
     record.diagnostics = diagnostics;
     Ok((record, observed))
+}
+
+/// Only a freshly evaluated record owns its exact rendered envelope. Reuse its
+/// two identities after reconstruction of the entire ordered JSON product.
+fn reuse_evaluated_identities(
+    frame: &mut Json,
+    original: &InvocationRecord,
+) -> Option<InvocationRecord> {
+    let text = original.evaluated_text.as_ref()?;
+    frame["outcome"]["record_id"] = original.json["outcome"]["record_id"].clone();
+    frame["record_id"] = original.json["record_id"].clone();
+    if !crate::canonical::same_json_order(frame, original.as_json()) {
+        // Preserve the location at which the ordinary constructor inserts the field.
+        frame.as_object_mut()?.remove("record_id");
+        return None;
+    }
+    Some(InvocationRecord {
+        json: std::mem::take(frame),
+        record_id: original.record_id.clone(),
+        diagnostics: Json::Null,
+        evaluated_text: Some(std::sync::Arc::clone(text)),
+    })
+}
+
+#[cfg(test)]
+#[test]
+#[allow(clippy::unwrap_used)]
+fn evaluated_identity_reuse_requires_the_complete_ordered_frame() {
+    let inner = json!({"result":"ALLOW","trace":["first","second"]});
+    let inner_text = crate::canonical::to_canonical_string(&inner).unwrap();
+    let inner_id =
+        crate::canonical::tagged_hash_canonical_text("behavior.transition.v1", &inner_text);
+    let frame = json!({"capability":"finish","outcome":{"kind":"evaluated",
+        "record_kind":"decision","record_id":inner_id,"record":inner}});
+    let original = finish_evaluated_record(frame.clone(), &inner_text).unwrap();
+
+    let mut matching = frame.clone();
+    let reused = reuse_evaluated_identities(&mut matching, &original).unwrap();
+    assert_eq!(reused.as_json(), original.as_json());
+    assert_eq!(reused.to_json_string(), original.to_json_string());
+    assert!(std::sync::Arc::ptr_eq(
+        reused.evaluated_text.as_ref().unwrap(),
+        original.evaluated_text.as_ref().unwrap(),
+    ));
+
+    let mut changed = frame.clone();
+    changed["outcome"]["record"]["trace"]
+        .as_array_mut()
+        .unwrap()
+        .reverse();
+    assert!(reuse_evaluated_identities(&mut changed, &original).is_none());
+    assert!(changed.get("record_id").is_none());
+
+    let without_rendered_provenance = finish_record(frame.clone()).unwrap();
+    assert!(reuse_evaluated_identities(&mut frame.clone(), &without_rendered_provenance).is_none());
 }
 
 /// Invoke at a validated explicit snapshot, with the same resolver for both kinds.
@@ -1253,6 +1456,11 @@ fn decode_replay_record(module: &Module, text: &str) -> Result<Json, ReplayError
         } else {
             parse(text)?
         };
+    check_replay_record_header(module, &stored)?;
+    Ok(stored)
+}
+
+fn check_replay_record_header(module: &Module, stored: &Json) -> Result<(), ReplayError> {
     if stored["format"] != "behavior.invocation_record.v1" {
         return Err("format: expected behavior.invocation_record.v1".into());
     }
@@ -1262,11 +1470,19 @@ fn decode_replay_record(module: &Module, text: &str) -> Result<Json, ReplayError
     if stored["schema"] != json!(crate::schema(module).hash) {
         return Err("schema: different schema".into());
     }
-    Ok(stored)
+    Ok(())
 }
 
-fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, ReplayError> {
-    let stored = decode_replay_record(module, text)?;
+fn reproduce_record_with_retained(
+    module: &Module,
+    stored: &Json,
+    retained: Option<(
+        &crate::eval::prepared::PreparedSnapshot,
+        &crate::eval::prepared::CheckedEvaluation,
+    )>,
+    original: Option<&InvocationRecord>,
+) -> Result<InvocationRecord, ReplayError> {
+    check_replay_record_header(module, stored)?;
     if let Some(evidence) = stored["outcome"].get("decode_evidence") {
         let dv = stored["data_version"].as_str().unwrap_or_default();
         let expected = match evidence["source_kind"].as_str() {
@@ -1289,7 +1505,6 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
             _ => return Err("outcome.decode_evidence.source_kind: unsupported".into()),
         };
         return expected
-            .map(|record| crate::record::compare(&stored, record.as_json()))
             .ok_or_else(|| "outcome.decode_evidence: no decode refusal was reproduced".into());
     }
     let data_version = stored["data_version"]
@@ -1308,7 +1523,7 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
                 binding_facts: Vec::new(),
             },
         )?;
-        return Ok(crate::record::compare(&stored, expected.as_json()));
+        return Ok(expected);
     };
     let facts: Vec<BindingFact> = serde_json::from_value(stored["binding_facts"].clone())
         .map_err(ReplayError::BindingFacts)?;
@@ -1436,15 +1651,23 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
                 // accepting an authentic but unrelated inner computation.
                 // Typed decoding preserves legitimate normalization of values
                 // such as Money("100") to the canonical "100.00".
-                Some(
-                    crate::record::reproduce_requested_with(
+                let reproduced = match retained {
+                    Some((parent, hint)) => crate::record::reproduce_requested_retained(
                         module,
-                        &inner.to_string(),
+                        inner,
                         &request,
                         &evaluation_facts,
-                    )
-                    .map_err(ReplayError::Decision)?,
-                )
+                        parent,
+                        hint,
+                    ),
+                    None => crate::record::reproduce_requested_with(
+                        module,
+                        inner,
+                        &request,
+                        &evaluation_facts,
+                    ),
+                };
+                Some(reproduced.map_err(ReplayError::Decision)?)
             } else {
                 None
             };
@@ -1452,9 +1675,14 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
                 Some(profile) => {
                     invoke_resolved_read_replay(module, resolved, &evaluation_facts, profile)?
                 }
-                None => {
-                    invoke_resolved_version(module, resolved, &evaluation_facts, None, decision)?
-                }
+                None => invoke_resolved_version(
+                    module,
+                    resolved,
+                    &evaluation_facts,
+                    None,
+                    decision,
+                    original,
+                )?,
             }
             .0
         }
@@ -1464,8 +1692,7 @@ fn replay_document(module: &Module, text: &str) -> Result<crate::ReplayResult, R
         if !metadata.is_object() {
             return Err("intent_metadata: expected an object".into());
         }
-        expected.json["intent_metadata"] = metadata.clone();
-        expected = finish_record(expected.json)?;
+        expected = with_intent_metadata(expected, Some(metadata.clone()))?;
     }
-    Ok(crate::record::compare(&stored, expected.as_json()))
+    Ok(expected)
 }

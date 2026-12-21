@@ -165,11 +165,18 @@ pub(crate) fn decode_failure(e: DecodeError) -> AdmissionResult {
     }
 }
 
-/// The single entry point into the semantic IR, shared by JSON decoding and the builder
-/// (research R17).
-pub fn admit_wire(w: &wire::WModule) -> Result<Module, AdmissionResult> {
+fn has_command_effects(actions: &[wire::WAction]) -> bool {
+    for action in actions {
+        if !action.command_effects.is_empty() {
+            return true;
+        }
+    }
+    false
+}
+
+fn validate_wire_profile(w: &wire::WModule) -> Result<(), AdmissionResult> {
     if w.profile == crate::semantic::types::SemanticProfile::Legacy
-        && (!w.commands.is_empty() || w.actions.iter().any(|a| !a.command_effects.is_empty()))
+        && (!w.commands.is_empty() || has_command_effects(&w.actions))
     {
         return Err(AdmissionResult::failed(vec![AdmissionError::new(
             "UNSUPPORTED_IR_VERSION",
@@ -178,15 +185,31 @@ pub fn admit_wire(w: &wire::WModule) -> Result<Module, AdmissionResult> {
         )]));
     }
     if w.profile == crate::semantic::types::SemanticProfile::CommandIntents {
-        let raw = serde_json::to_value(w).map_err(|e| {
-            AdmissionResult::failed(vec![AdmissionError::new(
-                "ENCODING_LIMIT",
-                e.to_string(),
-                None,
-            )])
-        })?;
-        wire::checked_wire_lengths(&raw, "$").map_err(decode_failure)?;
+        validate_command_wire_limits(w)?;
     }
+    Ok(())
+}
+
+fn validate_command_wire_limits(w: &wire::WModule) -> Result<(), AdmissionResult> {
+    let raw = serialize_command_wire(w)?;
+    wire::checked_wire_lengths(&raw, "$").map_err(decode_failure)?;
+    Ok(())
+}
+
+fn serialize_command_wire(w: &wire::WModule) -> Result<serde_json::Value, AdmissionResult> {
+    serde_json::to_value(w).map_err(|e| {
+        AdmissionResult::failed(vec![AdmissionError::new(
+            "ENCODING_LIMIT",
+            e.to_string(),
+            None,
+        )])
+    })
+}
+
+/// The single entry point into the semantic IR, shared by JSON decoding and the builder
+/// (research R17).
+pub fn admit_wire(w: &wire::WModule) -> Result<Module, AdmissionResult> {
+    validate_wire_profile(w)?;
     let mut errors = Vec::new();
     let decls = resolve::declarations(w, &mut errors);
     if !errors.is_empty() {

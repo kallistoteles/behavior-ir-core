@@ -561,5 +561,12 @@ pub fn uses_lifecycle(m: &Module) -> bool {
 /// Canonical wire JSON of an admitted module.
 pub fn to_wire_json(m: &Module) -> String {
     // Values are strings, booleans, integers, and nulls only; canonicalization cannot fail.
-    canonical::to_canonical_string(&to_wire_value(m)).unwrap_or_default()
+    m.wire_json
+        .get_or_init(|| {
+            canonical::to_canonical_string(&to_wire_value(m))
+                .unwrap_or_default()
+                .into()
+        })
+        .as_ref()
+        .to_owned()
 }

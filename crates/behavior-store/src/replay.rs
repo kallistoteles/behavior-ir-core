@@ -4,14 +4,15 @@
 //! trusted.
 
 use std::collections::{BTreeMap, BTreeSet};
+use std::sync::{Arc, Weak};
 
 use behavior_core::migration::{Migration, SourceEntity, apply_migration};
 use behavior_core::semantic::module::Module;
 use serde_json::Value as Json;
 
 use crate::documents::{
-    Divergence, EntityKey, EntityVersion, R, RefChange, RemovedEntity, ReplayReport, SchemaRef,
-    StateRef, StoreError, TAG_REPLAY_REPORT, TransitionRecord,
+    CheckedReplayRecord, Divergence, EntityKey, EntityVersion, R, RefChange, RemovedEntity,
+    ReplayReport, SchemaRef, StateRef, StoreError, TAG_REPLAY_REPORT, TransitionRecord,
 };
 use crate::muhash::Accumulator;
 use crate::store::{Store, references_of, transition_hash};
@@ -24,7 +25,7 @@ fn backend_err(e: BackendError) -> StoreError {
 impl<B: Backend> Store<B> {
     /// The transition records from state `from` to state `to`, in order.
     pub fn transitions(&self, from: &StateRef, to: &StateRef) -> R<Vec<TransitionRecord>> {
-        validate_range(self, from, to)?;
+        validate_range(self, from, to, None)?;
         let mut out = Vec::new();
         for pos in positions(from.position, to.position) {
             let r = self
@@ -50,9 +51,47 @@ fn positions(from: u64, to: u64) -> impl Iterator<Item = u64> {
         .flat_map(move |first| first..=to)
 }
 
+// Keep only a bounded set of successful v2 action checks in one replay call.
+// Weak owners neither extend an archive record's lifetime nor admit equal
+// positions, submitted hashes, or freshly constructed copies as cache hits.
+const REPLAY_ACTION_CHECK_LIMIT: usize = 1024;
+
+struct ValidatedReplayAction {
+    record: Weak<TransitionRecord>,
+    hash: String,
+}
+
+impl ValidatedReplayAction {
+    fn into_hash_for(self, actual: &Arc<TransitionRecord>) -> Option<String> {
+        self.record
+            .upgrade()
+            .filter(|validated| Arc::ptr_eq(validated, actual))
+            .map(|_| self.hash)
+    }
+}
+
+enum ReplayActionCheck<'a> {
+    ReusedHash(String),
+    Fresh(CheckedReplayRecord<'a>),
+}
+
+impl ReplayActionCheck<'_> {
+    fn hash(self) -> R<String> {
+        match self {
+            Self::ReusedHash(hash) => Ok(hash),
+            Self::Fresh(checked) => checked.hash(),
+        }
+    }
+}
+
 // Shared semantic-history validation, including empty ranges and original
 // immutable governance. A backend's cached head cannot authenticate its own data.
-fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) -> R<()> {
+fn validate_range<B: Backend>(
+    store: &Store<B>,
+    from: &StateRef,
+    to: &StateRef,
+    mut actions: Option<&mut BTreeMap<u64, ValidatedReplayAction>>,
+) -> R<()> {
     let head = store
         .backend()
         .head()
@@ -75,16 +114,23 @@ fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) 
     }
     let mut parent = store.history_with_head(0, &head)?;
     for position in 1..=to.position {
-        let event = store
-            .backend()
-            .record(position)
-            .map_err(backend_err)?
-            .ok_or_else(|| StoreError::Backend(format!("record {position} missing")))?;
-        event.check_kind().map_err(|e| StoreError::HistoryInvalid {
-            position,
-            kind: "chain",
-            message: e.to_string(),
-        })?;
+        let event = if actions.is_some() {
+            store.backend().record_for_data_replay(position)
+        } else {
+            store
+                .backend()
+                .record(position)
+                .map(|event| event.map(Arc::new))
+        }
+        .map_err(backend_err)?
+        .ok_or_else(|| StoreError::Backend(format!("record {position} missing")))?;
+        let checked = event
+            .check_for_replay()
+            .map_err(|e| StoreError::HistoryInvalid {
+                position,
+                kind: "chain",
+                message: e.to_string(),
+            })?;
         if event.evaluated_against != event.committed_on {
             return Err(StoreError::HistoryInvalid {
                 position,
@@ -103,9 +149,14 @@ fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) 
                 message: "history chain/parent/position differs".into(),
             });
         }
-        validate_archived_event(store, &event).map_err(|e| StoreError::HistoryInvalid {
+        validate_archived_event(store, &checked).map_err(|e| StoreError::HistoryInvalid {
             position,
             kind: "record",
+            message: e.to_string(),
+        })?;
+        let hash = checked.hash().map_err(|e| StoreError::HistoryInvalid {
+            position,
+            kind: "chain",
             message: e.to_string(),
         })?;
         parent = crate::documents::HistoryRef {
@@ -113,17 +164,26 @@ fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) 
             store: parent.store,
             state: event.result_state.state.clone(),
             position,
-            record: event.hash().map_err(|e| StoreError::HistoryInvalid {
-                position,
-                kind: "chain",
-                message: e.to_string(),
-            })?,
+            record: hash,
         };
         parent.validate().map_err(|e| StoreError::HistoryInvalid {
             position,
             kind: "state",
             message: e.to_string(),
         })?;
+        if checked.action_digest().is_some()
+            && position > from.position
+            && let Some(actions) = actions.as_deref_mut()
+            && actions.len() < REPLAY_ACTION_CHECK_LIMIT
+        {
+            actions.insert(
+                position,
+                ValidatedReplayAction {
+                    record: Arc::downgrade(&event),
+                    hash: parent.record.clone(),
+                },
+            );
+        }
     }
     let start = store.history_with_head(from.position, &head)?;
     let end = store.history_with_head(to.position, &head)?;
@@ -144,10 +204,14 @@ fn validate_range<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef) 
 // verifier attestations. It does not independently derive semantic obligations;
 // live commit additionally derives current semantic obligations; Behavior replay
 // independently reproduces runtime meaning under the recorded historical profile.
-fn validate_archived_event<B: Backend>(store: &Store<B>, event: &TransitionRecord) -> R<()> {
+fn validate_archived_event<B: Backend>(
+    store: &Store<B>,
+    checked: &CheckedReplayRecord<'_>,
+) -> R<()> {
     use behavior_verify::governance::trusted::{
         GovernanceCandidate, validate_archived_authorization,
     };
+    let event = checked.record();
     let genesis = store.genesis()?;
     if event.evidence_policy != genesis.evidence_policy.hash()? {
         return Err(StoreError::EvidenceMismatch(
@@ -172,8 +236,12 @@ fn validate_archived_event<B: Backend>(store: &Store<B>, event: &TransitionRecor
                 "bundle/event store or parent differs".into(),
             ));
         }
+        let digest = match checked.action_digest() {
+            Some(hash) => hash.to_owned(),
+            None => bundle.hash()?,
+        };
         (
-            bundle.hash()?,
+            digest,
             candidate,
             bundle.evidence.as_ref(),
             bundle.authorization_context.as_ref(),
@@ -410,7 +478,8 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
     };
     let fail =
         |rep: Report, pos: u64, kind: &str, e: String| rep.diverged(pos, kind, String::new(), e);
-    let integrity = validate_range(store, from, to);
+    let mut actions = BTreeMap::new();
+    let integrity = validate_range(store, from, to, Some(&mut actions));
     if let Err(e) = &integrity
         && !matches!(e,StoreError::HistoryInvalid {position,..} if *position>from.position && *position<=to.position)
     {
@@ -455,7 +524,7 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
         Err(e) => return fail(rep, from.position, "chain", e.to_string()),
     };
     for pos in positions(from.position, to.position) {
-        let rec = match store.backend().record(pos) {
+        let rec = match store.backend().record_for_data_replay(pos) {
             Ok(Some(r)) => r,
             Ok(None) => {
                 return rep.diverged(pos, "chain", format!("record {pos}"), "missing".into());
@@ -481,17 +550,35 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
                 format!("{:?}", rec.committed_on),
             );
         }
-        if let Err(e) = rec.check_kind() {
-            return rep.diverged(pos, "record", "a well-formed record".into(), e.to_string());
-        }
-        if let Err(e) = validate_archived_event(store, &rec) {
-            return rep.diverged(
-                pos,
-                "record",
-                "a valid complete archived bundle/policy".into(),
-                e.to_string(),
-            );
-        }
+        let reused = actions
+            .remove(&pos)
+            .and_then(|validated| validated.into_hash_for(&rec));
+        let check = if let Some(hash) = reused {
+            // The same immutable v2 action passed kind, archive, candidate and
+            // digest checks under this Store's immutable genesis and identity.
+            ReplayActionCheck::ReusedHash(hash)
+        } else {
+            let checked = match rec.check_for_replay() {
+                Ok(checked) => checked,
+                Err(e) => {
+                    return rep.diverged(
+                        pos,
+                        "record",
+                        "a well-formed record".into(),
+                        e.to_string(),
+                    );
+                }
+            };
+            if let Err(e) = validate_archived_event(store, &checked) {
+                return rep.diverged(
+                    pos,
+                    "record",
+                    "a valid complete archived bundle/policy".into(),
+                    e.to_string(),
+                );
+            }
+            ReplayActionCheck::Fresh(checked)
+        };
         if rec.is_migration() {
             if let Err((kind, expected, found)) =
                 data_migration(store, &rec, pos, &mut content, &mut acc, &mut history)
@@ -530,20 +617,30 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
                 "no commit bundle".into(),
             );
         };
-        let transition = if bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2 {
-            bundle.governance_candidate().map(|c| c.hash().to_string())
-        } else {
-            transition_hash(&bundle.record)
-        };
-        match (bundle.hash(), transition) {
-            (Ok(bh), Ok(th)) if bh == rec.bundle_hash && th == bundle.transition_hash => {}
-            _ => {
-                return rep.diverged(
-                    pos,
-                    "record",
-                    "hashes matching the bundle".into(),
-                    "altered bundle or record".into(),
-                );
+        if let ReplayActionCheck::Fresh(checked) = &check {
+            let (bundle_digest, transition) = match checked.action_digest() {
+                // The v2 bundle hash already compared the candidate identity
+                // against this exact bundle's transition_hash.
+                Some(hash) => (Ok(hash.to_owned()), Ok(bundle.transition_hash.clone())),
+                None => {
+                    let transition = if bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2 {
+                        bundle.governance_candidate().map(|c| c.hash().to_string())
+                    } else {
+                        transition_hash(&bundle.record)
+                    };
+                    (bundle.hash(), transition)
+                }
+            };
+            match (bundle_digest, transition) {
+                (Ok(bh), Ok(th)) if bh == rec.bundle_hash && th == bundle.transition_hash => {}
+                _ => {
+                    return rep.diverged(
+                        pos,
+                        "record",
+                        "hashes matching the bundle".into(),
+                        "altered bundle or record".into(),
+                    );
+                }
             }
         }
         // Apply the write set.
@@ -730,7 +827,7 @@ pub fn replay_data<B: Backend>(store: &Store<B>, from: &StateRef, to: &StateRef)
                 format!("{:?}", rec.result_state),
             );
         }
-        link = match rec.hash() {
+        link = match check.hash() {
             Ok(h) => h,
             Err(e) => return fail(rep, pos, "chain", e.to_string()),
         };
@@ -847,18 +944,25 @@ fn data_migration<B: Backend>(
             .get(t)
             .is_some_and(|d| current.declarations.get(t) != Some(d))
     };
-    let expected: BTreeSet<EntityKey> = content
-        .keys()
-        .filter(|k| changed(&k.entity))
-        .cloned()
-        .collect();
-    let written: BTreeSet<EntityKey> = rec.new_versions.iter().map(|v| v.key()).collect();
-    if expected != written {
+    let expected = content.keys().filter(|k| changed(&k.entity));
+    let mut written = BTreeMap::new();
+    for version in &rec.new_versions {
+        // Keep the first row for the candidate projection, as the original
+        // linear lookup did. The later validation still visits every row.
+        written
+            .entry((&version.entity, &version.id))
+            .or_insert(version);
+    }
+    if !expected
+        .clone()
+        .map(|key| (&key.entity, &key.id))
+        .eq(written.keys().copied())
+    {
         return Err((
             "changes",
             format!(
                 "new versions of the {} entities of changed types",
-                expected.len()
+                expected.count()
             ),
             format!("{} new versions", written.len()),
         ));
@@ -888,11 +992,7 @@ fn data_migration<B: Backend>(
         let mut writes = Vec::new();
         let mut entities = Vec::new();
         for old in content.values() {
-            let new = rec
-                .new_versions
-                .iter()
-                .find(|v| v.key() == old.key())
-                .unwrap_or(old);
+            let new = written.get(&(&old.entity, &old.id)).copied().unwrap_or(old);
             let before = old.value.as_object().ok_or((
                 "state",
                 "a typed source entity".into(),
@@ -1575,5 +1675,67 @@ pub fn verify_snapshot<B: Backend>(
         Ok(s) if s == at.state => rep.ok(),
         Ok(s) => rep.diverged(at.position, "state", at.state.clone(), s),
         Err(e) => rep.diverged(at.position, "state", String::new(), e.to_string()),
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod replay_digest_tests {
+    use super::*;
+    use crate::InMemoryBackend;
+    use crate::documents::SeedEntity;
+    use crate::store::genesis_v2_for;
+    use behavior_verify::governance::trusted::EvidencePolicyV2;
+    use serde_json::json;
+
+    #[test]
+    fn archived_action_digest_is_derived_before_comparing_the_claim() {
+        let module = behavior_core::admit(crate::conformance::LEDGER_WIRE).unwrap();
+        let policy = EvidencePolicyV2::from_json(
+            r#"{"format":"behavior.evidence_policy.v2","require":"none","execution_policies":[],"trusted_authorities":[]}"#,
+        )
+        .unwrap();
+        let seed = ["a1", "a2"]
+            .into_iter()
+            .map(|id| SeedEntity {
+                entity: "Account".into(),
+                value: json!({"id":id,"active":true,"balance":"10.00"}),
+            })
+            .collect();
+        let genesis = genesis_v2_for(&module, policy, seed).unwrap();
+        let mut store = Store::create(InMemoryBackend::new(), &module, genesis).unwrap();
+        let bundle = store
+            .evaluate(
+                &module,
+                "transfer",
+                &BTreeMap::from([("from_".into(), "a1".into()), ("to".into(), "a2".into())]),
+                &json!({"amount":"1.00"}),
+                &json!({}),
+                "2026-10-05T12:00:00Z",
+                None,
+            )
+            .unwrap()
+            .bundle
+            .unwrap();
+        let committed = store
+            .commit(&module, &bundle.evaluated_state, &bundle)
+            .unwrap();
+        let event = store.backend().record(1).unwrap().unwrap();
+        let digest = event.bundle.as_ref().unwrap().hash().unwrap();
+        let checked = event.check_for_replay().unwrap();
+        assert_eq!(checked.action_digest(), Some(digest.as_str()));
+        assert_eq!(checked.hash().unwrap(), committed.record_id);
+        assert!(validate_archived_event(&store, &checked).is_ok());
+
+        let mut forged = event;
+        forged.bundle_hash = format!("sha256:{}", "0".repeat(64));
+        let checked = forged.check_for_replay().unwrap();
+        assert_eq!(checked.action_digest(), Some(digest.as_str()));
+        assert_eq!(
+            validate_archived_event(&store, &checked),
+            Err(StoreError::BundleInvalid(
+                "archived bundle hash or time differs".into()
+            ))
+        );
     }
 }

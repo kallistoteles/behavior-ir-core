@@ -1,6 +1,8 @@
 //! Behavior IR core: wire decoding, admission into the semantic IR, content hashing,
 //! deterministic evaluation, decision records, and the capability boundary.
 #![forbid(unsafe_code)]
+#![cfg_attr(core038_analysis, feature(register_tool))]
+#![cfg_attr(core038_analysis, register_tool(verify, aeneas))]
 
 pub mod admit;
 pub mod builder;

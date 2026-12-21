@@ -4,6 +4,7 @@
 
 use super::{R, TrustedError};
 use crate::hashing::{TAG_QUERY_RESULT, document_hash};
+#[cfg(test)]
 use behavior_core::facts::Facts;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value as Json};
@@ -80,12 +81,6 @@ struct Field {
     id: String,
     field: String,
     value: Json,
-}
-
-/// Only checked construction can obtain this owned value. It cannot certify a
-/// later mutation of the public bundle or rewrite the candidate's original claim.
-pub(super) struct ValidatedBundleEvidence {
-    evidence: BundleEvidence,
 }
 
 fn problem(path: &str, cause: impl std::fmt::Display) -> TrustedError {
@@ -230,8 +225,12 @@ fn ordered<T>(items: &[T], path: &str, compare: impl Fn(&T, &T) -> Ordering) -> 
     Ok(())
 }
 
-impl ValidatedBundleEvidence {
-    pub(super) fn from_json(value: &Json) -> R<Self> {
+pub(super) fn validate(value: &Json) -> R<()> {
+    BundleEvidence::from_json(value).map(drop)
+}
+
+impl BundleEvidence {
+    fn from_json(value: &Json) -> R<Self> {
         shape(value)?;
         // The caller already ran strict raw decoding. Retain the canonical value
         // invariant for this private constructor too; raw duplicate detection
@@ -304,12 +303,12 @@ impl ValidatedBundleEvidence {
                 ));
             }
         }
-        Ok(Self { evidence })
+        Ok(evidence)
     }
 
-    pub(super) fn into_facts(self) -> R<Facts> {
-        let mut projected =
-            serde_json::to_value(self.evidence).map_err(|e| problem("read_facts", e))?;
+    #[cfg(test)]
+    fn into_facts(self) -> R<Facts> {
+        let mut projected = serde_json::to_value(self).map_err(|e| problem("read_facts", e))?;
         if let Some(queries) = projected.get_mut("queries").and_then(Json::as_array_mut) {
             for query in queries {
                 // Serialization of the closed typed Query establishes this
@@ -441,7 +440,7 @@ mod tests {
                 },
                 "{id}: adapter observation source"
             );
-            let projected = ValidatedBundleEvidence::from_json(observed)
+            let projected = BundleEvidence::from_json(observed)
                 .unwrap()
                 .into_facts()
                 .unwrap()
@@ -467,12 +466,12 @@ mod tests {
         let (bytes, manifest) = package();
         for case in checked_cases(&bytes, &manifest).unwrap() {
             let mut attempted = case["candidate"]["content"]["read_facts"].clone();
-            let owned = ValidatedBundleEvidence::from_json(&attempted).unwrap();
+            let owned = BundleEvidence::from_json(&attempted).unwrap();
             attempted
                 .as_object_mut()
                 .unwrap()
                 .insert("universe".into(), json!([]));
-            assert!(ValidatedBundleEvidence::from_json(&attempted).is_err());
+            assert!(BundleEvidence::from_json(&attempted).is_err());
             assert_eq!(
                 owned.into_facts().unwrap().to_json(),
                 case["expected_facts"],

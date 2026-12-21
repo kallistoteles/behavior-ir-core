@@ -6,7 +6,7 @@
 use sha2::{Digest, Sha256};
 
 use crate::semantic::expr::{ExprKind, FoldOp, QueryKind, SetOp};
-use crate::semantic::module::{Kind, ParamRole};
+use crate::semantic::module::{Item, Kind, ParamRole};
 use crate::semantic::types::{ArithOp, CmpOp, Hash, Prim, Type};
 use crate::semantic::value::Value;
 use crate::wire::DerivedKind;
@@ -61,6 +61,13 @@ impl Enc {
         self.u32(hs.len());
         for h in hs {
             self.href(h);
+        }
+        self
+    }
+    fn hash_slice(&mut self, hashes: &[Hash]) -> &mut Self {
+        self.u32(hashes.len());
+        for hash in hashes {
+            self.href(hash);
         }
         self
     }
@@ -441,9 +448,9 @@ pub fn action(
 ) -> Hash {
     let mut e = Enc::default();
     params(&mut e, ps);
-    e.refs(pre.iter())
-        .refs(effects.iter())
-        .refs(post.iter())
+    e.hash_slice(pre)
+        .hash_slice(effects)
+        .hash_slice(post)
         .finish(TAG_ACTION)
 }
 
@@ -451,15 +458,17 @@ pub fn action(
 #[derive(Default)]
 struct CheckedEnc(Enc);
 impl CheckedEnc {
-    fn count(&mut self, n: usize) -> Result<&mut Self, crate::commands::CommandError> {
+    fn count(&mut self, n: usize) -> Result<(), crate::commands::CommandError> {
         let n = u64::try_from(n).map_err(|_| crate::commands::encoding_limit())?;
-        self.0.0.extend(crate::commands::checked_count(n)?);
-        Ok(self)
+        self.0
+            .0
+            .extend_from_slice(&crate::commands::checked_count(n)?);
+        Ok(())
     }
-    fn str(&mut self, s: &str) -> Result<&mut Self, crate::commands::CommandError> {
+    fn str(&mut self, s: &str) -> Result<(), crate::commands::CommandError> {
         self.count(s.len())?;
-        self.0.0.extend(s.as_bytes());
-        Ok(self)
+        self.0.0.extend_from_slice(s.as_bytes());
+        Ok(())
     }
     fn href(&mut self, h: &Hash) {
         self.0.href(h);
@@ -524,15 +533,23 @@ impl CheckedEnc {
 
 pub(crate) fn command_declaration(
     name: &str,
-    fields: &[(String, Type)],
+    fields: &[crate::commands::CommandField],
 ) -> Result<Hash, crate::commands::CommandError> {
     let mut e = CheckedEnc::default();
-    e.str(name)?.count(fields.len())?;
-    for (name, ty) in fields {
-        e.str(name)?;
-        e.ty(ty)?;
+    e.str(name)?;
+    e.count(fields.len())?;
+    let mut fields = fields.iter();
+    loop {
+        let Some(field) = fields.next() else {
+            break Ok(e.finish("behavior.command_declaration.v1").0);
+        };
+        if let Err(error) = e.str(&field.name) {
+            break Err(error);
+        }
+        if let Err(error) = e.ty(&field.ty) {
+            break Err(error);
+        }
     }
-    Ok(e.finish("behavior.command_declaration.v1").0)
 }
 pub(crate) fn command_emission(
     declaration: &Hash,
@@ -556,11 +573,18 @@ pub(crate) fn command_intent(
     let mut e = CheckedEnc::default();
     e.href(declaration);
     e.count(fields.len())?;
-    for (n, t, v) in fields {
-        e.str(n)?;
-        e.value(t, v)?;
+    let mut fields = fields.iter();
+    loop {
+        let Some((name, ty, value)) = fields.next() else {
+            break Ok(e.finish("behavior.command_intent.v1"));
+        };
+        if let Err(error) = e.str(name) {
+            break Err(error);
+        }
+        if let Err(error) = e.value(ty, value) {
+            break Err(error);
+        }
     }
-    Ok(e.finish("behavior.command_intent.v1"))
 }
 pub(crate) fn action_v2(
     ps: &[(String, ParamRole, Type)],
@@ -582,7 +606,8 @@ pub(crate) fn module_v2(
     entries: &std::collections::BTreeMap<(Kind, String), Hash>,
 ) -> Result<Hash, crate::commands::CommandError> {
     let mut e = CheckedEnc::default();
-    e.str("0.8")?.count(entries.len())?;
+    e.str("0.8")?;
+    e.count(entries.len())?;
     for ((k, n), h) in entries {
         e.0.u8(*k as u8);
         e.str(n)?;
@@ -604,22 +629,80 @@ pub enum ProjectionItem<'a> {
     Derived(&'a str, &'a Hash),
 }
 
+fn projection_finish_header(mut enc: Enc, entity: &str, count: usize) -> Enc {
+    enc.str(entity);
+    enc.u32(count);
+    enc
+}
+
+fn projection_query_header(hash: &Hash, entity: &str, count: usize) -> Enc {
+    let mut enc = Enc::default();
+    enc.u8(0);
+    enc.href(hash);
+    projection_finish_header(enc, entity, count)
+}
+
+fn projection_param_header(name: &str, entity: &str, count: usize) -> Enc {
+    let mut enc = Enc::default();
+    enc.u8(1);
+    enc.str(name);
+    projection_finish_header(enc, entity, count)
+}
+
+fn projection_header(over: ProjectionSource<'_>, entity: &str, count: usize) -> Enc {
+    match over {
+        ProjectionSource::Query(hash) => projection_query_header(hash, entity, count),
+        ProjectionSource::Param(name) => projection_param_header(name, entity, count),
+    }
+}
+
+fn projection_field(mut enc: Enc, name: &str) -> Enc {
+    enc.u8(0);
+    enc.str(name);
+    enc
+}
+
+fn projection_derived(mut enc: Enc, name: &str, hash: &Hash) -> Enc {
+    enc.u8(1);
+    enc.str(name);
+    enc.href(hash);
+    enc
+}
+
 /// A projection (feature 010): its source, entity type and items in order. The member variable's
 /// name is not part of it (like lambda parameter names).
 pub fn projection(over: ProjectionSource<'_>, entity: &str, items: &[ProjectionItem<'_>]) -> Hash {
-    let mut e = Enc::default();
-    match over {
-        ProjectionSource::Query(h) => e.u8(0).href(h),
-        ProjectionSource::Param(p) => e.u8(1).str(p),
-    };
-    e.str(entity).u32(items.len());
+    let mut enc = projection_header(over, entity, items.len());
     for item in items {
-        match item {
-            ProjectionItem::Field(f) => e.u8(0).str(f),
-            ProjectionItem::Derived(n, h) => e.u8(1).str(n).href(h),
+        enc = match item {
+            ProjectionItem::Field(name) => projection_field(enc, name),
+            ProjectionItem::Derived(name, hash) => projection_derived(enc, name, hash),
         };
     }
-    e.finish(TAG_PROJECTION)
+    enc.finish(TAG_PROJECTION)
+}
+
+fn admitted_projection_item(enc: Enc, item: &Item) -> Enc {
+    match item {
+        Item::Field(name) => projection_field(enc, name.as_str()),
+        Item::Derived { name, target } => projection_derived(enc, name.as_str(), target),
+    }
+}
+
+fn admitted_projection_body(over: ProjectionSource<'_>, entity: &str, items: &[Item]) -> Enc {
+    let mut enc = projection_header(over, entity, items.len());
+    for item in items {
+        enc = admitted_projection_item(enc, item);
+    }
+    enc
+}
+
+pub(crate) fn admitted_projection(
+    over: ProjectionSource<'_>,
+    entity: &str,
+    items: &[Item],
+) -> Hash {
+    admitted_projection_body(over, entity, items).finish(TAG_PROJECTION)
 }
 
 /// The body of a read, for hashing: a value expression's hash or a projection's hash.

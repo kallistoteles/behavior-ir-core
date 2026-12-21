@@ -35,5 +35,54 @@ case_ example_module 1 scripts/z.sh 'python3 -m examples.invoice.run'
 case_ example_dir 1 docs/z.md 'see examples/lab_reads/model.py'
 case_ allow_listed 0 specs/011-core-ecosystem-split/plan.md 'python/behavior stays in the ecosystem'
 
+# A control traps *before* the shell can stat a protected artifact. These are
+# only manifest entries: no protected fixture file is created or accessed.
+mkdir -p "$tmp/protected/crates/a/src"
+printf '%s\n' '// harmless core source' >"$tmp/protected/crates/a/src/lib.rs"
+cat >"$tmp/access-guard" <<'GUARD'
+set -T
+trap 'case "/${f-}/" in
+  */parameters.bin/*|*/compression_prover_key.bin/*)
+    case "$BASH_COMMAND" in
+      "[ -f "*|grep*) echo "protected artifact access attempted" >&2; exit 97 ;;
+    esac ;;
+esac' DEBUG
+GUARD
+printf '%s\n' 'experiments/archive/parameters.bin' \
+  'experiments/archive/compression_prover_key.bin' \
+  'experiments/parameters.bin/child.txt' 'crates/a/src/lib.rs' >"$tmp/protected-files"
+rc=0
+BASH_ENV="$tmp/access-guard" "$here/check-boundary.sh" --root "$tmp/protected" \
+  --files-from "$tmp/protected-files" --no-metadata >"$tmp/out" 2>&1 || rc=$?
+if [ "$rc" -ne 0 ]; then
+  echo "FAIL protected_artifact_preaccess: exit $rc: $(cat "$tmp/out")"
+  failures=$((failures + 1))
+fi
+# A similar-looking source name must still be checked.
+case_ artifact_named_source 1 crates/a/src/parameters.bin.rs 'import behavior._engine'
+
+# A tool/read error is not evidence that no forbidden reference exists.
+mkdir -p "$tmp/grep-bin"
+cat >"$tmp/grep-bin/grep" <<'WRAPPER'
+#!/usr/bin/env bash
+case "${CORE_BOUNDARY_GREP_FAILURE:?}:$1" in
+  selection:-vE|content:-nIE) exit 2 ;;
+esac
+exec "${CORE_BOUNDARY_REAL_GREP:?}" "$@"
+WRAPPER
+chmod +x "$tmp/grep-bin/grep"
+real_grep="$(command -v grep)"
+for mode in selection content; do
+  rc=0
+  printf '%s\n' 'crates/a/src/lib.rs' | \
+    PATH="$tmp/grep-bin:$PATH" CORE_BOUNDARY_REAL_GREP="$real_grep" \
+    CORE_BOUNDARY_GREP_FAILURE="$mode" "$here/check-boundary.sh" \
+    --root "$tmp/protected" --files-from - --no-metadata >"$tmp/out" 2>&1 || rc=$?
+  if [ "$rc" -ne 2 ]; then
+    echo "FAIL grep_${mode}_error: exit $rc, expected 2: $(cat "$tmp/out")"
+    failures=$((failures + 1))
+  fi
+done
+
 if [ "$failures" -ne 0 ]; then echo "test_check_boundary: $failures failed"; exit 1; fi
 echo "test_check_boundary: OK"

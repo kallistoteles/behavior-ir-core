@@ -11,6 +11,7 @@ mod initialization;
 #[cfg(test)]
 mod local_validation;
 mod replay_evidence;
+pub mod session;
 
 use serde_json::{Map, Value as Json, json};
 
@@ -93,7 +94,7 @@ impl<B: Backend> Store<B> {
         module: &Module,
         at: &crate::documents::HistoryRef,
     ) -> R<crate::documents::SnapshotExport> {
-        let versions = self.validated_versions(module, at)?;
+        let (versions, _) = self.versions_for(module, at, DecisionPurpose::Current)?;
         Ok(crate::documents::SnapshotExport {
             format: "behavior.snapshot_export.v1".into(),
             source_history: at.clone(),
@@ -111,20 +112,12 @@ impl<B: Backend> Store<B> {
 
     // Validate content-addressed membership as well as Valid_B(S). The complete
     // keys/version universe is a backend contract; optional indexes are not used.
-    fn validated_versions(
-        &self,
-        module: &Module,
-        at: &crate::documents::HistoryRef,
-    ) -> R<BTreeMap<EntityKey, EntityVersion>> {
-        self.versions_for(module, at, DecisionPurpose::Current)
-    }
-
     fn versions_for(
         &self,
         module: &Module,
         at: &crate::documents::HistoryRef,
         purpose: DecisionPurpose,
-    ) -> R<BTreeMap<EntityKey, EntityVersion>> {
+    ) -> R<(BTreeMap<EntityKey, EntityVersion>, Arc<SeedFacts>)> {
         at.validate()?;
         if self.history_at(at.position)? != *at {
             return Err(StoreError::Contract {
@@ -137,15 +130,13 @@ impl<B: Backend> Store<B> {
             state: at.state.clone(),
             position: at.position,
         };
-        match purpose {
-            DecisionPurpose::Current => {
-                self.validate_snapshot(module, &state, &at_schema)?;
-            }
+        let facts = match purpose {
+            DecisionPurpose::Current => self.validate_snapshot(module, &state, &at_schema)?,
             DecisionPurpose::Historical => {
                 self.snapshot_identity(module, &state, &at_schema)?;
-                self.validate_snapshot_full(module, at.position)?;
+                Arc::new(self.validate_snapshot_full(module, at.position)?)
             }
-        }
+        };
         let mut versions = BTreeMap::new();
         let mut acc = Accumulator::empty();
         for entity in at_schema.declarations.keys() {
@@ -190,15 +181,68 @@ impl<B: Backend> Store<B> {
         if acc.state_id()? != at.state {
             return Err(invalid("snapshot content does not reproduce StateId"));
         }
-        Ok(versions)
+        Ok((versions, facts))
     }
     pub fn current_history(&self) -> R<crate::documents::HistoryRef> {
+        let _document_scope = self.document_scope();
         let head = self.head()?;
         self.history_with_head(head.state_ref.position, &head)
     }
     pub fn history_at(&self, position: u64) -> R<crate::documents::HistoryRef> {
         self.history_with_head(position, &self.head()?)
     }
+    // These are pure results over complete freshly acquired records. Required
+    // backend reads and their error order remain in history_with_head. A hit
+    // compares every record field, including complete nested bundle JSON.
+    fn retained_record_kind(&self, record: &Arc<TransitionRecord>) -> R<()> {
+        if let Ok(cached) = self.history_hashes.lock()
+            && cached
+                .iter()
+                .any(|(value, _)| Arc::ptr_eq(value, record) || value.as_ref() == record.as_ref())
+        {
+            return Ok(());
+        }
+        record.check_kind()
+    }
+    fn retained_record_hash(&self, record: Arc<TransitionRecord>) -> R<String> {
+        if let Ok(mut cached) = self.history_hashes.lock()
+            && let Some((value, digest)) = cached
+                .iter_mut()
+                .find(|(value, _)| Arc::ptr_eq(value, &record) || value.as_ref() == record.as_ref())
+        {
+            // Equal complete content permits retaining this actual read's
+            // immutable owner. Later reads still execute; owner identity can
+            // then establish equality without traversing the same object.
+            *value = Arc::clone(&record);
+            return Ok(digest.clone());
+        }
+        let digest = record.hash()?;
+        self.remember_record_hash(&record, &digest);
+        Ok(digest)
+    }
+    fn remember_record_hash(&self, record: &Arc<TransitionRecord>, digest: &str) {
+        if let Ok(mut cached) = self.history_hashes.lock()
+            && !cached
+                .iter()
+                .any(|(value, _)| Arc::ptr_eq(value, record) || value.as_ref() == record.as_ref())
+        {
+            if cached.len() == 2 {
+                cached.remove(0);
+            }
+            cached.push((Arc::clone(record), digest.to_owned()));
+        }
+    }
+    #[cfg(all(test, target_os = "linux"))]
+    pub(crate) fn hash_transition(&self, record: TransitionRecord) -> R<HashedTransition> {
+        let record = Arc::new(record);
+        let hash = self.retained_record_hash(Arc::clone(&record))?;
+        Ok(HashedTransition {
+            record,
+            hash,
+            journal_text: None,
+        })
+    }
+
     pub(crate) fn history_with_head(
         &self,
         position: u64,
@@ -240,10 +284,10 @@ impl<B: Backend> Store<B> {
         } else {
             let event = self
                 .backend
-                .record(position)
+                .record_shared(position)
                 .map_err(backend_err)?
                 .ok_or_else(|| invalid("committed history event missing"))?;
-            event.check_kind()?;
+            self.retained_record_kind(&event)?;
             if event.position != position
                 || event.result_state.position != position
                 || event.committed_on.position.checked_add(1) != Some(position)
@@ -253,16 +297,20 @@ impl<B: Backend> Store<B> {
             let previous = if position == 1 {
                 self.store_id.clone()
             } else {
-                self.backend
-                    .record(position - 1)
-                    .map_err(backend_err)?
-                    .ok_or_else(|| invalid("history parent missing"))?
-                    .hash()?
+                self.retained_record_hash(
+                    self.backend
+                        .record_shared(position - 1)
+                        .map_err(backend_err)?
+                        .ok_or_else(|| invalid("history parent missing"))?,
+                )?
             };
             if event.previous_record != previous {
                 return Err(invalid("history parent hash differs"));
             }
-            (event.result_state.state.clone(), event.hash()?)
+            (
+                event.result_state.state.clone(),
+                self.retained_record_hash(event)?,
+            )
         };
         let history = crate::documents::HistoryRef {
             format: "behavior.history_ref.v1".into(),
@@ -344,7 +392,7 @@ impl<B: Backend> Store<B> {
                 "migration source schema or exact resolved behavior pair differs",
             ));
         }
-        let parent_versions = self.versions_for(source, &history, purpose)?;
+        let (parent_versions, _) = self.versions_for(source, &history, purpose)?;
         let entities = parent_versions
             .values()
             .map(|v| behavior_core::migration::SourceEntity {
@@ -438,15 +486,19 @@ impl<B: Backend> Store<B> {
                     code: "HISTORY_POSITION_EXHAUSTED",
                     message: "history position cannot advance".into(),
                 })?;
-        let existing = if v2 {
-            self.backend.record(next).map_err(backend_err)?
-        } else {
-            None
-        };
-        let historical = existing
-            .as_ref()
-            .and_then(|event| event.migration.as_ref())
-            .is_some_and(|bundle| bundle.candidate.as_ref() == Some(&prepared.candidate.as_json()));
+        let existing = self.backend.record_shared(next).map_err(backend_err)?;
+        let historical = existing.as_ref().is_some_and(|event| {
+            event.migration.as_ref().is_some_and(|bundle| {
+                if v2 {
+                    bundle.candidate.as_ref() == Some(&prepared.candidate.as_json())
+                } else {
+                    bundle.format.is_none()
+                        && bundle.migration_hash == migration.hash()
+                        && event.committed_on == prepared.history.state_ref()
+                        && event.previous_record == prepared.history.record
+                }
+            })
+        });
         let again = self.prepare_migration_for(
             source,
             target,
@@ -469,7 +521,7 @@ impl<B: Backend> Store<B> {
             .map(|e| crate::documents::CommitEvidence::Trusted(Box::new(e)));
         // Recovery uses the original archived context and event, even after later commits.
         if v2
-            && let Some(event) = existing
+            && let Some(event) = existing.as_ref()
             && let Some(mb) = event.migration.as_ref()
             && mb.candidate.as_ref() == Some(&prepared.candidate.as_json())
         {
@@ -478,6 +530,7 @@ impl<B: Backend> Store<B> {
                 || event.previous_record != prepared.history.record
                 || event.committed_on != prepared.history.state_ref()
                 || event.bundle_hash != mb.hash()?
+                || mb.commit_time != prepared.commit_time
             {
                 return Err(invalid(
                     "migration recovery differs from the original complete event",
@@ -491,12 +544,33 @@ impl<B: Backend> Store<B> {
                 q.as_ref(),
                 &mb.commit_time,
             )?;
+            let parent_head =
+                self.migration_parent_head(&prepared.history, &again.parent_versions)?;
+            let (expected, _) = self.migration_products(
+                migration,
+                source,
+                target,
+                &parent_head,
+                &again.parent_versions,
+                again.outcome,
+                &prepared.commit_time,
+                None,
+                Some((
+                    prepared.candidate.as_json(),
+                    mb.evidence.clone(),
+                    mb.authorization_context.clone(),
+                    auth.clone(),
+                )),
+            )?;
+            if expected != **event {
+                return Err(invalid("migration recovery complete publication differs"));
+            }
             if auth != event.authorization || self.history_at(next)?.record != event.hash()? {
                 return Err(invalid("migration recovered authorization/history differs"));
             }
             return Ok(Committed {
                 record_id: event.hash()?,
-                result_state: event.result_state,
+                result_state: event.result_state.clone(),
                 already: true,
                 evidence_trust: auth.as_ref().map(|_| "authenticated"),
             });
@@ -511,13 +585,51 @@ impl<B: Backend> Store<B> {
             if evidence.is_some() {
                 return Err(invalid("trusted evidence cannot be used in legacy history"));
             }
-            if self.current_history()? != prepared.history {
+            if historical && let Some(event) = existing.as_ref() {
+                let parent_head =
+                    self.migration_parent_head(&prepared.history, &again.parent_versions)?;
+                let (expected, _) = self.migration_products(
+                    migration,
+                    source,
+                    target,
+                    &parent_head,
+                    &again.parent_versions,
+                    again.outcome,
+                    &prepared.commit_time,
+                    None,
+                    None,
+                )?;
+                if expected != **event || self.history_at(next)?.record != event.hash()? {
+                    return Err(invalid("migration recovery complete publication differs"));
+                }
+                return Ok(Committed {
+                    record_id: event.hash()?,
+                    result_state: event.result_state.clone(),
+                    already: true,
+                    evidence_trust: None,
+                });
+            }
+            let head = self.head()?;
+            if self.history_with_head(head.state_ref.position, &head)? != prepared.history {
                 return Err(StoreError::Contract {
                     code: "HISTORY_CONFLICT",
                     message: "prepared migration parent changed".into(),
                 });
             }
-            return self.migrate(migration, source, target, &prepared.commit_time, None);
+            // Keep the checked parent through publication. Calling migrate here
+            // would capture another head and could silently rebase the operation
+            // after a cooperating writer advanced the journal.
+            return self.commit_migration_outcome(
+                migration,
+                source,
+                target,
+                &head,
+                &again.parent_versions,
+                again.outcome,
+                &prepared.commit_time,
+                None,
+                None,
+            );
         }
         let head = self.head()?;
         if self.history_with_head(head.state_ref.position, &head)? != prepared.history {
@@ -633,6 +745,35 @@ pub struct Committed {
     pub evidence_trust: Option<&'static str>,
 }
 
+/// An immutable record paired with the result of its successful hash check.
+/// Only Store constructs this value. It conveys no authority to publish.
+#[doc(hidden)]
+pub struct HashedTransition {
+    record: Arc<TransitionRecord>,
+    hash: String,
+    #[cfg(target_os = "linux")]
+    journal_text: Option<String>,
+}
+
+impl HashedTransition {
+    pub fn record(&self) -> &TransitionRecord {
+        &self.record
+    }
+
+    pub fn hash(&self) -> &str {
+        &self.hash
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn journal_text(&self) -> Option<&str> {
+        self.journal_text.as_deref()
+    }
+
+    pub(crate) fn shared_record(&self) -> Arc<TransitionRecord> {
+        Arc::clone(&self.record)
+    }
+}
+
 /// Engine-owned store semantics over any [`Backend`]. The genesis and the store identity never
 /// change, so they are read and hashed once (a commit's cost must not grow with the seed).
 pub struct Store<B: Backend> {
@@ -643,6 +784,11 @@ pub struct Store<B: Backend> {
     genesis_schema: SchemaRef,
     /// Engine-owned evidence, bounded to one immutable snapshot. Not part of persistence.
     validated: Mutex<Option<ValidatedSnapshot>>,
+    /// At most two complete records and their successfully computed pure hashes.
+    /// Required reads still execute; no persisted or semantic validity authority.
+    history_hashes: Mutex<Vec<(Arc<TransitionRecord>, String)>>,
+    /// Successful pure document normalization only; independent of validity and backend state.
+    candidate_memo: crate::documents::candidate_memo::Shared,
 }
 
 // Certificates are private reconstructible evidence for the corrected validator.
@@ -1069,6 +1215,8 @@ impl<B: Backend> Store<B> {
         Ok(Self {
             backend,
             validated: Mutex::new(None),
+            history_hashes: Mutex::new(Vec::new()),
+            candidate_memo: crate::documents::candidate_memo::new(),
             genesis_schema: genesis_schema_of(&genesis, &store_id),
             genesis: Arc::new(genesis),
             store_id,
@@ -1126,6 +1274,11 @@ impl<B: Backend> Store<B> {
         // Caller access can change storage outside the engine's validity derivation.
         *self.validated.get_mut().unwrap_or_else(|p| p.into_inner()) = None;
         self.validated.clear_poison();
+        self.history_hashes
+            .get_mut()
+            .unwrap_or_else(|p| p.into_inner())
+            .clear();
+        self.history_hashes.clear_poison();
         &mut self.backend
     }
 
@@ -1178,7 +1331,7 @@ impl<B: Backend> Store<B> {
     fn previous_schema(&self, s: &SchemaRef) -> R<SchemaRef> {
         let rec = self
             .backend
-            .record(s.since)
+            .record_shared(s.since)
             .map_err(backend_err)?
             .ok_or_else(|| StoreError::Backend(format!("record {} missing", s.since)))?;
         match &rec.migration {
@@ -1239,13 +1392,16 @@ impl<B: Backend> Store<B> {
         } else {
             let record = self
                 .backend
-                .record(at.position)
+                .record_shared(at.position)
                 .map_err(backend_err)?
                 .ok_or_else(|| invalid("snapshot history record missing"))?;
             if record.position != at.position || record.result_state != *at {
                 return Err(invalid("snapshot history does not match state reference"));
             }
-            record.hash()?
+            // The complete record was freshly read and its position/state were
+            // checked above. Reuse only an equal complete record's successful
+            // pure hash; required reads and their error order remain unchanged.
+            self.retained_record_hash(record)?
         };
         Ok(SnapshotIdentity {
             history: crate::documents::HistoryRef {
@@ -1259,6 +1415,14 @@ impl<B: Backend> Store<B> {
             behavior: behavior_core::serialize::to_wire_json(module),
             validation_profile: CURRENT_VALIDATION_PROFILE,
         })
+    }
+
+    fn document_scope(&self) -> crate::documents::candidate_memo::Scope {
+        #[cfg(test)]
+        if incremental::reference_enabled() {
+            return crate::documents::candidate_memo::scope(None);
+        }
+        crate::documents::candidate_memo::scope(Some(&self.candidate_memo))
     }
 
     fn validation_cache(&self) -> R<std::sync::MutexGuard<'_, Option<ValidatedSnapshot>>> {
@@ -1320,6 +1484,43 @@ impl<B: Backend> Store<B> {
             cached.checked.clone(),
         ))
     }
+    /// Original-response reconstruction can reuse only this resident execution
+    /// at the complete known parent and exact source/profile. No backend result
+    /// or persisted flag constructs the private checked epoch. This is not a
+    /// current-head/acceptance check; ordinary commit/CAS still performs those.
+    fn capture_invocation_provenance(
+        &self,
+        module: &Module,
+        parent: &crate::documents::HistoryRef,
+        original: &behavior_core::invocation::InvocationRecord,
+    ) -> R<(String, crate::recovery::RecoveryProvenance)> {
+        let observation = original.to_json_string();
+        let behavior = behavior_core::serialize::to_wire_json(module);
+        let retained = self.validated.lock().ok().and_then(|cache| {
+            let cached = cache.as_ref()?;
+            if cached.identity.history != *parent
+                || cached.identity.behavior != behavior
+                || cached.identity.validation_profile != CURRENT_VALIDATION_PROFILE
+            {
+                return None;
+            }
+            Some((
+                Arc::clone(cached.prepared.as_ref()?),
+                cached.checked.clone()?,
+            ))
+        });
+        let provenance = crate::recovery::RecoveryProvenance::capture(
+            module,
+            original,
+            &observation,
+            behavior,
+            retained
+                .as_ref()
+                .map(|(parent, hint)| (parent.as_ref(), hint)),
+        )?;
+        Ok((observation, provenance))
+    }
+
     fn retain_checked(
         &self,
         snapshot: &Arc<SeedFacts>,
@@ -1399,10 +1600,10 @@ impl<B: Backend> Store<B> {
         }
         let rec = self
             .backend
-            .record(position + 1)
+            .record_shared(position + 1)
             .map_err(backend_err)?
             .ok_or_else(|| StoreError::Backend(format!("record {} missing", position + 1)))?;
-        Ok(rec.committed_on)
+        Ok(rec.committed_on.clone())
     }
 
     /// The version of `key` valid at state `at` of this store.
@@ -1961,9 +2162,48 @@ impl<B: Backend> Store<B> {
             authorization_context: None,
         };
         if v2 {
-            bundle.transition_hash = bundle.governance_candidate()?.hash().into();
+            bundle.transition_hash = bundle.governance_candidate_shared()?.hash().into();
         }
         Ok(bundle)
+    }
+
+    /// Prepare a raw host invocation using Core's existing document decoder.
+    /// Only a successfully decoded, ALLOW action at the current head gets a bundle.
+    pub fn invoke_document(
+        &self,
+        module: &Module,
+        text: &str,
+        commit_time: &str,
+        evidence: Option<Evidence>,
+        at: Option<&StateRef>,
+    ) -> R<Invocation> {
+        let _document_scope = self.document_scope();
+        let head = self.head()?;
+        let at = at.cloned().unwrap_or(head.state_ref);
+        if self.state_at(at.position)? != at {
+            return Err(invalid("invocation position is not a state of this store"));
+        }
+        self.bind_schema(module, at.position)?;
+        match behavior_core::invocation::prepare_invocation(
+            module,
+            text,
+            &data_version(&self.store_id, &at),
+        )
+        .map_err(|e| invalid(e.to_string()))?
+        {
+            Err(record) => Ok(Invocation {
+                record,
+                bundle: None,
+            }),
+            Ok(requested) => self.invoke_mode(
+                module,
+                &requested,
+                commit_time,
+                evidence,
+                Some(&at),
+                ExecutionMode::Fresh,
+            ),
+        }
     }
 
     pub fn invoke_intent(
@@ -2044,6 +2284,7 @@ impl<B: Backend> Store<B> {
         at: Option<&StateRef>,
         mode: ExecutionMode<'_>,
     ) -> R<Invocation> {
+        let _document_scope = self.document_scope();
         use behavior_core::invocation::{capability_params, invoke_resolved, refusal_record};
         let head = self.head()?;
         let at = at.cloned().unwrap_or_else(|| head.state_ref.clone());
@@ -2119,7 +2360,22 @@ impl<B: Backend> Store<B> {
             position: at.position,
         };
         let (record, observed) = match mode {
-            ExecutionMode::Fresh | ExecutionMode::Replay => {
+            ExecutionMode::Fresh => {
+                if let Some((prepared, _)) = self.prepared_for(&snapshot) {
+                    let (record, observed, checked) =
+                        behavior_core::invocation::invoke_resolved_prepared(
+                            module, resolved, &facts, &prepared,
+                        )
+                        .map_err(|e| invalid(e.to_string()))?;
+                    if let Some(checked) = checked {
+                        self.retain_checked(&snapshot, checked);
+                    }
+                    (record, observed)
+                } else {
+                    invoke_resolved(module, resolved, &facts).map_err(|e| invalid(e.to_string()))?
+                }
+            }
+            ExecutionMode::Replay => {
                 invoke_resolved(module, resolved, &facts).map_err(|e| invalid(e.to_string()))?
             }
             ExecutionMode::ArchivedRead(profile) => {
@@ -2182,6 +2438,7 @@ impl<B: Backend> Store<B> {
         bundle: &CommitBundle,
         context: Option<&behavior_verify::governance::trusted::AuthorizationContextV2>,
     ) -> R<Committed> {
+        let _document_scope = self.document_scope();
         let v2 = self.genesis.evidence_policy.as_trusted().is_some();
         if v2 != (bundle.format == crate::documents::TAG_COMMIT_BUNDLE_V2) {
             return Err(invalid("bundle/genesis format pairing differs"));
@@ -2208,7 +2465,7 @@ impl<B: Backend> Store<B> {
         }
         if bundle.transition_hash
             != if v2 {
-                bundle.governance_candidate()?.hash().to_string()
+                bundle.governance_candidate_shared()?.hash().to_string()
             } else {
                 transition_hash(&bundle.record)?
             }
@@ -2236,7 +2493,10 @@ impl<B: Backend> Store<B> {
                 message: "history position cannot advance".into(),
             })?;
         // 1. Idempotency: a transition evaluated at p can only have become record p + 1.
-        if let Some(r) = self.backend.record(next_position).map_err(backend_err)?
+        if let Some(r) = self
+            .backend
+            .record_shared(next_position)
+            .map_err(backend_err)?
             && r.committed_on == *parent
             && r.bundle
                 .as_ref()
@@ -2292,7 +2552,7 @@ impl<B: Backend> Store<B> {
                 check_reproduced_decision_evidence(
                     module,
                     &original.record,
-                    &original.governance_candidate()?,
+                    original.governance_candidate_shared()?.as_ref(),
                     &genesis,
                     original.evidence.as_ref(),
                     original
@@ -2423,7 +2683,7 @@ impl<B: Backend> Store<B> {
         }
         let evidence_policy = genesis.evidence_policy.hash()?;
         let authorization = if v2 {
-            let candidate = bundle.governance_candidate()?;
+            let candidate = bundle.governance_candidate_shared()?;
             let identity = check_trusted_evidence(
                 &behavior_verify::governance::trusted::GovernanceSubject::Module(module),
                 &candidate,
@@ -2613,9 +2873,9 @@ impl<B: Backend> Store<B> {
             position,
             previous_record: head.last_record.clone(),
             kind: if v2 { Some("action".into()) } else { None },
-            bundle: Some(archived_bundle.clone()),
+            bundle: None,
             migration: None,
-            bundle_hash: archived_bundle.hash()?,
+            bundle_hash: String::new(),
             evaluated_against: parent.clone(),
             committed_on: parent.clone(),
             result_state: result_state.clone(),
@@ -2626,7 +2886,18 @@ impl<B: Backend> Store<B> {
             removed,
             ref_changes: ref_changes.clone(),
         };
-        let record_id = record.hash()?;
+        // Retain only the pure digest of this complete immutable event. Later
+        // history queries still acquire and compare actual backend records.
+        let (record, hash, _journal_text) = record.hash_new_action(archived_bundle)?;
+        let record = Arc::new(record);
+        self.remember_record_hash(&record, &hash);
+        let record = HashedTransition {
+            record,
+            hash,
+            #[cfg(target_os = "linux")]
+            journal_text: _journal_text,
+        };
+        let record_id = record.hash().to_owned();
         let (n, d) = acc.normalize()?.to_hex();
         let new_head = Head {
             state_ref: result_state.clone(),
@@ -2639,7 +2910,7 @@ impl<B: Backend> Store<B> {
             module,
             parent,
             &at_schema,
-            &record,
+            record.record(),
             Some((&head.last_record, &record_id)),
         )?;
         // 5. The atomic compare-and-set.
@@ -2647,7 +2918,7 @@ impl<B: Backend> Store<B> {
         versions.extend(created);
         match self
             .backend
-            .commit(
+            .commit_hashed(
                 &head.last_record,
                 &versions,
                 &removals,
@@ -2664,6 +2935,7 @@ impl<B: Backend> Store<B> {
                     result_state,
                     already: false,
                     evidence_trust: record
+                        .record()
                         .authorization
                         .as_ref()
                         .map(|_| if v2 { "authenticated" } else { "structural" }),
@@ -2785,6 +3057,70 @@ impl<B: Backend> Store<B> {
             Option<String>,
         )>,
     ) -> R<Committed> {
+        let authenticated = trusted.is_some();
+        let (record, new_head) = self.migration_products(
+            migration,
+            source,
+            target,
+            head,
+            parent_versions,
+            out,
+            commit_time,
+            legacy_evidence,
+            trusted,
+        )?;
+        let parent = head.state_ref.clone();
+        let result_state = record.result_state.clone();
+        let record_id = new_head.last_record.clone();
+        match self
+            .backend
+            .commit(
+                &head.last_record,
+                &record.new_versions,
+                &[],
+                &record.ref_changes,
+                &record,
+                &new_head,
+            )
+            .map_err(backend_err)?
+        {
+            CasOutcome::Applied => Ok(Committed {
+                record_id,
+                result_state,
+                already: false,
+                evidence_trust: record.authorization.as_ref().map(|_| {
+                    if authenticated {
+                        "authenticated"
+                    } else {
+                        "structural"
+                    }
+                }),
+            }),
+            CasOutcome::HeadMoved => {
+                let now = self.head()?;
+                Err(self.conflict(&now, &parent))
+            }
+        }
+    }
+
+    #[allow(clippy::too_many_arguments, clippy::type_complexity)]
+    fn migration_products(
+        &self,
+        migration: &behavior_core::migration::Migration,
+        source: &Module,
+        target: &Module,
+        head: &Head,
+        parent_versions: &BTreeMap<EntityKey, EntityVersion>,
+        out: behavior_core::migration::Migrated,
+        commit_time: &str,
+        legacy_evidence: Option<&Evidence>,
+        trusted: Option<(
+            Json,
+            Option<crate::documents::CommitEvidence>,
+            Option<Json>,
+            Option<String>,
+        )>,
+    ) -> R<(TransitionRecord, Head)> {
         let parent = head.state_ref.clone();
         let current = self.head_schema(head)?;
         let (_, target_schema) = migration.schemas();
@@ -2924,35 +3260,37 @@ impl<B: Backend> Store<B> {
                 migration_record: record_id.clone(),
             }),
         };
-        match self
-            .backend
-            .commit(
-                &head.last_record,
-                &new_versions,
-                &[],
-                &ref_changes,
-                &record,
-                &new_head,
-            )
-            .map_err(backend_err)?
-        {
-            CasOutcome::Applied => Ok(Committed {
-                record_id,
-                result_state,
-                already: false,
-                evidence_trust: record.authorization.as_ref().map(|_| {
-                    if trusted.is_some() {
-                        "authenticated"
-                    } else {
-                        "structural"
-                    }
-                }),
-            }),
-            CasOutcome::HeadMoved => {
-                let now = self.head()?;
-                Err(self.conflict(&now, &parent))
-            }
+        Ok((record, new_head))
+    }
+
+    /// Reconstructs an immutable original parent for exact publication comparison.
+    /// It grants no current-head authority and is never used for a fresh CAS.
+    fn migration_parent_head(
+        &self,
+        history: &crate::documents::HistoryRef,
+        versions: &BTreeMap<EntityKey, EntityVersion>,
+    ) -> R<Head> {
+        if self.history_at(history.position)? != *history {
+            return Err(invalid(
+                "migration retry parent differs from actual history",
+            ));
         }
+        let schema = self.schema_at_position(history.position)?;
+        let mut acc = Accumulator::empty();
+        for version in versions.values() {
+            acc.insert(&version.content_hash)?;
+        }
+        if acc.state_id()? != history.state {
+            return Err(invalid("migration retry parent content differs"));
+        }
+        let (acc_num, acc_den) = acc.normalize()?.to_hex();
+        Ok(Head {
+            state_ref: history.state_ref(),
+            acc_num,
+            acc_den,
+            last_record: history.record.clone(),
+            schema: (schema.since != 0).then_some(schema),
+        })
     }
 
     /// The governance evidence a migration needs under the store's evidence policy (FR-019b):
@@ -3039,7 +3377,7 @@ impl<B: Backend> Store<B> {
     fn conflict(&self, head: &Head, parent: &StateRef) -> StoreError {
         let mut changed = BTreeSet::new();
         for pos in (parent.position + 1)..=head.state_ref.position {
-            if let Ok(Some(r)) = self.backend.record(pos) {
+            if let Ok(Some(r)) = self.backend.record_shared(pos) {
                 if let Some(b) = &r.bundle {
                     for w in &b.write_set {
                         changed.insert(key(&w.entity, &w.id));
@@ -3119,8 +3457,7 @@ impl<B: Backend> Store<B> {
             return Err(schema_mismatch(at_schema, &schema(module)));
         }
         if matches!(purpose, DecisionPurpose::Current)
-            && (record["record_version"] != "0.8"
-                || record["validation_profile"] != CURRENT_VALIDATION_PROFILE)
+            && !behavior_core::record::has_complete_decision_profile(record)
         {
             return Err(invalid(
                 "live commit requires the current validation profile",
@@ -3195,9 +3532,9 @@ impl<B: Backend> Store<B> {
         let reproduced = if matches!(purpose, DecisionPurpose::Current)
             && let Some((prepared, hint)) = self.prepared_for(&snapshot)
         {
-            behavior_core::record::reproduce_prepared(
+            behavior_core::record::reproduce_prepared_value(
                 module,
-                &record.to_string(),
+                record,
                 &facts,
                 &prepared,
                 hint.as_ref(),
@@ -3207,6 +3544,13 @@ impl<B: Backend> Store<B> {
                 self.retain_checked(&snapshot, checked);
                 result
             })
+        } else if matches!(purpose, DecisionPurpose::Current) {
+            behavior_core::record::reproduce_current_observed_with(
+                module,
+                &record.to_string(),
+                &facts,
+            )
+            .map(|(_, observed)| observed)
         } else {
             behavior_core::record::reproduce_observed_with(module, &record.to_string(), &facts)
                 .map(|(_, observed)| observed)

@@ -9,8 +9,11 @@
 pub mod commands;
 pub mod conformance;
 pub mod documents;
+#[cfg(target_os = "linux")]
+pub mod journal;
 pub mod memory;
 pub mod muhash;
+pub mod recovery;
 pub mod replay;
 pub mod store;
 
@@ -79,6 +82,28 @@ pub trait Backend {
         revision: u64,
     ) -> Result<Option<EntityVersion>, BackendError>;
     fn record(&self, position: u64) -> Result<Option<TransitionRecord>, BackendError>;
+    /// Reads the same complete immutable record with shared ownership. Each
+    /// invocation is still a backend read and grants no validity or acceptance
+    /// authority. The default preserves existing hosts' record/error behavior.
+    /// Consumers needing mutation must create an independent value.
+    fn record_shared(
+        &self,
+        position: u64,
+    ) -> Result<Option<std::sync::Arc<TransitionRecord>>, BackendError> {
+        self.record(position)
+            .map(|record| record.map(std::sync::Arc::new))
+    }
+    /// Internal history replay read. The default retains the original
+    /// `record` call, including an adapter's error behavior. The native
+    /// immutable backends can keep the exact owned record alive across reads.
+    #[doc(hidden)]
+    fn record_for_data_replay(
+        &self,
+        position: u64,
+    ) -> Result<Option<std::sync::Arc<TransitionRecord>>, BackendError> {
+        self.record(position)
+            .map(|record| record.map(std::sync::Arc::new))
+    }
     /// The position at which `key` was removed, if it was (feature 006). Set once, inside the
     /// commit that removes it, and never changed; versions of a removed entity are kept.
     fn removed_at(&self, key: &EntityKey) -> Result<Option<u64>, BackendError>;
@@ -119,4 +144,27 @@ pub trait Backend {
         record: &TransitionRecord,
         new_head: &Head,
     ) -> Result<CasOutcome, BackendError>;
+
+    /// The same compare-and-set with a freshly constructed record and its
+    /// checked digest. Existing hosts receive the original complete call.
+    #[doc(hidden)]
+    #[allow(clippy::too_many_arguments)]
+    fn commit_hashed(
+        &mut self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        record: &store::HashedTransition,
+        new_head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        self.commit(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            record.record(),
+            new_head,
+        )
+    }
 }

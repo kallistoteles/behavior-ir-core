@@ -1,6 +1,7 @@
 //! Private creation evidence. A validated candidate has no authority until the
 //! complete original publication is checked against canonical storage/history.
 use super::*;
+use crate::documents::HistoryRef;
 
 pub(super) struct ValidatedInitialization {
     pub(super) genesis: Genesis,
@@ -133,27 +134,7 @@ impl ValidatedInitialization {
                 return Err(incomplete("published original typed version differs"));
             }
         }
-        for target in &self.versions {
-            let mut actual = store
-                .backend
-                .incoming_at(&target.key(), 0)
-                .map_err(backend_err)?;
-            let mut expected: Vec<_> = self
-                .refs
-                .iter()
-                .filter(|r| r.target == target.key())
-                .map(|r| RefEdge {
-                    entity: r.source.entity.clone(),
-                    id: r.source.id.clone(),
-                    field: r.field.clone(),
-                })
-                .collect();
-            actual.sort();
-            expected.sort();
-            if actual != expected {
-                return Err(incomplete("published original reference relation differs"));
-            }
-        }
+        verify_initial_references(&store.backend, &self.facts)?;
         if store.history_with_head(0, &published.head)?.state_ref() != self.head.state_ref {
             return Err(incomplete(
                 "original history anchor differs from validated seed",
@@ -168,7 +149,25 @@ impl ValidatedInitialization {
     }
 }
 
+fn verify_initial_references<B: Backend>(backend: &B, facts: &SeedFacts) -> R<()> {
+    for target in &facts.keys {
+        let mut actual = backend.incoming_at(target, 0).map_err(backend_err)?;
+        let mut expected = facts.incoming.get(target).cloned().unwrap_or_default();
+        actual.sort_unstable();
+        expected.sort_unstable();
+        if actual != expected {
+            return Err(incomplete("published original reference relation differs"));
+        }
+    }
+    Ok(())
+}
+
 impl<B: Backend> Store<B> {
+    pub(super) fn verify_session_origin(&self, module: &Module, origin: &HistoryRef) -> R<()> {
+        let (_, facts) = self.versions_for(module, origin, DecisionPurpose::Current)?;
+        verify_initial_references(&self.backend, &facts)
+    }
+
     // Immutable Some-genesis is the publication witness. Capture only one head;
     // later commits cannot invalidate fixed-position reads of its history.
     pub(super) fn inspect_publication(&self) -> R<PublishedInitialization> {

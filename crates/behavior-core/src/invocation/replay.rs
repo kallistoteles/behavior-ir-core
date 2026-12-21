@@ -60,7 +60,6 @@ impl ModuleBinding {
 #[derive(Debug, Clone)]
 pub struct PreparedInvocationReplay {
     stored: Json,
-    original_text: String,
     module: ModuleBinding,
 }
 
@@ -74,7 +73,6 @@ pub fn prepare_invocation_replay(
     let stored = decode_replay_record(module, text)?;
     Ok(PreparedInvocationReplay {
         stored,
-        original_text: text.into(),
         module: ModuleBinding::new(module),
     })
 }
@@ -123,12 +121,18 @@ pub struct ReproducedInvocationReplay {
     claims: Vec<ClaimDemand>,
     requests: Vec<ReplayEvidenceRequest>,
     comparison: ReplayResult,
+    diagnostics: Json,
 }
 
 impl ReproducedInvocationReplay {
     pub fn stored(&self) -> &Json {
         &self.stored
     }
+
+    pub(super) fn into_original_parts(self) -> (Json, Json) {
+        (self.stored, self.diagnostics)
+    }
+
     pub fn data_version(&self) -> &str {
         self.stored["data_version"].as_str().unwrap_or_default()
     }
@@ -308,14 +312,31 @@ pub fn reproduce_invocation_replay(
     module: &Module,
     prepared: &PreparedInvocationReplay,
 ) -> Result<ReproducedInvocationReplay, ReplayError> {
+    reproduce_invocation_replay_with(module, prepared, None)
+}
+
+pub(super) fn reproduce_invocation_replay_retained(
+    module: &Module,
+    prepared: &PreparedInvocationReplay,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+    hint: &crate::eval::prepared::CheckedEvaluation,
+) -> Result<ReproducedInvocationReplay, ReplayError> {
+    reproduce_invocation_replay_with(module, prepared, Some((parent, hint)))
+}
+
+fn reproduce_invocation_replay_with(
+    module: &Module,
+    prepared: &PreparedInvocationReplay,
+    retained: Option<(
+        &crate::eval::prepared::PreparedSnapshot,
+        &crate::eval::prepared::CheckedEvaluation,
+    )>,
+) -> Result<ReproducedInvocationReplay, ReplayError> {
     prepared.module.check(module)?;
-    let comparison = replay_document(module, &prepared.original_text)?;
-    if !comparison.matches {
-        // compare constructs every mismatch with its nonempty first difference.
-        return Err(ReplayError::InvalidRecord(
-            comparison.diff.unwrap_or_default(),
-        ));
-    }
+    // Preparation owns this exact decoded value; its fields have no public
+    // mutation/deserialization path. Full module binding is checked above.
+    let reproduced = reproduce_record_with_retained(module, &prepared.stored, retained, None)?;
+    let comparison = check_reproduced_observation(&prepared.stored, reproduced.as_json())?;
     let stored = &prepared.stored;
     let mut claims = Vec::new();
     let mut requested = None;
@@ -442,7 +463,22 @@ pub fn reproduce_invocation_replay(
         claims,
         requests,
         comparison,
+        diagnostics: reproduced.diagnostics,
     })
+}
+
+pub(super) fn check_reproduced_observation(
+    stored: &Json,
+    reproduced: &Json,
+) -> Result<ReplayResult, ReplayError> {
+    let comparison = crate::record::compare(stored, reproduced);
+    if !comparison.matches {
+        // compare constructs every mismatch with its nonempty first difference.
+        return Err(ReplayError::InvalidRecord(
+            comparison.diff.unwrap_or_default(),
+        ));
+    }
+    Ok(comparison)
 }
 
 fn canonical_value(
@@ -588,6 +624,125 @@ mod tests {
                 .unwrap();
         let record = std::fs::read_to_string(root.join("records/M08-H-D.invocation.json")).unwrap();
         (module, record)
+    }
+
+    #[test]
+    fn prepared_replay_reuses_decoded_decision_value() {
+        let root =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/commands");
+        let module =
+            crate::admit(&std::fs::read_to_string(root.join("modules/receipt.json")).unwrap())
+                .unwrap();
+        let text = std::fs::read_to_string(root.join("records/receipt.invocation.json")).unwrap();
+        let snapshot = Snapshot::decode(
+            &module,
+            &std::fs::read_to_string(root.join("snapshots/receipt.json")).unwrap(),
+        )
+        .unwrap()
+        .0
+        .unwrap();
+        let requested = RequestedInvocation::decode(
+            &std::fs::read_to_string(root.join("invocations/receipt.json")).unwrap(),
+        )
+        .unwrap()
+        .0
+        .unwrap();
+        let current = invoke_with_snapshot(&module, &requested, &snapshot).unwrap();
+        assert_eq!(current.inner_record().unwrap()["record_version"], "0.8");
+        for text in [text, current.to_json_string()] {
+            let prepared = prepare_invocation_replay(&module, &text).unwrap();
+            assert_eq!(prepared.stored["outcome"]["record_kind"], "decision");
+            crate::record::REPLAY_TEXT_DECODES.with(|count| count.set(0));
+            let reproduced = reproduce_invocation_replay(&module, &prepared).unwrap();
+            assert_eq!(reproduced.stored(), &prepared.stored);
+            assert_eq!(
+                crate::record::REPLAY_TEXT_DECODES.with(std::cell::Cell::get),
+                0,
+                "an already decoded canonical decision must not be encoded and decoded again"
+            );
+        }
+    }
+
+    #[cfg(feature = "validation-work")]
+    #[test]
+    fn prepared_replay_reuses_decoded_refusal() {
+        struct MissingResolver;
+        impl Resolver for MissingResolver {
+            fn exists(&self, _: &EntityKey) -> bool {
+                false
+            }
+            fn value(&self, _: &EntityKey) -> Option<Json> {
+                None
+            }
+            fn data_version(&self) -> String {
+                "prepared-replay067".into()
+            }
+        }
+        let (module, _) = original();
+        let requested = RequestedInvocation {
+            capability: "missing_capability_067".into(),
+            bindings: BTreeMap::new(),
+            input: json!({}),
+            context: json!({}),
+        };
+        let refusal = resolve(&module, &requested, &MissingResolver)
+            .err()
+            .unwrap();
+        let record =
+            refusal_record(&module, &requested.as_json(), "prepared-replay067", refusal).unwrap();
+        assert_eq!(record.outcome_kind(), "pre_evaluation_refusal");
+        assert!(record.as_json()["outcome"].get("decode_evidence").is_none());
+        crate::eval::work::reset();
+        let prepared = prepare_invocation_replay(&module, &record.to_json_string()).unwrap();
+        assert_eq!(crate::eval::work::read().strict_decode_calls, 1);
+        crate::eval::work::reset();
+        let reproduced = reproduce_invocation_replay(&module, &prepared).unwrap();
+        let work = crate::eval::work::read();
+        assert!(reproduced.replay_result().matches);
+        assert_eq!(reproduced.stored(), record.as_json());
+        assert_eq!(
+            work.strict_decode_calls, 0,
+            "preparation already decoded the exact immutable replay input"
+        );
+    }
+
+    #[test]
+    fn prepared_replay_keeps_full_record_comparison() {
+        let (module, text) = original();
+        let mut prepared = prepare_invocation_replay(&module, &text).unwrap();
+        prepared.stored["record_id"] = json!("invocation:wrong");
+        assert!(matches!(
+            reproduce_invocation_replay(&module, &prepared),
+            Err(ReplayError::InvalidRecord(_))
+        ));
+    }
+
+    #[test]
+    fn prepared_replay_keeps_header_and_subject_checks() {
+        let (module, text) = original();
+        for (field, expected) in [
+            ("format", "format: expected behavior.invocation_record.v1"),
+            ("behavior_version", "behavior_version: different module"),
+            ("schema", "schema: different schema"),
+        ] {
+            let mut prepared = prepare_invocation_replay(&module, &text).unwrap();
+            // Deliberate internal invariant violation; safe external callers
+            // cannot mutate the decoded owner or bypass its constructor.
+            prepared.stored[field] = json!("wrong");
+            assert_eq!(
+                reproduce_invocation_replay(&module, &prepared)
+                    .unwrap_err()
+                    .to_string(),
+                expected
+            );
+        }
+        let mut prepared = prepare_invocation_replay(&module, &text).unwrap();
+        prepared.module.representation.push(' ');
+        prepared.stored["format"] = json!("wrong");
+        assert!(matches!(
+            reproduce_invocation_replay(&module, &prepared),
+            Err(ReplayError::ModuleRepresentationMismatch { .. })
+        ));
     }
 
     #[test]

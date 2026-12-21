@@ -49,6 +49,7 @@ pub mod ops {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Prim {
+    #[cfg_attr(core038_analysis, aeneas::rename("PrimBool"))]
     Bool,
     Int,
     Decimal,
@@ -56,6 +57,7 @@ pub enum Prim {
 }
 
 impl Prim {
+    #[cfg_attr(core038_analysis, verify::start_from)]
     pub fn is_numeric(self) -> bool {
         matches!(self, Prim::Int | Prim::Decimal)
     }
@@ -88,6 +90,7 @@ pub struct NominalInfo {
 }
 
 impl NominalInfo {
+    #[cfg_attr(core038_analysis, verify::start_from)]
     pub fn has(&self, op: u8) -> bool {
         self.ops & op != 0
     }

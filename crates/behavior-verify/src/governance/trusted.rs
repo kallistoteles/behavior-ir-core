@@ -19,6 +19,17 @@ pub struct TrustedError {
 
 pub type R<T> = Result<T, TrustedError>;
 
+#[derive(Debug, thiserror::Error)]
+#[doc(hidden)]
+pub enum CandidateConstructionError {
+    #[error(transparent)]
+    Serialization(#[from] serde_json::Error),
+    #[error(transparent)]
+    Hash(#[from] behavior_core::canonical::CanonicalError),
+    #[error(transparent)]
+    Claim(#[from] TrustedError),
+}
+
 fn legacy_reduction(text: &str) -> R<Json> {
     behavior_core::canonical::decode_strict(text).map_err(|e| TrustedError {
         code: "INVALID_GOVERNANCE_DOCUMENT",
@@ -31,21 +42,128 @@ fn legacy_reduction(text: &str) -> R<Json> {
 struct CandidateBody {
     format: String,
     transition_hash: String,
-    content: Json,
+    #[serde(rename = "content")]
+    _content: serde::de::IgnoredAny,
 }
+enum CandidateHash<'a> {
+    Compute,
+    Constructed(String),
+    BeforeStrictCodec(&'a Json, String),
+}
+
 #[derive(Debug, Clone)]
 pub struct GovernanceCandidate {
     claim: Json,
     identity: String,
+    memo_encoded_len: Option<usize>,
 }
 impl GovernanceCandidate {
     pub fn from_json(text: &str) -> R<Self> {
         let claim = legacy_reduction(text)?;
-        let body: CandidateBody = typed(&claim)?;
+        Self::from_decoded(claim, CandidateHash::Compute)
+    }
+
+    /// Validate a materialized claim with the same results and errors as its
+    /// serialized form. Live authority and commitment remain separate checks.
+    pub fn from_value(value: Json) -> R<Self> {
+        Self::from_decoded(Self::strict_claim(value)?, CandidateHash::Compute)
+    }
+
+    /// Construct a claim from exact transition content using the same preliminary
+    /// identity calculation and error messages as Store normalization.
+    #[doc(hidden)]
+    pub fn from_transition_content(content: &Json) -> Result<Self, CandidateConstructionError> {
+        if behavior_core::canonical::reusable_strict_value_inside(content, 1) {
+            Self::from_shallow_content(content.clone())
+        } else {
+            Self::from_other_content(content)
+        }
+    }
+
+    /// Build a candidate from owned content. A returned input supplies the exact
+    /// pre-codec memo key. Shallow input is moved directly into the claim.
+    #[doc(hidden)]
+    pub fn from_owned_transition_content(
+        content: Json,
+    ) -> Result<(Self, Option<Json>), CandidateConstructionError> {
+        if behavior_core::canonical::reusable_strict_value_inside(&content, 1) {
+            Ok((Self::from_shallow_content(content)?, None))
+        } else {
+            Ok((Self::from_other_content(&content)?, Some(content)))
+        }
+    }
+
+    fn from_shallow_content(content: Json) -> Result<Self, CandidateConstructionError> {
+        // The enclosing claim adds one object and two ordinary strings.
+        // The exact value used for the hash becomes the claim's content.
+        let (identity, content_len) =
+            behavior_core::canonical::tagged_hash_with_len(TAG_CANDIDATE_TRANSITION_V2, &content)?;
+        let mut claim = serde_json::json!({
+            "format": "behavior.governance_candidate.v2",
+            "content": null,
+            "transition_hash": identity,
+        });
+        // Replace the JSON null token with the exact encoding used for hashing.
+        // Charge both the original content and the full claim under the memo's old limit.
+        let memo_encoded_len = if content.get("hash").is_none() {
+            content_len.checked_mul(2).and_then(|payload| {
+                let wrapper = serde_json::to_string(&claim)
+                    .ok()?
+                    .len()
+                    .checked_sub("null".len())?;
+                payload.checked_add(wrapper)
+            })
+        } else {
+            None
+        };
+        claim["content"] = content;
+        let mut result = Self::from_decoded(claim, CandidateHash::Constructed(identity))?;
+        result.memo_encoded_len = memo_encoded_len;
+        Ok(result)
+    }
+
+    fn from_other_content(content: &Json) -> Result<Self, CandidateConstructionError> {
+        let hash_input = serde_json::to_value(content)?;
+        let identity = document_hash(TAG_CANDIDATE_TRANSITION_V2, &hash_input)?;
+        let claim = serde_json::json!({
+            "format": "behavior.governance_candidate.v2",
+            "content": content,
+            "transition_hash": identity,
+        });
+        Ok(Self::from_decoded(
+            Self::strict_claim(claim)?,
+            CandidateHash::BeforeStrictCodec(&hash_input, identity),
+        )?)
+    }
+
+    fn strict_claim(value: Json) -> R<Json> {
+        behavior_core::canonical::strict_value(value).map_err(|error| TrustedError {
+            code: "INVALID_GOVERNANCE_DOCUMENT",
+            message: error.to_string(),
+        })
+    }
+
+    fn from_decoded(claim: Json, hashed_content: CandidateHash<'_>) -> R<Self> {
+        // Decode the same closed three-field envelope without materializing
+        // its complete content again. All content validation and identity
+        // checks below still run against the original immutable value.
+        let body = CandidateBody::deserialize(&claim).map_err(|e| TrustedError {
+            code: "INVALID_GOVERNANCE_DOCUMENT",
+            message: e.to_string(),
+        })?;
+        // Serde accepts both maps and three-element sequences for this struct.
+        // Keep both representations and their original public projections.
+        let content = claim
+            .get("content")
+            .or_else(|| claim.as_array().and_then(|values| values.get(2)))
+            .ok_or_else(|| TrustedError {
+                code: "INVALID_GOVERNANCE_DOCUMENT",
+                message: "candidate envelope has no content".into(),
+            })?;
         if body.format != "behavior.governance_candidate.v2" {
             return fail("INVALID_CANDIDATE", "unsupported candidate format");
         }
-        let o = body.content.as_object().ok_or_else(|| TrustedError {
+        let o = content.as_object().ok_or_else(|| TrustedError {
             code: "INVALID_CANDIDATE",
             message: "candidate content must be a closed product".into(),
         })?;
@@ -59,7 +177,7 @@ impl GovernanceCandidate {
             "write_set",
             "write_lifecycle",
         ];
-        match body.content["kind"].as_str() {
+        match content["kind"].as_str() {
             Some("action") => fields.extend(["behavior_version", "record"]),
             Some("migration") => fields.extend([
                 "migration_hash",
@@ -79,24 +197,25 @@ impl GovernanceCandidate {
                 "missing or unknown candidate content field",
             );
         }
-        let store = body.content["store"].as_str().ok_or_else(|| TrustedError {
+        let store = content["store"].as_str().ok_or_else(|| TrustedError {
             code: "INVALID_CANDIDATE",
             message: "candidate store is not an identity".into(),
         })?;
         hash_bytes(store)?;
-        validate_history(&body.content["evaluated_history"])?;
-        if body.content["evaluated_history"]["store"] != store {
+        validate_history(&content["evaluated_history"])?;
+        if content["evaluated_history"]["store"] != store {
             return fail(
                 "INVALID_CANDIDATE",
                 "candidate store differs from history lineage",
             );
         }
-        let declarations = body.content["entity_declarations"]
-            .as_object()
-            .ok_or_else(|| TrustedError {
-                code: "INVALID_CANDIDATE",
-                message: "entity declarations must be a canonical named product".into(),
-            })?;
+        let declarations =
+            content["entity_declarations"]
+                .as_object()
+                .ok_or_else(|| TrustedError {
+                    code: "INVALID_CANDIDATE",
+                    message: "entity declarations must be a canonical named product".into(),
+                })?;
         for (name, value) in declarations {
             if name.is_empty() {
                 return fail("INVALID_CANDIDATE", "empty entity declaration name");
@@ -106,9 +225,9 @@ impl GovernanceCandidate {
                 message: "declaration is not an identity".into(),
             })?)?;
         }
-        let reads: Vec<CandidateRead> = typed(&body.content["read_set"])?;
-        let writes: Vec<CandidateWrite> = typed(&body.content["write_set"])?;
-        let lifecycle: Vec<CandidateLifecycle> = typed(&body.content["write_lifecycle"])?;
+        let reads: Vec<CandidateRead> = typed(&content["read_set"])?;
+        let writes: Vec<CandidateWrite> = typed(&content["write_set"])?;
+        let lifecycle: Vec<CandidateLifecycle> = typed(&content["write_lifecycle"])?;
         if reads
             .windows(2)
             .any(|v| (&v[0].entity, &v[0].id) >= (&v[1].entity, &v[1].id))
@@ -153,24 +272,26 @@ impl GovernanceCandidate {
                 return fail("INVALID_CANDIDATE", "invalid lifecycle effect");
             }
         }
-        if body.content["kind"] == "action" {
-            bundle_evidence::ValidatedBundleEvidence::from_json(&body.content["read_facts"])?
-                .into_facts()?;
+        if content["kind"] == "action" {
+            // Closed shape and strict ordering already establish the Facts
+            // projection. Validate the observed evidence without building a
+            // second representation that this path does not consume.
+            bundle_evidence::validate(&content["read_facts"])?;
         } else {
-            behavior_core::facts::Facts::from_json(&body.content["read_facts"]).map_err(|_| {
+            behavior_core::facts::Facts::from_json(&content["read_facts"]).map_err(|_| {
                 TrustedError {
                     code: "INVALID_CANDIDATE",
                     message: "invalid observed facts".into(),
                 }
             })?;
         }
-        if body.content["kind"] == "action" {
-            let record = &body.content["record"];
+        if content["kind"] == "action" {
+            let record = &content["record"];
             match record["record_version"].as_str() {
                 Some("0.7" | "0.8") => {
                     // Version selects the closed codec, including non-command
                     // current records. A command marker is not a codec gate.
-                    behavior_core::DecisionRecord::from_json(&record.to_string()).map_err(|e| {
+                    behavior_core::DecisionRecord::validate_value(record).map_err(|e| {
                         TrustedError {
                             code: "INVALID_CANDIDATE",
                             message: e.to_string(),
@@ -188,15 +309,14 @@ impl GovernanceCandidate {
                     );
                 }
             }
-            let bh = body.content["behavior_version"]
+            let bh = content["behavior_version"]
                 .as_str()
                 .ok_or_else(|| TrustedError {
                     code: "INVALID_CANDIDATE",
                     message: "missing behavior identity".into(),
                 })?;
             hash_bytes(bh)?;
-            if body.content["record"]["result"] != "ALLOW"
-                || body.content["record"]["behavior_version"] != bh
+            if content["record"]["result"] != "ALLOW" || content["record"]["behavior_version"] != bh
             {
                 return fail(
                     "INVALID_CANDIDATE",
@@ -211,12 +331,12 @@ impl GovernanceCandidate {
                 "source_schema",
                 "target_schema",
             ] {
-                hash_bytes(body.content[f].as_str().ok_or_else(|| TrustedError {
+                hash_bytes(content[f].as_str().ok_or_else(|| TrustedError {
                     code: "INVALID_CANDIDATE",
                     message: "invalid migration subject identity".into(),
                 })?)?;
             }
-            let requirements: Vec<CandidateRequirement> = typed(&body.content["requirements"])?;
+            let requirements: Vec<CandidateRequirement> = typed(&content["requirements"])?;
             let mut names = std::collections::BTreeSet::new();
             if requirements
                 .iter()
@@ -227,15 +347,15 @@ impl GovernanceCandidate {
                     "migration requirements must be unique successful named predicates",
                 );
             }
-            let validations: CandidateValidations = typed(&body.content["validations"])?;
+            let validations: CandidateValidations = typed(&content["validations"])?;
             if !validations.source_validated || !validations.target_validated {
                 return fail(
                     "INVALID_CANDIDATE",
                     "migration candidate requires both complete validations",
                 );
             }
-            let transformation: CandidateTransformation = typed(&body.content["transformation"])?;
-            if transformation.migration_hash != body.content["migration_hash"]
+            let transformation: CandidateTransformation = typed(&content["transformation"])?;
+            if transformation.migration_hash != content["migration_hash"]
                 || transformation.report.migration != transformation.migration_hash
             {
                 return fail(
@@ -243,10 +363,10 @@ impl GovernanceCandidate {
                     "transformation report names another migration",
                 );
             }
-            if !body.content["write_lifecycle"]
+            if !content["write_lifecycle"]
                 .as_array()
                 .is_some_and(Vec::is_empty)
-                || body.content["read_facts"] != serde_json::json!({})
+                || content["read_facts"] != serde_json::json!({})
             {
                 return fail(
                     "INVALID_CANDIDATE",
@@ -317,14 +437,35 @@ impl GovernanceCandidate {
                 );
             }
         }
-        let identity = content_hash(TAG_CANDIDATE_TRANSITION_V2, &body.content)?;
+        let identity = match hashed_content {
+            CandidateHash::Constructed(identity) => identity,
+            CandidateHash::BeforeStrictCodec(hashed, identity)
+                if behavior_core::canonical::same_json_order(content, hashed) =>
+            {
+                identity
+            }
+            _ => content_hash(TAG_CANDIDATE_TRANSITION_V2, content)?,
+        };
         if identity != body.transition_hash {
             return fail("HASH_MISMATCH", "candidate content identity differs");
         }
-        Ok(Self { claim, identity })
+        Ok(Self {
+            claim,
+            identity,
+            memo_encoded_len: None,
+        })
     }
     pub fn as_json(&self) -> Json {
         self.claim.clone()
+    }
+    #[doc(hidden)]
+    pub fn as_json_ref(&self) -> &Json {
+        &self.claim
+    }
+    /// Exact combined encoded size for the memo when the owned content was moved unchanged.
+    #[doc(hidden)]
+    pub fn memo_encoded_len(&self) -> Option<usize> {
+        self.memo_encoded_len
     }
     pub fn hash(&self) -> &str {
         &self.identity

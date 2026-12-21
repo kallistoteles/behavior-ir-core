@@ -7,10 +7,17 @@
 pub const RECORD_VERSION_COMMANDS: &str = "0.7";
 pub(crate) const RECORD_VERSION_CURRENT: &str = "0.8";
 pub(crate) const VALIDATION_PROFILE_CURRENT: &str = "behavior.complete_resulting_state.v1";
+const VALIDATION_PROFILE_NESTED_BINDINGS: &str = "behavior.complete_resulting_state.v2";
+use crate::eval::ActionExecution;
 use serde::Serialize;
 use serde_json::{Value as Json, json};
 
 use crate::semantic::module::Module;
+
+#[cfg(test)]
+thread_local! {
+    pub(crate) static REPLAY_TEXT_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
 
 #[derive(Debug, Clone)]
 pub struct DecisionRecord {
@@ -23,18 +30,55 @@ impl DecisionRecord {
     /// Decode the closed new-profile record form; this validates claims, not
     /// whether a live store actually performed the claimed evaluation.
     pub fn from_json(text: &str) -> Result<Self, RecordError> {
+        #[cfg(feature = "validation-work")]
+        crate::eval::work::note(|w| {
+            w.record_parse_calls += 1;
+            w.record_parse_bytes += text.len();
+        });
         let json =
             crate::canonical::decode_strict(text).map_err(|e| record_error(e.to_string()))?;
-        let commands = match json.get("record_version").and_then(Json::as_str) {
-            Some(RECORD_VERSION_COMMANDS) => validate_record07(&json)?,
-            Some(RECORD_VERSION_CURRENT) => validate_record08(&json)?,
-            _ => return Err(record_error("unsupported decision record version")),
-        };
+        Self::from_decoded(json)
+    }
+
+    /// Validate an existing value with the same result and errors as serializing
+    /// it and calling `from_json`. This establishes a claim, not live execution.
+    pub fn from_value(value: Json) -> Result<Self, RecordError> {
+        let json = crate::canonical::strict_value(value)
+            .map_err(|error| record_error(error.to_string()))?;
+        Self::from_decoded(json)
+    }
+
+    /// Check the same value and errors as from_value without taking a copy.
+    #[doc(hidden)]
+    pub fn validate_value(value: &Json) -> Result<(), RecordError> {
+        if let Some(strict) = crate::canonical::borrow_strict_value(value) {
+            Self::validate_decoded(strict)?;
+        } else {
+            let strict = crate::canonical::decode_strict(&value.to_string())
+                .map_err(|error| record_error(error.to_string()))?;
+            Self::validate_decoded(&strict)?;
+        }
+        Ok(())
+    }
+
+    fn from_decoded(json: Json) -> Result<Self, RecordError> {
+        let commands = Self::validate_decoded(&json)?;
         Ok(Self {
             json,
             commands,
             diagnostics: Json::Null,
         })
+    }
+
+    fn validate_decoded(json: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
+        let Some(version) = json.get("record_version") else {
+            return Err(record_error("unsupported decision record version"));
+        };
+        match version.as_str() {
+            Some(RECORD_VERSION_COMMANDS) => validate_record07(json),
+            Some(RECORD_VERSION_CURRENT) => validate_record08(json),
+            _ => Err(record_error("unsupported decision record version")),
+        }
     }
     pub(crate) fn new(json: Json) -> Self {
         DecisionRecord {
@@ -155,6 +199,10 @@ impl DecisionRecord {
         record
     }
 
+    pub(crate) fn mark_nested_bound_field(&mut self) {
+        self.json["validation_profile"] = json!(VALIDATION_PROFILE_NESTED_BINDINGS);
+    }
+
     pub fn diagnostics(&self) -> &Json {
         &self.diagnostics
     }
@@ -271,12 +319,22 @@ impl ReplayResult {
 
 /// Compares a stored record with its replay (feature 010 shares this with read records).
 pub fn compare(stored: &Json, replayed: &Json) -> ReplayResult {
-    match first_difference("", stored, replayed) {
+    match record_difference(stored, replayed) {
         None => ReplayResult {
             matches: true,
             diff: None,
         },
         Some(d) => ReplayResult::mismatch(d),
+    }
+}
+
+fn record_difference(stored: &Json, replayed: &Json) -> Option<String> {
+    // Equal values have no differing path. Keep the existing ordered diagnostic
+    // walk for all cases where equality does not already settle the comparison.
+    if stored == replayed {
+        None
+    } else {
+        first_difference("", stored, replayed)
     }
 }
 
@@ -352,6 +410,19 @@ pub fn reproduce_observed_with(
     reproduce_record(module, record, Some(provider), None, None).map(Reproduced::into_parts)
 }
 
+/// Reproduce a live candidate using the active evaluator and exact evidence.
+#[doc(hidden)]
+pub fn reproduce_current_observed_with(
+    module: &Module,
+    record: &str,
+    provider: &dyn crate::EvaluationFacts,
+) -> Result<(DecisionRecord, crate::Observed), RecordError> {
+    let stored = crate::canonical::decode_strict(record)
+        .map_err(|e| record_error(format!("record is not valid JSON: {e}")))?;
+    reproduce_decoded_record_for(module, &stored, Some(provider), None, None, true)
+        .map(Reproduced::into_parts)
+}
+
 /// Invocation replay evaluates its resolved outer request under the profile
 /// selected by the immutable inner record. Existing typed decoding establishes
 /// agreement after canonical normalization, including invalid-input evidence.
@@ -359,17 +430,43 @@ pub fn reproduce_observed_with(
 /// inputs while keeping an otherwise authentic inner computation.
 pub(crate) fn reproduce_requested_with(
     module: &Module,
-    record: &str,
+    record: &Json,
     request: &Json,
     provider: &dyn crate::EvaluationFacts,
 ) -> Result<(DecisionRecord, crate::Observed), RecordError> {
-    reproduce_record(module, record, Some(provider), Some(request), None)
+    reproduce_record_value(module, record, Some(provider), Some(request), None)
+        .map(Reproduced::into_parts)
+}
+
+/// Reuse only an already matching execution. A mismatched parent/request/source
+/// takes ordinary replay; it must never evaluate recorded facts using an unrelated
+/// parent's inherited validity. Strict profile and full result checks stay below.
+pub(crate) fn reproduce_requested_retained(
+    module: &Module,
+    record: &Json,
+    request: &Json,
+    provider: &dyn crate::EvaluationFacts,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+    hint: &crate::eval::prepared::CheckedEvaluation,
+) -> Result<(DecisionRecord, crate::Observed), RecordError> {
+    let replay = PreparedReplay {
+        parent,
+        hint: Some(hint),
+        miss: PreparedMiss::Ordinary,
+    };
+    reproduce_record_value(module, record, Some(provider), Some(request), Some(&replay))
         .map(Reproduced::into_parts)
 }
 
 struct PreparedReplay<'a> {
     parent: &'a crate::eval::prepared::PreparedSnapshot,
     hint: Option<&'a crate::eval::prepared::CheckedEvaluation>,
+    miss: PreparedMiss,
+}
+
+enum PreparedMiss {
+    AtParent,
+    Ordinary,
 }
 /// Reproduce against engine-owned complete-state evidence. The optional hint is
 /// usable only at its exact private parent epoch and for the same request. The
@@ -382,13 +479,34 @@ pub fn reproduce_prepared(
     parent: &crate::eval::prepared::PreparedSnapshot,
     hint: Option<&crate::eval::prepared::CheckedEvaluation>,
 ) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
-    let replay = PreparedReplay { parent, hint };
-    match reproduce_record(module, record, Some(provider), None, Some(&replay))? {
-        Reproduced::Checked(checked) => Ok(checked),
-        Reproduced::Ordinary(_) => Err(record_error(
-            "prepared reproduction requires the current profile",
-        )),
-    }
+    let replay = PreparedReplay {
+        parent,
+        hint,
+        miss: PreparedMiss::AtParent,
+    };
+    reproduce_record(module, record, Some(provider), None, Some(&replay))
+        .and_then(Reproduced::into_checked)
+}
+
+/// Store's existing JSON decision, with the same result and errors as passing
+/// its serialized text to `reproduce_prepared`. Canonical shallow values can be
+/// borrowed; unusual numbers/depth use the unchanged text codec. All profile,
+/// parent/request/source, provider and complete-result checks still execute.
+#[doc(hidden)]
+pub fn reproduce_prepared_value(
+    module: &Module,
+    record: &Json,
+    provider: &dyn crate::EvaluationFacts,
+    parent: &crate::eval::prepared::PreparedSnapshot,
+    hint: Option<&crate::eval::prepared::CheckedEvaluation>,
+) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
+    let replay = PreparedReplay {
+        parent,
+        hint,
+        miss: PreparedMiss::AtParent,
+    };
+    reproduce_record_value(module, record, Some(provider), None, Some(&replay))
+        .and_then(Reproduced::into_checked)
 }
 
 // Ordinary replay keeps ownership of its actual result. Prepared replay borrows
@@ -401,6 +519,14 @@ enum Reproduced {
 impl Reproduced {
     fn ordinary(pair: (DecisionRecord, crate::Observed)) -> Self {
         Self::Ordinary(Box::new(pair))
+    }
+    fn into_checked(self) -> Result<crate::eval::prepared::CheckedEvaluation, RecordError> {
+        match self {
+            Self::Checked(checked) => Ok(checked),
+            Self::Ordinary(_) => Err(record_error(
+                "prepared reproduction requires the current profile",
+            )),
+        }
     }
     fn record(&self) -> &DecisionRecord {
         match self {
@@ -423,9 +549,56 @@ fn reproduce_record(
     requested: Option<&Json>,
     prepared: Option<&PreparedReplay<'_>>,
 ) -> Result<Reproduced, RecordError> {
+    #[cfg(test)]
+    REPLAY_TEXT_DECODES.with(|count| count.set(count.get() + 1));
     let stored: Json = crate::canonical::decode_strict(record)
         .map_err(|e| record_error(format!("record is not valid JSON: {e}")))?;
-    let execution = replay_profile(module, &stored)?;
+    reproduce_decoded_record(module, &stored, provider, requested, prepared)
+}
+
+fn reproduce_record_value(
+    module: &Module,
+    record: &Json,
+    provider: Option<&dyn crate::EvaluationFacts>,
+    requested: Option<&Json>,
+    prepared: Option<&PreparedReplay<'_>>,
+) -> Result<Reproduced, RecordError> {
+    match crate::canonical::borrow_strict_value(record) {
+        Some(stored) => reproduce_decoded_record(module, stored, provider, requested, prepared),
+        None => reproduce_record(module, &record.to_string(), provider, requested, prepared),
+    }
+}
+
+fn reproduce_decoded_record(
+    module: &Module,
+    stored: &Json,
+    provider: Option<&dyn crate::EvaluationFacts>,
+    requested: Option<&Json>,
+    prepared: Option<&PreparedReplay<'_>>,
+) -> Result<Reproduced, RecordError> {
+    let live = prepared.is_some_and(|replay| matches!(replay.miss, PreparedMiss::AtParent));
+    reproduce_decoded_record_for(module, stored, provider, requested, prepared, live)
+}
+
+fn reproduce_decoded_record_for(
+    module: &Module,
+    stored: &Json,
+    provider: Option<&dyn crate::EvaluationFacts>,
+    requested: Option<&Json>,
+    prepared: Option<&PreparedReplay<'_>>,
+    live: bool,
+) -> Result<Reproduced, RecordError> {
+    let recorded = replay_profile(module, stored)?;
+    let execution = if live {
+        if !recorded.is_complete() {
+            return Err(record_error(
+                "prepared reproduction requires the current profile",
+            ));
+        }
+        ActionExecution::Current
+    } else {
+        recorded
+    };
     let version = module.behavior_version();
     if stored["behavior_version"] != json!(version) {
         return Err(record_error(format!(
@@ -452,14 +625,24 @@ fn reproduce_record(
     if provider.is_none()
         && let (Some(f), Json::Object(m)) = (stored.get("facts"), &mut request)
     {
-        m.insert("facts".into(), f.clone());
+        let mut facts = f.clone();
+        if stored["record_version"] == RECORD_VERSION_COMMANDS
+            && stored["result"] != "INVALID_INPUT"
+            && let Json::Object(facts) = &mut facts
+        {
+            // Archived CommandIntents decisions carry a complete universe. The
+            // evaluator recreates query observations from it, including the
+            // per-key queries built during archived uniqueness checks.
+            facts.remove("queries");
+        }
+        m.insert("facts".into(), facts);
     }
     if provider.is_some() && requested.is_none() && stored.get("refused_request").is_some() {
         return Err(record_error(
             "refused_request requires standalone captured-input replay",
         ));
     }
-    let request_text = if execution == RecordExecution::Current && provider.is_none() {
+    let request_text = if execution.is_complete() && provider.is_none() {
         stored
             .get("refused_request")
             .and_then(Json::as_str)
@@ -468,38 +651,35 @@ fn reproduce_record(
     } else {
         request.to_string()
     };
-    let replayed = match (execution, provider) {
-        (RecordExecution::Current, Some(provider)) => {
-            if let Some(replay) = prepared {
-                let checked = match replay
-                    .hint
-                    .filter(|h| h.matches(module, &request_text, replay.parent))
-                {
-                    Some(hint) => hint.clone(),
-                    None => replay.parent.evaluate(module, &request_text, provider),
-                };
-                Reproduced::Checked(checked)
-            } else {
-                Reproduced::ordinary(crate::eval::evaluate_with(module, &request_text, provider))
+    let replayed = match provider {
+        Some(provider) if execution.is_complete() => {
+            let hint = prepared.and_then(|replay| {
+                replay.hint.filter(|hint| {
+                    hint.record().as_json()["validation_profile"] == stored["validation_profile"]
+                        && hint.matches(module, &request_text, replay.parent)
+                })
+            });
+            match (hint, prepared) {
+                (Some(hint), _) => Reproduced::Checked(hint.clone()),
+                (None, Some(replay)) if matches!(replay.miss, PreparedMiss::AtParent) => {
+                    Reproduced::Checked(replay.parent.evaluate(module, &request_text, provider))
+                }
+                _ => Reproduced::ordinary(crate::eval::evaluate_for_purpose(
+                    module,
+                    &request_text,
+                    Some(provider),
+                    execution,
+                )),
             }
         }
-        (RecordExecution::Current, None) => {
-            let (record, fields) = crate::eval::evaluate_observed(module, &request_text);
-            // Standalone replay exposes only the exact record comparison.
-            // Provider-backed callers above receive the actual full observer.
-            Reproduced::ordinary((
-                record,
-                crate::Observed {
-                    fields,
-                    ..crate::Observed::default()
-                },
-            ))
-        }
-        (RecordExecution::Archived, provider) => Reproduced::ordinary(
-            crate::eval::evaluate_archived(module, &request_text, provider),
-        ),
+        provider => Reproduced::ordinary(crate::eval::evaluate_for_purpose(
+            module,
+            &request_text,
+            provider,
+            execution,
+        )),
     };
-    match first_difference("", &stored, replayed.record().as_json()) {
+    match record_difference(stored, replayed.record().as_json()) {
         None => Ok(replayed),
         Some(d) => Err(record_error(d)),
     }
@@ -507,40 +687,39 @@ fn reproduce_record(
 
 /// Historical reproduction is selected by validated immutable evidence, never
 /// by an invocation option or by the module's language version alone.
-#[derive(Clone, Copy, PartialEq, Eq)]
-enum RecordExecution {
-    Current,
-    Archived,
-}
-
-fn replay_profile(module: &Module, stored: &Json) -> Result<RecordExecution, RecordError> {
+fn replay_profile(module: &Module, stored: &Json) -> Result<ActionExecution, RecordError> {
     use crate::semantic::types::SemanticProfile;
     let command_module = module.semantic_profile() == SemanticProfile::CommandIntents;
-    match stored.get("record_version").and_then(Json::as_str) {
+    let Some(version) = stored.get("record_version") else {
+        return Err(record_error("unsupported record/module profile pair"));
+    };
+    match version.as_str() {
         Some(RECORD_VERSION_CURRENT) => {
-            DecisionRecord::from_json(&stored.to_string())?;
+            // The replay entry points already established the strict value
+            // domain before passing this immutable record here.
+            DecisionRecord::validate_decoded(stored)?;
             if command_module != stored.get("semantic_profile").is_some() {
                 return Err(record_error("record/module profile mismatch"));
             }
-            Ok(RecordExecution::Current)
+            match stored["validation_profile"].as_str() {
+                Some(VALIDATION_PROFILE_CURRENT) => Ok(ActionExecution::CompleteV1),
+                Some(VALIDATION_PROFILE_NESTED_BINDINGS) => Ok(ActionExecution::Current),
+                _ => Err(record_error("unsupported record/validation profile pair")),
+            }
         }
         Some(RECORD_VERSION_COMMANDS) if command_module => {
             validate_record07(stored)?;
-            Ok(RecordExecution::Archived)
+            Ok(ActionExecution::Archived)
         }
         Some("0.4" | "0.5" | "0.6") if !command_module => {
-            if [
-                "validation_profile",
-                "semantic_profile",
-                "commands",
-                "refused_request",
-            ]
-            .iter()
-            .any(|key| stored.get(*key).is_some())
+            if stored.get("validation_profile").is_some()
+                || stored.get("semantic_profile").is_some()
+                || stored.get("commands").is_some()
+                || stored.get("refused_request").is_some()
             {
                 return Err(record_error("conflicting historical record profile"));
             }
-            Ok(RecordExecution::Archived)
+            Ok(ActionExecution::Archived)
         }
         _ => Err(record_error("unsupported record/module profile pair")),
     }
@@ -903,9 +1082,10 @@ fn record_error(message: impl Into<String>) -> RecordError {
     }
 }
 fn record_hash(value: &str) -> Result<(), RecordError> {
-    crate::commands::parse_hash(value)
-        .map(|_| ())
-        .map_err(|e| record_error(e.to_string()))
+    match crate::commands::parse_hash(value) {
+        Ok(_) => Ok(()),
+        Err(error) => Err(record_error(error.to_string())),
+    }
 }
 fn record_failure(failure: &SemanticFailure) -> Result<(), RecordError> {
     if failure.code.is_empty() {
@@ -1004,11 +1184,24 @@ fn reject_null_fields(raw: &Json, fields: &[&str]) -> Result<(), RecordError> {
     Ok(())
 }
 
+/// Shape discrimination only. A matching profile does not validate any record claim.
+#[doc(hidden)]
+pub fn has_complete_decision_profile(record: &Json) -> bool {
+    record["record_version"] == RECORD_VERSION_CURRENT
+        && matches!(
+            record["validation_profile"].as_str(),
+            Some(VALIDATION_PROFILE_CURRENT | VALIDATION_PROFILE_NESTED_BINDINGS)
+        )
+}
+
 fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
     let record: Record08 =
-        serde_json::from_value(raw.clone()).map_err(|error| record_error(error.to_string()))?;
+        serde::Deserialize::deserialize(raw).map_err(|error| record_error(error.to_string()))?;
     if record.record_version != RECORD_VERSION_CURRENT
-        || record.validation_profile != VALIDATION_PROFILE_CURRENT
+        || !matches!(
+            record.validation_profile.as_str(),
+            VALIDATION_PROFILE_CURRENT | VALIDATION_PROFILE_NESTED_BINDINGS
+        )
     {
         return Err(record_error("unsupported record/validation profile pair"));
     }
@@ -1150,45 +1343,110 @@ fn validate_record08(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
             &step.field,
         );
     }
-    let mut common = raw.clone();
-    if let Some(object) = common.as_object_mut() {
-        object.remove("validation_profile");
-        object.remove("refused_request");
-        object.insert("record_version".into(), json!(RECORD_VERSION_COMMANDS));
-        object.insert("semantic_profile".into(), json!("0.8"));
-        if record.commands.is_none() {
-            object.insert(
-                "commands".into(),
-                json!({"declarations":[],"types":[],"intents":[]}),
-            );
-        }
+    validate_common_record(project_current_common(record))
+}
+
+/// The current closed codec has already checked every common field and all
+/// child-only evidence. Move those typed fields into the frozen common shape;
+/// the former JSON projection changed only these two tags, the empty command
+/// default, and the three child-only trace fields.
+fn project_current_common(record: Record08) -> Record07 {
+    // Exhaustive patterns force new fields to receive an explicit projection decision.
+    let Record08 {
+        record_version: _,
+        validation_profile: _,
+        semantic_profile: _,
+        behavior_version,
+        data_version,
+        git_revision,
+        action,
+        state,
+        input,
+        context,
+        facts,
+        result,
+        reasons,
+        trace,
+        derived,
+        changes,
+        lifecycle,
+        commands,
+        refused_request: _,
+    } = record;
+    Record07 {
+        record_version: RECORD_VERSION_COMMANDS.into(),
+        semantic_profile: "0.8".into(),
+        behavior_version,
+        data_version,
+        git_revision,
+        action,
+        state,
+        input,
+        context,
+        facts,
+        result,
+        reasons,
+        trace: trace.into_iter().map(project_current_trace).collect(),
+        derived,
+        changes,
+        lifecycle,
+        commands: commands.unwrap_or_else(|| json!({"declarations":[],"types":[],"intents":[]})),
     }
-    if let Some(trace) = common["trace"].as_array_mut() {
-        for step in trace {
-            if let Some(object) = step.as_object_mut() {
-                object.remove("subject");
-                object.remove("obligation");
-                object.remove("observations");
-            }
-        }
+}
+
+fn project_current_trace(step: CurrentTrace) -> SemanticTrace {
+    let CurrentTrace {
+        phase,
+        hash,
+        reads,
+        outcome,
+        param,
+        role,
+        rescales,
+        emission,
+        canonical_index,
+        field,
+        subject: _,
+        obligation: _,
+        observations: _,
+    } = step;
+    SemanticTrace {
+        phase,
+        hash,
+        reads,
+        outcome,
+        param,
+        role,
+        rescales,
+        emission,
+        canonical_index,
+        field,
     }
-    let bag = validate_record07(&common)?;
-    let _ = (
-        record.behavior_version,
-        record.data_version,
-        record.git_revision,
-        record.action,
-        record.state,
-        record.input,
-        record.context,
-        record.reasons,
-    );
-    Ok(bag)
+}
+
+#[cfg(test)]
+std::thread_local! {
+    static LEGACY_CLOSED_DECODES: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
 }
 
 fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, RecordError> {
-    let record: Record07 =
-        serde_json::from_value(raw.clone()).map_err(|e| record_error(e.to_string()))?;
+    #[cfg(test)]
+    LEGACY_CLOSED_DECODES.with(|count| count.set(count.get() + 1));
+    validate_common_record(decode_record07(raw)?)
+}
+
+fn decode_record07(raw: &Json) -> Result<Record07, RecordError> {
+    serde_json::from_value(raw.clone()).map_err(|error| record_error(error.to_string()))
+}
+
+fn validate_common_record(
+    record: Record07,
+) -> Result<crate::commands::CommandIntentBag, RecordError> {
+    validate_common_header(&record)?;
+    validate_common_body(record)
+}
+
+fn validate_common_header(record: &Record07) -> Result<(), RecordError> {
     if record.record_version != RECORD_VERSION_COMMANDS || record.semantic_profile != "0.8" {
         return Err(record_error("unsupported record/profile pair"));
     }
@@ -1199,33 +1457,61 @@ fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
     if record.result == "ALLOW" && record.action.hash.is_none() {
         return Err(record_error("allowed record has no action identity"));
     }
-    if ![
-        "ALLOW",
-        "DENY",
-        "ERROR",
-        "INVALID_INPUT",
-        "INVALID_STATE",
-        "INVALID_CONTEXT",
-        "INVALID_BINDING",
-        "ENTITY_ID_ALREADY_USED",
-        "LIFECYCLE_CONFLICT",
-    ]
-    .contains(&record.result.as_str())
-    {
+    if !known_decision_result(record.result.as_str()) {
         return Err(record_error("unknown result"));
     }
-    let bag = crate::commands::decode_archive(&record.commands)
-        .map_err(|e| record_error(e.to_string()))?;
+    Ok(())
+}
+
+fn known_decision_result(result: &str) -> bool {
+    matches!(
+        result,
+        "ALLOW"
+            | "DENY"
+            | "ERROR"
+            | "INVALID_INPUT"
+            | "INVALID_STATE"
+            | "INVALID_CONTEXT"
+            | "INVALID_BINDING"
+            | "ENTITY_ID_ALREADY_USED"
+            | "LIFECYCLE_CONFLICT"
+    )
+}
+
+fn validate_common_body(
+    record: Record07,
+) -> Result<crate::commands::CommandIntentBag, RecordError> {
+    let bag = match crate::commands::decode_archive(&record.commands) {
+        Ok(bag) => bag,
+        Err(error) => return Err(record_error(error.to_string())),
+    };
+    validate_common_body_prefix(&record, &bag)?;
+    validate_record_evidence(record)?;
+    Ok(bag)
+}
+
+fn validate_common_body_prefix(
+    record: &Record07,
+    bag: &crate::commands::CommandIntentBag,
+) -> Result<(), RecordError> {
     if record.result != "ALLOW"
         && (!bag.is_empty() || !record.changes.is_empty() || !record.lifecycle.is_empty())
     {
         return Err(record_error("a refused record exposes partial effects"));
     }
-    if let Some(facts) = record.facts
-        && record.result != "INVALID_INPUT"
-    {
-        crate::facts::Facts::from_json(&facts).map_err(|e| record_error(e.message))?;
+    let Some(facts) = &record.facts else {
+        return Ok(());
+    };
+    if record.result == "INVALID_INPUT" {
+        return Ok(());
     }
+    match crate::facts::Facts::from_json(facts) {
+        Ok(_) => Ok(()),
+        Err(error) => Err(record_error(error.message)),
+    }
+}
+
+fn validate_record_evidence(record: Record07) -> Result<(), RecordError> {
     for reason in record.reasons {
         if reason.code.is_empty() {
             return Err(record_error("empty reason code"));
@@ -1308,5 +1594,455 @@ fn validate_record07(raw: &Json) -> Result<crate::commands::CommandIntentBag, Re
         record.input,
         record.context,
     );
-    Ok(bag)
+    Ok(())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used, clippy::expect_used)]
+mod decoded_projection_tests {
+    use super::*;
+
+    fn current(commands: bool, child: bool) -> Json {
+        let hash = format!("sha256:{}", "0".repeat(64));
+        let mut raw = json!({
+            "record_version":"0.8", "validation_profile":VALIDATION_PROFILE_CURRENT,
+            "behavior_version":hash, "data_version":"deterministic-test",
+            "action":{"name":"finish","hash":hash}, "state":{}, "input":{}, "context":{},
+            "facts":{"universe":[]}, "result":"ALLOW", "reasons":[], "trace":[],
+            "derived":[], "changes":[], "lifecycle":[]
+        });
+        if commands {
+            raw["semantic_profile"] = json!("0.8");
+            raw["commands"] = json!({"declarations":[],"types":[],"intents":[]});
+        }
+        if child {
+            raw["trace"] = json!([{"phase":"constraint_post","hash":hash,"reads":{},"outcome":true,
+                "subject":{"entity":"Child","id":"c0000"},
+                "obligation":{"source":"declared","kind":"constraint","name":"valid","hash":hash},
+                "observations":[{"field":"phase","phase_state":"S'","value":"Terminal"}]}]);
+        }
+        raw
+    }
+
+    #[test]
+    fn current_record_reuses_decoded_common_fields() {
+        for (commands, child) in [(false, false), (true, false), (true, true)] {
+            let raw = current(commands, child);
+            LEGACY_CLOSED_DECODES.with(|count| count.set(0));
+            let actual = DecisionRecord::from_value(raw.clone()).unwrap();
+            assert_eq!(actual.as_json(), &raw);
+            assert!(actual.command_intents().is_empty());
+            assert_eq!(
+                LEGACY_CLOSED_DECODES.with(std::cell::Cell::get),
+                0,
+                "already decoded current fields must reach the common validator without another JSON codec pass"
+            );
+        }
+    }
+
+    #[test]
+    fn borrowed_replay_preserves_complete_text_results_and_errors() {
+        let root =
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/commands");
+        let module =
+            crate::admit(&std::fs::read_to_string(root.join("modules/receipt.json")).unwrap())
+                .unwrap();
+        let invocation: Json = serde_json::from_str(
+            &std::fs::read_to_string(root.join("records/receipt.invocation.json")).unwrap(),
+        )
+        .unwrap();
+        let legacy = invocation["outcome"]["record"].clone();
+        let request = json!({"action":legacy["action"]["name"],
+            "data_version":legacy["data_version"],"state":legacy["state"],
+            "input":legacy["input"],"context":legacy["context"],"facts":legacy["facts"]});
+        let (current, _) = crate::eval::evaluate_observed(&module, &request.to_string());
+        assert_eq!(current.as_json()["result"], "ALLOW");
+        let current = current.into_json();
+        assert_eq!(current["record_version"], "0.8");
+        let mut cases = vec![
+            legacy.clone(),
+            current.clone(),
+            Json::Null,
+            json!(false),
+            json!(7),
+        ];
+        for original in [&legacy, &current] {
+            for (field, replacement) in [
+                ("record_version", json!("unsupported")),
+                (
+                    "behavior_version",
+                    json!(format!("sha256:{}", "0".repeat(64))),
+                ),
+                ("validation_profile", json!("wrong")),
+                ("result", json!("DENY")),
+                (
+                    "commands",
+                    json!({"declarations":[],"types":[],"intents":[]}),
+                ),
+                ("git_revision", json!("changed-metadata")),
+                ("unknown_field", json!("\u{0}\"\\é雪")),
+            ] {
+                let mut value = original.clone();
+                value[field] = replacement;
+                cases.push(value);
+            }
+            for leaf in [json!(1.25), json!(-0.0), json!(i64::MIN), json!(u64::MAX)] {
+                for depth in [0, 63, 64, 65, 127, 128, 160] {
+                    let mut nested = leaf.clone();
+                    for _ in 0..depth {
+                        nested = json!([nested]);
+                    }
+                    let mut value = original.clone();
+                    value["codec_boundary"] = nested;
+                    cases.push(value);
+                }
+            }
+        }
+        let outcome = |result: Result<Reproduced, RecordError>| {
+            result
+                .map(|value| {
+                    let (record, observed) = value.into_parts();
+                    (
+                        record.as_json().clone(),
+                        record.diagnostics().clone(),
+                        observed.fields,
+                        observed.facts,
+                    )
+                })
+                .map_err(|error| error.to_string())
+        };
+        for (index, value) in cases.iter().enumerate() {
+            let expected = outcome(reproduce_record(
+                &module,
+                &value.to_string(),
+                None,
+                None,
+                None,
+            ));
+            let actual = outcome(reproduce_record_value(&module, value, None, None, None));
+            assert_eq!(
+                actual, expected,
+                "complete codec/replay boundary case {index}"
+            );
+        }
+        let provider = crate::facts::Facts::default();
+        let parent = crate::eval::prepared::PreparedSnapshot::new(&module, &provider)
+            .unwrap()
+            .unwrap();
+        let other_parent = crate::eval::prepared::PreparedSnapshot::new(&module, &provider)
+            .unwrap()
+            .unwrap();
+        let mut provider_request = request.clone();
+        provider_request.as_object_mut().unwrap().remove("facts");
+        let checked = parent.evaluate(&module, &provider_request.to_string(), &provider);
+        let prepared_outcome =
+            |result: Result<crate::eval::prepared::CheckedEvaluation, RecordError>| {
+                result
+                    .map(|value| {
+                        (
+                            value.record().as_json().clone(),
+                            value.record().diagnostics().clone(),
+                            value.observed().fields.clone(),
+                            value.observed().facts.clone(),
+                        )
+                    })
+                    .map_err(|error| error.to_string())
+            };
+        for value in cases {
+            for (parent, hint) in [
+                (&parent, None),
+                (&parent, Some(&checked)),
+                (&other_parent, Some(&checked)),
+            ] {
+                let expected = prepared_outcome(reproduce_prepared(
+                    &module,
+                    &value.to_string(),
+                    &provider,
+                    parent,
+                    hint,
+                ));
+                let actual = prepared_outcome(reproduce_prepared_value(
+                    &module, &value, &provider, parent, hint,
+                ));
+                assert_eq!(actual, expected, "prepared codec/replay boundary");
+            }
+        }
+    }
+
+    #[test]
+    fn complete_results_and_errors_match_the_frozen_json_projection() {
+        let replacements = [
+            Json::Null,
+            json!(false),
+            json!(17),
+            json!("bad"),
+            json!([]),
+            json!({"unknown":true}),
+        ];
+        for (commands, child) in [(false, false), (true, false), (false, true), (true, true)] {
+            let raw = current(commands, child);
+            assert_eq!(
+                validate_record08(&raw),
+                frozen_json_projection_reference(&raw)
+            );
+            let keys: Vec<String> = raw.as_object().unwrap().keys().cloned().collect();
+            for key in keys {
+                let mut missing = raw.clone();
+                missing.as_object_mut().unwrap().remove(&key);
+                assert_eq!(
+                    validate_record08(&missing),
+                    frozen_json_projection_reference(&missing),
+                    "missing {key}"
+                );
+                for replacement in &replacements {
+                    let mut changed = raw.clone();
+                    changed[&key] = replacement.clone();
+                    assert_eq!(
+                        validate_record08(&changed),
+                        frozen_json_projection_reference(&changed),
+                        "changed {key}"
+                    );
+                }
+            }
+            let mut unknown = raw.clone();
+            unknown["additional"] = json!(true);
+            assert_eq!(
+                validate_record08(&unknown),
+                frozen_json_projection_reference(&unknown)
+            );
+        }
+    }
+
+    #[test]
+    fn child_validation_precedes_common_errors_and_never_escapes_its_phase() {
+        let raw = current(true, true);
+        for key in [
+            "subject",
+            "obligation",
+            "observations",
+            "outcome",
+            "hash",
+            "phase",
+        ] {
+            for replacement in [
+                Json::Null,
+                json!(false),
+                json!("invalid"),
+                json!({}),
+                json!([]),
+            ] {
+                let mut changed = raw.clone();
+                changed["behavior_version"] = json!("bad common hash");
+                changed["trace"][0][key] = replacement;
+                assert_eq!(
+                    validate_record08(&changed),
+                    frozen_json_projection_reference(&changed),
+                    "child {key}"
+                );
+            }
+        }
+        let mut changed = raw;
+        changed["trace"][0]["phase"] = json!("precondition");
+        assert_eq!(
+            validate_record08(&changed),
+            frozen_json_projection_reference(&changed)
+        );
+        assert!(validate_record08(&changed).is_err());
+    }
+
+    proptest::proptest! {
+        #![proptest_config(proptest::test_runner::Config::with_cases(128))]
+        #[test]
+        fn scalar_metadata_and_optional_products_preserve_exact_outcomes(
+            name in ".{0,32}", value in proptest::prelude::any::<i64>(), commands in proptest::prelude::any::<bool>(), child in proptest::prelude::any::<bool>()
+        ) {
+            let mut raw=current(commands,child);raw["action"]["name"]=json!(name);
+            raw["state"]=json!({"candidate":{"id":"a","value":value,"unicode":"å\\\""}});
+            raw["context"]=json!({"number":value});
+            proptest::prop_assert_eq!(validate_record08(&raw),frozen_json_projection_reference(&raw));
+        }
+    }
+
+    fn frozen_json_projection_reference(
+        raw: &Json,
+    ) -> Result<crate::commands::CommandIntentBag, RecordError> {
+        let record: Record08 =
+            serde_json::from_value(raw.clone()).map_err(|error| record_error(error.to_string()))?;
+        if record.record_version != RECORD_VERSION_CURRENT
+            || record.validation_profile != VALIDATION_PROFILE_CURRENT
+        {
+            return Err(record_error("unsupported record/validation profile pair"));
+        }
+        reject_null_fields(
+            raw,
+            &[
+                "semantic_profile",
+                "commands",
+                "git_revision",
+                "refused_request",
+            ],
+        )?;
+        match (&record.semantic_profile, &record.commands) {
+            (Some(profile), Some(_)) if profile == "0.8" => {}
+            (None, None) => {}
+            _ => {
+                return Err(record_error(
+                    "invalid command-language profile/archive pair",
+                ));
+            }
+        }
+        if record.result != "INVALID_INPUT"
+            && record
+                .facts
+                .as_ref()
+                .and_then(|facts| facts.get("universe"))
+                .and_then(Json::as_array)
+                .is_none()
+        {
+            return Err(record_error(
+                "current evaluation has no complete parent universe",
+            ));
+        }
+        if record.refused_request.is_some()
+            && (record.result != "INVALID_INPUT"
+                || !record.trace.is_empty()
+                || !record.derived.is_empty()
+                || !record.changes.is_empty()
+                || !record.lifecycle.is_empty())
+        {
+            return Err(record_error(
+                "refused input text conflicts with body evidence",
+            ));
+        }
+        reject_null_fields(&raw["action"], &["hash"])?;
+        for reason in raw["reasons"].as_array().into_iter().flatten() {
+            reject_null_fields(reason, &["path", "details"])?;
+        }
+        for (step, raw_step) in record
+            .trace
+            .iter()
+            .zip(raw["trace"].as_array().into_iter().flatten())
+        {
+            reject_null_fields(
+                raw_step,
+                &[
+                    "param",
+                    "role",
+                    "emission",
+                    "canonical_index",
+                    "field",
+                    "subject",
+                    "obligation",
+                    "observations",
+                ],
+            )?;
+            let child_kind = match step.phase.as_str() {
+                "invariant_post" => Some(ObligationKind::Invariant),
+                "constraint_post" => Some(ObligationKind::Constraint),
+                _ => None,
+            };
+            if let Some(expected_kind) = child_kind {
+                let subject = step
+                    .subject
+                    .as_ref()
+                    .ok_or_else(|| record_error("child validity step has no typed subject"))?;
+                record_identifier(&subject.entity)?;
+                let _ = &subject.id;
+                let obligation = step.obligation.as_ref().ok_or_else(|| {
+                    record_error("child validity step has no semantic obligation")
+                })?;
+                let (kind, hash) = match obligation {
+                    ChildObligation::Declared { kind, name, hash } => {
+                        record_identifier(name)?;
+                        (*kind, hash)
+                    }
+                    ChildObligation::SynthesizedReference {
+                        kind,
+                        entity_declaration,
+                        field,
+                        hash,
+                    } => {
+                        if *kind != ObligationKind::Constraint {
+                            return Err(record_error("a reference obligation is a constraint"));
+                        }
+                        record_hash(entity_declaration)?;
+                        record_identifier(field)?;
+                        (*kind, hash)
+                    }
+                };
+                record_hash(hash)?;
+                if kind != expected_kind || hash != &step.hash {
+                    return Err(record_error(
+                        "child obligation does not match trace phase/hash",
+                    ));
+                }
+                let observations = step
+                    .observations
+                    .as_ref()
+                    .ok_or_else(|| record_error("child validity step has no observations"))?;
+                if step.outcome == json!("skipped") && !observations.is_empty() {
+                    return Err(record_error("skipped child step has observations"));
+                }
+                for observation in observations {
+                    if observation.field.is_empty() || observation.phase_state != "S'" {
+                        return Err(record_error("invalid child field observation"));
+                    }
+                    crate::canonical::to_canonical_string(&observation.value)
+                        .map_err(|error| record_error(error.to_string()))?;
+                }
+            } else if ["subject", "obligation", "observations"]
+                .iter()
+                .any(|field| raw_step.get(*field).is_some())
+            {
+                return Err(record_error(
+                    "child evidence outside the child validity phase",
+                ));
+            }
+            // Common outcome, hash, role and rescale checks use the same validator
+            // below; the closed typed parse has already rejected unknown fields.
+            let _ = (
+                &step.reads,
+                &step.param,
+                &step.role,
+                &step.rescales,
+                &step.emission,
+                step.canonical_index,
+                &step.field,
+            );
+        }
+        let mut common = raw.clone();
+        if let Some(object) = common.as_object_mut() {
+            object.remove("validation_profile");
+            object.remove("refused_request");
+            object.insert("record_version".into(), json!(RECORD_VERSION_COMMANDS));
+            object.insert("semantic_profile".into(), json!("0.8"));
+            if record.commands.is_none() {
+                object.insert(
+                    "commands".into(),
+                    json!({"declarations":[],"types":[],"intents":[]}),
+                );
+            }
+        }
+        if let Some(trace) = common["trace"].as_array_mut() {
+            for step in trace {
+                if let Some(object) = step.as_object_mut() {
+                    object.remove("subject");
+                    object.remove("obligation");
+                    object.remove("observations");
+                }
+            }
+        }
+        let bag = validate_record07(&common)?;
+        let _ = (
+            record.behavior_version,
+            record.data_version,
+            record.git_revision,
+            record.action,
+            record.state,
+            record.input,
+            record.context,
+            record.reasons,
+        );
+        Ok(bag)
+    }
 }

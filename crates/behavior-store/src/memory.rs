@@ -2,10 +2,30 @@
 //! commit and private-candidate creation. For tests and as an executable definition
 //! of the backend contract, not for production or physical crash durability.
 
+use crate::store::HashedTransition;
+use std::borrow::Cow;
 use std::collections::BTreeMap;
+use std::sync::Arc;
 
 use crate::documents::{EntityKey, EntityVersion, Genesis, Head, RefChange, TransitionRecord};
 use crate::{Backend, BackendError, CasOutcome, RefEdge};
+
+#[cfg(test)]
+pub(crate) mod product_work {
+    use std::cell::Cell;
+    thread_local! { static CHECKS: Cell<usize> = const { Cell::new(0) }; }
+    #[cfg(target_os = "linux")]
+    pub fn reset() {
+        CHECKS.with(|value| value.set(0));
+    }
+    #[cfg(target_os = "linux")]
+    pub fn read() -> usize {
+        CHECKS.with(Cell::get)
+    }
+    pub(super) fn note() {
+        CHECKS.with(|value| value.set(value.get() + 1));
+    }
+}
 
 /// One edge event of the derived reverse-reference index (feature 006): `dropped_at` is set at
 /// most once, by the commit that drops the edge.
@@ -24,7 +44,7 @@ pub struct InMemoryBackend {
     /// Versions per entity, in revision order.
     versions: BTreeMap<EntityKey, Vec<EntityVersion>>,
     /// Records by position (index = position - 1).
-    records: Vec<TransitionRecord>,
+    records: Vec<Arc<TransitionRecord>>,
     /// Removal positions (feature 006).
     removed: BTreeMap<EntityKey, u64>,
     /// Index edge events per target (feature 006).
@@ -53,7 +73,150 @@ fn value_key(v: &serde_json::Value) -> Option<String> {
     }
 }
 
+#[derive(Clone, Copy)]
+pub(crate) enum CommitRecord<'a> {
+    Borrowed(&'a TransitionRecord),
+    Hashed(&'a HashedTransition),
+}
+
+impl<'a> CommitRecord<'a> {
+    pub(crate) fn record(self) -> &'a TransitionRecord {
+        match self {
+            Self::Borrowed(record) => record,
+            Self::Hashed(record) => record.record(),
+        }
+    }
+
+    fn digest(self) -> crate::documents::R<Cow<'a, str>> {
+        match self {
+            Self::Borrowed(record) => record.hash().map(Cow::Owned),
+            Self::Hashed(record) => Ok(Cow::Borrowed(record.hash())),
+        }
+    }
+
+    fn shared(self) -> Arc<TransitionRecord> {
+        match self {
+            Self::Borrowed(record) => Arc::new(record.clone()),
+            Self::Hashed(record) => record.shared_record(),
+        }
+    }
+}
+
 impl InMemoryBackend {
+    /// Shared physical argument validation, without changing any cache/index.
+    #[allow(clippy::too_many_arguments)]
+    fn check_commit_product(
+        &self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        input: CommitRecord<'_>,
+        new_head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        #[cfg(test)]
+        product_work::note();
+        let Some(head) = &self.head else {
+            return Err(BackendError("store not created".into()));
+        };
+        if head.last_record != expected_last_record {
+            return Ok(CasOutcome::HeadMoved);
+        }
+        // Validate the complete atomic argument product before any mutation.
+        // The backend need not interpret Behavior; these are structural event,
+        // chain and accumulator relations common to every semantic transition.
+        let record = input.record();
+        let mut expected_versions = record.new_versions.clone();
+        expected_versions.extend(record.created.clone());
+        let expected_removals = record
+            .removed
+            .iter()
+            .map(|r| EntityKey {
+                entity: r.entity.clone(),
+                id: r.id.clone(),
+            })
+            .collect::<Vec<_>>();
+        let hash = input.digest().map_err(|e| BackendError(e.to_string()))?;
+        let state = crate::muhash::Accumulator::from_hex(&new_head.acc_num, &new_head.acc_den)
+            .and_then(|a| a.state_id())
+            .map_err(|e| BackendError(e.to_string()))?;
+        if head.state_ref.position.checked_add(1) != Some(record.position)
+            || record.previous_record != expected_last_record
+            || record.committed_on != head.state_ref
+            || record.evaluated_against != record.committed_on
+            || record.result_state.position != record.position
+            || new_head.state_ref != record.result_state
+            || new_head.last_record != hash.as_ref()
+            || new_head.state_ref.state != state
+            || versions != expected_versions
+            || removals != expected_removals
+            || ref_changes != record.ref_changes
+        {
+            return Err(BackendError(
+                "atomic arguments differ from the canonical committed event/head".into(),
+            ));
+        }
+        let expected_schema = if let Some(m) = record.migration.as_ref() {
+            Some(crate::documents::SchemaRef {
+                hash: m.target.clone(),
+                declarations: m.target_declarations.clone(),
+                since: record.position,
+                migration_record: hash.into_owned(),
+            })
+        } else {
+            head.schema.clone()
+        };
+        if new_head.schema != expected_schema {
+            return Err(BackendError(
+                "atomic schema head differs from committed event".into(),
+            ));
+        }
+        Ok(CasOutcome::Applied)
+    }
+
+    /// Checks the complete immutable product, publishes under the caller's
+    /// existing lock, then applies the unchanged infallible cache update. The
+    /// callback receives no cache reference; this exclusive borrow spans all
+    /// three phases. A failed guard or publication cannot apply provisional data.
+    #[allow(clippy::too_many_arguments)]
+    pub(crate) fn commit_with_publication(
+        &mut self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        input: CommitRecord<'_>,
+        new_head: &Head,
+        publish: impl FnOnce() -> Result<(), BackendError>,
+    ) -> Result<CasOutcome, BackendError> {
+        let outcome = self.check_commit_product(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            input,
+            new_head,
+        )?;
+        if outcome == CasOutcome::HeadMoved {
+            return Ok(outcome);
+        }
+        publish()?;
+        // All-or-nothing: nothing below can fail.
+        let position = new_head.state_ref.position;
+        for v in versions {
+            self.index_version(v, position);
+            self.versions.entry(v.key()).or_default().push(v.clone());
+        }
+        for k in removals {
+            self.index_removal(k, position);
+            self.removed.entry(k.clone()).or_insert(position);
+        }
+        self.apply_refs(ref_changes, position);
+        self.records.push(input.shared());
+        self.head = Some(new_head.clone());
+        Ok(CasOutcome::Applied)
+    }
+
     pub fn new() -> Self {
         InMemoryBackend::default()
     }
@@ -194,6 +357,14 @@ impl Backend for InMemoryBackend {
                 .or_default()
                 .push(v.clone());
         }
+        if seed_refs.iter().any(|change| {
+            !candidate.versions.contains_key(&change.source)
+                || !candidate.versions.contains_key(&change.target)
+        }) {
+            return Err(BackendError(
+                "an original reference endpoint is outside the seed".into(),
+            ));
+        }
         candidate.apply_refs(seed_refs, 0);
         // Generic opening supplies structural evidence only, never a validity
         // certificate. Reuse its authoritative history/content checks rather
@@ -272,6 +443,11 @@ impl Backend for InMemoryBackend {
     }
 
     fn record(&self, position: u64) -> Result<Option<TransitionRecord>, BackendError> {
+        self.record_shared(position)
+            .map(|record| record.map(|record| record.as_ref().clone()))
+    }
+
+    fn record_shared(&self, position: u64) -> Result<Option<Arc<TransitionRecord>>, BackendError> {
         #[cfg(feature = "validation-work")]
         behavior_core::eval::work::note(|w| w.backend_record_reads += 1);
         let Some(i) = position.checked_sub(1) else {
@@ -324,6 +500,12 @@ impl Backend for InMemoryBackend {
         Ok(Some(out))
     }
 
+    fn record_for_data_replay(
+        &self,
+        position: u64,
+    ) -> Result<Option<Arc<TransitionRecord>>, BackendError> {
+        self.record_shared(position)
+    }
     fn removed_at(&self, key: &EntityKey) -> Result<Option<u64>, BackendError> {
         Ok(self.removed.get(key).copied())
     }
@@ -356,72 +538,36 @@ impl Backend for InMemoryBackend {
     ) -> Result<CasOutcome, BackendError> {
         #[cfg(feature = "validation-work")]
         behavior_core::eval::work::note(|w| w.backend_commits += 1);
-        let Some(head) = &self.head else {
-            return Err(BackendError("store not created".into()));
-        };
-        if head.last_record != expected_last_record {
-            return Ok(CasOutcome::HeadMoved);
-        }
-        // Validate the complete atomic argument product before any mutation.
-        // The backend need not interpret Behavior; these are structural event,
-        // chain and accumulator relations common to every semantic transition.
-        let mut expected_versions = record.new_versions.clone();
-        expected_versions.extend(record.created.clone());
-        let expected_removals = record
-            .removed
-            .iter()
-            .map(|r| EntityKey {
-                entity: r.entity.clone(),
-                id: r.id.clone(),
-            })
-            .collect::<Vec<_>>();
-        let hash = record.hash().map_err(|e| BackendError(e.to_string()))?;
-        let state = crate::muhash::Accumulator::from_hex(&new_head.acc_num, &new_head.acc_den)
-            .and_then(|a| a.state_id())
-            .map_err(|e| BackendError(e.to_string()))?;
-        if head.state_ref.position.checked_add(1) != Some(record.position)
-            || record.previous_record != expected_last_record
-            || record.committed_on != head.state_ref
-            || record.evaluated_against != record.committed_on
-            || new_head.state_ref != record.result_state
-            || new_head.last_record != hash
-            || new_head.state_ref.state != state
-            || versions != expected_versions
-            || removals != expected_removals
-            || ref_changes != record.ref_changes
-        {
-            return Err(BackendError(
-                "atomic arguments differ from the canonical committed event/head".into(),
-            ));
-        }
-        let expected_schema = if let Some(m) = record.migration.as_ref() {
-            Some(crate::documents::SchemaRef {
-                hash: m.target.clone(),
-                declarations: m.target_declarations.clone(),
-                since: record.position,
-                migration_record: hash,
-            })
-        } else {
-            head.schema.clone()
-        };
-        if new_head.schema != expected_schema {
-            return Err(BackendError(
-                "atomic schema head differs from committed event".into(),
-            ));
-        }
-        // All-or-nothing: nothing below can fail.
-        let position = new_head.state_ref.position;
-        for v in versions {
-            self.index_version(v, position);
-            self.versions.entry(v.key()).or_default().push(v.clone());
-        }
-        for k in removals {
-            self.index_removal(k, position);
-            self.removed.entry(k.clone()).or_insert(position);
-        }
-        self.apply_refs(ref_changes, position);
-        self.records.push(record.clone());
-        self.head = Some(new_head.clone());
-        Ok(CasOutcome::Applied)
+        self.commit_with_publication(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            CommitRecord::Borrowed(record),
+            new_head,
+            || Ok(()),
+        )
+    }
+
+    fn commit_hashed(
+        &mut self,
+        expected_last_record: &str,
+        versions: &[EntityVersion],
+        removals: &[EntityKey],
+        ref_changes: &[RefChange],
+        record: &HashedTransition,
+        new_head: &Head,
+    ) -> Result<CasOutcome, BackendError> {
+        #[cfg(feature = "validation-work")]
+        behavior_core::eval::work::note(|w| w.backend_commits += 1);
+        self.commit_with_publication(
+            expected_last_record,
+            versions,
+            removals,
+            ref_changes,
+            CommitRecord::Hashed(record),
+            new_head,
+            || Ok(()),
+        )
     }
 }

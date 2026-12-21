@@ -113,6 +113,24 @@ pub mod serialize {
     pub use behavior_core::serialize::to_wire_json;
 }
 pub mod store {
+    #[cfg(target_os = "linux")]
+    pub mod journal {
+        pub use behavior_store::journal::JournalBackend;
+    }
+    pub mod recovery {
+        pub use behavior_store::recovery::MigrationRecoveryBackend;
+        pub use behavior_store::recovery::MigrationRecoveryRecord;
+        pub use behavior_store::recovery::RecoveryBackend;
+        pub use behavior_store::recovery::RecoveryRecord;
+    }
+    pub mod session {
+        pub use behavior_store::store::session::Confirmed;
+        pub use behavior_store::store::session::DeliveryError;
+        pub use behavior_store::store::session::Establishment;
+        pub use behavior_store::store::session::MigrationSession;
+        pub use behavior_store::store::session::Session;
+        pub use behavior_store::store::session::SessionStatus;
+    }
     pub mod commands {
         pub use behavior_store::commands::CommandStreamPage;
         pub use behavior_store::commands::CommandStreamRequest;

@@ -2,6 +2,7 @@
 //! the store genesis and its evidence policy, commit bundles, transition records, and replay
 //! reports. Every document is canonical JSON identified by a domain-tagged SHA-256.
 
+pub(crate) mod candidate_memo;
 use std::collections::BTreeMap;
 
 use serde::{Deserialize, Serialize};
@@ -224,14 +225,27 @@ fn schema_mismatch_text(store: &str, module: &str, differing: &[DeclarationDiff]
 
 /// The domain-tagged hash of a serializable document.
 pub fn hash_of<T: Serialize>(tag: &str, doc: &T) -> R<String> {
-    let v = serde_json::to_value(doc).map_err(|e| StoreError::BundleInvalid(e.to_string()))?;
+    let value = document_hash_input(doc)?;
+    document_hash(tag, &value).map_err(|e| StoreError::BundleInvalid(e.to_string()))
+}
+
+fn document_hash_input<T: Serialize>(doc: &T) -> R<Json> {
+    let value = serde_json::to_value(doc).map_err(|e| StoreError::BundleInvalid(e.to_string()))?;
     #[cfg(feature = "validation-work")]
-    behavior_core::eval::work::note(|w| w.hash_document_json_bytes += v.to_string().len());
-    document_hash(tag, &v).map_err(|e| StoreError::BundleInvalid(e.to_string()))
+    behavior_core::eval::work::note(|w| {
+        w.document_hash_calls += 1;
+        w.hash_document_json_bytes += value.to_string().len();
+    });
+    Ok(value)
 }
 
 /// Decodes a document strictly (unknown fields are refused).
 pub fn decode<T: for<'de> Deserialize<'de>>(what: &str, v: &Json) -> R<T> {
+    #[cfg(feature = "validation-work")]
+    behavior_core::eval::work::note(|w| {
+        w.document_decode_calls += 1;
+        w.document_decode_json_bytes += v.to_string().len();
+    });
     serde_json::from_value(v.clone()).map_err(|e| StoreError::BundleInvalid(format!("{what}: {e}")))
 }
 
@@ -699,6 +713,12 @@ impl CommitBundle {
     pub fn governance_candidate(
         &self,
     ) -> R<behavior_verify::governance::trusted::GovernanceCandidate> {
+        let candidate = self.governance_candidate_shared()?;
+        Ok(std::sync::Arc::try_unwrap(candidate).unwrap_or_else(|shared| (*shared).clone()))
+    }
+    pub(crate) fn governance_candidate_shared(
+        &self,
+    ) -> R<std::sync::Arc<behavior_verify::governance::trusted::GovernanceCandidate>> {
         if self.format != TAG_COMMIT_BUNDLE_V2 {
             return Err(StoreError::Contract {
                 code: "HISTORY_FORMAT_UPGRADE_REQUIRED",
@@ -715,20 +735,33 @@ impl CommitBundle {
                 "history/state/store basis differs".into(),
             ));
         }
-        let content = serde_json::json!({"kind":"action","store":self.store,"evaluated_history":history,"behavior_version":self.behavior_version,"record":self.record,
-            "entity_declarations":self.entity_declarations,"read_set":self.read_set,"read_facts":if self.read_facts.is_null(){serde_json::json!({})}else{self.read_facts.clone()},"write_set":self.write_set,"write_lifecycle":self.write_lifecycle});
-        let transition = hash_of(
-            behavior_verify::hashing::TAG_CANDIDATE_TRANSITION_V2,
-            &content,
-        )?;
-        behavior_verify::governance::trusted::GovernanceCandidate::from_json(&serde_json::json!({"format":"behavior.governance_candidate.v2","content":content,"transition_hash":transition}).to_string())
-            .map_err(|e|StoreError::BundleInvalid(e.to_string()))
+        let empty_facts = Json::Object(serde_json::Map::new());
+        let facts = if self.read_facts.is_null() {
+            &empty_facts
+        } else {
+            &self.read_facts
+        };
+        let Json::Object(header) = serde_json::json!({
+            "kind": "action",
+            "store": self.store,
+            "evaluated_history": history,
+            "behavior_version": self.behavior_version,
+            "record": null,
+            "entity_declarations": self.entity_declarations,
+            "read_set": self.read_set,
+            "read_facts": null,
+            "write_set": self.write_set,
+            "write_lifecycle": self.write_lifecycle,
+        }) else {
+            unreachable!("candidate header is a JSON object");
+        };
+        candidate_memo::normalize(header, &self.record, facts)
     }
     pub fn with_trusted_evidence(
         &self,
         evidence: &behavior_verify::governance::trusted::EvidenceV2,
     ) -> R<Self> {
-        let candidate = self.governance_candidate()?;
+        let candidate = self.governance_candidate_shared()?;
         if candidate.hash() != self.transition_hash
             || evidence.as_json()["authorization"]["content"]["candidate_transition_hash"]
                 != self.transition_hash
@@ -758,7 +791,7 @@ impl CommitBundle {
                 hash_of(TAG_COMMIT_BUNDLE, self)
             }
             TAG_COMMIT_BUNDLE_V2 => {
-                if self.governance_candidate()?.hash() != self.transition_hash {
+                if self.governance_candidate_shared()?.hash() != self.transition_hash {
                     return Err(StoreError::BundleInvalid(
                         "v2 candidate identity differs".into(),
                     ));
@@ -914,12 +947,72 @@ pub struct TransitionRecord {
     pub ref_changes: Vec<RefChange>,
 }
 
+/// A kind check on an immutable record freshly acquired by replay.
+/// Only the v2 action branch computes an action bundle digest here.
+pub(crate) struct CheckedReplayRecord<'a> {
+    record: &'a TransitionRecord,
+    action_digest: Option<String>,
+}
+
+impl CheckedReplayRecord<'_> {
+    pub(crate) fn record(&self) -> &TransitionRecord {
+        self.record
+    }
+
+    pub(crate) fn action_digest(&self) -> Option<&str> {
+        self.action_digest.as_deref()
+    }
+
+    pub(crate) fn hash(&self) -> R<String> {
+        if self.action_digest.is_some() {
+            hash_of(self.record.hash_tag()?, self.record)
+        } else {
+            self.record.hash()
+        }
+    }
+}
+
 impl TransitionRecord {
     pub fn hash(&self) -> R<String> {
         self.check_kind()?;
+        hash_of(self.hash_tag()?, self)
+    }
+
+    /// Finalizes a locally built action with the very bundle checked here.
+    /// The optional encoding must fit the shallow strict codec as a Journal
+    /// field, as well as being the bytes that produced this event's identity.
+    pub(crate) fn hash_new_action(
+        mut self,
+        bundle: CommitBundle,
+    ) -> R<(Self, String, Option<String>)> {
+        self.bundle_hash = bundle.hash()?;
+        self.bundle = Some(bundle);
+        self.check_kind_with_action_bundle(|_| Ok(()))?;
+        let tag = self.hash_tag()?;
+        let value = document_hash_input(&self)?;
+        // A claimed top-level hash, if introduced in a new shape, would not
+        // be part of the preimage. Use the complete ordinary encoding there.
+        if value.get("hash").is_some() {
+            let hash =
+                document_hash(tag, &value).map_err(|e| StoreError::BundleInvalid(e.to_string()))?;
+            return Ok((self, hash, None));
+        }
+        let text = behavior_core::canonical::to_canonical_string(&value)
+            .map_err(|e| StoreError::BundleInvalid(e.to_string()))?;
+        let hash = behavior_verify::hashing::display(&behavior_verify::hashing::tagged(
+            tag,
+            text.as_bytes(),
+        ));
+        let journal_text = (cfg!(target_os = "linux")
+            && behavior_core::canonical::reusable_strict_value_inside(&value, 1))
+        .then_some(text);
+        Ok((self, hash, journal_text))
+    }
+
+    fn hash_tag(&self) -> R<&'static str> {
         match self.format.as_str() {
-            TAG_TRANSITION_RECORD => hash_of(TAG_TRANSITION_RECORD, self),
-            TAG_TRANSITION_RECORD_V2 => hash_of(TAG_TRANSITION_RECORD_V2, self),
+            TAG_TRANSITION_RECORD => Ok(TAG_TRANSITION_RECORD),
+            TAG_TRANSITION_RECORD_V2 => Ok(TAG_TRANSITION_RECORD_V2),
             _ => Err(StoreError::BundleInvalid(
                 "unknown transition format".into(),
             )),
@@ -929,6 +1022,28 @@ impl TransitionRecord {
     /// The record is exactly one kind: an action record (no `kind`, a bundle, no migration) or a
     /// migration record (`kind: "migration"`, a migration bundle, no commit bundle).
     pub fn check_kind(&self) -> R<()> {
+        self.check_kind_with_action_bundle(|bundle| bundle.hash().map(|_| ()))
+    }
+
+    pub(crate) fn check_for_replay(&self) -> R<CheckedReplayRecord<'_>> {
+        let mut action_digest = None;
+        self.check_kind_with_action_bundle(|bundle| {
+            let hash = bundle.hash()?;
+            if bundle.format == TAG_COMMIT_BUNDLE_V2 {
+                action_digest = Some(hash);
+            }
+            Ok(())
+        })?;
+        Ok(CheckedReplayRecord {
+            record: self,
+            action_digest,
+        })
+    }
+
+    fn check_kind_with_action_bundle(
+        &self,
+        check_action_bundle: impl FnOnce(&CommitBundle) -> R<()>,
+    ) -> R<()> {
         let valid = match (
             self.format.as_str(),
             self.kind.as_deref(),
@@ -938,7 +1053,7 @@ impl TransitionRecord {
             (TAG_TRANSITION_RECORD, None, Some(b), None) => b.format == TAG_COMMIT_BUNDLE,
             (TAG_TRANSITION_RECORD, Some(KIND_MIGRATION), None, Some(m)) => m.format.is_none(),
             (TAG_TRANSITION_RECORD_V2, Some("action"), Some(b), None) => {
-                b.hash()?;
+                check_action_bundle(b)?;
                 let h = b
                     .evaluated_history
                     .as_ref()

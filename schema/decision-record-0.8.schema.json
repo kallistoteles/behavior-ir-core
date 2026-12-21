@@ -104,7 +104,10 @@
       "$ref": "#/$defs/commands"
     },
     "validation_profile": {
-      "const": "behavior.complete_resulting_state.v1"
+      "enum": [
+        "behavior.complete_resulting_state.v1",
+        "behavior.complete_resulting_state.v2"
+      ]
     },
     "refused_request": {
       "type": "string"

@@ -22,6 +22,15 @@ use crate::serialize;
 use crate::wire;
 
 pub(crate) const READ_RECORD_V2: &str = "behavior.read_record.v2";
+const NESTED_BINDINGS_PROFILE: &str = "behavior.nested_bound_fields.v1";
+
+fn uses_nested_bindings(record: &Json) -> Result<bool, String> {
+    match record.get("evaluation_profile") {
+        None => Ok(false),
+        Some(profile) if profile.as_str() == Some(NESTED_BINDINGS_PROFILE) => Ok(true),
+        Some(_) => Err("evaluation_profile: unsupported read evaluation profile".into()),
+    }
+}
 
 fn current(module: &Module) -> bool {
     module.semantic_profile() == crate::semantic::types::SemanticProfile::CommandIntents
@@ -77,6 +86,7 @@ pub fn execute_read_replay_with(
         request,
         Some(facts),
         profile.format(),
+        profile.nested_bindings,
     ))
 }
 
@@ -152,6 +162,7 @@ enum RecordedReadKind {
 #[derive(Debug, Clone)]
 pub struct ReadReplayProfile {
     kind: RecordedReadKind,
+    nested_bindings: bool,
     behavior: crate::semantic::types::Hash,
     module_profile: crate::semantic::types::SemanticProfile,
     module_representation: String,
@@ -172,6 +183,7 @@ impl ReadReplayProfile {
         };
         Ok(Self {
             kind,
+            nested_bindings: uses_nested_bindings(stored)?,
             behavior: *module.hash(),
             module_profile: module.semantic_profile(),
             module_representation: serialize::to_wire_json(module),
@@ -334,6 +346,7 @@ fn reproduce_prepared_read(
         &prepared.request,
         None,
         prepared.profile.format(),
+        prepared.profile.nested_bindings,
     );
     let comparison = compare_prepared_read_replay(prepared, &replayed);
     if !comparison.matches {
@@ -385,6 +398,7 @@ pub fn execute_prepared_read_replay_with(
         &request.to_string(),
         Some(facts),
         prepared.profile.format(),
+        prepared.profile.nested_bindings,
     ))
 }
 
@@ -643,6 +657,7 @@ fn run(
         } else {
             READ_RECORD_FORMAT
         },
+        true,
     )
 }
 
@@ -652,13 +667,15 @@ fn run_version(
     request: &str,
     provider: Option<&dyn EvaluationFacts>,
     format: &str,
+    nested_bindings: bool,
 ) -> ReadExecution {
     let current = format == READ_RECORD_V2;
-    let (identity, fields) = match resolve(module, source) {
-        Some(r) => (
-            read_identity(r),
-            evaluate_read_inner(module, r, request, provider, current),
-        ),
+    let (identity, fields, used_nested_bindings) = match resolve(module, source) {
+        Some(r) => {
+            let (fields, used_nested_bindings) =
+                evaluate_read_inner(module, r, request, provider, current, nested_bindings);
+            (read_identity(r), fields, used_nested_bindings)
+        }
         None => {
             let name = match source {
                 ReadSource::Declared(n) => n.as_str(),
@@ -667,6 +684,7 @@ fn run_version(
             (
                 serde_json::json!({"name": name, "declared": true}),
                 unknown_read_fields(request, name, current),
+                false,
             )
         }
     };
@@ -678,6 +696,12 @@ fn run_version(
     );
     record.insert("read".into(), identity);
     record.extend(fields);
+    if used_nested_bindings {
+        record.insert(
+            "evaluation_profile".into(),
+            Json::String(NESTED_BINDINGS_PROFILE.into()),
+        );
+    }
     let diagnostics = if current {
         let diagnostics =
             serde_json::json!({"reasons":record.get("reasons"),"derived":record.get("derived")});
@@ -965,8 +989,15 @@ fn validate_record(v: &Json) -> Result<(), String> {
             "derived",
             "observed",
         ],
-        &["value", "reasons", "facts", "refused_request"],
+        &[
+            "value",
+            "reasons",
+            "facts",
+            "refused_request",
+            "evaluation_profile",
+        ],
     )?;
+    uses_nested_bindings(v)?;
     digest(&o["behavior_version"], "sha256:")?;
     digest(&o["record_id"], "read:sha256:")?;
     if !o["data_version"].is_string() {
