@@ -64,3 +64,31 @@ python3 -B verify-recovered-continuation.py recovered-continuation-evidence.tar.
 ```
 
 [Verifier](evidence/release-recovered-continuation/verify-recovered-continuation.py) · [Evidence archive](evidence/release-recovered-continuation/recovered-continuation-evidence.tar.xz) · [Evidence index](evidence/release-recovered-continuation/recovered-continuation-evidence.json)
+
+## Original read delivery after a schema and program migration
+
+A Journal held three retained noncommitting observations from wire 0.7
+before migrating to wire 0.8. The original value, binding refusal and
+division-by-zero error survived recovery in a fresh process. For each
+observation, a partial write and a final flush failure left the original
+bytes available for retry. The exact retry succeeded. The retained operation
+required its original historical program, and passing the pre-migration
+head as the expected current head was refused.
+
+The two delivery routes preserved their respective authority. The old
+live Session sent its original response and remained quarantined when the
+other Journal handle advanced history. Fresh recovery independently
+established the new head and reproduced the original observation under
+the historical program. Its next read then used the target schema and
+program and returned 4, while the old read retained 3. All six Journal
+files had identical bytes across recovery, and neither route created a
+new event.
+
+The four full responses and their diagnostics also agreed with the
+packaged CLI on separately supplied snapshots. Changing the valid
+target expression produced 5 and changed its complete response.
+This is native evidence for this P4/P6/P7 composition through the public
+Session and CLI. The general representation relations and P8 proof,
+and interruption qualification on production storage, remain open.
+
+[Reproduction archive](evidence/release-observation-migration/observation-migration.tar.xz) · [Artifact manifest](evidence/release-observation-migration/observation-migration.json)
