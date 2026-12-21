@@ -479,6 +479,41 @@ python3 -B review.py --repo /path/to/evidence-checkout \
   --packet corrected-lifecycle.tar.xz --manifest corrected-lifecycle.json
 ```
 
+## Noncommitting recovery across retained history
+
+The corrected release libraries recovered 48 original observations in
+each of two guest campaigns. At prefixes of 1, 8, 32 and 128 writes,
+workers retained a successful read, a typed binding refusal and an
+evaluation error under legacy or trusted-v2 genesis. The workers exited
+after persisting operation support and before delivering a reply. New
+processes recovered at the original head and again after a later writer
+appended an event. In the latter case the old expected head was refused.
+
+The shipped CLI independently evaluated the original snapshots. Every
+recovery matched the original response bytes and diagnostics. In each
+campaign, 96 partial-write or flush failures preceded successful retries.
+All retries retained the same authoritative filenames and bytes. The two
+campaigns matched across all retained Journal inventories. The offline
+review rejected a substituted reply, a stale recovery head and missing
+support.
+
+Each table entry is the range of medians across the two genesis formats
+and two campaigns, in milliseconds. Each median uses the three observed
+outcomes. The interval measures Session recovery after opening the Store
+and reading the actual head.
+
+| Prior writes | Original head | After a later write |
+| --- | ---: | ---: |
+| 1 | 7.7–8.3 | 11.0–11.6 |
+| 8 | 33.6–34.3 | 37.4–38.8 |
+| 32 | 121.7–123.3 | 125.4–129.9 |
+| 128 | 468.7–497.6 | 476.9–484.8 |
+
+This covers a scoped restart lifecycle on guest ext4. Production latency,
+device interruption and whole-source correspondence remain open.
+
+[Reproduction archive](evidence/release-observation-prefix/observation-prefix.tar.xz) · [Manifest and results](evidence/release-observation-prefix/manifest.json)
+
 ## One Journal across five wire versions
 
 The corrected release runs wire 0.4 through 0.8 in one Journal.
