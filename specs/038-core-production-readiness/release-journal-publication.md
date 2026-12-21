@@ -269,6 +269,34 @@ and deployment-device qualification remain open.
 [Manifest](evidence/release-journal-refresh-proof/journal-refresh-proof.json) ·
 [Verifier](evidence/release-journal-refresh-proof/verify-refresh-proof.py)
 
+## Noncommitting observation support across I/O and process failures
+
+The corrected release libraries exercised 36 interruption scenarios on
+guest ext4 through the public Session and Journal. The six baseline
+observations cover a successful read, a typed binding refusal and an
+evaluated division-by-zero error under both legacy and trusted-v2 genesis.
+The independent packaged CLI agreed on the complete bytes and diagnostics.
+For the current evaluated error, recovery retained the detached source
+location with the original answer.
+
+| Boundary | Cases | Recovery result |
+| --- | ---: | --- |
+| First write, second write, file sync or rename returns an I/O error | 24 | The saved observation is absent. A fresh process records the same observation once, then exact recovery delivers it. |
+| Directory sync returns an I/O error after rename | 6 | The saved file is visible. A fresh process restores and delivers the original bytes and diagnostics. |
+| Worker exits after confirmed support and before an answer | 6 | A fresh process restores and delivers the original bytes and diagnostics. |
+
+The trace verifies that each injection hit the intended support call. A
+returned support error left Session quarantined with the original
+observation. Every route preserved the complete genesis and position zero,
+created no event or commit receipt, and finished with the same authoritative
+filenames and bytes as its uninterrupted baseline. Recovery reproduced the
+original response using the release's actual Journal reader.
+
+These are I/O error and process-exit observations on guest ext4. The intended
+production device still requires its own interruption qualification.
+
+[Reproduction archive](evidence/release-observation-barriers/observation-barriers.tar.xz) · [Artifact manifest](evidence/release-observation-barriers/observation-barriers.json)
+
 ## Evidence from the deployment device
 
 For the interruption test in the [deployment runbook](../../docs/production.md#backup-restore-and-incident-procedure),
