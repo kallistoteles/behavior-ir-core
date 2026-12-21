@@ -7,9 +7,9 @@ and [detailed tasks](tasks.md) retain the full requirements.
 
 | Release gate | Verified on the selected source | Remaining decision evidence |
 | --- | --- | --- |
-| Quality and compatibility | All 13 canonical gates passed. The instrumented check reproduced 1,798 workspace tests, 143 consumer tests and 433 complete CLI cases. [Quality](release-candidate.md#candidate-verification) · [Measured coverage](coverage-index.md#execution-coverage-of-the-frozen-candidate) | Close the applicable source correspondence and discriminating controls. |
+| Quality and compatibility | The selected source passed all 13 canonical gates, including 1,798 workspace tests and 143 consumer tests. Its clean rebuild reproduced 433 complete public CLI cases. [Checked package](release-candidate.md#package-with-the-consumer-fixture-correction) · [Clean rebuild](release-candidate.md#rebuild-the-fixture-corrected-candidate) | Close the applicable source correspondence and discriminating controls. |
 | Resident latency and lifecycle | The selected build passed 2 of the five frozen trials on guest ext4. The run kept 3,721 original products, 682 complete observations, 6 resident restarts and 16 lifecycle recoveries. [Deployment campaign](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) | On the intended host and storage, meet 65 ms p95 on each frozen trial and reproduce the original products and recovery results. |
-| Storage interruption | The offline review checked 286 archived recovery receipts. [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) | Qualify interruption and exact recovery on the intended storage. |
+| Storage interruption | The earlier offline review checked 286 archived recovery receipts. The selected source recovered from actual kernel write errors on a bounded private filesystem. [Storage-full recovery](release-journal-publication.md#recovery-when-the-filesystem-is-full) [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) | Qualify interruption and exact recovery on the intended storage. |
 | Independent acceptance | The locked package was reproduced and later source-bound evidence was reviewed. [Reproduction and review](release-candidate.md#reproduce-the-candidate) | Independently assess the complete shipped source, closed proofs and deployment results together. |
 
 The tested package at `02936f349569b0e466331d2ed6f23a57bb824734` includes the consumer fixture correction and passes the full release workflow. The new local rehearsal ran on this exact source. The six historical guest campaigns below retain source `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. [Selected guest timings](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit) [Checked package and exact source](release-candidate.md#package-with-the-consumer-fixture-correction)
@@ -44,7 +44,7 @@ trials for its own endpoint. [Original guest pass](evidence/release-host-review/
 
 ## Actual-source correspondence
 
-The links identify scoped evidence on the preceding runtime tree. Each full
+The linked reports identify their checked source and scoped results. Each full
 obligation remains open. [Required relations and premises](contracts/correspondence.md#expected-roots)
 
 | Root | Verified scope | Remaining work |
@@ -60,18 +60,33 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 
 ## Reproduce the decision inputs
 
-The offline audit binds the candidate package, endpoint and frozen
-workload, reproduces five evidence summaries, and rejects an earlier
-passing endpoint, a relabeled endpoint, a dropped repeated trial
-and a claimed pass after measured misses.
+Run the current audit from the root of the Core evidence checkout. It
+reads the artifacts at `5532f81ec94c5963f034f88378e01e116a704f59`, restores the
+selected source, checks the package and its clean rebuild, recomputes
+all five selected guest trials and the recovery prefixes, and reruns the
+storage-full and migration handoff evidence checks.
 
 ```sh
-python3 -B evidence/release-readiness-decision/readiness-audit.py --repo /path/to/evidence-checkout \
-    --dist /path/to/corrected-candidate-package
+python3 -B specs/038-core-production-readiness/evidence/release-readiness-decision/current-readiness.py --repo .
 ```
 
-[Audit result](evidence/release-readiness-decision/results.json) ·
-[Release acceptance](release-acceptance.md)
+Pass `--dist /path/to/candidate/dist` to check a separately extracted
+four-file distribution. Exit 2 means the evidence verified and the
+production decision remains on hold. Exit 1 means evidence verification
+failed.
+
+The audit reproduced 13 quality gates and 433 public compatibility cases,
+matched 3,721 guest products and 22 restarts,
+and found 2 of five guest trials within 65 ms p95. It reproduced
+14 out-of-space scenarios per run and 5,600 compiled
+migration handoff cases. It refused a relabeled guest, a dropped
+repeat trial, a changed threshold and the predecessor's release manifest.
+
+The intended host and storage qualification, all eight complete source
+relations and independent acceptance remain open. The earlier audit and
+results retain their original release identity.
+
+[Current decision](evidence/release-readiness-decision/current-results.json) · [Earlier audit](evidence/release-readiness-decision/readiness-audit.py) · [Earlier result](evidence/release-readiness-decision/results.json)
 
 ## Qualification history
 

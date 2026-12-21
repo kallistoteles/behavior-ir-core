@@ -935,6 +935,9 @@ the intended deployment host. [Selected deployment kit](evidence/release-patched
 | Deployment qualification | Run the five frozen trials on the intended host and storage. Each p95 must be at most 65 ms with the original products and recovery results intact. Qualify interrupted publication on that storage and record the independently expected origin and head. [Portable campaign](#run-the-frozen-campaign-on-the-deployment-host) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
 | Independent acceptance | Reproduce the final shipped tree, exact results, closed proofs and deployment evidence. Record acceptance against that tree. [Acceptance matrix](release-acceptance.md) · [Task ledger](tasks.md) |
 
+The [current verification command](readiness.md#reproduce-the-decision-inputs) checks the selected
+package, qualification kit and retained evidence together.
+
 The task ledger has 15 complete and 37 open rows. Several rows track the
 same obligation from implementation, proof and acceptance. The locked
 build and controlled guest campaigns already have reproducible evidence.

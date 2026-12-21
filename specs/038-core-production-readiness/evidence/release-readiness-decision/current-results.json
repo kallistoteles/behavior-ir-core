@@ -1,0 +1,80 @@
+{
+  "deployment": {
+    "completion": "LegacySync",
+    "exact_products": 3721,
+    "guest_only": true,
+    "guest_trials_passing": 2,
+    "p95_limit_ns": 65000000,
+    "p95_ns": {
+      "02-n2-h8": 34500147,
+      "03-n256-h8": 90796492,
+      "04-n2-h128": 41953563,
+      "05-n256-h128": 86171302,
+      "06-n256-h8": 86760456
+    },
+    "physical_interruption": "pending",
+    "prefix_and_resident_restarts": 22,
+    "status": "pending"
+  },
+  "evidence_controls_refused": [
+    "relabeled-guest",
+    "dropped-repeat",
+    "changed-latency-limit",
+    "predecessor-release-manifest"
+  ],
+  "evidence_revision": "5532f81ec94c5963f034f88378e01e116a704f59",
+  "independent_final_acceptance": "pending",
+  "manifest_bindings": {
+    "guest": {
+      "bytes": 28906,
+      "sha256": "daf9a6490bad6b56d1ce261a25106548f1896595d991cc5f9d1c8888bcc92bec"
+    },
+    "migration_handoff": {
+      "bytes": 734,
+      "sha256": "0e0a184bfa90af8435d3153d8e218af5dd63857642eebcc570fc7950906cf30f"
+    },
+    "package": {
+      "bytes": 5206,
+      "sha256": "1af09397d77f68d96e1544ddfc366793e9d68fc98ade5a29345db63e14228b9b"
+    },
+    "rebuild": {
+      "bytes": 1564,
+      "sha256": "0f64754b4bacd3250fa9f40f730bf883529218ce67a9468c37958f8682c7f671"
+    },
+    "storage_full": {
+      "bytes": 7009,
+      "sha256": "4eed98d8fd99ce70aceeb23ce6949b1d81cc43e94c1240b5a7035ee59489a504"
+    }
+  },
+  "package": {
+    "consumer_tests": 143,
+    "exact_cli_cases": 433,
+    "historical_replays": 150,
+    "locked_rebuild_artifacts": 4,
+    "quality_gates": 13,
+    "release_steps": 5,
+    "restored_tracked_files": 1687,
+    "workspace_tests": 1798
+  },
+  "production_release": "hold",
+  "scoped_correctness": {
+    "migration_cases": 5600,
+    "migration_kernel_roots": 3,
+    "storage_full_cases_per_run": 14,
+    "storage_full_runs": 2
+  },
+  "source": {
+    "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
+  },
+  "whole_source_roots": {
+    "P1": "open",
+    "P2": "open",
+    "P3": "open",
+    "P4": "open",
+    "P5": "open",
+    "P6": "open",
+    "P7": "open",
+    "P8": "open"
+  }
+}
