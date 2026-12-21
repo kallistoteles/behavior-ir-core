@@ -416,6 +416,23 @@ a changed full head with the same state and an extra event on retry.
 The archived block-cut probes supplied the original byte comparisons.
 [Receipt examples and regression replay](evidence/release-device-receipt-audit/device-receipt-audit.tar.xz) · [Artifact manifest](evidence/release-device-receipt-audit/device-receipt-audit.json)
 
+## Snapshot recovery on the selected candidate
+
+The native probe linked the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and
+repeated the six guest snapshot cases for wire 0.7 and 0.8. An absent
+operation published no event. A support-only restore published its exact
+event once. An accepted restore returned the original reply and preserved
+the Journal. The probe compared the recovered histories and replies with
+an independently computed in-memory reference.
+
+The read-only receipt and snapshot reviewers agreed for each case.
+The 136 archived snapshot members reproduced the earlier fixtures,
+with the new source identity recorded in the corresponding metadata.
+All eight reviewer controls were refused. The intended deployment
+device still requires physical interruption qualification.
+
+[Selected snapshot archive](evidence/release-selected-device-snapshots/selected-device-snapshots.tar.xz) · [Receipt](evidence/release-selected-device-snapshots/report.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and

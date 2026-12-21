@@ -1041,3 +1041,21 @@ model and Safety output bytes. The two patches reproduced the tested
 source changes when reapplied to the pinned upstream tree.
 
 [Full consumer run manifest](evidence/release-model-consumer-adoption/manifest.json) · [Test receipts and checker](evidence/release-model-consumer-adoption/consumer-adoption.tar.xz)
+
+### Consumer compatibility on the selected Core candidate
+
+The public Behavior 0.15.0 tag at `8c0849fb82343ddf5a4dd99b5070ee985f8ebff0` matched all 836 files
+in the test source archive. The isolated run rebuilt the native Python
+extension from four Core crates at `3c5e126609f2c3785505667619fb3a4cffbfa5df`, changed the exact
+Core and artifact pins, and applied the existing backend contract
+correction. The full suite matched the published-Core baseline's
+757 passes and five skips. It also matched 15 ordinary models and
+five Safety runtime references after recomputing the identities that
+include the new Core pin.
+
+The original callback-manifest assertion failed with the selected
+source for the same three default Rust hooks. The corrected assertion
+passed in the full suite. The two retained patches reproduced the tested
+consumer source changes.
+
+[Selected consumer evidence](evidence/release-selected-consumer/selected-consumer.tar.xz) · [Receipt](evidence/release-selected-consumer/report.json)

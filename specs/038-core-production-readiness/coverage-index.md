@@ -21,6 +21,18 @@ both invocation source files. The catalog also records
 Per-construct outcomes and applicable source correspondence remain open.
 [Current audit](readiness.md#reproduce-the-decision-inputs)
 
+## Selected source inventory
+
+The rebuilt selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` was checked against the prior
+catalog. Its inventory includes 71 Rust paths, 19 schemas and 56 linked
+Rust paths. The selected tree changed one cataloged file,
+`crates/behavior-store/src/memory.rs`. The built CLI dependency records
+name 70 Core, Store and Verify source files. The archive retains their
+exact digests and the catalog comparison. Full per-construct
+correspondence remains a release requirement.
+
+[Selected source and consumer record](evidence/release-selected-consumer/selected-consumer.tar.xz)
+
 ## Execution coverage of the frozen candidate
 
 The instrumented build reproduced all 433 original CLI cases, 122
