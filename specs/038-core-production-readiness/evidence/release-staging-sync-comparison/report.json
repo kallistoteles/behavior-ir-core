@@ -1,0 +1,144 @@
+{
+  "archive": {
+    "bytes": 114180,
+    "sha256": "58bb5786703f2dfbbe53a44867e50af60ee5c53f12c5be7b549fed2309dda677"
+  },
+  "base_source": {
+    "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+    "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+  },
+  "diagnostic_guest_only": true,
+  "experimental_source": {
+    "commit": "2d9345d0c72d380adbb26531f90c8cc714dacda5",
+    "tree": "638448131b25a0699ed893ce81e37be0530d018e"
+  },
+  "kernel": "6.18.66",
+  "mount": [
+    "/data",
+    "ext4",
+    "/dev/vdb",
+    "rw,relatime"
+  ],
+  "results": {
+    "p95_ns": [
+      89736862,
+      85352012,
+      79783456,
+      82053599
+    ],
+    "paired_p95_savings_ns": [
+      4384850,
+      2270143
+    ],
+    "screen_passed": false,
+    "tail_medians_ns": [
+      {
+        "commit_with_recovery_ns": {
+          "other_121": 45417811,
+          "slowest_7": 63919898
+        },
+        "delivery_ns": {
+          "other_121": 4923685,
+          "slowest_7": 14701284
+        },
+        "prepare_ns": {
+          "other_121": 13844464,
+          "slowest_7": 13848216
+        }
+      },
+      {
+        "commit_with_recovery_ns": {
+          "other_121": 40443235,
+          "slowest_7": 48811274
+        },
+        "delivery_ns": {
+          "other_121": 4768158,
+          "slowest_7": 23632323
+        },
+        "prepare_ns": {
+          "other_121": 13471721,
+          "slowest_7": 13575189
+        }
+      },
+      {
+        "commit_with_recovery_ns": {
+          "other_121": 40790906,
+          "slowest_7": 62233954
+        },
+        "delivery_ns": {
+          "other_121": 4856898,
+          "slowest_7": 6965173
+        },
+        "prepare_ns": {
+          "other_121": 13336824,
+          "slowest_7": 13217571
+        }
+      },
+      {
+        "commit_with_recovery_ns": {
+          "other_121": 41108816,
+          "slowest_7": 57566126
+        },
+        "delivery_ns": {
+          "other_121": 4899314,
+          "slowest_7": 20678263
+        },
+        "prepare_ns": {
+          "other_121": 13305222,
+          "slowest_7": 13097933
+        }
+      }
+    ],
+    "traced_baseline_attribution": {
+      "executable": {
+        "bytes": 12733056,
+        "sha256": "cc3c22bef468b88a5794ad0c8b4c968cd0733e6b5d6b8694c64b8284757bf8b6"
+      },
+      "ordinary_121": {
+        "barrier_medians_ns": {
+          "response_directory": 2433000,
+          "response_file": 4053000,
+          "support_directory": 2527000,
+          "support_file": 4997000,
+          "transition_directory": 2551000,
+          "transition_file": 4325000
+        },
+        "commit_median_ns": 45330954,
+        "journal_barriers_median_ns": 14668000,
+        "rest_of_commit_median_ns": 30578738
+      },
+      "scope": "exact guest replay under syscall tracing",
+      "slowest_7": {
+        "barrier_medians_ns": {
+          "response_directory": 2561000,
+          "response_file": 13558000,
+          "support_directory": 2505000,
+          "support_file": 4604000,
+          "transition_directory": 2707000,
+          "transition_file": 14331000
+        },
+        "commit_median_ns": 64991465,
+        "journal_barriers_median_ns": 31725000,
+        "rest_of_commit_median_ns": 30516465
+      },
+      "source": {
+        "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+        "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+      },
+      "traced_p95_ns": 87959315,
+      "verification_syncs_between_operations": {
+        "audit_event_directory": 135,
+        "audit_event_file": 135
+      }
+    },
+    "verified_heavy_trials": 4,
+    "verified_smoke_traces": 2
+  },
+  "trial_order": [
+    "full",
+    "data",
+    "data",
+    "full"
+  ],
+  "worker": 4
+}

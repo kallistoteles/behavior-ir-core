@@ -1048,6 +1048,33 @@ the completed source relations and independent sign-off.
 
 [Portable deployment kit](evidence/release-backend-predecessor-deployment/deployment-inputs.tar) · [Guest rehearsal receipt](evidence/release-backend-predecessor-deployment/report.json) · [Raw guest evidence](evidence/release-backend-predecessor-deployment/guest-rehearsal.tar.xz)
 
+## Matched staged-file synchronization comparison
+
+The existing candidate and a one-line experimental change executed the same
+256-object, eight-event frozen trial on guest ext4. Each timed run checked
+692 exact original products and recovered the original response in a fresh
+process. Two additional traced smoke runs confirmed the selected staging-file
+syscall and the original directory and reply synchronization calls. The
+latency trials ran without tracing.
+
+| Run | Staging file sync | Complete p95 (ms) | 65 ms gate |
+| ---: | --- | ---: | --- |
+| 1 | Full | 89.737 | Miss |
+| 2 | Data-only | 85.352 | Miss |
+| 3 | Data-only | 79.783 | Miss |
+| 4 | Full | 82.054 | Miss |
+
+The full-sync minus data-only p95 differences were 4.385 ms and 2.270
+ms in opposite run orders. The data-only variant missed the predeclared screen. The release candidate retains full staging-file synchronization.
+
+A separate traced run of the existing candidate also matched the frozen products. The four Journal syncs had a combined median of 14.668 ms among the other 121 operations and 31.725 ms among the seven slowest complete operations. The corresponding median of the rest of the commit interval was 30.579 and 30.516 ms. The transition-file sync rose from 4.325 to 14.331 ms, and the reply-file sync from 4.053 to 13.558 ms. In the earlier traced cohort the largest increase was in the recovery-support file sync. The measured phase costs vary across guest cohorts. [Earlier synchronization trace](#synchronization-calls-in-the-heavy-ext4-case)
+
+Data-only synchronization has narrower metadata guarantees. The process
+restart results describe the tested guest and leave deployment-device
+power-loss qualification open. [Rust file synchronization](https://doc.rust-lang.org/std/fs/struct.File.html#method.sync_data)
+
+[Experiment, frozen observations and independent verifier](evidence/release-staging-sync-comparison/staging-sync-comparison.tar.xz) · [Receipt](evidence/release-staging-sync-comparison/report.json)
+
 ## Finish the production release
 
 Use the selected source `02936f349569b0e466331d2ed6f23a57bb824734` and tree
