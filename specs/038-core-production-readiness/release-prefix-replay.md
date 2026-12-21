@@ -427,3 +427,32 @@ historical references and checks the journal and receipt bindings. [Verifier](ev
 ```sh
 python3 -B verify-schema-replay.py schema-replay-evidence.tar.xz schema-replay-evidence.json
 ```
+
+## Historical invocation authority across native backends
+
+The probe links the optimized candidate libraries and exercises the
+public Store replay route across 24 cases with direct and audited
+backends. Local Core matches still require Store's original coordinate
+and history checks. Core header failures and reproduction differences
+return before Store reads. A later position, a different store and
+divergent content at the same position each return a mismatch, while
+the original historical invocation can replay after the head advances.
+
+Two command-only commits retain equal content and distinct history
+positions. The second parent is refused on the lagging backend despite
+equal content. Both captured invocations replay at the appropriate
+parent after the commit sequence, including on reopened Journal.
+
+The traced cases inject 167 individual backend errors without losing
+the original error category or reading past the fault. The schema
+controls in memory and Journal reproduce a later history fault with the
+correct schema and establish that the earlier schema refusal takes
+priority in the incompatible case. The audits observe zero writes, and
+both sets of original Journal files retain their complete bytes.
+
+Fourteen supporting Lean statements pass a fresh kernel. The scope
+includes the ordered authority and error model and the actual replay
+cases on these native backends. Whole P7 composition and qualification
+on the intended production storage remain open.
+
+[Store replay authority evidence](evidence/release-store-replay-authority/store-replay-authority.tar.xz) · [Artifact manifest](evidence/release-store-replay-authority/store-replay-authority.json)
