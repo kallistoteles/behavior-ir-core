@@ -55,6 +55,30 @@ Use a new output directory. Compare the package with the
 The build version is `0.16.0`. The existing `v0.16.0` release tag identifies older
 source. Use the full candidate commit above to identify this build.
 
+## Reproduce the pinned release evidence
+
+A single review command reads the published inputs at evidence commit
+2ce432df181fd37826e669b41a9ca411b937af75, restores the corrected
+1,687-file candidate and checks the four exact release files. It
+compares the release artifact bytes with the locked build receipt and
+reruns the archived CLI, compiler, Lean and guest-measurement checks.
+The reproduction used a fresh shallow clone and the previous independent
+rebuild's package files.
+
+The run reproduced all 433 frozen public CLI cases and 150 archived
+replay cases. It checked the 13 recorded quality gates and five locked
+release steps against the build receipts. It reran six scoped
+correctness packets against the corrected compiler captures. It also
+recomputed the reported diagnostic guest verdicts. The full P1–P8
+correspondence and intended host and device checks remain separate
+requirements for independent release acceptance.
+
+The package check also refused a copy of the corrected distribution
+with its executable replaced by the earlier frozen executable under
+the same versioned filename.
+
+[Review command](evidence/release-independent-verification/README.md) · [Results](evidence/release-independent-verification/results.json) · [Package control](evidence/release-independent-verification/control.json)
+
 ## Run the frozen campaign on the deployment host
 
 The selected source, endpoint and package bindings are in the
