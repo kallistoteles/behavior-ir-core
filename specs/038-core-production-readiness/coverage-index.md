@@ -8,6 +8,11 @@ build's 70 Core, Store and Verify source paths all match. The accompanying
 comparison binds 433 complete public CLI cases to the same candidate.
 [Current candidate catalog](coverage-release-candidate.json.gz) · [Conformance evidence](release-conformance.md)
 
+The active catalog contains the corrected `record.rs` binding and
+the refreshed declarations from the archived reproduction. Rechecking
+against source `5d4e3c5a577e` matched all 71 Rust files and 19 schemas.
+[Compiler-wide change audit](release-conformance.md#compiler-wide-impact-of-the-archived-replay-correction)
+
 ## Earlier merged runtime and tested combined tree
 
 The source scan of merged runtime 395c6fc2296c reproduces the previous PR 46 catalog. The combined tree b760632c3e56 was separately scanned against the same pinned generator. Its two changed catalog source bindings are the Journal implementation and integration test. The syntax and schema catalog carries no whole-Core certification. [Stage 206 evidence](evidence/release-audit206/archive-index.json) · [Readiness audit](status-206-current-release-audit.md)

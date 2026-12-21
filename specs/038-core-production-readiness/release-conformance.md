@@ -823,3 +823,46 @@ stdout failure and exact healthy retry. The intended production storage
 interruption campaign and whole source correspondence remain open.
 
 [CLI replay delivery evidence](evidence/release-observation-comparison/cli-replay-delivery.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/cli-replay-delivery.json)
+
+## Compiler-wide impact of the archived replay correction
+
+The two candidate trees were built with Rust 1.98.1, the same locked
+dependency versions and the optimized x86-64 Linux profile used by the
+qualification endpoint. The audit compares the complete default-feature
+library compiler output for all five workspace packages. One implementation
+file changed in the source tree. The other changes were the regression
+test and its four fixtures.
+
+| Package | Earlier entries | Current entries | Byte-identical entries | Entries with only printing differences | Unmatched earlier | Unmatched current |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `behavior-core` | 3,620 | 3,622 | 2,464 | 1,155 | 1 | 3 |
+| `behavior-store` | 2,425 | 2,425 | 2,425 | 0 | 0 | 0 |
+| `behavior-verify` | 2,285 | 2,285 | 2,285 | 0 | 0 | 0 |
+| `behavior-engine` | 5 | 5 | 5 | 0 | 0 | 0 |
+| `behavior-cli` | 495 | 495 | 495 | 0 | 0 | 0 |
+
+Store, Verify, Engine and the CLI library emit byte-identical complete
+captures. In Core the remaining change is
+`reproduce_decoded_record_for` and two new constants owned by that
+function. The audit retains the named call sites that lead to the changed
+record reconstruction. Those callers can return different replay
+results through the changed callee even though their local compiled
+bodies agree.
+
+The comparison keeps literal bytes, allocation payloads and references.
+It removes unreferenced allocation display numbers and relocates compiler
+closure and impl coordinates only along unchanged lines of the modified
+source file. Its controls accept display-only changes and reject seven
+changes to a fixture, including an added declaration, changed literal
+bytes and an altered referenced allocation. These are compiler output
+comparisons for the GNU release qualification profile. The separate
+static release build and exact public behavior checks retain their own
+evidence. Complete P1–P8 correspondence and production acceptance remain
+open.
+
+The archive contains both complete compiler captures, stored by content
+so identical outputs appear once. After unpacking, run
+`python3 -B materialize.py capture` and then
+`python3 -B verify.py capture`.
+
+[Reproduction archive](evidence/release-compiler-impact/release-compiler-impact.tar.gz) · [Artifact manifest](evidence/release-compiler-impact/release-compiler-impact.json)
