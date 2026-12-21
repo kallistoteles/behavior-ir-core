@@ -800,3 +800,26 @@ named premise for the native float writer and leaves full adapter
 composition, physical delivery and P7 replay open.
 
 [Replay response evidence](evidence/release-observation-comparison/replay-response.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/replay-response.json)
+
+### Invocation replay and delivery on the release CLI
+
+The exact packaged musl CLI matched 544 complete invocation replay
+responses from 52 immutable records. The checks include exact stdout,
+process exit code and diagnostic files for both matches and directed
+refusals. Invalid decimal and duplicate-key inputs check the different
+strict CommandIntents and Legacy transport responses.
+
+Ten traced delivery cases check diagnostic write, file sync, rename,
+parent sync and undeliverable stdout across both semantic outcomes.
+Before rename, the previous diagnostic survives. After rename, the new
+diagnostic is visible even if parent sync reports an error. When stdout
+fails after diagnostic publication, the CLI returns operational status
+3 and the diagnostic remains available. Each retry reproduces the
+original stdout and diagnostic bytes.
+
+Eleven supporting statements passed a fresh Lean kernel, including
+header order, transport rejection, preservation of a diagnostic across
+stdout failure and exact healthy retry. The intended production storage
+interruption campaign and whole source correspondence remain open.
+
+[CLI replay delivery evidence](evidence/release-observation-comparison/cli-replay-delivery.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/cli-replay-delivery.json)
