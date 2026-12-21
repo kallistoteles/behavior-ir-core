@@ -690,6 +690,40 @@ uses the intended host and device.
 
 [Paired raw timings and recomputation](evidence/release-root-ext4-repeat/root-ext4-repeat.tar.xz) · [Artifact manifest](evidence/release-root-ext4-repeat/root-ext4-repeat.json)
 
+## Full guest data-volume campaign after cache cleanup
+
+The original host-kit command ran on the guest data volume with the
+frozen endpoint, CPU placement, trial order and 65 ms p95 limit.
+Rebuildable Cargo caches from completed quality runs were removed
+before the campaign. This freed 7.6 GB and brought the
+volume above the kit's 20 GiB minimum. The release files, endpoint
+and published quality receipts kept their original byte bindings.
+
+| Frozen trial | p50 (ms) | p95 (ms) | Operations above 65 ms |
+| --- | ---: | ---: | ---: |
+| `02-n2-h8` | 25.425 | 56.097 | 2 |
+| `03-n256-h8` | 58.736 | 82.652 | 33 |
+| `04-n2-h128` | 22.825 | 48.510 | 0 |
+| `05-n256-h128` | 56.747 | 69.224 | 12 |
+| `06-n256-h8` | 58.712 | 68.738 | 16 |
+
+2 of the five measured trials met the limit. Both runs of the offline reviewer returned
+the same verdict and verified all 3,721
+original products, including all eight observations at
+682 operations. Recovery matched
+the exact original bytes across six resident and sixteen lifecycle
+prefix restarts. The measured wall intervals reflect the workload
+on this guest and the concurrent guest storage and scheduling
+conditions. In the first 256-object trial, 33 of 128 measured
+operations exceeded 65 ms. Holding the other measured phase times
+fixed, the minimum uniform reduction in commit with recovery was
+17.652 ms. Eliminating decode, prepare or delivery alone left too
+many operations above the limit. The performance and physical
+interruption requirements still use the intended deployment host
+and volume.
+
+[Timing rows and offline recomputation](evidence/release-frozen-post-cleanup/frozen-post-cleanup.tar.xz) · [Artifact manifest](evidence/release-frozen-post-cleanup/frozen-post-cleanup.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
