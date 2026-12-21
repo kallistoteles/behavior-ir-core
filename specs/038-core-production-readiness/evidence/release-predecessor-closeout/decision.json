@@ -11,6 +11,21 @@
     "bytes": 12733056,
     "sha256": "cc3c22bef468b88a5794ad0c8b4c968cd0733e6b5d6b8694c64b8284757bf8b6"
   },
+  "full_release_check": {
+    "canonical_gates": 13,
+    "exact_distribution_assets": 4,
+    "release_steps": 5,
+    "test_counts": {
+      "external_consumer": {
+        "ignored": 0,
+        "passed": 143
+      },
+      "workspace": {
+        "ignored": 29,
+        "passed": 1798
+      }
+    }
+  },
   "guest_rehearsal": {
     "exact_products": 3721,
     "exact_restarts": 22,
@@ -57,5 +72,39 @@
   "source": {
     "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
     "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+  },
+  "supplemental_evidence": {
+    "downstream": {
+      "adoption_scope": "isolated adoption with the published backend contract correction",
+      "cli_sha256": "45deedb4d6c109a05a2fa4112e4a578b1dd2dc43264cd14507d34a92e3d0331b",
+      "ordinary_models": 15,
+      "python_tests": {
+        "passed": 757,
+        "skipped": 5
+      },
+      "safety_models": 5
+    },
+    "guest_recovery": {
+      "enospc_runs": 2,
+      "enospc_scenarios_per_run": 14,
+      "ext4_images_rechecked": true,
+      "ext4_prefixes": 102,
+      "snapshot_cases": 6,
+      "snapshot_controls": 8
+    },
+    "guest_worker_placement": {
+      "p95_ns": [
+        82115297,
+        73415597,
+        89871802,
+        83652012
+      ],
+      "placement_screen_met": false
+    },
+    "scoped_reuse_and_recovery_proofs": {
+      "migration_claims": 50,
+      "prepared_row_claims": 23,
+      "review": "fresh-replay"
+    }
   }
 }

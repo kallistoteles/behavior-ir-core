@@ -6,7 +6,7 @@ and [detailed tasks](tasks.md) retain the full requirements.
 
 | Release gate | Verified on the selected source | Remaining decision evidence |
 | --- | --- | --- |
-| Quality and compatibility | All 13 canonical gates passed, including 1,798 workspace tests and 143 external consumer tests. A fresh checkout independently rebuilt the four published distribution files and matched 433 complete public CLI cases. [Package and source check](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Fresh rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) · [Exact downstream consumer run](release-conformance.md#consumer-compatibility-on-the-selected-core-candidate) | Recheck the applicable source correspondence and discriminating controls before final acceptance. |
+| Quality and compatibility | One release check from a clean checkout passed all 13 canonical gates and all five release stages, including 1,798 workspace tests and 143 external consumer tests. Its four distribution files matched the selected package byte for byte. An independent build matched all four files and 433 complete public CLI cases. [Complete release check](evidence/release-selected-full-check/manifest.json) [Package and source check](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Fresh rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) · [Exact downstream consumer run](release-conformance.md#consumer-compatibility-on-the-selected-core-candidate) | Recheck the applicable source correspondence and discriminating controls before final acceptance. |
 | Resident latency and lifecycle | The selected build passed 2 of five frozen trials on guest ext4. The run matched 3,721 original products, 682 complete observations, 6 resident restarts and 16 lifecycle recoveries. [Exact-candidate deployment kit and guest rehearsal](release-candidate.md#deployment-kit-for-the-exact-predecessor-check-candidate) | On the intended host and storage, meet 65 ms p95 in every frozen trial and reproduce the original products and recovery results. |
 | Storage interruption | Selected-candidate process recovery matched the guest workload. Six native snapshot cases on the selected source matched exact recovery. [Selected snapshot review](release-journal-publication.md#snapshot-recovery-on-the-selected-candidate) On the selected libraries, 102 guest ext4 prefix recoveries and both 14-scenario kernel ENOSPC runs passed. [Interruption evidence](release-journal-publication.md#interruption-recovery-on-the-selected-candidate) [Guest rehearsal](evidence/release-backend-predecessor-deployment/report.json) · [Storage-full recovery](release-journal-publication.md#recovery-when-the-filesystem-is-full) | Qualify interrupted publication and exact recovery on the intended storage using the selected source. [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) |
 | Independent acceptance | The selected package reproduced from the two published source archives. [Restore and rebuild evidence](evidence/release-predecessor-closeout/clean-rebuild.tar.xz) | Independently assess the complete shipped source, closed proofs and deployment results together. |
@@ -92,19 +92,26 @@ From the Core evidence checkout, verify the selected candidate with:
 python3 -B specs/038-core-production-readiness/evidence/release-predecessor-closeout/verify-selected-candidate.py
 ```
 
-The audit checks the four published assets against the clean rebuild,
-recomputes the frozen guest products and restarts, and refuses an older
-source, changed latency limit, missing trial or relabeled guest result.
-Pass `--dist /path/to/candidate/dist` to check an extracted distribution.
-Pass `--lean /path/to/lean` to rerun the 33 scoped predecessor proof
-statements with Lean 4.30.0.
+The audit verifies the uninterrupted release check and cross-checks its
+four assets against the earlier package and independent rebuild. It
+also rechecks the frozen guest workloads and restarts, downstream
+test results, snapshot recovery, the recorded ext4 interruption
+and disk-full results, and the worker placement comparison.
+
+Pass `--dist /path/to/candidate/dist` to compare an extracted
+distribution. Pass `--lean /path/to/lean` to recheck the 106
+scoped predecessor, prepared-row and migration statements with
+Lean 4.30.0. Pass `--inspect-images` to reconstruct the 102
+guest ext4 prefixes with `e2fsck` and inspect their files with
+`debugfs`. The basic audit needs Python 3.11 or later. These
+additional checks use scratch files.
 
 Exit 2 means the evidence verified and the production decision remains on
 hold. Exit 1 means evidence verification failed. Closing the release still
 requires the intended-host workload and interruption results, the eight
 whole-source relations and independent final acceptance.
 
-[Selected decision receipt](evidence/release-predecessor-closeout/decision.json) · [Rebuild evidence](evidence/release-predecessor-closeout/rebuild-manifest.json) · [Predecessor audit](evidence/release-readiness-decision/current-readiness.py)
+[Current decision receipt](evidence/release-predecessor-closeout/decision.json) · [Uninterrupted release check](evidence/release-selected-full-check/full-release-check.tar.xz) · [Independent rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json)
 
 ## Qualification history
 

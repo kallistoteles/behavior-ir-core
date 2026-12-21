@@ -5,6 +5,7 @@ from copy import deepcopy
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import runpy
 import subprocess
@@ -147,7 +148,176 @@ def controls(root, verify, doc):
     return [name for name, _ in checks]
 
 
-def run(root, dist=None, lean=None):
+def open_packet(evidence, work, name, archive, receipt, subject_key, subject):
+    source_dir = evidence / name
+    report = load(source_dir / receipt)
+    identity = report
+    for key in subject_key:
+        identity = identity[key]
+    require(identity == subject, f"Evidence belongs to another source: {name}")
+    target = work / name
+    extract(source_dir / archive, report["archive"], target)
+    if "files" in report:
+        names = {path.relative_to(target).as_posix() for path in target.rglob("*") if path.is_file()}
+        require(names == set(report["files"]), f"Unexpected evidence inventory: {name}")
+        for path, pin in report["files"].items():
+            require(binding(target / path) == pin, f"Evidence member differs: {name}/{path}")
+    return target, report
+
+
+def json_check(directory, script, *args):
+    receipt = subprocess.check_output([sys.executable, "-B", script, *args], cwd=directory, timeout=120)
+    return json.loads(receipt)
+
+
+def test_counts(lines, start, stop):
+    start_index = lines.index("gates: " + start)
+    stop_index = lines.index("gates: " + stop)
+    require(start_index < stop_index, f"Test gate order differs: {start}")
+    regex = re.compile(r"^test result: ok\. (\d+) passed; 0 failed; (\d+) ignored;")
+    counts = [list(map(int, found.groups())) for line in lines[start_index + 1:stop_index]
+              if (found := regex.match(line))]
+    require(bool(counts), f"Missing test results: {start}")
+    return {"passed": sum(row[0] for row in counts), "ignored": sum(row[1] for row in counts)}
+
+
+def check_full_release(evidence, work, subject, package, release_manifest):
+    directory, receipt = open_packet(
+        evidence, work, "release-selected-full-check", "full-release-check.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    required_status(directory, "release.exit", 0)
+    require((directory / "source.txt").read_text().splitlines() ==
+            [subject["commit"], subject["tree"], package["source"]["parent"]]
+            and not (directory / "source-after.txt").read_bytes(),
+            "End-to-end gate run source differs")
+    log = (directory / "release.log").read_text().splitlines()
+    gates = [line.removeprefix("gates: ") for line in log if line.startswith("gates: ")]
+    steps = [line.removeprefix("release-check: step ") for line in log if line.startswith("release-check: step ")]
+    final = [line for line in log if line.startswith("release-check: ")
+             and not line.startswith("release-check: step ")]
+    require(gates == [*GATES, "OK"] and steps == list(STEPS)
+            and len(final) == 1 and final[0].startswith("release-check: OK ("),
+            "End-to-end release gate sequence or result differs")
+    counts = {
+        "workspace": test_counts(log, "cargo test", "prepared state work"),
+        "external_consumer": test_counts(log, "external consumer", "workflows"),
+    }
+    require(counts == receipt["test_counts"] == package["test_counts"],
+            "End-to-end gate test results differ")
+    require("slow_release_build: OK" in log
+            and load(directory / "release-manifest.json") == release_manifest
+            and binding(directory / "SHA256SUMS")["sha256"] == package["asset_hashes"]["dist/SHA256SUMS"],
+            "End-to-end packaged release does not match the selected manifest")
+    assets = load(directory / "asset-comparison.json")
+    require(set(assets) == ASSETS
+            and all(assets[name]["sha256"] == package["asset_hashes"]["dist/" + name] for name in assets)
+            and receipt["verified_distribution_assets"] == assets,
+            "End-to-end packaged assets differ")
+    return {"canonical_gates": len(GATES), "release_steps": len(STEPS),
+            "test_counts": counts, "exact_distribution_assets": len(assets)}
+
+
+def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
+    evidence = root / "evidence"
+    consumer, manifest = open_packet(
+        evidence, work, "release-selected-consumer", "selected-consumer.tar.xz",
+        "report.json", ("source",), subject,
+    )
+    consumer_result = json_check(consumer, "verify-selected-consumer.py")
+    require(consumer_result == {key: value for key, value in manifest["results"].items() if key != "controls_refused"}
+            and consumer_result["selected_core"] == subject
+            and not consumer_result["independent_production_acceptance"],
+            "Downstream review differs or was recorded as production acceptance")
+
+    snapshots, manifest = open_packet(
+        evidence, work, "release-selected-device-snapshots", "selected-device-snapshots.tar.xz",
+        "report.json", ("source",), subject,
+    )
+    for profile in ("07", "08"):
+        reference = load(snapshots / f"native-v{profile}/reference.json")
+        require(reference["source"] == subject, f"Snapshot uses a different source: {profile}")
+    snapshot_result = json_check(
+        snapshots, "check_snapshots.py", str(root / "inputs/verify-device-recovery.py"),
+    )
+    require(manifest["interruption_scope"] == "guest snapshot reconstruction"
+            and snapshot_result == manifest["checked"]
+            and not snapshot_result["production_device_qualification"],
+            "Snapshot recovery evidence differs or was recorded as device qualification")
+
+    cuts, manifest = open_packet(
+        evidence, work, "release-selected-journal-interruption", "journal-interruption.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    arguments = ["--inspect-images"] if inspect_images else []
+    replay = json_check(cuts, "audit.py", ".", *arguments)
+    require(manifest["precise_scope"] == "guest diagnostic"
+            and replay == {**manifest["block_recovery"], "inspected_images": inspect_images}
+            and replay["source"] == subject, "Guest ext4 interruption replay differs")
+    pressure = json_check(cuts / "enospc", "audit.py")
+    require(pressure == manifest["space_exhaustion"] and pressure["source"] == subject,
+            "Guest storage-full evidence differs")
+
+    timing, manifest = open_packet(
+        evidence, work, "release-worker-placement", "worker-placement.tar.xz",
+        "manifest.json", ("result", "source"), subject,
+    )
+    placement = json_check(timing, "analyze.py", ".")
+    require(placement == manifest["result"] and placement["scope"] == "guest CPU placement diagnostic",
+            "Guest worker placement review differs")
+    for trial in timing.glob("0*-cpu*/diagnostic.json"):
+        require(load(trial)["endpoint"] == endpoint, f"Worker placement uses another endpoint: {trial.parent.name}")
+
+    prepared, template = open_packet(
+        evidence, work, "release-prepared-template-observations", "prepared-template-observations.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    migration, reconciliation = open_packet(
+        evidence, work, "release-selected-migration-reconciliation", "migration-reconciliation.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    for directory in (prepared, migration):
+        require((directory / "source.txt").read_text().splitlines() ==
+                [subject["commit"], subject["tree"]], f"Compiler input source differs: {directory.name}")
+    require(template["P3"] == "open", "Prepared row evidence does not close P3")
+    migration_proof = reconciliation["compiler_and_kernel_verification"]
+    if lean:
+        checked = subprocess.check_output(["bash", "check.sh", str(lean.resolve())],
+                                          cwd=prepared, text=True, timeout=120)
+        claim_count = template["compiler_path_claims"] + template["model_claims"]
+        require(f"Fresh kernel checked {claim_count} declared claims" in checked
+                and "Kernel rejected the switched bound-target observation branch" in checked,
+                "Prepared row proof replay differs")
+        require(json_check(migration, "verify.py", "--lean", str(lean.resolve())) == migration_proof,
+                "Migration proof replay differs")
+
+    return {
+        "downstream": {"python_tests": consumer_result["python_tests"],
+                       "ordinary_models": consumer_result["ordinary_models"],
+                       "safety_models": consumer_result["safety_models"],
+                       "cli_sha256": consumer_result["tested_binaries"]["behavior"],
+                       "adoption_scope": consumer_result["downstream_scope"]},
+        "guest_recovery": {
+            "snapshot_cases": sum(len(cases) for cases in snapshot_result["native_snapshots"].values()),
+            "snapshot_controls": len(snapshot_result["controls_refused"]),
+            "ext4_prefixes": sum(case["prefixes"] for case in replay["cases"].values()),
+            "ext4_images_rechecked": inspect_images,
+            "enospc_scenarios_per_run": pressure["attempts_per_run"],
+            "enospc_runs": pressure["native_runs"],
+        },
+        "guest_worker_placement": {
+            "p95_ns": [row["p95_ns"] for row in placement["trials"]],
+            "placement_screen_met": placement["placement_screen_met"],
+        },
+        "scoped_reuse_and_recovery_proofs": {
+            "prepared_row_claims": template["compiler_path_claims"] + template["model_claims"],
+            "migration_claims": migration_proof["compiler_paths"] + migration_proof["model_claims"],
+            "review": "fresh-replay" if lean else "recorded",
+        },
+    }
+
+
+def run(root, dist=None, lean=None, inspect_images=False):
     evidence = root / "evidence"
     doc = load(root / "inputs/performance.json")
     selection = doc["selected_release_campaign"]
@@ -191,6 +361,11 @@ def run(root, dist=None, lean=None):
             subprocess.run(["bash", "check.sh"], cwd=pack,
                            env=dict(os.environ, PATH=str(lean.resolve().parent) + ":" + os.environ["PATH"]),
                            check=True, stdout=subprocess.DEVNULL, timeout=120)
+        supplemental = check_supplemental(root, work, subject, verified["endpoint"], lean, inspect_images)
+        require(supplemental["downstream"]["cli_sha256"] ==
+                published["asset_hashes"]["dist/behavior-0.16.0-x86_64-linux-musl"],
+                "Consumer tested a different distribution executable")
+        full_check = check_full_release(evidence, work, subject, published, release_manifest)
     return {
         "decision": "hold", "source": subject, "endpoint": verified["endpoint"],
         "canonical_quality_gates": published["canonical_release_gates"],
@@ -202,6 +377,8 @@ def run(root, dist=None, lean=None):
                             "passing": replay["guest"]["passing"], "measured": len(replay["guest"]["p95_ns"]),
                             "exact_products": replay["products"], "exact_restarts": replay["resident_restarts"] +
                             replay["prefix_restarts"], "guest_only": True},
+        "full_release_check": full_check,
+        "supplemental_evidence": supplemental,
         "open_whole_source_roots": open_roots, "production_host_and_device": "pending",
         "independent_final_acceptance": "pending", "discriminating_controls": controls(root, verify, doc),
     }
@@ -211,10 +388,12 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dist", type=Path, help="optionally compare an extracted candidate distribution")
     parser.add_argument("--lean", type=Path, help="optionally recheck the scoped proof with Lean 4.30.0")
+    parser.add_argument("--inspect-images", action="store_true",
+                        help="also replay ext4 journals with e2fsprogs on scratch images")
     args = parser.parse_args()
     try:
         require(__debug__, "Run Python with assertions enabled")
-        verdict = run(SCOPE, args.dist, args.lean)
+        verdict = run(SCOPE, args.dist, args.lean, args.inspect_images)
     except (OSError, ValueError, KeyError, TypeError, AssertionError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Candidate evidence rejected. {error}\n")
     print(json.dumps(verdict, indent=2, sort_keys=True))
