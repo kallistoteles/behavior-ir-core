@@ -569,3 +569,34 @@ The exercise binds the checked code to the candidate source. The
 physical interruption and recovery checks on deployment storage, and
 whole P5 correspondence across the advertised premises, remain open.
 [Reproduction archive](evidence/release-frozen-store-correspondence/frozen-store-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-store-correspondence/frozen-store-correspondence.json)
+
+## Exact predecessor across Memory and Journal
+
+The shared Memory and Journal commit check now requires that the new
+state carries the same position as its transition record. The existing
+checks bind the record to the exact predecessor and its successor position,
+and bind the replacement head to the exact result. Journal refresh uses
+the same check for each entry it appends to the cache.
+
+The candidate is `3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`, derived from the selected source
+`02936f349569b0e466331d2ed6f23a57bb824734` by a one-line Rust change. It passed all
+13 canonical quality gates, including
+1,798 workspace tests and
+143 external consumer tests. All five
+release steps passed across the recorded gate and package runs. The first
+quality run reached the final script-test gate with an incorrect ripgrep
+path. That entire gate passed after the tool path was corrected, and the
+package run used the same exact source. The checked package reproduced the
+433 frozen complete public CLI cases. A fresh Lean kernel checked
+33 structural and control-flow statements. The
+baseline projection could not discharge the result-position invariant, and the
+fresh kernel rejected an invalid replacement theorem.
+
+The structural relation starts at a valid position-zero creation. It
+preserves the exact state reference carried by each predecessor through
+successful appends and checked Journal refresh. The correspondence relies on
+the specified production storage premises, Rust state-reference comparison
+and immutable record ownership. P5 durability and P7 complete semantic replay
+remain open, and deployment performance and interruption are still required.
+
+[Checked package, source bundle and proof receipts](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) · [One-line source change](evidence/release-backend-predecessor/backend-predecessor.patch) · [Artifact manifest](evidence/release-backend-predecessor/manifest.json)

@@ -1,0 +1,21 @@
+From 3c5e126609f2c3785505667619fb3a4cffbfa5df Mon Sep 17 00:00:00 2001
+From: Codex <codex@openai.com>
+Date: Mon, 21 Dec 2026 19:17:20 +0000
+Subject: [PATCH] Require exact positions in the backend commit product
+
+---
+ crates/behavior-store/src/memory.rs | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/crates/behavior-store/src/memory.rs b/crates/behavior-store/src/memory.rs
+index a774c98..ca88703 100644
+--- a/crates/behavior-store/src/memory.rs
++++ b/crates/behavior-store/src/memory.rs
+@@ -144,6 +144,7 @@ impl InMemoryBackend {
+             || record.previous_record != expected_last_record
+             || record.committed_on != head.state_ref
+             || record.evaluated_against != record.committed_on
++            || record.result_state.position != record.position
+             || new_head.state_ref != record.result_state
+             || new_head.last_record != hash.as_ref()
+             || new_head.state_ref.state != state

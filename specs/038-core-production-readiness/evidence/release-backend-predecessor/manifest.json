@@ -1,0 +1,44 @@
+{
+  "archive": {
+    "bytes": 2683552,
+    "file": "backend-predecessor-candidate.tar.xz",
+    "sha256": "fcd8cb2c18502edf45612e897487acf0f4495a422995511889630d7fc9748c46"
+  },
+  "asset_hashes": {
+    "dist/SHA256SUMS": "d4e6e564164399b708a1a1921c9fc9a07f84c4a1b83fc2fcef104ee436189e7c",
+    "dist/behavior-0.16.0-x86_64-linux-musl": "45deedb4d6c109a05a2fa4112e4a578b1dd2dc43264cd14507d34a92e3d0331b",
+    "dist/behavior-conformance-0.16.0.tar.gz": "84466eb2e6b8aa6812dd232ecc9af2056e17eb10d6d17d98e335f9f7dafa0db0",
+    "dist/release-manifest.json": "611a69e563a9bffacf6c689afaf797244c78831344a336ac1629c5201d3753cd"
+  },
+  "canonical_release_gates": 13,
+  "checked_kernel_roots": 33,
+  "gate_receipt": {
+    "first_run": "release.log",
+    "package_run": "release-package.log",
+    "repeated_script_gate": "resume-script-tests.log"
+  },
+  "matched_public_cli_cases": 433,
+  "qualification": "candidate",
+  "release_steps": [
+    "1 gates",
+    "2 reproducible",
+    "3 version",
+    "4 clean run",
+    "5 conformance"
+  ],
+  "source": {
+    "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+    "parent": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+  },
+  "test_counts": {
+    "external_consumer": {
+      "ignored": 0,
+      "passed": 143
+    },
+    "workspace": {
+      "ignored": 29,
+      "passed": 1798
+    }
+  }
+}

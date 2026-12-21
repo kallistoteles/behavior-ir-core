@@ -14,6 +14,12 @@ and [detailed tasks](tasks.md) retain the full requirements.
 
 The tested package at `02936f349569b0e466331d2ed6f23a57bb824734` includes the consumer fixture correction and passes the full release workflow. The new local rehearsal ran on this exact source. The six historical guest campaigns below retain source `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. [Selected guest timings](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit) [Checked package and exact source](release-candidate.md#package-with-the-consumer-fixture-correction)
 
+The one-line predecessor check has a separate checked candidate at
+`3c5e126609f2c3785505667619fb3a4cffbfa5df`. Its package, native checks and scoped
+proof are available in the candidate record. Deployment qualification
+and the overall release decision remain open.
+[Backend predecessor candidate](release-journal-publication.md#exact-predecessor-across-memory-and-journal)
+
 ## Release closeout
 
 Use the selected build and the published qualification kit on the intended
