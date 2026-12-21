@@ -87,3 +87,32 @@ document-scope and Rust library contracts. Full P4 and deployment
 qualification remain open.
 
 [Reproduction archive](evidence/release-frozen-preparation/frozen-preparation.tar.xz) · [Manifest](evidence/release-frozen-preparation/manifest.json)
+
+## Current-head checks around preparation
+
+A fresh capture of the same candidate connects all three public
+preparation methods to the actual Session current-head check,
+`Store::current_history` and `Store::head`. The reader verifies
+which backend is read and which captured head and position reach
+history reconstruction. It checks all five history coordinates,
+including changes between the two head reads. Backend errors,
+a missing head and history reconstruction errors retain their
+specific outcomes.
+
+The 537 routes exercised non-ready sessions, failed first
+reads, invocation failures, the second head check and successful
+preparation. Cases that failed a gate retained the original pending
+and observation fields. The six successful action cases installed
+the exact pending parent and bundle. The three successful
+noncommitting cases retained the exact original observation and
+returned Ready. The Store invocation received the corresponding
+original request, context or evidence, and evaluated state.
+
+The 24 distinct control signatures passed a fresh Lean kernel check
+against the independent preparation rule. A theorem representing an
+omitted second head read and a substituted proof term were both
+rejected. The evidence assumes the named backend, history
+reconstruction, invocation and Rust library contracts. Full P4 and
+qualification on deployment storage remain open.
+
+[Reproduction archive](evidence/release-preparation-head/preparation-head.tar.xz) · [Manifest](evidence/release-preparation-head/manifest.json)
