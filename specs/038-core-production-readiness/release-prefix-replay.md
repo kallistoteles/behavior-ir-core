@@ -40,6 +40,34 @@ test receipts. Extract it and run `python3 -B native/verify_prefix.py`. The
 [evidence index](evidence/release-prefix-replay/prefix-replay-evidence.json)
 records the source bindings and the Lean version for the kernel replay.
 
+## Replay compiler evidence on the corrected candidate
+
+The release compiler re-emitted the replay bodies from corrected source
+`5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Across twelve archived
+packages, 116 of 117 selected bodies matched the earlier native
+evidence after removing only Rust source line and column spans. This
+includes all fifteen prefix, report and legacy-audit excerpts, plus
+the selected initialization, historical data, reference, migration,
+command and snapshot routes. The migration application body matches
+its earlier capture under the corresponding overflow setting. Its
+compiler receipt identifies that separate profile.
+
+The sole different body is the action-record reproducer changed by
+the archived CommandIntents correction. A new compiler check follows
+the facts copy and removal of stored query rows only on the standalone
+archived 0.7 path with a non-`INVALID_INPUT` result and object facts.
+Provider-backed reproduction keeps its own fact route. All nine
+focused command replay tests passed, including the archived uniqueness
+regression.
+
+The unchanged prefix checker reproduced 1,458 reachable normal blocks
+and the four retained statements passed fresh Lean kernel replay.
+The separately stated types and examples passed and the substituted
+proof failed. The rebind covers the selected bodies and their named
+premises. Whole-source correspondence across all semantic and
+repository dependencies remains open.
+[Reproduction archive](evidence/release-frozen-prefix-replay/frozen-prefix-replay.tar.xz) · [Artifact manifest](evidence/release-frozen-prefix-replay/frozen-prefix-replay.json)
+
 ## Reconstructing the initial world for replay
 
 The frozen replay reconstructs the live keys and every previously used
