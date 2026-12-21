@@ -1,4 +1,4 @@
-"""Run and review the frozen resident and recovery workload for the selected Core candidate."""
+"""Run or independently review the frozen Core deployment campaign."""
 
 import argparse
 import json
@@ -20,7 +20,7 @@ def run_stage(output, name, args):
     return process.returncode
 
 
-def run(output, expected):
+def selected_kit():
     helpers = runpy.run_path(str(INPUTS / 'verify-performance-campaign.py'))
     checked_file, kit_members = (helpers[name] for name in ('checked_file', 'kit_members'))
     selection = json.loads((INPUTS / 'performance.json').read_bytes())['selected_release_campaign']
@@ -34,11 +34,26 @@ def run(output, expected):
     for name in reviewers:
         checked_file(SPEC, {'path': name, **reviewers[name]})
     [reviewer] = [SPEC / name for name in reviewers if Path(name).name == 'verify_deployment_run.py']
+    return kit_files, reviewer
 
-    output = output.resolve()
+
+def external_profile(output, expected):
     expected = expected.resolve(strict=True)
     if expected.is_relative_to(output):
         raise ValueError('keep the independently recorded deployment profile outside the output directory')
+    return expected
+
+
+def review_command(reviewer, output, expected):
+    return [sys.executable, '-B', reviewer, 'review',
+            output / 'qualification-kit', output / 'resident', output / 'lifecycle',
+            '--expected-deployment', expected]
+
+
+def run(output, expected):
+    kit_files, reviewer = selected_kit()
+    output = output.resolve()
+    expected = external_profile(output, expected)
     if output.exists():
         raise FileExistsError(f'preserve the existing output at {output} and choose a new directory')
     with expected.open('rb') as stream:
@@ -75,11 +90,8 @@ def run(output, expected):
     if lifecycle_exit != 0:
         raise RuntimeError(f'lifecycle workload stopped with exit {lifecycle_exit}')
     with (output / 'review.json').open('xb') as report, (output / 'review.stderr').open('xb') as diagnostics:
-        review = subprocess.run(
-            [sys.executable, '-B', reviewer, 'review', kit, resident, lifecycle,
-             '--expected-deployment', expected],
-            stdin=subprocess.DEVNULL, stdout=report, stderr=diagnostics,
-        )
+        review = subprocess.run(review_command(reviewer, output, expected),
+                                stdin=subprocess.DEVNULL, stdout=report, stderr=diagnostics)
     (output / 'review.exit').write_text(f'{review.returncode}\n')
     if review.returncode != resident_exit:
         raise RuntimeError('review and resident verdicts differ. See review.stderr')
@@ -87,15 +99,49 @@ def run(output, expected):
     return review.returncode
 
 
+def review_completed(output, expected):
+    kit_files, reviewer = selected_kit()
+    output = output.resolve(strict=True)
+    expected = external_profile(output, expected)
+    kit = output / 'qualification-kit'
+    paths = list(kit.rglob('*'))
+    present = {path.relative_to(kit).as_posix() for path in paths if path.is_file()}
+    unexpected = any(path.is_symlink() or not (path.is_file() or path.is_dir()) for path in paths)
+    if kit.is_symlink() or unexpected or present != kit_files.keys():
+        raise ValueError('saved qualification kit inventory differs from the selected kit')
+    for name, frozen in kit_files.items():
+        path = kit / name
+        if path.stat().st_size != len(frozen) or path.read_bytes() != frozen:
+            raise ValueError(f'saved qualification kit differs at {name}')
+
+    status = {name: (output / (name + '.exit')).read_text().strip()
+              for name in ('resident', 'lifecycle', 'review')}
+    if status['resident'] not in ('0', '2') or status['lifecycle'] != '0' or status['review'] != status['resident']:
+        raise ValueError('saved campaign did not complete all required stages')
+    verified = subprocess.run(review_command(reviewer, output, expected),
+                              stdin=subprocess.DEVNULL, capture_output=True)
+    if verified.returncode not in (0, 2):
+        raise ValueError(verified.stderr.decode(errors='replace').strip() or 'deployment review failed')
+    if verified.returncode != int(status['review']):
+        raise ValueError('recomputed latency verdict differs from the saved exit receipt')
+    if json.loads(verified.stdout) != json.loads((output / 'review.json').read_bytes()):
+        raise ValueError('recomputed deployment review differs from the saved review')
+    sys.stdout.buffer.write(verified.stdout)
+    return verified.returncode
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('output', type=Path, help='new output directory on the selected ext4 volume')
+    parser.add_argument('output', type=Path, help='new output directory or previously completed campaign directory')
     parser.add_argument('--expected-deployment', type=Path, required=True, help='previously captured host profile')
+    parser.add_argument('--review-only', action='store_true',
+                        help='recompute the campaign review from saved output without running the endpoint')
     args = parser.parse_args()
     try:
         if not __debug__:
             raise ValueError('run Python with assertions enabled')
-        return run(args.output, args.expected_deployment)
+        operation = review_completed if args.review_only else run
+        return operation(args.output, args.expected_deployment)
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, subprocess.SubprocessError) as error:
         parser.exit(1, f'deployment campaign stopped. {error}\n')
 

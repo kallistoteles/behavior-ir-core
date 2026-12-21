@@ -2,7 +2,7 @@
 
 **Production release remains on hold.** The checked release package for review is `02936f349569b0e466331d2ed6f23a57bb824734`. The earlier qualification kit and its guest results use `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Both builds reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
-All six recorded guest campaigns on the corrected endpoint had at least one p95 miss. The first 256-object, eight-event trial missed in every campaign. [Source-bound guest matrix](readiness.md#latency-on-the-selected-source)
+All six recorded guest campaigns on the corrected endpoint had at least one p95 miss. The first 256-object, eight-event trial missed in every campaign. [Source-bound guest matrix](readiness.md#release-closeout)
 
 The original frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
@@ -304,6 +304,30 @@ deployment host and volume.
 
 [Host profile and offline review](evidence/release-archived-uniqueness/deployment-profile-review.md) ·
 [Command run on the diagnostic guest](evidence/release-archived-uniqueness/deployment-command-guest-review.json) · [Timing rows](evidence/release-archived-uniqueness/deployment-command-guest-timings.tar.gz)
+
+### Review an existing campaign
+
+Copy the complete saved campaign directory to the review machine and keep
+the independently captured deployment profile outside it. Run the same
+entrypoint in review mode. It checks the complete extracted kit against
+the selected source and endpoint, recomputes the original product and
+recovery comparisons and the five p95 values, and compares the result
+with the saved review and stage exit receipts. It reads the saved files
+without starting the endpoint or writing to the campaign directory.
+
+```sh
+spec=specs/038-core-production-readiness
+python3 -B "$spec/inputs/run-performance-campaign.py" /path/to/saved/core-qualification \
+    --expected-deployment /path/to/expected-deployment.json --review-only
+```
+
+Exit 0 records a verified latency pass. Exit 2 records a verified latency
+miss with completed lifecycle checks. Exit 1 means evidence verification
+failed. Pair the latency result with the independently selected
+production environment and separate interruption receipts when reviewing
+release acceptance.
+
+The saved diagnostic guest campaign reverified 3,721 original products, 682 complete observations and 22 restarts from a transferred copy. 2 of the five measured trials met the limit, so the review returned exit 2. [Review and control results](evidence/release-patched-deployment/offline-campaign-checks.json)
 
 ## Qualification history for the original candidate
 
