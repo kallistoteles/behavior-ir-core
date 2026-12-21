@@ -484,3 +484,28 @@ interleaved Journal routes. Full P7/P8 correspondence and physical
 production storage qualification remain open.
 
 [Session endpoint authority evidence](evidence/release-session-endpoint-authority/session-endpoint-authority.tar.xz) · [Artifact manifest](evidence/release-session-endpoint-authority/session-endpoint-authority.json)
+
+## Historical migration authority after verifier upgrades
+
+The candidate reproduced the original migration reports and recovered
+the exact previously committed events from verifier 0.9 and 0.10 on
+memory and reopened Journal. Recovery returned the original event as
+already stored. The same archived evidence was refused for fresh
+publication from the captured genesis. Missing migration descriptors and
+an incompatible current program also failed Session establishment.
+
+For the legacy path, the packaged CLI and pinned Z3 actually verified
+the migration. The existing authorizer produced the external package.
+Both backends refused missing support, support filed under the wrong
+event and approval from another parent. The exact support established
+the reopened Journal while preserving every original file. A legal
+optional-policy migration that recorded no approval established without
+supplemental evidence.
+
+Ten Lean statements pass fresh kernel replay, including the rules for the
+exact archive slot and the separation between recovery and fresh
+publication. A substituted proof and a model that treats archived
+approval as fresh authority were rejected. Complete P7/P8 correspondence
+and qualification on the intended production storage remain open.
+
+[Historical migration authority evidence](evidence/release-session-migration-authority/session-migration-authority.tar.xz) · [Artifact manifest](evidence/release-session-migration-authority/session-migration-authority.json)
