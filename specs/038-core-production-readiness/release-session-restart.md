@@ -92,3 +92,35 @@ Session and CLI. The general representation relations and P8 proof,
 and interruption qualification on production storage, remain open.
 
 [Reproduction archive](evidence/release-observation-migration/observation-migration.tar.xz) · [Artifact manifest](evidence/release-observation-migration/observation-migration.json)
+
+## Journal advancement during delivery
+
+The corrected candidate ran six native schedules on guest ext4.
+A committed action and a retained binding refusal each used a real
+Journal with separate Session and writer handles. The writer either
+left the head fixed or committed a successor inside the Session sink's
+final flush. With a successor, the flush either succeeded or reported
+failure after the successor was committed. Each route also received
+a write returning zero after its first short write.
+
+An interrupted write retried. A zero-byte write stopped before flush.
+A failed flush preserved the original response and the undelivered
+status even when the head had moved during the call. A fresh sink got
+the complete original bytes. With a fixed head the live Session returned
+to Ready. With a successor, it delivered and entered Quarantined. The
+action receipt still named the original event, and the refusal carried
+no acceptance receipt.
+
+A separate process reopened each Journal. It recovered the same response
+and reproduced the independently expected event sequence and final rows.
+All Journal files were byte-identical across reopen and redelivery. A
+recovered old action still could not continue. Recovering a refusal against
+the independently established current head allowed the Session to proceed
+from that head. All six schedules reproduced identically in a separate
+directory. The report checker rejected three altered products (response,
+continuation status and event set).
+
+These runs cover the Session's handling of the selected sink results and a
+real competing Journal writer. Whole P6 correspondence and interruption
+qualification on deployment storage remain open.
+[Reproduction archive](evidence/release-delivery-flush-schedules/delivery-flush-schedules.tar.xz) · [Artifact manifest](evidence/release-delivery-flush-schedules/delivery-flush-schedules.json)
