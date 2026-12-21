@@ -343,6 +343,23 @@ and verify one exact publication on retry. When the complete event
 survives, recover the original response without appending. The archived
 runs above give concrete receipts for all three cases.
 
+
+A read-only [receipt reviewer](inputs/verify-device-recovery.py) now
+checks the before and recovered inventories against the independent
+reference. Supply the actual acknowledgement status, full recovered
+head and response bytes. The reviewer distinguishes an absent attempt,
+support that permits one exact publication on retry and an existing
+publication that must preserve its files. Compare the receipt together
+with the recorded interruption method, filesystem and mount, and the
+native recovery log.
+
+The reviewer reproduced the decisions for 280 archived block cuts,
+two lost-ack creation checks and four noncommitting observations.
+Eight controls were rejected, including a lost acknowledged event,
+a changed full head with the same state and an extra event on retry.
+The archived block-cut probes supplied the original byte comparisons.
+[Receipt examples and regression replay](evidence/release-device-receipt-audit/device-receipt-audit.tar.xz) · [Artifact manifest](evidence/release-device-receipt-audit/device-receipt-audit.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and

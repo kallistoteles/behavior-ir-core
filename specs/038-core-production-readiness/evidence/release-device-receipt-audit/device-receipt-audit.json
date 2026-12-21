@@ -1,0 +1,147 @@
+{
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "candidate_release_manifest": {
+    "bytes": 1336,
+    "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+  },
+  "verified_input_manifests": {
+    "specs/038-core-production-readiness/evidence/release-archived-uniqueness/archived-uniqueness.json": {
+      "bytes": 17746,
+      "sha256": "c5d5524399180ddf51f15e9752f1d8c452e62948d6c76e477fd1e2ebb56f2800"
+    },
+    "specs/038-core-production-readiness/evidence/release-block-cut-replay/block-cut-replay.json": {
+      "bytes": 2514,
+      "sha256": "085745f39936e563963dd663699a1c27e5a46a3641bff730d35acb8d3d0f8b80"
+    },
+    "specs/038-core-production-readiness/evidence/release-block-cut-migration/migration-cut-replay.json": {
+      "bytes": 3397,
+      "sha256": "c9d800ea7e6a9cb3fed0203fa69b0653cf1b7c49b5dd7a92cd4e1495a86147b5"
+    },
+    "specs/038-core-production-readiness/evidence/release-block-cut-signed/signed-cut-replay.json": {
+      "bytes": 2945,
+      "sha256": "59c9250f3fac8b50d8bc563ff90ef7693430bcb5108e54a53c247ef31b985bbf"
+    },
+    "specs/038-core-production-readiness/evidence/release-genesis-journal-barriers/genesis-journal-barriers.json": {
+      "bytes": 929,
+      "sha256": "f76572215848ba008c9831aa1401623a737020930c22f593fa3d888f0f76e0c7"
+    },
+    "specs/038-core-production-readiness/evidence/release-support-retry-barriers/support-retry-barriers.json": {
+      "bytes": 1487,
+      "sha256": "6b0404e1c368832ab390d744f8f65e8e485ee5b42429e8c5b574f9e9a25d39a3"
+    }
+  },
+  "checks": {
+    "routes": {
+      "action": {
+        "absent": 16,
+        "support-only": 16,
+        "accepted": 2
+      },
+      "approved-migration-signed": {
+        "absent": 40,
+        "support-only": 40,
+        "accepted": 2
+      },
+      "creation-legacy": {
+        "absent": 0,
+        "support-only": 0,
+        "accepted": 1
+      },
+      "creation-trusted-v2": {
+        "absent": 0,
+        "support-only": 0,
+        "accepted": 1
+      },
+      "migration-legacy": {
+        "absent": 40,
+        "support-only": 40,
+        "accepted": 2
+      },
+      "migration-v2": {
+        "absent": 40,
+        "support-only": 40,
+        "accepted": 2
+      },
+      "observation": {
+        "absent": 0,
+        "support-only": 0,
+        "accepted": 4
+      }
+    },
+    "controls": [
+      {
+        "name": "acknowledged-loss",
+        "refusal": "an acknowledged publication or retained response was lost"
+      },
+      {
+        "name": "event-without-support",
+        "refusal": "initial Journal differs from all allowed states"
+      },
+      {
+        "name": "misbound-head",
+        "refusal": "recovery returned a different full head"
+      },
+      {
+        "name": "changed-reply",
+        "refusal": "recovery returned different original bytes"
+      },
+      {
+        "name": "double-publication",
+        "refusal": "recovery changed the expected Journal files"
+      },
+      {
+        "name": "changed-prefix",
+        "refusal": "initial Journal differs from all allowed states"
+      },
+      {
+        "name": "changed-build",
+        "refusal": "recovery candidate differs"
+      },
+      {
+        "name": "absent-with-reply",
+        "refusal": "recovery returned different original bytes"
+      }
+    ]
+  },
+  "archive": {
+    "bytes": 20904,
+    "sha256": "7134a120308b37f430069697442b589216a3e6a100e804ab05013d89e0358fbb"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 3129,
+      "sha256": "3f01eea2360d0459623cf8eb735b2dde28c73830e9061ae36386bd2cc342d009"
+    },
+    "verify-device-recovery.py": {
+      "bytes": 8294,
+      "sha256": "cd19c98d765ecb2fea2b8d4c0a2e74aa26406c0679395ee5959c4c7aa1626783"
+    },
+    "cases.json": {
+      "bytes": 1381507,
+      "sha256": "65a8c42801661eec2f25c40274dcf2547bf39a89f7773d78719d99d049638521"
+    },
+    "checks.json": {
+      "bytes": 1597,
+      "sha256": "f2f6a1c392ee0b6c420d0c44a491fdc0afb7b9b49d55786f6e5ef9b2347b891c"
+    },
+    "replay.py": {
+      "bytes": 8953,
+      "sha256": "a80de78401cdd03353b3c60764d84831a3ec513546ec1c20a2e9a29bff850753"
+    },
+    "sample-expected.json": {
+      "bytes": 4498,
+      "sha256": "ee8b4967d2155bd6a13d646d9d5ed2d9cb1a2eea66665dc83ac8a9ba8b8e0338"
+    },
+    "sample-accepted.json": {
+      "bytes": 4081,
+      "sha256": "5db2452f3d4b66ec0ea62691a13333e56cdfbbb29064c120430445676c9ca2dc"
+    },
+    "sample-acknowledged-loss.json": {
+      "bytes": 2908,
+      "sha256": "26d616cc5ac577be9884f38d45a916bd829ae1596c910b0b2191cfdb6b85f7f3"
+    }
+  }
+}
