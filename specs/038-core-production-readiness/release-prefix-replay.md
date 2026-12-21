@@ -539,3 +539,31 @@ in this experiment uses the command-only events the older Store
 actually accepted.
 
 [Reproduction archive](evidence/release-store-upgrade/store-upgrade.tar.xz) · [Artifact manifest](evidence/release-store-upgrade/store-upgrade.json)
+
+## Paging the command stream after restoring a Journal
+
+The frozen release returned the same complete 660 command pages from
+the original Journal and a restore onto a second ext4 volume. Those
+pinned pages remained identical after another action advanced the
+restored head. The independent page model used the ordinary InMemory
+responses, transition identities and ordered command intents. It
+compared whole pages, including cursor and completion fields and
+every occurrence identity.
+
+A second continuation had the same state and position at a different
+history record. Both stores rejected requests that substituted the
+other branch's head. The two ordinary command-only events retained
+all four command occurrences with distinct identities. Each event
+starts its own two-entry multiplicity sequence. The native run also
+checked empty intervals, the default through head, request limits
+and cross-store, reversed and future intervals.
+
+Four Lean theorems establish that joined pages equal the ordered
+positions under the summed limit. When the total reaches the pinned
+end, the full flattened occurrence list is preserved. The fresh
+kernel accepted the four roots. A changed page width and a different
+kernel term were rejected. These laws use the prior independent
+occurrence model. The compiled run supplements the source checks
+with restored and continued histories. Complete native P6/P7
+correspondence remains open.
+[Reproduction archive](evidence/release-restored-command-pages/restored-command-pages.tar.xz) · [Artifact manifest](evidence/release-restored-command-pages/restored-command-pages.json)
