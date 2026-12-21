@@ -719,3 +719,20 @@ Its general source and machine refinement still remain open, as do the
 whole P6/P7 relations and deployment qualification.
 
 [Decimal rendering evidence](evidence/release-observation-comparison/decimal-rendering.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/decimal-rendering.json)
+
+### Binary64 scaling in diagnostic payloads
+
+The locked optimized writer's three tables were extracted from the linked
+probe and checked against exact arithmetic. All 618 normalized powers,
+2,048 shift entries and 633 tagged exponent spellings matched. All 4,093
+applicable finite exponent and boundary-mode combinations satisfy the
+scale inequalities and use shifts from 3 to 7.
+
+Six statements passed fresh Lean kernel replay. They cover the carry,
+exact high product, the cached multiplier's one-unit error bound, the
+pre-multiplication shift bound and both finite exponent ranges. The
+checks reject alterations to each table, a removed carry and a substituted
+proof. The remaining P6 work includes the rounding and shortest-digit
+selection correspondence and composition through the full observation.
+
+[Binary64 scaling evidence](evidence/release-observation-comparison/binary64-scale.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/binary64-scale.json)
