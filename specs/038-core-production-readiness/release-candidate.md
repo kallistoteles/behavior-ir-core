@@ -981,6 +981,45 @@ inputs and compare the retained product manifests with their freeze.
 
 [Guest comparison archive](evidence/release-storage-isolation/storage-isolation.tar.xz) · [Manifest](evidence/release-storage-isolation/manifest.json)
 
+### Synchronization calls in the heavy ext4 case
+
+The frozen endpoint ran the 256-object, eight-event workload on the same
+ext4 guest with and without tracing. Both runs matched all 692
+frozen products and recovered the original response in a fresh process
+without appending. The untraced p95 was **92.158 ms**. The traced
+p95 was 98.229 ms and includes tracing overhead.
+
+Each of the 136 traced operations, including eight warmups,
+completed the same six calls in order. Recovery support and transition
+publication each synced a staging file before its rename and the directory
+afterward. The delivery sink synced the response file and its directory.
+Two additional syncs of the accepted event and Journal directory between
+operations belonged to the independent audit after the completion timer.
+
+| Timed barrier | Median (ms) | Median among the seven slowest traced operations (ms) |
+| --- | ---: | ---: |
+| Recovery support file | 4.790 | 20.544 |
+| Recovery support directory | 2.549 | 2.742 |
+| Transition file | 4.295 | 7.896 |
+| Transition directory | 2.607 | 2.243 |
+| Delivered response file | 4.019 | 8.235 |
+| Delivered response directory | 2.485 | 2.611 |
+
+The median sum of the six observed sync durations was
+21.582 ms. In the slowest seven traced operations the median sum
+was 55.921 ms. The recovery support file had the largest
+increase. The trace confirms the ordering and shows where this guest spent
+time. The complete storage qualification still runs on the intended
+production host with the frozen 65 ms per-cell target.
+
+An initial trace that also captured file opens exceeded the diagnostic
+process's file-size limit. The accepted repeat captured synchronization
+and rename only. After extracting the archive, run
+`python3 -B analyze.py .` to reproduce the measurements and
+`python3 -B check_controls.py .` to verify the rejection controls.
+
+[Trace and product receipts](evidence/release-journal-sync-cost/journal-sync-cost.tar.xz) · [Artifact manifest](evidence/release-journal-sync-cost/manifest.json)
+
 ## Finish the production release
 
 Use the selected source `02936f349569b0e466331d2ed6f23a57bb824734` and tree
