@@ -509,3 +509,33 @@ approval as fresh authority were rejected. Complete P7/P8 correspondence
 and qualification on the intended production storage remain open.
 
 [Historical migration authority evidence](evidence/release-session-migration-authority/session-migration-authority.tar.xz) · [Artifact manifest](evidence/release-session-migration-authority/session-migration-authority.json)
+
+## Continuing genuine v0.12.0 Store history
+
+The tagged v0.12.0 producer exported full Store documents from
+independent in-memory repositories. The current backend loaded the
+trusted fixture exports into private Journals. Fresh Session processes
+established the original origin and exact endpoint before continuing.
+
+The legacy fixture contains two changing actions evaluated with the
+older uniqueness schedule. The v2 fixture contains two command-only
+events with the same state identity and different history identities.
+Each fixture also retains a refused invocation. The published v0.12.0
+CLI reproduced all six original invocations against their parent
+snapshots. The corrected CLI and Store replayed all six exactly.
+
+The corrected Store verified the original data and behavior prefixes
+and refused to let the original origin stand in for the current head.
+It then appended one new action per Journal with complete
+resulting-state validation. A fresh process recovered each exact
+reply. All original Journal files remained byte-identical across
+continuation, and the four earlier command occurrences retained their
+identity and multiplicity.
+
+In a separate v2 edit with uniqueness, the tagged Store refused to
+build a candidate because its own observed facts did not pass the
+old validator. The test packet preserves the refusal. The v2 history
+in this experiment uses the command-only events the older Store
+actually accepted.
+
+[Reproduction archive](evidence/release-store-upgrade/store-upgrade.tar.xz) · [Artifact manifest](evidence/release-store-upgrade/store-upgrade.json)

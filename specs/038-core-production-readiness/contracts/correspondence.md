@@ -283,3 +283,11 @@ source-bound projection for its shared filename, writer lock and typed
 reader. Native processes exercise competing action, observation and
 migration originals with the same ID on the corrected candidate.
 [One recovery ID across different operation kinds](../release-journal-publication.md#one-recovery-id-across-different-operation-kinds)
+
+The cross-release native probe uses genuine legacy and v2 Store
+exports from the tagged v0.12.0 implementation. The corrected Journal
+and Session replay the established subset through an independently
+named endpoint and preserve its original products through a fresh
+commit and recovery. This scope supplies a cross-version composition
+case for P4, P6 and P7.
+[Continuation from v0.12.0 Store history](../release-prefix-replay.md#continuing-genuine-v0120-store-history)
