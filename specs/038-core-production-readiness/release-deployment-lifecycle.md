@@ -667,6 +667,25 @@ continuation. It supplies composition evidence for the frozen
 candidate. Whole-source correspondence and device interruption
 qualification remain open.
 
+## Cross-profile and approved migration recovery on the selected source
+
+The selected release libraries ran both archived migration compositions
+on guest ext4. The complete result documents, including their Journal
+contents and original replies, matched the published baselines byte for
+byte.
+
+| Composition | Selected-source result |
+| --- | --- |
+| One Journal from wire 0.4 through 0.8 | Four schema migrations and nine events replayed. A fresh process recovered 16 original replies after interrupted writes and flushes. Eight historical acceptances gave no continuation. Omitting the archived migration stopped replay at position five. |
+| Approved migration, recovery and continuation | Both the acknowledged case and the case with an injected support-directory sync error reopened on a separate guest ext4 volume. Each reached ten events, rejected a stale expected head and retained the original approval. Both finished with the same 14 Journal files. |
+
+These cases bind the existing integration comparisons to the selected
+source. They supply evidence for the exercised P4–P8 routes. Complete
+native correspondence and the intended deployment interruption
+qualification remain open.
+
+[Selected composition archive](evidence/release-selected-migration-composition/migration-composition.tar.xz) · [Artifact manifest](evidence/release-selected-migration-composition/manifest.json)
+
 ## Upgrade rehearsal from the published v0.16.0
 
 The official v0.16.0 tag points to `63a8c164523275e06ac1d7dc5330db4a899c9d99`. The

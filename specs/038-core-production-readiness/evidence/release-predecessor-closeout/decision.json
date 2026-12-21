@@ -117,6 +117,46 @@
       "prepared_row_claims": 23,
       "review": "fresh-replay"
     },
+    "selected_migration_composition": {
+      "campaigns": {
+        "approved-migration-continuation": {
+          "checks": {
+            "events_in_final_history": 10,
+            "failed_final_flushes": 8,
+            "fresh_replays_through_new_action": 2,
+            "identical_final_journal_files": 14,
+            "partial_sink_writes": 8,
+            "recovered_migrations_with_original_approval": 4,
+            "refusals_of_stale_expected_head": 2,
+            "support_directory_sync_errors": 1
+          },
+          "exact_baseline_bytes": 8812452
+        },
+        "profile-migration-chain": {
+          "checks": {
+            "events": 9,
+            "exact_command_occurrences": 2,
+            "exact_recovered_replies": 16,
+            "flush_failures": 16,
+            "historical_deliveries_without_continuation": 8,
+            "missing_migration_refusal_position": 5,
+            "schema_migrations": 4,
+            "short_write_failures": 16,
+            "unchanged_original_journal_files": 27,
+            "wire_versions": [
+              "0.4",
+              "0.5",
+              "0.6",
+              "0.7",
+              "0.8"
+            ]
+          },
+          "exact_baseline_bytes": 323322
+        }
+      },
+      "separate_ext4_devices": true,
+      "truncated_result_rejected": true
+    },
     "selected_public_coverage": {
       "catalog_sources": 71,
       "controls_rejected": [

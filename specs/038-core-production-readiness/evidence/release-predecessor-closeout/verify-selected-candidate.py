@@ -281,6 +281,19 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             load(public / "release-manifest.json") == release_manifest,
             "Selected public coverage differs or uses another release")
 
+    composition, composition_manifest = open_packet(
+        evidence, work, "release-selected-migration-composition", "migration-composition.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    composition_result = json_check(
+        composition, "review_composition.py", ".",
+        str(evidence / "release-profile-migration-chain/profile-migration-chain.tar.xz"),
+        str(evidence / "release-approved-migration-continuation/approved-migration-continuation.tar.xz"),
+    )
+    require(composition_result == composition_manifest["verification"] and composition_result["guest_only"]
+            and load(composition / "release-manifest.json") == release_manifest,
+            "Selected migration composition differs or has another scope")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -347,6 +360,8 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "selected_public_coverage": {key: public_result[key] for key in
                                      ("exact_cases", "directly_exercised_callables", "inventory_callables",
                                       "catalog_sources", "schemas", "families", "controls_rejected")},
+        "selected_migration_composition": {key: composition_result[key] for key in
+                                           ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
         "guest_worker_placement": {
             "p95_ns": [row["p95_ns"] for row in placement["trials"]],
             "placement_screen_met": placement["placement_screen_met"],

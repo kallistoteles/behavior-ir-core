@@ -87,7 +87,7 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 | P5 Repository and durability | [Journal publication and device procedure](release-journal-publication.md) · [Restored inventory](release-journal-publication.md#restored-journal-inventory-and-the-expected-endpoint) · [Exact predecessor check](release-journal-publication.md#exact-predecessor-across-memory-and-journal) | T043 open. Complete backend publication and recovery correspondence under the declared storage premises. |
 | P6 Original observations and delivery | [Delivery checks on the frozen CLI](release-conformance.md#partial-output-and-retry-on-the-frozen-cli) · [Migration byte delivery](release-session-protocol.md#fragmented-migration-delivery-and-interrupted-flush) · [Selected-source invocation observations](release-conformance.md#exact-retained-invocation-observations-on-the-selected-source) | T044 open. Complete native construction and delivery of all eight original observations and their identities. |
 | P7 Origin-to-endpoint replay | [Pinned replay during migration](release-prefix-replay.md#pinned-replay-during-a-concurrent-schema-migration) · [Historical read replay](release-prefix-replay.md#historical-read-replay-authority) | T045 open. Complete native replay of the archived prefix and its dependencies under the required authority. |
-| P8 Whole-operation composition | [One Journal across five wire versions](release-deployment-lifecycle.md#one-journal-across-five-wire-versions) | T046 open. Compose the applicable closed P1–P7 relations across all advertised operations and recovery paths. |
+| P8 Whole-operation composition | [Selected migration composition](release-deployment-lifecycle.md#cross-profile-and-approved-migration-recovery-on-the-selected-source) | T046 open. Compose the applicable closed P1–P7 relations across all advertised operations and recovery paths. |
 
 ## Reproduce the decision inputs
 
@@ -103,7 +103,8 @@ also rechecks the frozen guest workloads and restarts, downstream
 test results, snapshot recovery, the recorded ext4 interruption
 and disk-full results, the controlled lifecycle matrix, the [selected
 public coverage](coverage-index.md#public-callable-coverage-on-the-selected-source),
-and the worker placement comparison.
+the cross-profile and approved migration checks, and the worker
+placement comparison.
 
 Pass `--dist /path/to/candidate/dist` to compare an extracted
 distribution. Pass `--lean /path/to/lean` to recheck the 138
