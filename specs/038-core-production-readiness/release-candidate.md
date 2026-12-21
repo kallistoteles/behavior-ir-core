@@ -34,6 +34,35 @@ using the source archive below, since the release manifest records that
 original commit. Keep the 65 ms p95, device interruption and source
 correspondence gates for final acceptance.
 
+## Download the candidate package
+
+The frozen Linux x86-64 candidate is available as a single download.
+Its four files are byte-identical across the locked build and an
+independent rebuild. The downloaded static CLI passed the packaged
+admission, evaluation and replay checks from an empty environment.
+All 1,196 conformance files match the tracked source files. The archive
+uses the current candidate commit and records the existing engine
+version 0.16.0. Keep that commit together with the version when
+identifying the package.
+
+[Candidate package](evidence/release-candidate-download/behavior-core-0.16.0-candidate-5d4e3c5a577e-linux-x86_64.tar.xz) · [Download manifest](evidence/release-candidate-download/download.json) · [Download verification](evidence/release-candidate-download/results.json)
+
+Compare the download with the committed
+[original release manifest](evidence/release-archived-uniqueness/release-manifest.json)
+and [checksums](evidence/release-archived-uniqueness/SHA256SUMS). The
+[portable verifier](evidence/release-candidate-download/verify.py)
+checks those files separately, unpacks the candidate in a temporary
+directory and reruns the shipped checks.
+
+```sh
+python3 -B verify.py behavior-core-0.16.0-candidate-5d4e3c5a577e-linux-x86_64.tar.xz \
+  --index download.json --published-manifest release-manifest.json \
+  --published-checksums SHA256SUMS
+```
+
+The acceptance matrix governs promotion of this candidate. The earlier
+v0.16.0 tag still identifies the published source associated with it.
+
 ## Reproduce the candidate
 
 Download the [corrected source archive](evidence/release-archived-uniqueness/archived-uniqueness-source.tar.gz).

@@ -1,0 +1,100 @@
+{
+  "two_independent_builds": {
+    "byte_exact_files": 4
+  },
+  "corpus_bytes_match_tracked_files": 1196,
+  "same_version_control": {
+    "bytes": 7036872,
+    "sha256": "98c4982c45909e67a53729183a385c644bc72a8403168a778dafde8e3878bb25"
+  },
+  "controls": [
+    {
+      "control": "substituted executable with the same versioned name",
+      "refusal": "candidate files differ from original checksums"
+    },
+    {
+      "control": "missing conformance archive",
+      "refusal": "unexpected file set"
+    }
+  ],
+  "download_review": {
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    },
+    "archive": {
+      "bytes": 2608876,
+      "sha256": "ce348bed2b7659bd1f8cae383bdffed10e6fed8ac9da8f3534b27e897071bd9b"
+    },
+    "files": {
+      "SHA256SUMS": {
+        "bytes": 289,
+        "sha256": "4cf45800e7df3cd6b312666620366bc5abcc5fdca867dbfa788e1a2def8253e6"
+      },
+      "behavior-0.16.0-x86_64-linux-musl": {
+        "bytes": 7036856,
+        "sha256": "45deedb4d6c109a05a2fa4112e4a578b1dd2dc43264cd14507d34a92e3d0331b"
+      },
+      "behavior-conformance-0.16.0.tar.gz": {
+        "bytes": 550450,
+        "sha256": "12b5d39908721d0b0052769af9b2cea856a063858e824262f5017f6805767793"
+      },
+      "release-manifest.json": {
+        "bytes": 1336,
+        "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+      }
+    },
+    "smoke": {
+      "executable_without_dynamic_interpreter": true,
+      "packaged_admit_evaluate_replay": true,
+      "packaged_complete_cases": 10,
+      "packaged_replays": 20,
+      "packaged_cli_calls": 51,
+      "corpus_files": 1196,
+      "record_summary": {
+        "cases": [
+          {
+            "id": "invoice/allowed",
+            "record_sha256": "fe64e337b4541044e56fa6d1898ccddd19108606202ccd4507cfb937d72a76f6"
+          },
+          {
+            "id": "invoice/refused",
+            "record_sha256": "322355e42678bdc8f70510c383f784f74a348a9b9af2b231868971bf16ee4405"
+          },
+          {
+            "id": "project_margin/allowed",
+            "record_sha256": "344042387155d9f8eff733d6e577c77094a264cd8f1ed0fd69a76c9ff56b2a60"
+          },
+          {
+            "id": "project_margin/refused",
+            "record_sha256": "07c3c77f495538284d4b20da5da08c1b1febca4ffbf945c546aa46e5bd3a427c"
+          },
+          {
+            "id": "accounts/allowed",
+            "record_sha256": "2733d089dfc6a5e8ffd08fced781c3f8debc2baa019eb132e99e7fa35c5a37d5"
+          },
+          {
+            "id": "accounts/refused",
+            "record_sha256": "8f24b2972580355e44a7f797e668c85fba35bbbf46304a65d30f8096ffc0aa41"
+          },
+          {
+            "id": "ledger/allowed",
+            "record_sha256": "1263c7fe8f07489521e878141565223e17ca92e91f58877fdb3456fb9d1af63a"
+          },
+          {
+            "id": "ledger/refused",
+            "record_sha256": "382c4593db18413117620c2bc903a248d61ed5812c703a456b3c8d578a069a48"
+          },
+          {
+            "id": "orders/allowed",
+            "record_sha256": "acdb39e5e86315c30cdfc715e2b34418d8770896e40f6c7735c42c9e0bd0b6ec"
+          },
+          {
+            "id": "orders/refused",
+            "record_sha256": "2d841185f1d21f1e697f1e46eb0bca5d90c36cc358b5b84b35b88398a5f5dc32"
+          }
+        ]
+      }
+    }
+  }
+}
