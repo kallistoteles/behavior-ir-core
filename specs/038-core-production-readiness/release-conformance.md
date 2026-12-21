@@ -757,3 +757,23 @@ and the exact digit packing, layout and output composition remain open
 under P6.
 
 [Binary64 rounding evidence](evidence/release-observation-comparison/binary64-rounding.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/binary64-rounding.json)
+
+### Binary64 digit packing and layout in diagnostic payloads
+
+The audit executed the frozen probe's 148-byte scalar and SSE2
+arithmetic block byte for byte with the linked constant vectors.
+Every four-digit word value passed in each of the four positions. A
+buffer model checked all 41,778 digit-length, exponent and sign layouts
+with distinct markers, including both fixed and scientific notation.
+Across 25,210 finite values and 18 nonfinite refusals the whole native
+diagnostic path matched the earlier original observations. The byte layout
+model matched the number text in that corpus.
+
+Twelve statements passed a fresh Lean kernel, including exact reciprocal
+division, two-digit packing, the subnormal quotient and remainder, and
+the 24-byte buffer bounds. A changed vector, changed punctuation and
+substituted proof were rejected. Complete machine correspondence for the
+surrounding writer and the whole observation and delivery composition
+remain open under P6.
+
+[Binary64 layout evidence](evidence/release-observation-comparison/binary64-layout.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/binary64-layout.json)
