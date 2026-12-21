@@ -31,3 +31,32 @@ The [evidence index](evidence/release-session-recovery/session-recovery-evidence
 binds the [replay archive](evidence/release-session-recovery/session-recovery-evidence.tar.xz)
 to the exact source, captures, route tables and native results. Run
 `reproduce_recovery.py` in the unpacked archive with Lean 4.36.0-rc2.
+
+## Original program and response provenance on the corrected candidate
+
+A fresh locked offline Store build reproduced all 38,173,226 bytes of the
+optimized Rust MIR capture on source `5d4e3c5a577e`. The reader checked 288
+cache subject combinations, 72 capture combinations and 242 restore cases.
+It follows normal returns across the actual branch conditions and checks
+the arguments passed to admission, reconstruction and comparison.
+
+| Route | Checked behavior |
+| --- | --- |
+| Store supplies a retained hint | The cache lock, snapshot, complete parent, byte-exact admitted source, current validation profile, prepared snapshot and checked evaluation control whether the original pair reaches the provenance helper. |
+| Capture original recovery material | A retained contradiction returns the provenance error. When ordinary reconstruction runs, it checks the exact response bytes before comparing diagnostics. The helper returns the supplied program and a copy of the original diagnostics after the required checks pass. |
+| Restore the original admitted source | Iterate the supplied programs in order. Select the first whose complete serialization matches the saved source bytes. Once the list is exhausted, admit that exact saved source and propagate the provenance refusal if admission fails. |
+
+Five altered compiler routes were rejected. A fresh Lean 4.30 kernel
+replayed eleven declarations, including the equations over the compiled
+cases and a general ordered source selection property. The verifier
+rejected a substituted proof and a model that accepts mismatched
+diagnostics. The preceding
+[read recovery across migration](release-session-restart.md#original-read-delivery-after-a-schema-and-program-migration)
+provides performed Session and Journal checks for the same candidate.
+
+The captured normal-return result keeps serialization, diagnostic
+comparison, Core reproduction, admission, and Rust library ownership
+and equality behavior as explicit premises. Complete P3/P4/P6/P7
+composition and device interruption qualification remain open.
+
+[Reproduction archive](evidence/release-recovery-provenance/recovery-provenance.tar.gz) · [Artifact manifest](evidence/release-recovery-provenance/recovery-provenance.json)
