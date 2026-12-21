@@ -16,6 +16,24 @@ requirements and success criteria to the exact candidate and its evidence.
 The original candidate was source commit `42003d56d72d38ef83177634b52a956372626cd4` and tree
 `919aa091db78e3a2331f121c0ccd27f77c0e8010`. Its qualification receipts remain linked below. [Source patch and qualification](status-720-archive-release-qualification.md)
 
+## Review the exact release source
+
+The GitHub comparison exposes all 27 changed paths relative to the
+merged PR 46 runtime at `395c6fc2296cce60b85f1c0f28ec9577437c5292`. The
+review commit `d6558a2396ec1a6c242a4bf9892ca9659f701bc5` has exactly
+the candidate tree `3071b6b162bee496eb075737a2b9c31be7c64d3d`.
+Fresh GitHub readback matched all 1,687 tracked entries. Applying its
+diff to the pinned base reproduced the candidate tree. Reversing the
+diff reproduced the base tree. An edited fixture produced a different
+tree and failed exact-tree acceptance.
+[GitHub source diff](https://github.com/kallistoteles/behavior-ir-core/compare/395c6fc2296cce60b85f1c0f28ec9577437c5292...d6558a2396ec1a6c242a4bf9892ca9659f701bc5) · [Verification results](evidence/release-source-review/results.json)
+
+The review commit has the merged runtime as its parent. Build the
+qualification artifacts from `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`
+using the source archive below, since the release manifest records that
+original commit. Keep the 65 ms p95, device interruption and source
+correspondence gates for final acceptance.
+
 ## Reproduce the candidate
 
 Download the [corrected source archive](evidence/release-archived-uniqueness/archived-uniqueness-source.tar.gz).
