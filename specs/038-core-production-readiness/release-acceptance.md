@@ -10,6 +10,8 @@ storage and independent acceptance remain open. [Archived CommandIntents uniquen
 
 The fixture-corrected package at `02936f349569b0e466331d2ed6f23a57bb824734` also passed all 13 quality gates and all five stages of the release workflow. The acceptance evidence below remains bound to the frozen candidate and its executed campaigns. [Fixture-corrected package](release-candidate.md#package-with-the-consumer-fixture-correction)
 
+A clean rebuild from the published archive reproduced the four distribution files. The exact rebuilt CLI also reproduced 433 frozen comparisons, and a probe linked to the rebuilt libraries reproduced the v0.16.0 upgrade and Journal recovery. [Clean rebuild record](release-candidate.md#rebuild-the-fixture-corrected-candidate)
+
 ## Functional requirements
 
 | Requirement | Evidence for this candidate | What remains for acceptance |

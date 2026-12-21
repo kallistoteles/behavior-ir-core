@@ -83,6 +83,28 @@ the intended host and storage checks, and independent final acceptance.
 
 [Package](evidence/release-patched-package/behavior-core-0.16.0-candidate-02936f349569-linux-x86_64.tar.xz) · [Exact source](evidence/release-patched-package/patched-source.tar.gz) · [Manifest](evidence/release-patched-package/manifest.json)
 
+## Rebuild the fixture-corrected candidate
+
+The published source archive restored all 1,687 tracked files at `02936f349569b0e466331d2ed6f23a57bb824734`.
+A clean Cargo target ran the package stages of the stock release workflow.
+All four outputs matched the published candidate byte for byte. The earlier
+quality run covers the same exact source.
+
+The rebuilt CLI matched complete exit statuses, outputs and diagnostics in
+433 frozen cases against the published v0.16.0 executable. The comparison also
+reproduced 122 generated replays and two host records. The refreshed catalog
+matched 71 Rust files and 19 schemas, including all 70 compiled sources recorded
+for Core, Store and Verify in this Linux release build.
+
+The Journal upgrade probe linked to the optimized Rust libraries from that
+same build. It restored nine historical events through four migrations,
+compared sixteen original observations, and recovered the tenth event in a
+fresh process. The previous eleven Journal files were byte-identical after
+continuation. A changed expected head was refused before creating the destination.
+The deployment host and full source-correspondence requirements remain open.
+
+[Rebuild and compatibility record](evidence/release-published-rebuild/published-rebuild.tar.xz) · [Manifest](evidence/release-published-rebuild/manifest.json)
+
 ## Download the candidate package
 
 The frozen Linux x86-64 candidate is available as a single download.
