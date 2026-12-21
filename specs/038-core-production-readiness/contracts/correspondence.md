@@ -255,3 +255,11 @@ presence and fresh generation after an applied publication. Exact common
 edit representations and the full observation and backend relations
 remain separate P3 premises.
 [Prepared view carry](../release-prepared-views.md#prepared-view-carry-after-publication)
+
+The composed local transition uses the same parent and edit for row
+checks, reference integrity, direct count and prepared carry. Its
+verified model takes exact runtime representations as premises.
+The corresponding native fixture covers both profiles across checked
+reuse, removal fallback, refused publication and Journal reopen.
+The whole-native P3 and P8 obligations remain open.
+[Composed validation and carry](../release-prepared-views.md#composed-validation-and-carry)

@@ -192,3 +192,28 @@ presence. Full template traces, general observation composition and
 the complete P3 relation remain open.
 
 [Reproduction archive](evidence/release-prepared-carry/prepared-carry.tar.gz) · [Artifact manifest](evidence/release-prepared-carry/prepared-carry.json)
+
+## Composed validation and carry
+
+One fixture now changes a row and a reference and checks a global count
+before advancing the prepared view. The whole sequence compares the
+Journal and InMemory Stores with ordinary Core, including complete
+decisions, bundles, facts, stored events, reference indexes and history
+after Journal reopen. A second native build reproduced the archived
+fixture output byte for byte.
+
+Both profiles 0.7 and 0.8 accepted six operations and refused two.
+Each carried five prepared children, rebuilt after a removal and refused
+a stale commit. The count cap and absent target each produced the
+expected first failure. The absent target stopped evaluation before
+the count. A no-op preserved state identity and advanced history.
+
+Six kernel-checked theorems combine the earlier row, reference, count
+and carry models over the same edit. They preserve first refusal,
+positive target validity and the count bound. Applied publication
+installs coherent raw and typed rows equal to the Store writes and
+refuses the previous generation. The model assumes exact row, key,
+edge and committed-write representations and covers a positive
+replacement and creation overlay.
+
+[Reproduction archive](evidence/release-composed-transition/composed-transition.tar.gz) · [Artifact manifest](evidence/release-composed-transition/composed-transition.json)
