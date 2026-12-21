@@ -57,7 +57,7 @@ source. Use the full candidate commit above to identify this build.
 
 ## Run the frozen campaign on the deployment host
 
-Extract the [corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz) and follow its included README. Use the [corrected host verifier](evidence/release-archived-uniqueness/verify_host_run.py) to review both output directories. [Kit manifest](evidence/release-archived-uniqueness/kit-manifest.json)
+Extract the [corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz) and follow its included README. Before measuring, record the intended volume, kernel and CPU placement. After the run, compare the resident and lifecycle results against that separately retained profile. [Host profile and offline review](evidence/release-archived-uniqueness/deployment-profile-review.md) · [Kit manifest](evidence/release-archived-uniqueness/kit-manifest.json)
 
 ## Qualification history for the original candidate
 

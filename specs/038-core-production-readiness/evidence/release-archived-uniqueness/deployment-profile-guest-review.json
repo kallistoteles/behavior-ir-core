@@ -1,0 +1,81 @@
+{
+  "review": {
+    "format": "core038.offline-host-review.v1",
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    },
+    "endpoint": {
+      "bytes": 12728960,
+      "sha256": "6168a752e60d508830c968c3d7439010c0fab250ae0c7f93f32463f3af0fc983"
+    },
+    "host_label": "guest-ext4-archived-uniqueness-recheck",
+    "mount": [
+      "/data",
+      "ext4",
+      "/dev/vdb",
+      "rw,relatime"
+    ],
+    "kernel": "6.18.66",
+    "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+    "worker_cpu": 4,
+    "controller_cpus": [
+      6,
+      7
+    ],
+    "resident_admission": {
+      "bytes": 6137,
+      "sha256": "87b97e2d20e6c8fce08ce3ade57f3744fbf94418b478717f225a5ae3fed7f683"
+    },
+    "resident_summary": {
+      "bytes": 9739,
+      "sha256": "a5119982eb038393ee69226804c43a7716c25daacf83d7017ca57bcb6760a205"
+    },
+    "lifecycle_summary": {
+      "bytes": 19321,
+      "sha256": "a36f72ad8e4e74ed40fe722a41a73ee33a12a769eb6e8f1cd0ecf82e867e16ed"
+    },
+    "products": 3721,
+    "all_eight_compared_operations": 682,
+    "resident_restarts": 6,
+    "prefix_restarts": 16,
+    "p95_ns": [
+      23972891,
+      70134706,
+      23172956,
+      62928473,
+      58629794
+    ],
+    "latency": {
+      "limit_ns": 65000000,
+      "passing": 4,
+      "measured": 5,
+      "passed": false
+    },
+    "coverage": "resident latency and process recovery",
+    "expected_deployment": {
+      "profile": {
+        "bytes": 333,
+        "sha256": "0ac28195ac30cc14451dbc2994fd61551bde1e365bc417daa39f53c636765c06"
+      },
+      "matched_fields": [
+        "host_label",
+        "mount",
+        "kernel",
+        "cpu_model",
+        "worker_cpu",
+        "controller_cpus"
+      ]
+    }
+  },
+  "rejected_profile_mismatches": [
+    "host_label",
+    "mount",
+    "kernel",
+    "cpu_model",
+    "worker_cpu",
+    "controller_cpus"
+  ],
+  "rejected_different_volume_end_to_end": true,
+  "rejected_profile_from_results": true
+}
