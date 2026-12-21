@@ -477,6 +477,47 @@ and a substituted theorem proof. Complete reader/storage refinement
 and the actual deployment device remain release obligations.
 [Reproduction archive](evidence/release-uncertain-event-successor/uncertain-event-successor.tar.xz) · [Artifact manifest](evidence/release-uncertain-event-successor/uncertain-event-successor.json)
 
+## Restored Journal inventory and the expected endpoint
+
+The optimized compiler capture for `02936f349569b0e466331d2ed6f23a57bb824734`
+binds the final inventory guards of `JournalBackend::open`. The guards
+reject support without genesis, require the ordered positions to equal
+a contiguous range from zero, and compare its length with the checked
+successor of the reconstructed head position. A reversed gap branch
+failed the compiled-path checker.
+
+A fresh Lean kernel checked six properties of those final guards. They
+cover the orphan and gap refusals, agreement between a successful guard
+and the complete positions of a present head, the no-genesis condition
+for a missing head, and refusal of overflow at the maximum position.
+The proof takes the scanned ordered positions and reconstructed head as
+inputs, corresponding to the named BTreeSet, checked read and refresh
+boundaries. It rejected replacing a theorem term and dropping the bound.
+
+The optimized release libraries opened or refused 512
+private restored directories per run across profiles 0.7 and 0.8. Each
+case selected from the exact genesis, three original transitions and
+three original support files, with and without abandoned staging.
+The checker observed 352 gap refusals and
+28 support-without-genesis refusals per run.
+In 32 cases, a valid earlier
+prefix had the same state as the expected latest head. Journal opened
+the earlier prefix and Session refused establishment against the later
+head. An absent operation support file refused recovery for that ID.
+An exact retained operation at its original current parent permitted
+retry. The 6 executed retries reproduced the
+original response, the exact next event and the expected head. All
+other restore and recovery checks preserved the supplied bytes, including
+the staging file. The two runs retained identical reports and originals.
+
+After extraction, run `python3 -B verify.py .` to repeat the report and
+compiled guard checks. Run `python3 -B check_kernel.py --lean /path/to/lean`
+for fresh proof checking with Lean 4.30.0. The evidence covers the inventory
+guard and its observed composition with action recovery on guest ext4.
+Full P5 source correspondence and deployment-device qualification remain open.
+
+[Compiler excerpts, Lean checks and restore matrix](evidence/release-journal-inventory/journal-inventory.tar.xz) · [Manifest](evidence/release-journal-inventory/manifest.json)
+
 ## Journal compiler evidence on the corrected candidate
 
 The current native compiler excerpts for event serialization, support
