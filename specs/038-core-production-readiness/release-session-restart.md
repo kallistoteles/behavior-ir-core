@@ -240,3 +240,33 @@ policy and library operations retain their named boundary contracts.
 Whole P4 and P7 correspondence and qualification on deployment
 storage remain open.
 [Reproduction archive](evidence/release-frozen-session-admission/frozen-session-admission.tar.xz) · [Artifact manifest](evidence/release-frozen-session-admission/frozen-session-admission.json)
+
+## Continuing after migration delivery
+
+The strict capture uses source `02936f349569b0e466331d2ed6f23a57bb824734`. It follows
+`MigrationSession::into_session` through the actual Session current-history check,
+`Store::current_history` and `Store::head`. It checks the Store argument and the
+position and exact head used to reconstruct history. Refusals preserve their
+exact diagnostic and leave the program unchanged.
+
+The 5,600 cases compare the exact wire program, behavior version,
+semantic profile and schema. They include all changes to the five history
+coordinates and the named backend, missing-head and history-reconstruction
+failures. Only the two cases with the exact program and exact observed head
+returned a Session. The 100 distinct signatures, plus two authority
+properties, passed a fresh Lean kernel check. The separate compilation with
+changed diagnostic text failed the reader. A table accepting an obsolete head
+and a substituted theorem proof also failed.
+
+In four Journal schedules, a migration reply was delivered before the handoff.
+A separate writer could publish a successor in that gap. The obsolete Session
+then returned `SESSION_HISTORY_MOVED`. Changing wire metadata while preserving
+behavior identity, profile and schema gave `SESSION_PROGRAM_MISMATCH`, including
+when the other writer had already advanced the Journal. Both repetitions matched
+ordinary reference execution and the original Journal files.
+
+The proof uses the named program projections, backend read, history
+reconstruction and library contracts. Full P4 and P8 correspondence and
+qualification on the intended filesystem remain open.
+
+[Strict capture, kernel replay and native results](evidence/release-migration-continuation-head/migration-continuation-head.tar.xz) · [Manifest](evidence/release-migration-continuation-head/manifest.json)
