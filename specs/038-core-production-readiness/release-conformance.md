@@ -599,3 +599,28 @@ or long strings. Full P6/P7 correspondence and P1–P8 acceptance still require
 the other relations in the release contract.
 
 [Equality evidence archive](evidence/release-observation-comparison/equality-shortcut.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/equality-shortcut.json)
+
+### Forward object iteration
+
+The B-tree iterator now has a refinement for complete forward traversal on a
+valid immutable representation. The Lean model proves that the next step
+returns the first remaining entry, moves the cursor to the exact remaining
+sequence, and decreases the count by one. It covers the first leaf,
+ascent past finished subtrees, and descent to the right child after an
+internal separator. Starting at the root yields the full ordered sequence,
+and key iteration projects the key from the same entry.
+
+The evidence checks both cursor arms in the actual optimized Core equality
+function and eight selected bodies from a same-type standard-library adapter.
+The adapter and native probe rebuilt byte for byte. Fifteen roots passed a
+fresh Lean kernel replay. The checks rejected seven changed native routes,
+three changed models, and one substituted proof. The native probe matched
+20,852 ordered key/value entries, as many key-only results, and remaining
+counts across 60 maps of up to 4,097 entries.
+
+The model assumes initialized, correctly linked tree storage, exact heights
+and lengths, ordered unique keys, and an immutable borrow. Proving those
+representation invariants across all mutations and completing P6/P7 remain
+separate release obligations.
+
+[Forward iterator evidence](evidence/release-observation-comparison/forward-iterator.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/forward-iterator.json)
