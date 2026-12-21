@@ -1029,3 +1029,15 @@ disabled. Whole-source proof obligations, intended storage qualification
 and independent release acceptance remain open.
 
 [Comparison summary](evidence/release-model-consumer/summary.json) · [Consumer contract patch](evidence/release-model-consumer/consumer-backend-contract.patch) · [Raw receipts and checker](evidence/release-model-consumer/ecosystem-comparison.tar.xz)
+
+### Full consumer run with the backend contract correction
+
+The isolated checkout applied the Core pin and the backend contract
+patch together. The complete Python suite passed 757 tests with
+the same 5 skips as the published Core baseline. Test identities
+and outcomes matched. The patched checkout used the same selected
+native extension and CLI and reproduced the complete pre-correction
+model and Safety output bytes. The two patches reproduced the tested
+source changes when reapplied to the pinned upstream tree.
+
+[Full consumer run manifest](evidence/release-model-consumer-adoption/manifest.json) · [Test receipts and checker](evidence/release-model-consumer-adoption/consumer-adoption.tar.xz)

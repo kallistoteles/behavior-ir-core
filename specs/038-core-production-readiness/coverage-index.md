@@ -13,6 +13,14 @@ the refreshed declarations from the archived reproduction. Rechecking
 against source `5d4e3c5a577e` matched all 71 Rust files and 19 schemas.
 [Compiler-wide change audit](release-conformance.md#compiler-wide-impact-of-the-archived-replay-correction)
 
+The release audit checked 71 source files,
+19 schemas and 56 linked Rust paths from
+the release catalog against the restored selected package. This includes
+both invocation source files. The catalog also records
+30 references to research specifications.
+Per-construct outcomes and applicable source correspondence remain open.
+[Current audit](readiness.md#reproduce-the-decision-inputs)
+
 ## Execution coverage of the frozen candidate
 
 The instrumented build reproduced all 433 original CLI cases, 122

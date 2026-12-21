@@ -2,6 +2,7 @@
 
 import argparse
 import copy
+import gzip
 import hashlib
 import io
 import json
@@ -15,6 +16,10 @@ import tarfile
 import tempfile
 
 REVISION = '24944450080956ca84e217179861324b92242701'
+MODEL_REVISION = 'eda0341fe1d539d92ade0a6a12ccb54e4fd809e9'
+MODEL_CONSUMER = 'evidence/release-model-consumer/'
+ADOPTION_REVISION = 'cebd44be1f3389037600308f43e594ad861abad9'
+MODEL_ADOPTION = 'evidence/release-model-consumer-adoption/'
 SPEC = 'specs/038-core-production-readiness'
 PREVIOUS = 'evidence/release-archived-uniqueness/'
 PATCHED = 'evidence/release-patched-package/'
@@ -38,8 +43,8 @@ def gate_binding(raw, pin, name):
     require(binding(raw) == {key: pin[key] for key in ('bytes', 'sha256')}, f'{name} binding differs')
 
 
-def read(repo, name):
-    return subprocess.check_output(['git', '-C', repo, 'show', f'{REVISION}:{SPEC}/{name}'],
+def read(repo, name, revision=REVISION):
+    return subprocess.check_output(['git', '-C', repo, 'show', f'{revision}:{SPEC}/{name}'],
                                    env=dict(os.environ, GIT_NO_LAZY_FETCH='1'), timeout=45)
 
 
@@ -56,8 +61,12 @@ def unpack(repo, folder, archive_name, manifest_name, root, subject):
     manifest_bytes = read(repo, folder + manifest_name)
     manifest = json.loads(manifest_bytes)
     fits_source(manifest['source'], subject)
-    packed = read(repo, folder + archive_name)
-    gate_binding(packed, manifest['archive'], folder + archive_name)
+    extract_evidence(read(repo, folder + archive_name), manifest, folder + archive_name, root)
+    return manifest, binding(manifest_bytes)
+
+
+def extract_evidence(packed, manifest, archive_name, root):
+    gate_binding(packed, manifest['archive'], archive_name)
     root.mkdir()
     with tarfile.open(fileobj=io.BytesIO(packed), mode='r:xz') as tar:
         listed = tar.getmembers()
@@ -73,7 +82,6 @@ def unpack(repo, folder, archive_name, manifest_name, root, subject):
         actual = {path.relative_to(root).as_posix(): binding(path.read_bytes()) for path in root.rglob('*')
                   if path.is_file()}
         require(actual == manifest['files'], 'archive file inventory differs')
-    return manifest, binding(manifest_bytes)
 
 
 def execute(root, *argv, timeout=60):
@@ -199,6 +207,88 @@ def review_recent(repo, root, subject, endpoint, lean):
     return reviewed
 
 
+def review_source_catalog(repo, source):
+    name = 'coverage-release-candidate.json.gz'
+    packed = read(repo, name, MODEL_REVISION)
+    catalog = json.loads(gzip.decompress(packed))
+    require(catalog['format'] == 'core038.source-coverage-inventory.v2', 'source catalog format differs')
+    counts = {}
+    for group in ('source_files', 'schemas', 'linked_sources'):
+        entries = catalog[group]
+        paths = {Path(row['path']) for row in entries}
+        require(len(paths) == len(entries), f'{group} has repeated catalog paths')
+        shipped = 0
+        for row in entries:
+            relative = Path(row['path'])
+            require(relative.parts and not relative.is_absolute() and '..' not in relative.parts,
+                    'source catalog path escapes')
+            if group == 'linked_sources' and relative.parts[0] == 'specs':
+                continue
+            path = source / relative
+            require(path.resolve(strict=True).is_relative_to(source), f'{relative} escapes the candidate source')
+            gate_binding(path.read_bytes(), row, f'{relative} source catalog')
+            shipped += 1
+        counts[group] = shipped
+    require(counts['source_files'] == catalog['summary']['rust_source_files'] and
+            counts['schemas'] == catalog['summary']['schemas'] and
+            len(catalog['families']) == catalog['summary']['families'], 'source catalog counts differ')
+    return {'shipped_paths': counts, 'families': len(catalog['families']),
+            'linked_research_paths': len(catalog['linked_sources']) - counts['linked_sources'],
+            'catalog': binding(packed)}
+
+
+def check_consumer_artifacts(root, manifest, subject, release_dist):
+    require(manifest['candidate'] == subject['commit'], 'model consumer used a different Core source')
+    package_names = {'behavior-core', 'behavior-engine', 'behavior-store', 'behavior-verify'}
+    for arm, commit in (('baseline', manifest['baseline']), ('candidate', subject['commit'])):
+        pin = load(root / f'{arm}-pin.json')
+        require(pin['commit'] == commit, f'{arm} model consumer pin differs')
+        library_source = f"git+{pin['repository']}?rev={commit}#{commit}"
+        build = manifest['arms'][arm]
+        require(build['core_packages'] == dict.fromkeys(package_names, library_source),
+                f'{arm} model consumer library sources differ')
+        for role, key in (('cli', 'cli_sha256'), ('conformance', 'conformance_asset_sha256')):
+            asset = pin['assets'][role]
+            require(asset['sha256'] == build[key], f'{arm} model consumer {role} binding differs')
+            if arm == 'candidate':
+                require(asset['sha256'] == release_dist[asset['file']]['sha256'],
+                        f'model consumer used a different candidate {role}')
+
+
+def review_model_consumer(repo, root, subject, release_dist):
+    folder = MODEL_CONSUMER
+    raw_manifest = read(repo, folder + 'summary.json', MODEL_REVISION)
+    manifest = json.loads(raw_manifest)
+    packed = read(repo, folder + 'ecosystem-comparison.tar.xz', MODEL_REVISION)
+    extract_evidence(packed, manifest, folder + 'ecosystem-comparison.tar.xz', root)
+    require(manifest == {**load(root / 'summary.json'), 'archive': binding(packed)},
+            'model comparison manifest and archived result differ')
+    check_consumer_artifacts(root, manifest, subject, release_dist)
+    patch = read(repo, folder + 'consumer-backend-contract.patch', MODEL_REVISION)
+    require((root / 'consumer-backend-contract.patch').read_bytes() == patch,
+            'reviewed model consumer patch differs')
+    replay = json.loads(execute(root, 'compare_consumer.py', '.'))
+    require(all(manifest[key] == value for key, value in replay.items()), 'model consumer replay differs')
+    require(manifest['release_qualification'] is False, 'model consumer claims release qualification')
+    adoption = review_model_adoption(repo, root, root.parent / 'model-adoption', manifest)
+    return {**replay, 'evidence_revision': MODEL_REVISION, 'manifest': binding(raw_manifest),
+            'backend_contract_patch': binding(patch), 'isolated_adoption': adoption}
+
+
+def review_model_adoption(repo, comparison, root, comparison_manifest):
+    raw_manifest = read(repo, MODEL_ADOPTION + 'manifest.json', ADOPTION_REVISION)
+    manifest = json.loads(raw_manifest)
+    packed = read(repo, MODEL_ADOPTION + 'consumer-adoption.tar.xz', ADOPTION_REVISION)
+    extract_evidence(packed, manifest, MODEL_ADOPTION + 'consumer-adoption.tar.xz', root)
+    require(load(root / 'adoption-inputs.json') == manifest['inputs'], 'consumer adoption inputs differ')
+    replayed = json.loads(execute(root, 'verify-adoption.py', comparison, root))
+    require(replayed == load(root / 'result.json') == manifest['result'], 'consumer adoption replay differs')
+    require(replayed['consumer'] == comparison_manifest['consumer'] and
+            replayed['candidate'] == comparison_manifest['candidate'], 'consumer adoption used a different checkout')
+    require(replayed['release_qualification'] is False, 'consumer adoption claims release qualification')
+    return {**replayed, 'evidence_revision': ADOPTION_REVISION, 'manifest': binding(raw_manifest)}
+
+
 def audit(repo, root, checked_dist, lean=None):
     document = json.loads(read(repo, 'inputs/performance.json'))
     selected = document['selected_release_campaign']
@@ -216,6 +306,7 @@ def audit(repo, root, checked_dist, lean=None):
     require(json.loads(execute(package, 'audit.py')) == candidate_result == {
         k: v for k, v in release.items() if k != 'archive'}, 'canonical quality and package results differ')
     restored_source = restore_source(package, root / 'restored', release, repo, subject)
+    catalog = review_source_catalog(repo, root / 'restored/source')
 
     rebuild, rebuild_pin = unpack(repo, REBUILT, 'published-rebuild.tar.xz', 'manifest.json', root / 'rebuild', subject)
     rerun = json.loads(execute(root / 'rebuild', 'verify.py', '--dist', dist))
@@ -258,6 +349,7 @@ def audit(repo, root, checked_dist, lean=None):
             'a pinned release requirement is missing or its completion changed')
     controls = check_controls(repo, staged, verifier, document, release)
     recent = review_recent(repo, root / 'recent', subject, frozen['endpoint'], lean)
+    model_consumer = review_model_consumer(repo, root / 'model-consumer', subject, release['release_dist'])
     gates = release['canonical_quality_gates']
     latency = recomputed['guest']
     return {
@@ -274,7 +366,9 @@ def audit(repo, root, checked_dist, lean=None):
         'scoped_correctness': {'storage_full_cases_per_run': storage['attempts_per_run'],
                                'storage_full_runs': storage['native_runs'], 'migration_cases': migration['route_comparisons'],
                                'migration_kernel_roots': migration['proof_roots']},
+        'source_catalog': catalog,
         'recent_evidence': recent,
+        'model_consumer': model_consumer,
         'whole_source_roots': {f'P{i}': 'open' for i in range(1, 9)},
         'independent_final_acceptance': 'pending', 'evidence_controls_refused': controls,
         'manifest_bindings': {'package': release_pin, 'rebuild': rebuild_pin, 'guest': guest_pin,

@@ -7,7 +7,7 @@ and [detailed tasks](tasks.md) retain the full requirements.
 
 | Release gate | Verified on the selected source | Remaining decision evidence |
 | --- | --- | --- |
-| Quality and compatibility | The selected source passed all 13 canonical gates, including 1,798 workspace tests and 143 consumer tests. Its clean rebuild reproduced 433 complete public CLI cases. [Checked package](release-candidate.md#package-with-the-consumer-fixture-correction) · [Clean rebuild](release-candidate.md#rebuild-the-fixture-corrected-candidate) | Apply the consumer contract correction when the ecosystem adopts the candidate. Close the applicable source correspondence and discriminating controls. [Public model consumer](release-conformance.md#public-behavior-model-consumer) |
+| Quality and compatibility | The selected source passed all 13 canonical gates, including 1,798 workspace tests and 143 consumer tests. Its clean rebuild reproduced 433 complete public CLI cases. [Checked package](release-candidate.md#package-with-the-consumer-fixture-correction) · [Clean rebuild](release-candidate.md#rebuild-the-fixture-corrected-candidate) | Close the applicable source correspondence and discriminating controls. Use the checked backend contract correction when the ecosystem adopts the candidate. [Public model consumer](release-conformance.md#public-behavior-model-consumer) |
 | Resident latency and lifecycle | The selected build passed 2 of the five frozen trials on guest ext4. The run kept 3,721 original products, 682 complete observations, 6 resident restarts and 16 lifecycle recoveries. [Deployment campaign](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) | On the intended host and storage, meet 65 ms p95 on each frozen trial and reproduce the original products and recovery results. |
 | Storage interruption | The earlier offline review checked 286 archived recovery receipts. The selected source recovered from actual kernel write errors on a bounded private filesystem. [Storage-full recovery](release-journal-publication.md#recovery-when-the-filesystem-is-full) [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) | Qualify interruption and exact recovery on the intended storage. |
 | Independent acceptance | The locked package was reproduced and later source-bound evidence was reviewed. [Reproduction and review](release-candidate.md#reproduce-the-candidate) | Independently assess the complete shipped source, closed proofs and deployment results together. |
@@ -98,7 +98,9 @@ the five guest latency trials and recovery prefixes. It rechecks the
 storage-full and migration handoff evidence, then reproduces six newer
 packets covering ordered aggregate fallback, storage timing isolation,
 restored Journal inventory, raw device receipts, lifecycle failure and
-migration byte delivery.
+migration byte delivery. It also reproduces the Behavior model comparison,
+the original backend manifest failure and the complete corrected
+consumer run from their pinned receipts.
 
 Pass `--dist /path/to/candidate/dist` to check a separately extracted
 four-file distribution. With `--lean /path/to/lean` and Lean 4.30.0,
