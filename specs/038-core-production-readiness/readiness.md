@@ -80,7 +80,7 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 | P3 Preserved work | [Prepared views and dependency evidence](release-prepared-views.md) · [Ordered aggregate fallback](release-prepared-views.md#ordered-aggregate-and-membership-fallback) · [Selected-source row observation reuse](release-prepared-views.md#prepared-row-observations-on-the-selected-source) | T041 open. Complete reuse and invalidation relation over the actual indexes, dependencies and reference fallback. |
 | P4 Session | [Recovery authority and Session establishment](release-session-restart.md) · [Migration continuation on the selected source](release-session-restart.md#continuing-after-migration-delivery) · [Migration reconciliation on the selected source](release-migration-restart.md#recognition-and-continuation-on-the-selected-source) | T042 open. Complete native continuation, acceptance and reconciliation authority across supported Session routes. |
 | P5 Repository and durability | [Journal publication and device procedure](release-journal-publication.md) · [Restored inventory](release-journal-publication.md#restored-journal-inventory-and-the-expected-endpoint) · [Exact predecessor check](release-journal-publication.md#exact-predecessor-across-memory-and-journal) | T043 open. Complete backend publication and recovery correspondence under the declared storage premises. |
-| P6 Original observations and delivery | [Delivery checks on the frozen CLI](release-conformance.md#partial-output-and-retry-on-the-frozen-cli) · [Migration byte delivery](release-session-protocol.md#fragmented-migration-delivery-and-interrupted-flush) | T044 open. Complete native construction and delivery of all eight original observations and their identities. |
+| P6 Original observations and delivery | [Delivery checks on the frozen CLI](release-conformance.md#partial-output-and-retry-on-the-frozen-cli) · [Migration byte delivery](release-session-protocol.md#fragmented-migration-delivery-and-interrupted-flush) · [Selected-source invocation observations](release-conformance.md#exact-retained-invocation-observations-on-the-selected-source) | T044 open. Complete native construction and delivery of all eight original observations and their identities. |
 | P7 Origin-to-endpoint replay | [Pinned replay during migration](release-prefix-replay.md#pinned-replay-during-a-concurrent-schema-migration) · [Historical read replay](release-prefix-replay.md#historical-read-replay-authority) | T045 open. Complete native replay of the archived prefix and its dependencies under the required authority. |
 | P8 Whole-operation composition | [One Journal across five wire versions](release-deployment-lifecycle.md#one-journal-across-five-wire-versions) | T046 open. Compose the applicable closed P1–P7 relations across all advertised operations and recovery paths. |
 
@@ -99,8 +99,8 @@ test results, snapshot recovery, the recorded ext4 interruption
 and disk-full results, and the worker placement comparison.
 
 Pass `--dist /path/to/candidate/dist` to compare an extracted
-distribution. Pass `--lean /path/to/lean` to recheck the 106
-scoped predecessor, prepared-row and migration statements with
+distribution. Pass `--lean /path/to/lean` to recheck the 138
+scoped predecessor, prepared-row, migration and invocation statements with
 Lean 4.30.0. Pass `--inspect-images` to reconstruct the 102
 guest ext4 prefixes with `e2fsck` and inspect their files with
 `debugfs`. The basic audit needs Python 3.11 or later. These

@@ -824,6 +824,32 @@ interruption campaign and whole source correspondence remain open.
 
 [CLI replay delivery evidence](evidence/release-observation-comparison/cli-replay-delivery.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/cli-replay-delivery.json)
 
+## Exact retained invocation observations on the selected source
+
+The current action replay path may retain the original rendered invocation
+bytes after reconstructing the observation. It compares the full ordered
+frame, including the two identity fields, before using that text. If
+the frame differs, it removes the temporary outer identity and continues
+through ordinary rendering. The prepared action recovery check also
+requires the reproduced observation and independently reconstructed
+diagnostics to match the original.
+
+On the selected source, 25 compiled route claims and seven model
+statements passed a fresh Lean kernel check. The model establishes exact
+ordered equality for adequately bounded strict JSON values and connects
+equal reconstructed values to the original rendering. The verifier
+rejected a changed fallback field in the compiler excerpt and an invalid
+array-order equality. Eight native invocation tests passed. The probe
+linked the optimized release libraries and matched both complete
+renderings and the equality result for 783 independent strict JSON
+pairs, including repeated elements and nesting to 60 levels.
+
+The byte reuse proof retains the original rendering and exact native
+representation premises. Complete P6 observation construction and P7
+replay correspondence remain open.
+
+[Compiler excerpts, comparison cases and verifier](evidence/release-invocation-observations/invocation-observations.tar.xz) · [Artifact manifest](evidence/release-invocation-observations/manifest.json)
+
 ## Compiler-wide impact of the archived replay correction
 
 The two candidate trees were built with Rust 1.98.1, the same locked

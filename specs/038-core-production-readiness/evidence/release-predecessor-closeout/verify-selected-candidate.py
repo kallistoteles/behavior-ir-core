@@ -281,6 +281,16 @@ def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
                 [subject["commit"], subject["tree"]], f"Compiler input source differs: {directory.name}")
     require(template["P3"] == "open", "Prepared row evidence does not close P3")
     migration_proof = reconciliation["compiler_and_kernel_verification"]
+
+    invocation, observation_manifest = open_packet(
+        evidence, work, "release-invocation-observations", "invocation-observations.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    observation_proof = observation_manifest["verification"]
+    require((invocation / "source.txt").read_text().splitlines() ==
+            [subject["commit"], subject["tree"]], "Invocation compiler input source differs")
+    comparison = json_check(invocation, "probe.py", "--records", "observation-pairs.jsonl")
+    require(comparison == observation_proof["native_probe"], "Invocation byte comparison differs")
     if lean:
         checked = subprocess.check_output(["bash", "check.sh", str(lean.resolve())],
                                           cwd=prepared, text=True, timeout=120)
@@ -290,6 +300,8 @@ def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
                 "Prepared row proof replay differs")
         require(json_check(migration, "verify.py", "--lean", str(lean.resolve())) == migration_proof,
                 "Migration proof replay differs")
+        require(json_check(invocation, "verify.py", "--lean", str(lean.resolve())) == observation_proof,
+                "Invocation observation proof replay differs")
 
     return {
         "downstream": {"python_tests": consumer_result["python_tests"],
@@ -309,9 +321,11 @@ def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
             "p95_ns": [row["p95_ns"] for row in placement["trials"]],
             "placement_screen_met": placement["placement_screen_met"],
         },
-        "scoped_reuse_and_recovery_proofs": {
+        "scoped_reuse_recovery_and_observation_proofs": {
             "prepared_row_claims": template["compiler_path_claims"] + template["model_claims"],
             "migration_claims": migration_proof["compiler_paths"] + migration_proof["model_claims"],
+            "invocation_claims": observation_proof["compiler_paths"] + observation_proof["model_claims"],
+            "invocation_comparison_pairs": comparison["pairs"],
             "review": "fresh-replay" if lean else "recorded",
         },
     }
