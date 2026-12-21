@@ -456,3 +456,31 @@ cases on these native backends. Whole P7 composition and qualification
 on the intended production storage remain open.
 
 [Store replay authority evidence](evidence/release-store-replay-authority/store-replay-authority.tar.xz) · [Artifact manifest](evidence/release-store-replay-authority/store-replay-authority.json)
+
+## Exact Session and command endpoints across sibling histories
+
+An independent in-memory execution captures the expected origin and
+endpoint before the candidate Journal is created. Two legitimate
+Journals have equal state coordinates and distinct committed events.
+Data and behavior replay validate the sibling history at the shared
+state coordinate. Session rejects a checkpoint from the sibling and
+accepts its own complete expected head. It also refuses an older head,
+an invalid origin position or missing historical program evidence.
+An empty prefix still checks both origin and current program validity.
+
+Command pages refuse a sibling's start or end reference. Identical
+command intents retain two distinct committed occurrences, and a
+previously pinned page remains byte-exact after a later append.
+The established Session continues through the next real command and
+retries a partially delivered response with the original bytes and one
+publication. A cooperating Journal writer commits at the last head
+read of an otherwise valid establishment. The moving head causes
+`SESSION_HISTORY_MOVED` even though the state content is unchanged.
+
+Eleven Lean statements pass fresh kernel replay, including the complete
+endpoint rule, final head check and the pinned prefix rule. The native
+audit links the exact Session admission order for the ordinary and
+interleaved Journal routes. Full P7/P8 correspondence and physical
+production storage qualification remain open.
+
+[Session endpoint authority evidence](evidence/release-session-endpoint-authority/session-endpoint-authority.tar.xz) · [Artifact manifest](evidence/release-session-endpoint-authority/session-endpoint-authority.json)
