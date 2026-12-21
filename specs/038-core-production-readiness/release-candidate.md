@@ -635,6 +635,40 @@ endpoint in the full frozen order on the intended deployment device.
 
 [Reproduction archive](evidence/release-tail-persistence/same-volume-tail.tar.gz) · [Artifact manifest](evidence/release-tail-persistence/same-volume-tail.json)
 
+## Full campaign repeated on the guest root volume
+
+Both full guest runs used the corrected endpoint, the same Linux kernel,
+worker CPU 4, controllers 6 and 7, and ext4 on `/dev/vda2`. The two
+runs matched the complete observation bindings for all 682 paired
+operations. The repeated run used the published deployment command and
+matched all 3,721 original products, six resident restarts and sixteen
+lifecycle prefix restarts. The independent reviewer reran against the
+same captured profile and raw output.
+
+| Frozen trial | Earlier p95 (ms) | Repeat p95 (ms) | Repeat operations above 65 ms |
+| --- | ---: | ---: | ---: |
+| `02-n2-h8` | 73.908 | 33.986 | 0 |
+| `03-n256-h8` | 93.308 | 97.190 | 93 |
+| `04-n2-h128` | 23.105 | 23.735 | 0 |
+| `05-n256-h128` | 57.111 | 85.767 | 93 |
+| `06-n256-h8` | 62.953 | 85.502 | 96 |
+
+The earlier run met the limit in 3 of five trials. The repeat
+met it in 2 of five. The same two-object, eight-event workload
+measured 73.908 ms p95 in the first run and 33.986 ms in
+the repeat. The repeat's three 256-object trials had p50 values of
+74.196, 71.497, 70.381 ms. In their 128 measured operations, respectively,
+93, 93, 96 exceeded 65 ms. In the first 256-object trial the
+commit-with-recovery interval occupied 70.843 ms of the
+operation at p95.
+
+This comparison records variation between full runs on the same guest
+volume. The timings are wall intervals that include Core execution and
+any scheduling or storage delays. The required production campaign
+uses the intended host and device.
+
+[Paired raw timings and recomputation](evidence/release-root-ext4-repeat/root-ext4-repeat.tar.xz) · [Artifact manifest](evidence/release-root-ext4-repeat/root-ext4-repeat.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
