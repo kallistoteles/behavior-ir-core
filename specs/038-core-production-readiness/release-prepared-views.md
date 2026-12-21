@@ -271,3 +271,27 @@ a refusal with an advanced head. This fixture covers a composed P2/P3
 boundary. Complete source correspondence remains open.
 
 [Native fixture and retained products](evidence/release-ordered-query-fallback/ordered-query-fallback.tar.xz) · [Manifest](evidence/release-ordered-query-fallback/manifest.json)
+
+## Prepared row observations on the selected source
+
+The selected source uses a prepared row only when the operation removes
+nothing. Its template records the successful active trace and the trace
+for an already stopped row. At consumption, a stopped row appends the
+skipped trace. An active row also merges fields, operands and existence
+facts. A bound target is resolved by the live evaluation environment, so
+template use does not insert a provider observation for that target.
+
+The release evidence checks 17 named normal paths in the compiler output
+and six statements for a separate observation model. The latter covers
+positive facts for accepted synthesized references, optional absence,
+insertion of fresh keys, the bound-target filter and the skipped row's
+unchanged observation maps. The kernel rejected a control that switched
+the bound-target branch in a copy of the compiler excerpt. On this source
+the 12 default prepared tests and all 15 with work instrumentation passed,
+including complete record and fact comparison and unchanged-row reuse.
+
+The source-path checks and model cover these named boundaries. Complete
+native payload equivalence, dependency completeness, map representation
+and P3 composition remain open.
+
+[Reproduction archive](evidence/release-prepared-template-observations/prepared-template-observations.tar.xz) · [Artifact manifest](evidence/release-prepared-template-observations/manifest.json)
