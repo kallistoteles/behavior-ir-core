@@ -383,3 +383,28 @@ applies after lock serialization and exact typed file decoding.
 Physical durability and whole P5 remain release obligations.
 
 [Reproduction archive](evidence/release-shared-recovery-id/shared-recovery-id.tar.xz) · [Artifact manifest](evidence/release-shared-recovery-id/shared-recovery-id.json)
+
+## Completing a retained support barrier on retry
+
+If the directory sync fails after a support rename, the operation file
+can already be visible. The same Session can retry the operation ID.
+The Journal reads the retained record and completes its file and
+directory syncs before accepting it.
+
+A native check of the corrected release exercised an action, a refused
+invocation and a migration on guest ext4. Each route ran without a fault
+and with three schedules. The schedules failed the directory sync
+after the support rename, followed in two cases by another failure in
+the retry's file or directory sync. Across twelve runs, all fifteen
+injected errors left the Session quarantined, with the original support
+bytes present and no terminal event. Each errored attempt refused a
+replacement ID. The original ID succeeded once the barrier completed.
+Each action and migration published exactly one event. The refused
+invocation published zero events. A fresh process in every run recovered
+the exact original response, passed data and behavior replay and
+preserved all Journal bytes. The event, head and full file inventory
+matched the corresponding no-fault run.
+
+This exercises Linux syscall error handling on the guest filesystem.
+The actual deployment mount still requires interruption qualification.
+[Reproduction archive](evidence/release-support-retry-barriers/support-retry-barriers.tar.xz) · [Artifact manifest](evidence/release-support-retry-barriers/support-retry-barriers.json)
