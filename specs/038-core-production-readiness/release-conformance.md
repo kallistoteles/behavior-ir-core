@@ -736,3 +736,24 @@ proof. The remaining P6 work includes the rounding and shortest-digit
 selection correspondence and composition through the full observation.
 
 [Binary64 scaling evidence](evidence/release-observation-comparison/binary64-scale.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/binary64-scale.json)
+
+### Binary64 rounding in diagnostic payloads
+
+An exact integer certificate compares the fixed-point model of the locked
+writer against the rational rounding intervals for every nonzero finite
+binary64 magnitude. Across 49,128 affine comparisons it checks the
+admitted integers and the ten terminal-digit thresholds for the regular
+exponent and parity cases. Two decompositions of the exact sums agree on
+every aggregate. Direct exact arithmetic and the independent shortest
+decimal oracle cover all 2,046 boundary-mode powers of two.
+
+Nine supporting statements pass a fresh Lean kernel, including the
+pointwise inference from ordered equal sums and the carry and borrow
+reductions. The check rejects a changed compiled bias, three changed
+rounding decisions and a substituted proof. The artifact records a concrete
+input for each altered rounding decision. Instruction landmarks connect
+the verified model to the original binary. Full machine correspondence
+and the exact digit packing, layout and output composition remain open
+under P6.
+
+[Binary64 rounding evidence](evidence/release-observation-comparison/binary64-rounding.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/binary64-rounding.json)
