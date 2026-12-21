@@ -304,6 +304,43 @@ qualification remain open.
 
 [Attribution archive](evidence/release-archived-uniqueness/corrected-commit-tail.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/corrected-commit-tail.json)
 
+### Full frozen order with the same probes
+
+The same instrumented executable completed all five measured trials in
+the original order, plus smoke. It matched 3,721 original products,
+including all eight observations at 682 operations. Six fresh restarts
+reproduced the exact final responses without appending.
+
+| Order | Workload | Earlier uninstrumented p95 (ms) | Instrumented p95 (ms) | Instrumented operations above 65 ms |
+| --- | --- | ---: | ---: | ---: |
+| 1 | `n2-h8` | 24.091 | 23.330 | 0 |
+| 2 | `n256-h8` | 73.206 | 63.197 | 5 |
+| 3 | `n2-h128` | 24.302 | 23.489 | 0 |
+| 4 | `n256-h128` | 82.785 | 60.833 | 0 |
+| 5 | `n256-h8` | 65.776 | 60.586 | 0 |
+
+The diagnostic met the p95 limit in 5 of five trials. Its
+highest measured p95 was 63.197 ms in `n256-h8`.
+For that trial, the table gives the median of each phase metric among
+the seven slowest operations minus its median over all 128 operations.
+Sync and lock walls are elapsed time inside system calls. Runnable wait
+can overlap those intervals.
+
+| Phase | Wall (ms) | Thread CPU (ms) | Runnable delay (ms) | Wall remainder (ms) | Sync wall (ms) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Prepare | 1.771 | 1.756 | 0.005 | 0.031 | — |
+| Commit | 5.033 | 1.439 | 0.004 | 0.525 | 0.628 |
+| Delivery | 0.477 | 0.031 | 0.002 | 0.237 | 0.218 |
+
+These diagnostic timings have their own scope. The previous uninstrumented
+campaign retains its two-of-five verdict. Qualification requires the
+unaltered candidate on the intended production host and storage.
+The archive retains the exact product bindings, original and instrumented
+samples, phase counters and scope. Run
+`python3 -B analyze_full.py full earlier` after extraction.
+
+[Full attribution archive](evidence/release-archived-uniqueness/corrected-full-commit-attribution.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/corrected-full-commit-attribution.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
