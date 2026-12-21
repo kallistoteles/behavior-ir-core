@@ -297,6 +297,34 @@ production device still requires its own interruption qualification.
 
 [Reproduction archive](evidence/release-observation-barriers/observation-barriers.tar.xz) · [Artifact manifest](evidence/release-observation-barriers/observation-barriers.json)
 
+## Creation and first recovery after Journal I/O errors
+
+An external fixture linked the corrected release libraries and invoked the
+public Store and Session on the actual Linux Journal. It tested both
+legacy and trusted-v2 genesis, using an account that references a customer.
+
+| Observed boundary | Cases | Result |
+| --- | ---: | --- |
+| Either staged write, file sync or rename returns an error | 8 | No genesis becomes visible. A new process can publish the original creation once. |
+| Directory sync returns an error after rename | 2 | The exact genesis is visible and the caller receives the original I/O error. |
+| Both the writer's directory sync and classification read's file sync return errors | 2 | The caller receives an I/O error and the exact renamed file remains available for a later reader. |
+| A fresh open or exact create retry fails a reader sync after the double failure | 8 | The attempt returns an I/O error. A later successful reader completes both syncs before returning the original genesis. |
+| A process exits after acknowledged creation and before replying | 2 | Opening and retrying recover the same position zero without rewriting the genesis. |
+
+The trace confirms the actual Linux calls and their results. Every
+creation route continued from the independently expected origin,
+committed the same first action as the InMemory reference, and recovered
+the exact response without appending. An equivalent creation after that
+commit preserved the advanced head. A different valid initializer was
+refused. Genesis, event and operation support bytes matched the
+uninterrupted Journal for each profile.
+
+The experiment uses guest ext4 and observes visible files after I/O errors
+or a process exit. Device interruption and whole-repository source
+correspondence remain release gates.
+
+[Reproduction archive](evidence/release-genesis-journal-barriers/genesis-journal-barriers.tar.xz) · [Artifact manifest](evidence/release-genesis-journal-barriers/genesis-journal-barriers.json)
+
 ## Evidence from the deployment device
 
 For the interruption test in the [deployment runbook](../../docs/production.md#backup-restore-and-incident-procedure),
