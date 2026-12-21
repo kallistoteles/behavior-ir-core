@@ -59,3 +59,31 @@ serialization, library and sink contracts. Full P6 across every
 observer and byte encoder, and deployment storage qualification,
 remain open.
 [Reproduction archive](evidence/release-delivery-source-correspondence/delivery-source-correspondence.tar.xz) · [Artifact manifest](evidence/release-delivery-source-correspondence/delivery-source-correspondence.json)
+
+## Preparation on the corrected candidate
+
+A strict capture of `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`
+followed the decoded-request, raw-document and intent preparation
+entrypoints. The translator reproduced all four earlier Lean
+function and type files byte for byte. The checked method bodies
+forward the request, program, context or evidence and exact
+evaluated parent through the appropriate Store call. A fresh
+kernel accepted the three forwarding equations. The controls with
+an omitted parent or context and the substituted proof failed.
+
+A separate strict capture reproduced the 88 original normal-return
+routes for beginning preparation, finishing it and attaching
+authorization. The resulting table passed seven fresh kernel checks.
+The reader also exercised 256 combinations of
+the two state coordinates and five history coordinates across the
+two bundle formats. The legacy format required the exact state
+reference. The version-two format also required the exact history
+reference. The 223 mismatches quarantined
+the preparation and retained the original pending and observation
+fields.
+
+The checks rely on the named current-head, invocation, authorization,
+document-scope and Rust library contracts. Full P4 and deployment
+qualification remain open.
+
+[Reproduction archive](evidence/release-frozen-preparation/frozen-preparation.tar.xz) · [Manifest](evidence/release-frozen-preparation/manifest.json)
