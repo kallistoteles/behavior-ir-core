@@ -646,3 +646,31 @@ The backend, identity and validation operations retain their named
 contracts. Full P7 and qualification on deployment storage remain open.
 
 [Reproduction archive](evidence/release-frozen-history/frozen-history.tar.xz) · [Manifest](evidence/release-frozen-history/manifest.json)
+
+## Historical read replay authority
+
+The selected release source resolves the recorded position before entering
+historical read replay. The compiled Store route binds the schema, checks
+the snapshot and verifies history in that order. The exact
+`refused_request` branch runs after those checks. Ordinary reads reach
+evaluation through the checked bindings branch, then compare the complete
+reproduced evidence.
+
+Core checks the admitted module's behavior identity, semantic profile and
+serialized representation. A transport refusal reaches its receipt only
+after complete reproduction matches and the parser confirms the original
+transport refusal. The compiler checks follow successful edges through
+error branches and loops in the normal control-flow graph.
+
+A fresh Lean 4.30.0 kernel checked 23 path statements from the
+selected Rust compiler output. When an isolated Rust build swapped snapshot
+validation and history verification, the original ordering statement failed.
+The fresh kernel also rejected a substituted theorem proof. All 98
+existing Core and Store replay tests passed on the selected source.
+
+The correspondence here covers the order of the normal replay branches.
+The representation of historical state and bindings, completeness of the
+checked prefix and equality of all original observations remain open under
+P7 and its prerequisite relations.
+
+[Compiled routes, Lean certificate and test receipts](evidence/release-read-replay-authority/read-replay-authority.tar.xz) · [Artifact manifest](evidence/release-read-replay-authority/manifest.json)
