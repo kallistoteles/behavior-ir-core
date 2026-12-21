@@ -35,3 +35,27 @@ binds both captures, the source spans and the native test log.
 
 The frozen range, behavior replay success and legacy evidence audit now have
 separate compiled route checks. [Origin-to-endpoint replay](release-prefix-replay.md)
+
+## Delivery and exact history on the corrected candidate
+
+A fresh strict Charon capture used release source
+`5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. The two public delivery
+wrappers, their byte-oriented helpers and the noncommitting route's
+actual current-history check were included. The reader covered
+15,840 normal-return combinations. It compared all 32 masks of changes
+to the five history coordinates, a failed head read, and the named
+successful, failed-write and failed-flush sink results. It checked the
+order of sink calls, the original reply and receipt, the expected
+diagnostic and which session fields each path retains.
+
+An isolated control recompiled the Rust methods with only the stale-head
+diagnostic changed. The checker rejected the resulting trace. Lean
+checked equality between the captured readiness table and the expected
+rule. A fresh kernel accepted that declaration without additional
+axioms and rejected a substituted proof term.
+
+The finite route comparison relies on the stated head-read,
+serialization, library and sink contracts. Full P6 across every
+observer and byte encoder, and deployment storage qualification,
+remain open.
+[Reproduction archive](evidence/release-delivery-source-correspondence/delivery-source-correspondence.tar.xz) · [Artifact manifest](evidence/release-delivery-source-correspondence/delivery-source-correspondence.json)
