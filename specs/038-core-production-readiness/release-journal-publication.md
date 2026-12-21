@@ -433,6 +433,35 @@ device still requires physical interruption qualification.
 
 [Selected snapshot archive](evidence/release-selected-device-snapshots/selected-device-snapshots.tar.xz) · [Receipt](evidence/release-selected-device-snapshots/report.json)
 
+## Interruption recovery on the selected candidate
+
+The selected release libraries passed 102 recorded block-write prefixes
+on disposable guest ext4 images. Each of three workloads started with
+256 objects and an eight-event history. The tests covered one action
+and the same schema migration in the legacy and v2 Journal formats.
+Every workload reproduced 16 absent operations, 16 support-only
+recoveries with one exact publication on retry, and two accepted
+recoveries with the original reply and no new publication.
+
+A separate InMemory execution supplied the expected history, transition
+and original response. Fresh processes checked those results and the
+original nine Journal files. An offline verifier separately rebuilt
+each prefix from the recorded block writes, replayed the ext4 journal
+and reconciled the files with all 102 native receipts. Each recorded
+accepted event had its original recovery support.
+
+The selected libraries also passed two 14-scenario kernel ENOSPC runs
+in private bounded tmpfs mounts. Each run included five partial staging
+writes. After space became available, retries and fresh-process
+recovery reproduced the exact original bytes and Journal inventory.
+The syscall verifier reproduced the results from both runs.
+
+These results cover the recorded guest write order and the defined
+disk-full cases. The intended deployment device's physical interruption
+procedure and the whole P5 relation remain open.
+
+[Inputs, traces and verifiers](evidence/release-selected-journal-interruption/journal-interruption.tar.xz) · [Artifact manifest](evidence/release-selected-journal-interruption/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
