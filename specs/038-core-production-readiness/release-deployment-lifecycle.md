@@ -479,6 +479,48 @@ python3 -B review.py --repo /path/to/evidence-checkout \
   --packet corrected-lifecycle.tar.xz --manifest corrected-lifecycle.json
 ```
 
+## Composed failure runs with 256 objects
+
+The selected release source `02936f349569b0e466331d2ed6f23a57bb824734` ran the
+existing action and migration harnesses with 256 objects on guest ext4.
+Both suites use the existing 1, 8, 32 and 128 operation points. At each
+point one schedule refuses the first publication attempt and one loses
+its acknowledgement after publication. The action fault occurs at the
+specified operation. The migration fault follows that many prefix actions.
+
+Across the 16 schedules, ordinary InMemory Core
+and the actual Journal matched 700 events and
+708 original command occurrences. The
+fresh recovery processes handled 32 performed
+sink failures and delivered the original bytes on retry. The losing
+operation stayed refused and the earlier accepted reply could be recovered
+while the exact latest head remained current. All before- and
+after-restart Journal file bindings agreed.
+
+The four 8-operation schedules also matched
+108 Journal and delivery
+files from the preceding campaign. The table gives the measured
+single-run intervals at the 128 operation point. Session recovery
+measures the recovery call. Restart process time includes its setup
+and the recovery and replay checks.
+
+| Route | Fault | Prefix operations | Session recovery (ms) | Restart process (s) | Durable delivery retry (ms) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Action | Before publication | 127 | 5501.5 | 24.38 | 4.64 |
+| Action | Lost acknowledgement | 127 | 5551.8 | 24.12 | 3.78 |
+| Migration | Before publication | 128 | 5537.0 | 26.47 | 14.11 |
+| Migration | Lost acknowledgement | 128 | 5620.5 | 25.99 | 4.56 |
+
+The saved reports retain individual operation times, fault and retry
+intervals, sampled process memory, exact delivered bytes and Journal
+files. The resident five-cell p95 and physical interruption requirements
+use the intended deployment environment.
+
+Extract the archive and run `python3 -B review.py .` to repeat the
+original file, command and recovery comparisons.
+
+[Large-population fault and recovery archive](evidence/release-large-lifecycle/large-lifecycle.tar.xz) · [Manifest](evidence/release-large-lifecycle/manifest.json)
+
 ## Noncommitting recovery across retained history
 
 The corrected release libraries recovered 48 original observations in

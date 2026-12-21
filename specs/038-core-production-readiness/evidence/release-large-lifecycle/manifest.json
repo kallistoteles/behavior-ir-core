@@ -1,0 +1,594 @@
+{
+  "archive": {
+    "bytes": 613540,
+    "sha256": "54f299a541257147e4a6a6b13dd39b4b668654245edfdee4006c75a64009d094"
+  },
+  "command_occurrences": 708,
+  "delivery_failures": 32,
+  "guest_only": true,
+  "kernel": "6.18.66",
+  "mount": [
+    "/",
+    "ext4",
+    "/dev/vda2",
+    "rw,relatime"
+  ],
+  "overlap_product_files": {
+    "action/after-publication": 32,
+    "action/before-publication": 32,
+    "migration/after-publication": 22,
+    "migration/before-publication": 22
+  },
+  "restart_processes": 16,
+  "results": {
+    "01-action-before-publication-1": {
+      "command_occurrences": 4,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 22979295,
+      "details": {
+        "command_occurrences": 4,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 22979295,
+        "events": 2,
+        "journal_files": 7,
+        "prefix_products": 0,
+        "publish_fault_ns": 50742632,
+        "recovery_ns": 340373008,
+        "retry_ns": 14837954
+      },
+      "fault_operation": 1,
+      "kind": "action",
+      "recovery_ns": 340373008,
+      "restart_process_wall_seconds": 1.4112118439516053,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 12824576,
+        "VmRSS_bytes": 11083776
+      },
+      "uninterrupted_prefix_ns": 0,
+      "uninterrupted_prefix_operations": 0,
+      "verified_events": 2
+    },
+    "02-action-after-publication-1": {
+      "command_occurrences": 4,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 3535408,
+      "details": {
+        "command_occurrences": 4,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 3535408,
+        "events": 2,
+        "journal_files": 7,
+        "prefix_products": 0,
+        "publish_fault_ns": 53371894,
+        "recovery_ns": 335037462,
+        "retry_ns": 34777783
+      },
+      "fault_operation": 1,
+      "kind": "action",
+      "recovery_ns": 335037462,
+      "restart_process_wall_seconds": 1.4138241299660876,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 12820480,
+        "VmRSS_bytes": 11534336
+      },
+      "uninterrupted_prefix_ns": 0,
+      "uninterrupted_prefix_operations": 0,
+      "verified_events": 2
+    },
+    "03-migration-before-publication-1": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 12220994,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 3,
+        "reference_prefix_actions": 1,
+        "times_ns": {
+          "changed_policy_refusal": 8592591,
+          "cold_delivery_retry": 12220994,
+          "cold_recovery": 698518867,
+          "creation": 182456744,
+          "delivery": 4073976,
+          "establishment": 212003157,
+          "flush_failure": 42252,
+          "partial_write": 70134,
+          "prepare": 47217160,
+          "publication_fault": 144777611,
+          "reconcile": 295425599,
+          "reestablish_at_migration": 561255671,
+          "retry": 117409840,
+          "same_schema_invalid_behavior": 333310217,
+          "same_schema_profile_establishment": 351707140,
+          "stale_recovery_refusal": 494975815,
+          "successor_delivery": 20646959,
+          "successor_prepare": 4196258,
+          "successor_publication": 59676971,
+          "wrong_source_metadata": 2126408
+        }
+      },
+      "fault_operation": 2,
+      "kind": "migration",
+      "recovery_ns": 698518867,
+      "restart_process_wall_seconds": 2.8326415229821578,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 18632704,
+        "VmRSS_bytes": 14430208
+      },
+      "uninterrupted_prefix_ns": 52293422,
+      "uninterrupted_prefix_operations": 1,
+      "verified_events": 3
+    },
+    "04-migration-after-publication-1": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 4643506,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 3,
+        "reference_prefix_actions": 1,
+        "times_ns": {
+          "changed_policy_refusal": 8501510,
+          "cold_delivery_retry": 4643506,
+          "cold_recovery": 682554346,
+          "creation": 156083864,
+          "delivery": 14245914,
+          "establishment": 209897052,
+          "flush_failure": 51624,
+          "partial_write": 63816,
+          "prepare": 47850146,
+          "publication_fault": 184227660,
+          "reconcile": 603661548,
+          "reestablish_at_migration": 583422348,
+          "same_schema_invalid_behavior": 340483655,
+          "same_schema_profile_establishment": 360956382,
+          "stale_recovery_refusal": 496890048,
+          "successor_delivery": 4235706,
+          "successor_prepare": 4294996,
+          "successor_publication": 37769133,
+          "wrong_source_metadata": 2380024
+        }
+      },
+      "fault_operation": 2,
+      "kind": "migration",
+      "recovery_ns": 682554346,
+      "restart_process_wall_seconds": 2.8371788969961926,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 18632704,
+        "VmRSS_bytes": 15015936
+      },
+      "uninterrupted_prefix_ns": 89622524,
+      "uninterrupted_prefix_operations": 1,
+      "verified_events": 3
+    },
+    "05-action-before-publication-8": {
+      "command_occurrences": 18,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 17190234,
+      "details": {
+        "command_occurrences": 18,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 17190234,
+        "events": 9,
+        "journal_files": 21,
+        "prefix_products": 7,
+        "publish_fault_ns": 26859923,
+        "recovery_ns": 662241253,
+        "retry_ns": 15703486
+      },
+      "fault_operation": 8,
+      "kind": "action",
+      "recovery_ns": 662241253,
+      "restart_process_wall_seconds": 3.563144087907858,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 14671872,
+        "VmRSS_bytes": 12906496
+      },
+      "uninterrupted_prefix_ns": 388384020,
+      "uninterrupted_prefix_operations": 7,
+      "verified_events": 9
+    },
+    "06-action-after-publication-8": {
+      "command_occurrences": 18,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 4745040,
+      "details": {
+        "command_occurrences": 18,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 4745040,
+        "events": 9,
+        "journal_files": 21,
+        "prefix_products": 7,
+        "publish_fault_ns": 44335462,
+        "recovery_ns": 653223551,
+        "retry_ns": 35758831
+      },
+      "fault_operation": 8,
+      "kind": "action",
+      "recovery_ns": 653223551,
+      "restart_process_wall_seconds": 2.868612630991265,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 14565376,
+        "VmRSS_bytes": 13479936
+      },
+      "uninterrupted_prefix_ns": 360290291,
+      "uninterrupted_prefix_operations": 7,
+      "verified_events": 9
+    },
+    "07-migration-before-publication-8": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 5532419,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 10,
+        "reference_prefix_actions": 8,
+        "times_ns": {
+          "changed_policy_refusal": 8526205,
+          "cold_delivery_retry": 5532419,
+          "cold_recovery": 1012990146,
+          "creation": 153913975,
+          "delivery": 4194203,
+          "establishment": 514248405,
+          "flush_failure": 47037,
+          "partial_write": 66030,
+          "prepare": 46374453,
+          "publication_fault": 146010650,
+          "reconcile": 603326899,
+          "reestablish_at_migration": 903227231,
+          "retry": 107935441,
+          "same_schema_invalid_behavior": 651777798,
+          "same_schema_profile_establishment": 674048967,
+          "stale_recovery_refusal": 833973488,
+          "successor_delivery": 3673068,
+          "successor_prepare": 4282981,
+          "successor_publication": 26139807,
+          "wrong_source_metadata": 2212469
+        }
+      },
+      "fault_operation": 9,
+      "kind": "migration",
+      "recovery_ns": 1012990146,
+      "restart_process_wall_seconds": 4.2885912749916315,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 20217856,
+        "VmRSS_bytes": 15826944
+      },
+      "uninterrupted_prefix_ns": 180251251,
+      "uninterrupted_prefix_operations": 8,
+      "verified_events": 10
+    },
+    "08-migration-after-publication-8": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 10956006,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 10,
+        "reference_prefix_actions": 8,
+        "times_ns": {
+          "changed_policy_refusal": 8560053,
+          "cold_delivery_retry": 10956006,
+          "cold_recovery": 1001172958,
+          "creation": 145814042,
+          "delivery": 14061577,
+          "establishment": 524541893,
+          "flush_failure": 59776,
+          "partial_write": 70694,
+          "prepare": 47522869,
+          "publication_fault": 178355666,
+          "reconcile": 952641621,
+          "reestablish_at_migration": 925726316,
+          "same_schema_invalid_behavior": 644677786,
+          "same_schema_profile_establishment": 705883130,
+          "stale_recovery_refusal": 837778261,
+          "successor_delivery": 8209506,
+          "successor_prepare": 4706147,
+          "successor_publication": 40314175,
+          "wrong_source_metadata": 2234648
+        }
+      },
+      "fault_operation": 9,
+      "kind": "migration",
+      "recovery_ns": 1001172958,
+      "restart_process_wall_seconds": 4.304637219989672,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 20213760,
+        "VmRSS_bytes": 15958016
+      },
+      "uninterrupted_prefix_ns": 180380640,
+      "uninterrupted_prefix_operations": 8,
+      "verified_events": 10
+    },
+    "09-action-before-publication-32": {
+      "command_occurrences": 66,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 4752243,
+      "details": {
+        "command_occurrences": 66,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 4752243,
+        "events": 33,
+        "journal_files": 69,
+        "prefix_products": 31,
+        "publish_fault_ns": 21606643,
+        "recovery_ns": 1692370911,
+        "retry_ns": 15713266
+      },
+      "fault_operation": 32,
+      "kind": "action",
+      "recovery_ns": 1692370911,
+      "restart_process_wall_seconds": 7.976490407017991,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 20668416,
+        "VmRSS_bytes": 20271104
+      },
+      "uninterrupted_prefix_ns": 1251594845,
+      "uninterrupted_prefix_operations": 31,
+      "verified_events": 33
+    },
+    "10-action-after-publication-32": {
+      "command_occurrences": 66,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 4296140,
+      "details": {
+        "command_occurrences": 66,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 4296140,
+        "events": 33,
+        "journal_files": 69,
+        "prefix_products": 31,
+        "publish_fault_ns": 27040904,
+        "recovery_ns": 1738680094,
+        "retry_ns": 34606196
+      },
+      "fault_operation": 32,
+      "kind": "action",
+      "recovery_ns": 1738680094,
+      "restart_process_wall_seconds": 8.031031607999466,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 20668416,
+        "VmRSS_bytes": 19922944
+      },
+      "uninterrupted_prefix_ns": 1251825372,
+      "uninterrupted_prefix_operations": 31,
+      "verified_events": 33
+    },
+    "11-migration-before-publication-32": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 13572014,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 34,
+        "reference_prefix_actions": 32,
+        "times_ns": {
+          "changed_policy_refusal": 8582447,
+          "cold_delivery_retry": 13572014,
+          "cold_recovery": 2131869974,
+          "creation": 149198870,
+          "delivery": 13663610,
+          "establishment": 1655494437,
+          "flush_failure": 38174,
+          "partial_write": 64514,
+          "prepare": 51569246,
+          "publication_fault": 158612650,
+          "reconcile": 1648053812,
+          "reestablish_at_migration": 1988452420,
+          "retry": 115663166,
+          "same_schema_invalid_behavior": 1489910660,
+          "same_schema_profile_establishment": 1611368746,
+          "stale_recovery_refusal": 1827430314,
+          "successor_delivery": 17730529,
+          "successor_prepare": 4608515,
+          "successor_publication": 79323449,
+          "wrong_source_metadata": 2295364
+        }
+      },
+      "fault_operation": 33,
+      "kind": "migration",
+      "recovery_ns": 2131869974,
+      "restart_process_wall_seconds": 9.539717316045426,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 25640960,
+        "VmRSS_bytes": 22028288
+      },
+      "uninterrupted_prefix_ns": 938970604,
+      "uninterrupted_prefix_operations": 32,
+      "verified_events": 34
+    },
+    "12-migration-after-publication-32": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 16908881,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 34,
+        "reference_prefix_actions": 32,
+        "times_ns": {
+          "changed_policy_refusal": 8588629,
+          "cold_delivery_retry": 16908881,
+          "cold_recovery": 1991413365,
+          "creation": 148515049,
+          "delivery": 11629294,
+          "establishment": 1640876587,
+          "flush_failure": 35729,
+          "partial_write": 55971,
+          "prepare": 50096172,
+          "publication_fault": 172174985,
+          "reconcile": 2039420012,
+          "reestablish_at_migration": 1902153968,
+          "same_schema_invalid_behavior": 1449693242,
+          "same_schema_profile_establishment": 1581997245,
+          "stale_recovery_refusal": 1809542683,
+          "successor_delivery": 18889218,
+          "successor_prepare": 4263468,
+          "successor_publication": 98923565,
+          "wrong_source_metadata": 2197313
+        }
+      },
+      "fault_operation": 33,
+      "kind": "migration",
+      "recovery_ns": 1991413365,
+      "restart_process_wall_seconds": 8.795098719070666,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 25645056,
+        "VmRSS_bytes": 22458368
+      },
+      "uninterrupted_prefix_ns": 845344736,
+      "uninterrupted_prefix_operations": 32,
+      "verified_events": 34
+    },
+    "13-action-before-publication-128": {
+      "command_occurrences": 258,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 4640022,
+      "details": {
+        "command_occurrences": 258,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 4640022,
+        "events": 129,
+        "journal_files": 261,
+        "prefix_products": 127,
+        "publish_fault_ns": 19734139,
+        "recovery_ns": 5501509122,
+        "retry_ns": 16519705
+      },
+      "fault_operation": 128,
+      "kind": "action",
+      "recovery_ns": 5501509122,
+      "restart_process_wall_seconds": 24.377210217993706,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 44773376,
+        "VmRSS_bytes": 44593152
+      },
+      "uninterrupted_prefix_ns": 7737817889,
+      "uninterrupted_prefix_operations": 127,
+      "verified_events": 129
+    },
+    "14-action-after-publication-128": {
+      "command_occurrences": 258,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 3779064,
+      "details": {
+        "command_occurrences": 258,
+        "delivery_failures": 2,
+        "delivery_retry_ns": 3779064,
+        "events": 129,
+        "journal_files": 261,
+        "prefix_products": 127,
+        "publish_fault_ns": 24521051,
+        "recovery_ns": 5551824631,
+        "retry_ns": 34851009
+      },
+      "fault_operation": 128,
+      "kind": "action",
+      "recovery_ns": 5551824631,
+      "restart_process_wall_seconds": 24.120879517984577,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 44793856,
+        "VmRSS_bytes": 44208128
+      },
+      "uninterrupted_prefix_ns": 5981146331,
+      "uninterrupted_prefix_operations": 127,
+      "verified_events": 129
+    },
+    "15-migration-before-publication-128": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 14113177,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 130,
+        "reference_prefix_actions": 128,
+        "times_ns": {
+          "changed_policy_refusal": 8692599,
+          "cold_delivery_retry": 14113177,
+          "cold_recovery": 5537001067,
+          "creation": 147505398,
+          "delivery": 3335503,
+          "establishment": 5378496781,
+          "flush_failure": 37769,
+          "partial_write": 64685,
+          "prepare": 42555654,
+          "publication_fault": 143486746,
+          "reconcile": 5690960471,
+          "reestablish_at_migration": 5654134651,
+          "retry": 100039893,
+          "same_schema_invalid_behavior": 5188453504,
+          "same_schema_profile_establishment": 5327392745,
+          "stale_recovery_refusal": 5385649858,
+          "successor_delivery": 15864361,
+          "successor_prepare": 3821077,
+          "successor_publication": 39046435,
+          "wrong_source_metadata": 2302207
+        }
+      },
+      "fault_operation": 129,
+      "kind": "migration",
+      "recovery_ns": 5537001067,
+      "restart_process_wall_seconds": 26.4738646739861,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 47411200,
+        "VmRSS_bytes": 43216896
+      },
+      "uninterrupted_prefix_ns": 2740658382,
+      "uninterrupted_prefix_operations": 128,
+      "verified_events": 130
+    },
+    "16-migration-after-publication-128": {
+      "command_occurrences": 2,
+      "delivery_failures": 2,
+      "delivery_retry_ns": 4560322,
+      "details": {
+        "commands": 2,
+        "delivery_failures": 2,
+        "events": 130,
+        "reference_prefix_actions": 128,
+        "times_ns": {
+          "changed_policy_refusal": 8627648,
+          "cold_delivery_retry": 4560322,
+          "cold_recovery": 5620472791,
+          "creation": 156923328,
+          "delivery": 5841164,
+          "establishment": 5247398415,
+          "flush_failure": 41885,
+          "partial_write": 63104,
+          "prepare": 42520226,
+          "publication_fault": 181444109,
+          "reconcile": 6133952276,
+          "reestablish_at_migration": 5511330974,
+          "same_schema_invalid_behavior": 5024991710,
+          "same_schema_profile_establishment": 5139402339,
+          "stale_recovery_refusal": 5313786840,
+          "successor_delivery": 3512597,
+          "successor_prepare": 3991721,
+          "successor_publication": 37138430,
+          "wrong_source_metadata": 2309341
+        }
+      },
+      "fault_operation": 129,
+      "kind": "migration",
+      "recovery_ns": 5620472791,
+      "restart_process_wall_seconds": 25.991014415048994,
+      "sampled_restart_memory": {
+        "VmHWM_bytes": 47411200,
+        "VmRSS_bytes": 43528192
+      },
+      "uninterrupted_prefix_ns": 2809989200,
+      "uninterrupted_prefix_operations": 128,
+      "verified_events": 130
+    }
+  },
+  "source": {
+    "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
+  },
+  "verified_events": 700
+}
