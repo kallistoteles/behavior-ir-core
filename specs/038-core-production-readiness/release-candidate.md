@@ -123,6 +123,15 @@ from the published evidence against the same candidate libraries.
 The intended deployment campaign, full P1–P8 source relations and the
 independent reviewer's completion verdict remain release gates.
 
+## Review the latest frozen-candidate evidence
+
+One command checks the previous consolidated review and reproduces 11
+later packets on the same candidate. It replays seven scoped kernel
+checks, rechecks the prepared-state and Journal source bindings, runs
+the exact packaged CLI and recomputes the original guest latency and
+archived interruption decisions. Production acceptance is open.
+[Run instructions](evidence/release-frozen-review/README.md) · [Results](evidence/release-frozen-review/results.json)
+
 ## Reproduce the pinned release evidence
 
 A single review command reads the published inputs at evidence commit
