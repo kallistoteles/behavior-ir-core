@@ -376,6 +376,39 @@ publication that must preserve its files. Compare the receipt together
 with the recorded interruption method, filesystem and mount, and the
 native recovery log.
 
+### Review saved Journal files directly
+
+Keep separate, quiesced copies of the Journal before the Core recovery
+attempt and after it. Use the same independently prepared
+`expected.json` as for `review`. In `observed.json`, record only
+`source` (the observed commit and tree), `acknowledged` (the externally
+observed acknowledgement), and `head` (the actual complete recovered
+history reference or null for an absent creation).
+
+```sh
+python3 -B specs/038-core-production-readiness/inputs/verify-device-recovery.py \
+  review-snapshots expected.json observed.json before-recovery/ after-recovery/ \
+  --reply recovered-response.json
+```
+
+Omit `--reply` when recovery returned no reply. The reviewer binds the
+actual Journal files and reply bytes and applies the same checks as
+`review`. It rejects unexpected Journal filenames and oversized entries
+before reading their contents. Preserve the recorded device and mount
+configuration, interruption method, and acknowledgement separately with
+the captured snapshots.
+
+Six native recovery cases on the selected source reproduced the original
+decisions with both review entrypoints. Across wire profiles 0.7 and 0.8,
+an absent operation published nothing, a support-only operation
+published its exact original event once on retry, and an accepted
+operation returned its original reply without appending. The test
+rejected an old history head with the same state and a changed reply.
+These are guest snapshot-restore checks. The production gate uses
+physical interruptions on the intended device.
+
+[Native snapshots, probe and byte checks](evidence/release-device-snapshot-review/device-snapshot-review.tar.xz) · [Manifest](evidence/release-device-snapshot-review/manifest.json)
+
 The reviewer reproduced the decisions for 280 archived block cuts,
 two lost-ack creation checks and four noncommitting observations.
 Eight controls were rejected, including a lost acknowledged event,

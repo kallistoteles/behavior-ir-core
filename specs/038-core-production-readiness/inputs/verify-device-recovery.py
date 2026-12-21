@@ -63,6 +63,8 @@ def capture_inventory(directory):
         if name == 'writer.lock' or matches(STAGING, name):
             require(path.is_file() and not path.is_symlink(), f'not a regular file: {path}')
             continue
+        require(matches(EVENT, name) or matches(SUPPORT, name), f'unexpected Journal file: {name}')
+        require(0 < path.lstat().st_size <= MAX_ENTRY, f'entry out of bounds: {name}')
         result[name] = file_binding(path)
     inventory(result)
     return result
@@ -164,6 +166,16 @@ def review(expected, observed):
             'full_head': observed['head'], 'original_reply': observed['reply']}
 
 
+def review_snapshots(expected, metadata, before, recovered, reply):
+    observed = {
+        **closed(metadata, 'source acknowledged head'),
+        'initial': capture_inventory(before),
+        'recovered': capture_inventory(recovered),
+        'reply': file_binding(reply) if reply is not None else None,
+    }
+    return review(expected, observed)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
@@ -174,12 +186,20 @@ def main():
     check = commands.add_parser('review', help='validate an offline recovery receipt')
     check.add_argument('expected', type=Path)
     check.add_argument('observed', type=Path)
+    snapshots = commands.add_parser('review-snapshots', help='review captured Journal files and the recovered reply')
+    snapshots.add_argument('expected', type=Path)
+    snapshots.add_argument('metadata', type=Path, help='observed source, acknowledgement and recovered head')
+    snapshots.add_argument('before', type=Path, help='saved Journal before the recovery attempt')
+    snapshots.add_argument('recovered', type=Path, help='saved Journal after the recovery attempt')
+    snapshots.add_argument('--reply', type=Path, help='actual recovered reply file, when present')
     args = parser.parse_args()
     try:
         if args.command == 'inventory':
             result = capture_inventory(args.directory)
         elif args.command == 'file':
             result = file_binding(args.file)
+        elif args.command == 'review-snapshots':
+            result = review_snapshots(load(args.expected), load(args.metadata), args.before, args.recovered, args.reply)
         else:
             result = review(load(args.expected), load(args.observed))
     except (OSError, ValueError) as error:
