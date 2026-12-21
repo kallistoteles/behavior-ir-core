@@ -505,3 +505,32 @@ and the successful recovery preserved the complete Journal inventory.
 This composition run covers the exercised operations and the v2 none
 policy. The whole-source correspondence and intended-device
 qualification remain release gates.
+
+## Quiesced backup and recovery on another ext4 volume
+
+The corrected release restored a nine-event Journal across five wire
+versions from one guest ext4 device onto another. The backup included
+all 27 Journal files and the serialized module and migration sources.
+The restore checked file bytes, ownership and permissions before
+opening the Journal. The host retained the expected origin and head
+separately. The restored store reproduced all sixteen original
+responses and both historical command occurrences. Its Journal bytes
+were unchanged by replay and recovery.
+
+The restored Session then committed one action. Its exact invocation,
+event, head and command stream matched the ordinary InMemory Store
+path. A fresh process delivered the new operation's original response
+and replayed all ten events. The old files were unchanged and the two
+new command occurrences had their own identities.
+
+An older backup with position eight had the same state identity as
+position nine. Core could establish a Session at the verified older
+head and refused establishment against the independently selected
+newer head. A separate control omitted a historical migration and
+failed at the original boundary. The original source Journals were
+unchanged throughout the rehearsal.
+[Reproduction archive](evidence/release-relocated-journal/relocated-journal.tar.xz) · [Artifact manifest](evidence/release-relocated-journal/relocated-journal.json)
+
+This exercises the runbook's quiesced backup and recovery procedure
+on the guest. The deployment device's actual interruption behavior
+remains a separate acceptance requirement.
