@@ -618,3 +618,31 @@ storage premises. Whole-source P7 correspondence and deployment-device
 qualification remain open.
 
 [Reproduction archive](evidence/release-replay-during-migration/replay-during-migration.tar.xz) · [Artifact manifest](evidence/release-replay-during-migration/replay-during-migration.json)
+
+## Constructing the exact history at a captured head
+
+A strict capture binds the corrected candidate's `history_with_head`
+method to the same Store source used by the Session preparation
+checks. The reader compares the compiled routes against independent
+expected results and verifies the exact requests and values at the
+backend and identity boundaries. [Preparation head checks](release-session-protocol.md#current-head-checks-around-preparation)
+
+The 968 committed-event cases exercise the first event,
+later events, the maximum supported position, missing records and
+conflicts between two failures. The lookup uses the requested position
+and its exact predecessor. It checks the resulting reference against
+the captured head when the positions coincide. The
+672 origin cases exercise empty, one-row and
+two-row seeds, both genesis formats, and errors in seed construction.
+Legacy reconstruction reads each original stored seed value.
+Trusted-v2 reconstruction reads the values from genesis. The compiled
+routes supply each complete seed content in order to the identity
+boundary and preserve the first reported failure.
+
+The 58 distinct event traces passed a fresh Lean kernel check of the
+read order and completeness of successful reconstruction. The
+checks reject a changed predecessor position and a substituted proof.
+The backend, identity and validation operations retain their named
+contracts. Full P7 and qualification on deployment storage remain open.
+
+[Reproduction archive](evidence/release-frozen-history/frozen-history.tar.xz) · [Manifest](evidence/release-frozen-history/manifest.json)
