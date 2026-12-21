@@ -671,3 +671,26 @@ were rejected. Rendering arbitrary leaf values and composing the full
 P6/P7 relations remain open.
 
 [Ordered diagnostic evidence](evidence/release-observation-comparison/ordered-diagnostic-paths.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/ordered-diagnostic-paths.json)
+
+### Compact rendering of diagnostic payloads
+
+The mismatch model now retains each original payload at the selected
+structural path. It distinguishes absence from a present JSON null and
+preserves the original number representation for display. The proof
+relates the byte-run escape scanner to independent per-byte escaping and
+checks the 256 entries in the compiled table. It also proves compact
+array and object streaming agrees with joining the given ordered entries.
+
+The compiled routes bind the diagnostic's original operands and missing
+marker to serde_json's compact writer, including the escape table, the
+lowercase hex digits and the array and object delimiters. The native
+probe matched compact display and the complete standalone and nested
+messages in 1,189 cases, including 1,166 with a difference. Thirteen roots
+passed a fresh Lean kernel check. The checks rejected six altered native
+routes, three altered models and a substituted proof.
+
+The proof assumes valid UTF-8, valid ordered map entries, successful
+format-sink writes and the decimal number formatter's output. Complete
+P6/P7 and production qualification remain open.
+
+[Compact rendering evidence](evidence/release-observation-comparison/compact-json-display.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/compact-json-display.json)
