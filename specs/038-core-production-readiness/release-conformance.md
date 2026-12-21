@@ -694,3 +694,28 @@ format-sink writes and the decimal number formatter's output. Complete
 P6/P7 and production qualification remain open.
 
 [Compact rendering evidence](evidence/release-observation-comparison/compact-json-display.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/compact-json-display.json)
+
+### Decimal numbers in diagnostic payloads
+
+The compact writer's integer routes are linked to itoa, and the finite
+binary64 route is linked to zmij. The integer proof checks grouping into
+decimal pairs, the first compiled reciprocal quotient, the 20-digit
+unsigned extent, and the signed magnitude including the minimum i64.
+The 100 decimal pairs come from the linked executable. The verified
+integer arithmetic now supplies the numeric printer of the earlier
+diagnostic model for those variants.
+
+The native probe matched an independent exact-rational oracle in all
+39,712 cases. The cases include 14,484 integers, 25,210 finite binary64
+values and 18 rejected nonfinite patterns. The oracle checks the shortest
+decimal selected from the exact rounding interval and applies the locked
+notation rules. The probe compares both standalone and compound output in
+Core's actual diagnostic path. Seventeen statements passed a fresh Lean
+kernel. Five altered native routes, three altered models and a substituted
+proof were rejected.
+
+The floating-digit selection algorithm has bounded empirical coverage.
+Its general source and machine refinement still remain open, as do the
+whole P6/P7 relations and deployment qualification.
+
+[Decimal rendering evidence](evidence/release-observation-comparison/decimal-rendering.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/decimal-rendering.json)
