@@ -214,6 +214,50 @@ the exact head gates required to resume work. The joined checks cover 1,050
 normal-return combinations, and four statements passed a fresh Lean kernel
 check. [Recovery through delivery](release-session-restart.md#recovery-through-delivery)
 
+## Repeat of the corrected candidate on guest ext4
+
+The published endpoint completed a second full campaign on the same guest
+mount, kernel and CPU placement. Both runs retained the frozen case order,
+eight warmups and 128 samples per measured case. Each matched 3,721 original
+products and recovered the original response across six resident restarts
+and 16 additional prefixes without append.
+
+| Workload | First p50 (ms) | First p95 (ms) | Repeat p50 (ms) | Repeat p95 (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| 2 objects, 8 history steps | 21.682 | 23.973 | 22.175 | 24.091 |
+| 256 objects, 8 history steps | 55.716 | 70.135 | 57.205 | 73.206 |
+| 2 objects, 128 history steps | 21.782 | 23.173 | 22.061 | 24.302 |
+| 256 objects, 128 history steps | 56.109 | 62.928 | 56.650 | 82.785 |
+| 256 objects, 8 history steps, scheduled repeat | 55.645 | 58.630 | 57.425 | 65.776 |
+
+The first run met the 65 ms p95 criterion in 4 of five trials
+and the repeat met it in 2 of five. Each campaign retains its
+own verdict. The two 256-object, eight-step trials had the same complete
+product bindings in both runs. At the p95 rank of the first 256-object,
+eight-step trial, the original run spent 19.392 ms in
+prepare, 46.452 ms in commit with recovery,
+and 4.096 ms in delivery. The repeat spent
+12.978 ms, 38.546 ms
+and 21.643 ms in those phases. These are elapsed
+intervals for two particular operations. The timing packet also records the
+phase medians for operations above the limit.
+
+In the repeat's first 256-object, eight-step trial, the median commit
+interval was 39.644 ms across all samples and 51.465 ms
+among the 21 operations above 65 ms.
+This comparison identifies a phase to measure in finer detail.
+
+The intended production host and device still require qualification.
+
+The first repeat launch stopped before running any trial because the pinned
+jemalloc path was absent. Restoring the pinned Nix store path allowed the
+unchanged endpoint and kit to run. The archive retains that launch failure,
+both raw timing matrices and the offline reviews. The full runtime outputs
+were verified locally. After extraction, recompute the comparison with
+`python3 -B compare_trials.py first repeat`.
+
+[Repeat evidence](evidence/release-archived-uniqueness/corrected-guest-repeat.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/corrected-guest-repeat.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
