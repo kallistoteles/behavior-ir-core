@@ -867,6 +867,36 @@ so identical outputs appear once. After unpacking, run
 
 [Reproduction archive](evidence/release-compiler-impact/release-compiler-impact.tar.gz) · [Artifact manifest](evidence/release-compiler-impact/release-compiler-impact.json)
 
+## Language correspondence on the corrected candidate
+
+A fresh comparison bound 74 of 75 native compiler excerpts across
+eleven language and reuse packages to the frozen release candidate.
+After removing only Rust source coordinates, the scoped bodies agree
+with the prior evidence for wire admission, action and child check
+ordering, checked arithmetic, selective evaluation, query
+membership, exact rounding, read admission and projection, and
+ordered folds. The registry identifies each compilation profile. The
+decimal conversion body matches the earlier evidence using the
+default release profile in the locked Nix developer shell.
+
+The one different excerpt is the intentional archived record
+reproducer correction. The current native body still routes an
+eligible prepared match through the checked result and uses the
+ordinary or prepared evaluation paths on their corresponding
+misses. Every successful return still passes the complete original
+record comparison. The retained-fallback proof includes an older
+version of that body, so the current gate has its own check and the
+one previous excerpt stays marked different.
+[Corrected archive replay checks](release-prefix-replay.md#replay-compiler-evidence-on-the-corrected-candidate)
+
+Eight archived proof packages reran successfully, with 99 statements
+checked in fresh Lean kernels. Three other packages reran their
+compiler-route checkers and rejected 31 retained controls. These
+results connect the selected bodies and their named obligations to
+the corrected source. Whole-language representation, recursive
+semantics and the remaining verified-reuse correspondence stay open.
+[Reproduction archive](evidence/release-frozen-language-correspondence/frozen-language-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-language-correspondence/frozen-language-correspondence.json)
+
 ## Derived values and their observed reads
 
 The Core evaluator memoizes a derived value and its local reads under
