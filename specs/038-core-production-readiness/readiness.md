@@ -86,33 +86,35 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 
 ## Reproduce the decision inputs
 
-Run the current audit from the root of the Core evidence checkout. It
-reads the artifacts at `5532f81ec94c5963f034f88378e01e116a704f59`, restores the
-selected source, checks the package and its clean rebuild, recomputes
-all five selected guest trials and the recovery prefixes, and reruns the
-storage-full and migration handoff evidence checks.
+From the root of the Core evidence checkout, run:
 
 ```sh
 python3 -B specs/038-core-production-readiness/evidence/release-readiness-decision/current-readiness.py --repo .
 ```
 
+The audit uses evidence from `24944450080956ca84e217179861324b92242701`. It restores the
+selected source, checks the package and locked rebuild, and recomputes
+the five guest latency trials and recovery prefixes. It rechecks the
+storage-full and migration handoff evidence, then reproduces six newer
+packets covering ordered aggregate fallback, storage timing isolation,
+restored Journal inventory, raw device receipts, lifecycle failure and
+migration byte delivery.
+
 Pass `--dist /path/to/candidate/dist` to check a separately extracted
-four-file distribution. Exit 2 means the evidence verified and the
-production decision remains on hold. Exit 1 means evidence verification
-failed.
+four-file distribution. With `--lean /path/to/lean` and Lean 4.30.0,
+it also runs the twelve scoped inventory and byte-delivery theorems
+through a fresh kernel. The result marks these proofs as fresh replays.
+Without that option, the audit verifies their recorded results.
 
-The audit reproduced 13 quality gates and 433 public compatibility cases,
-matched 3,721 guest products and 22 restarts,
-and found 2 of five guest trials within 65 ms p95. It reproduced
-14 out-of-space scenarios per run and 5,600 compiled
-migration handoff cases. It refused a relabeled guest, a dropped
-repeat trial, a changed threshold and the predecessor's release manifest.
+Exit 2 means the evidence verified and the production decision remains
+on hold. Exit 1 means evidence verification failed. The published package
+and the separately rebuilt distribution gave the same decision. The
+audit matched 3,721 original guest products and 22 restarts. Two of
+five guest trials passed the 65 ms p95 gate. The intended host and
+storage qualification, the eight whole-source relations and
+independent final acceptance remain open.
 
-The intended host and storage qualification, all eight complete source
-relations and independent acceptance remain open. The earlier audit and
-results retain their original release identity.
-
-[Current decision](evidence/release-readiness-decision/current-results.json) · [Earlier audit](evidence/release-readiness-decision/readiness-audit.py) · [Earlier result](evidence/release-readiness-decision/results.json)
+[Current audit result](evidence/release-readiness-decision/current-results.json) · [Earlier audit](evidence/release-readiness-decision/readiness-audit.py) · [Earlier result](evidence/release-readiness-decision/results.json)
 
 ## Qualification history
 

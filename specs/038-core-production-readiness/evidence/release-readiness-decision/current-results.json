@@ -22,7 +22,7 @@
     "changed-latency-limit",
     "predecessor-release-manifest"
   ],
-  "evidence_revision": "5532f81ec94c5963f034f88378e01e116a704f59",
+  "evidence_revision": "24944450080956ca84e217179861324b92242701",
   "independent_final_acceptance": "pending",
   "manifest_bindings": {
     "guest": {
@@ -57,6 +57,129 @@
     "workspace_tests": 1798
   },
   "production_release": "hold",
+  "recent_evidence": {
+    "device-snapshot-review": {
+      "controls_refused": [
+        "07:missing-reply",
+        "07:changed-reply",
+        "07:unchanged-state-old-head",
+        "08:missing-reply",
+        "08:changed-reply",
+        "08:unchanged-state-old-head",
+        "unrelated-file-unread",
+        "oversized-entry-unread"
+      ],
+      "manifest": {
+        "bytes": 1570,
+        "sha256": "f3888a55dd4382d10f3c3a3febcbe6e1eb745670a8188244a0943dfcc3de49c3"
+      },
+      "native_snapshots": {
+        "07": {
+          "absent": 0,
+          "accepted": 0,
+          "support-only": 1
+        },
+        "08": {
+          "absent": 0,
+          "accepted": 0,
+          "support-only": 1
+        }
+      },
+      "production_device_qualification": false
+    },
+    "journal-inventory": {
+      "changed_native_gate_rejected": true,
+      "kernel": {
+        "checked_theorems": 6,
+        "review": "recorded"
+      },
+      "manifest": {
+        "bytes": 1419,
+        "sha256": "97c32c0900f4c4eb2ff3bdb85c408a7a6ed78ba8b158e9b0fffd14a77dc4c905"
+      },
+      "native_guard_blocks_checked": 22,
+      "repetitions": 2,
+      "restores_per_run": 512,
+      "root_outcomes_per_run": {
+        "ACCEPTED": 96,
+        "RETRY": 48,
+        "SESSION_OPERATION_MISMATCH": 48,
+        "SESSION_OPERATION_MISSING": 192,
+        "empty": 4,
+        "exact_retries": 6,
+        "gap": 352,
+        "opened_prefix": 128,
+        "orphan_support": 28,
+        "same_state_stale_head_refusals": 32
+      }
+    },
+    "large-lifecycle": {
+      "command_occurrences": 708,
+      "delivery_failures": 32,
+      "guest_only": true,
+      "manifest": {
+        "bytes": 19275,
+        "sha256": "bb3cbb258b7b88687e73a0a47c55f12a05a3f369e3d5b0ea6619a74a14945e5e"
+      },
+      "overlap_product_files": {
+        "action/after-publication": 32,
+        "action/before-publication": 32,
+        "migration/after-publication": 22,
+        "migration/before-publication": 22
+      },
+      "restart_processes": 16,
+      "verified_events": 700
+    },
+    "migration-byte-delivery": {
+      "controls_refused": [
+        "delivery route differs at bb5",
+        "standard byte loop differs at bb18.i"
+      ],
+      "delivery_failures_per_run": 8,
+      "fresh_process_recoveries_per_run": 10,
+      "kernel": {
+        "checked_theorems": 6,
+        "review": "recorded"
+      },
+      "manifest": {
+        "bytes": 3183,
+        "sha256": "55a2c3812e230f94bee2cc38d997ad094165d920ed6218bd95518dd9d54aeeeb"
+      },
+      "migration_routes": 2,
+      "repetitions": 2,
+      "schedules_per_run": 10
+    },
+    "ordered-query-fallback": {
+      "controls_refused": [
+        "ordered prefix",
+        "wrong query membership",
+        "refusal advanced history"
+      ],
+      "counts_per_run": {
+        "bounded_final_errors": 24,
+        "commits": 216,
+        "errors": 48,
+        "noops": 40,
+        "queries": 480
+      },
+      "manifest": {
+        "bytes": 1975,
+        "sha256": "84d5b987ad555406d64be9a0bbdf753f3fc1d2625948e81a59b7569ba252a38f"
+      },
+      "repetitions": 2,
+      "steps_per_run": 264
+    },
+    "storage-isolation": {
+      "manifest": {
+        "bytes": 4357,
+        "sha256": "6789428421d3f8194c83ea329da0f37d5d0391a23aea0134545b9844c7cc4f19"
+      },
+      "observations": 548,
+      "production_qualification": false,
+      "products": 2810,
+      "restarts_without_append": 6
+    }
+  },
   "scoped_correctness": {
     "migration_cases": 5600,
     "migration_kernel_roots": 3,

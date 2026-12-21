@@ -14,7 +14,7 @@ import sys
 import tarfile
 import tempfile
 
-REVISION = '5532f81ec94c5963f034f88378e01e116a704f59'
+REVISION = '24944450080956ca84e217179861324b92242701'
 SPEC = 'specs/038-core-production-readiness'
 PREVIOUS = 'evidence/release-archived-uniqueness/'
 PATCHED = 'evidence/release-patched-package/'
@@ -62,11 +62,12 @@ def unpack(repo, folder, archive_name, manifest_name, root, subject):
     with tarfile.open(fileobj=io.BytesIO(packed), mode='r:xz') as tar:
         listed = tar.getmembers()
         require(len(listed) == len({row.name for row in listed}), 'archive contains duplicate member names')
-        require(all(row.isfile() and not Path(row.name).is_absolute() and '..' not in Path(row.name).parts
-                    for row in listed), 'archive contains unexpected path or file type')
+        require(all((row.isfile() or row.isdir()) and not Path(row.name).is_absolute()
+                    and '..' not in Path(row.name).parts for row in listed),
+                'archive contains unexpected path or file type')
         member_count = manifest.get('members', manifest['archive'].get('members'))
         if member_count is not None:
-            require(len(listed) == member_count, 'archive member count differs')
+            require(sum(row.isfile() for row in listed) == member_count, 'archive member count differs')
         tar.extractall(root, filter='data')
     if 'files' in manifest:
         actual = {path.relative_to(root).as_posix(): binding(path.read_bytes()) for path in root.rglob('*')
@@ -155,7 +156,50 @@ def check_controls(repo, staging, verify, document, release):
     return results
 
 
-def audit(repo, root, checked_dist):
+def review_recent(repo, root, subject, endpoint, lean):
+    root.mkdir()
+    entries = [
+        ('ordered-query-fallback', 'ordered-query-fallback', ('verify.py', '.'),
+         'result.json', 'verification', ('steps_per_run', 'counts_per_run', 'repetitions', 'controls_refused')),
+        ('storage-isolation', 'storage-isolation', ('analyze.py', '.'),
+         'analysis.json', None, ('products', 'observations', 'restarts_without_append', 'production_qualification')),
+        ('journal-inventory', 'journal-inventory', ('verify.py', '.'),
+         'analysis.json', None, ('restores_per_run', 'repetitions', 'root_outcomes_per_run',
+                                 'native_guard_blocks_checked', 'changed_native_gate_rejected')),
+        ('device-snapshot-review', 'device-snapshot-review', ('check_snapshots.py', 'verify-device-recovery.py'),
+         'checks.json', None, ('native_snapshots', 'controls_refused', 'production_device_qualification')),
+        ('large-lifecycle', 'large-lifecycle', ('review.py', '.'),
+         'results.json', None, ('verified_events', 'command_occurrences', 'restart_processes',
+                                'delivery_failures', 'overlap_product_files', 'guest_only')),
+        ('migration-byte-delivery', 'migration-byte-delivery', ('verify.py', '.'),
+         'results.json', None, ('migration_routes', 'schedules_per_run', 'delivery_failures_per_run',
+                                'fresh_process_recoveries_per_run', 'repetitions', 'controls_refused')),
+    ]
+    reviewed = {}
+    for folder, archive, command, recorded, subfield, fields in entries:
+        local = root / folder
+        manifest, pin = unpack(repo, f'evidence/release-{folder}/', archive + '.tar.xz',
+                               'manifest.json', local, subject)
+        replayed = json.loads(execute(local, *command))
+        expected = manifest[subfield] if subfield else {key: manifest[key] for key in replayed}
+        require(replayed == expected == load(local / recorded), f'{folder} evidence does not reproduce')
+        summary = {field: replayed[field] for field in fields}
+        if 'endpoint' in replayed:
+            require(replayed['endpoint'] == endpoint, 'recent timing evidence uses a different endpoint')
+        if folder in ('journal-inventory', 'migration-byte-delivery'):
+            kernel = load(local / 'kernel.json')
+            require(kernel == manifest['kernel'], f'{folder} proof receipt differs')
+            if lean:
+                fresh = json.loads(execute(local, 'check_kernel.py', '--lean', lean, timeout=120))
+                require(fresh == kernel, f'{folder} kernel replay differs')
+            summary['kernel'] = {'checked_theorems': kernel['checked_theorems'],
+                                 'review': 'fresh-replay' if lean else 'recorded'}
+        summary['manifest'] = pin
+        reviewed[folder] = summary
+    return reviewed
+
+
+def audit(repo, root, checked_dist, lean=None):
     document = json.loads(read(repo, 'inputs/performance.json'))
     selected = document['selected_release_campaign']
     subject = selected['subject']
@@ -213,6 +257,7 @@ def audit(repo, root, checked_dist):
         f'T{number:03}': ' ' for number in range(39, 52)},
             'a pinned release requirement is missing or its completion changed')
     controls = check_controls(repo, staged, verifier, document, release)
+    recent = review_recent(repo, root / 'recent', subject, frozen['endpoint'], lean)
     gates = release['canonical_quality_gates']
     latency = recomputed['guest']
     return {
@@ -229,6 +274,7 @@ def audit(repo, root, checked_dist):
         'scoped_correctness': {'storage_full_cases_per_run': storage['attempts_per_run'],
                                'storage_full_runs': storage['native_runs'], 'migration_cases': migration['route_comparisons'],
                                'migration_kernel_roots': migration['proof_roots']},
+        'recent_evidence': recent,
         'whole_source_roots': {f'P{i}': 'open' for i in range(1, 9)},
         'independent_final_acceptance': 'pending', 'evidence_controls_refused': controls,
         'manifest_bindings': {'package': release_pin, 'rebuild': rebuild_pin, 'guest': guest_pin,
@@ -240,12 +286,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', type=Path, default=Path.cwd(), help='checkout containing the pinned evidence commit')
     parser.add_argument('--dist', type=Path, help='optional extracted four-file distribution to verify')
+    parser.add_argument('--lean', type=Path, help='run the two recent scoped kernel checks using this Lean 4.30.0 executable')
     args = parser.parse_args()
     try:
         if not __debug__:
             raise ValueError('run Python with assertions enabled')
         with tempfile.TemporaryDirectory(prefix='core038-current-release-decision-') as name:
-            report = audit(args.repo.resolve(strict=True), Path(name), args.dist)
+            lean = args.lean.resolve(strict=True) if args.lean else None
+            report = audit(args.repo.resolve(strict=True), Path(name), args.dist, lean)
     except (OSError, ValueError, KeyError, TypeError, tarfile.TarError, subprocess.SubprocessError) as error:
         parser.exit(1, f'Core readiness evidence failed verification. {error}\n')
     print(json.dumps(report, indent=2, sort_keys=True))
