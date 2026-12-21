@@ -574,3 +574,28 @@ diagnostic text. The generated-code checks rejected six changed routes.
 The theorem checks rejected two changed walks and a substituted proof.
 
 [Evidence archive](evidence/release-observation-comparison/comparison-evidence.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/comparison-evidence.json)
+
+### The native equality shortcut
+
+The optimized Core library calls the same `serde_json::Value` equality
+specialization from public comparison and archived decision replay. Both calls
+receive the original and the reproduced value. A false result enters the
+recursive difference walk with those same arguments.
+
+The extracted shortcut dispatches on equal JSON variants. Arrays compare
+their lengths and then compare corresponding elements through the final index.
+Objects compare their lengths and then compare corresponding key lengths,
+key bytes and values. The object check relies on valid map storage and the two
+iterators enumerating every entry in key order. Valid array storage, scalar
+representation, byte comparison and formatting retain their stated contracts.
+
+A fresh Lean kernel checked nine roots, including exact refinement of the array
+countdown and of the length check followed by a paired object scan. The model
+connects that shortcut to complete recursive equality. Seven altered native
+routes, three altered models and a substituted proof were rejected. The
+optimized probe matched the independent equality and diagnostic oracle on
+1,581 pairs, including 60 additional cases with multi-node maps, long arrays
+or long strings. Full P6/P7 correspondence and P1–P8 acceptance still require
+the other relations in the release contract.
+
+[Equality evidence archive](evidence/release-observation-comparison/equality-shortcut.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/equality-shortcut.json)
