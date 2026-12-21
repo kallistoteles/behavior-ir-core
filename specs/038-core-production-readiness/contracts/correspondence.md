@@ -242,3 +242,9 @@ edits to child integrity and local positive reference presence. The
 captured Store control flow requires success before publication or cache
 carry. Exact backend relations and the complete P3/P5 composition remain
 open. [Reference integrity checks](../release-reference-delta.md#reference-integrity-before-the-corrected-action-commit)
+
+The corrected branch for prepared direct selection now has a checked
+count, parent observation and ordinary fallback relation under exact
+typed keys and the matching parent memo. The general representation
+relations and full P3 composition remain open.
+[Direct-selection count and observations](../release-prepared-views.md#exact-direct-selection-count-and-observations)

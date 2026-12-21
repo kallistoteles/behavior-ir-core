@@ -115,3 +115,39 @@ this Store route. The prepared global-count route and the complete P3
 correspondence remain open.
 
 [Reproduction archive](evidence/release-local-overlay/local-overlay.tar.gz) · [Artifact manifest](evidence/release-local-overlay/local-overlay.json)
+
+## Exact direct-selection count and observations
+
+The corrected Core capture shows that a prepared direct selection counts
+parent rows and adds each fresh key of the selected type in the resulting
+state. It uses checked addition and takes the ordinary membership route
+on removal, overlap, overflow or an ineligible query. The count branch
+calls the ordinary parent-query observation helper before returning the
+numeric result. That helper reads a matching observation from the memo
+or records the canonical parent members, with empty captures for direct
+selection. Both count routes use the same signed integer conversion and
+recorded operand path.
+
+The model shows that replacements preserve the selected identities
+when their bound keys agree with the parent. It derives the child
+count from the rebuilt membership, covers selected-key overlap and the
+machine bound, and establishes the same result and observations as the
+ordinary route under the named representation premises. Parent facts
+keep the parent members while the operand reports the resulting count.
+Eight model statements and two independently written expected types
+passed the Lean checks. Nine changes to the eight captured compiler
+bodies were rejected.
+
+The external fixture compared complete decision records, observed facts
+and field reads in 12 runs over profiles 0.7 and 0.8. The cases cover an
+empty selection, creation at and above the limit, creation of a different
+entity type, rebinding, deletion through the ordinary route and canonical
+parent key order. In the limit refusal, the first invariant receives the
+exact child operand and the next invariant is skipped. All 15 corrected
+prepared-evaluation tests also passed.
+
+The proof uses the exact parent universe, complete typed keys, canonical
+map and set iteration and a valid memo for the same query instance.
+General dependency and complete P3 correspondence remain open.
+
+[Reproduction archive](evidence/release-selected-count/selected-count.tar.gz) · [Artifact manifest](evidence/release-selected-count/selected-count.json)\n
