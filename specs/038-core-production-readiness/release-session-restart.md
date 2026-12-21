@@ -212,3 +212,31 @@ Session establishment, replay, Store and library calls still retain their
 named contracts. Whole P4, P7 and P8 correspondence, and qualification on
 deployment storage, remain open.
 [Reproduction archive](evidence/release-frozen-restart-correspondence/frozen-restart-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-restart-correspondence/frozen-restart-correspondence.json)
+
+## Session establishment and origin validation on the corrected candidate
+
+A fresh extraction of the corrected candidate followed the public
+`Session::open` method into its actual origin-validation method.
+The reader checks that the original program and full origin reference
+reach the snapshot constructor, and that exact reconstructed facts
+reach the initial reference check. An error in either operation stops
+establishment before replay.
+
+There were 422 cases across empty and eight-event prefixes. Each of the
+three history comparisons exercised all 31 nonempty mismatch masks of
+the five reference fields. The other cases checked individual failures
+and which failure takes precedence when two stages fail. Ready required
+successful replay, the archived policy audit, seeding at the exact head
+and a final matching head read.
+
+A separate Rust compilation substituted the current program for the
+origin program. The checker rejected the call with the wrong program
+at both prefix lengths. A fresh Lean kernel checked the captured gate
+order and the successful empty-prefix route against their stated
+properties. The wrong-proof control failed.
+
+The snapshot reconstruction, initial reference comparison, replay,
+policy and library operations retain their named boundary contracts.
+Whole P4 and P7 correspondence and qualification on deployment
+storage remain open.
+[Reproduction archive](evidence/release-frozen-session-admission/frozen-session-admission.tar.xz) · [Artifact manifest](evidence/release-frozen-session-admission/frozen-session-admission.json)
