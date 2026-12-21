@@ -5,6 +5,13 @@
 The [release acceptance matrix](release-acceptance.md) records the current
 candidate's verdict for every functional requirement and success criterion.
 
+The current deployment input selects corrected source `5d4e3c5a577e`
+and its verified kit. The three guest campaigns met the 65 ms criterion
+in 4, 2 and 3 of five trials. Selection and package review are ready for
+the intended deployment host. Device interruption and whole-release
+qualification remain open.
+[Frozen input](inputs/performance.json) · [Deployment campaign](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host)
+
 On the frozen candidate, compiled checks bind the old and new reference projections to the live action and migration deltas. The nullable reference corpus matched 840 historical answers across both language profiles, including two schema changes and two fresh Journal processes. Eight model theorems passed fresh kernel replay. [Reference delta construction](release-reference-delta.md)
 
 The historical reference index matched 1,918 independent comparisons across 26 commits, six refusals and two fresh Journal processes on the frozen source. Compiled checks cover the inclusive creation and exclusive removal boundaries, exact edge selection and cached reference updates. Six model theorems passed fresh kernel replay. [Historical reference index](release-reference-index.md)

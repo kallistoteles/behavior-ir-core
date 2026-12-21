@@ -3,10 +3,6 @@
   "selected_release_campaign": {
     "frozen_workload_already_in_use": true,
     "production_host_qualification": "pending",
-    "subject": {
-      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
-    },
     "lock_and_source_inputs": {
       "Cargo.lock": {
         "bytes": 28176,
@@ -16,15 +12,6 @@
         "bytes": 1108,
         "sha256": "ed16bd3f98b17e19e07d6ecafecdd20897024a170f7f3727ed6565c582a01bbe"
       }
-    },
-    "kit": {
-      "path": "evidence/release-candidate-qualification/qualification-kit.tar.xz",
-      "bytes": 3199708,
-      "sha256": "482101e20dbe1bb6c875b1795d131f3171ce0a9466181867f30b184fb4dad7ea"
-    },
-    "endpoint": {
-      "bytes": 12720768,
-      "sha256": "f769e72c28b2850ddd88ef2626ebfcb14387d7f8099d960571f1b5b9cd33d2af"
     },
     "compiler": {
       "version": "rustc 1.98.1 (48a229cea 2026-09-01)",
@@ -42,34 +29,6 @@
       "captured_endpoint_source": {
         "bytes": 15766,
         "sha256": "35a7dbf0512f7e61f2fc8e1e0561753addd2a143f3b1cd59ce1207b971bd8129"
-      }
-    },
-    "profile": {
-      "wire": "0.8",
-      "semantic": "CommandIntents",
-      "completion": "LegacySync",
-      "production_host": "x86_64 Linux and intended ext4 volume with documented durability assumptions",
-      "runner_profile": {
-        "bytes": 899,
-        "sha256": "74bcf55f3393249f7847bb4d991eb4b60de54bc2ee6140dbb3f47e5e71b0a9b1"
-      }
-    },
-    "runners": {
-      "qualify.py": {
-        "bytes": 4013,
-        "sha256": "307f4116a9c70ec46584013e9e16c282dea5bb4789d01c38aafc6af3bff47e59"
-      },
-      "measure.py": {
-        "bytes": 14433,
-        "sha256": "3adbad307b3e3bfe874e42bc1bd400b4c22b9787d6bbb3994692e4b2308353c8"
-      },
-      "qualify_lifecycle.py": {
-        "bytes": 12795,
-        "sha256": "1110b1a0ff3bdd4579ba8ce8123456a91f87ebf1c6084dcea52b06efac576c7c"
-      },
-      "nix-runtime-paths.txt": {
-        "bytes": 176,
-        "sha256": "dea0b1e5026ec6ea358c8136e2da970748f9c9a3816e234b9445374dfe59d445"
       }
     },
     "scope": {
@@ -207,125 +166,183 @@
         "physical recovery on the intended deployment storage"
       ]
     },
-    "admission_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-admission-costs/admission-costs.json",
-      "runs": 2,
-      "cells_per_run": 43,
-      "measured_operations_per_cell": 128,
-      "recorded_warmups_per_cell": 8,
-      "compared_products": 11696,
-      "scope": "guest diagnostics for module, builder, migration and policy admission and admission report encoding"
+    "subject": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
     },
-    "observation_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-observation-costs/observation-costs.json",
-      "measured_trials": 5,
-      "measured_operations_per_trial": 128,
-      "warmups_per_trial": 8,
-      "compared_observations_including_smoke_and_warmups": 682,
-      "archived_product_bindings": 3721,
-      "scope": "guest diagnostics for full observation materialization, evidence retention and separately executed bundle, record and snapshot identity checks"
+    "kit": {
+      "path": "evidence/release-archived-uniqueness/qualification-kit.tar.xz",
+      "bytes": 2874952,
+      "sha256": "0eeb83672eac51dfc5fcb48697ce0e369c5005ac7da469d87db7128b93983209"
     },
-    "combined_lifecycle_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-combined-lifecycle/combined-lifecycle.json",
-      "schedules": 10,
-      "faulted_operations_at_positions": [1, 8, 32, 128],
-      "compared_command_occurrences": 728,
-      "performed_delivery_failures": 20,
-      "scope": "guest action Journal schedules with separate competing writers, pre-publication refusal or lost acknowledgment, original retry, later writer, and failed delivery followed by fresh exact recovery"
+    "kit_manifest": {
+      "path": "evidence/release-archived-uniqueness/kit-manifest.json",
+      "bytes": 4201,
+      "sha256": "8af918edb12235367f7c29c4a7d0df7e1c348c93b8ba8cf2f47f9e76e33a13b2"
     },
-    "publication_identity_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-publication-costs/publication-costs.json",
-      "measured_trials": 5,
-      "measured_operations_per_trial": 128,
-      "warmups_per_trial": 8,
-      "archived_product_bindings": 3721,
-      "scope": "guest diagnostics for exclusive identity, validation, recovery support and event publication intervals inside the frozen LegacySync action path"
+    "release_manifest": {
+      "path": "evidence/release-archived-uniqueness/release-manifest.json",
+      "bytes": 1336,
+      "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
     },
-    "standalone_read_admission_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-read-admission/read-admission.json",
-      "wire_profiles": ["0.4", "0.5", "0.6", "0.7", "0.8"],
-      "distinct_complete_cli_products": 34,
-      "runs": 2,
-      "cells_per_run": 209,
-      "measured_operations_per_cell": 128,
-      "recorded_warmups_per_cell": 8,
-      "compared_products": 56848,
-      "scope": "guest diagnostics for standalone read wire decoding, fresh and retained admission, Builder admission and public request execution"
+    "endpoint": {
+      "bytes": 12728960,
+      "sha256": "6168a752e60d508830c968c3d7439010c0fab250ae0c7f93f32463f3af0fc983"
     },
-    "program_policy_admission_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-policy-admission/policy-admission.json",
-      "program_reports_matched_to_earlier_cli": 11,
-      "complete_genesis_pairings": 50,
-      "archived_initializations": 2,
-      "runs": 2,
-      "cells_per_run": 264,
-      "measured_operations_per_cell": 128,
-      "recorded_warmups_per_cell": 8,
-      "compared_products": 71808,
-      "scope": "guest diagnostics for program and policy admission, typed context, genesis preparation and archived in-memory initialization"
-    },
-    "migration_lifecycle_diagnostics": {
-      "candidate_commit": "42003d56d72d38ef83177634b52a956372626cd4",
-      "manifest": "evidence/release-migration-lifecycle/migration-lifecycle.json",
-      "schedules": 10,
-      "prefix_lengths": [1, 8, 32, 128],
-      "compared_events": 374,
-      "compared_command_occurrences": 20,
-      "performed_delivery_failures": 20,
-      "scope": "guest Journal migration between language profiles with a competing old-program action, before and after publication faults, exact continuation and cold original delivery"
-    },
-    "observed_guest_environments": [
-      {
-        "receipt": "evidence/release-host-review/guest-host-review.json",
-        "sha256": "99c2d05325cb162174889454fa932a4b1a5796cd570dd3cea22a376ecc868122",
-        "host_label": "guest-kvm-vdb-ext4",
-        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
-        "kernel": "6.18.66",
-        "mount": [
-          "/data",
-          "ext4",
-          "/dev/vdb",
-          "rw,relatime"
-        ],
-        "worker_cpu": 4,
-        "controller_cpus": [
-          6,
-          7
-        ]
-      },
-      {
-        "receipt": "evidence/release-host-review/packaged-host-review.json",
-        "sha256": "0195bed68b4d858511b92c53198fd7706a891e05fd466ffe8806a4325d9df49d",
-        "host_label": "guest-kvm-vdb-ext4-packaged",
-        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
-        "kernel": "6.18.66",
-        "mount": [
-          "/data",
-          "ext4",
-          "/dev/vdb",
-          "rw,relatime"
-        ],
-        "worker_cpu": 4,
-        "controller_cpus": [
-          6,
-          7
-        ]
+    "profile": {
+      "wire": "0.8",
+      "semantic": "CommandIntents",
+      "completion": "LegacySync",
+      "production_host": "x86_64 Linux and intended ext4 volume with documented durability assumptions",
+      "runner_profile": {
+        "bytes": 899,
+        "sha256": "401b8cfb59b80f77990f5402dd6d4dcf5a95b6d5e0e9b7c2e5ed93f8ee80ff0d"
       }
-    ],
-    "historical_contract": {
-      "revision": "9390085c12f8b6d5083851bbee9ef5ec54ae0529",
-      "path": "specs/038-core-production-readiness/inputs/performance.json",
-      "sha256": "e00810760b49acd7ca2e8958d13bd22facb83642dd2c1a7660548b556f2f8dcc"
+    },
+    "runners": {
+      "qualify.py": {
+        "bytes": 5372,
+        "sha256": "de349f1958f2993ef3c60ac5374140c758075a95137f1b7f657fe100d6702201"
+      },
+      "measure.py": {
+        "bytes": 14851,
+        "sha256": "614aece1fdbb6843c8d264e86607fb7cc20f76e607bb8f847f67ff9383e238e2"
+      },
+      "qualify_lifecycle.py": {
+        "bytes": 12889,
+        "sha256": "eeeeae2c39ad048eeba5de1ccbc68c570e621ceacdb00aa3a8336485cad60811"
+      },
+      "nix-runtime-paths.txt": {
+        "bytes": 236,
+        "sha256": "a9510dec85ff8e74e4712755813d4e55b5256250a4b78f772275ee1c0268a9dc"
+      }
+    },
+    "reviewers": {
+      "evidence/release-archived-uniqueness/verify_host_run.py": {
+        "bytes": 22012,
+        "sha256": "c09f9db80faa58f1e176b6115f76290523e9a9e7f0dc89b606dcd9ea02580565"
+      },
+      "evidence/release-archived-uniqueness/verify_deployment_run.py": {
+        "bytes": 4907,
+        "sha256": "c0657846a4f2e01a68b9209bd9fd51799a84aad957787f0253ff56ae95591173"
+      }
+    },
+    "observed_guest_environments": {
+      "first": {
+        "manifest": "evidence/release-archived-uniqueness/corrected-guest-repeat.json",
+        "archive": "evidence/release-archived-uniqueness/corrected-guest-repeat.tar.xz",
+        "member": "first/review.json",
+        "receipt": {
+          "bytes": 1338,
+          "sha256": "0267ee26f3054e54aa884095aff679acea13beec8cf9758e56ddb9e9f27ebde0"
+        },
+        "diagnostic_guest_only": true,
+        "host_label": "guest-ext4-archived-uniqueness-recheck",
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "kernel": "6.18.66",
+        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+        "worker_cpu": 4,
+        "controller_cpus": [
+          6,
+          7
+        ],
+        "p95_ns": [
+          23972891,
+          70134706,
+          23172956,
+          62928473,
+          58629794
+        ],
+        "latency": {
+          "limit_ns": 65000000,
+          "passing": 4,
+          "measured": 5,
+          "passed": false
+        }
+      },
+      "repeat": {
+        "manifest": "evidence/release-archived-uniqueness/corrected-guest-repeat.json",
+        "archive": "evidence/release-archived-uniqueness/corrected-guest-repeat.tar.xz",
+        "member": "repeat/review.json",
+        "receipt": {
+          "bytes": 1649,
+          "sha256": "314f3ad5829c3ba6ed07b04fcb08bfb817fe65bd6475f8397616432ff251c83e"
+        },
+        "diagnostic_guest_only": true,
+        "host_label": "guest-ext4-archived-uniqueness-repeat-20261221",
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "kernel": "6.18.66",
+        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+        "worker_cpu": 4,
+        "controller_cpus": [
+          6,
+          7
+        ],
+        "p95_ns": [
+          24091110,
+          73206416,
+          24301540,
+          82784719,
+          65775833
+        ],
+        "latency": {
+          "limit_ns": 65000000,
+          "passing": 2,
+          "measured": 5,
+          "passed": false
+        }
+      },
+      "observed": {
+        "manifest": "evidence/release-archived-uniqueness/resident-latency-headroom.json",
+        "archive": "evidence/release-archived-uniqueness/resident-latency-headroom.tar.xz",
+        "member": "observed/review.json",
+        "receipt": {
+          "bytes": 1651,
+          "sha256": "be4c2ac314e84e40a503811b374539dc31143d7e91ed9598ed18030d355d6be3"
+        },
+        "diagnostic_guest_only": true,
+        "host_label": "guest-ext4-resident-repeat-with-passive-observer",
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "kernel": "6.18.66",
+        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+        "worker_cpu": 4,
+        "controller_cpus": [
+          6,
+          7
+        ],
+        "p95_ns": [
+          24606900,
+          68355033,
+          25051905,
+          80643693,
+          62249507
+        ],
+        "latency": {
+          "limit_ns": 65000000,
+          "passing": 3,
+          "measured": 5,
+          "passed": false
+        }
+      }
     }
   },
   "declared_before_new_measurements": true,
-  "status": "Frozen workload/acceptance contract; complete harness source and execution still required. No SLO or production acceptance.",
+  "status": "Selected deployment campaign above. Earlier workload design and its provenance follow.",
   "source_parent": "533b7b2329c5746cf0146c3057662fe4427438cf",
   "native_source_manifest": {
     "bytes": 253482,
@@ -657,5 +674,18 @@
     "full_eight_compared": false,
     "latency_targets_met": false,
     "whole_product_complete": false
+  },
+  "previous_release_campaign": {
+    "subject": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "contract": {
+      "revision": "f4a9066046ed4d8d73def7c2647391aa77c07901",
+      "path": "specs/038-core-production-readiness/inputs/performance.json",
+      "bytes": 24393,
+      "sha256": "81a1bedf1133ddfce3d2963ec2fc9c4d0bbee0d830cda42f632bbeb9c7089896"
+    },
+    "scope": "Earlier release candidate, admission and lifecycle diagnostics"
   }
 }

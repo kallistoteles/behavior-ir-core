@@ -2,7 +2,7 @@
 
 **Production release remains on hold.** Use corrected candidate `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` for the next acceptance run. Its locked release checks passed and it reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
-The corrected endpoint met the 65 ms p95 limit in 4 of 5 measured cases in the controlled ext4 guest. The highest measured p95 was 70.135 ms. The linked report includes the exactness and recovery results.
+The corrected endpoint met the 65 ms p95 limit in 4, 2 and 3 of five trials across three controlled ext4 guest campaigns. The highest p95 across them was 82.785 ms. [Complete corrected-candidate results](#latency-margin-on-the-unchanged-guest-endpoint)
 
 The original frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
@@ -56,6 +56,18 @@ The build version is `0.16.0`. The existing `v0.16.0` release tag identifies old
 source. Use the full candidate commit above to identify this build.
 
 ## Run the frozen campaign on the deployment host
+
+The selected source, endpoint and package bindings are in the
+[frozen workload input](inputs/performance.json). Verify their agreement
+from the repository checkout before unpacking the package.
+
+```sh
+python3 -B specs/038-core-production-readiness/inputs/verify-performance-campaign.py
+```
+
+This checks the selected input and existing guest receipts. The host
+review still verifies a completed deployment campaign against its separate
+expected profile.
 
 Extract the [corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz) and follow its included README. Before measuring, record the intended volume, kernel and CPU placement. After the run, compare the resident and lifecycle results against that separately retained profile. [Host profile and offline review](evidence/release-archived-uniqueness/deployment-profile-review.md) · [Kit manifest](evidence/release-archived-uniqueness/kit-manifest.json)
 
