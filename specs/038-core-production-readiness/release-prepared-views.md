@@ -121,7 +121,7 @@ correspondence remain open.
 The corrected Core capture shows that a prepared direct selection counts
 parent rows and adds each fresh key of the selected type in the resulting
 state. It uses checked addition and takes the ordinary membership route
-on removal, overlap, overflow or an ineligible query. The count branch
+on removal, overlap, machine-size overflow or an ineligible query. The count branch
 calls the ordinary parent-query observation helper before returning the
 numeric result. That helper reads a matching observation from the memo
 or records the canonical parent members, with empty captures for direct
@@ -150,4 +150,4 @@ The proof uses the exact parent universe, complete typed keys, canonical
 map and set iteration and a valid memo for the same query instance.
 General dependency and complete P3 correspondence remain open.
 
-[Reproduction archive](evidence/release-selected-count/selected-count.tar.gz) · [Artifact manifest](evidence/release-selected-count/selected-count.json)\n
+[Reproduction archive](evidence/release-selected-count/selected-count.tar.gz) · [Artifact manifest](evidence/release-selected-count/selected-count.json)
