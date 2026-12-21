@@ -754,6 +754,32 @@ still requires the full five-trial workload and actual deployment
 storage.
 [Patch, build identities and complete timing rows](evidence/release-reuse-normalized-head/reuse-normalized-head.tar.xz) · [Artifact manifest](evidence/release-reuse-normalized-head/reuse-normalized-head.json)
 
+## Borrowing checked observations during commit
+
+This comparison starts from the single-normalization build above.
+The additional one-file patch keeps a reference to the checked
+observation during commit and reads query membership from the
+existing JSON value. The same record checks, query result encoding
+and durable Journal boundary apply. Both binaries ran under the
+same guest profile and matched the original product manifest.
+
+| Order | Build | Complete p50 (ms) | Complete p95 (ms) | Commit p50 (ms) | Commit p95 (ms) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 3 | baseline | 60.644 | 79.097 | 39.875 | 56.347 |
+| 4 | variant | 58.331 | 74.181 | 38.807 | 49.682 |
+| 5 | variant | 56.892 | 74.123 | 38.120 | 51.864 |
+| 6 | baseline | 59.013 | 78.938 | 39.257 | 53.759 |
+
+The complete p95 differences (variant minus baseline) were
+-4.916 ms and -4.815 ms. The commit median differences were -1.069 ms and -1.137 ms.
+Both variant trials exceeded the 65 ms release criterion. The patch remains diagnostic.
+Across the two smoke runs and four measured runs, all
+2,810 original products, 548
+complete observations and six fresh no-append restarts matched.
+The variant passed 71 existing Rust tests. The release manifest
+still names the frozen build.
+[Patch and timing rows](evidence/release-borrow-checked-observation/borrow-checked-observation.tar.xz) · [Artifact manifest](evidence/release-borrow-checked-observation/borrow-checked-observation.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
