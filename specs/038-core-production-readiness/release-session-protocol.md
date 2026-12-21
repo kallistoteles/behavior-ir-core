@@ -60,6 +60,50 @@ observer and byte encoder, and deployment storage qualification,
 remain open.
 [Reproduction archive](evidence/release-delivery-source-correspondence/delivery-source-correspondence.tar.xz) · [Artifact manifest](evidence/release-delivery-source-correspondence/delivery-source-correspondence.json)
 
+## Fragmented migration delivery and interrupted flush
+
+On the selected source `02936f349569b0e466331d2ed6f23a57bb824734`, both public
+migration delivery methods pass the original text to the respective
+Session byte helper. The optimized compiler captures bind the complete
+byte slice, including the original final newline. Both byte helpers
+reach flush only after a successful `write_all`. Returned I/O failures
+leave the undelivered route and its original acceptance information
+available for retry.
+
+The pinned Rust compiler also captured the default `Write::write_all`
+loop specialized for a sink that supplies `write` without overriding
+`write_all`. The branch checker follows the input slice through positive
+short writes and retry after `Interrupted`. A successful zero-byte
+write on a remaining suffix yields a write error. An interrupted flush
+returns an error from Session. A helper control routing a failed write
+to flush and a changed standard-loop length update both failed.
+
+A fresh Lean kernel checked six properties of the byte model. They
+cover preservation of the original prefix, retaining the suffix after
+an interruption, zero progress, preservation of a write error, and
+completion only with all original bytes and successful flush. The
+model uses the sink's successful write count under the standard Write
+contract. The native fixtures check that the accepted bytes are exactly
+the reported prefix. A control that accepted flush failure and a
+substituted proof term were both rejected.
+
+Ten guest ext4 schedules per run exercised one committed migration and
+one refused migration. Each route covered fragmented successful writes,
+zero progress, a broken pipe, an interrupted flush and a failed flush.
+The eight failed deliveries retained the original response and exact
+receipt where applicable. Delivery with a fresh sink and ten fresh
+process recoveries returned the exact reply and left all Journal files
+unchanged. Both repetitions produced identical reports and files.
+
+Extract the archive and run `python3 -B verify.py .` to recheck the
+native traces and compiler branches. Run `python3 -B check_kernel.py
+--lean /path/to/lean` with Lean 4.30.0 for a fresh proof check. This
+covers migration delivery over the named Write and byte-representation
+premises. Full original-observation construction under P6 and actual
+deployment qualification remain open.
+
+[Native traces, compiler capture and byte proof](evidence/release-migration-byte-delivery/migration-byte-delivery.tar.xz) · [Manifest](evidence/release-migration-byte-delivery/manifest.json)
+
 ## Preparation on the corrected candidate
 
 A strict capture of `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`
