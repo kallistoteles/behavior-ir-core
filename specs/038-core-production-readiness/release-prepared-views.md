@@ -239,3 +239,35 @@ Journal packages. The 17 verifier commands included fresh kernel replay
 of 66 statements. The complete native dependency and transition
 relations required by P3 and P8 remain open.
 [Reproduction archive](evidence/release-frozen-store-correspondence/frozen-store-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-store-correspondence/frozen-store-correspondence.json)
+
+## Ordered aggregate and membership fallback
+
+A same-schema program primes the prepared Store with direct counts. An
+admitted second program then updates a row, adds or removes a row, and
+checks an ordered 64-bit integer sum of the active rows. The prepared
+engine supports the first program. The second program uses ordinary
+evaluation with its own behavior identity.
+
+The release libraries at `02936f349569b0e466331d2ed6f23a57bb824734` passed 264
+transitions per run across wire profiles 0.7 and 0.8, both integer bounds
+and all six canonical orders of the three original rows. The warmed
+Journal, cold InMemory Store and ordinary Core agreed on the complete
+decision. The Stores agreed on the bundle, commit, stored event and head.
+The ordinary evaluation also retained the detached first-error diagnostics
+and query membership for each comparison. The separately opened Journals
+reproduced the exact head, state and archived Data and Behavior replays.
+
+There were 216 commits and 48 first-overflow refusals per run. In 24
+refusals a later contribution would have brought the final sum back into
+range. The later count guard was skipped and the Journal files stayed
+byte identical on each refusal. Forty accepted no-ops preserved state
+identity and advanced history identity. The two runs retained identical
+decision reports and Journal files.
+
+After extracting the archive, run `python3 -B verify.py .` to recompute
+signed prefixes and check the recorded query membership and Journal files.
+The checker rejects a final-sum-only result, changed query membership and
+a refusal with an advanced head. This fixture covers a composed P2/P3
+boundary. Complete source correspondence remains open.
+
+[Native fixture and retained products](evidence/release-ordered-query-fallback/ordered-query-fallback.tar.xz) · [Manifest](evidence/release-ordered-query-fallback/manifest.json)

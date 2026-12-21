@@ -1,0 +1,67 @@
+{
+  "archive": {
+    "bytes": 211528,
+    "sha256": "8801eb68845941933c269eb2199734c318460deba91ba38b981b4c8332ea0207"
+  },
+  "probe": {
+    "bytes": 10212576,
+    "sha256": "c6539591e724d5c4e08e6e78c0b1e5317c44321301df721c6e4bd86f26aa87ac"
+  },
+  "probe_sources": {
+    "build.sh": {
+      "bytes": 1132,
+      "sha256": "23547b2733445362daa56535f5bca1b3514dfa940973dad010a392d5889ad6c7"
+    },
+    "probe.rs": {
+      "bytes": 17076,
+      "sha256": "c43ccbef7329d80c5f7f9d33fe486f1761b9e6d499ad8d073106b9f76e2dbf84"
+    },
+    "verify.py": {
+      "bytes": 7500,
+      "sha256": "8e5206af02ca6aebb230d762bc721c2b13d0f910d9c980abbccd969c1bf742c7"
+    }
+  },
+  "release_libraries": {
+    "behavior_core": {
+      "bytes": 15413704,
+      "file": "libbehavior_core-c4ee2ee10761cf30.rlib",
+      "sha256": "84ec2214e151ba8037059655c43a4c14e98ad785df1add51f3816c2b964afe05"
+    },
+    "behavior_engine": {
+      "bytes": 99596,
+      "file": "libbehavior_engine-a2505dab35779553.rlib",
+      "sha256": "99aa7d1769c3cfb08f53c0a2aab9a5a1e7ab5b7e1d35fd4b5ff06b36f18a9d96"
+    },
+    "behavior_store": {
+      "bytes": 13965666,
+      "file": "libbehavior_store-ffdc54ffb2022398.rlib",
+      "sha256": "ad94ee54b5bd6c3b94ece3620d7a1274d1b7ec9b592d3634e20a1d6ed74c0224"
+    },
+    "serde_json": {
+      "bytes": 2090692,
+      "file": "libserde_json-aaa9a84b4c5e3f4e.rlib",
+      "sha256": "72e8847a45fea1a7da5626341c39267ec4088d791d5726864178a94d0e68b943"
+    }
+  },
+  "source": {
+    "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
+  },
+  "verification": {
+    "controls_refused": [
+      "ordered prefix",
+      "wrong query membership",
+      "refusal advanced history"
+    ],
+    "counts_per_run": {
+      "bounded_final_errors": 24,
+      "commits": 216,
+      "errors": 48,
+      "noops": 40,
+      "queries": 480
+    },
+    "repetitions": 2,
+    "restarts_and_replays_per_run": 24,
+    "steps_per_run": 264
+  }
+}

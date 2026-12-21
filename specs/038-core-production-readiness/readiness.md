@@ -14,7 +14,31 @@ and [detailed tasks](tasks.md) retain the full requirements.
 
 The tested package at `02936f349569b0e466331d2ed6f23a57bb824734` includes the consumer fixture correction and passes the full release workflow. The new local rehearsal ran on this exact source. The six historical guest campaigns below retain source `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. [Selected guest timings](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit) [Checked package and exact source](release-candidate.md#package-with-the-consumer-fixture-correction)
 
-## Latency on the selected source
+## Release closeout
+
+Use the selected build and the published qualification kit on the intended
+production host with its storage. The existing kit measures the complete
+LegacySync operation, verifies the original products and checks recovery.
+The latest result on the diagnostic guest was:
+
+| Frozen trial | Guest p95 | 65 ms gate |
+| --- | ---: | --- |
+| 2 objects, 8 events | 34.500 ms | Pass |
+| 256 objects, 8 events | 90.796 ms | Miss |
+| 2 objects, 128 events | 41.954 ms | Pass |
+| 256 objects, 128 events | 86.171 ms | Miss |
+| 256 objects, 8 events again | 86.760 ms | Miss |
+
+1. Run the five frozen trials on the intended host. If a trial misses,
+   use its measured phases to target the work responsible for the miss.
+2. On the intended storage configuration, complete the interruption and
+   recovery checks on the dedicated test volume.
+3. Close the remaining actual-source relations and have the exact package,
+   correspondence and deployment results independently accepted together.
+
+[Qualification kit](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
+
+## Earlier guest latency comparisons
 
 The historical comparison below covers the preceding runtime tree. [Latest guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
 
@@ -51,7 +75,7 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 | --- | --- | --- |
 | P1 Admission and normalization | [Migration admission](release-conformance.md#migration-admission-and-ordered-structural-errors) | T039 open. Complete native representation and exact diagnostics across supported wire, read, request and authority inputs. |
 | P2 Exact reference execution | [Compiled action order and first failure](release-conformance.md#action-ordering-and-first-failure) | T040 open. Complete native expression, action, read and migration semantics with all original observations. |
-| P3 Preserved work | [Prepared views and dependency evidence](release-prepared-views.md) | T041 open. Complete reuse and invalidation relation over the actual indexes, dependencies and reference fallback. |
+| P3 Preserved work | [Prepared views and dependency evidence](release-prepared-views.md) · [Ordered aggregate fallback](release-prepared-views.md#ordered-aggregate-and-membership-fallback) | T041 open. Complete reuse and invalidation relation over the actual indexes, dependencies and reference fallback. |
 | P4 Session | [Recovery authority and Session establishment](release-session-restart.md) · [Migration continuation on the selected source](release-session-restart.md#continuing-after-migration-delivery) | T042 open. Complete native continuation, acceptance and reconciliation authority across supported Session routes. |
 | P5 Repository and durability | [Journal publication and device procedure](release-journal-publication.md) | T043 open. Complete backend publication and recovery correspondence under the declared storage premises. |
 | P6 Original observations and delivery | [Delivery checks on the frozen CLI](release-conformance.md#partial-output-and-retry-on-the-frozen-cli) | T044 open. Complete native construction and delivery of all eight original observations and their identities. |
