@@ -2,7 +2,7 @@
 
 **Production release remains on hold.** Use corrected candidate `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` for the next acceptance run. Its locked release checks passed and it reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
-The corrected endpoint met the 65 ms p95 limit in 4, 2 and 3 of five trials across three controlled ext4 guest campaigns. The highest p95 across them was 82.785 ms. [Complete corrected-candidate results](#latency-margin-on-the-unchanged-guest-endpoint)
+The corrected endpoint met the 65 ms p95 limit in 4, 2 and 3 of five trials across three campaigns on the guest’s /data ext4 test volume. The highest p95 across them was 82.785 ms. [Complete corrected-candidate results](#latency-margin-on-the-unchanged-guest-endpoint)
 
 The original frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the
@@ -81,19 +81,53 @@ the same versioned filename.
 
 ## Run the frozen campaign on the deployment host
 
-The selected source, endpoint and package bindings are in the
-[frozen workload input](inputs/performance.json). Verify their agreement
-from the repository checkout before unpacking the package.
+Capture the intended environment from the designated ext4 test volume and
+keep the expected profile under the reviewer's control. Use the same
+profile to run the selected campaign from this checkout.
 
 ```sh
-python3 -B specs/038-core-production-readiness/inputs/verify-performance-campaign.py
+spec=specs/038-core-production-readiness
+python3 -B "$spec/evidence/release-archived-uniqueness/verify_deployment_run.py" \
+    capture /path/on/test/ext4 --host-label your-host-and-storage \
+    --worker-cpu 4 --controller-cpus 6 7 > expected-deployment.json
+
+python3 -B "$spec/inputs/run-performance-campaign.py" /path/on/test/ext4/core-qualification \
+    --expected-deployment expected-deployment.json
 ```
 
-This checks the selected input and existing guest receipts. The host
-review still verifies a completed deployment campaign against its separate
-expected profile.
+The runner verifies and extracts the frozen kit, runs the resident and
+lifecycle workloads and saves the offline review beside the raw
+receipts. A latency miss still runs lifecycle recovery and returns exit
+2. Exit 0 requires all five p95 values at or below 65 ms. Exit 1 means
+a stage or the expected environment did not verify. Keep the output
+directory and the separately retained profile.
 
-Extract the [corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz) and follow its included README. Before measuring, record the intended volume, kernel and CPU placement. After the run, compare the resident and lifecycle results against that separately retained profile. [Host profile and offline review](evidence/release-archived-uniqueness/deployment-profile-review.md) · [Kit manifest](evidence/release-archived-uniqueness/kit-manifest.json)
+The [qualification kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz)
+requires Linux x86-64, Python 3.11 or later, findmnt, and bubblewrap with
+unprivileged user namespaces. Choose available CPUs and keep at least
+20 GiB available on the test volume. If needed, realise the pinned Nix
+runtime from an approved store or cache.
+
+```sh
+tar -xOf "$spec/evidence/release-archived-uniqueness/qualification-kit.tar.xz" \
+    qualification-kit/nix-runtime-paths.txt | xargs nix-store --realise
+```
+
+The [frozen workload
+input](inputs/performance.json) pins the original observations, trial order
+and executable. The [selection verifier](inputs/verify-performance-campaign.py)
+can also check the existing archived guest comparisons.
+
+A command test on the guest's root ext4 volume matched all 3,721
+original products and all 682 complete observations. All 22 restarts
+matched. Its measured p95 values were 73.908, 93.308, 23.105, 57.111, 62.953 ms in frozen order.
+The smallest short-history case had a 68.61 ms commit-with-recovery
+interval at its p95 operation. These timings describe the root test
+volume. The release gate runs the same command on the intended
+deployment host and volume.
+
+[Host profile and offline review](evidence/release-archived-uniqueness/deployment-profile-review.md) ·
+[Command run on the diagnostic guest](evidence/release-archived-uniqueness/deployment-command-guest-review.json) · [Timing rows](evidence/release-archived-uniqueness/deployment-command-guest-timings.tar.gz)
 
 ## Qualification history for the original candidate
 

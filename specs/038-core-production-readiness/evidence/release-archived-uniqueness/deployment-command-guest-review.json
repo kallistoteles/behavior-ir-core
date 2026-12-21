@@ -1,0 +1,344 @@
+{
+  "scope": "diagnostic guest, command and original observation checks",
+  "runner": {
+    "bytes": 4786,
+    "sha256": "ace9a5d19734cd9da12b82e66abd7107bd4285d2e525482eafd292cb9823435b"
+  },
+  "review": {
+    "format": "core038.offline-host-review.v1",
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    },
+    "endpoint": {
+      "bytes": 12728960,
+      "sha256": "6168a752e60d508830c968c3d7439010c0fab250ae0c7f93f32463f3af0fc983"
+    },
+    "host_label": "diagnostic-guest-root-ext4",
+    "mount": [
+      "/",
+      "ext4",
+      "/dev/vda2",
+      "rw,relatime"
+    ],
+    "kernel": "6.18.66",
+    "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+    "worker_cpu": 4,
+    "controller_cpus": [
+      6,
+      7
+    ],
+    "resident_admission": {
+      "bytes": 6107,
+      "sha256": "2138c651c9b57c8337e6bca0b74603d2db6bdd2bbf0abe01d7acc81a6bb0c3b5"
+    },
+    "resident_summary": {
+      "bytes": 9822,
+      "sha256": "9b430838720cd88974707ab4371b306744a285bcae6da899acc9db39f5d68d84"
+    },
+    "lifecycle_summary": {
+      "bytes": 19309,
+      "sha256": "373b09b84d55cb786bb42f282faa55b1efb23166c31724ad56096bd27a8980ce"
+    },
+    "products": 3721,
+    "all_eight_compared_operations": 682,
+    "resident_restarts": 6,
+    "prefix_restarts": 16,
+    "p95_ns": [
+      73908470,
+      93308242,
+      23105055,
+      57111431,
+      62953283
+    ],
+    "latency": {
+      "limit_ns": 65000000,
+      "passing": 3,
+      "measured": 5,
+      "passed": false
+    },
+    "coverage": "resident latency and process recovery",
+    "expected_deployment": {
+      "profile": {
+        "bytes": 318,
+        "sha256": "fa4be8d7e6ce4e49f58d5acc1e96f49f6b9e929d9dd3030bf3703a5851829269"
+      },
+      "matched_fields": [
+        "host_label",
+        "mount",
+        "kernel",
+        "cpu_model",
+        "worker_cpu",
+        "controller_cpus"
+      ]
+    }
+  },
+  "exit": {
+    "resident": 2,
+    "lifecycle": 0,
+    "review": 2
+  },
+  "timings": {
+    "01-smoke": {
+      "p50_ns": 26704562,
+      "p95_ns": 64272664,
+      "operations_above_limit": 0,
+      "indices_above_limit": [],
+      "phase_p50_above_limit_ns": {},
+      "p95_operation": {
+        "index": 0,
+        "complete_ns": 64272664,
+        "prepare_ns": 1140364,
+        "commit_with_recovery_ns": 48182076,
+        "delivery_ns": 14914216,
+        "decode_ns": 35456,
+        "between_phases_ns": 552
+      },
+      "phase_p50_ns": {
+        "prepare_ns": 1140364,
+        "commit_with_recovery_ns": 18460553,
+        "delivery_ns": 6954822,
+        "decode_ns": 35456
+      }
+    },
+    "02-n2-h8": {
+      "p50_ns": 24659137,
+      "p95_ns": 73908470,
+      "operations_above_limit": 14,
+      "indices_above_limit": [
+        8,
+        14,
+        16,
+        23,
+        29,
+        30,
+        32,
+        45,
+        52,
+        58,
+        101,
+        107,
+        108,
+        122
+      ],
+      "phase_p50_above_limit_ns": {
+        "prepare_ns": 1231139,
+        "commit_with_recovery_ns": 61161024,
+        "delivery_ns": 18742277,
+        "decode_ns": 29044
+      },
+      "p95_operation": {
+        "index": 122,
+        "complete_ns": 73908470,
+        "prepare_ns": 1256670,
+        "commit_with_recovery_ns": 68608310,
+        "delivery_ns": 4013790,
+        "decode_ns": 28853,
+        "between_phases_ns": 847
+      },
+      "phase_p50_ns": {
+        "prepare_ns": 1260040,
+        "commit_with_recovery_ns": 18989716,
+        "delivery_ns": 3860725,
+        "decode_ns": 51440
+      }
+    },
+    "03-n256-h8": {
+      "p50_ns": 57027679,
+      "p95_ns": 93308242,
+      "operations_above_limit": 26,
+      "indices_above_limit": [
+        22,
+        25,
+        26,
+        27,
+        34,
+        35,
+        38,
+        39,
+        49,
+        50,
+        54,
+        55,
+        56,
+        58,
+        59,
+        60,
+        62,
+        63,
+        65,
+        66,
+        72,
+        73,
+        78,
+        90,
+        91,
+        100
+      ],
+      "phase_p50_above_limit_ns": {
+        "prepare_ns": 12844880,
+        "commit_with_recovery_ns": 51388573,
+        "delivery_ns": 10737745,
+        "decode_ns": 34179
+      },
+      "p95_operation": {
+        "index": 62,
+        "complete_ns": 93308242,
+        "prepare_ns": 12852206,
+        "commit_with_recovery_ns": 69684083,
+        "delivery_ns": 10737745,
+        "decode_ns": 33159,
+        "between_phases_ns": 1049
+      },
+      "phase_p50_ns": {
+        "prepare_ns": 12821617,
+        "commit_with_recovery_ns": 39032012,
+        "delivery_ns": 4511296,
+        "decode_ns": 34618
+      }
+    },
+    "04-n2-h128": {
+      "p50_ns": 20493784,
+      "p95_ns": 23105055,
+      "operations_above_limit": 0,
+      "indices_above_limit": [],
+      "phase_p50_above_limit_ns": {},
+      "p95_operation": {
+        "index": 77,
+        "complete_ns": 23105055,
+        "prepare_ns": 1292805,
+        "commit_with_recovery_ns": 18016916,
+        "delivery_ns": 3730895,
+        "decode_ns": 63862,
+        "between_phases_ns": 577
+      },
+      "phase_p50_ns": {
+        "prepare_ns": 1240915,
+        "commit_with_recovery_ns": 16146831,
+        "delivery_ns": 3038032,
+        "decode_ns": 52081
+      }
+    },
+    "05-n256-h128": {
+      "p50_ns": 54735980,
+      "p95_ns": 57111431,
+      "operations_above_limit": 2,
+      "indices_above_limit": [
+        102,
+        113
+      ],
+      "phase_p50_above_limit_ns": {
+        "prepare_ns": 12778551,
+        "commit_with_recovery_ns": 48832537,
+        "delivery_ns": 3828094,
+        "decode_ns": 30382
+      },
+      "p95_operation": {
+        "index": 85,
+        "complete_ns": 57111431,
+        "prepare_ns": 13033768,
+        "commit_with_recovery_ns": 39526380,
+        "delivery_ns": 4515186,
+        "decode_ns": 35237,
+        "between_phases_ns": 860
+      },
+      "phase_p50_ns": {
+        "prepare_ns": 12819690,
+        "commit_with_recovery_ns": 37740105,
+        "delivery_ns": 4099323,
+        "decode_ns": 33533
+      }
+    },
+    "06-n256-h8": {
+      "p50_ns": 56840999,
+      "p95_ns": 62953283,
+      "operations_above_limit": 4,
+      "indices_above_limit": [
+        129,
+        130,
+        131,
+        132
+      ],
+      "phase_p50_above_limit_ns": {
+        "prepare_ns": 13407027,
+        "commit_with_recovery_ns": 49048390,
+        "delivery_ns": 4952797,
+        "decode_ns": 35565
+      },
+      "p95_operation": {
+        "index": 95,
+        "complete_ns": 62953283,
+        "prepare_ns": 12945190,
+        "commit_with_recovery_ns": 45985762,
+        "delivery_ns": 3989573,
+        "decode_ns": 31556,
+        "between_phases_ns": 1202
+      },
+      "phase_p50_ns": {
+        "prepare_ns": 13034901,
+        "commit_with_recovery_ns": 39129574,
+        "delivery_ns": 4399541,
+        "decode_ns": 34203
+      }
+    }
+  },
+  "different_volume_control": "deployment campaign stopped. current host, CPU placement or ext4 mount differs from the expected deployment profile",
+  "archive": {
+    "bytes": 264503,
+    "sha256": "6ee95db46f9ca4c318ab2a3a779b88f394012c95dc935bea89f6cd4631f428eb"
+  },
+  "files": {
+    "expected-deployment.json": {
+      "bytes": 318,
+      "sha256": "fa4be8d7e6ce4e49f58d5acc1e96f49f6b9e929d9dd3030bf3703a5851829269"
+    },
+    "lifecycle.log": {
+      "bytes": 722,
+      "sha256": "59fe7769c8168bfdd2bb1bbcd2cccf531fdf5fa85615218c96520e9d7f96bcda"
+    },
+    "lifecycle/results.json": {
+      "bytes": 19309,
+      "sha256": "373b09b84d55cb786bb42f282faa55b1efb23166c31724ad56096bd27a8980ce"
+    },
+    "resident.log": {
+      "bytes": 363,
+      "sha256": "e963f05008e73dfee779fbfca2d4f203f13847128f84da4cbeaae5132af9674a"
+    },
+    "resident/admission.json": {
+      "bytes": 6107,
+      "sha256": "2138c651c9b57c8337e6bca0b74603d2db6bdd2bbf0abe01d7acc81a6bb0c3b5"
+    },
+    "resident/results.json": {
+      "bytes": 9822,
+      "sha256": "9b430838720cd88974707ab4371b306744a285bcae6da899acc9db39f5d68d84"
+    },
+    "resident/trials/01-smoke-candidate/work/case/result.json": {
+      "bytes": 4981,
+      "sha256": "56fb08ec3e783aaff591ef2a51dd2a491b9bbc86e8d5f20eb79ac62b98f3dd14"
+    },
+    "resident/trials/02-n2-h8-candidate/work/case/result.json": {
+      "bytes": 240267,
+      "sha256": "98352f10e2e5db6d56ad06f8a9dd08d00e7e965d6cee7a5b5eb31cf8da7d4e02"
+    },
+    "resident/trials/03-n256-h8-candidate/work/case/result.json": {
+      "bytes": 241951,
+      "sha256": "756879136e237138c1ffd63572bc37054cab6f851758ffd82b48adc65f88e517"
+    },
+    "resident/trials/04-n2-h128-candidate/work/case/result.json": {
+      "bytes": 240415,
+      "sha256": "da70c7c856112271b48ce1f8df66b8367566550df039c21a43510f8b2a3eb7b7"
+    },
+    "resident/trials/05-n256-h128-candidate/work/case/result.json": {
+      "bytes": 242277,
+      "sha256": "5f23e4dd40b21fbf0aade9030885ba21e24d22cdc396da20c57d8fbf81d909a2"
+    },
+    "resident/trials/06-n256-h8-candidate/work/case/result.json": {
+      "bytes": 241917,
+      "sha256": "e838f995ea360057dd041f7069663e09126ec3b89c0c597678503b1fb6d8fb77"
+    },
+    "review.json": {
+      "bytes": 1626,
+      "sha256": "90a1ed9b04fcf63a321dd17cba7926b16e48cb4153cdea46b572e9c858d91643"
+    }
+  }
+}

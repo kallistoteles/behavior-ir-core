@@ -15,7 +15,10 @@ python3 -B verify_deployment_run.py capture /path/on/test/ext4 \
     > expected-deployment.json
 ```
 
-After preserving the resident and lifecycle results, compare them offline.
+Run the [deployment command](../../release-candidate.md#run-the-frozen-campaign-on-the-deployment-host)
+from the research checkout to preserve the resident, lifecycle and
+review results together. To repeat the review independently, use the
+produced kit and the external expected profile.
 
 ```sh
 python3 -B verify_deployment_run.py review /path/to/kit /path/to/resident /path/to/lifecycle \
