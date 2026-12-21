@@ -957,3 +957,23 @@ observation equivalence would require an additional argument even
 when every key is defined. The test packet changes no release source.
 
 [Reproduction archive](evidence/release-uniqueness-first-failure/uniqueness-first-failure.tar.xz) · [Artifact manifest](evidence/release-uniqueness-first-failure/uniqueness-first-failure.json)
+
+## Partial output and retry on the frozen CLI
+
+The packaged CLI ran 36 partial-output trials across 12 cases covering
+admission, evaluation, replay, reads, invocation and engine metadata.
+Linux accepted the expected prefix, and the CLI returned status 3 when
+the rest of the response could not be written. The engine metadata case
+also returned status 3 when its JSON body fit and only the trailing
+newline failed. A limit equal to the complete response size preserved
+the original exit status and exact bytes in all 12 cases.
+
+Five paths that write a diagnostics file or host record also ran with a
+closed stdout pipe, then with both output pipes closed. All ten runs
+returned status 3 and left the expected host artifact. Each healthy
+retry delivered the original response with the same artifact bytes.
+The packaged binary and tracked fixtures are pinned in the reproduction
+archive. Whole P6 correspondence and interruption on deployment storage
+remain open.
+
+[Reproduction archive](evidence/release-frozen-cli-delivery/frozen-cli-delivery.tar.xz) · [Artifact manifest](evidence/release-frozen-cli-delivery/frozen-cli-delivery.json)
