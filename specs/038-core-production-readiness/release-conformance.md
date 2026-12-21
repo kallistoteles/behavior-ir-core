@@ -977,3 +977,26 @@ archive. Whole P6 correspondence and interruption on deployment storage
 remain open.
 
 [Reproduction archive](evidence/release-frozen-cli-delivery/frozen-cli-delivery.tar.xz) · [Artifact manifest](evidence/release-frozen-cli-delivery/frozen-cli-delivery.json)
+
+## Migration admission and ordered structural errors
+
+The frozen migration IR 0.1 decoder reproduced its complete
+structural diagnostics and admission results in
+26,225 native cases across
+25 ordered source and target module-wire
+version pairs. The packaged CLI matched 1,400
+of those cases byte for byte. The structural refusals covered
+31 paths. Successful cases retained their
+exact resolved documents, identities and summaries through decoded
+admission and roundtrip.
+
+The Rust compiler projection connects successful construction to the
+ordered version, schema, list and closed-object gates. It also checks
+that a decode refusal cannot enter semantic migration admission.
+A fresh Lean kernel checked 74 route
+certificates. Six changed compiler routes, an added graph edge and
+a substituted proof were rejected. The projection preserves named
+JSON, expression, type and container dependencies. Whole native
+admission correspondence remains open under P1.
+
+[Reproduction archive](evidence/release-migration-admission/migration-admission.tar.xz) · [Artifact manifest](evidence/release-migration-admission/migration-admission.json)
