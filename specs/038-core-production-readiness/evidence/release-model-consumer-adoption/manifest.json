@@ -1,0 +1,40 @@
+{
+  "archive": {
+    "bytes": 14988,
+    "sha256": "cf4b8c0a0d7b2d0a431057ceb316f07d594fcd8468feaca8a9acc79c1eed7201"
+  },
+  "inputs": {
+    "candidate": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "cli_sha256": "45deedb4d6c109a05a2fa4112e4a578b1dd2dc43264cd14507d34a92e3d0331b",
+    "consumer": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+    "extension_sha256": "8e509a1c71d59ddf747fefdea282b1e9e4d01a05bdf1a498929a965a3ec617a8",
+    "model_outputs": {
+      "models": "a4c951ea031edc46dc96ab94b243b5f40095f069ab03f683696eca5c245457a6",
+      "safety_reference": "1bb318a643fb8644dfd63ad7e6cda600d631a93ea91c6e9da4963fd20d8c8c34"
+    },
+    "patches": {
+      "candidate-pin.patch": "6ae6904610d65adb347d31dec0bf1953a6586de1664f7ce602293bb3e6fbda51",
+      "consumer-backend-contract.patch": "5385557c299b663ad0c0c25f281ef54c0a09259fd3d76327e27361309ec9d83f"
+    },
+    "source_changes": {
+      "Cargo.lock": "0a5406531dafd5b7e0f2e1b26893034921aa82331f6c05b338b0ddd85de94e55",
+      "Cargo.toml": "9365cb0ceabc59c3b66d4df8dc4b49eaf1363b2e98d12ad049cb326ae2b06c16",
+      "core-release.json": "2110b27813132996edf966fa8109b4841748f061a55c1c9e83d45799c8426e52",
+      "python/tests/test_public_api.py": "10bf90bbec4fb705542342be24391979d6aec7bf58d1a57a304c6735d0b4b193",
+      "specs/008-agent-ready-package/contracts/public-api.md": "bb42b7c05e970ee751c0b307b41bd1954424a81de81d23be8894beefec45e48e"
+    },
+    "tracked_files": 836
+  },
+  "result": {
+    "candidate": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "checkout": "isolated-candidate-pin-and-consumer-contract-patch",
+    "consumer": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+    "corrected_case": "python.tests.test_public_api.test_backend_methods_equal_the_manifest",
+    "python_tests": {
+      "passed": 757,
+      "skipped": 5
+    },
+    "release_qualification": false,
+    "unchanged_model_outputs": true
+  }
+}
