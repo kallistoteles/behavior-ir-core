@@ -2,7 +2,7 @@
 
 **Production release remains on hold.** Use corrected candidate `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` for the next acceptance run. Its locked release checks passed and it reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
-The corrected endpoint met the 65 ms p95 limit in 4, 2 and 3 of five trials across three campaigns on the guest’s /data ext4 test volume. The highest p95 across them was 82.785 ms. [Complete corrected-candidate results](#latency-margin-on-the-unchanged-guest-endpoint)
+All six recorded guest campaigns on the corrected endpoint had at least one p95 miss. The first 256-object, eight-event trial missed in every campaign. [Source-bound guest matrix](readiness.md#latency-on-the-selected-source)
 
 The original frozen binary passed all five latency cases in each of two controlled guest
 campaigns. The highest p95 values were 61.422 ms and 63.063 ms against the

@@ -1,0 +1,518 @@
+{
+  "actual_source_roots": {
+    "P1": {
+      "status": "open",
+      "task": "T039"
+    },
+    "P2": {
+      "status": "open",
+      "task": "T040"
+    },
+    "P3": {
+      "status": "open",
+      "task": "T041"
+    },
+    "P4": {
+      "status": "open",
+      "task": "T042"
+    },
+    "P5": {
+      "status": "open",
+      "task": "T043"
+    },
+    "P6": {
+      "status": "open",
+      "task": "T044"
+    },
+    "P7": {
+      "status": "open",
+      "task": "T045"
+    },
+    "P8": {
+      "status": "open",
+      "task": "T046"
+    }
+  },
+  "archived_interruption_cases": 286,
+  "comparison_controls_rejected": [
+    "passing-predecessor-report",
+    "relabeled-predecessor-endpoint",
+    "dropped-repeated-trial",
+    "reported-pass-despite-measurements"
+  ],
+  "endpoint": {
+    "bytes": 12728960,
+    "sha256": "6168a752e60d508830c968c3d7439010c0fab250ae0c7f93f32463f3af0fc983"
+  },
+  "evidence_revision": "e1afdb84847dbae8aa0c303c5550c97733f5be37",
+  "exact_complete_observations": 682,
+  "exact_original_products": 3721,
+  "independent_end_to_end_acceptance": "open",
+  "input_bindings": {
+    "independent_review_index": {
+      "bytes": 612,
+      "sha256": "2a1bdccf0f4d158b2b13fb77491fa4f5e68ff2891976450ee36e3a0ca4d73c2e"
+    },
+    "independent_review_result": {
+      "bytes": 6356,
+      "sha256": "326df8405ecefeab37332653ee1f9a76c8e2b82cfd3becb3c76a64e4f0bb18a4"
+    },
+    "kit_manifest": {
+      "bytes": 4201,
+      "sha256": "8af918edb12235367f7c29c4a7d0df7e1c348c93b8ba8cf2f47f9e76e33a13b2"
+    },
+    "performance": {
+      "bytes": 24220,
+      "sha256": "f56d3803529724e370809c7a9b12af01ee04d19b505166ba458b1eee825aacf4"
+    },
+    "predecessor_kit_review": {
+      "bytes": 10773,
+      "sha256": "04eb632fb9754a429aaaecc9557b6acd763a04002e18eb664a20ac93f2b116fc"
+    },
+    "release_manifest": {
+      "bytes": 1336,
+      "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+    },
+    "task_ledger": {
+      "bytes": 89658,
+      "sha256": "84a79abc581d6b8a65daf91181d5222058498a30690c3520d16e03a19f0afa3f"
+    }
+  },
+  "latency": {
+    "corrected_guest_pass_counts_by_trial": {
+      "02-n2-h8": {
+        "fastest_p95_ns": 23972891,
+        "passed": 5,
+        "slowest_p95_ns": 73908470
+      },
+      "03-n256-h8": {
+        "fastest_p95_ns": 68355033,
+        "passed": 0,
+        "slowest_p95_ns": 97190225
+      },
+      "04-n2-h128": {
+        "fastest_p95_ns": 23105055,
+        "passed": 6,
+        "slowest_p95_ns": 48510072
+      },
+      "05-n256-h128": {
+        "fastest_p95_ns": 57111431,
+        "passed": 2,
+        "slowest_p95_ns": 85767355
+      },
+      "06-n256-h8": {
+        "fastest_p95_ns": 58629794,
+        "passed": 3,
+        "slowest_p95_ns": 85502240
+      }
+    },
+    "corrected_guest_runs": [
+      {
+        "highest_p95_ns": 70134706,
+        "host_label": "guest-ext4-archived-uniqueness-recheck",
+        "measured": 5,
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 23972891,
+          "03-n256-h8": 70134706,
+          "04-n2-h128": 23172956,
+          "05-n256-h128": 62928473,
+          "06-n256-h8": 58629794
+        },
+        "passing": 4,
+        "run": "first"
+      },
+      {
+        "highest_p95_ns": 80643693,
+        "host_label": "guest-ext4-resident-repeat-with-passive-observer",
+        "measured": 5,
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 24606900,
+          "03-n256-h8": 68355033,
+          "04-n2-h128": 25051905,
+          "05-n256-h128": 80643693,
+          "06-n256-h8": 62249507
+        },
+        "passing": 3,
+        "run": "observed"
+      },
+      {
+        "highest_p95_ns": 82784719,
+        "host_label": "guest-ext4-archived-uniqueness-repeat-20261221",
+        "measured": 5,
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 24091110,
+          "03-n256-h8": 73206416,
+          "04-n2-h128": 24301540,
+          "05-n256-h128": 82784719,
+          "06-n256-h8": 65775833
+        },
+        "passing": 2,
+        "run": "repeat"
+      },
+      {
+        "highest_p95_ns": 93308242,
+        "host_label": "diagnostic-guest-root-ext4",
+        "measured": 5,
+        "mount": [
+          "/",
+          "ext4",
+          "/dev/vda2",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 73908470,
+          "03-n256-h8": 93308242,
+          "04-n2-h128": 23105055,
+          "05-n256-h128": 57111431,
+          "06-n256-h8": 62953283
+        },
+        "passing": 3,
+        "run": "root-first"
+      },
+      {
+        "highest_p95_ns": 97190225,
+        "host_label": "diagnostic-guest-root-ext4-full-frozen-rehearsal",
+        "measured": 5,
+        "mount": [
+          "/",
+          "ext4",
+          "/dev/vda2",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 33985658,
+          "03-n256-h8": 97190225,
+          "04-n2-h128": 23735134,
+          "05-n256-h128": 85767355,
+          "06-n256-h8": 85502240
+        },
+        "passing": 2,
+        "run": "root-repeat"
+      },
+      {
+        "highest_p95_ns": 82652206,
+        "host_label": "diagnostic-data-ext4-after-build-cache-cleanup",
+        "measured": 5,
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 56096911,
+          "03-n256-h8": 82652206,
+          "04-n2-h128": 48510072,
+          "05-n256-h128": 69223981,
+          "06-n256-h8": 68738226
+        },
+        "passing": 2,
+        "run": "latest-data-volume"
+      }
+    ],
+    "limit_ns": 65000000,
+    "predecessor_endpoint": {
+      "bytes": 12720768,
+      "sha256": "f769e72c28b2850ddd88ef2626ebfcb14387d7f8099d960571f1b5b9cd33d2af"
+    },
+    "predecessor_guest_passes": [
+      {
+        "highest_p95_ns": 61421970,
+        "host_label": "guest-kvm-vdb-ext4",
+        "input": {
+          "bytes": 1317,
+          "sha256": "99c2d05325cb162174889454fa932a4b1a5796cd570dd3cea22a376ecc868122"
+        },
+        "measured": 5,
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 35143100,
+          "03-n256-h8": 61421970,
+          "04-n2-h128": 23828769,
+          "05-n256-h128": 57526876,
+          "06-n256-h8": 58077643
+        },
+        "passing": 5,
+        "run": "guest-host-review"
+      },
+      {
+        "highest_p95_ns": 63063039,
+        "host_label": "guest-kvm-vdb-ext4-packaged",
+        "input": {
+          "bytes": 1326,
+          "sha256": "0195bed68b4d858511b92c53198fd7706a891e05fd466ffe8806a4325d9df49d"
+        },
+        "measured": 5,
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": {
+          "02-n2-h8": 24946137,
+          "03-n256-h8": 62211751,
+          "04-n2-h128": 23261960,
+          "05-n256-h128": 61575150,
+          "06-n256-h8": 63063039
+        },
+        "passing": 5,
+        "run": "packaged-host-review"
+      }
+    ],
+    "predecessor_source": {
+      "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+      "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+    },
+    "trial_order": [
+      "02-n2-h8",
+      "03-n256-h8",
+      "04-n2-h128",
+      "05-n256-h128",
+      "06-n256-h8"
+    ]
+  },
+  "lifecycle_restarts": 16,
+  "offline_packet_reproductions": {
+    "device-receipt-audit": {
+      "archive": {
+        "bytes": 20904,
+        "sha256": "7134a120308b37f430069697442b589216a3e6a100e804ab05013d89e0358fbb"
+      },
+      "index": {
+        "bytes": 4620,
+        "sha256": "2270da71272a9fe3da09e829cd8a434f3cfa61f915778abb7132fe8c49b8801e"
+      },
+      "reproduced_stdout": {
+        "bytes": 1597,
+        "sha256": "f2f6a1c392ee0b6c420d0c44a491fdc0afb7b9b49d55786f6e5ef9b2347b891c"
+      }
+    },
+    "execution-coverage": {
+      "archive": {
+        "bytes": 309868,
+        "sha256": "e38676e8851c7521d37da4e4b4e8c4c34c30f72846da20a2719e07446bd0cbb8"
+      },
+      "index": {
+        "bytes": 6021,
+        "sha256": "f810bd542123b9232dc402f9e3c6f3f9e2efcc2e0ad87d693b48ebfaa8a6fda0"
+      },
+      "reproduced_stdout": {
+        "bytes": 2540,
+        "sha256": "7b913f57450553743e23a1f8e4374ed85edd3f3359d0eec5ad97091e75fb7d33"
+      }
+    },
+    "frozen-post-cleanup": {
+      "archive": {
+        "bytes": 185792,
+        "sha256": "9c140cbc1684a3c2617206663b4eb0110cc7a1b6d0f8a61048981c044d0543a4"
+      },
+      "index": {
+        "bytes": 15709,
+        "sha256": "3145932e08cefa35efc7084be7048639fdb1122f08ef7c1dec7252a476be8747"
+      },
+      "reproduced_stdout": {
+        "bytes": 6742,
+        "sha256": "0d5754fcf37cd842de0d4ecdf1f89b420e559ca5a39f0335208a9f11c85c888d"
+      }
+    },
+    "migration-admission": {
+      "archive": {
+        "bytes": 41120,
+        "sha256": "775f29990cba2eb736270865a00aa24da58572c26a6ab53768fabc81a4348d1f"
+      },
+      "index": {
+        "bytes": 4702,
+        "sha256": "2d38bddacf906ccedf932e99f7d6962dabd03fca472b9f11e44c204c388b701c"
+      },
+      "reproduced_stdout": {
+        "bytes": 322,
+        "sha256": "30e2ca5f7b6eaeea8ffb254f1afdc6cb50ecc6a4d25b13522d1f84df7f00b57f"
+      }
+    },
+    "replay-during-migration": {
+      "archive": {
+        "bytes": 33168,
+        "sha256": "e1617b540ffd016dc918c8fb37e663d5b38372b82ae0a63eb5d98d6a4c64e8f9"
+      },
+      "index": {
+        "bytes": 6398,
+        "sha256": "582ed031a0bef0360394f7d0558ad8f2b42d3b478be368a076a4cf87758ec2f4"
+      },
+      "reproduced_stdout": {
+        "bytes": 1109,
+        "sha256": "eee42ea4cac997973606acd1046e1604fe5843deb1b27f57fdbc276d7c9865d9"
+      }
+    }
+  },
+  "physical_interruption_qualification": "open",
+  "production_host_qualification": "pending",
+  "resident_restarts": 6,
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "structural_checks": {
+    "execution-coverage": {
+      "catalog_sources": 71,
+      "exact_cases": 433,
+      "families": 15,
+      "mapped_sources": {
+        "consumer": 69,
+        "core_unit": 33,
+        "public_corpus": 69,
+        "workspace": 69
+      },
+      "replays": 122,
+      "side_records": 2,
+      "sources_without_executed_regions": {
+        "consumer": [
+          "crates/behavior-core/src/testing.rs",
+          "crates/behavior-store/src/store/incremental/candidate.rs",
+          "crates/behavior-verify/src/reads.rs"
+        ],
+        "core_unit": [
+          "crates/behavior-core/src/intent.rs",
+          "crates/behavior-core/src/lib.rs",
+          "crates/behavior-core/src/migration/admit.rs",
+          "crates/behavior-core/src/migration/apply.rs",
+          "crates/behavior-core/src/migration/mod.rs",
+          "crates/behavior-core/src/migration/wire.rs",
+          "crates/behavior-core/src/testing.rs"
+        ],
+        "public_corpus": [
+          "crates/behavior-core/src/builder.rs",
+          "crates/behavior-core/src/eval/prepared.rs",
+          "crates/behavior-core/src/testing.rs",
+          "crates/behavior-store/src/commands.rs",
+          "crates/behavior-store/src/conformance.rs",
+          "crates/behavior-store/src/conformance/creation.rs",
+          "crates/behavior-store/src/documents.rs",
+          "crates/behavior-store/src/documents/candidate_memo.rs",
+          "crates/behavior-store/src/journal.rs",
+          "crates/behavior-store/src/lib.rs",
+          "crates/behavior-store/src/memory.rs",
+          "crates/behavior-store/src/muhash.rs",
+          "crates/behavior-store/src/recovery.rs",
+          "crates/behavior-store/src/replay.rs",
+          "crates/behavior-store/src/store.rs",
+          "crates/behavior-store/src/store/incremental/candidate.rs",
+          "crates/behavior-store/src/store/incremental/dependency.rs",
+          "crates/behavior-store/src/store/incremental/mod.rs",
+          "crates/behavior-store/src/store/initialization.rs",
+          "crates/behavior-store/src/store/replay_evidence.rs",
+          "crates/behavior-store/src/store/session.rs",
+          "crates/behavior-store/src/store/session/migration.rs",
+          "crates/behavior-verify/src/cache.rs",
+          "crates/behavior-verify/src/governance.rs",
+          "crates/behavior-verify/src/governance/semantic_proof.rs",
+          "crates/behavior-verify/src/governance/trusted.rs",
+          "crates/behavior-verify/src/governance/trusted/bundle_evidence.rs"
+        ],
+        "workspace": []
+      },
+      "test_results": {
+        "consumer": {
+          "failed": 0,
+          "ignored": 0,
+          "passed": 143,
+          "summaries": 31
+        },
+        "workspace": {
+          "failed": 0,
+          "ignored": 29,
+          "passed": 1798,
+          "summaries": 226
+        }
+      }
+    },
+    "migration-admission": {
+      "diagnostic_paths": 31,
+      "kernel_targets": 74,
+      "module_wire_pairs": 25,
+      "native_cases": 26225,
+      "packaged_cli_cases": 1400,
+      "scope_controls": 8,
+      "source": {
+        "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+        "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+      },
+      "structural_refusals": 26125
+    },
+    "replay-during-migration": {
+      "controls_rejected": 4,
+      "profiles": {
+        "0.7": {
+          "by_next_read": {
+            "genesis": 12,
+            "head": 33,
+            "incoming_at": 40,
+            "keys_at": 16,
+            "record": 73,
+            "record_for_data_replay": 69,
+            "record_shared": 47,
+            "removed_at": 52,
+            "version": 21,
+            "version_at": 217
+          },
+          "by_operation": {
+            "behavior": 240,
+            "data": 101,
+            "references": 174,
+            "snapshot": 2,
+            "transitions": 63
+          },
+          "interleavings": 580,
+          "scenarios": 13
+        },
+        "0.8": {
+          "by_next_read": {
+            "genesis": 12,
+            "head": 33,
+            "incoming_at": 40,
+            "keys_at": 16,
+            "record": 73,
+            "record_for_data_replay": 69,
+            "record_shared": 47,
+            "removed_at": 52,
+            "version": 21,
+            "version_at": 121
+          },
+          "by_operation": {
+            "behavior": 216,
+            "data": 77,
+            "references": 150,
+            "snapshot": 2,
+            "transitions": 39
+          },
+          "interleavings": 484,
+          "scenarios": 13
+        }
+      },
+      "total_interleavings": 1064
+    }
+  }
+}
