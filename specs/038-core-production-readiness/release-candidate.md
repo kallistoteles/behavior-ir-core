@@ -924,10 +924,10 @@ measurement uses the exact candidate on the intended host and storage.
 
 ## Finish the production release
 
-Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
-run. Preserve LegacySync, the original observation contract and the 65 ms p95 gate.
-The qualification kit now contains the endpoint compiled from the corrected tree.
-Run it on the intended deployment host. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay) · [Corrected kit](evidence/release-archived-uniqueness/qualification-kit.tar.xz)
+Use the selected source `02936f349569b0e466331d2ed6f23a57bb824734` and tree
+`d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b` for the next acceptance run. The matching qualification kit
+retains LegacySync, the original observations and the 65 ms p95 gate. Run it on
+the intended deployment host. [Selected deployment kit](evidence/release-patched-deployment/qualification-kit.tar.xz) · [Guest rehearsal](#guest-rehearsal-for-the-fixture-corrected-kit)
 
 | Open item | Evidence required to close it |
 | --- | --- |

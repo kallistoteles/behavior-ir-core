@@ -325,6 +325,29 @@ correspondence remain release gates.
 
 [Reproduction archive](evidence/release-genesis-journal-barriers/genesis-journal-barriers.tar.xz) · [Artifact manifest](evidence/release-genesis-journal-barriers/genesis-journal-barriers.json)
 
+## Recovery when the filesystem is full
+
+The probe uses the optimized libraries from candidate `02936f349569b0e466331d2ed6f23a57bb824734` and a
+private 4 MiB Linux tmpfs. Preallocating an ordinary file exhausts the
+available blocks. The actual kernel write then returns ENOSPC. Separate
+runs covered initialization, recovery support, event publication and
+response delivery for actions, refused invocations and migrations.
+
+Each of the two runs exercised 14 scenarios. Five scenarios
+wrote 4,096 bytes to a staging file before the kernel refused the next
+write. The Journal removed the staging file and left the failed publication
+absent. When support had already been published, its exact bytes remained.
+When delivery failed after commit, the published event remained intact and
+Session retained its original response for delivery to a fresh sink.
+
+After freeing the blocks, retries matched the original reply, head and full
+Journal inventory byte for byte. Fresh processes recovered the same results
+without appending. The recorded-result checker verified both syscall traces
+and rejected a changed error code. Physical interruption qualification on the
+intended ext4 storage remains open.
+
+[Native probe, raw writes and verification](evidence/release-journal-enospc/journal-enospc.tar.xz) · [Manifest](evidence/release-journal-enospc/manifest.json)
+
 ## Evidence from the deployment device
 
 For the interruption test in the [deployment runbook](../../docs/production.md#backup-restore-and-incident-procedure),

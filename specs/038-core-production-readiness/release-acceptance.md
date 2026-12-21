@@ -13,6 +13,8 @@ A clean rebuild from the published archive reproduced the four distribution file
 
 The selected kit matched all original products and recoveries in the guest rehearsal. 2 of five guest trials met the latency limit. [Selected kit and guest report](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
 
+The selected source reproduced initialization, publication and response recovery after actual kernel out-of-space write failures on a bounded private filesystem. [Storage-full recovery evidence](release-journal-publication.md#recovery-when-the-filesystem-is-full)
+
 ## Functional requirements
 
 | Requirement | Evidence for this candidate | What remains for acceptance |
