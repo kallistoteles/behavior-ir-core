@@ -277,3 +277,9 @@ from the same valid parent. The two schedules also produce distinct
 observations for fully computed keys. The archived replay profile and
 the new execution profile retain their respective schedules.
 [First failure in uniqueness checks](../release-conformance.md#uniqueness-and-first-failure-across-execution-modes)
+
+Cross-kind operation support has a checked serial-slot model and a
+source-bound projection for its shared filename, writer lock and typed
+reader. Native processes exercise competing action, observation and
+migration originals with the same ID on the corrected candidate.
+[One recovery ID across different operation kinds](../release-journal-publication.md#one-recovery-id-across-different-operation-kinds)

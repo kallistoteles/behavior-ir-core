@@ -354,3 +354,32 @@ projection refinements, and the complete P1–P8 argument.
 Process-interruption evidence comes from the test guest. Filesystem and storage
 survival must be qualified under the intended deployment interruption model.
 [Production release decision](release-candidate.md)
+
+## One recovery ID across different operation kinds
+
+The corrected release runs three pairs of competing public Session
+operations from the same exact v2 origin. The pairs combine a committing
+action, a noncommitting refusal and a schema migration. Both workers
+prepare their original responses before trying to retain the same
+operation ID. Each pair runs in both prescribed orders and in four
+schedules where both workers are released before either result is read.
+
+Across 18 trials, one worker retained its original support and the
+other received a backend refusal. A committing winner published one
+event. A refusal winner retained its observation at the original head.
+A fresh process delivered the winning response exactly, checked data and
+behavior replay and preserved the complete Journal inventory. Both
+original responses matched ordinary InMemory execution. Each final
+Journal matched the uncontended Journal for its winning operation.
+
+The frozen Store compiler capture checks that both typed support
+writers use the same filename under the Journal writer lock. Read
+errors refuse the attempt, an equal original can be retried, and the
+absent case alone calls the document writer. Five changed control
+routes were rejected. A fresh Lean kernel checked four serial-slot
+laws, including preservation of an occupied slot and exactly one
+installation for two distinct contenders in either order. The model
+applies after lock serialization and exact typed file decoding.
+Physical durability and whole P5 remain release obligations.
+
+[Reproduction archive](evidence/release-shared-recovery-id/shared-recovery-id.tar.xz) · [Artifact manifest](evidence/release-shared-recovery-id/shared-recovery-id.json)
