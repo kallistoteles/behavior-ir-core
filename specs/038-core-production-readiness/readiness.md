@@ -101,8 +101,9 @@ The audit verifies the uninterrupted release check and cross-checks its
 four assets against the earlier package and independent rebuild. It
 also rechecks the frozen guest workloads and restarts, downstream
 test results, snapshot recovery, the recorded ext4 interruption
-and disk-full results, the controlled lifecycle matrix, and the worker
-placement comparison.
+and disk-full results, the controlled lifecycle matrix, the [selected
+public coverage](coverage-index.md#public-callable-coverage-on-the-selected-source),
+and the worker placement comparison.
 
 Pass `--dist /path/to/candidate/dist` to compare an extracted
 distribution. Pass `--lean /path/to/lean` to recheck the 138

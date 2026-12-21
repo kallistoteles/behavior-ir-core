@@ -268,6 +268,19 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and load(lifecycle / "expected-release.json") == release_manifest,
             "Selected lifecycle recovery differs or has another scope")
 
+    public, public_manifest = open_packet(
+        evidence, work, "release-selected-execution-coverage", "public-coverage.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    public_result = json_check(
+        public, "review_public_coverage.py", ".",
+        str(evidence / "release-conformance/release-conformance-evidence.tar.xz"),
+        str(root / "coverage-release-candidate.json.gz"),
+    )
+    require(public_result == public_manifest["verification"] and
+            load(public / "release-manifest.json") == release_manifest,
+            "Selected public coverage differs or uses another release")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -331,6 +344,9 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
                                     "delivery_failures", "exact_original_files", "exact_reports",
                                     "changed_reply_rejected")},
         },
+        "selected_public_coverage": {key: public_result[key] for key in
+                                     ("exact_cases", "directly_exercised_callables", "inventory_callables",
+                                      "catalog_sources", "schemas", "families", "controls_rejected")},
         "guest_worker_placement": {
             "p95_ns": [row["p95_ns"] for row in placement["trials"]],
             "placement_screen_met": placement["placement_screen_met"],

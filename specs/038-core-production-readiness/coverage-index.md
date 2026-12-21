@@ -1,14 +1,14 @@
 # Core038 source and schema inventory
 
-## Frozen release candidate
+## Earlier frozen release candidate
 
-The catalog now binds the exact measured release tree to 71 Rust source files,
+The earlier catalog binds the exact measured release tree to 71 Rust source files,
 19 schemas, and 15 semantic and interface families. The optimized default
 build's 70 Core, Store and Verify source paths all match. The accompanying
 comparison binds 433 complete public CLI cases to the same candidate.
-[Current candidate catalog](coverage-release-candidate.json.gz) · [Conformance evidence](release-conformance.md)
+[Earlier catalog](https://github.com/kallistoteles/behavior-ir-core/blob/5f00c796c252ff1fbb87818e8d31343ad3f8d176/specs/038-core-production-readiness/coverage-release-candidate.json.gz) · [Conformance evidence](release-conformance.md)
 
-The active catalog contains the corrected `record.rs` binding and
+That catalog contains the corrected `record.rs` binding and
 the refreshed declarations from the archived reproduction. Rechecking
 against source `5d4e3c5a577e` matched all 71 Rust files and 19 schemas.
 [Compiler-wide change audit](release-conformance.md#compiler-wide-impact-of-the-archived-replay-correction)
@@ -23,15 +23,31 @@ Per-construct outcomes and applicable source correspondence remain open.
 
 ## Selected source inventory
 
-The rebuilt selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` was checked against the prior
-catalog. Its inventory includes 71 Rust paths, 19 schemas and 56 linked
-Rust paths. The selected tree changed one cataloged file,
-`crates/behavior-store/src/memory.rs`. The built CLI dependency records
-name 70 Core, Store and Verify source files. The archive retains their
-exact digests and the catalog comparison. Full per-construct
-correspondence remains a release requirement.
+The current catalog was regenerated from selected source
+`3c5e126609f2c3785505667619fb3a4cffbfa5df`. The pinned Rust scanner parsed
+all 71 files and located 2,016 callable declarations. The source and
+declaration locations changed only in `behavior-store/src/memory.rs`.
+All 19 schema and 56 linked Rust file bindings matched the previous
+catalog. The 30 research contract links retain their prior provenance.
+[Selected inventory](coverage-release-candidate.json.gz) · [Selected source and consumer record](evidence/release-selected-consumer/selected-consumer.tar.xz)
 
-[Selected source and consumer record](evidence/release-selected-consumer/selected-consumer.tar.xz)
+## Public callable coverage on the selected source
+
+The exact selected package and its instrumented build matched all 433
+archived public cases, 122 generated replays, and two side records. In
+total, 1,112 exact output streams matched. The profile of each case
+includes its follow-up replay when present. Positive entry counts bind
+these cases to 1,035 compiled symbols at 997 distinct callable
+declarations across 42 files. The links include 48 declarations in
+`invocation.rs` and nine in `invocation/replay.rs`. The individual counts
+sum to the merged coverage report.
+
+The verifier rejects an altered original result and a changed case entry
+count. The callable links document execution and exact external case
+results. Branch coverage, complete per-construct outcomes and
+applicable source proofs remain open under T016 and T047.
+
+[Callable and case records](evidence/release-selected-execution-coverage/public-coverage.tar.xz) · [Artifact manifest](evidence/release-selected-execution-coverage/manifest.json)
 
 ## Execution coverage of the frozen candidate
 
