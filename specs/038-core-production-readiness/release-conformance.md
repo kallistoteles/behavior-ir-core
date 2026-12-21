@@ -866,3 +866,37 @@ so identical outputs appear once. After unpacking, run
 `python3 -B verify.py capture`.
 
 [Reproduction archive](evidence/release-compiler-impact/release-compiler-impact.tar.gz) · [Artifact manifest](evidence/release-compiler-impact/release-compiler-impact.json)
+
+## Derived values and their observed reads
+
+The Core evaluator memoizes a derived value and its local reads under
+the resolved definition, encoded arguments and evaluation phase. On
+reuse it translates the retained reads using the current caller's
+parameter mapping. A nested call maps the reads into the enclosing
+frame before returning either success or an evaluation error. A
+failed body contributes the reads it performed and creates no
+successful cache entry.
+
+Sixteen complete public records across profiles 0.7 and 0.8 passed
+independent result and observation checks and exact replay. Equal
+arguments at distinct aliases produced both caller reads with one
+derived result for each definition. The before and after phases
+preserved separate entries even when the write kept the same value.
+The failing body retained its reads. The short-circuited body did
+no work.
+
+The original release refused the records from two separately compiled
+changes in both profiles. One retained the numeric value and omitted
+the second alias's read. The other retained the action result and
+write but collapsed the derived entries across phases. All four
+records were rejected by public replay.
+
+Seven Lean statements passed fresh kernel replay. The model relates
+nested parameter renaming, exact reads on cache reuse, frame
+observations on error and phase-separated entries. The frozen compiler
+projection rejected six changed control paths. The cache model assumes
+exact results and local reads for the matching definition and arguments.
+Full typed evaluation, representation and whole-observation composition
+remain open under P2 and P6.
+
+[Reproduction archive](evidence/release-derived-read-correspondence/derived-read-correspondence.tar.xz) · [Artifact manifest](evidence/release-derived-read-correspondence/derived-read-correspondence.json)

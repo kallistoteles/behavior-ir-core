@@ -263,3 +263,9 @@ The corresponding native fixture covers both profiles across checked
 reuse, removal fallback, refused publication and Journal reopen.
 The whole-native P3 and P8 obligations remain open.
 [Composed validation and carry](../release-prepared-views.md#composed-validation-and-carry)
+
+The derived memo route now has a checked read-attribution model and
+frozen compiler projection. The public CLI rejects the separately
+compiled alias-read and phase-loss controls. Completeness of the typed
+body result and its reads remains an input relation for the model.
+[Derived values and observed reads](../release-conformance.md#derived-values-and-their-observed-reads)
