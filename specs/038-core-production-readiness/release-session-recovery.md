@@ -60,3 +60,32 @@ and equality behavior as explicit premises. Complete P3/P4/P6/P7
 composition and device interruption qualification remain open.
 
 [Reproduction archive](evidence/release-recovery-provenance/recovery-provenance.tar.gz) · [Artifact manifest](evidence/release-recovery-provenance/recovery-provenance.json)
+
+## Core checks before reusing a retained invocation
+
+The continuation of the Store provenance evidence follows the Core helper on
+corrected source `5d4e3c5a577e`. A locked optimized compiler capture binds
+the checked bodies, which agree byte for byte with their earlier captured
+versions. The native reader checked 384 hint cases, 128 post-validation
+dispatch cases and 1,024 invocation check cases.
+
+| Boundary | Checked behavior |
+| --- | --- |
+| Eligibility | The checked result belongs to the exact private epoch, admitted program source and complete parsed request. A creation operation prevents reuse, so execution can re-observe whether the identity was previously used. |
+| Inner decision | A retained invocation miss calls the ordinary evaluator. Live Store validation can re-evaluate at the supplied prepared parent. All three routes compare the complete reproduced decision with the original inner record. |
+| Complete invocation | The direct check admits only the current command profile and a strict evaluated action record without decode evidence. It checks the complete reproduced invocation before comparing detached diagnostics. Either disagreement is returned as an error. |
+
+Fifteen prepared evaluation tests passed on the same release source. The tests
+include native counters for the exact-epoch route and ordinary fallback for a
+different epoch, request or source metadata. Six altered compiler routes
+were rejected. Eight companion statements passed a fresh Lean 4.30 kernel
+replay, including the requirement to compare complete decisions regardless
+of producer and the order of response and diagnostics errors.
+
+The post-validation dispatch check starts after the request and execution
+profile are selected. The checked routes use the named contracts of the
+ordinary and prepared evaluations, JSON and byte comparisons, and private
+epoch storage. General P3/P6 composition and the separate deployment gates
+remain open.
+
+[Reproduction archive](evidence/release-core-retained-reuse/core-retained-reuse.tar.gz) · [Artifact manifest](evidence/release-core-retained-reuse/core-retained-reuse.json)
