@@ -31,6 +31,11 @@ The latest guest result for the selected build was:
 
 [Selected-candidate guest receipt](evidence/release-backend-predecessor-deployment/report.json) · [Matched staging-sync comparison](release-candidate.md#matched-staged-file-synchronization-comparison)
 
+The selected build also passed all 16 controlled action and migration
+recovery schedules at 256 objects, with faults at the 1, 8, 32 and 128
+operation points. Each fresh process recovered the original reply and
+left the Journal inventory intact. [Selected-source lifecycle matrix](release-deployment-lifecycle.md#composed-failure-runs-on-the-selected-candidate)
+
 1. Run the five frozen trials on the intended host. If a trial misses,
    use its measured phases to target the work responsible for the miss.
 2. On the intended storage configuration, complete the interruption and
@@ -96,7 +101,8 @@ The audit verifies the uninterrupted release check and cross-checks its
 four assets against the earlier package and independent rebuild. It
 also rechecks the frozen guest workloads and restarts, downstream
 test results, snapshot recovery, the recorded ext4 interruption
-and disk-full results, and the worker placement comparison.
+and disk-full results, the controlled lifecycle matrix, and the worker
+placement comparison.
 
 Pass `--dist /path/to/candidate/dist` to compare an extracted
 distribution. Pass `--lean /path/to/lean` to recheck the 138

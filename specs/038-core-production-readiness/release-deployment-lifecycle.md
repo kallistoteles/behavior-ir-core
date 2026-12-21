@@ -521,6 +521,35 @@ original file, command and recovery comparisons.
 
 [Large-population fault and recovery archive](evidence/release-large-lifecycle/large-lifecycle.tar.xz) · [Manifest](evidence/release-large-lifecycle/manifest.json)
 
+## Composed failure runs on the selected candidate
+
+The selected source repeated all 16 controlled action and migration
+recovery schedules with 256 objects on guest ext4. The original harnesses
+exercise publication refusal and lost acknowledgement at the 1, 8, 32 and
+128 operation points. Fresh processes recover the original replies and
+repeat exact history and command checks.
+
+The run verified 700 events, 708 command occurrences and 32 performed
+delivery failures. After each restart, the Journal inventory matched
+its state before restart. Across all schedules, 1,552 original files
+matched the archived predecessor byte for byte. All 32 operation and
+recovery reports matched after masking just the listed duration values.
+The verifier rejected a changed reply binding.
+
+| Route at the 128 operation point | Publication fault | Session recovery (s) | Full restart process (s) |
+| --- | --- | ---: | ---: |
+| Action | Refusal | 2.87 | 14.67 |
+| Action | Lost acknowledgement | 2.83 | 14.22 |
+| Migration | Refusal | 3.16 | 14.91 |
+| Migration | Lost acknowledgement | 3.14 | 14.40 |
+
+Each timing is a single guest observation. The full restart process
+includes setup, replay, reconciliation and delivery checks. The intended
+deployment environment still requires the five resident p95 trials and
+interrupted-write recovery qualification.
+
+[Selected-source archive](evidence/release-selected-large-lifecycle/selected-large-lifecycle.tar.xz) · [Artifact manifest](evidence/release-selected-large-lifecycle/manifest.json) · [Original baseline](evidence/release-large-lifecycle/manifest.json)
+
 ## Noncommitting recovery across retained history
 
 The corrected release libraries recovered 48 original observations in

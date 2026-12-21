@@ -218,7 +218,7 @@ def check_full_release(evidence, work, subject, package, release_manifest):
             "test_counts": counts, "exact_distribution_assets": len(assets)}
 
 
-def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
+def check_supplemental(root, work, subject, endpoint, release_manifest, lean, inspect_images):
     evidence = root / "evidence"
     consumer, manifest = open_packet(
         evidence, work, "release-selected-consumer", "selected-consumer.tar.xz",
@@ -257,6 +257,16 @@ def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
     pressure = json_check(cuts / "enospc", "audit.py")
     require(pressure == manifest["space_exhaustion"] and pressure["source"] == subject,
             "Guest storage-full evidence differs")
+
+    lifecycle, lifecycle_manifest = open_packet(
+        evidence, work, "release-selected-large-lifecycle", "selected-large-lifecycle.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    baseline = evidence / "release-large-lifecycle/large-lifecycle.tar.xz"
+    lifecycle_result = json_check(lifecycle, "review.py", ".", "--baseline", str(baseline))
+    require(lifecycle_result == lifecycle_manifest["verification"] and lifecycle_result["guest_only"]
+            and load(lifecycle / "expected-release.json") == release_manifest,
+            "Selected lifecycle recovery differs or has another scope")
 
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
@@ -316,6 +326,10 @@ def check_supplemental(root, work, subject, endpoint, lean, inspect_images):
             "ext4_images_rechecked": inspect_images,
             "enospc_scenarios_per_run": pressure["attempts_per_run"],
             "enospc_runs": pressure["native_runs"],
+            "selected_lifecycle": {key: lifecycle_result[key] for key in
+                                   ("restart_processes", "verified_events", "command_occurrences",
+                                    "delivery_failures", "exact_original_files", "exact_reports",
+                                    "changed_reply_rejected")},
         },
         "guest_worker_placement": {
             "p95_ns": [row["p95_ns"] for row in placement["trials"]],
@@ -375,7 +389,9 @@ def run(root, dist=None, lean=None, inspect_images=False):
             subprocess.run(["bash", "check.sh"], cwd=pack,
                            env=dict(os.environ, PATH=str(lean.resolve().parent) + ":" + os.environ["PATH"]),
                            check=True, stdout=subprocess.DEVNULL, timeout=120)
-        supplemental = check_supplemental(root, work, subject, verified["endpoint"], lean, inspect_images)
+        supplemental = check_supplemental(
+            root, work, subject, verified["endpoint"], release_manifest, lean, inspect_images,
+        )
         require(supplemental["downstream"]["cli_sha256"] ==
                 published["asset_hashes"]["dist/behavior-0.16.0-x86_64-linux-musl"],
                 "Consumer tested a different distribution executable")
