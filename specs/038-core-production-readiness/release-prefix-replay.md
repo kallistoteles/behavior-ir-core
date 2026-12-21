@@ -595,3 +595,26 @@ occurrence model. The compiled run supplements the source checks
 with restored and continued histories. Complete native P6/P7
 correspondence remains open.
 [Reproduction archive](evidence/release-restored-command-pages/restored-command-pages.tar.xz) · [Artifact manifest](evidence/release-restored-command-pages/restored-command-pages.json)
+
+## Pinned replay during a concurrent schema migration
+
+A cooperating Journal process published the original position-6
+migration while a separate reader replayed the older fixed prefix.
+The migration renamed two live reference edges from `Order.customer`
+to `Order.buyer`. On each wire profile, the native harness scheduled
+the writer immediately before every backend read in each normal trace.
+
+The 1064 runs cover data, behavior,
+reference-index and transition replay over three intervals, including
+an empty interval, and snapshot verification. The 0.7 profile ran
+580 schedules and the 0.8 profile ran
+484. Each operation returned the complete
+original result. The reader subsequently saw the new head and the
+exact earlier history reference. The Journal retained its original
+prefix files and added only the exact archived migration event.
+
+The evidence exercises one legal append under the ordinary Journal
+storage premises. Whole-source P7 correspondence and deployment-device
+qualification remain open.
+
+[Reproduction archive](evidence/release-replay-during-migration/replay-during-migration.tar.xz) · [Artifact manifest](evidence/release-replay-during-migration/replay-during-migration.json)
