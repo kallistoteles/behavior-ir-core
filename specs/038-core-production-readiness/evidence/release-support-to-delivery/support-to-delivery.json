@@ -1,0 +1,549 @@
+{
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "candidate_release_manifest": {
+    "bytes": 1336,
+    "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+  },
+  "earlier_protocol": {
+    "bytes": 6631,
+    "sha256": "f841854367e84c9259fac4ee04e2fede8e586f87a1ad88ebe44e1584a93fa860"
+  },
+  "checks": {
+    "action_delivery_outcomes": {
+      "flush failed": 108,
+      "partial write": 108,
+      "quarantined": 104,
+      "ready": 4,
+      "support rejected": 36
+    },
+    "capture": {
+      "bytes": 4998320,
+      "sha256": "46d45b1fcbb5c257b4e2d5aef8902c4a40687207fdf82f456b856a8af02528b3"
+    },
+    "observations": [
+      {
+        "no_store_commit": true,
+        "saved_first": false,
+        "trace": [
+          "openScope",
+          "validateID",
+          "readArchivedParent",
+          "captureProvenance",
+          "pinObservationID",
+          "setStatus",
+          "persistSupport",
+          "closeScope",
+          "openScope",
+          "validateID",
+          "readArchivedParent",
+          "captureProvenance",
+          "pinObservationID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "closeScope"
+        ]
+      },
+      {
+        "no_store_commit": true,
+        "saved_first": true,
+        "trace": [
+          "openScope",
+          "validateID",
+          "readArchivedParent",
+          "captureProvenance",
+          "pinObservationID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "closeScope"
+        ]
+      }
+    ],
+    "refusals": [
+      {
+        "context": false,
+        "result": "SESSION_NO_PENDING",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_NOT_PREPARED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_NOT_PREPARED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_NOT_PREPARED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_OPERATION_ID_MISMATCH",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_OBSERVATION_MISSING",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_OPERATION_ID_INVALID",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "original-provenance-error",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "closeScope"
+        ]
+      },
+      {
+        "context": false,
+        "result": "SESSION_HISTORY_MOVED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "pinActionID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "attemptCommit",
+          "closeScope",
+          "openScope",
+          "beforeHead",
+          "writeStatus"
+        ]
+      },
+      {
+        "context": false,
+        "result": "before-head-error",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "pinActionID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "attemptCommit",
+          "closeScope",
+          "openScope",
+          "beforeHead",
+          "writeStatus"
+        ]
+      },
+      {
+        "context": false,
+        "result": "original-store-error",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "pinActionID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "attemptCommit",
+          "closeScope",
+          "openScope",
+          "beforeHead",
+          "writeStatus",
+          "freeze",
+          "storeCommit"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_NO_PENDING",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_NOT_PREPARED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_NOT_PREPARED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_NOT_PREPARED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_OPERATION_ID_MISMATCH",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_OBSERVATION_MISSING",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_OPERATION_ID_INVALID",
+        "trace": [
+          "openScope",
+          "validateID",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "original-provenance-error",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "closeScope"
+        ]
+      },
+      {
+        "context": true,
+        "result": "SESSION_HISTORY_MOVED",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "pinActionID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "attemptCommit",
+          "closeScope",
+          "openScope",
+          "beforeHead",
+          "writeStatus"
+        ]
+      },
+      {
+        "context": true,
+        "result": "before-head-error",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "pinActionID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "attemptCommit",
+          "closeScope",
+          "openScope",
+          "beforeHead",
+          "writeStatus"
+        ]
+      },
+      {
+        "context": true,
+        "result": "original-store-error",
+        "trace": [
+          "openScope",
+          "validateID",
+          "captureProvenance",
+          "pinActionID",
+          "setStatus",
+          "persistSupport",
+          "setStatus",
+          "attemptCommit",
+          "closeScope",
+          "openScope",
+          "beforeHead",
+          "writeStatus",
+          "freeze",
+          "storeCommit"
+        ]
+      }
+    ],
+    "retry_deliveries": [
+      {
+        "already": false,
+        "context": false,
+        "outcome": "ready",
+        "sink": "ok"
+      },
+      {
+        "already": false,
+        "context": false,
+        "outcome": "partial write",
+        "sink": "write_error"
+      },
+      {
+        "already": false,
+        "context": false,
+        "outcome": "flush failed",
+        "sink": "flush_error"
+      },
+      {
+        "already": true,
+        "context": false,
+        "outcome": "ready",
+        "sink": "ok"
+      },
+      {
+        "already": true,
+        "context": false,
+        "outcome": "partial write",
+        "sink": "write_error"
+      },
+      {
+        "already": true,
+        "context": false,
+        "outcome": "flush failed",
+        "sink": "flush_error"
+      },
+      {
+        "already": false,
+        "context": true,
+        "outcome": "ready",
+        "sink": "ok"
+      },
+      {
+        "already": false,
+        "context": true,
+        "outcome": "partial write",
+        "sink": "write_error"
+      },
+      {
+        "already": false,
+        "context": true,
+        "outcome": "flush failed",
+        "sink": "flush_error"
+      },
+      {
+        "already": true,
+        "context": true,
+        "outcome": "ready",
+        "sink": "ok"
+      },
+      {
+        "already": true,
+        "context": true,
+        "outcome": "partial write",
+        "sink": "write_error"
+      },
+      {
+        "already": true,
+        "context": true,
+        "outcome": "flush failed",
+        "sink": "flush_error"
+      }
+    ],
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    }
+  },
+  "control": {
+    "actual_source_difference_rejected": true,
+    "observed_retained_response": "empty"
+  },
+  "kernel": "Fresh kernel accepted SupportRule.capturedComposition and 25 dependent declarations",
+  "expected_type": "'SupportRule.capturedComposition' does not depend on any axioms",
+  "archive": {
+    "bytes": 391036,
+    "sha256": "579654371ac984e7894fbb152a527ee3bfc17be4b1859fcf99715e8e7ef4b2a6"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 789,
+      "sha256": "098024cbb0637dacb4eb8b5fef43e2e9beb242b3bff6e88a0e3cc3e7231e2056"
+    },
+    "capture.py": {
+      "bytes": 5162,
+      "sha256": "a21b0a75df11ab0906f47566914f762bf34ca27312adc6823c9409e89034c438"
+    },
+    "check.py": {
+      "bytes": 14143,
+      "sha256": "bd8cab35446007a7a072965d774e066cef569a709cba54799409eb682d829f5e"
+    },
+    "support.py": {
+      "bytes": 12282,
+      "sha256": "e986a0e064bf9932cbf01cd77c96ca3cfeedc02fd00bd636a7cf1e5309fe9d4e"
+    },
+    "control.py": {
+      "bytes": 1322,
+      "sha256": "55accc71ac21546fcf69454a486d482b0e7c34a22fb1f3c2ae70f9feab5cac6b"
+    },
+    "control.json": {
+      "bytes": 89,
+      "sha256": "50399d1600c64b40277f1d9e671b66cc224987cc883ef2f0c0d89660b269a035"
+    },
+    "reproduce.py": {
+      "bytes": 2223,
+      "sha256": "01417f58ad69fbaba720aba326f8c6eb298083fe14026271476417e71372236c"
+    },
+    "checks.json": {
+      "bytes": 7804,
+      "sha256": "87552edc735446a2a801107de0384fb376c8098d7c8dd3075fe7fcb0254773cc"
+    },
+    "previous-evidence.json": {
+      "bytes": 6631,
+      "sha256": "f841854367e84c9259fac4ee04e2fede8e586f87a1ad88ebe44e1584a93fa860"
+    },
+    "previous/delivery/scope-with-format.json": {
+      "bytes": 2134,
+      "sha256": "b2e104ece79c1e99a59ee80142bc8efc8ea592c377f396e68ace7bc59ee62e33"
+    },
+    "current-session.rs": {
+      "bytes": 39443,
+      "sha256": "b10d589d56bf9e6136dd70a76ddddf7f74f639ced33b708bf98b0edf656f625f"
+    },
+    "changed-session.rs": {
+      "bytes": 39443,
+      "sha256": "cf8c9fafd881ed49ec9cb76d7a76d03cdea5faaefb98ed9e9b5cb062dc4d893f"
+    },
+    "current.llbc": {
+      "bytes": 4998320,
+      "sha256": "46d45b1fcbb5c257b4e2d5aef8902c4a40687207fdf82f456b856a8af02528b3"
+    },
+    "current-receipt.json": {
+      "bytes": 2711,
+      "sha256": "98a068da321f80974e90d8dd426c7e52bde9e9a7faa754f60e65211ffba9a019"
+    },
+    "current.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current.stderr": {
+      "bytes": 1717,
+      "sha256": "e916f7c5d7ae7e8219eb0ee75c18911156752c5e919b15c2d65798ceaf604a87"
+    },
+    "changed.llbc": {
+      "bytes": 5015867,
+      "sha256": "16a68da705c19d74b4d37429ca4bebfe8a8565df09d35fb21016bcfc8566d7e7"
+    },
+    "changed-receipt.json": {
+      "bytes": 2742,
+      "sha256": "c9f6536001ad00164846b4fdde032983ed4eedb6726c2b5dc55b62cf93d30db0"
+    },
+    "changed.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "changed.stderr": {
+      "bytes": 700,
+      "sha256": "5b071ffd6402b7246526090651fefe5f637957d19df0b83a9536d9cfa02b8b3d"
+    },
+    "CapturedSupport.lean": {
+      "bytes": 1821,
+      "sha256": "7b9712b798a0559135d4297cb161c93554f2088c51bd0cfaaf2a24d48334cdb2"
+    },
+    "SupportRule.lean": {
+      "bytes": 547,
+      "sha256": "2c0ab1d564002b98776efbedb638c9e674f88fb2f76bb01725a92ada51a0b789"
+    },
+    "Expectations.lean": {
+      "bytes": 363,
+      "sha256": "4f1dbf492c436396491acb7934c7e3654898871f3338517ba56bc45c069bfde3"
+    },
+    "Kernel.lean": {
+      "bytes": 1907,
+      "sha256": "f3174c5af43a1a4ed26904140a6f8958fd590b6a543e297f03a4e276343d9b27"
+    },
+    "expectations.log": {
+      "bytes": 64,
+      "sha256": "9efa6c185d17109d3e1aa9d8f964cc49894e7dc4599a68055ada407adf0e3e8d"
+    },
+    "kernel.log": {
+      "bytes": 84,
+      "sha256": "6ec52b4a7cd6e01a778557e5e24a45d2fd05ef0a567f1b9e7a304123a337270d"
+    },
+    "wrong-proof.log": {
+      "bytes": 428,
+      "sha256": "8f17875b72181dbee713959ad428fe62d9d7675b802ec14040cc0ea9ad2109c8"
+    },
+    "replay/attempt/read_attempt.py": {
+      "bytes": 11132,
+      "sha256": "5e3904efe94e8d20002e5a16986862e63d5965646abdefd73ba238f7a62e7b9d"
+    },
+    "replay/attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "replay/delivery/check_delivery.py": {
+      "bytes": 12460,
+      "sha256": "4601ca0cbb0a785d9de5c8da8cf0eb61ebe1774abea74e140875f4cf46ef7691"
+    },
+    "replay/history/read_history.py": {
+      "bytes": 10857,
+      "sha256": "608a1be0b5bd3adf828089837a4426da058a5f1cae6bf1f16c50320434b1fd8e"
+    },
+    "replay/preparation/read_preparation.py": {
+      "bytes": 18368,
+      "sha256": "113be6cccb12837f8c2e324c64c4eccd073e9cc5dc135cec3e45bb8194e94aa9"
+    },
+    "replay/recovery-scoped/read_recovery.py": {
+      "bytes": 17382,
+      "sha256": "042887d4fac962e275233f8ef6dd1bbd1a67fb6ff40545df7cbaf021a545fbf5"
+    }
+  }
+}

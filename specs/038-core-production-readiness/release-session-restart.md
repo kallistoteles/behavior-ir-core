@@ -155,3 +155,33 @@ boundary results. The complete support-publication and recovery path,
 P4 and P6 composition across all profiles, and deployment qualification
 remain open.
 [Reproduction archive](evidence/release-acceptance-to-delivery/acceptance-to-delivery.tar.xz) · [Artifact manifest](evidence/release-acceptance-to-delivery/acceptance-to-delivery.json)
+
+## Recovery support before commit on the corrected candidate
+
+A single strict extraction connects `commit_with_recovery` to the actual
+captured commit and delivery functions. The checker validates the support
+record's operation ID, original parent, bundle, response, context and
+provenance at the backend boundary. When persistence reports success,
+the same Session record continues into commit. When it reports failure,
+the checker verifies that the Store commit route has no call, the
+operation ID stays pinned and the original pending material stays intact.
+
+The capture passed 324 composed delivery cases and 36 cases with failed
+support persistence. A further 22 cases exercised front-door refusals,
+provenance errors, stale or unavailable heads and Store errors. Four
+sequences ran an initial support failure, a rejected different-ID
+attempt and a successful retry with the same support. Their 12 delivery
+checks preserved the original response and receipt. The two
+noncommitting retention sequences saved the original observation
+without issuing a Store commit.
+
+A separately recompiled control with an empty retained response was
+rejected at the support boundary. A fresh Lean kernel checked the
+captured completion and continuation table against its expected rule
+and rejected a substituted proof.
+
+The inputs include named results from the backend, provenance and sink.
+The actual Journal's related support retry schedules are recorded
+separately. Full P4–P6 correspondence and interruption qualification on
+deployment storage remain open.
+[Journal retry schedules](release-journal-publication.md#completing-a-retained-support-barrier-on-retry) · [Reproduction archive](evidence/release-support-to-delivery/support-to-delivery.tar.xz) · [Artifact manifest](evidence/release-support-to-delivery/support-to-delivery.json)
