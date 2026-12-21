@@ -151,3 +151,44 @@ map and set iteration and a valid memo for the same query instance.
 General dependency and complete P3 correspondence remain open.
 
 [Reproduction archive](evidence/release-selected-count/selected-count.tar.gz) · [Artifact manifest](evidence/release-selected-count/selected-count.json)
+
+## Prepared view carry after publication
+
+The corrected action route builds raw and typed rows from the same
+bound and created values. Row templates use the matching parent facts
+and simultaneous creations for positive reference checks. Installation
+requires the exact parent generation. It writes the raw child rows,
+invalidates old templates for edited keys, installs the typed rows and
+fresh templates, then switches to the child's generation.
+
+The Store applies the carry only after the backend reports an applied
+commit. It matches the accepted child and cached parent and requires
+unique ownership of both updated views. It discards the cache on a
+failed prepared update. It clears the old checked result before
+updating Store facts and installs the new identity last. A retained
+old slot can answer a lookup only for its exact identity. Obtaining
+its prepared view also requires the same facts owner.
+
+The model establishes raw and typed encoding agreement and preservation
+of row content and positive existence observations for retained templates.
+The prepared child and the Store's written rows agree when the extra
+prepared entries are unchanged bound rows. The model also checks
+template invalidation, stale generation refusal and exact history
+lookup even when the underlying row content stays equal. Eight Lean
+statements and two independent expected types passed. Twelve captured
+compiler bodies were bound and ten changed compiler controls were rejected.
+
+The external fixture compared complete decisions, facts and fields across
+14 sequential successful operations and two refusals in profiles 0.7
+and 0.8. The fixtures include retaining an untouched reference,
+simultaneous target creation and retargeting, removal of an optional
+reference, and a no-op which still advances the private generation.
+All 42 attempts to apply a foreign, reapplied or sibling child were
+refused. The 24 corrected Store reuse tests also passed.
+
+The model requires exact parent and committed write representations.
+Template observations are modeled through row content and positive
+presence. Full template traces, general observation composition and
+the complete P3 relation remain open.
+
+[Reproduction archive](evidence/release-prepared-carry/prepared-carry.tar.gz) · [Artifact manifest](evidence/release-prepared-carry/prepared-carry.json)

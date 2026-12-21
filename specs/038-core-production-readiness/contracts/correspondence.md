@@ -248,3 +248,10 @@ count, parent observation and ordinary fallback relation under exact
 typed keys and the matching parent memo. The general representation
 relations and full P3 composition remain open.
 [Direct-selection count and observations](../release-prepared-views.md#exact-direct-selection-count-and-observations)
+
+The corrected carry now has a model and compiled path checks for coherent
+raw and typed overlays, changed-template invalidation, positive reference
+presence and fresh generation after an applied publication. Exact common
+edit representations and the full observation and backend relations
+remain separate P3 premises.
+[Prepared view carry](../release-prepared-views.md#prepared-view-carry-after-publication)
