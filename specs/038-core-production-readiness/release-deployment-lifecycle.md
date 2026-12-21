@@ -560,3 +560,29 @@ This exercises a published approval policy through recovery and
 continuation. It supplies composition evidence for the frozen
 candidate. Whole-source correspondence and device interruption
 qualification remain open.
+
+## Upgrade rehearsal from the published v0.16.0
+
+The official v0.16.0 tag points to `63a8c164523275e06ac1d7dc5330db4a899c9d99`. The
+candidate package also reports engine version 0.16.0 and identifies
+its source as `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. The two official
+and candidate CLI executable digests are recorded in the archive.
+[Published v0.16.0 release](https://github.com/kallistoteles/behavior-ir-core/releases/tag/v0.16.0)
+
+The native engine compiled from tagged source produced nine events
+and four migrations across wire 0.4 through 0.8. The corrected
+candidate took its exact Store export, checked the original prefix
+in memory, then restored it into a private Journal. It recovered
+all twelve original invocations and four migration observations
+and preserved both command occurrences. The official and candidate
+CLIs matched the original replay replies for every invocation.
+
+The first candidate continuation matched the tagged ordinary Store's
+original response, event and head. A new process recovered that
+response without appending and replayed all ten events. All eleven
+historical Journal files were preserved. A wrong independently
+expected head stopped validation before the destination Journal
+was created. This rehearsal covers the exercised operations and
+policy. The production acceptance matrix retains the deployment
+and whole-source requirements.
+[Reproduction archive](evidence/release-published-016-upgrade/published-016-upgrade.tar.xz) · [Artifact manifest](evidence/release-published-016-upgrade/published-016-upgrade.json)

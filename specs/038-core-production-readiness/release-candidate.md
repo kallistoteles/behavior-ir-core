@@ -60,8 +60,10 @@ python3 -B verify.py behavior-core-0.16.0-candidate-5d4e3c5a577e-linux-x86_64.ta
   --published-checksums SHA256SUMS
 ```
 
-The acceptance matrix governs promotion of this candidate. The earlier
-v0.16.0 tag still identifies the published source associated with it.
+The acceptance matrix governs promotion of this candidate. The
+published v0.16.0 tag resolves to `63a8c164523275e06ac1d7dc5330db4a899c9d99`.
+Use the commit qualifier to distinguish the candidate package.
+[Upgrade from the published v0.16.0](release-deployment-lifecycle.md#upgrade-rehearsal-from-the-published-v0160)
 
 ## Reproduce the candidate
 
