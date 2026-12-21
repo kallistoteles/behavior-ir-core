@@ -13,6 +13,28 @@ the refreshed declarations from the archived reproduction. Rechecking
 against source `5d4e3c5a577e` matched all 71 Rust files and 19 schemas.
 [Compiler-wide change audit](release-conformance.md#compiler-wide-impact-of-the-archived-replay-correction)
 
+## Execution coverage of the frozen candidate
+
+The instrumented build reproduced all 433 original CLI cases, 122
+follow-up replays and 2 host records. Each result
+also matched the exact shipped-candidate bytes. The separately
+instrumented workspace and consumer runs passed 1798
+and 143 tests respectively.
+
+LLVM mapped 69 of the inventoried Rust files in
+the public corpus, 69 in the wider workspace export,
+33 in the separate Core unit export, and
+69 in the external consumer suite. Separating the Core
+unit export resolved LLVM's counter mismatch in the joint export.
+The public corpus recorded zero executed regions in 27 mapped
+files. The native suites exercise Session, publication and history
+routes outside that CLI corpus. The result lists per-file coverage and
+which files were unmapped or unexecuted for each of the 15 families.
+
+The counters record execution. The per-construct original observations
+and whole-source correspondence of T016 and T047 remain open.
+[Reproduction archive](evidence/release-execution-coverage/execution-coverage.tar.xz) · [Artifact manifest](evidence/release-execution-coverage/execution-coverage.json)
+
 ## Earlier merged runtime and tested combined tree
 
 The source scan of merged runtime 395c6fc2296c reproduces the previous PR 46 catalog. The combined tree b760632c3e56 was separately scanned against the same pinned generator. Its two changed catalog source bindings are the Journal implementation and integration test. The syntax and schema catalog carries no whole-Core certification. [Stage 206 evidence](evidence/release-audit206/archive-index.json) · [Readiness audit](status-206-current-release-audit.md)

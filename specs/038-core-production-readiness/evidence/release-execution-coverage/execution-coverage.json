@@ -1,0 +1,173 @@
+{
+  "archive": {
+    "bytes": 309868,
+    "sha256": "e38676e8851c7521d37da4e4b4e8c4c34c30f72846da20a2719e07446bd0cbb8"
+  },
+  "candidate_release_manifest": {
+    "bytes": 1336,
+    "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 3149,
+      "sha256": "13357252c4a60a50d5a476d467aaeefa7f20e12f2af72f75460524bf8209493f"
+    },
+    "catalog.json.gz": {
+      "bytes": 267470,
+      "sha256": "7e0ddedff72b798d27bd424a13100a18f28f16dc3a9c31eab77ae25e8ec06460"
+    },
+    "cli-comparison.json": {
+      "bytes": 457703,
+      "sha256": "cd25db9ba80db0bb95fc421d8eb726159592aa2ea4bf19f4561d6620d0e16b0a"
+    },
+    "compare-cli.py": {
+      "bytes": 6372,
+      "sha256": "d3e853ae5237a87ce87d941afcd5c8673d8ebbf8dc0f48313f25a93861aa3ab6"
+    },
+    "consumer-test-results.txt": {
+      "bytes": 2920,
+      "sha256": "8090f7a69ce8b6943e725e3c5225b39eff854cbc8e60dae4cd9e44920d6f19d3"
+    },
+    "consumer.llvm.json": {
+      "bytes": 38142,
+      "sha256": "522d63f9323f597260878b2c378afde62cc7b20293342d1654fde7d332cf67f3"
+    },
+    "core_unit.llvm.json": {
+      "bytes": 18099,
+      "sha256": "aa73e489a6705504c2dae1ccf0764f09cdc95e6421f39b7661a98d878ecc8f5d"
+    },
+    "corpus-manifest.json": {
+      "bytes": 1594,
+      "sha256": "1e828f65e40c6041ce20ee686275e1cf7066f8d0937b4eaa8a03e729441a22ec"
+    },
+    "coverage.py": {
+      "bytes": 8208,
+      "sha256": "597191b4a710c79e8e5f55e0439b8f5de9be97c617c233b015d876f064764156"
+    },
+    "first-attempt.txt": {
+      "bytes": 2146,
+      "sha256": "c278036eff42624edff30908105e94e910475c58bed4fff9c4279c01b7822028"
+    },
+    "isolated-core-unit.stdout": {
+      "bytes": 4532,
+      "sha256": "65134e3bbeae09dd0600bef14ba12d4f245eee3570d6e0858fa89562ae711f53"
+    },
+    "mismatch.json": {
+      "bytes": 1372,
+      "sha256": "f2a12df5d03dfd568871bca6a35fd09cbfe405ef71c711786abb78e8146d38df"
+    },
+    "public_corpus.llvm.json": {
+      "bytes": 36428,
+      "sha256": "626a14ee2550929d60efe48455ac0bb047f154656f3ec7cbbd9bbb14bbd01792"
+    },
+    "release-manifest.json": {
+      "bytes": 1336,
+      "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+    },
+    "results.json": {
+      "bytes": 107247,
+      "sha256": "0725624eaff6ed9544117dec31f3786ca31b734c95eedd491560611b40bbc15d"
+    },
+    "run-native.sh": {
+      "bytes": 1661,
+      "sha256": "fe73ea2e09155408847a32b51fc3522660d2370f1bca8df334fcb481264a329e"
+    },
+    "source-path.txt": {
+      "bytes": 80,
+      "sha256": "ec6e348fb8763b4e8fb278506f8c705356209c232f39f3d159e58e9a896d744a"
+    },
+    "verify_published.py": {
+      "bytes": 3345,
+      "sha256": "5fb137ef01ee8434ae0afef1275ab5d3506e28fbd04e85f996896d52318072cf"
+    },
+    "workspace-test-results.txt": {
+      "bytes": 21319,
+      "sha256": "c3d85884490817d0b830c16f00de60ae40522e9b98bc5a37709ee9c6859298f8"
+    },
+    "workspace.llvm.json": {
+      "bytes": 38234,
+      "sha256": "aa03d78dc9e5eba013ea189ef36e2a46a7d0b699dd2935356e16b484176fea74"
+    }
+  },
+  "public_corpus": {
+    "bytes": 147592,
+    "sha256": "8af4863642b84da1b61e4e571710265109c3b14f05ba8800ea3d269dde57d51e"
+  },
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "summary": {
+    "catalog_sources": 71,
+    "exact_cases": 433,
+    "families": 15,
+    "mapped_sources": {
+      "consumer": 69,
+      "core_unit": 33,
+      "public_corpus": 69,
+      "workspace": 69
+    },
+    "replays": 122,
+    "side_records": 2,
+    "sources_without_executed_regions": {
+      "consumer": [
+        "crates/behavior-core/src/testing.rs",
+        "crates/behavior-store/src/store/incremental/candidate.rs",
+        "crates/behavior-verify/src/reads.rs"
+      ],
+      "core_unit": [
+        "crates/behavior-core/src/intent.rs",
+        "crates/behavior-core/src/lib.rs",
+        "crates/behavior-core/src/migration/admit.rs",
+        "crates/behavior-core/src/migration/apply.rs",
+        "crates/behavior-core/src/migration/mod.rs",
+        "crates/behavior-core/src/migration/wire.rs",
+        "crates/behavior-core/src/testing.rs"
+      ],
+      "public_corpus": [
+        "crates/behavior-core/src/builder.rs",
+        "crates/behavior-core/src/eval/prepared.rs",
+        "crates/behavior-core/src/testing.rs",
+        "crates/behavior-store/src/commands.rs",
+        "crates/behavior-store/src/conformance.rs",
+        "crates/behavior-store/src/conformance/creation.rs",
+        "crates/behavior-store/src/documents.rs",
+        "crates/behavior-store/src/documents/candidate_memo.rs",
+        "crates/behavior-store/src/journal.rs",
+        "crates/behavior-store/src/lib.rs",
+        "crates/behavior-store/src/memory.rs",
+        "crates/behavior-store/src/muhash.rs",
+        "crates/behavior-store/src/recovery.rs",
+        "crates/behavior-store/src/replay.rs",
+        "crates/behavior-store/src/store.rs",
+        "crates/behavior-store/src/store/incremental/candidate.rs",
+        "crates/behavior-store/src/store/incremental/dependency.rs",
+        "crates/behavior-store/src/store/incremental/mod.rs",
+        "crates/behavior-store/src/store/initialization.rs",
+        "crates/behavior-store/src/store/replay_evidence.rs",
+        "crates/behavior-store/src/store/session.rs",
+        "crates/behavior-store/src/store/session/migration.rs",
+        "crates/behavior-verify/src/cache.rs",
+        "crates/behavior-verify/src/governance.rs",
+        "crates/behavior-verify/src/governance/semantic_proof.rs",
+        "crates/behavior-verify/src/governance/trusted.rs",
+        "crates/behavior-verify/src/governance/trusted/bundle_evidence.rs"
+      ],
+      "workspace": []
+    },
+    "test_results": {
+      "consumer": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 143,
+        "summaries": 31
+      },
+      "workspace": {
+        "failed": 0,
+        "ignored": 29,
+        "passed": 1798,
+        "summaries": 226
+      }
+    }
+  }
+}
