@@ -1,0 +1,208 @@
+{
+  "archive": {
+    "bytes": 120008,
+    "members": 66,
+    "sha256": "655374a46d7be13ea182aa8b1857dee177f30bdef9c77b7babd794e3ff5dd64a"
+  },
+  "complete_observations": 548,
+  "exact_restarts": 6,
+  "mount": [
+    "/data",
+    "ext4",
+    "/dev/vdb",
+    "rw,relatime"
+  ],
+  "original_products": 2810,
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "trials": [
+    {
+      "arm": "candidate",
+      "case": "smoke",
+      "observations": 2,
+      "p50_ns": 23589917,
+      "p95_ns": 24281149,
+      "products": 21,
+      "scope": {
+        "pressure": {
+          "after": "some avg10=6.35 avg60=1.52 avg300=2.48 total=8053053332\nfull avg10=6.35 avg60=1.47 avg300=2.43 total=7434080504\n",
+          "before": "some avg10=6.35 avg60=1.52 avg300=2.48 total=8052710346\nfull avg10=6.35 avg60=1.47 avg300=2.43 total=7433752400\n"
+        }
+      }
+    },
+    {
+      "arm": "timed",
+      "case": "smoke",
+      "components_median_ns": {
+        "commit": 18606952.0,
+        "complete": 23520501.0,
+        "delivery": 3411939.0,
+        "delivery_sync": 3213786.0,
+        "envelope": 12265.5,
+        "prepare": 1359046.5,
+        "provenance": 219932.0,
+        "store": 12064891.5,
+        "support": 6286882.5,
+        "support_encoding": 131295.5,
+        "support_reader_check": 58257.0,
+        "support_sync": 5826110.5,
+        "transition_publication": 6477755.5,
+        "transition_sync": 6268206.0
+      },
+      "components_top_5_percent_median_ns": {
+        "commit": 18242538,
+        "complete": 23778031,
+        "delivery": 3965040,
+        "delivery_sync": 3743288,
+        "envelope": 12592,
+        "prepare": 1416185,
+        "provenance": 232711,
+        "store": 11978630,
+        "support": 5989358,
+        "support_encoding": 120925,
+        "support_reader_check": 60340,
+        "support_sync": 5551920,
+        "transition_publication": 6566611,
+        "transition_sync": 6316660
+      },
+      "observations": 2,
+      "p50_ns": 23262971,
+      "p95_ns": 23778031,
+      "products": 21,
+      "retrospective_p95_excluding_envelope_copy_ns": 23765439,
+      "retrospective_p95_excluding_support_codec_ns": 23596766,
+      "scope": {
+        "pressure": {
+          "after": "some avg10=8.28 avg60=2.02 avg300=2.58 total=8053088456\nfull avg10=8.10 avg60=1.94 avg300=2.52 total=7434114036\n",
+          "before": "some avg10=8.28 avg60=2.02 avg300=2.58 total=8053058748\nfull avg10=8.10 avg60=1.94 avg300=2.52 total=7434085649\n"
+        }
+      }
+    },
+    {
+      "arm": "candidate",
+      "case": "n256-h8",
+      "observations": 136,
+      "p50_ns": 70498935,
+      "p95_ns": 90464774,
+      "products": 692,
+      "scope": {
+        "pressure": {
+          "after": "some avg10=2.48 avg60=2.25 avg300=2.55 total=8054757694\nfull avg10=2.46 avg60=2.17 avg300=2.48 total=7435709027\n",
+          "before": "some avg10=8.28 avg60=2.02 avg300=2.58 total=8053093208\nfull avg10=8.10 avg60=1.94 avg300=2.52 total=7434118604\n"
+        }
+      }
+    },
+    {
+      "arm": "timed",
+      "case": "n256-h8",
+      "components_median_ns": {
+        "commit": 42564180.5,
+        "complete": 66058620.0,
+        "delivery": 5258109.5,
+        "delivery_sync": 4382127.0,
+        "envelope": 545591.0,
+        "prepare": 13659697.0,
+        "provenance": 4957469.5,
+        "store": 22276499.5,
+        "support": 13224188.5,
+        "support_encoding": 2465058.5,
+        "support_reader_check": 1864302.5,
+        "support_sync": 8046081.5,
+        "transition_publication": 7628347.0,
+        "transition_sync": 7245718.0
+      },
+      "components_top_5_percent_median_ns": {
+        "commit": 54728163,
+        "complete": 88201423,
+        "delivery": 26053984,
+        "delivery_sync": 25069158,
+        "envelope": 530111,
+        "prepare": 13781490,
+        "provenance": 4947492,
+        "store": 22605298,
+        "support": 25443124,
+        "support_encoding": 2465431,
+        "support_reader_check": 1904809,
+        "support_sync": 20221215,
+        "transition_publication": 7785579,
+        "transition_sync": 7404246
+      },
+      "observations": 136,
+      "p50_ns": 65724589,
+      "p95_ns": 83484746,
+      "products": 692,
+      "retrospective_p95_excluding_envelope_copy_ns": 82954635,
+      "retrospective_p95_excluding_support_codec_ns": 79133124,
+      "scope": {
+        "pressure": {
+          "after": "some avg10=3.92 avg60=2.51 avg300=2.50 total=8056657421\nfull avg10=3.91 avg60=2.46 avg300=2.44 total=7437547110\n",
+          "before": "some avg10=0.74 avg60=1.84 avg300=2.45 total=8054782829\nfull avg10=0.74 avg60=1.78 avg300=2.38 total=7435730479\n"
+        }
+      }
+    },
+    {
+      "arm": "timed",
+      "case": "n256-h8",
+      "components_median_ns": {
+        "commit": 40814014.5,
+        "complete": 59798900.0,
+        "delivery": 4905239.5,
+        "delivery_sync": 4060766.0,
+        "envelope": 525590.0,
+        "prepare": 13383060.0,
+        "provenance": 4911988.0,
+        "store": 21649340.0,
+        "support": 12697566.5,
+        "support_encoding": 2424819.5,
+        "support_reader_check": 1874749.0,
+        "support_sync": 7541075.0,
+        "transition_publication": 7175231.0,
+        "transition_sync": 6824839.5
+      },
+      "components_top_5_percent_median_ns": {
+        "commit": 59432253,
+        "complete": 83111161,
+        "delivery": 13437826,
+        "delivery_sync": 12625904,
+        "envelope": 524976,
+        "prepare": 13311919,
+        "provenance": 4874367,
+        "store": 30318460,
+        "support": 20727293,
+        "support_encoding": 2420759,
+        "support_reader_check": 1848498,
+        "support_sync": 15559064,
+        "transition_publication": 15882820,
+        "transition_sync": 15548419
+      },
+      "observations": 136,
+      "p50_ns": 59775878,
+      "p95_ns": 80239288,
+      "products": 692,
+      "retrospective_p95_excluding_envelope_copy_ns": 79759189,
+      "retrospective_p95_excluding_support_codec_ns": 75951393,
+      "scope": {
+        "pressure": {
+          "after": "some avg10=5.09 avg60=3.85 avg300=2.86 total=8059813397\nfull avg10=4.90 avg60=3.74 avg300=2.79 total=7440596242\n",
+          "before": "some avg10=1.07 avg60=2.04 avg300=2.40 total=8056683858\nfull avg10=1.07 avg60=2.00 avg300=2.33 total=7437569337\n"
+        }
+      }
+    },
+    {
+      "arm": "candidate",
+      "case": "n256-h8",
+      "observations": 136,
+      "p50_ns": 60518708,
+      "p95_ns": 77950825,
+      "products": 692,
+      "scope": {
+        "pressure": {
+          "after": "some avg10=4.27 avg60=4.12 avg300=3.11 total=8062820093\nfull avg10=4.10 avg60=4.00 avg300=3.02 total=7443509424\n",
+          "before": "some avg10=1.71 avg60=3.18 avg300=2.75 total=8059854561\nfull avg10=1.47 avg60=3.06 avg300=2.67 total=7440633153\n"
+        }
+      }
+    }
+  ]
+}

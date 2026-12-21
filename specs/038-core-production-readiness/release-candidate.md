@@ -789,6 +789,43 @@ The variant passed 71 existing Rust tests. The release manifest
 still names the frozen build.
 [Patch and timing rows](evidence/release-borrow-checked-observation/borrow-checked-observation.tar.xz) · [Artifact manifest](evidence/release-borrow-checked-observation/borrow-checked-observation.json)
 
+## Recovery, publication and delivery timing in the recurring miss
+
+The exact candidate ran before and after the two instrumented
+measurements on guest ext4. The candidate measured 90.5
+and 78.0 ms p95. The separately linked diagnostic
+measured 83.5 and 80.2 ms p95.
+All 2,810 frozen products, 548 original observations and six
+fresh-process recoveries matched across the four measured trials
+and two smoke runs.
+
+The columns show median elapsed milliseconds across all 128 operations
+and across the seven slowest complete operations in each diagnostic
+trial. Rows can describe subintervals of the same operation.
+
+| Interval | First, all | First, slowest seven | Repeat, all | Repeat, slowest seven |
+| --- | ---: | ---: | ---: | ---: |
+| Prepare | 13.7 | 13.8 | 13.4 | 13.3 |
+| Check original response and provenance | 5.0 | 4.9 | 4.9 | 4.9 |
+| Build the recovery envelope | 0.5 | 0.5 | 0.5 | 0.5 |
+| Encode the recovery envelope | 2.5 | 2.5 | 2.4 | 2.4 |
+| Validate it with the closed reader | 1.9 | 1.9 | 1.9 | 1.8 |
+| Synchronize the recovery file and directory | 8.0 | 20.2 | 7.5 | 15.6 |
+| Synchronize the transition file and directory | 7.2 | 7.4 | 6.8 | 15.5 |
+| Synchronize the delivery file and directory | 4.4 | 25.1 | 4.1 | 12.6 |
+
+The slower operations spent more time in synchronization during
+recovery support and delivery in both runs. Transition synchronization
+also grew in the second run. The two recovery codec intervals changed
+little. Subtracting both intervals from each observed operation still
+gives 79.1 and
+76.0 ms p95.
+That calculation holds the other recorded intervals fixed. It is an
+attribution check for this guest and workload. The next acceptance
+measurement uses the exact candidate on the intended host and storage.
+
+[Timing rows, diagnostic sources and product bindings](evidence/release-commit-splits/commit-phases.tar.xz) · [Manifest](evidence/release-commit-splits/manifest.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
