@@ -406,6 +406,48 @@ production host with its actual storage device.
 
 [Raw timing and analysis](evidence/release-archived-uniqueness/resident-latency-headroom.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/resident-latency-headroom.json)
 
+## Matched guest comparison of the two frozen builds
+
+The earlier and corrected published binaries ran on the same guest ext4
+volume, worker CPU and pinned runtime. Each 256-object case ran twice per
+binary, with opposite order in the adjacent pairs. Each measured trial
+had 8 warmups and 128 samples. The eight trials and two smoke checks
+matched 6,058 original products, including all eight observations at
+1,092 operations. Each fresh process reproduced the final response
+without appending.
+
+| History at start | Earlier binary p95 (ms) | Corrected binary p95 (ms) |
+| --- | ---: | ---: |
+| 8 | 59.450, 59.509 | 77.415, 73.183 |
+| 128 | 57.680, 57.492 | 57.352, 58.662 |
+
+For the 8-step history, the corrected build's p95 exceeded the earlier
+build by 17.965 ms and 13.675 ms in the two pairs. The median of the
+matched per-operation differences was between −0.671 and 0.804 ms.
+The commit-with-recovery p95 increased from 39.973 to 56.890 ms in the
+first pair and from 42.159 to 56.173 ms in the second. The corrected
+runs shared no operation index above 65 ms. Both actions contributed
+to the overruns.
+With 128 initial steps, all four measured p95 values were below 59 ms.
+
+For the same two pairs, substituting the earlier run's commit duration
+at each matching operation index would lower the corrected total p95
+to 62.944 and 64.221 ms. Substituting preparation, delivery or decoding
+one phase at a time leaves both above 65 ms. This arithmetic isolates
+the elapsed interval that merits investigation. Attribution within commit needs separate timings for CPU work,
+synchronization and elapsed waiting.
+
+These isolated measurements reproduce a build-associated short-history
+tail under the observed guest conditions. The compiler-wide audit
+locates the implementation change in archived replay. Attribution of the guest timing difference remains open.
+The release qualification still requires the corrected binary, the
+full frozen order, the intended hardware and the separate interruption
+checks. Retain the five-trial guest misses and use commit-with-recovery
+as the first timing boundary to inspect if the production campaign
+also misses its budget.
+
+[Reproduction archive](evidence/release-matched-resident/matched-resident.tar.gz) · [Artifact manifest](evidence/release-matched-resident/matched-resident.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
