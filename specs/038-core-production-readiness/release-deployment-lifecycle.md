@@ -435,3 +435,46 @@ interruption and durability.
 [Reproduction archive](evidence/release-migration-lifecycle/migration-lifecycle.tar.xz) ·
 [Manifest](evidence/release-migration-lifecycle/migration-lifecycle.json) ·
 [Verifier](evidence/release-migration-lifecycle/verify-migration-lifecycle.py)
+
+## Composed failure runs on the corrected candidate
+
+The two fault matrices now ran through the locked static release
+libraries of `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`.
+The Rust harness sources match the earlier action and migration
+campaigns. The corrected library build differs from the earlier
+one in Core. The run used guest ext4 at `/` on `/dev/vda2`, a pinned
+worker and separate controller CPUs.
+
+In the ten action schedules, 364 events and 728 command occurrences
+matched their original products. In the ten migration schedules, 374
+events and 20 command occurrences matched. The fresh processes
+recovered the original accepted outcomes and correctly declined
+continuation from the stale outcomes. Each set ran twenty actual
+sink failures, with the original reply delivered exactly on retry.
+The bound before and after inventories verify that fresh recovery
+did not append or alter any Journal file.
+
+Across both earlier campaigns and the corrected runs, 1,666
+retained files matched byte for byte. Forty outcome reports matched
+after removing their measured timing fields. The archive retains all
+observed elapsed intervals and process receipts. A build-shell setup
+reported a missing offline dependency. The first run overlapped a
+retry that replaced its executable, which left one schedule incomplete.
+Both matrices were then built and run serially in new private
+directories. The packet preserves the incomplete run's failure receipts.
+
+These guest checks exercise the actual Journal adapter and bounded
+host and sink failures. The device interruption procedure and the
+65 ms p95 acceptance campaign still run on the intended production
+storage.
+
+[Corrected matrix archive](evidence/release-corrected-lifecycle/corrected-lifecycle.tar.xz) · [Artifact manifest](evidence/release-corrected-lifecycle/corrected-lifecycle.json)
+
+Reproduce the offline comparison by extracting `review.py` from the
+archive and passing the archive, manifest, and an evidence checkout
+with the published earlier campaigns.
+
+```sh
+python3 -B review.py --repo /path/to/evidence-checkout \
+  --packet corrected-lifecycle.tar.xz --manifest corrected-lifecycle.json
+```
