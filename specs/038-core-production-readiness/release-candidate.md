@@ -724,6 +724,36 @@ and volume.
 
 [Timing rows and offline recomputation](evidence/release-frozen-post-cleanup/frozen-post-cleanup.tar.xz) · [Artifact manifest](evidence/release-frozen-post-cleanup/frozen-post-cleanup.json)
 
+## One normalization for the state identity and Journal head
+
+An isolated variant of the corrected source reuses the normalized
+accumulator for the state identity and the persisted head. Both
+outputs use the original encoding. The two-file change also uses
+the same construction for migration publication and parent
+reconstruction. The baseline and variant were compiled separately
+and ran the same frozen workload on guest ext4.
+
+| Order | Build | Complete p50 (ms) | Complete p95 (ms) | Commit p50 (ms) | Commit p95 (ms) |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 3 | baseline | 66.138 | 81.094 | 42.375 | 58.239 |
+| 4 | variant | 57.988 | 72.301 | 39.043 | 51.893 |
+| 5 | variant | 56.173 | 72.831 | 37.598 | 51.654 |
+| 6 | baseline | 58.829 | 76.819 | 39.586 | 55.192 |
+
+The complete p95 differences (variant minus baseline) were
+-8.793 ms and -3.988 ms in the two run orders. Both variant trials remained above
+65 ms. In this short-history comparison, the median commit interval
+fell by 3.331 ms and 1.989 ms in the two orders. Forty existing Rust
+tests passed for the variant.
+Across the two smoke runs and the four measured trials, all
+2,810 original products, 548
+complete observations and six fresh no-append restarts matched.
+
+The production candidate remains the frozen build. Final acceptance
+still requires the full five-trial workload and actual deployment
+storage.
+[Patch, build identities and complete timing rows](evidence/release-reuse-normalized-head/reuse-normalized-head.tar.xz) · [Artifact manifest](evidence/release-reuse-normalized-head/reuse-normalized-head.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
