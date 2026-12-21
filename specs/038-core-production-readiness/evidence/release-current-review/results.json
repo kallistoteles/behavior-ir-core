@@ -1,0 +1,789 @@
+{
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "evidence_revision": "fdd267a1d19f7be9a6f5e00222e0445624750be0",
+  "download": {
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    },
+    "archive": {
+      "bytes": 2608876,
+      "sha256": "ce348bed2b7659bd1f8cae383bdffed10e6fed8ac9da8f3534b27e897071bd9b"
+    },
+    "files": {
+      "SHA256SUMS": {
+        "bytes": 289,
+        "sha256": "4cf45800e7df3cd6b312666620366bc5abcc5fdca867dbfa788e1a2def8253e6"
+      },
+      "behavior-0.16.0-x86_64-linux-musl": {
+        "bytes": 7036856,
+        "sha256": "45deedb4d6c109a05a2fa4112e4a578b1dd2dc43264cd14507d34a92e3d0331b"
+      },
+      "behavior-conformance-0.16.0.tar.gz": {
+        "bytes": 550450,
+        "sha256": "12b5d39908721d0b0052769af9b2cea856a063858e824262f5017f6805767793"
+      },
+      "release-manifest.json": {
+        "bytes": 1336,
+        "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+      }
+    },
+    "smoke": {
+      "executable_without_dynamic_interpreter": true,
+      "packaged_admit_evaluate_replay": true,
+      "packaged_complete_cases": 10,
+      "packaged_replays": 20,
+      "packaged_cli_calls": 51,
+      "corpus_files": 1196,
+      "record_summary": {
+        "cases": [
+          {
+            "id": "invoice/allowed",
+            "record_sha256": "fe64e337b4541044e56fa6d1898ccddd19108606202ccd4507cfb937d72a76f6"
+          },
+          {
+            "id": "invoice/refused",
+            "record_sha256": "322355e42678bdc8f70510c383f784f74a348a9b9af2b231868971bf16ee4405"
+          },
+          {
+            "id": "project_margin/allowed",
+            "record_sha256": "344042387155d9f8eff733d6e577c77094a264cd8f1ed0fd69a76c9ff56b2a60"
+          },
+          {
+            "id": "project_margin/refused",
+            "record_sha256": "07c3c77f495538284d4b20da5da08c1b1febca4ffbf945c546aa46e5bd3a427c"
+          },
+          {
+            "id": "accounts/allowed",
+            "record_sha256": "2733d089dfc6a5e8ffd08fced781c3f8debc2baa019eb132e99e7fa35c5a37d5"
+          },
+          {
+            "id": "accounts/refused",
+            "record_sha256": "8f24b2972580355e44a7f797e668c85fba35bbbf46304a65d30f8096ffc0aa41"
+          },
+          {
+            "id": "ledger/allowed",
+            "record_sha256": "1263c7fe8f07489521e878141565223e17ca92e91f58877fdb3456fb9d1af63a"
+          },
+          {
+            "id": "ledger/refused",
+            "record_sha256": "382c4593db18413117620c2bc903a248d61ed5812c703a456b3c8d578a069a48"
+          },
+          {
+            "id": "orders/allowed",
+            "record_sha256": "acdb39e5e86315c30cdfc715e2b34418d8770896e40f6c7735c42c9e0bd0b6ec"
+          },
+          {
+            "id": "orders/refused",
+            "record_sha256": "2d841185f1d21f1e697f1e46eb0bca5d90c36cc358b5b84b35b88398a5f5dc32"
+          }
+        ]
+      }
+    }
+  },
+  "previous_review": {
+    "evidence_revision": "a3b974056804e9c50daf5265c40e78e4736d4888",
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    },
+    "restored_tracked_files": 1687,
+    "release": {
+      "locked_release": {
+        "source": {
+          "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+          "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+        },
+        "quality_gates": 13,
+        "release_steps": 5,
+        "exact_artifact_bindings": 4,
+        "compared_artifacts_on_disk": true
+      },
+      "archived_replay": {
+        "source": {
+          "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+          "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d",
+          "parent": "42003d56d72d38ef83177634b52a956372626cd4"
+        },
+        "historical_records": 150,
+        "baseline_failed_replay": 20,
+        "fixed_exact_replay": 150,
+        "unchanged_current_records": 150,
+        "invocation_replay": {
+          "historical_envelopes": 150,
+          "exact_current_envelopes": 150,
+          "hist_command_profiles": 50,
+          "invariant_denials": 51
+        },
+        "gates_passed": 13,
+        "compiled_replay": {
+          "native": {
+            "archived_record_version": "0.7",
+            "preserved_refusal": "INVALID_INPUT",
+            "regenerated_section": "queries",
+            "original_comparison": "complete stored value",
+            "reachable_replay_blocks": 142
+          },
+          "lean": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+          "fresh_kernel": [
+            "Declared axiom in closure Classical.choice",
+            "Declared axiom in closure Quot.sound",
+            "Declared axiom in closure propext",
+            "Fresh default kernel accepted 11 roots and their declaration dependencies",
+            "Selected closure contained 2591 declarations"
+          ],
+          "changed_inputs_rejected": {
+            "different record version": "archive_version",
+            "different refusal label": "refusal_field",
+            "different regenerated section": "query_field"
+          },
+          "native_route_controls_rejected": [
+            "historical provider skips its recorded-input split",
+            "complete comparison receives a different input",
+            "comparison reverses equality and different paths"
+          ],
+          "substituted_proof_rejected": true
+        },
+        "public_corpus": {
+          "exact_cases": 433,
+          "with_exact_replay": 122
+        },
+        "rebound_inventory": {
+          "unchanged_source_files": 70,
+          "affected_source_files": [
+            "crates/behavior-core/src/record.rs"
+          ],
+          "unchanged_schemas": 19
+        },
+        "rebound_compiled_checks": {
+          "identical_core_groups": 9,
+          "identical_store_endpoint_groups": 14,
+          "affected_replay_function": "reproduce_decoded_record_for",
+          "default_store_profile_differences": [
+            "archived_action",
+            "captured_history",
+            "command_occurrence",
+            "publication_inspection"
+          ]
+        },
+        "runtime": {
+          "controlled_guest_p95_ns": [
+            23972891,
+            70134706,
+            23172956,
+            62928473,
+            58629794
+          ],
+          "controlled_guest_latency": {
+            "limit_ns": 65000000,
+            "passing": 4,
+            "measured": 5,
+            "passed": false
+          },
+          "exact_products": 3721,
+          "exact_observation_frames": 682,
+          "exact_restarts": 22,
+          "archived_images": 280,
+          "archived_controls": 10
+        },
+        "linked_cli_reproduction": true
+      }
+    },
+    "compiled_and_formal": {
+      "compiler_comparison": {
+        "source": {
+          "earlier": {
+            "commit": "42003d56d72d38ef83177634b52a956372626cd4",
+            "tree": "919aa091db78e3a2331f121c0ccd27f77c0e8010"
+          },
+          "current": {
+            "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+            "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+          }
+        },
+        "packages": {
+          "behavior-core": {
+            "earlier_entries": 3620,
+            "current_entries": 3622,
+            "exact_entries": 2464,
+            "printer_only_entries": 1155,
+            "earlier_unmatched": 1,
+            "current_unmatched": 3
+          },
+          "behavior-store": {
+            "earlier_entries": 2425,
+            "current_entries": 2425,
+            "exact_entries": 2425,
+            "printer_only_entries": 0,
+            "earlier_unmatched": 0,
+            "current_unmatched": 0
+          },
+          "behavior-verify": {
+            "earlier_entries": 2285,
+            "current_entries": 2285,
+            "exact_entries": 2285,
+            "printer_only_entries": 0,
+            "earlier_unmatched": 0,
+            "current_unmatched": 0
+          },
+          "behavior-engine": {
+            "earlier_entries": 5,
+            "current_entries": 5,
+            "exact_entries": 5,
+            "printer_only_entries": 0,
+            "earlier_unmatched": 0,
+            "current_unmatched": 0
+          },
+          "behavior-cli": {
+            "earlier_entries": 495,
+            "current_entries": 495,
+            "exact_entries": 495,
+            "printer_only_entries": 0,
+            "earlier_unmatched": 0,
+            "current_unmatched": 0
+          }
+        },
+        "controls": "Accepted display-only renumbering and relocation. Rejected seven changed inputs."
+      },
+      "proofs": {
+        "local-overlay": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure propext\nFresh default kernel accepted 9 roots and their declaration dependencies\nSelected closure contained 436 declarations",
+          "reversed_overlay_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "reference-integrity": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure Classical.choice\nDeclared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 7 roots and their declaration dependencies\nSelected closure contained 541 declarations",
+          "external_expectations_checked": 2,
+          "reversed_edge_update_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "selected-count": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 8 roots and their declaration dependencies\nSelected closure contained 1736 declarations",
+          "external_expectations_checked": 2,
+          "wrong_increment_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "prepared-carry": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 8 roots and their declaration dependencies\nSelected closure contained 470 declarations",
+          "external_expectations_checked": 2,
+          "retained_changed_template_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "recovery-provenance": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure Classical.choice\nDeclared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 11 roots and their declaration dependencies\nSelected closure contained 3777 declarations",
+          "changed_observation_logic_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "core-retained-reuse": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure propext\nFresh default kernel accepted 8 roots and their declaration dependencies\nSelected closure contained 470 declarations",
+          "changed_profile_logic_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "composed-transition": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "fresh_kernel": "Declared axiom in closure Classical.choice\nDeclared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 6 roots and their declaration dependencies\nSelected closure contained 1897 declarations",
+          "external_expectations_checked": 4,
+          "missing_publication_guard_rejected": true,
+          "changed_refusal_order_rejected": true,
+          "substituted_proof_rejected": true
+        },
+        "derived-read-correspondence": {
+          "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+          "kernel": "Declared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 7 roots and their declaration dependencies\nSelected closure contained 570 declarations",
+          "external_expectations": 3,
+          "rejected_model_controls": [
+            "collapse phase",
+            "discard failed reads"
+          ],
+          "rejected_substituted_proof": true
+        }
+      },
+      "native_observations": {
+        "composed": [
+          {
+            "profile": "0.7",
+            "accepted": 6,
+            "refused": 2,
+            "prepared_updates": 5,
+            "removal_rebuilds": 1,
+            "stale_commit_refused": 1,
+            "reopened_comparisons": 8
+          },
+          {
+            "profile": "0.8",
+            "accepted": 6,
+            "refused": 2,
+            "prepared_updates": 5,
+            "removal_rebuilds": 1,
+            "stale_commit_refused": 1,
+            "reopened_comparisons": 8
+          }
+        ],
+        "derived_cli_records": 16,
+        "derived_rejected_control_records": 4,
+        "composed_rebuild": {
+          "source": {
+            "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+            "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+          },
+          "exact_native_output": true,
+          "fixture_cases": [
+            {
+              "profile": "0.7",
+              "accepted": 6,
+              "refused": 2,
+              "prepared_updates": 5,
+              "removal_rebuilds": 1,
+              "stale_commit_refused": 1,
+              "reopened_comparisons": 8
+            },
+            {
+              "profile": "0.8",
+              "accepted": 6,
+              "refused": 2,
+              "prepared_updates": 5,
+              "removal_rebuilds": 1,
+              "stale_commit_refused": 1,
+              "reopened_comparisons": 8
+            }
+          ]
+        }
+      }
+    },
+    "journal": {
+      "native_syscalls_rerun": true,
+      "creation_cases": 14,
+      "exact_recoveries": 14,
+      "reader_refusals": 8
+    },
+    "guest": {
+      "contract": {
+        "subject": {
+          "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+          "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+        },
+        "endpoint": {
+          "bytes": 12728960,
+          "sha256": "6168a752e60d508830c968c3d7439010c0fab250ae0c7f93f32463f3af0fc983"
+        },
+        "p95_limit_ns": 65000000,
+        "resident_trials": [
+          "smoke",
+          "n2-h8",
+          "n256-h8",
+          "n2-h128",
+          "n256-h128",
+          "n256-h8"
+        ],
+        "lifecycle_prefixes": [
+          1,
+          8,
+          32,
+          128
+        ],
+        "original_products": [
+          "invocation",
+          "bundle",
+          "commit_arguments",
+          "transition_record",
+          "before_history",
+          "after_history",
+          "post_state",
+          "original_property_outcomes"
+        ],
+        "controlled_guest_latency": {
+          "first": {
+            "limit_ns": 65000000,
+            "passing": 4,
+            "measured": 5,
+            "passed": false
+          },
+          "repeat": {
+            "limit_ns": 65000000,
+            "passing": 2,
+            "measured": 5,
+            "passed": false
+          },
+          "observed": {
+            "limit_ns": 65000000,
+            "passing": 3,
+            "measured": 5,
+            "passed": false
+          }
+        }
+      },
+      "unchanged_guest_latency": {
+        "first": {
+          "limit_ns": 65000000,
+          "passing": 4,
+          "measured": 5,
+          "passed": false
+        },
+        "repeat": {
+          "limit_ns": 65000000,
+          "passing": 2,
+          "measured": 5,
+          "passed": false
+        },
+        "observed": {
+          "limit_ns": 65000000,
+          "passing": 3,
+          "measured": 5,
+          "passed": false
+        }
+      },
+      "matched_guest_diagnostics": {
+        "matched-resident": {
+          "products": 6058,
+          "observations": 1092,
+          "restarts": 10,
+          "p95_ns": {
+            "01-smoke-earlier": 28967757,
+            "02-smoke-corrected": 23883444,
+            "03-n256-h8-earlier": 59450027,
+            "04-n256-h8-corrected": 77414804,
+            "05-n256-h8-corrected": 73183301,
+            "06-n256-h8-earlier": 59508574,
+            "07-n256-h128-corrected": 57352275,
+            "08-n256-h128-earlier": 57679705,
+            "09-n256-h128-earlier": 57492155,
+            "10-n256-h128-corrected": 58661992
+          }
+        },
+        "matched-commit-phases": {
+          "products": 4215,
+          "observations": 822,
+          "restarts": 9,
+          "p95_ns": {
+            "01-smoke-corrected-plain": 20394256,
+            "02-smoke-earlier-probed": 20070616,
+            "03-smoke-corrected-probed": 22997881,
+            "04-n256-h8-corrected-plain": 61296633,
+            "05-n256-h8-earlier-probed": 60363079,
+            "06-n256-h8-corrected-probed": 60344248,
+            "07-n256-h8-corrected-probed": 58605529,
+            "08-n256-h8-earlier-probed": 58213372,
+            "09-n256-h8-corrected-plain": 60238003
+          }
+        },
+        "same-volume-tail": {
+          "products": 3502,
+          "observations": 684,
+          "restarts": 7,
+          "p95_ns": {
+            "01-smoke-candidate": 20381848,
+            "02-smoke-quiet": 22055877,
+            "03-n256-h8-candidate": 72416449,
+            "04-n256-h8-quiet": 84183194,
+            "05-n256-h8-writing": 64160287,
+            "06-n256-h8-writing": 64079151,
+            "07-n256-h8-quiet": 62987740
+          }
+        }
+      },
+      "deployment_command_guest": {
+        "latency": {
+          "limit_ns": 65000000,
+          "passing": 3,
+          "measured": 5,
+          "passed": false
+        },
+        "p95_ns": [
+          73908470,
+          93308242,
+          23105055,
+          57111431,
+          62953283
+        ],
+        "products": 3721,
+        "observations": 682,
+        "restarts": 22,
+        "exit": {
+          "resident": 2,
+          "lifecycle": 0,
+          "review": 2
+        }
+      }
+    },
+    "production_acceptance": "open",
+    "remaining": [
+      "complete P1-P8 correspondence",
+      "production host latency and device interruption",
+      "independent end-to-end acceptance of the complete release"
+    ]
+  },
+  "additional_evidence": {
+    "source_review": {
+      "base": {
+        "commit": "395c6fc2296cce60b85f1c0f28ec9577437c5292",
+        "tree": "a19dacd632b25858d16155ab56d85928f1818a2f"
+      },
+      "review": {
+        "commit": "d6558a2396ec1a6c242a4bf9892ca9659f701bc5",
+        "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+      },
+      "candidate": {
+        "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+        "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+      },
+      "tracked_files_matched": 1687,
+      "tracked_entries": {
+        "bytes": 184199,
+        "sha256": "e7e8f48506c03691abc8ec6ba0e66716f1c39323e8b630db715fe06df8675242"
+      },
+      "patch": {
+        "bytes": 197527,
+        "sha256": "4917dd5a96894a01d76c20495920ee0a8d6aaf1faf0e13c199c1469cc6243170"
+      },
+      "changes": [
+        {
+          "path": "Cargo.lock",
+          "added": 1,
+          "removed": 0
+        },
+        {
+          "path": "consumer/Cargo.lock",
+          "added": 1,
+          "removed": 0
+        },
+        {
+          "path": "crates/behavior-core/src/admit/graph.rs",
+          "added": 64,
+          "removed": 38
+        },
+        {
+          "path": "crates/behavior-core/src/admit/hash.rs",
+          "added": 114,
+          "removed": 31
+        },
+        {
+          "path": "crates/behavior-core/src/admit/mod.rs",
+          "added": 35,
+          "removed": 12
+        },
+        {
+          "path": "crates/behavior-core/src/admit/resolve.rs",
+          "added": 265,
+          "removed": 129
+        },
+        {
+          "path": "crates/behavior-core/src/admit/typecheck.rs",
+          "added": 572,
+          "removed": 342
+        },
+        {
+          "path": "crates/behavior-core/src/commands.rs",
+          "added": 607,
+          "removed": 231
+        },
+        {
+          "path": "crates/behavior-core/src/eval.rs",
+          "added": 61,
+          "removed": 39
+        },
+        {
+          "path": "crates/behavior-core/src/read.rs",
+          "added": 37,
+          "removed": 6
+        },
+        {
+          "path": "crates/behavior-core/src/record.rs",
+          "added": 165,
+          "removed": 72
+        },
+        {
+          "path": "crates/behavior-core/src/semantic/module.rs",
+          "added": 18,
+          "removed": 2
+        },
+        {
+          "path": "crates/behavior-core/src/wire.rs",
+          "added": 333,
+          "removed": 195
+        },
+        {
+          "path": "crates/behavior-core/tests/command_replay.rs",
+          "added": 24,
+          "removed": 0
+        },
+        {
+          "path": "crates/behavior-store/Cargo.toml",
+          "added": 3,
+          "removed": 0
+        },
+        {
+          "path": "crates/behavior-store/src/journal.rs",
+          "added": 30,
+          "removed": 15
+        },
+        {
+          "path": "crates/behavior-store/src/memory.rs",
+          "added": 8,
+          "removed": 0
+        },
+        {
+          "path": "crates/behavior-store/src/store.rs",
+          "added": 16,
+          "removed": 20
+        },
+        {
+          "path": "crates/behavior-store/src/store/initialization.rs",
+          "added": 20,
+          "removed": 21
+        },
+        {
+          "path": "crates/behavior-store/src/store/session.rs",
+          "added": 1,
+          "removed": 1
+        },
+        {
+          "path": "crates/behavior-store/tests/journal_backend.rs",
+          "added": 273,
+          "removed": 0
+        },
+        {
+          "path": "schema/decision-record-0.8.schema.json",
+          "added": 4,
+          "removed": 1
+        },
+        {
+          "path": "schema/read-record-v2.schema.json",
+          "added": 3,
+          "removed": 0
+        },
+        {
+          "path": "tests/fixtures/commands/archived_unique/allowed.json",
+          "added": 1,
+          "removed": 0
+        },
+        {
+          "path": "tests/fixtures/commands/archived_unique/denied.json",
+          "added": 1,
+          "removed": 0
+        },
+        {
+          "path": "tests/fixtures/commands/archived_unique/invalid.json",
+          "added": 1,
+          "removed": 0
+        },
+        {
+          "path": "tests/fixtures/commands/archived_unique/module.json",
+          "added": 1,
+          "removed": 0
+        }
+      ],
+      "whitespace_check": "passed",
+      "forward_patch_reproduced_candidate_tree": true,
+      "reverse_patch_reproduced_base_tree": true,
+      "modified_fixture_produced_a_different_tree": true
+    },
+    "uniqueness_first_failure": {
+      "profiles": [
+        "0.7",
+        "0.8"
+      ],
+      "exact_decisions": 24,
+      "exact_invocation_envelopes": 24,
+      "kernel": [
+        "Declared axiom in closure Classical.choice",
+        "Declared axiom in closure Quot.sound",
+        "Declared axiom in closure propext",
+        "Fresh default kernel accepted 7 roots and their declaration dependencies",
+        "Selected closure contained 1179 declarations"
+      ],
+      "rejected_native_control_profiles": [
+        "0.7",
+        "0.8"
+      ]
+    },
+    "shared_recovery_id": {
+      "scenarios": 18,
+      "competing_workers": 36,
+      "fresh_recoveries": 18,
+      "kernel": [
+        "Declared axiom in closure propext",
+        "Fresh default kernel accepted 4 roots and their declaration dependencies",
+        "Selected closure contained 394 declarations"
+      ]
+    },
+    "store_upgrade": {
+      "legacy": {
+        "stored_archived_events": 2,
+        "archived_invocations_replayed": 3,
+        "exact_original_journal_files": 4,
+        "fresh_appended_events": 1,
+        "recovered_fresh_deliveries": 1,
+        "historical_command_occurrences": 0
+      },
+      "command": {
+        "stored_archived_events": 2,
+        "archived_invocations_replayed": 3,
+        "exact_original_journal_files": 4,
+        "fresh_appended_events": 1,
+        "recovered_fresh_deliveries": 1,
+        "historical_command_occurrences": 4
+      }
+    },
+    "wire_migration_chain": {
+      "wire_versions": [
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8"
+      ],
+      "events": 9,
+      "schema_migrations": 4,
+      "exact_recovered_replies": 16,
+      "short_write_failures": 16,
+      "flush_failures": 16,
+      "historical_deliveries_without_continuation": 8,
+      "unchanged_original_journal_files": 27,
+      "exact_command_occurrences": 2,
+      "missing_migration_refusal_position": 5
+    },
+    "fault_lifecycle_receipts": {
+      "verified_events": 738,
+      "performed_delivery_failures": 40
+    },
+    "root_guest_rehearsals": {
+      "first": [
+        73908470,
+        93308242,
+        23105055,
+        57111431,
+        62953283
+      ],
+      "repeat": [
+        33985658,
+        97190225,
+        23735134,
+        85767355,
+        85502240
+      ],
+      "paired_operations": 682,
+      "repeat_latency": {
+        "limit_ns": 65000000,
+        "passing": 2,
+        "measured": 5,
+        "passed": false
+      }
+    }
+  },
+  "previous_review_input": "completed independent run",
+  "production_acceptance": "open",
+  "remaining": [
+    "complete P1-P8 correspondence",
+    "production host latency and device interruption",
+    "independent end-to-end acceptance of the complete release"
+  ]
+}

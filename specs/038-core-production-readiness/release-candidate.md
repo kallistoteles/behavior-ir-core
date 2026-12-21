@@ -102,6 +102,25 @@ Use a new output directory. Compare the package with the
 The build version is `0.16.0`. The existing `v0.16.0` release tag identifies older
 source. Use the full candidate commit above to identify this build.
 
+## Run the consolidated release review
+
+A single command now covers the downloaded candidate and the accumulated
+evidence at `fdd267a1d19f7be9a6f5e00222e0445624750be0`. It uses the
+earlier independent review of the restored source, archived records,
+compiler capture, model proofs and Journal failures. It also checks
+the hosted review tree, reruns the shared-ID race and both cross-version
+Store lifecycles, and recomputes the original failure and guest timing
+receipts.
+
+The recorded run started from a fresh GitHub repository. The earlier
+review ran with its native build and Journal checks before the combined
+command reused the completed result. The later native probes compiled
+from the published evidence against the same candidate libraries.
+[Run instructions](evidence/release-current-review/README.md) · [Consolidated result](evidence/release-current-review/results.json)
+
+The intended deployment campaign, full P1–P8 source relations and the
+independent reviewer's completion verdict remain release gates.
+
 ## Reproduce the pinned release evidence
 
 A single review command reads the published inputs at evidence commit
