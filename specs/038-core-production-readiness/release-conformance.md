@@ -1000,3 +1000,32 @@ JSON, expression, type and container dependencies. Whole native
 admission correspondence remains open under P1.
 
 [Reproduction archive](evidence/release-migration-admission/migration-admission.tar.xz) · [Artifact manifest](evidence/release-migration-admission/migration-admission.json)
+
+## Public Behavior model consumer
+
+Behavior 0.15.0 at `8c0849fb82343ddf5a4dd99b5070ee985f8ebff0` was built in separate Python
+environments against the published Core 0.16.0 and the selected Core.
+The baseline reproduced the published fixtures for all 15
+ordinary and 5 Safety model references. Both builds returned
+the same full module wire documents, model behavior identities, and Safety
+execution outcomes. The comparison checks the explicit Core commit fields
+and independently recomputes the Safety inventory, validator and state
+validation identities that depend on the pinned build. All other fields in
+the captured receipts and Safety references match.
+
+The unchanged downstream Python suite recorded 757 passes and
+5 skips on published Core. The selected candidate recorded
+756 passes, the same skips, and one failure. The exact backend
+manifest test counts three Rust default hooks as Python callbacks.
+Existing Python backends still use their original `commit` and `record`
+callbacks. An isolated adoption patch retains the exact Python callback
+checks and verifies that the three reviewed Rust hooks have defaults.
+All 12 targeted API, store conformance and read-replay checks
+passed with the adoption patch. The downstream project still needs to
+accept the patch when it adopts the Core candidate.
+
+The Safety reference run exercised runtime examples with certification
+disabled. Whole-source proof obligations, intended storage qualification
+and independent release acceptance remain open.
+
+[Comparison summary](evidence/release-model-consumer/summary.json) · [Consumer contract patch](evidence/release-model-consumer/consumer-backend-contract.patch) · [Raw receipts and checker](evidence/release-model-consumer/ecosystem-comparison.tar.xz)

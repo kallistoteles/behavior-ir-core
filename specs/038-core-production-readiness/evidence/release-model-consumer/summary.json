@@ -1,0 +1,98 @@
+{
+  "archive": {
+    "bytes": 73436,
+    "sha256": "487b299bad81be91140dbc03e70da4a5bdc124d658fa383fb8bdfcf83ac5b369"
+  },
+  "arms": {
+    "baseline": {
+      "cli_sha256": "eb029e24c60a9c2f8fc3bc24a7e78d2459a6c0ae42b4c2891f22038930177eb1",
+      "conformance_asset_sha256": "2486af782f18d06eb32a85c143211c964bd3a2484b969b1bf9bdeb5c2e2e745f",
+      "core_packages": {
+        "behavior-core": "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99",
+        "behavior-engine": "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99",
+        "behavior-store": "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99",
+        "behavior-verify": "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99"
+      },
+      "extension_sha256": "f2af213beb799d1e0d20e0c03b16f9a4c96875691ddd6d5a895cd2b74ddf6bd7",
+      "lock_sha256": "bfd902d07d722ccbeacda0b97ef05258b9d2a1ca563123bae37ac2a4d765201a",
+      "manifest_sha256": "04bf925f96fb089045001810ae0cc2446f3cf09cb223b3b9fa8122bee6d49704"
+    },
+    "candidate": {
+      "cli_sha256": "45deedb4d6c109a05a2fa4112e4a578b1dd2dc43264cd14507d34a92e3d0331b",
+      "conformance_asset_sha256": "56a90561ab052708cc1c390c6524464efb7e0e3ef14e90a8f83c868f30152617",
+      "core_packages": {
+        "behavior-core": "git+https://github.com/kallistoteles/behavior-ir-core?rev=02936f349569b0e466331d2ed6f23a57bb824734#02936f349569b0e466331d2ed6f23a57bb824734",
+        "behavior-engine": "git+https://github.com/kallistoteles/behavior-ir-core?rev=02936f349569b0e466331d2ed6f23a57bb824734#02936f349569b0e466331d2ed6f23a57bb824734",
+        "behavior-store": "git+https://github.com/kallistoteles/behavior-ir-core?rev=02936f349569b0e466331d2ed6f23a57bb824734#02936f349569b0e466331d2ed6f23a57bb824734",
+        "behavior-verify": "git+https://github.com/kallistoteles/behavior-ir-core?rev=02936f349569b0e466331d2ed6f23a57bb824734#02936f349569b0e466331d2ed6f23a57bb824734"
+      },
+      "extension_sha256": "8e509a1c71d59ddf747fefdea282b1e9e4d01a05bdf1a498929a965a3ec617a8",
+      "lock_sha256": "0a5406531dafd5b7e0f2e1b26893034921aa82331f6c05b338b0ddd85de94e55",
+      "manifest_sha256": "9365cb0ceabc59c3b66d4df8dc4b49eaf1363b2e98d12ad049cb326ae2b06c16"
+    }
+  },
+  "baseline": "63a8c164523275e06ac1d7dc5330db4a899c9d99",
+  "candidate": "02936f349569b0e466331d2ed6f23a57bb824734",
+  "consumer": "8c0849fb82343ddf5a4dd99b5070ee985f8ebff0",
+  "consumer_contract_failure": "python.tests.test_public_api.test_backend_methods_equal_the_manifest",
+  "contract_fix_controls": [
+    "added callback: rejected",
+    "missing Rust default: rejected"
+  ],
+  "controls": {
+    "changed_safety_policy_set_hash": "rejected"
+  },
+  "environment": {
+    "lean": "4.30.0",
+    "maturin": "1.15.0",
+    "python": "3.13.18",
+    "rust": "1.98.1",
+    "z3": "4.16.0"
+  },
+  "ordinary_models": 15,
+  "provenance": "Explicit Core pins and recomputed Safety inventory, validator and state-validation identities",
+  "python_tests": {
+    "baseline": {
+      "passed": 757,
+      "skipped": 5
+    },
+    "candidate": {
+      "failed": 1,
+      "passed": 756,
+      "skipped": 5
+    },
+    "contract_fix_subset": {
+      "passed": 12
+    }
+  },
+  "release_qualification": false,
+  "safety_models": 5,
+  "scope": "exact public model wire, receipts, Safety analysis and five runtime references",
+  "skips": [
+    {
+      "class": "python.tests.test_release_scripts",
+      "name": "test_a_broken_skill_example_fails_its_step_by_name",
+      "reason": "slow; set BEHAVIOR_RELEASE_TESTS=1"
+    },
+    {
+      "class": "python.tests.test_release_scripts",
+      "name": "test_a_dirty_tree_is_refused_and_not_tagged",
+      "reason": "slow; set BEHAVIOR_RELEASE_TESTS=1"
+    },
+    {
+      "class": "python.tests.test_release_scripts",
+      "name": "test_a_tampered_checksum_fails_the_install_step",
+      "reason": "slow; set BEHAVIOR_RELEASE_TESTS=1"
+    },
+    {
+      "class": "python.tests.test_release_scripts",
+      "name": "test_a_version_other_than_the_workspace_version_is_refused",
+      "reason": "slow; set BEHAVIOR_RELEASE_TESTS=1"
+    },
+    {
+      "class": "python.tests.test_release_scripts",
+      "name": "test_release_notes_retain_identity_and_append_authored_changes",
+      "reason": "slow; set BEHAVIOR_RELEASE_TESTS=1"
+    }
+  ]
+}

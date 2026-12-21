@@ -1,0 +1,33 @@
+--- a/python/tests/test_public_api.py
++++ b/python/tests/test_public_api.py
+@@ -59,8 +59,11 @@
+     guarded = set(re.findall(r'hasattr\("([a-z_]+)"\)', py))
+     trait = (_core_crate("behavior-store") / "src" / "lib.rs").read_text()
+     body = trait.split("pub trait Backend")[1].split("\n}\n")[0]
+-    declared = set(re.findall(r"fn ([a-z_]+)\(", body))
+-    assert called | guarded == declared
++    declarations = dict(re.findall(r"^    fn ([a-z_]+)\([^{};]*?([;{])", body, re.MULTILINE))
++    rust_defaults = {"commit_hashed", "record_for_data_replay", "record_shared"}
++    assert set(declarations) == called | guarded | rust_defaults
++    assert (called | guarded).isdisjoint(rust_defaults)
++    assert all(declarations[name] == "{" for name in rust_defaults)
+     assert set(MANIFEST["backend"]["required"]) == called - guarded
+     assert set(MANIFEST["backend"]["optional"]) == guarded
+ 
+--- a/specs/008-agent-ready-package/contracts/public-api.md
++++ b/specs/008-agent-ready-package/contracts/public-api.md
+@@ -43,8 +43,13 @@
+ |---|---|
+ | `python` | `set(behavior.__all__) != set(manifest.python.names)` |
+ | `cli` | the CLI's command tree (subcommands and flags) differs from `manifest.cli` |
+-| `backend` | the backend methods the store calls differ from `manifest.backend` |
++| `backend` | the Python adapter callbacks differ from `manifest.backend`, or a Rust-only Backend hook lacks its default |
+ | `skills` | a consumer skill references `behavior.X` or `behavior <cmd>` absent from the manifest |
+ 
+ A change to the public surface is a reviewed diff of this file. It is classified by the
+ versioning policy (additive = patch, removal/change = minor).
++
++Core's `commit_hashed`, `record_for_data_replay` and `record_shared` have Rust
++defaults that call the existing `commit` or `record` method. The Python host
++manifest lists exactly the required and optional callbacks the adapter
++invokes. Python backends use `commit` and `record` for these operations.
