@@ -900,3 +900,30 @@ Full typed evaluation, representation and whole-observation composition
 remain open under P2 and P6.
 
 [Reproduction archive](evidence/release-derived-read-correspondence/derived-read-correspondence.tar.xz) · [Artifact manifest](evidence/release-derived-read-correspondence/derived-read-correspondence.json)
+
+## Uniqueness and first failure across execution modes
+
+Keep the historical uniqueness schedule for exact archived replay. Use
+the complete ordered check for a new transition. Starting from a valid
+parent with three distinct keys, a simultaneous edit can create a
+duplicate in the second row and a division by zero in the third. The
+complete scan issues an invariant refusal at the duplicate. The
+historical same-key query reaches the arithmetic error.
+
+The comparison covers six scenarios on profiles 0.7 and 0.8. The
+corrected CLI exactly replays all 24 original decision records and
+24 invocation envelopes from the two schedules. The same Boolean
+result can still carry different query observations. Removing the
+archived-mode guard in a separately compiled control changed the
+fresh invariant refusal into an arithmetic error in both profiles.
+The corrected CLI rejected both resulting records.
+
+Seven Lean roots passed fresh kernel replay. The model establishes
+Boolean agreement for fully computed keys under exact child coverage
+and inheritance of the unchanged keys from a unique parent. The
+counterexample covers first failure when evaluating a key can fail.
+The compiler projection also rejected six altered branches. Full
+observation equivalence would require an additional argument even
+when every key is defined. The test packet changes no release source.
+
+[Reproduction archive](evidence/release-uniqueness-first-failure/uniqueness-first-failure.tar.xz) · [Artifact manifest](evidence/release-uniqueness-first-failure/uniqueness-first-failure.json)

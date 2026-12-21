@@ -269,3 +269,11 @@ frozen compiler projection. The public CLI rejects the separately
 compiled alias-read and phase-loss controls. Completeness of the typed
 body result and its reads remains an input relation for the model.
 [Derived values and observed reads](../release-conformance.md#derived-values-and-their-observed-reads)
+
+The uniqueness model relates the Boolean result of the ordered and
+touched-key checks under total key evaluation and exact representation
+premises. The native counterexample distinguishes their first failures
+from the same valid parent. The two schedules also produce distinct
+observations for fully computed keys. The archived replay profile and
+the new execution profile retain their respective schedules.
+[First failure in uniqueness checks](../release-conformance.md#uniqueness-and-first-failure-across-execution-modes)
