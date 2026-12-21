@@ -185,3 +185,30 @@ The actual Journal's related support retry schedules are recorded
 separately. Full P4–P6 correspondence and interruption qualification on
 deployment storage remain open.
 [Journal retry schedules](release-journal-publication.md#completing-a-retained-support-barrier-on-retry) · [Reproduction archive](evidence/release-support-to-delivery/support-to-delivery.tar.xz) · [Artifact manifest](evidence/release-support-to-delivery/support-to-delivery.json)
+
+## Recovery authority after restart on the corrected candidate
+
+A fresh strict extraction tied `Session::recover` and the noncommitting
+observation recovery route to the corrected source. The checker walked
+305 normal-return exits under the named boundary model. It checked the
+actual arguments to replay, archive lookup, Store confirmation and
+receipt installation. Recovered actions with an existing event require
+the exact original bundle and context, parent and previous record, and
+a Store reply marked already accepted. A pending action with an absent
+event keeps the exact frozen request and can retry only from its
+established original parent and admissible source. Observation recovery
+retains the response without calling Store commit.
+
+Sixteen action exits installed the accepted receipt. Eight kept their
+original request quarantined for retry without a Store attempt. Four
+retained a noncommitting response. The remaining exits rejected the
+request or delegated it to the observation route. A separate compilation
+that failed to freeze the pending retry was rejected on all eight
+affected exits. The other 297 exits reproduced their original categories.
+
+A fresh Lean kernel checked the captured exit signatures against their
+independent authority rule and rejected a substituted proof. The
+Session establishment, replay, Store and library calls still retain their
+named contracts. Whole P4, P7 and P8 correspondence, and qualification on
+deployment storage, remain open.
+[Reproduction archive](evidence/release-frozen-restart-correspondence/frozen-restart-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-restart-correspondence/frozen-restart-correspondence.json)

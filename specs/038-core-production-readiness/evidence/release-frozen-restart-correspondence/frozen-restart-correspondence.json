@@ -1,0 +1,254 @@
+{
+  "source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "candidate_release_manifest": {
+    "bytes": 1336,
+    "sha256": "4a118736c1c9c742f93de6eb635f1d46aedac68ffc1a938c80a9e17d6c2c9879"
+  },
+  "earlier_protocol": {
+    "bytes": 3811,
+    "sha256": "777c6cf855c598ec47a7bad1ccfcba8584ceba5c66b235e754fca375f7f9622a"
+  },
+  "checks": {
+    "capture": {
+      "bytes": 48038129,
+      "sha256": "e45c89c291823e673fbab44e117397f10494bb78b19e680ac3c5bee043eadc89"
+    },
+    "normal_exits": 305,
+    "outcomes": {
+      "recover": {
+        "acceptedSigned": 8,
+        "acceptedUnsigned": 8,
+        "observationDispatch": 1,
+        "quarantined": 8,
+        "rejectBeforeStore": 197,
+        "rejectStoreOutcome": 32
+      },
+      "recover_observation": {
+        "observationUndelivered": 4,
+        "rejectObservation": 47
+      }
+    },
+    "signatures": [
+      {
+        "exits": 244,
+        "flags": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "exits": 4,
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          false,
+          false,
+          true
+        ]
+      },
+      {
+        "exits": 8,
+        "flags": [
+          false,
+          false,
+          false,
+          true,
+          true,
+          true,
+          false
+        ]
+      },
+      {
+        "exits": 1,
+        "flags": [
+          false,
+          false,
+          true,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "exits": 32,
+        "flags": [
+          true,
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      {
+        "exits": 16,
+        "flags": [
+          true,
+          true,
+          false,
+          true,
+          false,
+          false,
+          false
+        ]
+      }
+    ],
+    "source": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    }
+  },
+  "control": {
+    "actual_source_difference_rejected": true,
+    "rejected_exits": 8,
+    "unchanged_exits": 297
+  },
+  "kernel": "Fresh kernel accepted RestartRule.capturedExitsMeetRule and 64 dependent declarations",
+  "expected_type": "'RestartRule.capturedExitsMeetRule' does not depend on any axioms",
+  "archive": {
+    "bytes": 2189876,
+    "sha256": "73f06c421177d117d6a1a1c4034deccc0167247a04a8c7a882f91665a882f4fb"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 697,
+      "sha256": "1a42845f08d02dec4d83682a85b0b53bb1fb6de2ca661af724c4ced98cfbc992"
+    },
+    "capture.py": {
+      "bytes": 5127,
+      "sha256": "705cc66d102337b0f5e5363e1a3d14eb347cc58a67f1d609adc7b27d98ba4d4c"
+    },
+    "verify.py": {
+      "bytes": 4428,
+      "sha256": "77512e80671e93739795493bf84705fd879a04404c3f7fb215f20eed7b1d8601"
+    },
+    "control.py": {
+      "bytes": 1633,
+      "sha256": "08d96a117f44e1527b5e1f78c58c3e74df33eb34868ebf4fa435a7bbac2b9bbf"
+    },
+    "control.json": {
+      "bytes": 97,
+      "sha256": "36a1fda4370f8f03d23b1044d114f6d06b9bec2c042316341e65f4a98a964bff"
+    },
+    "reproduce.py": {
+      "bytes": 2250,
+      "sha256": "4a6fc574dd19ba023e1ad8f19f497b3c2c8238a8f17b4c860fce7d08fd9506f4"
+    },
+    "checks.json": {
+      "bytes": 1578,
+      "sha256": "d2a29f57aafb3adf95635d6dc68f98b140dea63b268a3a57f53acd39cb52ad91"
+    },
+    "earlier-restart.json": {
+      "bytes": 3811,
+      "sha256": "777c6cf855c598ec47a7bad1ccfcba8584ceba5c66b235e754fca375f7f9622a"
+    },
+    "current-session.rs": {
+      "bytes": 39443,
+      "sha256": "b10d589d56bf9e6136dd70a76ddddf7f74f639ced33b708bf98b0edf656f625f"
+    },
+    "changed-session.rs": {
+      "bytes": 39444,
+      "sha256": "ef2a289dde001c5318eec1571821e6a6f2e2e35fa01f1787d428949f67f872e8"
+    },
+    "current.llbc": {
+      "bytes": 48038129,
+      "sha256": "e45c89c291823e673fbab44e117397f10494bb78b19e680ac3c5bee043eadc89"
+    },
+    "current-receipt.json": {
+      "bytes": 2486,
+      "sha256": "6168fadbfb79b98ceccaabfc37306ebb410572793a8a4b69dd2334068ebf018f"
+    },
+    "current.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "current.stderr": {
+      "bytes": 1717,
+      "sha256": "f48c86af4295d81efd6cd755d968a5ccd57494c87ab75a2a95595666110438ce"
+    },
+    "changed.llbc": {
+      "bytes": 48038174,
+      "sha256": "6269436b7f4ba658460bcfc51b6c072d423fb6968c173af954a5f47863a243b4"
+    },
+    "changed-receipt.json": {
+      "bytes": 2528,
+      "sha256": "d2eb9bc48091ab1d21683e588d112c7f6a49b731fdbc2a16f55a399eb24b869e"
+    },
+    "changed.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "changed.stderr": {
+      "bytes": 242,
+      "sha256": "aaf0ca6016337dadd9204b7760132cd58aafcc2078046952d9c046777870cde6"
+    },
+    "CapturedRestart.lean": {
+      "bytes": 592,
+      "sha256": "c1cf74b63e396cf9167def71ce5f406927fa6af464b325b18cbfdd0117a4fc7a"
+    },
+    "RestartRule.lean": {
+      "bytes": 829,
+      "sha256": "e77e6f170b9ad0f2fe6d3d004721392945d1e14de3104e7b8880226301957eae"
+    },
+    "Expectations.lean": {
+      "bytes": 169,
+      "sha256": "885d659e2a66ec83d174be103af4faca6bd5bd27aac8e651097e2a71ffbe5918"
+    },
+    "Kernel.lean": {
+      "bytes": 1909,
+      "sha256": "1d388eab64b778cbc3a02651bd05b0526b83322783ee268461db0a1b8bbb3c20"
+    },
+    "expectations.log": {
+      "bytes": 66,
+      "sha256": "d45222c4e24bc7469853e7ce8bb92a2ca4e0821a5b8b3c832ab02e9affc0f5f0"
+    },
+    "kernel.log": {
+      "bytes": 86,
+      "sha256": "b84c4ada6ac4a5616188436705687c0ee919a5f0a541bc3a4a7589dbf981b926"
+    },
+    "wrong-proof.log": {
+      "bytes": 298,
+      "sha256": "1bba08a4121b5a504da135d2faae696c0a6ad2395171dd56218334fe53992e0f"
+    },
+    "earlier/attempt/route_engine.py": {
+      "bytes": 16139,
+      "sha256": "82bdf6bd45fef1230f92a93d1fc895b5f1001facecce41f387e88233f408e46f"
+    },
+    "earlier/restart/check_controls.py": {
+      "bytes": 2339,
+      "sha256": "d29195567017a915ebe15800e8ca55a9dac927af753ac964fadc71fa550c3bdd"
+    },
+    "earlier/restart/check_restart.py": {
+      "bytes": 12797,
+      "sha256": "7797133bcf3e0d9e31db4d2539b7052852b9cbc8c1e9c5f9c6206eccc977f018"
+    },
+    "earlier/restart/read_restart.py": {
+      "bytes": 14045,
+      "sha256": "99b86a44ff0b4ee3890b7485f51a5d98e69a2957d9bdccf8e53d3ca3217ea654"
+    },
+    "earlier/restart/restart-checks.json": {
+      "bytes": 964,
+      "sha256": "851aed104e2429fc73985b88e8df83ec54773a725f373fab2b08d0e71b9eb817"
+    },
+    "earlier/restart/scope-with-format.json": {
+      "bytes": 2452,
+      "sha256": "68f907b60cbfc30bebbf3192e7a11703d7de178ca5f0f8f5a417a2fa03781a3e"
+    },
+    "earlier/source-binding.json": {
+      "bytes": 896,
+      "sha256": "e25c306a89730883c05cdf73ed4d7e4a3de9f62079514996e79662c66e642b23"
+    }
+  }
+}
