@@ -83,3 +83,35 @@ and `native/retest_views.py` repeat those steps. The manifest binds the full
 compiler output, the archived extracts and the eight source paths.
 
 [Evidence manifest](evidence/release-prepared-views/prepared-views-evidence.json) · [Replay archive](evidence/release-prepared-views/prepared-views-evidence.tar.xz)
+
+## Local validation over an edited child
+
+For a child with additions or replacements, every unchanged row keeps its
+own data and every previously present reference target is still present.
+When the exact parent was validated and all checks meet these local
+premises, skipping unchanged rows drops only empty diagnostic lists.
+Evaluating the edited rows against the combined child therefore preserves
+the complete ordered list of validation errors and its first error. The
+model also checks that a missing field on a replaced row stays missing.
+
+The corrected Store candidate builds one changed-row map from the
+record's new versions and creations. Its entity, field and existence
+lookups use that map first. It passes the changed rows and the same
+overlay to Core's ordinary snapshot validator, then propagates the
+ordered failure or constructs a pending validation. The guard excludes
+global invariants and restricts row predicates. The earlier parent and
+integrity checks supply the parent and reference premises.
+
+Nine model statements and their dependencies passed fresh Lean 4.30
+kernel replay. The evidence binds 15 optimized compiler bodies, rejects
+eight targeted compiler changes and records 24 passing native tests.
+The native cases include simultaneous creation and reference resolution,
+a comparison with an independently reconstructed whole child, and
+ineligibility for the local path on deletion or a global query.
+
+The model assumes a faithful row validator, exact parent and edit
+representations, and canonical row order. The source-bound checks cover
+this Store route. The prepared global-count route and the complete P3
+correspondence remain open.
+
+[Reproduction archive](evidence/release-local-overlay/local-overlay.tar.gz) · [Artifact manifest](evidence/release-local-overlay/local-overlay.json)
