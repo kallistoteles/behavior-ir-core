@@ -12,6 +12,8 @@ and [detailed tasks](tasks.md) retain the full requirements.
 | Storage interruption | The offline review checked 286 archived recovery receipts. [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) | Qualify interruption and exact recovery on the intended storage. |
 | Independent acceptance | The locked package was reproduced and later source-bound evidence was reviewed. [Reproduction and review](release-candidate.md#reproduce-the-candidate) | Independently assess the complete shipped source, closed proofs and deployment results together. |
 
+The external consumer check against a Git revision found a fixture path that breaks the copied consumer build. With the one-line test correction, all 143 consumer tests passed against the GitHub review tree. Include that correction in the final release checkout. [Git consumer evidence](release-candidate.md#external-git-consumer-and-the-release-fixture-fix)
+
 ## Latency on the selected source
 
 Values are p95 in milliseconds. Each measured trial has eight warmups

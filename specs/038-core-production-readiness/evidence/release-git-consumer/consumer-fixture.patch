@@ -1,0 +1,13 @@
+diff --git a/consumer/tests/research031_recovery.rs b/consumer/tests/research031_recovery.rs
+index b1109ef..a9f2bf3 100644
+--- a/consumer/tests/research031_recovery.rs
++++ b/consumer/tests/research031_recovery.rs
+@@ -1,7 +1,7 @@
+ #![allow(clippy::unwrap_used)]
+ use serde_json::{Value as Json, json};
+ 
+-#[path = "../../crates/behavior-core/tests/support/commands.rs"]
++#[path = "support/commands.rs"]
+ mod commands;
+ #[path = "support/durable_backend.rs"]
+ mod host;

@@ -34,6 +34,34 @@ using the source archive below, since the release manifest records that
 original commit. Keep the 65 ms p95, device interruption and source
 correspondence gates for final acceptance.
 
+## External Git consumer and the release fixture fix
+
+The stock `scripts/check-consumer.sh --rev` failed to compile
+the frozen test checkout. `research031_recovery.rs` loaded its
+command fixture from the workspace's Core tests. That path is
+absent when the release script copies the consumer to a separate
+directory. The one-line patch uses the fixture already copied
+with the consumer. Its two functions used by the recovery tests
+match the workspace fixture.
+
+After applying the patch to an isolated test checkout, all
+143 external consumer tests passed against the actual GitHub
+review commit `d6558a2396ec1a6c242a4bf9892ca9659f701bc5`. The
+downloaded tree matched all 1,687
+tracked entries of the selected candidate, all four Core crates
+resolved from that Git commit, and the 80
+locked registry packages retained their versions and checksums.
+The tests used the packaged candidate CLI. The empty Git cache
+received 3,938,665,035 bytes in its pack.
+
+The tested fixture fix is in local commit
+`02936f349569b0e466331d2ed6f23a57bb824734`. Include this
+one-line test correction in the source used for the final
+release workflow. The test run binds the patched consumer
+harness to the published review tree and exact candidate CLI.
+
+[Fixture patch](evidence/release-git-consumer/consumer-fixture.patch) · [Test output and reproduction](evidence/release-git-consumer/git-consumer.tar.xz) · [Manifest](evidence/release-git-consumer/manifest.json)
+
 ## Download the candidate package
 
 The frozen Linux x86-64 candidate is available as a single download.
