@@ -294,6 +294,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and load(composition / "release-manifest.json") == release_manifest,
             "Selected migration composition differs or has another scope")
 
+    preview, preview_manifest = open_packet(
+        evidence, work, "release-main-integration-preview", "integration-preview.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    preview_result = json_check(
+        preview, "review-package-preview.py", ".",
+        str(evidence / "release-conformance/release-conformance-evidence.tar.xz"),
+    )
+    require(preview_result == preview_manifest["verification"] and not preview_result["production_qualification"]
+            and load(preview / "selected-release-manifest.json") == release_manifest,
+            "Release integration preview differs or was recorded as production qualification")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -362,6 +374,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
                                       "catalog_sources", "schemas", "families", "controls_rejected")},
         "selected_migration_composition": {key: composition_result[key] for key in
                                            ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
+        "release_integration_preview": preview_result,
         "guest_worker_placement": {
             "p95_ns": [row["p95_ns"] for row in placement["trials"]],
             "placement_screen_met": placement["placement_screen_met"],

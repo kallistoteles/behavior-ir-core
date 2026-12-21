@@ -1111,6 +1111,35 @@ the original five frozen workloads on the intended host and storage.
 
 [Paired trial records and verifier](evidence/release-worker-placement/worker-placement.tar.xz) · [Artifact manifest](evidence/release-worker-placement/manifest.json)
 
+## Main integration preview for the next release
+
+The currently published `v0.16.0` tag identifies commit
+`63a8c164523275e06ac1d7dc5330db4a899c9d99`. The current GitHub release
+workflow requires an accepted commit on `main`, an annotated tag that
+matches its workspace version, and green gate and consumer checks. The
+merged 038 runtime PRs targeted research branches. [Release workflow](../../.github/workflows/core-release.yml) · [Migration replay PR](https://github.com/kallistoteles/behavior-ir-core/pull/46) · [Journal publication PR](https://github.com/kallistoteles/behavior-ir-core/pull/48)
+
+The local preview starts at public main `6e4602b04884` and applies
+104 path changes. It preserves the 3,724 historical paths omitted from the
+qualification checkout. The three version manifests are the only
+differences from the 1,687 paths in the selected source. The preview
+uses provisional version 0.17.0 for the public recovery and Journal
+interfaces.
+
+The preview rebuilt all four package assets byte for byte. Its CLI
+matched 1,111 of 1,112 frozen output streams. The remaining stream
+reported the expected new engine version in `engine-info`. All 1,196
+conformance archive members matched the selected package. Applying the
+archived integration patch to the pinned main index reproduced the exact
+preview tree `acf696bfce094e11b2af31ffe2f3fb80326d4efc`.
+
+This is a release integration and packaging preview. The full release
+check on the preview and the production host, proof and independent
+acceptance requirements remain open. The selected qualification source
+continues to identify the host kit and the recorded readiness decision.
+
+[Preview patch and evidence](evidence/release-main-integration-preview/integration-preview.tar.xz) · [Artifact manifest](evidence/release-main-integration-preview/manifest.json)
+
 ## Finish the production release
 
 Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree
