@@ -649,3 +649,25 @@ difference walk. Decimal formatting, arbitrary diagnostic output and
 complete P6/P7 remain separate obligations.
 
 [Numeric equality evidence](evidence/release-observation-comparison/numeric-equality.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/numeric-equality.json)
+
+### Ordered diagnostic paths
+
+The diagnostic walk orders the union of both objects' keys by their UTF-8
+bytes. On sorted input, removing adjacent duplicates produces the same
+strictly ordered keys as the independent comparison model. The first
+object key where a difference is reported is the least such key in the
+union. The direct text walk agrees with rendering the structural path
+reported by that model, including ascending array indices, empty keys
+and literal dots and brackets in a key.
+
+The compiler checks bind the short and general sort entry points, adjacent
+key comparisons, early return from the object walk, and the dot and
+bracket format literals. The proof uses the sorting permutation contract
+and assumes valid string storage and decimal index formatting. The
+unmodified optimized probe matched 1,909 comparisons, including 1,877
+complete differing diagnostics. Fifteen roots passed a fresh kernel.
+Six changed compiler routes, three changed models and a substituted proof
+were rejected. Rendering arbitrary leaf values and composing the full
+P6/P7 relations remain open.
+
+[Ordered diagnostic evidence](evidence/release-observation-comparison/ordered-diagnostic-paths.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/ordered-diagnostic-paths.json)
