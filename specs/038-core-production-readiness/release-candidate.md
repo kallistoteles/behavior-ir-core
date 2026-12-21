@@ -341,6 +341,59 @@ samples, phase counters and scope. Run
 
 [Full attribution archive](evidence/release-archived-uniqueness/corrected-full-commit-attribution.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/corrected-full-commit-attribution.json)
 
+## Latency margin on the unchanged guest endpoint
+
+A third uninstrumented campaign ran the exact same executable, case order
+and guest configuration. A separate observer sampled the guest from CPU 2
+while the endpoint ran on CPU 4. The campaign met the 65 ms p95 criterion
+in 3 of five trials. The worst p95 was 80.644 ms. All 682
+complete observation bindings matched the earlier campaigns. Offline
+review matched 3,721 original products and verified the exact recovery
+after six resident and 16 prefix restarts.
+
+| Frozen trial | First p95 (ms) | Repeat p95 (ms) | Third p95 (ms) |
+| --- | ---: | ---: | ---: |
+| `02-n2-h8` | 23.973 | 24.091 | 24.607 |
+| `03-n256-h8` | 70.135 | 73.206 | 68.355 |
+| `04-n2-h128` | 23.173 | 24.302 | 25.052 |
+| `05-n256-h128` | 62.928 | 82.785 | 80.644 |
+| `06-n256-h8` | 58.630 | 65.776 | 62.250 |
+
+For each failed trial, the next table subtracts a uniform amount from a
+single measured phase in each operation. The subtraction is capped at
+that operation's phase duration, with all other measured intervals held
+fixed. The minimum debit brings at least 122 of 128 operations to 65 ms
+or below. A dash means eliminating that entire phase is insufficient.
+
+| Failed trial | Prepare (ms) | Commit with recovery (ms) | Delivery (ms) | Decode (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| first `03-n256-h8` | 5.135 | 5.135 | — | — |
+| repeat `03-n256-h8` | 8.206 | 8.206 | — | — |
+| repeat `05-n256-h128` | — | 17.785 | — | — |
+| repeat `06-n256-h8` | 0.776 | 0.776 | 0.776 | — |
+| observed `03-n256-h8` | 3.355 | 3.355 | 3.355 | — |
+| observed `05-n256-h128` | — | 15.644 | — | — |
+
+With savings confined to commit with recovery, both slower
+`n256-h128` trials would still exceed the target after a 2 ms
+improvement. The calculation measures sensitivity to elapsed time.
+Attributing these intervals to specific work inside commit requires
+per-operation measurements.
+
+The raw observer samples preserve per-task scheduling statistics, guest
+pressure and guest block-device counters. Trial-level deltas cover the
+endpoint's sampled process lifetime, including work outside the resident
+timed interval. The guest counters include unrelated activity.
+Device persistence is checked through the separate interruption gate.
+[Linux task counters](https://docs.kernel.org/scheduler/sched-stats.html) · [Pressure counters](https://docs.kernel.org/accounting/psi.html) · [Block statistics](https://docs.kernel.org/admin-guide/iostats.html)
+
+Rerun the timing analysis after extracting the archive with
+`python3 -B analyze_headroom.py first repeat observed`. The open
+deployment gate still uses the frozen endpoint on the intended
+production host with its actual storage device.
+
+[Raw timing and analysis](evidence/release-archived-uniqueness/resident-latency-headroom.tar.xz) · [Artifact manifest](evidence/release-archived-uniqueness/resident-latency-headroom.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
