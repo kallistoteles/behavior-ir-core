@@ -674,3 +674,30 @@ checked prefix and equality of all original observations remain open under
 P7 and its prerequisite relations.
 
 [Compiled routes, Lean certificate and test receipts](evidence/release-read-replay-authority/read-replay-authority.tar.xz) · [Artifact manifest](evidence/release-read-replay-authority/manifest.json)
+
+### Binding the recorded read position
+
+The compiled route reads the store, state and unsigned position from the
+recorded locator. It checks store identity before reading the head, admits
+the head position itself and passes the exact requested position into
+historical state lookup. Earlier positions use the predecessor carried in
+the successor record. The selected state reference supplies the position
+to history verification and the Store fact provider, including checks of
+whether an identity has already been used.
+
+The composition proof establishes that a successful selection preserves
+the requested position and claimed state under the indexed predecessor
+contract. The history check compares both coordinates, including when
+state content has the same identity at multiple positions.
+The bridge from the actual backend's records to the indexed predecessor
+contract remains an obligation of complete P7.
+
+A fresh Lean 4.30.0 kernel checked 32 statements covering the
+compiled route and the numeric and state-reference relation. An isolated
+Rust build tightened the future-position bound to exclude the head. It
+compiled, then failed the inclusive-bound statements and the existing
+native read replay test at that position. The selected source passed all
+24 native history tests. The fresh kernel also
+rejected a substituted proof.
+
+[Position proof and test receipts](evidence/release-read-replay-authority/read-position-binding.tar.xz) · [Artifact manifest](evidence/release-read-replay-authority/read-position-binding.json)
