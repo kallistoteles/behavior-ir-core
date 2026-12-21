@@ -1020,6 +1020,34 @@ and rename only. After extracting the archive, run
 
 [Trace and product receipts](evidence/release-journal-sync-cost/journal-sync-cost.tar.xz) · [Artifact manifest](evidence/release-journal-sync-cost/manifest.json)
 
+## Deployment kit for the exact predecessor-check candidate
+
+The portable kit binds source `3c5e126609f2c3785505667619fb3a4cffbfa5df` to its freshly
+compiled resident endpoint and the original frozen workload. The same 65 ms
+p95 gate and exact recovery and observation checks run from the extracted kit.
+The guest rehearsal matched 3,721 original products and
+682 complete observations. All
+6 resident and 16 prefix
+recoveries matched. Independent offline review reproduced the report and
+refused a changed expected worker CPU.
+
+| Frozen trial | Guest p95 (ms) | 65 ms gate |
+| --- | ---: | --- |
+| 2 objects, 8 events | 32.542 | Pass |
+| 256 objects, 8 events | 77.055 | Miss |
+| 2 objects, 128 events | 23.526 | Pass |
+| 256 objects, 128 events | 73.361 | Miss |
+| 256 objects, 8 events again | 70.769 | Miss |
+
+2 of five guest trials met the latency gate.
+In the missed trials, median commit-with-recovery time ranged from 39.4 to 40.6 ms among the other 121 operations and from 55.3 to 60.2 ms among the seven slowest complete operations.
+
+This exact candidate has a portable kit for the intended host. Production
+qualifies the intended host, storage and interruption procedure and requires
+the completed source relations and independent sign-off.
+
+[Portable deployment kit](evidence/release-backend-predecessor-deployment/deployment-inputs.tar) · [Guest rehearsal receipt](evidence/release-backend-predecessor-deployment/report.json) · [Raw guest evidence](evidence/release-backend-predecessor-deployment/guest-rehearsal.tar.xz)
+
 ## Finish the production release
 
 Use the selected source `02936f349569b0e466331d2ed6f23a57bb824734` and tree

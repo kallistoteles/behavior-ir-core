@@ -1,0 +1,104 @@
+{
+  "deployment": {
+    "all_eight_compared_operations": 682,
+    "controller_cpus": [
+      6,
+      7
+    ],
+    "coverage": "resident latency and process recovery",
+    "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+    "endpoint": {
+      "bytes": 12733056,
+      "sha256": "cc3c22bef468b88a5794ad0c8b4c968cd0733e6b5d6b8694c64b8284757bf8b6"
+    },
+    "expected_deployment": {
+      "matched_fields": [
+        "host_label",
+        "mount",
+        "kernel",
+        "cpu_model",
+        "worker_cpu",
+        "controller_cpus"
+      ],
+      "profile": {
+        "bytes": 334,
+        "sha256": "d7605922bbe2544ac1f73bfc31b326a8b62940339805aa57b936704a1a3c2f88"
+      }
+    },
+    "format": "core038.offline-host-review.v1",
+    "host_label": "diagnostic-guest-data-dec21-predecessor",
+    "kernel": "6.18.66",
+    "latency": {
+      "limit_ns": 65000000,
+      "measured": 5,
+      "passed": false,
+      "passing": 2
+    },
+    "lifecycle_summary": {
+      "bytes": 19322,
+      "sha256": "6e929122873cc7ded35a048a8652c031af707cddb79c256b2ac0f109a6548a81"
+    },
+    "mount": [
+      "/data",
+      "ext4",
+      "/dev/vdb",
+      "rw,relatime"
+    ],
+    "p95_ns": [
+      32541898,
+      77055065,
+      23525773,
+      73361202,
+      70768609
+    ],
+    "prefix_restarts": 16,
+    "products": 3721,
+    "resident_admission": {
+      "bytes": 6180,
+      "sha256": "cf612a7baf5ed445e330f79db177961efa7a1d9c1194b18700e2bf764f8f920e"
+    },
+    "resident_restarts": 6,
+    "resident_summary": {
+      "bytes": 9816,
+      "sha256": "946de69305363991db6793f82fde261f72fdd0c211598770fd7bbb6078e74b8c"
+    },
+    "source": {
+      "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+      "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+    },
+    "worker_cpu": 4
+  },
+  "diagnostic_guest_only": true,
+  "endpoint": {
+    "bytes": 12733056,
+    "sha256": "cc3c22bef468b88a5794ad0c8b4c968cd0733e6b5d6b8694c64b8284757bf8b6"
+  },
+  "guest_evidence": {
+    "bytes": 190584,
+    "file": "guest-rehearsal.tar.xz",
+    "sha256": "68adc158a947fcb852228d30546ebce64397e1bd664f1be5437fbc0c7b8f540c"
+  },
+  "missed_trials_commit_medians_ns": {
+    "03-n256-h8": {
+      "other_121": 40645451,
+      "slowest_7": 60201750
+    },
+    "05-n256-h128": {
+      "other_121": 39736374,
+      "slowest_7": 57681112
+    },
+    "06-n256-h8": {
+      "other_121": 39412157,
+      "slowest_7": 55273434
+    }
+  },
+  "portable_archive": {
+    "bytes": 3184640,
+    "file": "deployment-inputs.tar",
+    "sha256": "320282f8e4fb005565c57d0cb1707ab72c0270288aa36178f85725458294c360"
+  },
+  "source": {
+    "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+    "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+  }
+}

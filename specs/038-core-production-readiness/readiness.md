@@ -18,14 +18,14 @@ The one-line predecessor check has a separate checked candidate at
 `3c5e126609f2c3785505667619fb3a4cffbfa5df`. Its package, native checks and scoped
 proof are available in the candidate record. Deployment qualification
 and the overall release decision remain open.
-[Backend predecessor candidate](release-journal-publication.md#exact-predecessor-across-memory-and-journal)
+[Backend predecessor candidate](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Exact-candidate deployment kit and guest rehearsal](release-candidate.md#deployment-kit-for-the-exact-predecessor-check-candidate)
 
 ## Release closeout
 
 Use the selected build and the published qualification kit on the intended
 production host with its storage. The existing kit measures the complete
 LegacySync operation, verifies the original products and checks recovery.
-The latest result on the diagnostic guest was:
+The latest guest result for the selected build was:
 
 | Frozen trial | Guest p95 | 65 ms gate |
 | --- | ---: | --- |
