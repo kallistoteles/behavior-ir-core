@@ -58,22 +58,25 @@ source. Use the full candidate commit above to identify this build.
 ## Reproduce the pinned release evidence
 
 A single review command reads the published inputs at evidence commit
-2ce432df181fd37826e669b41a9ca411b937af75, restores the corrected
-1,687-file candidate and checks the four exact release files. It
-compares the release artifact bytes with the locked build receipt and
-reruns the archived CLI, compiler, Lean and guest-measurement checks.
-The reproduction used a fresh shallow clone and the previous independent
-rebuild's package files.
+`a3b974056804e9c50daf5265c40e78e4736d4888` and restores the corrected 1,687-file candidate. It
+compares the four release files with the locked build receipt and reruns
+the CLI, compiler, Lean and guest measurement checks. The review used a
+fresh shallow clone and the previous independent rebuild's package files.
 
 The run reproduced all 433 frozen public CLI cases and 150 archived
 replay cases. It checked the 13 recorded quality gates and five locked
-release steps against the build receipts. It reran six scoped
-correctness packets against the corrected compiler captures. It also
-recomputed the reported diagnostic guest verdicts. The full P1–P8
-correspondence and intended host and device checks remain separate
-requirements for independent release acceptance.
+release steps. Eight scoped compiler and Lean packets reran on the
+corrected source, including the composed prepared transition and the
+derived read-attribution checks. The run rebuilt the Rust fixture,
+reproduced its exact output and repeated the Journal's 14 creation
+and eight reader-error cases.
 
-The package check also refused a copy of the corrected distribution
+The guest measurement review also checks the tested deployment command,
+its recovery results after a latency miss, and the same-volume timing
+comparison. The full P1–P8 correspondence and intended host and device
+checks remain requirements for independent release acceptance.
+
+The package check refused a copy of the corrected distribution
 with its executable replaced by the earlier frozen executable under
 the same versioned filename.
 

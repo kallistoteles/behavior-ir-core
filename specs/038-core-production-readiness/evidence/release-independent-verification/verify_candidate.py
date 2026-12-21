@@ -5,13 +5,15 @@ from hashlib import sha256
 import io
 import json
 import os
+import runpy
+import shutil
 from pathlib import Path, PurePosixPath
 import subprocess
 import sys
 import tarfile
 
 
-REVISION = '2ce432df181fd37826e669b41a9ca411b937af75'
+REVISION = 'a3b974056804e9c50daf5265c40e78e4736d4888'
 SPEC = 'specs/038-core-production-readiness/'
 SOURCE = {'commit': '5d4e3c5a577e9419ea7337163afbbe7a9889e3ef',
           'tree': '3071b6b162bee496eb075737a2b9c31be7c64d3d'}
@@ -156,7 +158,8 @@ def verify_release(evidence, dist, source, options):
     return {'locked_release': locked, 'archived_replay': replay}
 
 
-def verify_proofs(evidence, source, lean):
+def verify_proofs(evidence, source, dist, options):
+    lean = options.lean
     compiler = evidence.packet('release-compiler-impact', 'release-compiler-impact')
     captures = evidence.work / 'compiler-captures'
     command([PYTHON, '-B', compiler / 'materialize.py', captures], compiler, timeout=180)
@@ -179,7 +182,48 @@ def verify_proofs(evidence, source, lean):
                         current / capture, expected='results.json', timeout=200)
         check(result['source'] == SOURCE, f'{name} result uses a different source')
         formal[name] = result['proof']
-    return {'compiler_comparison': compiled, 'proofs': formal}
+    composed = evidence.packet('release-composed-transition', 'composed-transition')
+    composition = invoke(composed, 'verify.py', '--lean', lean, '--source', source,
+                         expected='results.json', timeout=200)
+    formal['composed-transition'] = composition['proof']
+    derived = evidence.packet('release-derived-read-correspondence', 'derived-read-correspondence', 'tar.xz')
+    attribution = invoke(derived, 'verify.py', '--lean', lean, '--source', source, '--cli', dist / PKG,
+                         '--compiler-capture', current / 'behavior-core.txt', expected='results.json', timeout=200)
+    formal['derived-read-correspondence'] = attribution['proof']
+    records = sum(len(profile['records']) for profile in attribution['records'].values())
+    controls = sum(len(variant) for variant in attribution['native_controls'].values())
+    check((records, controls) == (16, 4), 'The derived corpus or native replay control coverage differs')
+    native = {'composed': composition['fixture_cases'], 'derived_cli_records': records,
+              'derived_rejected_control_records': controls}
+    if options.native_deps is not None:
+        native['composed_rebuild'] = invoke(composed, 'rebuild_fixture.py', '--source', source,
+                                            expected='rebuild.json', timeout=650)
+    return {'compiler_comparison': compiled, 'proofs': formal, 'native_observations': native}
+
+
+def verify_journal(evidence, source, options):
+    directory = evidence.packet('release-genesis-journal-barriers', 'genesis-journal-barriers', 'tar.xz')
+    receipt = load(directory / 'results.json')
+    rerun = options.native_deps is not None
+    if rerun:
+        tools = {}
+        for tool in ('rustc', 'cc', 'strace'):
+            location = shutil.which(tool)
+            check(location is not None, f'The native replay requires pinned {tool} on PATH')
+            tools[tool] = Path(location).absolute()
+        received = invoke(directory, 'verify.py', '--source', source, '--dependencies', options.native_deps,
+                          '--rustc', tools['rustc'], '--linker', tools['cc'], '--strace', tools['strace'],
+                          '--test-root', evidence.work, expected='results.json', timeout=200)
+        check(received == receipt, 'Journal native replay differs')
+    check(receipt['source'] == SOURCE and receipt['filesystem'] == 'ext4', 'Journal receipt scope differs')
+    check([row['profile'] for row in receipt['profiles']] == ['legacy', 'trusted-v2'],
+          'The Journal receipt is missing a storage profile')
+    cases = [case for profile in receipt['profiles'] for case in profile['cases'].values()]
+    restored = sum(case['resumed_exactly'] for case in cases)
+    reader_refusals = sum(len(case.get('reader_refusals', {})) for case in cases)
+    check((len(cases), restored, reader_refusals) == (14, 14, 8), 'The Journal receipt coverage differs')
+    return {'native_syscalls_rerun': rerun, 'creation_cases': len(cases),
+            'exact_recoveries': restored, 'reader_refusals': reader_refusals}
 
 
 def verify_guest(evidence):
@@ -208,15 +252,45 @@ def verify_guest(evidence):
             'restarts': result['exact_restarts'],
             'p95_ns': {case: item['p95_ns'] for case, item in result['trials'].items()},
         }
+    tail = evidence.packet('release-tail-persistence', 'same-volume-tail')
+    measured = invoke(tail, 'analyze.py', 'campaign', expected='results.json')
+    check(measured['source'] == SOURCE and measured['scope'].startswith('diagnostic guest'),
+          'Tail measurements use a different source or scope')
+    latest['same-volume-tail'] = {
+        'products': measured['products'], 'observations': measured['observations'],
+        'restarts': measured['exact_restarts'],
+        'p95_ns': {case: item['p95_ns'] for case, item in measured['trials'].items()},
+    }
+    repeat = evidence.packet('release-archived-uniqueness', 'corrected-guest-repeat', 'tar.xz')
+    summarize_campaign = runpy.run_path(str(repeat / 'compare_trials.py'))['campaign']
+    receipt = json.loads(evidence.read(ARCHIVED + 'deployment-command-guest-review.json'))
+    launch = evidence.read('inputs/run-performance-campaign.py')
+    check(binding(launch) == receipt['runner'], 'Deployment command and its tested version differ')
+    archive = evidence.read(ARCHIVED + 'deployment-command-guest-timings.tar.gz')
+    check(binding(archive) == receipt['archive'], 'Guest command timing archive differs')
+    guest = unpack(archive, evidence.work / 'deployment-command-guest', receipt['files'])
+    review, _, exact = summarize_campaign(guest)
+    check(review == receipt['review'] and review['source'] == SOURCE, 'Guest command review differs')
+    check(binding((guest / 'expected-deployment.json').read_bytes()) == review['expected_deployment']['profile'],
+          'Guest command did not bind the expected deployment')
+    check(receipt['exit'] == {'resident': 2, 'lifecycle': 0, 'review': 2},
+          'Guest command did not preserve the latency miss and successful lifecycle')
+    check(sum(map(len, exact.values())) == 682, 'Guest command original observations differ')
     return {'contract': contract,
             'unchanged_guest_latency': {case: result['latency'] for case, result in cases['runs'].items()},
-            'matched_guest_diagnostics': latest}
+            'matched_guest_diagnostics': latest,
+            'deployment_command_guest': {'latency': review['latency'], 'p95_ns': review['p95_ns'],
+                                         'products': review['products'], 'observations': review['all_eight_compared_operations'],
+                                         'restarts': review['resident_restarts'] + review['prefix_restarts'],
+                                         'exit': receipt['exit']}}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ('repo', 'work', 'dist', 'lean', 'legacy-lean', 'v012', 'earlier-cli', 'solver'):
         parser.add_argument('--' + name, type=lambda value: Path(value).absolute(), required=True)
+    parser.add_argument('--native-deps', type=lambda value: Path(value).absolute(),
+                        help='rerun Journal syscalls and rebuild the composed fixture with pinned tools on PATH')
     options = parser.parse_args()
     check(options.work.parent.is_dir(), 'Use a new directory under an existing owned path')
     options.work.mkdir(mode=0o700)
@@ -227,12 +301,13 @@ def main():
     source = evidence.restore_source()
     dist = prepare_dist(options.dist, options.work)
     release = verify_release(evidence, dist, source, options)
-    proofs = verify_proofs(evidence, source, options.lean)
+    proofs = verify_proofs(evidence, source, dist, options)
+    journal = verify_journal(evidence, source, options)
     guest = verify_guest(evidence)
     clean = command(['git', 'status', '--porcelain'], source)
     check(not clean, 'Restored source changed during reproduction')
     print(json.dumps({'evidence_revision': REVISION, 'source': SOURCE, 'restored_tracked_files': 1687,
-                      'release': release, 'compiled_and_formal': proofs, 'guest': guest,
+                      'release': release, 'compiled_and_formal': proofs, 'journal': journal, 'guest': guest,
                       'production_acceptance': 'open',
                       'remaining': ['complete P1-P8 correspondence', 'production host latency and device interruption',
                                     'independent end-to-end acceptance of the complete release']}, indent=2))

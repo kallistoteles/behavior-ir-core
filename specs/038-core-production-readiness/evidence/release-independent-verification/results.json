@@ -1,5 +1,5 @@
 {
-  "evidence_revision": "2ce432df181fd37826e669b41a9ca411b937af75",
+  "evidence_revision": "a3b974056804e9c50daf5265c40e78e4736d4888",
   "source": {
     "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
     "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
@@ -201,8 +201,83 @@
         "fresh_kernel": "Declared axiom in closure propext\nFresh default kernel accepted 8 roots and their declaration dependencies\nSelected closure contained 470 declarations",
         "changed_profile_logic_rejected": true,
         "substituted_proof_rejected": true
+      },
+      "composed-transition": {
+        "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+        "fresh_kernel": "Declared axiom in closure Classical.choice\nDeclared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 6 roots and their declaration dependencies\nSelected closure contained 1897 declarations",
+        "external_expectations_checked": 4,
+        "missing_publication_guard_rejected": true,
+        "changed_refusal_order_rejected": true,
+        "substituted_proof_rejected": true
+      },
+      "derived-read-correspondence": {
+        "version": "Lean (version 4.30.0, commit v4.30.0, Release)",
+        "kernel": "Declared axiom in closure Quot.sound\nDeclared axiom in closure propext\nFresh default kernel accepted 7 roots and their declaration dependencies\nSelected closure contained 570 declarations",
+        "external_expectations": 3,
+        "rejected_model_controls": [
+          "collapse phase",
+          "discard failed reads"
+        ],
+        "rejected_substituted_proof": true
+      }
+    },
+    "native_observations": {
+      "composed": [
+        {
+          "profile": "0.7",
+          "accepted": 6,
+          "refused": 2,
+          "prepared_updates": 5,
+          "removal_rebuilds": 1,
+          "stale_commit_refused": 1,
+          "reopened_comparisons": 8
+        },
+        {
+          "profile": "0.8",
+          "accepted": 6,
+          "refused": 2,
+          "prepared_updates": 5,
+          "removal_rebuilds": 1,
+          "stale_commit_refused": 1,
+          "reopened_comparisons": 8
+        }
+      ],
+      "derived_cli_records": 16,
+      "derived_rejected_control_records": 4,
+      "composed_rebuild": {
+        "source": {
+          "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+          "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+        },
+        "exact_native_output": true,
+        "fixture_cases": [
+          {
+            "profile": "0.7",
+            "accepted": 6,
+            "refused": 2,
+            "prepared_updates": 5,
+            "removal_rebuilds": 1,
+            "stale_commit_refused": 1,
+            "reopened_comparisons": 8
+          },
+          {
+            "profile": "0.8",
+            "accepted": 6,
+            "refused": 2,
+            "prepared_updates": 5,
+            "removal_rebuilds": 1,
+            "stale_commit_refused": 1,
+            "reopened_comparisons": 8
+          }
+        ]
       }
     }
+  },
+  "journal": {
+    "native_syscalls_rerun": true,
+    "creation_cases": 14,
+    "exact_recoveries": 14,
+    "reader_refusals": 8
   },
   "guest": {
     "contract": {
@@ -313,6 +388,43 @@
           "08-n256-h8-earlier-probed": 58213372,
           "09-n256-h8-corrected-plain": 60238003
         }
+      },
+      "same-volume-tail": {
+        "products": 3502,
+        "observations": 684,
+        "restarts": 7,
+        "p95_ns": {
+          "01-smoke-candidate": 20381848,
+          "02-smoke-quiet": 22055877,
+          "03-n256-h8-candidate": 72416449,
+          "04-n256-h8-quiet": 84183194,
+          "05-n256-h8-writing": 64160287,
+          "06-n256-h8-writing": 64079151,
+          "07-n256-h8-quiet": 62987740
+        }
+      }
+    },
+    "deployment_command_guest": {
+      "latency": {
+        "limit_ns": 65000000,
+        "passing": 3,
+        "measured": 5,
+        "passed": false
+      },
+      "p95_ns": [
+        73908470,
+        93308242,
+        23105055,
+        57111431,
+        62953283
+      ],
+      "products": 3721,
+      "observations": 682,
+      "restarts": 22,
+      "exit": {
+        "resident": 2,
+        "lifecycle": 0,
+        "review": 2
       }
     }
   },
