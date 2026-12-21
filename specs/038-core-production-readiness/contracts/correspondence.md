@@ -236,3 +236,9 @@ The frozen dependency guards bind the classified expression families, scalar chi
 The frozen reference-index checks bind historical membership to inclusive start and exclusive end positions. They cover the exact live edge selected by removal, Journal delegation to memory at the requested position, and the scoped cached reference update. The independent model proves earlier observations survive legal additions and removals, unrelated buckets preserve their answers, and retargeting changes the two relevant buckets at the commit position. Composition of actual state-to-reference deltas, cache representation and durable publication remains open under P3 and P5. [Historical reference index](../release-reference-index.md)
 
 The frozen Store now has scoped checks for reference-field projection and for constructing the sorted add and drop lists from action values and migration values under their respective schemas. The model establishes exact projection, delta membership and the effect of renaming populated and null optional references. The corpus checks the actual Store records and reopened Journal answers for both language profiles. Complete P3/P5/P7 composition still requires the source and result value relations, exact edit sets and the backend invariants. [Reference delta construction](../release-reference-delta.md)
+
+The corrected action route now has a checked connection from reference
+edits to child integrity and local positive reference presence. The
+captured Store control flow requires success before publication or cache
+carry. Exact backend relations and the complete P3/P5 composition remain
+open. [Reference integrity checks](../release-reference-delta.md#reference-integrity-before-the-corrected-action-commit)

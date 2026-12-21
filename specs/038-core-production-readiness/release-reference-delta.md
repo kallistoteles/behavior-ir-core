@@ -53,3 +53,42 @@ python3 -B native/lean/reproduce.py --lean /path/to/lean
 ```
 
 [Evidence manifest](evidence/release-reference-delta/reference-delta-evidence.json) · [Replay archive](evidence/release-reference-delta/reference-delta-evidence.tar.xz)
+
+## Reference integrity before the corrected action commit
+
+For an exact valid parent and exact added and dropped edges, the Store
+checks two conditions. A target marked for removal has no incoming edge
+after the updates. An added edge points to a new entity or one still live
+from the parent. Together the checks establish that all child edges point
+to live entities. The converse holds when removed and newly created keys
+are disjoint. With additions and replacements only, the same result
+establishes positive reference presence in the local child overlay.
+
+The captured corrected Store code reads incoming edges at the parent
+position, applies only the updates for the relevant target and rejects a
+nonempty surviving bucket. The added-edge loop treats a removal at the
+parent position as already effective. It rejects absent targets and
+propagates backend errors. The compiled action route requires successful
+integrity validation before constructing incremental evidence or calling
+the backend publication. It carries the prospective child only after
+the backend reports an applied commit.
+
+Seven model statements passed fresh Lean 4.30 kernel replay. Two
+separately written expected types checked the integrity and local-overlay
+relations. The compiler checker binds nine bodies and rejects nine
+changed captures, including a jump from failed integrity validation into
+the publication route. Twelve corrected integration tests passed.
+
+The independent reference corpus ran against the corrected release
+libraries under profiles 0.7 and 0.8. The 22 accepted transitions,
+including two schema migrations, and four refusals matched their
+published result and restart files byte for byte. The reopened Journal
+and in-memory comparisons cover 840 historical index answers, with four
+altered evidence controls rejected.
+
+The closure relies on exact parent and child reference projection, the
+backend's parent-position relation and the map and set primitives. It
+extends the action integrity and local-validation correspondence. The
+full source representation and prepared global-count relation remain open.
+
+[Reproduction archive](evidence/release-reference-integrity/reference-integrity.tar.gz) · [Artifact manifest](evidence/release-reference-integrity/reference-integrity.json)
