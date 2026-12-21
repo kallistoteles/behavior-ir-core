@@ -448,6 +448,44 @@ also misses its budget.
 
 [Reproduction archive](evidence/release-matched-resident/matched-resident.tar.gz) · [Artifact manifest](evidence/release-matched-resident/matched-resident.json)
 
+## Commit phase timing in the short-history case
+
+An initial diagnostic run overlapped a repository search on the same
+guest ext4 volume. The unchanged corrected binary measured 120.724 ms p95,
+and guest-wide full I/O pressure occupied 69.9% of the run interval.
+The search read 2.73 GB before it was stopped. The run order was restarted
+from smoke after stopping the competing search. The first replacement run
+with the same binary measured 61.297 ms p95 at 0.8% full I/O pressure.
+Both runs matched the original products and recovered the exact response.
+
+The replacement comparison kept the frozen 256-object, 8-step history
+case and ran the two diagnostic links in opposite orders between two runs
+of the unchanged corrected binary. Three smoke checks and six measured
+trials matched 4,215 original products, including all eight observations at
+822 operations. Nine fresh processes recovered the exact final responses.
+
+| Binary and measurements | First p95 (ms) | Second p95 (ms) |
+| --- | ---: | ---: |
+| Corrected release binary | 61.297 | 60.238 |
+| Earlier libraries with commit probes | 60.363 | 58.213 |
+| Corrected libraries with commit probes | 60.344 | 58.606 |
+
+Median commit thread CPU was 25.60–25.82 ms across the four probed trials.
+Median time inside the four measured sync calls was 12.23–13.53 ms, and
+median runnable delay was 0.04–0.07 ms. Among each trial's seven slowest
+complete operations, median commit CPU increased by 0.31–2.09 ms and
+median sync wall time by 0.43–1.09 ms. The sync wall intervals can overlap
+the CPU and scheduling intervals.
+
+The completed probe trials measured the smaller tails under the quieter
+guest conditions. The previous 73–77 ms short-history results remain
+part of the release evidence. Their internal timing distribution remains
+open. The replacement campaign measures one isolated case. The production
+gate uses the unchanged corrected candidate in the full frozen order on
+the intended host and storage.
+
+[Reproduction archive](evidence/release-matched-commit-phases/matched-commit-phases.tar.gz) · [Artifact manifest](evidence/release-matched-commit-phases/matched-commit-phases.json)
+
 ## Finish the production release
 
 Use the corrected tree `3071b6b162bee496eb075737a2b9c31be7c64d3d` for the next acceptance
