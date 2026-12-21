@@ -8,6 +8,8 @@ requirement evidence below includes checks from the preceding candidate.
 Full source correspondence, qualification on the intended production
 storage and independent acceptance remain open. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay) · [Release candidate](release-candidate.md)
 
+The fixture-corrected package at `02936f349569b0e466331d2ed6f23a57bb824734` also passed all 13 quality gates and all five stages of the release workflow. The acceptance evidence below remains bound to the frozen candidate and its executed campaigns. [Fixture-corrected package](release-candidate.md#package-with-the-consumer-fixture-correction)
+
 ## Functional requirements
 
 | Requirement | Evidence for this candidate | What remains for acceptance |

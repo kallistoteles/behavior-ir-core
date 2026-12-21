@@ -1,6 +1,6 @@
 # Core release decision
 
-**Production release remains on hold.** Use corrected candidate `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef` for the next acceptance run. Its locked release checks passed and it reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
+**Production release remains on hold.** The checked release package for review is `02936f349569b0e466331d2ed6f23a57bb824734`. The existing qualification kit and guest results use `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Both builds reproduced all 150 original records in the archived replay campaign. [Archived CommandIntents uniqueness replay](release-conformance.md#archived-commandintents-uniqueness-replay)
 
 All six recorded guest campaigns on the corrected endpoint had at least one p95 miss. The first 256-object, eight-event trial missed in every campaign. [Source-bound guest matrix](readiness.md#latency-on-the-selected-source)
 
@@ -28,8 +28,8 @@ diff reproduced the base tree. An edited fixture produced a different
 tree and failed exact-tree acceptance.
 [GitHub source diff](https://github.com/kallistoteles/behavior-ir-core/compare/395c6fc2296cce60b85f1c0f28ec9577437c5292...d6558a2396ec1a6c242a4bf9892ca9659f701bc5) · [Verification results](evidence/release-source-review/results.json)
 
-The review commit has the merged runtime as its parent. Build the
-qualification artifacts from `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`
+The review commit has the merged runtime as its parent. To reproduce the
+recorded qualification artifacts, build from `5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`
 using the source archive below, since the release manifest records that
 original commit. Keep the 65 ms p95, device interruption and source
 correspondence gates for final acceptance.
@@ -54,13 +54,34 @@ locked registry packages retained their versions and checksums.
 The tests used the packaged candidate CLI. The empty Git cache
 received 3,938,665,035 bytes in its pack.
 
-The tested fixture fix is in local commit
-`02936f349569b0e466331d2ed6f23a57bb824734`. Include this
-one-line test correction in the source used for the final
-release workflow. The test run binds the patched consumer
-harness to the published review tree and exact candidate CLI.
+The test run binds the patched consumer harness to the published review tree and exact candidate CLI. The checked package below includes the one-line correction.
 
 [Fixture patch](evidence/release-git-consumer/consumer-fixture.patch) · [Test output and reproduction](evidence/release-git-consumer/git-consumer.tar.xz) · [Manifest](evidence/release-git-consumer/manifest.json)
+
+## Package with the consumer fixture correction
+
+Commit `02936f349569b0e466331d2ed6f23a57bb824734` and tree `d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b` include the one-line test fixture correction.
+The canonical release workflow passed all 13 quality gates and all five release
+stages, including its reproducible build check, version check, clean-environment
+run and conformance check. All 1,798 workspace tests and 143
+standalone consumer tests passed. The pinned build and dependency inputs were
+unchanged. All 1,196 conformance members matched the preceding package by file
+contents and mode. The static CLI is byte-identical to the preceding build.
+It also reproduced all 150 archived replay comparisons.
+The last quality gate ran after correcting the local path to the locked
+ripgrep. The package retains both logs and records the resumed workflow.
+
+The source archive restores all 1,687 tracked files without downloading the
+repository history. The candidate download includes the static Linux x86-64
+CLI, conformance archive, release manifest, checksums and the comparison
+receipts. Extract it and follow its README to verify the files.
+
+The published v0.16.0 tag still identifies the existing release. The earlier
+candidate and its qualification kit below retain the identity of the executed
+campaigns. Production acceptance still requires the source correspondence,
+the intended host and storage checks, and independent final acceptance.
+
+[Package](evidence/release-patched-package/behavior-core-0.16.0-candidate-02936f349569-linux-x86_64.tar.xz) · [Exact source](evidence/release-patched-package/patched-source.tar.gz) · [Manifest](evidence/release-patched-package/manifest.json)
 
 ## Download the candidate package
 
