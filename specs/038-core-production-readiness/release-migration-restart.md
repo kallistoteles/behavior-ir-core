@@ -37,3 +37,35 @@ Compare its output with `migration-restart-scoped/migration-restart-checks.json`
 The [evidence index](evidence/release-migration-restart/migration-restart-evidence.json)
 also binds the native probe source, fixtures, journal file digests and response
 receipts.
+
+## Recognition and continuation on the selected source
+
+The selected source checks the actual Store recognition branches for
+both Journal formats. Each branch accepts the recreated event only when
+the complete archived transition and indexed event identity match. The
+receipt uses the original event's result position and state. A fresh
+publication still requires the exact current parent.
+
+The compiled Session recovery requires the archived parent, reproduced
+candidate and original response before calling Store for an existing
+migration. Store's existing-publication receipt is required before
+installing acceptance. In the support-only case, recovery restores the
+frozen operation for an explicit retry. The refused migration retains
+its observation. Both routes return without a Store commit call.
+
+Receipt installation, successful write and flush, and continuation
+each check their own required facts. A restored receipt names the
+original accepted event even when a later writer has moved the head.
+The ordinary Session is available only after successful delivery,
+the required exact-head checks and the exact target-program check.
+This preserves the original response independently of whether that
+result can grant continuation.
+
+A fresh Lean kernel checked 46 compiled path claims and four properties
+of the separate reconciliation model. The projection rejected a receipt
+position taken from the parent. The 53 native tests passed on the same
+source, including exact recovery after lost acknowledgement, delivery
+failure and a later writer. The remaining P4–P8 relations and deployment
+acceptance are tracked in the release checklist.
+
+[Compiler excerpts, tests and verifier](evidence/release-selected-migration-reconciliation/migration-reconciliation.tar.xz) · [Artifact manifest](evidence/release-selected-migration-reconciliation/manifest.json)
