@@ -94,7 +94,7 @@ impl<B: Backend> Store<B> {
         module: &Module,
         at: &crate::documents::HistoryRef,
     ) -> R<crate::documents::SnapshotExport> {
-        let versions = self.validated_versions(module, at)?;
+        let (versions, _) = self.versions_for(module, at, DecisionPurpose::Current)?;
         Ok(crate::documents::SnapshotExport {
             format: "behavior.snapshot_export.v1".into(),
             source_history: at.clone(),
@@ -112,20 +112,12 @@ impl<B: Backend> Store<B> {
 
     // Validate content-addressed membership as well as Valid_B(S). The complete
     // keys/version universe is a backend contract; optional indexes are not used.
-    fn validated_versions(
-        &self,
-        module: &Module,
-        at: &crate::documents::HistoryRef,
-    ) -> R<BTreeMap<EntityKey, EntityVersion>> {
-        self.versions_for(module, at, DecisionPurpose::Current)
-    }
-
     fn versions_for(
         &self,
         module: &Module,
         at: &crate::documents::HistoryRef,
         purpose: DecisionPurpose,
-    ) -> R<BTreeMap<EntityKey, EntityVersion>> {
+    ) -> R<(BTreeMap<EntityKey, EntityVersion>, Arc<SeedFacts>)> {
         at.validate()?;
         if self.history_at(at.position)? != *at {
             return Err(StoreError::Contract {
@@ -138,15 +130,13 @@ impl<B: Backend> Store<B> {
             state: at.state.clone(),
             position: at.position,
         };
-        match purpose {
-            DecisionPurpose::Current => {
-                self.validate_snapshot(module, &state, &at_schema)?;
-            }
+        let facts = match purpose {
+            DecisionPurpose::Current => self.validate_snapshot(module, &state, &at_schema)?,
             DecisionPurpose::Historical => {
                 self.snapshot_identity(module, &state, &at_schema)?;
-                self.validate_snapshot_full(module, at.position)?;
+                Arc::new(self.validate_snapshot_full(module, at.position)?)
             }
-        }
+        };
         let mut versions = BTreeMap::new();
         let mut acc = Accumulator::empty();
         for entity in at_schema.declarations.keys() {
@@ -191,7 +181,7 @@ impl<B: Backend> Store<B> {
         if acc.state_id()? != at.state {
             return Err(invalid("snapshot content does not reproduce StateId"));
         }
-        Ok(versions)
+        Ok((versions, facts))
     }
     pub fn current_history(&self) -> R<crate::documents::HistoryRef> {
         let _document_scope = self.document_scope();
@@ -402,7 +392,7 @@ impl<B: Backend> Store<B> {
                 "migration source schema or exact resolved behavior pair differs",
             ));
         }
-        let parent_versions = self.versions_for(source, &history, purpose)?;
+        let (parent_versions, _) = self.versions_for(source, &history, purpose)?;
         let entities = parent_versions
             .values()
             .map(|v| behavior_core::migration::SourceEntity {
@@ -3467,8 +3457,7 @@ impl<B: Backend> Store<B> {
             return Err(schema_mismatch(at_schema, &schema(module)));
         }
         if matches!(purpose, DecisionPurpose::Current)
-            && (record["record_version"] != "0.8"
-                || record["validation_profile"] != CURRENT_VALIDATION_PROFILE)
+            && !behavior_core::record::has_complete_decision_profile(record)
         {
             return Err(invalid(
                 "live commit requires the current validation profile",
@@ -3555,6 +3544,13 @@ impl<B: Backend> Store<B> {
                 self.retain_checked(&snapshot, checked);
                 result
             })
+        } else if matches!(purpose, DecisionPurpose::Current) {
+            behavior_core::record::reproduce_current_observed_with(
+                module,
+                &record.to_string(),
+                &facts,
+            )
+            .map(|(_, observed)| observed)
         } else {
             behavior_core::record::reproduce_observed_with(module, &record.to_string(), &facts)
                 .map(|(_, observed)| observed)

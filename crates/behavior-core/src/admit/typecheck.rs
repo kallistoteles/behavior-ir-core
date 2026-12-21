@@ -13,12 +13,12 @@ use crate::semantic::module::{
     Kind, Module, Over, Param, ParamRole, Projection, ReadBody, ReadItem, RemoveEffect,
 };
 use crate::semantic::types::{
-    ArithOp, CmpOp, Conv, OpSig, Type, TypeCode, Unit, coerce, fixed_scale, type_of_op,
+    ArithOp, CmpOp, Conv, Hash, OpSig, Type, TypeCode, Unit, coerce, fixed_scale, type_of_op,
 };
 use crate::semantic::value::{Value, decode_scalar};
 use crate::wire::{
-    DerivedKind, LambdaOp, Loc, OpName, WExpr, WExprKind, WItem, WLifecycle, WModule, WRead,
-    WReadBody,
+    DerivedKind, LambdaOp, Loc, OpName, WDerived, WExpr, WExprKind, WItem, WLifecycle, WModule,
+    WRead, WReadBody,
 };
 
 struct Ctx<'a> {
@@ -1284,9 +1284,527 @@ impl Ctx<'_> {
 }
 
 fn param_triples(ps: &[Param]) -> Vec<(String, ParamRole, Type)> {
-    ps.iter()
-        .map(|p| (p.name.clone(), p.role, p.ty.clone()))
-        .collect()
+    let mut triples = Vec::with_capacity(ps.len());
+    for parameter in ps {
+        triples.push((parameter.name.clone(), parameter.role, parameter.ty.clone()));
+    }
+    triples
+}
+
+fn action_effect_hashes(
+    effects: &[Effect],
+    creates: &[CreateEffect],
+    removes: &[RemoveEffect],
+) -> Vec<Hash> {
+    let mut hashes = Vec::with_capacity(effects.len());
+    for effect in effects {
+        hashes.push(effect.hash);
+    }
+    for creation in creates {
+        hashes.push(creation.hash);
+    }
+    for removal in removes {
+        hashes.push(removal.hash);
+    }
+    hashes
+}
+
+fn condition_hashes(conditions: &[Condition]) -> Vec<Hash> {
+    let mut hashes = Vec::with_capacity(conditions.len());
+    for condition in conditions {
+        hashes.push(condition.expr.hash);
+    }
+    hashes
+}
+
+fn command_hashes(commands: &[crate::commands::CommandEmission]) -> Vec<Hash> {
+    let mut hashes = Vec::with_capacity(commands.len());
+    for command in commands {
+        hashes.push(command.hash);
+    }
+    hashes
+}
+
+fn command_field_index(fields: &[crate::commands::CommandField], name: &str) -> usize {
+    let mut index = 0;
+    while index < fields.len() {
+        if fields[index].name == name {
+            break;
+        }
+        index += 1;
+    }
+    index
+}
+
+fn command_payload_has_declared_fields(
+    fields: &[crate::commands::CommandField],
+    payload: &BTreeMap<String, WExpr>,
+) -> bool {
+    // Declaration resolution rejects duplicate field names before admitting a command.
+    if fields.len() != payload.len() {
+        return false;
+    }
+    let mut index = 0;
+    while index < fields.len() {
+        if !payload.contains_key(&fields[index].name) {
+            return false;
+        }
+        index += 1;
+    }
+    true
+}
+
+fn ordered_derived_items(
+    decls: &Decls,
+    definitions: &[WDerived],
+    order: &[String],
+    errs: &mut Vec<AdmissionError>,
+) -> BTreeMap<String, DerivedItem> {
+    let mut by_name = BTreeMap::new();
+    let mut index = 0;
+    while index < definitions.len() {
+        by_name.insert(definitions[index].name.clone(), index);
+        index += 1;
+    }
+
+    let mut derived = BTreeMap::new();
+    for name in order {
+        let Some(&offset) = by_name.get(name) else {
+            continue;
+        };
+        if let Some(item) = derived_item(decls, &derived, &definitions[offset], errs) {
+            derived.insert(name.clone(), item);
+        }
+    }
+    derived
+}
+
+fn reference_field_location(item: &crate::semantic::module::EntityItem, field: &str) -> Loc {
+    // The implicit id has no entry in field_locs.
+    let count = item
+        .fields
+        .len()
+        .saturating_sub(1)
+        .min(item.field_locs.len());
+    let mut offset = 0;
+    while offset < count {
+        if item.fields[offset + 1].0 == field {
+            break;
+        }
+        offset += 1;
+    }
+    if offset < count {
+        item.field_locs[offset].clone()
+    } else {
+        item.loc.clone()
+    }
+}
+
+fn reference_constraint(
+    entity: &str,
+    item: &crate::semantic::module::EntityItem,
+    field: &str,
+    fty: &Type,
+) -> ConstraintItem {
+    let loc = reference_field_location(item, field);
+    let param = "self".to_string();
+    let read = Expr::new(
+        ExprKind::Field {
+            param: param.clone(),
+            field: field.to_owned(),
+        },
+        fty.clone(),
+        loc.clone(),
+    );
+    let exists = Expr::new(
+        ExprKind::Exists(Box::new(read.clone())),
+        Type::Bool,
+        loc.clone(),
+    );
+    let body = if matches!(fty, Type::Option(_)) {
+        let none = Expr::new(ExprKind::IsNone(Box::new(read)), Type::Bool, loc.clone());
+        Expr::new(ExprKind::Or(vec![none, exists]), Type::Bool, loc.clone())
+    } else {
+        exists
+    };
+    let h = hash::constraint(entity, &param, &body.hash);
+    ConstraintItem {
+        entity: entity.to_owned(),
+        param,
+        body,
+        hash: h,
+        loc,
+        reference: Some(field.to_owned()),
+    }
+}
+
+fn synthesize_reference_constraints(
+    decls: &Decls,
+    constraints: &mut BTreeMap<String, ConstraintItem>,
+) {
+    // Both reference types use an existence constraint. Optional references also allow None.
+    for (entity, item) in &decls.entities {
+        for (field, fty) in &item.fields {
+            if item.is_reference(field) {
+                let constraint = reference_constraint(entity, item, field, fty);
+                constraints.insert(format!("ref({entity}.{field})"), constraint);
+            }
+        }
+    }
+}
+
+fn assignment_effect(
+    ctx: &mut Ctx<'_>,
+    assigned: &mut BTreeSet<(String, String)>,
+    e: &crate::wire::WEffect,
+) -> Option<Effect> {
+    let fty = match effect_target(ctx.decls, ctx.scope, &e.param, &e.field) {
+        Ok(t) => t,
+        Err((code, msg)) => {
+            ctx.err(code, msg, &e.loc);
+            return None;
+        }
+    };
+    if !assigned.insert((e.param.clone(), e.field.clone())) {
+        let msg = format!("`{}.{}` is assigned more than once", e.param, e.field);
+        ctx.err("DUPLICATE_ASSIGNMENT", msg, &e.loc);
+        return None;
+    }
+    let value = ctx.expr(&e.value)?;
+    let coerced = if exact_store(&value.ty, &fty) {
+        Some(Conv::Keep)
+    } else {
+        coerce(&fty, &value.ty)
+    };
+    let Some(c) = coerced else {
+        let lossy = matches!(value.ty, Type::Exact(_))
+            || (fixed_scale(&fty).is_some() && value.ty == Type::Decimal);
+        let (code, msg) = if lossy {
+            (
+                "LOSSY_CONVERSION",
+                format!(
+                    "assigning `{}` to `{}.{}: {fty}` would lose information; \
+                     use `rescale(value, {fty}, rounding)`",
+                    value.ty, e.param, e.field
+                ),
+            )
+        } else {
+            (
+                "TYPE_MISMATCH",
+                format!(
+                    "cannot assign `{}` to `{}.{}: {fty}`",
+                    value.ty, e.param, e.field
+                ),
+            )
+        };
+        ctx.err(code, msg, &e.loc);
+        return None;
+    };
+    let value = convert(value, c);
+    let h = hash::effect(&e.param, &e.field, &value.hash);
+    Some(Effect {
+        param: e.param.clone(),
+        field: e.field.clone(),
+        value,
+        hash: h,
+        loc: e.loc.clone(),
+    })
+}
+
+fn command_guard(ctx: &mut Ctx<'_>, when: Option<&WExpr>, loc: &Loc) -> Option<Expr> {
+    if let Some(guard) = when {
+        return ctx.boolean(guard, loc, "a command guard");
+    }
+    Some(Expr::new(
+        ExprKind::Lit(Value::Bool(true)),
+        Type::Bool,
+        loc.clone(),
+    ))
+}
+
+fn command_payload_field(
+    ctx: &mut Ctx<'_>,
+    declaration: &crate::commands::CommandDeclaration,
+    name: &str,
+    wire: &WExpr,
+) -> Result<Option<Expr>, ()> {
+    let value = ctx.expr(wire).ok_or(())?;
+    let index = command_field_index(&declaration.fields, name);
+    let Some(field) = declaration.fields.get(index) else {
+        return Ok(None);
+    };
+    match store_value(value, &field.ty, &format!("{}.{}", declaration.name, name)) {
+        Ok(value) => Ok(Some(value)),
+        Err((code, message)) => {
+            ctx.err(code, message, &wire.loc);
+            Err(())
+        }
+    }
+}
+
+fn check_command_payload_shape(
+    ctx: &mut Ctx<'_>,
+    fields: &[crate::commands::CommandField],
+    emission: &crate::wire::WCommandEmission,
+) -> bool {
+    if command_payload_has_declared_fields(fields, &emission.payload) {
+        return true;
+    }
+    ctx.err(
+        "COMMAND_PAYLOAD_FIELDS",
+        "payload keys must exactly match the command product",
+        &emission.loc,
+    );
+    false
+}
+
+fn admit_command_emission(
+    ctx: &mut Ctx<'_>,
+    emission: &crate::wire::WCommandEmission,
+) -> Option<crate::commands::CommandEmission> {
+    let Some(declaration) = ctx.decls.commands.get(&emission.command).cloned() else {
+        ctx.err(
+            "UNKNOWN_COMMAND",
+            format!("unknown command `{}`", emission.command),
+            &emission.loc,
+        );
+        return None;
+    };
+    let guard = command_guard(ctx, emission.when.as_ref(), &emission.loc);
+    let mut payload_ok = check_command_payload_shape(ctx, &declaration.fields, emission);
+    let mut payload = Vec::new();
+    // Check all provided expressions even when the guard is literal false.
+    for (name, wire) in &emission.payload {
+        match command_payload_field(ctx, &declaration, name, wire) {
+            Ok(Some(value)) => payload.push((name.clone(), value)),
+            Ok(None) => {}
+            Err(()) => payload_ok = false,
+        }
+    }
+    if !payload_ok {
+        return None;
+    }
+    let guard = guard?;
+    let mut fields = Vec::with_capacity(payload.len());
+    for (name, value) in &payload {
+        fields.push((name.clone(), value.hash));
+    }
+    match hash::command_emission(&declaration.hash, &guard.hash, &fields) {
+        Ok((hash, bytes)) => Some(crate::commands::CommandEmission {
+            declaration,
+            guard,
+            payload,
+            hash,
+            bytes,
+            loc: emission.loc.clone(),
+        }),
+        Err(e) => {
+            ctx.err(e.code, e.message, &emission.loc);
+            None
+        }
+    }
+}
+
+fn record_representation_facts(
+    expr: &Expr,
+    facts: &BTreeMap<String, crate::admit::bounds::Facts>,
+    errs: &mut Vec<AdmissionError>,
+) -> crate::admit::bounds::Facts {
+    let mut error = None;
+    let result = crate::admit::bounds::facts(expr, facts, &mut error);
+    if let Some(error) = error {
+        errs.push(error);
+    }
+    result
+}
+
+fn creation_store_problem(
+    create: &CreateEffect,
+    field: &str,
+    value: &Expr,
+    facts: &BTreeMap<String, crate::admit::bounds::Facts>,
+    errs: &mut Vec<AdmissionError>,
+) -> Option<AdmissionError> {
+    let value_facts = record_representation_facts(value, facts, errs);
+    let problem = unrepresentable_store(value.ty(), &value_facts)?;
+    Some(AdmissionError::new(
+        "LOSSY_CONVERSION",
+        format!(
+            "creating `{}` with `{field}: {}` would lose information: {problem}; \
+             use `rescale(value, Type, rounding)` with a fixed-scale type",
+            create.entity,
+            value.ty()
+        ),
+        Some(&create.loc),
+    ))
+}
+
+fn check_representability(
+    order: &[String],
+    derived: &BTreeMap<String, DerivedItem>,
+    invariants: &BTreeMap<String, InvariantItem>,
+    global_invariants: &BTreeMap<String, crate::semantic::module::GlobalInvariantItem>,
+    constraints: &BTreeMap<String, ConstraintItem>,
+    actions: &BTreeMap<String, ActionItem>,
+    errs: &mut Vec<AdmissionError>,
+) {
+    // Every exact value must fit the runtime's representation (feature 004, research R4).
+    let mut facts = BTreeMap::new();
+    let mut lossy_stores = Vec::new();
+    for name in order {
+        if let Some(d) = derived.get(name) {
+            let f = record_representation_facts(&d.body, &facts, errs);
+            facts.insert(name.clone(), f);
+        }
+    }
+    for i in invariants.values() {
+        record_representation_facts(&i.body, &facts, errs);
+    }
+    for g in global_invariants.values() {
+        record_representation_facts(&g.body, &facts, errs);
+    }
+    for c in constraints.values() {
+        record_representation_facts(&c.body, &facts, errs);
+    }
+    for a in actions.values() {
+        for emission in &a.command_emissions {
+            record_representation_facts(&emission.guard, &facts, errs);
+            for (name, value) in &emission.payload {
+                let f = record_representation_facts(value, &facts, errs);
+                if let Some(problem) = unrepresentable_store(value.ty(), &f) {
+                    lossy_stores.push(AdmissionError::new(
+                        "LOSSY_CONVERSION",
+                        format!("command payload `{name}` cannot be stored losslessly: {problem}"),
+                        Some(&value.loc),
+                    ));
+                }
+            }
+        }
+        for c in &a.preconditions {
+            record_representation_facts(&c.expr, &facts, errs);
+        }
+        for c in &a.postconditions {
+            record_representation_facts(&c.expr, &facts, errs);
+        }
+        for e in &a.effects {
+            let f = record_representation_facts(&e.value, &facts, errs);
+            if let Some(problem) = unrepresentable_store(e.value.ty(), &f) {
+                lossy_stores.push(AdmissionError::new(
+                    "LOSSY_CONVERSION",
+                    format!(
+                        "assigning `{}` to `{}.{}` would lose information: {problem}; use \
+                         `rescale(value, Type, rounding)` with a fixed-scale type",
+                        e.value.ty(),
+                        e.param,
+                        e.field
+                    ),
+                    Some(&e.loc),
+                ));
+            }
+        }
+        for c in &a.creates {
+            record_representation_facts(&c.id, &facts, errs);
+            for (field, value) in &c.fields {
+                if let Some(error) = creation_store_problem(c, field, value, &facts, errs) {
+                    lossy_stores.push(error);
+                }
+            }
+        }
+    }
+    errs.extend(lossy_stores);
+}
+
+fn has_action_name(actions: &[crate::wire::WAction], name: &str) -> bool {
+    let mut index = 0;
+    while index < actions.len() {
+        if actions[index].name == name {
+            return true;
+        }
+        index += 1;
+    }
+    false
+}
+
+fn has_derived_name(derived: &[WDerived], name: &str) -> bool {
+    let mut index = 0;
+    while index < derived.len() {
+        if derived[index].name == name {
+            return true;
+        }
+        index += 1;
+    }
+    false
+}
+
+fn read_namespace_conflict(wire: &WModule, name: &str) -> Option<&'static str> {
+    if has_action_name(&wire.actions, name) {
+        Some("an action")
+    } else if has_derived_name(&wire.derived, name) {
+        Some("a derived value")
+    } else {
+        None
+    }
+}
+
+fn admit_declared_read(
+    w: &WModule,
+    decls: &Decls,
+    derived: &BTreeMap<String, DerivedItem>,
+    r: &WRead,
+    reads: &mut BTreeMap<String, ReadItem>,
+    errs: &mut Vec<AdmissionError>,
+) {
+    let clash = read_namespace_conflict(w, &r.name);
+    if let Some(what) = clash {
+        errs.push(AdmissionError::new(
+            "DUPLICATE_CAPABILITY",
+            format!(
+                "read `{}` has the name of {what}; capabilities and derived values need \
+                 distinct names",
+                r.name
+            ),
+            Some(&r.loc),
+        ));
+        return;
+    }
+    if reads.contains_key(&r.name) {
+        errs.push(AdmissionError::new(
+            "DUPLICATE_NAME",
+            format!("read `{}` is declared twice", r.name),
+            Some(&r.loc),
+        ));
+        return;
+    }
+    if let Some(item) = read_item(decls, derived, r, true, errs) {
+        reads.insert(r.name.clone(), item);
+    }
+}
+
+fn declared_reads(
+    w: &WModule,
+    decls: &Decls,
+    derived: &BTreeMap<String, DerivedItem>,
+    errs: &mut Vec<AdmissionError>,
+) -> BTreeMap<String, ReadItem> {
+    // Declared reads (feature 010): one capability namespace with actions, and derived-value
+    // names keep meaning exactly one item.
+    let mut reads: BTreeMap<String, ReadItem> = BTreeMap::new();
+    for r in &w.reads {
+        admit_declared_read(w, decls, derived, r, &mut reads, errs);
+    }
+    reads
+}
+
+fn declaration_locations(w: &WModule) -> (BTreeMap<String, Loc>, BTreeMap<String, Loc>) {
+    let mut enum_locs = BTreeMap::new();
+    for enumeration in &w.enums {
+        enum_locs.insert(enumeration.name.clone(), enumeration.loc.clone());
+    }
+    let mut nominal_locs = BTreeMap::new();
+    for nominal in &w.nominals {
+        nominal_locs.insert(nominal.name.clone(), nominal.loc.clone());
+    }
+    (enum_locs, nominal_locs)
 }
 
 /// Type-checks all behavior and assembles the module. Returns `None` if any error occurred.
@@ -1296,19 +1814,7 @@ pub(crate) fn build_module(
     order: Vec<String>,
     errs: &mut Vec<AdmissionError>,
 ) -> Option<Module> {
-    let mut derived: BTreeMap<String, DerivedItem> = BTreeMap::new();
-    let by_name: BTreeMap<&str, &crate::wire::WDerived> =
-        w.derived.iter().map(|d| (d.name.as_str(), d)).collect();
-
-    for name in &order {
-        let Some(d) = by_name.get(name.as_str()) else {
-            continue;
-        };
-        let Some(item) = derived_item(&decls, &derived, d, errs) else {
-            continue;
-        };
-        derived.insert(name.clone(), item);
-    }
+    let derived = ordered_derived_items(&decls, &w.derived, &order, errs);
 
     let mut invariants = BTreeMap::new();
     for i in &w.invariants {
@@ -1402,52 +1908,7 @@ pub(crate) fn build_module(
         );
     }
 
-    // `Ref<T>` fields: a synthesized constraint `exists(field)` (`is_none or exists` for an
-    // optional reference), so evaluation and verification see one existence semantics.
-    for (entity, item) in &decls.entities {
-        for (field, fty) in item.fields.iter().filter(|(f, _)| item.is_reference(f)) {
-            let loc = item
-                .fields
-                .iter()
-                .skip(1)
-                .zip(&item.field_locs)
-                .find(|((f, _), _)| f == field)
-                .map(|(_, l)| l.clone())
-                .unwrap_or_else(|| item.loc.clone());
-            let param = "self".to_string();
-            let read = Expr::new(
-                ExprKind::Field {
-                    param: param.clone(),
-                    field: field.clone(),
-                },
-                fty.clone(),
-                loc.clone(),
-            );
-            let exists = Expr::new(
-                ExprKind::Exists(Box::new(read.clone())),
-                Type::Bool,
-                loc.clone(),
-            );
-            let body = if matches!(fty, Type::Option(_)) {
-                let none = Expr::new(ExprKind::IsNone(Box::new(read)), Type::Bool, loc.clone());
-                Expr::new(ExprKind::Or(vec![none, exists]), Type::Bool, loc.clone())
-            } else {
-                exists
-            };
-            let h = hash::constraint(entity, &param, &body.hash);
-            constraints.insert(
-                format!("ref({entity}.{field})"),
-                ConstraintItem {
-                    entity: entity.clone(),
-                    param,
-                    body,
-                    hash: h,
-                    loc,
-                    reference: Some(field.clone()),
-                },
-            );
-        }
-    }
+    synthesize_reference_constraints(&decls, &mut constraints);
 
     let mut actions = BTreeMap::new();
     for a in &w.actions {
@@ -1477,132 +1938,17 @@ pub(crate) fn build_module(
         let mut effects = Vec::new();
         let mut assigned: BTreeSet<(String, String)> = BTreeSet::new();
         for e in &a.effects {
-            let fty = match effect_target(&decls, &ps, &e.param, &e.field) {
-                Ok(t) => t,
-                Err((code, msg)) => {
-                    ctx.err(code, msg, &e.loc);
-                    ok = false;
-                    continue;
-                }
-            };
-            if !assigned.insert((e.param.clone(), e.field.clone())) {
-                let msg = format!("`{}.{}` is assigned more than once", e.param, e.field);
-                ctx.err("DUPLICATE_ASSIGNMENT", msg, &e.loc);
-                ok = false;
-                continue;
+            match assignment_effect(&mut ctx, &mut assigned, e) {
+                Some(effect) => effects.push(effect),
+                None => ok = false,
             }
-            let Some(value) = ctx.expr(&e.value) else {
-                ok = false;
-                continue;
-            };
-            let coerced = if exact_store(&value.ty, &fty) {
-                Some(Conv::Keep)
-            } else {
-                coerce(&fty, &value.ty)
-            };
-            let Some(c) = coerced else {
-                let lossy = matches!(value.ty, Type::Exact(_))
-                    || (fixed_scale(&fty).is_some() && value.ty == Type::Decimal);
-                let (code, msg) = if lossy {
-                    (
-                        "LOSSY_CONVERSION",
-                        format!(
-                            "assigning `{}` to `{}.{}: {fty}` would lose information; \
-                             use `rescale(value, {fty}, rounding)`",
-                            value.ty, e.param, e.field
-                        ),
-                    )
-                } else {
-                    (
-                        "TYPE_MISMATCH",
-                        format!(
-                            "cannot assign `{}` to `{}.{}: {fty}`",
-                            value.ty, e.param, e.field
-                        ),
-                    )
-                };
-                ctx.err(code, msg, &e.loc);
-                ok = false;
-                continue;
-            };
-            let value = convert(value, c);
-            let h = hash::effect(&e.param, &e.field, &value.hash);
-            effects.push(Effect {
-                param: e.param.clone(),
-                field: e.field.clone(),
-                value,
-                hash: h,
-                loc: e.loc.clone(),
-            });
         }
         let (creates, removes) = lifecycle(&mut ctx, &ps, &effects, &a.lifecycle, &mut ok);
         let mut commands = Vec::new();
         for emission in &a.command_effects {
-            let Some(declaration) = decls.commands.get(&emission.command).cloned() else {
-                ctx.err(
-                    "UNKNOWN_COMMAND",
-                    format!("unknown command `{}`", emission.command),
-                    &emission.loc,
-                );
-                ok = false;
-                continue;
-            };
-            let guard = match &emission.when {
-                Some(w) => ctx.boolean(w, &emission.loc, "a command guard"),
-                None => Some(Expr::new(
-                    ExprKind::Lit(Value::Bool(true)),
-                    Type::Bool,
-                    emission.loc.clone(),
-                )),
-            };
-            let expected: BTreeSet<_> =
-                declaration.fields.iter().map(|f| f.name.as_str()).collect();
-            let actual: BTreeSet<_> = emission.payload.keys().map(String::as_str).collect();
-            let mut payload_ok = true;
-            if actual != expected {
-                ctx.err(
-                    "COMMAND_PAYLOAD_FIELDS",
-                    "payload keys must exactly match the command product",
-                    &emission.loc,
-                );
-                payload_ok = false;
-            }
-            let mut payload = Vec::new();
-            // Check all provided expressions even when the guard is literal false.
-            for (name, wire) in &emission.payload {
-                let Some(value) = ctx.expr(wire) else {
-                    payload_ok = false;
-                    continue;
-                };
-                let Some(field) = declaration.fields.iter().find(|f| f.name == *name) else {
-                    continue;
-                };
-                match store_value(value, &field.ty, &format!("{}.{}", declaration.name, name)) {
-                    Ok(value) => payload.push((name.clone(), value)),
-                    Err((code, message)) => {
-                        ctx.err(code, message, &wire.loc);
-                        payload_ok = false;
-                    }
-                }
-            }
-            let Some(guard) = guard.filter(|_| payload_ok) else {
-                ok = false;
-                continue;
-            };
-            let fields: Vec<_> = payload.iter().map(|(n, e)| (n.clone(), e.hash)).collect();
-            match hash::command_emission(&declaration.hash, &guard.hash, &fields) {
-                Ok((hash, bytes)) => commands.push(crate::commands::CommandEmission {
-                    declaration,
-                    guard,
-                    payload,
-                    hash,
-                    bytes,
-                    loc: emission.loc.clone(),
-                }),
-                Err(e) => {
-                    ctx.err(e.code, e.message, &emission.loc);
-                    ok = false;
-                }
+            match admit_command_emission(&mut ctx, emission) {
+                Some(command) => commands.push(command),
+                None => ok = false,
             }
         }
         let commands = match crate::commands::canonical_emissions(commands) {
@@ -1627,21 +1973,16 @@ pub(crate) fn build_module(
             continue;
         }
         // Lifecycle effects follow the field effects; actions without them hash as before.
-        let effect_hashes: Vec<_> = effects
-            .iter()
-            .map(|e| e.hash)
-            .chain(creates.iter().map(|c| c.hash))
-            .chain(removes.iter().map(|r| r.hash))
-            .collect();
-        let pre_hashes: Vec<_> = pre.iter().map(|c| c.expr.hash).collect();
-        let post_hashes: Vec<_> = post.iter().map(|c| c.expr.hash).collect();
+        let effect_hashes = action_effect_hashes(&effects, &creates, &removes);
+        let pre_hashes = condition_hashes(&pre);
+        let post_hashes = condition_hashes(&post);
         let h = if w.profile == crate::semantic::types::SemanticProfile::CommandIntents {
             match hash::action_v2(
                 &param_triples(&ps),
                 &pre_hashes,
                 &effect_hashes,
                 &post_hashes,
-                &commands.iter().map(|e| e.hash).collect::<Vec<_>>(),
+                &command_hashes(&commands),
             ) {
                 Ok(h) => h,
                 Err(e) => {
@@ -1673,121 +2014,17 @@ pub(crate) fn build_module(
         );
     }
 
-    // Every exact value must fit the runtime's representation (feature 004, research R4).
-    let mut facts = BTreeMap::new();
-    let mut lossy_stores = Vec::new();
-    let mut check = |e: &Expr, facts: &BTreeMap<String, crate::admit::bounds::Facts>| {
-        let mut err = None;
-        let f = crate::admit::bounds::facts(e, facts, &mut err);
-        if let Some(e) = err {
-            errs.push(e);
-        }
-        f
-    };
-    for name in &order {
-        if let Some(d) = derived.get(name) {
-            let f = check(&d.body, &facts);
-            facts.insert(name.clone(), f);
-        }
-    }
-    for i in invariants.values() {
-        check(&i.body, &facts);
-    }
-    for g in global_invariants.values() {
-        check(&g.body, &facts);
-    }
-    for c in constraints.values() {
-        check(&c.body, &facts);
-    }
-    for a in actions.values() {
-        for emission in &a.command_emissions {
-            check(&emission.guard, &facts);
-            for (name, value) in &emission.payload {
-                let f = check(value, &facts);
-                if let Some(problem) = unrepresentable_store(value.ty(), &f) {
-                    lossy_stores.push(AdmissionError::new(
-                        "LOSSY_CONVERSION",
-                        format!("command payload `{name}` cannot be stored losslessly: {problem}"),
-                        Some(&value.loc),
-                    ));
-                }
-            }
-        }
-        for c in a.preconditions.iter().chain(&a.postconditions) {
-            check(&c.expr, &facts);
-        }
-        for e in &a.effects {
-            let f = check(&e.value, &facts);
-            if let Some(problem) = unrepresentable_store(e.value.ty(), &f) {
-                lossy_stores.push(AdmissionError::new(
-                    "LOSSY_CONVERSION",
-                    format!(
-                        "assigning `{}` to `{}.{}` would lose information: {problem}; use \
-                         `rescale(value, Type, rounding)` with a fixed-scale type",
-                        e.value.ty(),
-                        e.param,
-                        e.field
-                    ),
-                    Some(&e.loc),
-                ));
-            }
-        }
-        for c in &a.creates {
-            check(&c.id, &facts);
-            for (field, value) in &c.fields {
-                let f = check(value, &facts);
-                if let Some(problem) = unrepresentable_store(value.ty(), &f) {
-                    lossy_stores.push(AdmissionError::new(
-                        "LOSSY_CONVERSION",
-                        format!(
-                            "creating `{}` with `{field}: {}` would lose information: {problem}; \
-                             use `rescale(value, Type, rounding)` with a fixed-scale type",
-                            c.entity,
-                            value.ty()
-                        ),
-                        Some(&c.loc),
-                    ));
-                }
-            }
-        }
-    }
-    errs.extend(lossy_stores);
+    check_representability(
+        &order,
+        &derived,
+        &invariants,
+        &global_invariants,
+        &constraints,
+        &actions,
+        errs,
+    );
 
-    // Declared reads (feature 010): one capability namespace with actions, and derived-value
-    // names keep meaning exactly one item.
-    let mut reads: BTreeMap<String, ReadItem> = BTreeMap::new();
-    for r in &w.reads {
-        let clash = if w.actions.iter().any(|a| a.name == r.name) {
-            Some("an action")
-        } else if w.derived.iter().any(|d| d.name == r.name) {
-            Some("a derived value")
-        } else {
-            None
-        };
-        if let Some(what) = clash {
-            errs.push(AdmissionError::new(
-                "DUPLICATE_CAPABILITY",
-                format!(
-                    "read `{}` has the name of {what}; capabilities and derived values need \
-                     distinct names",
-                    r.name
-                ),
-                Some(&r.loc),
-            ));
-            continue;
-        }
-        if reads.contains_key(&r.name) {
-            errs.push(AdmissionError::new(
-                "DUPLICATE_NAME",
-                format!("read `{}` is declared twice", r.name),
-                Some(&r.loc),
-            ));
-            continue;
-        }
-        if let Some(item) = read_item(&decls, &derived, r, true, errs) {
-            reads.insert(r.name.clone(), item);
-        }
-    }
+    let reads = declared_reads(w, &decls, &derived, errs);
 
     if !errs.is_empty() {
         return None;
@@ -1813,8 +2050,10 @@ pub(crate) fn build_module(
         name_table.insert((Kind::Invariant, n.clone()), x.hash);
     }
     // Synthesized reference constraints are part of their entity's hash, not items.
-    for (n, x) in constraints.iter().filter(|(_, c)| c.reference.is_none()) {
-        name_table.insert((Kind::Constraint, n.clone()), x.hash);
+    for (name, constraint) in &constraints {
+        if constraint.reference.is_none() {
+            name_table.insert((Kind::Constraint, name.clone()), constraint.hash);
+        }
     }
     for (n, x) in &actions {
         name_table.insert((Kind::Action, n.clone()), x.hash);
@@ -1837,6 +2076,8 @@ pub(crate) fn build_module(
         hash::module(name_table.iter())
     };
 
+    let (enum_locs, nominal_locs) = declaration_locations(w);
+
     Some(Module {
         profile: w.profile,
         commands: decls.commands,
@@ -1851,16 +2092,8 @@ pub(crate) fn build_module(
         reads,
         name_table,
         evaluation_order: order,
-        enum_locs: w
-            .enums
-            .iter()
-            .map(|e| (e.name.clone(), e.loc.clone()))
-            .collect(),
-        nominal_locs: w
-            .nominals
-            .iter()
-            .map(|n| (n.name.clone(), n.loc.clone()))
-            .collect(),
+        enum_locs,
+        nominal_locs,
         hash: module_hash,
         store_schema: std::sync::OnceLock::new(),
         wire_json: std::sync::OnceLock::new(),
@@ -2139,7 +2372,14 @@ pub(crate) fn effect_target(
     param: &str,
     field: &str,
 ) -> Result<Type, (&'static str, String)> {
-    let Some(p) = scope.iter().find(|p| p.name == param) else {
+    let mut index = 0;
+    while index < scope.len() {
+        if scope[index].name == param {
+            break;
+        }
+        index += 1;
+    }
+    let Some(p) = scope.get(index) else {
         return Err(("UNKNOWN_PARAM", format!("unknown parameter `{param}`")));
     };
     if p.role != ParamRole::State {
@@ -2157,17 +2397,15 @@ pub(crate) fn effect_target(
     let Type::Entity(entity) = &p.ty else {
         return Err(("TYPE_MISMATCH", format!("`{param}` is not an entity")));
     };
-    decls
-        .entities
-        .get(entity)
-        .and_then(|x| x.field_type(field))
-        .cloned()
-        .ok_or_else(|| {
-            (
-                "UNKNOWN_FIELD",
-                format!("`{entity}` has no field `{field}`"),
-            )
-        })
+    if let Some(item) = decls.entities.get(entity)
+        && let Some(ty) = item.field_type(field)
+    {
+        return Ok(ty.clone());
+    }
+    Err((
+        "UNKNOWN_FIELD",
+        format!("`{entity}` has no field `{field}`"),
+    ))
 }
 
 /// Type-checks and hashes one read (feature 010): parameters with roles, and a value body in the
@@ -2201,15 +2439,7 @@ pub(crate) fn read_item(
                 Over::Query(q) => hash::ProjectionSource::Query(&q.hash),
                 Over::Param { name, .. } => hash::ProjectionSource::Param(name),
             };
-            let item_hashes: Vec<hash::ProjectionItem<'_>> = p
-                .items
-                .iter()
-                .map(|i| match i {
-                    Item::Field(f) => hash::ProjectionItem::Field(f),
-                    Item::Derived { name, target } => hash::ProjectionItem::Derived(name, target),
-                })
-                .collect();
-            let ph = hash::projection(source, &p.entity, &item_hashes);
+            let ph = hash::admitted_projection(source, &p.entity, &p.items);
             let h = hash::read(&param_triples(&ps), hash::ReadBodyHash::Projection(&ph));
             (ReadBody::Project(p), h)
         }

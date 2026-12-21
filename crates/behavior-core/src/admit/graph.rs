@@ -3,7 +3,7 @@
 //! The graph is a view, not a declaration (PRINCIPLES.md §8): edges come from `derived`
 //! expression nodes. Cycles are found here, on names, because a cycle has no content hash.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, btree_set};
 
 use crate::admit::AdmissionError;
 use crate::wire::{WDerived, WExpr, WExprKind};
@@ -14,7 +14,11 @@ pub(crate) fn references(e: &WExpr, out: &mut BTreeSet<String>) {
         WExprKind::Derived { name, .. } => {
             out.insert(name.clone());
         }
-        WExprKind::Op { args, .. } => args.iter().for_each(|a| references(a, out)),
+        WExprKind::Op { args, .. } => {
+            for arg in args {
+                references(arg, out);
+            }
+        }
         WExprKind::In { arg, .. }
         | WExprKind::Wrap { arg, .. }
         | WExprKind::Rescale { arg, .. }
@@ -33,7 +37,10 @@ pub(crate) fn references(e: &WExpr, out: &mut BTreeSet<String>) {
 
 /// Topological order (dependencies first, ties by name), or one `CYCLE` error per cycle.
 pub(crate) fn evaluation_order(derived: &[WDerived]) -> Result<Vec<String>, Vec<AdmissionError>> {
-    let known: BTreeSet<String> = derived.iter().map(|d| d.name.clone()).collect();
+    let mut known = BTreeSet::new();
+    for declaration in derived {
+        known.insert(declaration.name.clone());
+    }
     let mut edges: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
     let mut locs = BTreeMap::new();
     for d in derived {
@@ -46,34 +53,40 @@ pub(crate) fn evaluation_order(derived: &[WDerived]) -> Result<Vec<String>, Vec<
 
     let cycles = find_cycles(&edges);
     if !cycles.is_empty() {
-        return Err(cycles
-            .into_iter()
-            .map(|cycle| {
-                let mut path = cycle.clone();
-                if let Some(first) = cycle.first() {
-                    path.push(first.clone());
+        let mut errors = Vec::new();
+        for cycle in cycles {
+            let mut path = cycle.clone();
+            if let Some(first) = cycle.first() {
+                path.push(first.clone());
+            }
+            let mut message = "derived values form a cycle: ".to_string();
+            message.push_str(&path.join(" → "));
+            let mut error = AdmissionError::new("CYCLE", message, None);
+            if let Some(first) = cycle.first()
+                && let Some(loc) = locs.get(first)
+            {
+                error.loc = Some(loc.clone());
+            }
+            for name in &cycle {
+                if let Some(loc) = locs.get(name) {
+                    error.related_locs.push(loc.clone());
                 }
-                let mut e = AdmissionError::new(
-                    "CYCLE",
-                    format!("derived values form a cycle: {}", path.join(" → ")),
-                    cycle.first().and_then(|n| locs.get(n)),
-                );
-                e.related_locs = cycle.iter().filter_map(|n| locs.get(n).cloned()).collect();
-                e
-            })
-            .collect());
+            }
+            errors.push(error);
+        }
+        return Err(errors);
     }
 
     // Kahn's algorithm; the ready set is ordered by name.
-    let mut remaining: BTreeMap<String, usize> = edges
-        .iter()
-        .map(|(n, deps)| (n.clone(), deps.len()))
-        .collect();
-    let mut ready: BTreeSet<String> = remaining
-        .iter()
-        .filter(|(_, c)| **c == 0)
-        .map(|(n, _)| n.clone())
-        .collect();
+    let mut remaining = BTreeMap::new();
+    let mut ready = BTreeSet::new();
+    for (name, dependencies) in &edges {
+        let count = dependencies.len();
+        remaining.insert(name.clone(), count);
+        if count == 0 {
+            ready.insert(name.clone());
+        }
+    }
     let mut order = Vec::new();
     while let Some(next) = ready.pop_first() {
         remaining.remove(&next);
@@ -101,11 +114,20 @@ fn find_cycles(edges: &BTreeMap<String, BTreeSet<String>>) -> Vec<Vec<String>> {
             continue;
         }
         if let Some(path) = path_back_to(start, edges, &covered) {
-            covered.extend(path.iter().cloned());
+            for name in &path {
+                covered.insert(name.clone());
+            }
             cycles.push(path);
         }
     }
     cycles
+}
+
+fn next_dependency<'a>(
+    mut dependencies: btree_set::Iter<'a, String>,
+) -> (btree_set::Iter<'a, String>, Option<&'a String>) {
+    let dependency = dependencies.next_back();
+    (dependencies, dependency)
 }
 
 /// Depth-first search from `start` for a path that returns to `start`, visiting names in
@@ -117,22 +139,26 @@ fn path_back_to(
 ) -> Option<Vec<String>> {
     let mut stack: Vec<(String, Vec<String>)> = vec![(start.to_string(), vec![start.to_string()])];
     let mut seen: BTreeSet<String> = BTreeSet::new();
+    let mut found = None;
     while let Some((node, path)) = stack.pop() {
         let Some(nexts) = edges.get(&node) else {
             continue;
         };
+        // A return edge decides this search immediately. Pending paths are then discarded.
+        if nexts.contains(start) {
+            found = Some(path);
+            break;
+        }
         // Push in reverse so the smallest name is explored first.
-        for next in nexts.iter().rev() {
-            if next == start {
-                return Some(path.clone());
+        let mut dependencies = nexts.iter();
+        while let (remaining, Some(next)) = next_dependency(dependencies) {
+            dependencies = remaining;
+            if !covered.contains(next) && !path.contains(next) && seen.insert(next.clone()) {
+                let mut next_path = path.clone();
+                next_path.push(next.clone());
+                stack.push((next.clone(), next_path));
             }
-            if covered.contains(next) || path.contains(next) || !seen.insert(next.clone()) {
-                continue;
-            }
-            let mut p = path.clone();
-            p.push(next.clone());
-            stack.push((next.clone(), p));
         }
     }
-    None
+    found
 }

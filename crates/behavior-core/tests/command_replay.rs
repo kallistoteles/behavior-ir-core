@@ -194,3 +194,27 @@ fn receipt_golden_roundtrip_and_both_record_forms_replay() {
     let envelope: serde_json::Value = serde_json::from_str(invocation).unwrap();
     assert_eq!(envelope["record_id"], golden["invocation_record_id"]);
 }
+
+#[test]
+fn archived_uniqueness_query_replays_from_the_complete_universe() {
+    // These records were emitted by the published 0.12.0 CLI.
+    let m = admit(include_str!(
+        "../../../tests/fixtures/commands/archived_unique/module.json"
+    ))
+    .unwrap();
+    let allowed = include_str!("../../../tests/fixtures/commands/archived_unique/allowed.json");
+    let denied = include_str!("../../../tests/fixtures/commands/archived_unique/denied.json");
+    let invalid = include_str!("../../../tests/fixtures/commands/archived_unique/invalid.json");
+    for text in [allowed, denied, invalid] {
+        let result = replay(&m, text);
+        assert!(result.matches, "{:?}", result.diff);
+    }
+
+    let mut observed: serde_json::Value = serde_json::from_str(allowed).unwrap();
+    observed["facts"]["queries"][0]["members"] = json!([]);
+    assert!(!replay(&m, &observed.to_string()).matches);
+
+    let mut omitted: serde_json::Value = serde_json::from_str(denied).unwrap();
+    omitted["facts"].as_object_mut().unwrap().remove("queries");
+    assert!(!replay(&m, &omitted.to_string()).matches);
+}

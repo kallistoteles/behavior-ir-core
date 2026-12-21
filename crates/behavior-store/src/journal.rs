@@ -8,6 +8,7 @@ use crate::documents::{EntityKey, EntityVersion, Genesis, Head, RefChange, Trans
 use crate::memory::CommitRecord;
 use crate::store::HashedTransition;
 use crate::{Backend, BackendError, CasOutcome, InMemoryBackend, RefEdge};
+use libc::{O_NOFOLLOW, O_NONBLOCK};
 use serde::{Deserialize, Serialize};
 use std::fs::{File, OpenOptions};
 use std::io::{Read, Write};
@@ -17,10 +18,9 @@ use std::sync::Mutex;
 use std::sync::atomic::{AtomicU64, Ordering};
 
 const MAX_ENTRY_BYTES: u64 = 32 * 1024 * 1024;
-const O_NOFOLLOW: i32 = 0o400000;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 
-#[derive(Serialize, Deserialize)]
+#[derive(Serialize, Deserialize, PartialEq)]
 #[serde(tag = "format", deny_unknown_fields)]
 enum Entry<Record> {
     #[serde(rename = "behavior.journal.creation.v1")]
@@ -232,7 +232,8 @@ impl JournalBackend {
     ) -> Result<Option<T>, BackendError> {
         let file = match OpenOptions::new()
             .read(true)
-            .custom_flags(O_NOFOLLOW)
+            // Reach the file-type check even when a damaged journal has a FIFO.
+            .custom_flags(O_NOFOLLOW | O_NONBLOCK)
             .open(self.root.join(filename))
         {
             Ok(file) => file,
@@ -338,15 +339,26 @@ impl JournalBackend {
         {
             return self.publish_bytes(&filename, &bytes, || Ok(()));
         }
-        self.publish_document(
-            &filename,
-            &Entry::Transition {
-                record: input.record(),
-                head: head.clone(),
-            },
-        )
+        let bytes = behavior_core::canonical::canonical(&Entry::Transition {
+            record: input.record(),
+            head: head.clone(),
+        })
+        .map_err(error)?;
+        self.publish_bytes(&filename, &bytes, || {
+            // The closed reader must reconstruct the exact product before
+            // these bytes can become an authoritative journal publication.
+            let decoded: Entry<Box<TransitionRecord>> =
+                behavior_core::canonical::decode_closed(&bytes).map_err(error)?;
+            match decoded {
+                Entry::Transition {
+                    record,
+                    head: decoded_head,
+                } if record.as_ref() == input.record() && decoded_head == *head => Ok(()),
+                _ => Err(error("journal transition differs after decoding")),
+            }
+        })
     }
-    fn publish_document<T: Serialize>(
+    fn publish_document<T: Serialize + serde::de::DeserializeOwned + PartialEq>(
         &self,
         filename: &str,
         entry: &T,
@@ -354,9 +366,12 @@ impl JournalBackend {
         let value = serde_json::to_value(entry).map_err(error)?;
         let bytes = behavior_core::canonical::to_canonical_string(&value).map_err(error)?;
         self.publish_bytes(filename, &bytes, || {
-            // Check the original reader's compatibility after the size and
-            // destination checks and before staging anything.
-            drop(behavior_core::canonical::strict_value(value).map_err(error)?);
+            // Use the closed reader's value and typed decoding before staging.
+            let value = behavior_core::canonical::strict_value(value).map_err(error)?;
+            let decoded: T = serde_json::from_value(value).map_err(error)?;
+            if &decoded != entry {
+                return Err(error("journal document differs after decoding"));
+            }
             Ok(())
         })
     }
@@ -506,7 +521,7 @@ impl Backend for JournalBackend {
             if !existed {
                 self.publish_document(
                     &name(0),
-                    &Entry::<&TransitionRecord>::Creation {
+                    &Entry::<Box<TransitionRecord>>::Creation {
                         genesis: Box::new(genesis.clone()),
                         head: head.clone(),
                         seed: seed.to_vec(),

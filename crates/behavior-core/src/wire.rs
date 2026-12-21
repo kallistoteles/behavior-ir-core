@@ -31,15 +31,30 @@ pub const IR_VERSION_READS: &str = "0.7";
 /// Durable command intents; its explicitly retained semantic profile is not inferred from use.
 pub const IR_VERSION_COMMANDS: &str = "0.8";
 
-/// Fresh module acceptance and dispatch share these exact, ordered descriptors.
-/// Historical constants and other document kinds do not establish membership.
-pub(crate) const MODULE_DECODERS: [(&str, ModuleDecoderProfile); 5] = [
-    (IR_VERSION_EXACT, ModuleDecoderProfile::Exact),
-    (IR_VERSION_LIFECYCLE, ModuleDecoderProfile::Lifecycle),
-    (IR_VERSION_QUERIES, ModuleDecoderProfile::Queries),
-    (IR_VERSION_READS, ModuleDecoderProfile::Reads),
-    (IR_VERSION_COMMANDS, ModuleDecoderProfile::Commands),
-];
+macro_rules! module_decoders {
+    ($(($version:ident, $profile:ident)),+ $(,)?) => {
+        /// Fresh module acceptance and dispatch share these exact, ordered descriptors.
+        /// Historical constants and other document kinds do not establish membership.
+        pub(crate) const MODULE_DECODERS: [(&str, ModuleDecoderProfile); 5] = [
+            $(($version, ModuleDecoderProfile::$profile)),+
+        ];
+
+        fn find_module_decoder(version: &str) -> Option<ModuleDecoderProfile> {
+            match version {
+                $($version => Some(ModuleDecoderProfile::$profile),)+
+                _ => None,
+            }
+        }
+    };
+}
+
+module_decoders! {
+    (IR_VERSION_EXACT, Exact),
+    (IR_VERSION_LIFECYCLE, Lifecycle),
+    (IR_VERSION_QUERIES, Queries),
+    (IR_VERSION_READS, Reads),
+    (IR_VERSION_COMMANDS, Commands),
+}
 
 #[derive(Clone, Copy)]
 pub(crate) enum ModuleDecoderProfile {
@@ -617,11 +632,12 @@ pub(crate) fn decode_list<T>(
     path: &str,
     f: impl Fn(&Value, &str) -> R<T>,
 ) -> R<Vec<T>> {
-    items
-        .iter()
-        .enumerate()
-        .map(|(i, v)| f(v, &format!("{path}[{i}]")))
-        .collect()
+    let mut decoded = Vec::new();
+    for (index, item) in items.iter().enumerate() {
+        let item_path = format!("{path}[{index}]");
+        decoded.push(f(item, &item_path)?);
+    }
+    Ok(decoded)
 }
 
 pub(crate) fn decode_strings(v: &Value, path: &str, identifiers: bool) -> R<Vec<String>> {
@@ -940,7 +956,9 @@ fn decode_read(v: &Value, path: &str) -> R<WRead> {
     let mut o = Obj::new(v, path)?;
     let name = o.ident("name")?;
     let params_path = o.sub("params");
-    let params = decode_list(o.arr("params")?, &params_path, decode_param)?;
+    let params = decode_list(o.arr("params")?, &params_path, |value, path| {
+        decode_param(value, path)
+    })?;
     let body_path = o.sub("body");
     let body = decode_read_body(o.get("body")?, &body_path)?;
     let loc = o.loc()?;
@@ -968,7 +986,9 @@ fn decode_read_body(v: &Value, path: &str) -> R<WReadBody> {
             let over = decode_expr(o.get("over")?, &over_path)?;
             let param = o.ident("param")?;
             let items_path = o.sub("items");
-            let items = decode_list(o.arr("items")?, &items_path, decode_item)?;
+            let items = decode_list(o.arr("items")?, &items_path, |value, path| {
+                decode_item(value, path)
+            })?;
             o.finish()?;
             Ok(WReadBody::Project { over, param, items })
         }
@@ -1014,13 +1034,38 @@ pub fn decode_read_document(text: &str) -> R<WRead> {
 
 /// Decodes a wire IR document. The version is checked before anything else.
 pub fn decode_module(text: &str) -> R<WModule> {
-    let root: Value = match serde_json::from_str(text) {
-        Ok(v) => v,
-        Err(e) => return fail("$", format!("invalid JSON: {e}")),
-    };
+    let root = read_module_json(text)?;
     // Select the new decoder only after validating the unique dispatch key below.
     let mut o = Obj::new(&root, "$")?;
     let version = o.get("ir_version")?;
+    check_module_version_header(text)?;
+    let decoder_profile = match version {
+        Value::String(v) => find_module_decoder(v.as_str())
+            .ok_or_else(|| DecodeError::UnsupportedVersion(v.clone()))?,
+        _ => return fail("$.ir_version", "expected a string"),
+    };
+    match decoder_profile {
+        ModuleDecoderProfile::Commands => decode_strict_command_module(text),
+        _ => decode_module_body(o, decoder_profile, false),
+    }
+}
+
+fn decode_strict_command_module(text: &str) -> R<WModule> {
+    let strict_root = read_strict_module_json(text)?;
+    checked_wire_lengths(&strict_root, "$")?;
+    let mut strict = Obj::new(&strict_root, "$")?;
+    let _ = strict.get("ir_version")?;
+    decode_module_body(strict, ModuleDecoderProfile::Commands, true)
+}
+
+fn read_module_json(text: &str) -> R<Value> {
+    match serde_json::from_str(text) {
+        Ok(v) => Ok(v),
+        Err(e) => fail("$", format!("invalid JSON: {e}")),
+    }
+}
+
+fn check_module_version_header(text: &str) -> R<()> {
     // Check the dispatch key before selecting legacy/new semantics. IgnoredAny
     // retains the published legacy value/shape diagnostics for all other fields.
     #[derive(serde::Deserialize)]
@@ -1031,271 +1076,60 @@ pub fn decode_module(text: &str) -> R<WModule> {
     if let Err(e) = serde_json::from_str::<VersionHeader>(text) {
         return fail("$", format!("ambiguous wire version: {e}"));
     }
-    let decoder_profile = match version {
-        Value::String(v) => MODULE_DECODERS
-            .iter()
-            .find_map(|(supported, profile)| (v.as_str() == *supported).then_some(*profile))
-            .ok_or_else(|| DecodeError::UnsupportedVersion(v.clone()))?,
-        _ => return fail("$.ir_version", "expected a string"),
+    Ok(())
+}
+
+fn read_strict_module_json(text: &str) -> R<Value> {
+    crate::canonical::decode_strict(text).map_err(|e| DecodeError::Structure {
+        path: "$".into(),
+        message: e.to_string(),
+    })
+}
+
+fn decode_module_body(
+    mut o: Obj<'_>,
+    decoder_profile: ModuleDecoderProfile,
+    command_profile: bool,
+) -> R<WModule> {
+    let profile = if command_profile {
+        crate::semantic::types::SemanticProfile::CommandIntents
+    } else {
+        crate::semantic::types::SemanticProfile::Legacy
     };
-    let command_profile = matches!(decoder_profile, ModuleDecoderProfile::Commands);
-    let strict_root;
-    if command_profile {
-        strict_root =
-            crate::canonical::decode_strict(text).map_err(|e| DecodeError::Structure {
-                path: "$".into(),
-                message: e.to_string(),
-            })?;
-        checked_wire_lengths(&strict_root, "$")?;
-        o = Obj::new(&strict_root, "$")?;
-        let _ = o.get("ir_version")?;
-    }
     let (with_constraints, fixed_scale, lifecycle, queries, reads_ok) = decoder_profile.features();
 
     let commands = if command_profile {
-        decode_list(o.arr("commands")?, "$.commands", |v, p| {
-            let mut c = Obj::new(v, p)?;
-            let name = c.ident("name")?;
-            let fp = c.sub("fields");
-            let fields = decode_list(c.arr("fields")?, &fp, |v, p| {
-                let mut f = Obj::new(v, p)?;
-                let name = f.ident("name")?;
-                let tp = f.sub("type");
-                let ty = decode_type(f.get("type")?, &tp)?;
-                let loc = f.loc()?;
-                f.finish()?;
-                Ok(WField { name, ty, loc })
-            })?;
-            let loc = c.loc()?;
-            c.finish()?;
-            Ok(WCommand { name, fields, loc })
-        })?
+        decode_module_commands(&mut o)?
     } else {
         Vec::new()
     };
 
-    let enums = decode_list(o.arr("enums")?, "$.enums", |v, p| {
-        let mut e = Obj::new(v, p)?;
-        let name = e.ident("name")?;
-        let values_path = e.sub("values");
-        let values = decode_strings(e.get("values")?, &values_path, false)?;
-        let loc = e.loc()?;
-        e.finish()?;
-        Ok(WEnum { name, values, loc })
-    })?;
+    let enums = decode_module_enums(&mut o)?;
 
-    let nominals = decode_list(o.arr("nominals")?, "$.nominals", |v, p| {
-        let mut n = Obj::new(v, p)?;
-        let name = n.ident("name")?;
-        let u_path = n.sub("underlying");
-        let underlying = decode_type(n.get("underlying")?, &u_path)?;
-        let ops_path = n.sub("ops");
-        let ops = decode_strings(n.get("ops")?, &ops_path, true)?;
-        let scale_path = n.sub("scale");
-        let scale = match n.opt("scale") {
-            None => None,
-            Some(Value::Number(x)) if x.as_u64().is_some() => x.as_u64(),
-            Some(_) => return fail(&scale_path, "expected a non-negative integer"),
-        };
-        let loc = n.loc()?;
-        n.finish()?;
-        Ok(WNominal {
-            name,
-            underlying,
-            ops,
-            scale,
-            loc,
-        })
-    })?;
+    let nominals = decode_module_nominals(&mut o)?;
 
-    let entities = decode_list(o.arr("entities")?, "$.entities", |v, p| {
-        let mut e = Obj::new(v, p)?;
-        let name = e.ident("name")?;
-        let fields_path = e.sub("fields");
-        let fields = decode_list(e.arr("fields")?, &fields_path, |fv, fp| {
-            let mut f = Obj::new(fv, fp)?;
-            let name = f.ident("name")?;
-            let type_path = f.sub("type");
-            let ty = decode_type(f.get("type")?, &type_path)?;
-            let loc = f.loc()?;
-            f.finish()?;
-            Ok(WField { name, ty, loc })
-        })?;
-        let loc = e.loc()?;
-        e.finish()?;
-        Ok(WEntity { name, fields, loc })
-    })?;
+    let entities = decode_module_entities(&mut o)?;
 
-    let derived = decode_list(o.arr("derived")?, "$.derived", |v, p| {
-        let mut d = Obj::new(v, p)?;
-        let name = d.ident("name")?;
-        let kind_path = d.sub("kind");
-        let kind = match d.str("kind")?.as_str() {
-            "derived" => DerivedKind::Derived,
-            "rule" => DerivedKind::Rule,
-            other => return fail(&kind_path, format!("unknown kind `{other}`")),
-        };
-        let params_path = d.sub("params");
-        let params = decode_list(d.arr("params")?, &params_path, decode_param)?;
-        let body_path = d.sub("body");
-        let body = decode_expr(d.get("body")?, &body_path)?;
-        let declared_path = d.sub("type");
-        let declared = match d.opt("type") {
-            None => None,
-            Some(t) => Some(decode_type(t, &declared_path)?),
-        };
-        let loc = d.loc()?;
-        d.finish()?;
-        Ok(WDerived {
-            name,
-            kind,
-            params,
-            body,
-            declared,
-            loc,
-        })
-    })?;
+    let derived = decode_module_derived(&mut o)?;
 
-    // An invariant without `entity` and `param` is a module-level invariant (wire 0.6).
-    let mut invariants = Vec::new();
-    let mut global_invariants = Vec::new();
-    for d in decode_list(o.arr("invariants")?, "$.invariants", |v, p| {
-        let mut i = Obj::new(v, p)?;
-        let name = i.ident("name")?;
-        let global = i.opt("entity").is_none() && i.opt("param").is_none();
-        let (entity, param) = if global {
-            (String::new(), String::new())
-        } else {
-            (i.ident("entity")?, i.ident("param")?)
-        };
-        let body_path = i.sub("body");
-        let body = decode_expr(i.get("body")?, &body_path)?;
-        let loc = i.loc()?;
-        i.finish()?;
-        Ok(if global {
-            Err(WGlobalInvariant { name, body, loc })
-        } else {
-            Ok(WInvariant {
-                name,
-                entity,
-                param,
-                body,
-                loc,
-            })
-        })
-    })? {
-        match d {
-            Ok(i) => invariants.push(i),
-            Err(g) => global_invariants.push(g),
-        }
-    }
+    let (invariants, global_invariants) = decode_module_invariants(&mut o)?;
 
     let constraints = if with_constraints {
-        decode_list(o.arr("constraints")?, "$.constraints", |v, p| {
-            let mut c = Obj::new(v, p)?;
-            let name = c.ident("name")?;
-            let entity = c.ident("entity")?;
-            let param = c.ident("param")?;
-            let body_path = c.sub("body");
-            let body = decode_expr(c.get("body")?, &body_path)?;
-            let loc = c.loc()?;
-            c.finish()?;
-            Ok(WConstraint {
-                name,
-                entity,
-                param,
-                body,
-                loc,
-            })
-        })?
+        decode_module_constraints(&mut o)?
     } else {
         Vec::new()
     };
 
-    let actions = decode_list(o.arr("actions")?, "$.actions", |v, p| {
-        let mut a = Obj::new(v, p)?;
-        let name = a.ident("name")?;
-        let params_path = a.sub("params");
-        let params = decode_list(a.arr("params")?, &params_path, decode_param)?;
-        let pre_path = a.sub("preconditions");
-        let preconditions = decode_list(a.arr("preconditions")?, &pre_path, decode_cond)?;
-        let eff_path = a.sub("effects");
-        let mut effects = Vec::new();
-        let mut lifecycle = Vec::new();
-        for d in decode_list(a.arr("effects")?, &eff_path, decode_effect)? {
-            match d {
-                Decoded::Set(e) => effects.push(e),
-                Decoded::Lifecycle(l) => lifecycle.push(l),
-            }
-        }
-        let post_path = a.sub("postconditions");
-        let postconditions = decode_list(a.arr("postconditions")?, &post_path, decode_cond)?;
-        let command_effects = if command_profile {
-            let cp = a.sub("command_effects");
-            decode_list(a.arr("command_effects")?, &cp, |v, p| {
-                let mut e = Obj::new(v, p)?;
-                let command = e.ident("command")?;
-                let gp = e.sub("when");
-                let when = e.opt("when").map(|v| decode_expr(v, &gp)).transpose()?;
-                let pp = e.sub("payload");
-                let payload = match e.get("payload")? {
-                    Value::Object(fields) => fields
-                        .iter()
-                        .map(|(name, v)| {
-                            if !is_identifier(name) {
-                                return fail(&pp, "payload key is not an identifier");
-                            }
-                            Ok((name.clone(), decode_expr(v, &format!("{pp}.{name}"))?))
-                        })
-                        .collect::<R<_>>()?,
-                    _ => return fail(&pp, "expected a payload object"),
-                };
-                let loc = e.loc()?;
-                e.finish()?;
-                Ok(WCommandEmission {
-                    command,
-                    when,
-                    payload,
-                    loc,
-                })
-            })?
-        } else {
-            Vec::new()
-        };
-        let loc = a.loc()?;
-        a.finish()?;
-        Ok(WAction {
-            name,
-            params,
-            preconditions,
-            effects,
-            lifecycle,
-            command_effects,
-            postconditions,
-            loc,
-        })
-    })?;
+    let actions = decode_module_actions(&mut o, command_profile)?;
 
-    let reads_present = o.opt("reads").is_some();
-    if command_profile && !reads_present {
-        return fail("$.reads", "missing required key `reads`");
-    }
-    let reads = match o.opt("reads") {
-        None => Vec::new(),
-        Some(Value::Array(items)) => decode_list(items, "$.reads", decode_read)?,
-        Some(_) => return fail("$.reads", "expected an array"),
-    };
+    let (reads_present, reads) = decode_module_read_block(&mut o, command_profile)?;
 
     o.finish()?;
     if reads_present && !reads_ok {
         return Err(DecodeError::NeedsReadVersion("reads".into()));
     }
     let module = WModule {
-        profile: if command_profile {
-            crate::semantic::types::SemanticProfile::CommandIntents
-        } else {
-            crate::semantic::types::SemanticProfile::Legacy
-        },
+        profile,
         commands,
         enums,
         nominals,
@@ -1322,6 +1156,289 @@ pub fn decode_module(text: &str) -> R<WModule> {
     Ok(module)
 }
 
+fn decode_module_commands(o: &mut Obj<'_>) -> R<Vec<WCommand>> {
+    decode_list(o.arr("commands")?, "$.commands", |v, p| {
+        let mut c = Obj::new(v, p)?;
+        let name = c.ident("name")?;
+        let fp = c.sub("fields");
+        let fields = decode_list(c.arr("fields")?, &fp, |v, p| {
+            let mut f = Obj::new(v, p)?;
+            let name = f.ident("name")?;
+            let tp = f.sub("type");
+            let ty = decode_type(f.get("type")?, &tp)?;
+            let loc = f.loc()?;
+            f.finish()?;
+            Ok(WField { name, ty, loc })
+        })?;
+        let loc = c.loc()?;
+        c.finish()?;
+        Ok(WCommand { name, fields, loc })
+    })
+}
+
+fn decode_module_enums(o: &mut Obj<'_>) -> R<Vec<WEnum>> {
+    decode_list(o.arr("enums")?, "$.enums", |v, p| {
+        let mut e = Obj::new(v, p)?;
+        let name = e.ident("name")?;
+        let values_path = e.sub("values");
+        let values = decode_strings(e.get("values")?, &values_path, false)?;
+        let loc = e.loc()?;
+        e.finish()?;
+        Ok(WEnum { name, values, loc })
+    })
+}
+
+fn decode_module_nominals(o: &mut Obj<'_>) -> R<Vec<WNominal>> {
+    decode_list(o.arr("nominals")?, "$.nominals", |v, p| {
+        let mut n = Obj::new(v, p)?;
+        let name = n.ident("name")?;
+        let u_path = n.sub("underlying");
+        let underlying = decode_type(n.get("underlying")?, &u_path)?;
+        let ops_path = n.sub("ops");
+        let ops = decode_strings(n.get("ops")?, &ops_path, true)?;
+        let scale_path = n.sub("scale");
+        let scale = match n.opt("scale") {
+            None => None,
+            Some(Value::Number(x)) if x.as_u64().is_some() => x.as_u64(),
+            Some(_) => return fail(&scale_path, "expected a non-negative integer"),
+        };
+        let loc = n.loc()?;
+        n.finish()?;
+        Ok(WNominal {
+            name,
+            underlying,
+            ops,
+            scale,
+            loc,
+        })
+    })
+}
+
+fn decode_module_entities(o: &mut Obj<'_>) -> R<Vec<WEntity>> {
+    decode_list(o.arr("entities")?, "$.entities", |v, p| {
+        let mut e = Obj::new(v, p)?;
+        let name = e.ident("name")?;
+        let fields_path = e.sub("fields");
+        let fields = decode_list(e.arr("fields")?, &fields_path, |fv, fp| {
+            let mut f = Obj::new(fv, fp)?;
+            let name = f.ident("name")?;
+            let type_path = f.sub("type");
+            let ty = decode_type(f.get("type")?, &type_path)?;
+            let loc = f.loc()?;
+            f.finish()?;
+            Ok(WField { name, ty, loc })
+        })?;
+        let loc = e.loc()?;
+        e.finish()?;
+        Ok(WEntity { name, fields, loc })
+    })
+}
+
+fn decode_module_derived(o: &mut Obj<'_>) -> R<Vec<WDerived>> {
+    decode_list(o.arr("derived")?, "$.derived", |v, p| {
+        let mut d = Obj::new(v, p)?;
+        let name = d.ident("name")?;
+        let kind_path = d.sub("kind");
+        let kind = match d.str("kind")?.as_str() {
+            "derived" => DerivedKind::Derived,
+            "rule" => DerivedKind::Rule,
+            other => return fail(&kind_path, format!("unknown kind `{other}`")),
+        };
+        let params_path = d.sub("params");
+        let params = decode_list(d.arr("params")?, &params_path, |value, path| {
+            decode_param(value, path)
+        })?;
+        let body_path = d.sub("body");
+        let body = decode_expr(d.get("body")?, &body_path)?;
+        let declared_path = d.sub("type");
+        let declared = match d.opt("type") {
+            None => None,
+            Some(t) => Some(decode_type(t, &declared_path)?),
+        };
+        let loc = d.loc()?;
+        d.finish()?;
+        Ok(WDerived {
+            name,
+            kind,
+            params,
+            body,
+            declared,
+            loc,
+        })
+    })
+}
+
+fn decode_module_constraints(o: &mut Obj<'_>) -> R<Vec<WConstraint>> {
+    decode_list(o.arr("constraints")?, "$.constraints", |v, p| {
+        let mut c = Obj::new(v, p)?;
+        let name = c.ident("name")?;
+        let entity = c.ident("entity")?;
+        let param = c.ident("param")?;
+        let body_path = c.sub("body");
+        let body = decode_expr(c.get("body")?, &body_path)?;
+        let loc = c.loc()?;
+        c.finish()?;
+        Ok(WConstraint {
+            name,
+            entity,
+            param,
+            body,
+            loc,
+        })
+    })
+}
+
+fn decode_module_actions(o: &mut Obj<'_>, command_profile: bool) -> R<Vec<WAction>> {
+    decode_list(o.arr("actions")?, "$.actions", |v, p| {
+        let mut a = Obj::new(v, p)?;
+        let name = a.ident("name")?;
+        let params_path = a.sub("params");
+        let params = decode_list(a.arr("params")?, &params_path, |value, path| {
+            decode_param(value, path)
+        })?;
+        let pre_path = a.sub("preconditions");
+        let preconditions = decode_list(a.arr("preconditions")?, &pre_path, |value, path| {
+            decode_cond(value, path)
+        })?;
+        let eff_path = a.sub("effects");
+        let decoded = decode_list(a.arr("effects")?, &eff_path, |value, path| {
+            decode_effect(value, path)
+        })?;
+        let (effects, lifecycle) = partition_action_effects(decoded);
+        let post_path = a.sub("postconditions");
+        let postconditions = decode_list(a.arr("postconditions")?, &post_path, |value, path| {
+            decode_cond(value, path)
+        })?;
+        let command_effects = if command_profile {
+            let cp = a.sub("command_effects");
+            decode_list(a.arr("command_effects")?, &cp, |value, path| {
+                decode_command_emission(value, path)
+            })?
+        } else {
+            Vec::new()
+        };
+        let loc = a.loc()?;
+        a.finish()?;
+        Ok(WAction {
+            name,
+            params,
+            preconditions,
+            effects,
+            lifecycle,
+            command_effects,
+            postconditions,
+            loc,
+        })
+    })
+}
+
+fn partition_action_effects(decoded: Vec<Decoded>) -> (Vec<WEffect>, Vec<WLifecycle>) {
+    let mut effects = Vec::new();
+    let mut lifecycle = Vec::new();
+    for effect in decoded {
+        match effect {
+            Decoded::Set(value) => effects.push(value),
+            Decoded::Lifecycle(value) => lifecycle.push(value),
+        }
+    }
+    (effects, lifecycle)
+}
+
+fn decode_command_emission(v: &Value, path: &str) -> R<WCommandEmission> {
+    let mut emission = Obj::new(v, path)?;
+    let command = emission.ident("command")?;
+    let guard_path = emission.sub("when");
+    let when = match emission.opt("when") {
+        Some(value) => Some(decode_expr(value, &guard_path)?),
+        None => None,
+    };
+    let payload_path = emission.sub("payload");
+    let payload = decode_command_payload(emission.get("payload")?, &payload_path)?;
+    let loc = emission.loc()?;
+    emission.finish()?;
+    Ok(WCommandEmission {
+        command,
+        when,
+        payload,
+        loc,
+    })
+}
+
+fn decode_command_payload(
+    value: &Value,
+    path: &str,
+) -> R<std::collections::BTreeMap<String, WExpr>> {
+    match value {
+        Value::Object(fields) => fields
+            .iter()
+            .map(|(name, value)| {
+                if !is_identifier(name) {
+                    return fail(path, "payload key is not an identifier");
+                }
+                Ok((name.clone(), decode_expr(value, &format!("{path}.{name}"))?))
+            })
+            .collect::<R<_>>(),
+        _ => fail(path, "expected a payload object"),
+    }
+}
+
+fn decode_module_invariants(o: &mut Obj<'_>) -> R<(Vec<WInvariant>, Vec<WGlobalInvariant>)> {
+    // An invariant without `entity` and `param` is a module-level invariant (wire 0.6).
+    let mut invariants = Vec::new();
+    let mut global_invariants = Vec::new();
+    for d in decode_list(o.arr("invariants")?, "$.invariants", |v, p| {
+        let mut i = Obj::new(v, p)?;
+        let name = i.ident("name")?;
+        let global = i.map.get("entity").is_none() & i.map.get("param").is_none();
+        let (entity, param) = if global {
+            (String::new(), String::new())
+        } else {
+            (i.ident("entity")?, i.ident("param")?)
+        };
+        let body_path = i.sub("body");
+        let body = decode_expr(i.get("body")?, &body_path)?;
+        let loc = i.loc()?;
+        i.finish()?;
+        Ok(if global {
+            Err(WGlobalInvariant { name, body, loc })
+        } else {
+            Ok(WInvariant {
+                name,
+                entity,
+                param,
+                body,
+                loc,
+            })
+        })
+    })? {
+        match d {
+            Ok(i) => invariants.push(i),
+            Err(g) => global_invariants.push(g),
+        }
+    }
+    Ok((invariants, global_invariants))
+}
+
+fn decode_module_read_block(o: &mut Obj<'_>, command_profile: bool) -> R<(bool, Vec<WRead>)> {
+    let reads_present = o.opt("reads").is_some();
+    if command_profile && !reads_present {
+        return fail("$.reads", "missing required key `reads`");
+    }
+    match o.opt("reads") {
+        None => Ok((reads_present, Vec::new())),
+        Some(Value::Array(items)) => Ok((reads_present, decode_module_reads(items)?)),
+        Some(_) => fail("$.reads", "expected an array"),
+    }
+}
+
+#[allow(
+    clippy::redundant_closure,
+    reason = "the Lean extraction requires an explicit callback rather than a higher-ranked function item"
+)]
+fn decode_module_reads(items: &[Value]) -> R<Vec<WRead>> {
+    decode_list(items, "$.reads", |value, path| decode_read(value, path))
+}
+
 pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
     let check = |n: usize| {
         if u32::try_from(n).is_ok() {
@@ -1334,20 +1451,41 @@ pub(crate) fn checked_wire_lengths(v: &Value, path: &str) -> R<()> {
         Value::String(s) => check(s.len())?,
         Value::Array(a) => {
             check(a.len())?;
-            for (i, v) in a.iter().enumerate() {
-                checked_wire_lengths(v, &format!("{path}[{i}]"))?;
+            let mut index = 0;
+            let mut result = Ok(());
+            while index < a.len() && result.is_ok() {
+                result = checked_wire_lengths(&a[index], &array_child_wire_path(path, index));
+                index += 1;
             }
+            result?;
         }
         Value::Object(o) => {
             check(o.len())?;
-            for (k, v) in o {
-                check(k.len())?;
-                checked_wire_lengths(v, &format!("{path}.{k}"))?;
+            let mut entries = o.iter();
+            let mut result = Ok(());
+            while result.is_ok() {
+                let Some((key, child)) = entries.next() else {
+                    break;
+                };
+                result = check(key.len());
+                if result.is_ok() {
+                    result =
+                        checked_wire_lengths(child, &object_child_wire_path(path, key.as_str()));
+                }
             }
+            result?;
         }
         _ => {}
     }
     Ok(())
+}
+
+fn array_child_wire_path(path: &str, index: usize) -> String {
+    format!("{path}[{index}]")
+}
+
+fn object_child_wire_path(path: &str, key: &str) -> String {
+    format!("{path}.{key}")
 }
 
 /// Every expression of a module, for form detection.

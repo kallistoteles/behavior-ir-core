@@ -98,7 +98,7 @@ impl<'s, 'p, B: Backend> Session<'s, 'p, B> {
         }
         // Genesis binds data/schema/policy, not an initial Behavior. This check
         // must execute even when replay has zero transitions.
-        store.export_seed_at(expected.origin_program, expected.expected_origin)?;
+        store.verify_session_origin(expected.origin_program, expected.expected_origin)?;
         let report = crate::replay::replay_behavior_with(
             store,
             expected.historical_modules,

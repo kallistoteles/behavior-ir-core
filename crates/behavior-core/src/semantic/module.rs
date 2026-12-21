@@ -102,7 +102,12 @@ pub struct EntityItem {
 impl EntityItem {
     /// Whether `field` is a reference (`Ref<T>`), not a plain identity.
     pub fn is_reference(&self, field: &str) -> bool {
-        self.references.iter().any(|f| f == field)
+        for reference in &self.references {
+            if reference == field {
+                return true;
+            }
+        }
+        false
     }
     /// Reference fields with their target entity type, in declaration order.
     pub fn reference_fields(&self) -> impl Iterator<Item = (&str, &str)> {
@@ -126,7 +131,18 @@ impl EntityItem {
         &self.fields
     }
     pub fn field_type(&self, name: &str) -> Option<&Type> {
-        self.fields.iter().find(|(n, _)| n == name).map(|(_, t)| t)
+        let mut index = 0;
+        while index < self.fields.len() {
+            if self.fields[index].0 == name {
+                break;
+            }
+            index += 1;
+        }
+        if index < self.fields.len() {
+            Some(&self.fields[index].1)
+        } else {
+            None
+        }
     }
 }
 

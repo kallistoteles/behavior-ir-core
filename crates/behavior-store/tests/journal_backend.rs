@@ -49,6 +49,128 @@ fn absent_is_distinct_from_partial_or_untrusted_storage() {
     assert!(!missing.exists());
 }
 #[test]
+fn session_refuses_missing_initial_references() {
+    use behavior_store::StoreError;
+    use behavior_store::store::session::{Establishment, Session};
+    use std::collections::BTreeMap;
+
+    let root = Root::new();
+    let module = common::accounts();
+    let store = create(&root);
+    let origin = store.current_history().unwrap();
+    drop(store);
+    let path = root.0.join("journal-00000000000000000000.json");
+    let mut entry: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    assert!(!entry["refs"].as_array().unwrap().is_empty());
+    entry["refs"] = serde_json::json!([]);
+    let corrupt = serde_json::to_vec(&entry).unwrap();
+    std::fs::write(&path, &corrupt).unwrap();
+
+    let mut reopened = Store::open(root.backend()).unwrap();
+    assert_eq!(reopened.current_history().unwrap(), origin);
+    let result = Session::open(
+        &mut reopened,
+        &module,
+        Establishment {
+            expected_origin: &origin,
+            expected_head: &origin,
+            origin_program: &module,
+            historical_modules: &BTreeMap::new(),
+            migrations: &BTreeMap::new(),
+            legacy_migration_evidence: None,
+        },
+    );
+    let error = match result {
+        Ok(session) => panic!(
+            "a missing initial reference relation produced {:?}",
+            session.status()
+        ),
+        Err(error) => error,
+    };
+    assert!(
+        matches!(
+            error,
+            StoreError::Contract {
+                code: "STORE_INCOMPLETE",
+                ..
+            }
+        ),
+        "{error:?}"
+    );
+    assert_eq!(std::fs::read(&path).unwrap(), corrupt);
+    assert!(reopened.backend().record(1).unwrap().is_none());
+}
+
+#[test]
+fn journal_refuses_initial_references_outside_the_seed() {
+    let root = Root::new();
+    drop(create(&root));
+    let path = root.0.join("journal-00000000000000000000.json");
+    let original: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&path).unwrap()).unwrap();
+    let mut accepted = Vec::new();
+    for endpoint in ["source", "target"] {
+        let mut entry = original.clone();
+        let refs = entry["refs"].as_array_mut().unwrap();
+        let mut invalid = refs[0].clone();
+        invalid[endpoint]["id"] = serde_json::json!("absent");
+        refs.push(invalid);
+        let corrupt = serde_json::to_vec(&entry).unwrap();
+        std::fs::write(&path, &corrupt).unwrap();
+
+        if JournalBackend::open(&root.0).is_ok() {
+            accepted.push(endpoint);
+        }
+        assert_eq!(std::fs::read(&path).unwrap(), corrupt);
+    }
+    assert!(
+        accepted.is_empty(),
+        "Journal accepted absent endpoints: {accepted:?}"
+    );
+}
+
+#[test]
+fn nonregular_publications_are_refused_without_waiting_for_a_writer() {
+    fn make_fifo(path: &Path) {
+        use std::{ffi::CString, os::unix::ffi::OsStrExt};
+        let path = CString::new(path.as_os_str().as_bytes()).unwrap();
+        // SAFETY: path owns a valid NUL-terminated string for this call.
+        let result = unsafe { libc::mkfifo(path.as_ptr(), 0o600) };
+        assert_eq!(result, 0, "{}", std::io::Error::last_os_error());
+    }
+
+    fn assert_refused(
+        check: impl FnOnce() -> Result<(), behavior_store::BackendError> + Send + 'static,
+    ) {
+        let (sender, receiver) = std::sync::mpsc::channel();
+        let reader = std::thread::spawn(move || sender.send(check()).unwrap());
+        let result = receiver
+            .recv_timeout(std::time::Duration::from_secs(5))
+            .expect("Journal reader waited for a writer on a nonregular publication");
+        reader.join().unwrap();
+        assert_eq!(
+            result.unwrap_err().to_string(),
+            "journal publication is not a regular file"
+        );
+    }
+
+    let creation = Root::new();
+    make_fifo(&creation.0.join("journal-00000000000000000000.json"));
+    let path = creation.0.clone();
+    assert_refused(move || JournalBackend::open(&path).map(|_| ()));
+
+    let support = Root::new();
+    drop(create(&support));
+    make_fifo(&support.0.join("operation-damaged.json"));
+    let backend = support.backend();
+    assert_refused(move || {
+        use behavior_store::recovery::RecoveryBackend;
+        backend.load_operation("damaged").map(|_| ())
+    });
+}
+
+#[test]
 fn reopen_and_equivalent_create_preserve_original_lineage_and_exact_retry() {
     let root = Root::new();
     let m = common::accounts();
@@ -1615,4 +1737,155 @@ fn raw_intent_session_preserves_original_response_across_restart() {
     }
     assert!(allowed > 0);
     assert!(noncommitting > 0);
+}
+
+#[test]
+fn journal_rejects_a_transition_that_its_typed_reader_cannot_reproduce() {
+    let root = Root::new();
+    let module = common::accounts();
+    let policy = behavior_verify::governance::trusted::EvidencePolicyV2::from_json(&common::read(
+        &common::fixtures().join("governance-v2/evidence-policy-none.json"),
+    ))
+    .unwrap();
+    let genesis =
+        behavior_store::store::genesis_v2_for(&module, policy, common::accounts_seed()).unwrap();
+    let mut reference = Store::create(
+        behavior_store::InMemoryBackend::new(),
+        &module,
+        genesis.clone(),
+    )
+    .unwrap();
+    let bundle = common::act(
+        &reference,
+        "deposit",
+        &[("account", "a1")],
+        serde_json::json!({"amount":"1.00"}),
+    )
+    .bundle
+    .unwrap();
+    reference
+        .commit(&module, &bundle.evaluated_state, &bundle)
+        .unwrap();
+    let original = reference.backend().record(1).unwrap().unwrap();
+    let accepted_head = reference.backend().head().unwrap().unwrap();
+
+    let mut nonrepresentable = original.clone();
+    let carried = nonrepresentable.bundle.as_mut().unwrap();
+    carried.authorization_context = Some(serde_json::Value::Null);
+    nonrepresentable.bundle_hash = carried.hash().unwrap();
+    let mut head = accepted_head.clone();
+    head.last_record = nonrepresentable.hash().unwrap();
+
+    let parent = Store::create(root.backend(), &module, genesis)
+        .unwrap()
+        .current_history()
+        .unwrap();
+    let mut backend = root.backend();
+    let failure = backend.commit(
+        &parent.record,
+        &nonrepresentable.new_versions,
+        &[],
+        &nonrepresentable.ref_changes,
+        &nonrepresentable,
+        &head,
+    );
+    if failure.is_ok() {
+        let reopened = JournalBackend::open(&root.0);
+        panic!(
+            "Journal acknowledged a typed transition with an unreadable identity: {}",
+            reopened.err().unwrap()
+        );
+    }
+
+    assert_eq!(backend.head().unwrap().unwrap().last_record, parent.record);
+    assert!(backend.record(1).unwrap().is_none());
+    assert!(!root.0.join("journal-00000000000000000001.json").exists());
+    assert_eq!(
+        backend
+            .commit(
+                &parent.record,
+                &original.new_versions,
+                &[],
+                &original.ref_changes,
+                &original,
+                &accepted_head,
+            )
+            .unwrap(),
+        behavior_store::CasOutcome::Applied
+    );
+    drop(backend);
+    let reopened = root.backend();
+    assert_eq!(reopened.record(1).unwrap().as_ref(), Some(&original));
+    assert_eq!(reopened.head().unwrap().as_ref(), Some(&accepted_head));
+}
+
+#[test]
+fn session_refuses_nonroundtrippable_recovery_support_without_reserving_id() {
+    use behavior_store::documents::Evidence;
+    use behavior_store::recovery::RecoveryBackend;
+    use serde_json::Value;
+
+    let root = Root::new();
+    let module = common::accounts();
+    let mut store = create(&root);
+    let origin = store.current_history().unwrap();
+    let modules = BTreeMap::new();
+    let migrations = BTreeMap::new();
+    let operation = "unpublished";
+    {
+        let mut session = Session::open(
+            &mut store,
+            &module,
+            expected(&origin, &origin, &module, &modules, &migrations),
+        )
+        .unwrap();
+        let evidence = Evidence {
+            authorization: Value::Null,
+            execution_policy: Some(Value::Null),
+            attestation: None,
+            waivers: Vec::new(),
+        };
+        session
+            .prepare(&request(), common::T0, Some(evidence))
+            .unwrap();
+        assert!(session.commit_with_recovery(operation).is_err());
+    }
+    drop(store);
+
+    let mut store = Store::open(root.backend()).unwrap();
+    assert_eq!(store.current_history().unwrap(), origin);
+    assert!(
+        store.backend().load_operation(operation).unwrap().is_none(),
+        "the failed commit retained support whose typed value changed on reopening"
+    );
+    let (original, accepted) = {
+        let mut session = Session::open(
+            &mut store,
+            &module,
+            expected(&origin, &origin, &module, &modules, &migrations),
+        )
+        .unwrap();
+        let original = session
+            .prepare(&request(), common::T0, None)
+            .unwrap()
+            .to_json_string();
+        let accepted = session.commit_with_recovery(operation).unwrap();
+        (original, accepted)
+    };
+    drop(store);
+    let mut store = Store::open(root.backend()).unwrap();
+    let modules = BTreeMap::from([(module.behavior_version(), module.clone())]);
+    let mut session = Session::recover(
+        &mut store,
+        &module,
+        expected(&origin, &accepted.history, &module, &modules, &migrations),
+        operation,
+    )
+    .unwrap();
+    let mut delivery = Vec::new();
+    session.deliver(&mut delivery).unwrap();
+    assert_eq!(delivery, original.as_bytes());
+    assert_eq!(session.history(), &accepted.history);
+    drop(session);
+    assert!(store.backend().record(2).unwrap().is_none());
 }

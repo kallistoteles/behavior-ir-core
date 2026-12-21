@@ -289,10 +289,15 @@ type Key = (String, String);
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub(crate) enum ActionExecution {
     Current,
+    CompleteV1,
     Archived,
 }
 
 impl ActionExecution {
+    pub(crate) fn is_complete(self) -> bool {
+        !matches!(self, Self::Archived)
+    }
+
     fn record(
         self,
         module: &Module,
@@ -300,7 +305,9 @@ impl ActionExecution {
         commands: crate::commands::CommandIntentBag,
     ) -> DecisionRecord {
         match self {
-            Self::Current => DecisionRecord::with_current_profile(module, json, commands),
+            Self::Current | Self::CompleteV1 => {
+                DecisionRecord::with_current_profile(module, json, commands)
+            }
             Self::Archived => DecisionRecord::with_profile(module, json, commands),
         }
     }
@@ -349,6 +356,9 @@ struct Evaluator<'a> {
     /// Set when a fact could not be obtained: the evaluation error is `UNKNOWN_FACT`.
     fact_error: Option<String>,
     world: World,
+    /// Immutable root bindings for current evaluations, independent of temporary lexical parameters.
+    parent_bindings: Option<&'a Vals>,
+    used_nested_bound_field: bool,
     /// Derived values by (name, argument values, phase), with the reads their body made, in the
     /// derived value's own parameter names (re-attributed on every hit).
     memo: BTreeMap<(String, String, Phase), (Value, ObservedReads)>,
@@ -663,7 +673,7 @@ impl Evaluator<'_> {
                 {
                     self.query_candidate = Some((q.entity().to_string(), id));
                 }
-                let current = self.action_execution == ActionExecution::Current;
+                let current = self.action_execution.is_complete();
                 if current {
                     // Keep nested derived reads in the candidate's scope while
                     // preserving genuine captures in the enclosing scope.
@@ -712,16 +722,26 @@ impl Evaluator<'_> {
         };
         let k = (t.clone(), id.clone());
         if let Some(param) = self.world.bound.get(&k).cloned() {
+            // At root scope vals already holds the phase's invocation values.
+            // Nested scopes can omit or shadow the root binding name.
+            let parent_bindings = self.parent_bindings.filter(|_| self.frames.len() > 1);
+            self.used_nested_bound_field |= parent_bindings.is_some();
             let src = if phase == Phase::SPrime {
                 &self.world.s_prime
             } else {
-                vals
+                parent_bindings.unwrap_or(vals)
             };
             let v = match src.get(&param) {
                 Some(Value::Entity(fields)) => fields.get(field).cloned().ok_or_else(bad)?,
                 _ => return Err(bad()),
             };
-            self.observe(&param, field);
+            if parent_bindings.is_some() {
+                if let Some(frame) = self.frames.first_mut() {
+                    frame.reads.insert((param, field.to_string()));
+                }
+            } else {
+                self.observe(&param, field);
+            }
             return Ok(v);
         }
         if phase == Phase::SPrime
@@ -1281,7 +1301,7 @@ impl Evaluator<'_> {
     }
 
     fn capture_result(&mut self, e: &Expr, result: Result<Json, &str>) {
-        if self.action_execution != ActionExecution::Current
+        if !self.action_execution.is_complete()
             && self.module.semantic_profile()
                 != crate::semantic::types::SemanticProfile::CommandIntents
         {
@@ -1355,7 +1375,7 @@ impl Evaluator<'_> {
                     // Facts describe S. A filter may also run on an updated or
                     // created S' row; that value must not contradict the
                     // immutable parent universe archived for replay.
-                    if self.action_execution == ActionExecution::Current {
+                    if self.action_execution.is_complete() {
                         if let Some(old) = self
                             .query_universe
                             .and_then(|u| u.get(entity))
@@ -1726,6 +1746,8 @@ impl<'a> Evaluator<'a> {
             observed: Facts::default(),
             fact_error: None,
             world: World::default(),
+            parent_bindings: None,
+            used_nested_bound_field: false,
             memo: BTreeMap::new(),
             frames: vec![ReadFrame::default()],
             derived: Vec::new(),
@@ -2649,15 +2671,7 @@ fn evaluate_inner(
     evaluate_for_purpose(module, request, provider, ActionExecution::Current)
 }
 
-pub(crate) fn evaluate_archived(
-    module: &Module,
-    request: &str,
-    provider: Option<&dyn EvaluationFacts>,
-) -> (DecisionRecord, Observed) {
-    evaluate_for_purpose(module, request, provider, ActionExecution::Archived)
-}
-
-fn evaluate_for_purpose(
+pub(crate) fn evaluate_for_purpose(
     module: &Module,
     request: &str,
     provider: Option<&dyn EvaluationFacts>,
@@ -2755,7 +2769,7 @@ fn evaluate_decoded_request(
         _ => {}
     }
 
-    let current = execution == ActionExecution::Current;
+    let current = execution.is_complete();
     let new_profile = current
         || module.semantic_profile() == crate::semantic::types::SemanticProfile::CommandIntents;
     let refused_original = !problems.is_empty();
@@ -2925,8 +2939,11 @@ fn evaluate_decoded_request(
     ev.prepared = prepared;
     if current {
         ev.query_universe = Some(&supplied.facts.universe);
+        if execution == ActionExecution::Current {
+            ev.parent_bindings = Some(&vals);
+        }
     }
-    let outcome = run_transition(&mut ev, action, vals);
+    let outcome = run_transition(&mut ev, action, &vals);
     if let (Some(parent), Some(child)) = (prepared, child)
         && outcome.result == "ALLOW"
     {
@@ -2969,10 +2986,11 @@ fn evaluate_decoded_request(
         record.insert("lifecycle".into(), Json::Array(outcome.lifecycle));
     }
     let fields = ev.frames.pop().map(|f| f.reads).unwrap_or_default();
-    (
-        execution.record(module, Json::Object(record), outcome.commands),
-        Observed { fields, facts },
-    )
+    let mut record = execution.record(module, Json::Object(record), outcome.commands);
+    if ev.used_nested_bound_field {
+        record.mark_nested_bound_field();
+    }
+    (record, Observed { fields, facts })
 }
 
 /// Converts an evaluated value for storage in a field of type `field_ty`: an `Exact<F>` stored
@@ -3005,7 +3023,7 @@ fn refuse(out: &mut Outcome, code: &'static str, message: String, loc: &Loc) {
     out.reasons.push(reason(code, message, Some(loc)));
 }
 
-fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outcome {
+fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: &Vals) -> Outcome {
     let module = ev.module;
     let mut out = Outcome {
         commands: crate::commands::CommandIntentBag::default(),
@@ -3022,7 +3040,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         if p.role() != ParamRole::State {
             continue;
         }
-        if let (Some(entity), Some(id)) = (entity_of(p), param_id(&s, p.name())) {
+        if let (Some(entity), Some(id)) = (entity_of(p), param_id(s, p.name())) {
             ev.world.bound.insert((entity, id), p.name().to_string());
         }
     }
@@ -3053,7 +3071,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         &mut out,
         &mut stopped,
         &incoming,
-        &s,
+        s,
         Phase::S,
         "constraint",
     );
@@ -3065,7 +3083,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         &mut out,
         &mut stopped,
         &state_invariants,
-        &s,
+        s,
         Phase::S,
         "invariant_pre",
     );
@@ -3139,7 +3157,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         &mut out,
         &mut stopped,
         &action.preconditions,
-        &s,
+        s,
         Phase::S,
     );
     if stopped {
@@ -3163,7 +3181,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         let text = format!("{}.{} := {}", e.param, e.field, pretty::text(&e.value));
         let mut reads = Reads::new();
         let result = ev
-            .eval(&e.value, &s, Phase::S, &mut Some(&mut reads))
+            .eval(&e.value, s, Phase::S, &mut Some(&mut reads))
             .and_then(|v| stored_value(v, &field_ty, &e.value));
         match result {
             Ok(v) => {
@@ -3219,7 +3237,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         let text = format!("create {}({})", c.entity, args.join(", "));
         let mut reads = Reads::new();
         let mut value = || -> Result<(String, Value), String> {
-            let id = ev.eval(&c.id, &s, Phase::S, &mut Some(&mut reads))?;
+            let id = ev.eval(&c.id, s, Phase::S, &mut Some(&mut reads))?;
             let id =
                 id_text(&id).ok_or_else(|| "internal: identity is not a string".to_string())?;
             let item = ev
@@ -3232,7 +3250,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
                     .field_type(f)
                     .cloned()
                     .unwrap_or_else(|| e.ty().clone());
-                let v = ev.eval(e, &s, Phase::S, &mut Some(&mut reads))?;
+                let v = ev.eval(e, s, Phase::S, &mut Some(&mut reads))?;
                 fields.insert(f.clone(), stored_value(v, &fty, e)?);
             }
             Ok((id, Value::Entity(fields)))
@@ -3277,7 +3295,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
             .find(|p| p.name() == r.param)
             .and_then(entity_of)
             .unwrap_or_default();
-        let id = param_id(&s, &r.param).unwrap_or_default();
+        let id = param_id(s, &r.param).unwrap_or_default();
         out.trace.push(step(
             "remove",
             None,
@@ -3335,7 +3353,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
     // canonical definition order controls fail-fast evidence, never dispatch.
     let mut intents = Vec::new();
     for (index, emission) in action.command_emissions().iter().enumerate() {
-        let (guard, reads) = ev.predicate(emission.guard(), &s, Phase::S);
+        let (guard, reads) = ev.predicate(emission.guard(), s, Phase::S);
         let outcome = match &guard {
             Ok(b) => json!(b),
             Err(msg) => json!({"error":msg}),
@@ -3370,7 +3388,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         {
             let mut reads = Reads::new();
             let value = ev
-                .eval(expression, &s, Phase::S, &mut Some(&mut reads))
+                .eval(expression, s, Phase::S, &mut Some(&mut reads))
                 .and_then(|v| stored_value(v, field.ty(), expression));
             let outcome = match &value {
                 Ok(v) => json!({"value":encode(field.ty(),v)}),
@@ -3478,7 +3496,7 @@ fn run_transition(ev: &mut Evaluator<'_>, action: &ActionItem, s: Vals) -> Outco
         &s_prime,
         Phase::SPrime,
     );
-    if ev.action_execution == ActionExecution::Current {
+    if ev.action_execution.is_complete() {
         run_complete_child_rules(ev, &mut out, &mut stopped);
     } else {
         // Immutable old decisions retain their original bound/created
@@ -3868,7 +3886,7 @@ fn run_rules(
     for c in checks {
         let text = pretty::text(&c.body);
         let loc = c.body.loc().clone();
-        let current_child = ev.action_execution == ActionExecution::Current
+        let current_child = ev.action_execution.is_complete()
             && phase == Phase::SPrime
             && matches!(label, "invariant_post" | "constraint_post");
         let child_evidence = if current_child {
@@ -4125,7 +4143,8 @@ pub(crate) fn evaluate_read_inner(
     request: &str,
     provider: Option<&dyn EvaluationFacts>,
     current: bool,
-) -> Map<String, Json> {
+    nested_bindings: bool,
+) -> (Map<String, Json>, bool) {
     let mut problems = Vec::new();
     let req = parse_read_request(current, request, &mut problems);
     let mut record = Map::new();
@@ -4192,7 +4211,7 @@ pub(crate) fn evaluate_read_inner(
             record.insert("derived".into(), json!([]));
             record.insert("observed".into(), json!([]));
             record.insert("facts".into(), absent.to_json());
-            return record;
+            return (record, false);
         }
     }
 
@@ -4276,7 +4295,7 @@ pub(crate) fn evaluate_read_inner(
         record.insert("reasons".into(), Json::Array(reasons));
         record.insert("derived".into(), json!([]));
         record.insert("observed".into(), json!([]));
-        return record;
+        return (record, false);
     };
 
     // Normalized echo of the decoded parameters.
@@ -4314,6 +4333,9 @@ pub(crate) fn evaluate_read_inner(
     );
     if current {
         ev.query_universe = Some(&snapshot.universe);
+    }
+    if nested_bindings {
+        ev.parent_bindings = Some(&vals);
     }
     // Bound entities exist at the read's state by binding; queries see their bound values.
     for p in read.params() {
@@ -4377,7 +4399,7 @@ pub(crate) fn evaluate_read_inner(
             if let Some(facts) = replay_snapshot {
                 record.insert("facts".into(), facts);
             }
-            return record;
+            return (record, ev.used_nested_bound_field);
         }
     }
     let outcome = match read.body() {
@@ -4433,7 +4455,7 @@ pub(crate) fn evaluate_read_inner(
     } else if !facts.is_empty() {
         record.insert("facts".into(), facts.to_json());
     }
-    record
+    (record, ev.used_nested_bound_field)
 }
 
 /// The record fields of a read request naming an unknown declared read: refused before

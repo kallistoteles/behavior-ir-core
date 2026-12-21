@@ -20,6 +20,20 @@ pub(crate) struct Decls {
     pub reads: BTreeSet<String>,
 }
 
+impl Decls {
+    pub(crate) fn entity_names(&self) -> BTreeSet<String> {
+        let mut names = BTreeSet::new();
+        for name in self.entities.keys() {
+            names.insert(name.clone());
+        }
+        names
+    }
+}
+
+fn parameter_type_matches_role(ty: &Type, role: ParamRole) -> bool {
+    !matches!(role, ParamRole::Read | ParamRole::State) || matches!(ty, Type::Entity(_))
+}
+
 fn err(errs: &mut Vec<AdmissionError>, code: &str, msg: impl Into<String>, loc: &Loc) {
     errs.push(AdmissionError::new(code, msg, Some(loc)));
 }
@@ -138,6 +152,212 @@ pub(crate) fn resolve_type(
     Some(ty)
 }
 
+fn validate_public_item_name(
+    name: &str,
+    loc: &Loc,
+    claimed: &mut BTreeSet<String>,
+    errs: &mut Vec<AdmissionError>,
+) {
+    if !crate::wire::is_identifier(name) {
+        err(errs, "DECODE_ERROR", "name is not an identifier", loc);
+    }
+    if !claimed.insert(name.to_owned()) {
+        err(
+            errs,
+            "DUPLICATE_NAME",
+            format!("`{name}` is declared more than once"),
+            loc,
+        );
+    }
+}
+
+fn validate_public_item_names(w: &WModule, errs: &mut Vec<AdmissionError>) {
+    // New-profile command declarations share one public item namespace. Legacy
+    // keeps its separate type and behavior namespaces.
+    if w.profile != crate::semantic::types::SemanticProfile::CommandIntents {
+        return;
+    }
+    let mut claimed = BTreeSet::new();
+    macro_rules! visit_names {
+        ($($items:expr),+ $(,)?) => {
+            $(
+                for item in $items {
+                    validate_public_item_name(&item.name, &item.loc, &mut claimed, errs);
+                }
+            )+
+        };
+    }
+    visit_names!(
+        &w.enums,
+        &w.nominals,
+        &w.entities,
+        &w.derived,
+        &w.invariants,
+        &w.global_invariants,
+        &w.constraints,
+        &w.actions,
+        &w.reads,
+        &w.commands,
+    );
+}
+
+fn parse_nominal_operations(
+    declared: &[String],
+    loc: &Loc,
+    errs: &mut Vec<AdmissionError>,
+) -> (u8, bool) {
+    let mut bits = 0u8;
+    let mut ok = true;
+    for op in declared {
+        match ops::parse(op) {
+            Some(b) => bits |= b,
+            None => {
+                err(
+                    errs,
+                    "DECODE_ERROR",
+                    format!("unknown operation `{op}`"),
+                    loc,
+                );
+                ok = false;
+            }
+        }
+    }
+    (bits, ok)
+}
+
+fn record_entity_field(
+    fields: &mut Vec<(String, Type)>,
+    references: &mut Vec<String>,
+    name: String,
+    ty: Type,
+    is_reference: bool,
+) {
+    if is_reference {
+        references.push(name.clone());
+    }
+    fields.push((name, ty));
+}
+
+fn has_entity_field(fields: &[(String, Type)], label: &str) -> bool {
+    let mut index = 0;
+    while index < fields.len() {
+        if fields[index].0 == label {
+            return true;
+        }
+        index += 1;
+    }
+    false
+}
+
+fn admit_entity_field(
+    field: &crate::wire::WField,
+    enums: &BTreeMap<String, Arc<EnumInfo>>,
+    nominals: &BTreeMap<String, Arc<NominalInfo>>,
+    entity_names: &BTreeSet<String>,
+    fields: &mut Vec<(String, Type)>,
+    references: &mut Vec<String>,
+    errs: &mut Vec<AdmissionError>,
+) -> bool {
+    if field.name == "id" {
+        err(
+            errs,
+            "RESERVED_NAME",
+            "`id` is reserved for the entity's identity",
+            &field.loc,
+        );
+        return false;
+    }
+    if has_entity_field(fields, &field.name) {
+        err(
+            errs,
+            "DUPLICATE_NAME",
+            format!("field `{}` is declared twice", field.name),
+            &field.loc,
+        );
+        return false;
+    }
+    match resolve_type(&field.ty, enums, nominals, entity_names, &field.loc, errs) {
+        Some(Type::Entity(_)) => {
+            err(
+                errs,
+                "TYPE_MISMATCH",
+                "fields cannot hold entities",
+                &field.loc,
+            );
+            false
+        }
+        Some(ty) if contains_exact(&ty) => {
+            err(
+                errs,
+                "EXACT_FIELD",
+                "fields hold fixed-scale values, never exact quantities; store a rescale",
+                &field.loc,
+            );
+            false
+        }
+        Some(ty) => {
+            record_entity_field(
+                fields,
+                references,
+                field.name.clone(),
+                ty,
+                is_ref_type(&field.ty),
+            );
+            true
+        }
+        None => false,
+    }
+}
+
+fn resolve_entity(
+    e: &crate::wire::WEntity,
+    enums: &BTreeMap<String, Arc<EnumInfo>>,
+    nominals: &BTreeMap<String, Arc<NominalInfo>>,
+    entity_names: &BTreeSet<String>,
+    errs: &mut Vec<AdmissionError>,
+) -> Option<EntityItem> {
+    let mut fields = vec![("id".to_string(), Type::Id(e.name.clone()))];
+    let mut references = Vec::new();
+    let mut ok = true;
+    for field in &e.fields {
+        ok &= admit_entity_field(
+            field,
+            enums,
+            nominals,
+            entity_names,
+            &mut fields,
+            &mut references,
+            errs,
+        );
+    }
+    if ok {
+        let h = hash::entity(&e.name, &fields, &references);
+        let mut field_locs = Vec::with_capacity(e.fields.len());
+        for field in &e.fields {
+            field_locs.push(field.loc.clone());
+        }
+        return Some(EntityItem {
+            name: e.name.clone(),
+            fields,
+            hash: h,
+            loc: e.loc.clone(),
+            field_locs,
+            references,
+        });
+    }
+    None
+}
+
+fn enum_values_are_unique(values: &[String]) -> bool {
+    let mut seen = BTreeSet::new();
+    for value in values {
+        if !seen.insert(value) {
+            return false;
+        }
+    }
+    true
+}
+
 pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls {
     let mut type_names: BTreeSet<String> = BTreeSet::new();
     let mut claim = |name: &str, loc: &Loc, errs: &mut Vec<AdmissionError>| -> bool {
@@ -168,8 +388,7 @@ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls
             );
             continue;
         }
-        let unique: BTreeSet<&String> = e.values.iter().collect();
-        if unique.len() != e.values.len() {
+        if !enum_values_are_unique(&e.values) {
             err(
                 errs,
                 "DUPLICATE_NAME",
@@ -203,22 +422,7 @@ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls
             );
             continue;
         };
-        let mut bits = 0u8;
-        let mut ok = true;
-        for op in &n.ops {
-            match ops::parse(op) {
-                Some(b) => bits |= b,
-                None => {
-                    err(
-                        errs,
-                        "DECODE_ERROR",
-                        format!("unknown operation `{op}`"),
-                        &n.loc,
-                    );
-                    ok = false;
-                }
-            }
-        }
+        let (bits, mut ok) = parse_nominal_operations(&n.ops, &n.loc, errs);
         if bits != 0 && !underlying.is_numeric() {
             err(
                 errs,
@@ -290,76 +494,21 @@ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls
         if entities.contains_key(&e.name) {
             continue;
         }
-        let mut fields = vec![("id".to_string(), Type::Id(e.name.clone()))];
-        let mut references = Vec::new();
-        let mut ok = true;
-        for f in &e.fields {
-            if f.name == "id" {
-                err(
-                    errs,
-                    "RESERVED_NAME",
-                    "`id` is reserved for the entity's identity",
-                    &f.loc,
-                );
-                ok = false;
-                continue;
-            }
-            if fields.iter().any(|(n, _)| *n == f.name) {
-                err(
-                    errs,
-                    "DUPLICATE_NAME",
-                    format!("field `{}` is declared twice", f.name),
-                    &f.loc,
-                );
-                ok = false;
-                continue;
-            }
-            match resolve_type(&f.ty, &enums, &nominals, &entity_names, &f.loc, errs) {
-                Some(Type::Entity(_)) => {
-                    err(errs, "TYPE_MISMATCH", "fields cannot hold entities", &f.loc);
-                    ok = false;
-                }
-                Some(t) if contains_exact(&t) => {
-                    err(
-                        errs,
-                        "EXACT_FIELD",
-                        "fields hold fixed-scale values, never exact quantities; store a rescale",
-                        &f.loc,
-                    );
-                    ok = false;
-                }
-                Some(t) => {
-                    if is_ref_type(&f.ty) {
-                        references.push(f.name.clone());
-                    }
-                    fields.push((f.name.clone(), t));
-                }
-                None => ok = false,
-            }
-        }
-        if ok {
-            let h = hash::entity(&e.name, &fields, &references);
-            let field_locs = e.fields.iter().map(|f| f.loc.clone()).collect();
-            entities.insert(
-                e.name.clone(),
-                EntityItem {
-                    name: e.name.clone(),
-                    fields,
-                    hash: h,
-                    loc: e.loc.clone(),
-                    field_locs,
-                    references,
-                },
-            );
+        if let Some(item) = resolve_entity(e, &enums, &nominals, &entity_names, errs) {
+            entities.insert(e.name.clone(), item);
         }
     }
 
+    let mut reads = BTreeSet::new();
+    for read in &w.reads {
+        reads.insert(read.name.clone());
+    }
     let decls = Decls {
         commands: BTreeMap::new(),
         enums,
         nominals,
         entities,
-        reads: w.reads.iter().map(|r| r.name.clone()).collect(),
+        reads,
     };
     // Behavior refers to the information model; checking it against a broken model would
     // only report follow-on errors.
@@ -367,37 +516,7 @@ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls
         return decls;
     }
 
-    // New-profile command declarations share one public item namespace. Do not
-    // reinterpret the distinct legacy type/behavior namespace rules.
-    if w.profile == crate::semantic::types::SemanticProfile::CommandIntents {
-        let names = w
-            .enums
-            .iter()
-            .map(|x| (&x.name, &x.loc))
-            .chain(w.nominals.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.entities.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.derived.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.invariants.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.global_invariants.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.constraints.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.actions.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.reads.iter().map(|x| (&x.name, &x.loc)))
-            .chain(w.commands.iter().map(|x| (&x.name, &x.loc)));
-        let mut claimed = BTreeSet::new();
-        for (name, loc) in names {
-            if !crate::wire::is_identifier(name) {
-                err(errs, "DECODE_ERROR", "name is not an identifier", loc);
-            }
-            if !claimed.insert(name) {
-                err(
-                    errs,
-                    "DUPLICATE_NAME",
-                    format!("`{name}` is declared more than once"),
-                    loc,
-                );
-            }
-        }
-    }
+    validate_public_item_names(w, errs);
     let mut decls = decls;
     for command in &w.commands {
         let mut names = BTreeSet::new();
@@ -458,11 +577,7 @@ pub(crate) fn declarations(w: &WModule, errs: &mut Vec<AdmissionError>) -> Decls
             continue;
         }
         fields.sort_by(|a, b| a.name.cmp(&b.name));
-        let product: Vec<_> = fields
-            .iter()
-            .map(|f| (f.name.clone(), f.ty.clone()))
-            .collect();
-        match hash::command_declaration(&command.name, &product) {
+        match hash::command_declaration(&command.name, &fields) {
             Ok(hash) => {
                 decls.commands.insert(
                     command.name.clone(),
@@ -554,15 +669,37 @@ pub(crate) fn action_site(
     a: &crate::wire::WAction,
     profile: crate::semantic::types::SemanticProfile,
 ) -> ParamSite {
-    if profile == crate::semantic::types::SemanticProfile::CommandIntents
-        || a.lifecycle
-            .iter()
-            .any(|l| matches!(l, crate::wire::WLifecycle::Create { .. }))
-    {
-        ParamSite::CreatingAction
-    } else {
-        ParamSite::Action
+    if profile == crate::semantic::types::SemanticProfile::CommandIntents {
+        return ParamSite::CreatingAction;
     }
+    for effect in &a.lifecycle {
+        if matches!(effect, crate::wire::WLifecycle::Create { .. }) {
+            return ParamSite::CreatingAction;
+        }
+    }
+    ParamSite::Action
+}
+
+fn has_parameter_named(params: &[Param], name: &str) -> bool {
+    let mut index = 0;
+    while index < params.len() {
+        if params[index].name == name {
+            return true;
+        }
+        index += 1;
+    }
+    false
+}
+
+fn has_state_parameter(params: &[Param]) -> bool {
+    let mut index = 0;
+    while index < params.len() {
+        if params[index].role == ParamRole::State {
+            return true;
+        }
+        index += 1;
+    }
+    false
 }
 
 /// Resolves a parameter list, reporting problems at the declaration's location.
@@ -573,11 +710,11 @@ pub(crate) fn params(
     loc: &Loc,
     errs: &mut Vec<AdmissionError>,
 ) -> Option<Vec<Param>> {
-    let entity_names: BTreeSet<String> = decls.entities.keys().cloned().collect();
+    let entity_names = decls.entity_names();
     let mut out: Vec<Param> = Vec::new();
     let mut ok = true;
     for p in ps {
-        if out.iter().any(|q| q.name == p.name) {
+        if has_parameter_named(&out, &p.name) {
             err(
                 errs,
                 "DUPLICATE_NAME",
@@ -648,8 +785,7 @@ pub(crate) fn params(
                 continue;
             }
         };
-        let entity_required = matches!(role, ParamRole::Read | ParamRole::State);
-        if entity_required && !matches!(ty, Type::Entity(_)) {
+        if !parameter_type_matches_role(&ty, role) {
             err(
                 errs,
                 "TYPE_MISMATCH",
@@ -667,7 +803,7 @@ pub(crate) fn params(
     }
     let needed = match site {
         ParamSite::Derived => true,
-        ParamSite::Action => out.iter().any(|p| p.role == ParamRole::State),
+        ParamSite::Action => has_state_parameter(&out),
         ParamSite::CreatingAction | ParamSite::Read => true,
     };
     if ok && !needed {
