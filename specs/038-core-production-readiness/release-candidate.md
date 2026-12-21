@@ -1085,6 +1085,32 @@ power-loss qualification open. [Rust file synchronization](https://doc.rust-lang
 
 [Experiment, frozen observations and independent verifier](evidence/release-staging-sync-comparison/staging-sync-comparison.tar.xz) · [Receipt](evidence/release-staging-sync-comparison/report.json)
 
+## Guest worker placement and the recurring latency miss
+
+The selected release endpoint repeated the 256-object, eight-event
+workload on guest ext4. Four trials used the same binary, 65 ms p95
+target, eight warmups and 128 measured operations. Moving the worker
+between CPUs 4 and 5 also selected a different virtual disk queue. The
+controller remained on CPUs 6 and 7.
+
+| Order | Worker CPU | p50 (ms) | p95 (ms) | Operations over 65 ms | Commit median in slowest seven (ms) | Delivery median in slowest seven (ms) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 4 | 63.770 | 82.115 | 60 | 61.231 | 11.646 |
+| 2 | 5 | 59.898 | 73.416 | 26 | 54.540 | 5.249 |
+| 3 | 5 | 65.719 | 89.872 | 67 | 66.670 | 26.750 |
+| 4 | 4 | 61.639 | 83.652 | 53 | 62.285 | 15.258 |
+
+The two CPU 5 trials missed the screening condition. Among the seven
+slowest operations in each trial, median preparation ranged from
+13.118 to 13.570 ms. The two publication and delivery
+intervals varied more. The elapsed phase measurements combine host scheduling, device queue and sync time.
+
+All 2,768 original product bindings, 544 complete observations and
+four fresh-process restarts matched. The next acceptance run still uses
+the original five frozen workloads on the intended host and storage.
+
+[Paired trial records and verifier](evidence/release-worker-placement/worker-placement.tar.xz) · [Artifact manifest](evidence/release-worker-placement/manifest.json)
+
 ## Finish the production release
 
 Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree
