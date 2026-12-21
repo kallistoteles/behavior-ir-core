@@ -217,3 +217,25 @@ edge and committed-write representations and covers a positive
 replacement and creation overlay.
 
 [Reproduction archive](evidence/release-composed-transition/composed-transition.tar.gz) · [Artifact manifest](evidence/release-composed-transition/composed-transition.json)
+
+## Prepared state and dependency evidence on the corrected candidate
+
+The native compiler comparison tied the earlier prepared-view,
+snapshot-reuse and dependency excerpts to corrected source
+`5d4e3c5a577e9419ea7337163afbbe7a9889e3ef`. Their selected bodies
+matched after removing source line and column coordinates. This
+retains the evidence for the original subjects, checked child state,
+exact dependency predicates and ordinary fallback decisions.
+
+The same report reran the local-overlay, direct-selection count,
+prepared-carry and composed-transition verifiers against the frozen
+source. The three capture-dependent verifiers consumed complete native
+compiler outputs with the expected bindings. The committed fixture
+results remained the inputs to their proof replay. No new runtime
+behavior is inferred for dependencies outside their named scopes.
+
+The full packet contains 72 matching MIR excerpts across the reuse and
+Journal packages. The 17 verifier commands included fresh kernel replay
+of 66 statements. The complete native dependency and transition
+relations required by P3 and P8 remain open.
+[Reproduction archive](evidence/release-frozen-store-correspondence/frozen-store-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-store-correspondence/frozen-store-correspondence.json)

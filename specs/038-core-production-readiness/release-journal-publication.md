@@ -453,3 +453,22 @@ results. The fresh kernel rejected an omitted reader directory gate
 and a substituted theorem proof. Complete reader/storage refinement
 and the actual deployment device remain release obligations.
 [Reproduction archive](evidence/release-uncertain-event-successor/uncertain-event-successor.tar.xz) · [Artifact manifest](evidence/release-uncertain-event-successor/uncertain-event-successor.json)
+
+## Journal compiler evidence on the corrected candidate
+
+The current native compiler excerpts for event serialization, support
+publication and the commit and migration constructors match the
+previously checked bodies after removing source coordinates. Eight
+distinct earlier Journal compiler captures name 25 workspace source
+paths. Every named workspace file matches the corrected tree byte for
+byte. Captured file contents were compared directly. Paths whose file
+contents are absent from the capture are checked through the two
+source trees and retain their named boundary obligations.
+
+The existing publication, envelope, writer and support verifiers ran
+again. The reopening and interruption proof verifiers replayed their
+kernel statements against the retained compiler and model evidence.
+The exercise binds the checked code to the candidate source. The
+physical interruption and recovery checks on deployment storage, and
+whole P5 correspondence across the advertised premises, remain open.
+[Reproduction archive](evidence/release-frozen-store-correspondence/frozen-store-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-store-correspondence/frozen-store-correspondence.json)
