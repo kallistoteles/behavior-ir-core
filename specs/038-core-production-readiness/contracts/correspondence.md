@@ -291,3 +291,12 @@ named endpoint and preserve its original products through a fresh
 commit and recovery. This scope supplies a cross-version composition
 case for P4, P6 and P7.
 [Continuation from v0.12.0 Store history](../release-prefix-replay.md#continuing-genuine-v0120-store-history)
+
+One native composition run carries v2 Session history through four
+schema migrations across all five admitted wire versions. It composes
+real admission, reference execution, Journal recovery, exact replies
+and historical replay for its exercised operations. Removing an
+intermediate migration blocks establishment at the exact affected
+position. The case supplies cross-profile evidence for the P8
+composition matrix.
+[One Journal across all five versions](../release-deployment-lifecycle.md#one-journal-across-five-wire-versions)

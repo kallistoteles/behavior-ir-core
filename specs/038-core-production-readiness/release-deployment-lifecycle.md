@@ -478,3 +478,30 @@ with the published earlier campaigns.
 python3 -B review.py --repo /path/to/evidence-checkout \
   --packet corrected-lifecycle.tar.xz --manifest corrected-lifecycle.json
 ```
+
+## One Journal across five wire versions
+
+The corrected release runs wire 0.4 through 0.8 in one Journal.
+Four schema migrations add empty declarations and preserve the state
+identity while advancing the immutable history. The same chain
+exercises updates, unchanged content, lifecycle creation, a query
+count, declared reads, binding refusals and duplicate commands.
+
+The ordinary in-memory Store supplied the expected responses and
+events. The public Journal Session path matched those originals.
+A new process checked data and behavior replay over all nine events,
+then recovered sixteen original responses. It performed sixteen
+partial write failures and sixteen final flush failures before
+delivering each original response. Eight previously committed
+operations correctly remained without continuation. All twenty-seven
+Journal files and both command occurrences retained their original
+bytes or identities.
+
+A control omitting the historical migration at position five
+refused Session establishment after four checked events. That control
+and the successful recovery preserved the complete Journal inventory.
+[Reproduction archive](evidence/release-profile-migration-chain/profile-migration-chain.tar.xz) · [Artifact manifest](evidence/release-profile-migration-chain/profile-migration-chain.json)
+
+This composition run covers the exercised operations and the v2 none
+policy. The whole-source correspondence and intended-device
+qualification remain release gates.
