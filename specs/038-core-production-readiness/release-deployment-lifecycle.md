@@ -534,3 +534,29 @@ unchanged throughout the rehearsal.
 This exercises the runbook's quiesced backup and recovery procedure
 on the guest. The deployment device's actual interruption behavior
 remains a separate acceptance requirement.
+
+## Continuing after recovery of a migration that required approval
+
+The frozen release reproduced the archived approval fixture through
+an ordinary acknowledged migration and through an injected support
+directory sync error. The second Journal retained its exact signed
+support and had no migration event before recovery. Both were
+copied onto a separate ext4 volume and opened by a new process. The
+uncertain case retried the same original approval and published the
+migration once. The restored migration could continue on the exact
+target schema and commit the same action as the ordinary reference.
+
+A further restart replayed all ten events in each case and recovered
+both replies. The historical migration retained its original
+authenticated acceptance. Its earlier head could not authorize more
+work, and using it as the independently expected current head was
+refused. Eight partial writes and eight final flush failures preserved
+the original acceptance receipts and allowed exact reply delivery
+to new sinks. Both paths ended with the same fourteen Journal files,
+byte for byte.
+[Reproduction archive](evidence/release-approved-migration-continuation/approved-migration-continuation.tar.xz) · [Artifact manifest](evidence/release-approved-migration-continuation/approved-migration-continuation.json)
+
+This exercises a published approval policy through recovery and
+continuation. It supplies composition evidence for the frozen
+candidate. Whole-source correspondence and device interruption
+qualification remain open.
