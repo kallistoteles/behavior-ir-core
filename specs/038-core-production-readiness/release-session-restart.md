@@ -124,3 +124,34 @@ These runs cover the Session's handling of the selected sink results and a
 real competing Journal writer. Whole P6 correspondence and interruption
 qualification on deployment storage remain open.
 [Reproduction archive](evidence/release-delivery-flush-schedules/delivery-flush-schedules.tar.xz) · [Artifact manifest](evidence/release-delivery-flush-schedules/delivery-flush-schedules.json)
+
+## Commit acceptance through delivery on the corrected candidate
+
+A strict compiler capture from the corrected release connected the
+public `commit` and `retry_pending` calls through the change attempt,
+receipt construction and public delivery. The checker carried the
+actual pending input, history, retained response and receipt through
+the same captured Session state. It checked the exact backend commit
+arguments and confirmed that Session freezes the pending input before
+calling either Store commit route.
+
+The composed reader checked 8,232 delivery combinations across fresh and
+already-accepted Store results, both context modes, the checked history
+mismatches and unavailable reads at three observation points, and the
+named sink outcomes. It also checked 18 refusal and Store-error cases.
+An accepted response could still be delivered when a later head differed.
+Continuation required exact accepted-event and acceptance-head reads, a
+successful write and flush, and a matching current head at delivery.
+Failures preserved the exact original receipt where present.
+
+In a separately compiled Rust control the reconstructed history carried
+the parent position in place of the accepted event position. The
+checker rejected that receipt and its event lookup. A fresh Lean kernel
+checked the captured readiness table against the independent rule and
+rejected a substituted proof term.
+
+The checks assume the named Store, library, serialization and sink
+boundary results. The complete support-publication and recovery path,
+P4 and P6 composition across all profiles, and deployment qualification
+remain open.
+[Reproduction archive](evidence/release-acceptance-to-delivery/acceptance-to-delivery.tar.xz) · [Artifact manifest](evidence/release-acceptance-to-delivery/acceptance-to-delivery.json)
