@@ -624,3 +624,28 @@ representation invariants across all mutations and completing P6/P7 remain
 separate release obligations.
 
 [Forward iterator evidence](evidence/release-observation-comparison/forward-iterator.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/forward-iterator.json)
+
+### Equality of numeric leaves
+
+With the locked serde_json feature set, nonnegative integers, negative
+integers and finite binary64 values are separate variants. Integer
+comparisons use the exact 64-bit payload. Floating comparisons use ordered
+equality, so the two signs of zero compare equal. The numeric equality key
+used in the Lean model preserves this distinction between variant and
+value. Its binary64 proof decodes fields, orders exact magnitudes by
+exponent, and shows that equal magnitudes have equal exponent and fraction.
+
+The rebuilt recursive model uses the typed numeric equality key in place
+of an abstract string token. Four optimized Core equality bodies, the
+public and replay entry points, and the diagnostic walk's scalar fallback
+bind the proof to the release comparator under its storage and instruction
+semantics. Fourteen roots passed a fresh kernel. The native probe matched
+5,529 cases, including 676 pairs in which the public constructor rejected
+a non-finite value. Six changed native routes, three changed models and a
+substituted proof were rejected.
+
+These checks cover numeric comparison and its composition with the
+difference walk. Decimal formatting, arbitrary diagnostic output and
+complete P6/P7 remain separate obligations.
+
+[Numeric equality evidence](evidence/release-observation-comparison/numeric-equality.tar.xz) · [Artifact manifest](evidence/release-observation-comparison/numeric-equality.json)
