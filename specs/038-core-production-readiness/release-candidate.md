@@ -922,6 +922,41 @@ measurement uses the exact candidate on the intended host and storage.
 
 [Timing rows, diagnostic sources and product bindings](evidence/release-commit-splits/commit-phases.tar.xz) · [Manifest](evidence/release-commit-splits/manifest.json)
 
+## Disk-backed and memory-backed diagnostic
+
+The frozen endpoint from `02936f349569b0e466331d2ed6f23a57bb824734` executed the
+256-object, eight-event workload on the same guest and worker CPU. Two
+ext4 runs bracketed two tmpfs runs. The binary, sandbox, workload,
+eight warmups, 128 measured operations and LegacySync call sequence
+were identical. Each run checked the complete original products and
+opened the Journal in a fresh process. Including the two smoke runs,
+all 2,810 original products, 548 observations and
+6 fresh-process recoveries matched.
+
+| Order | Volume | Complete p50 (ms) | Complete p95 (ms) | Prepare median (ms) | Commit and delivery p95 (ms) | Guest full I/O pressure |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 1 | ext4 | 66.708 | 89.265 | 13.472 | 75.861 | 6.58% |
+| 2 | tmpfs | 35.308 | 39.260 | 12.574 | 25.464 | 0.35% |
+| 3 | tmpfs | 36.198 | 38.465 | 12.705 | 25.507 | 0.01% |
+| 4 | ext4 | 64.953 | 82.283 | 13.833 | 68.178 | 2.27% |
+
+The commit and delivery p95 ranks their sum within each operation.
+Guest-wide full I/O pressure divides the change in the Linux full I/O
+pressure counter by the complete trial-run interval, including
+initialization and original-product capture. The memory-backed comparison
+changes the filesystem implementation and storage latency together.
+
+On this guest, complete p95 ranged from 82.283–
+89.265 ms on ext4 and 38.465–
+39.260 ms on tmpfs. The deployment gate uses all five
+trials on the intended ext4 device. Firmware, filesystem options and
+device behavior must be captured on that host.
+
+Run `python3 -B analyze.py .` after extraction to recompute the table
+inputs and compare the retained product manifests with their freeze.
+
+[Guest comparison archive](evidence/release-storage-isolation/storage-isolation.tar.xz) · [Manifest](evidence/release-storage-isolation/manifest.json)
+
 ## Finish the production release
 
 Use the selected source `02936f349569b0e466331d2ed6f23a57bb824734` and tree

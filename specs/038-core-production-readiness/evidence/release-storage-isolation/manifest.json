@@ -1,0 +1,167 @@
+{
+  "archive": {
+    "bytes": 92620,
+    "sha256": "1bf59b5f2dd57a493f9e7c429e56a36e9ba61624c17d5201061be5c47a1ecb31"
+  },
+  "endpoint": {
+    "bytes": 12733056,
+    "sha256": "5d19485d43d489bf3fea80f5ee006c7880d6508ceed8e7946998a27eae9f3e00"
+  },
+  "mounts": {
+    "ext4": [
+      "/data",
+      "ext4",
+      "/dev/vdb",
+      "rw,relatime"
+    ],
+    "tmpfs": [
+      "/dev/shm",
+      "tmpfs",
+      "tmpfs",
+      "rw,nosuid,nodev"
+    ]
+  },
+  "observations": 548,
+  "production_qualification": false,
+  "products": 2810,
+  "restarts_without_append": 6,
+  "source": {
+    "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
+    "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
+  },
+  "threshold_ns": 65000000,
+  "trials": {
+    "01-smoke-ext4": {
+      "commit_and_delivery_p95_ns": 20993898,
+      "io_full_millionths": 46050,
+      "observations": 2,
+      "p50_ns": 20249066,
+      "p95_ns": 22724431,
+      "phase_median_ns": {
+        "commit_with_recovery_ns": 17104738,
+        "decode_ns": 69899,
+        "delivery_ns": 2749763,
+        "prepare_ns": 1561581
+      },
+      "phase_p95_ns": {
+        "commit_with_recovery_ns": 18366499,
+        "decode_ns": 88374,
+        "delivery_ns": 2872127,
+        "prepare_ns": 1641380
+      },
+      "products": 21,
+      "samples": 2,
+      "samples_over_limit": 0
+    },
+    "02-smoke-tmpfs": {
+      "commit_and_delivery_p95_ns": 5615261,
+      "io_full_millionths": 0,
+      "observations": 2,
+      "p50_ns": 7109966,
+      "p95_ns": 7174605,
+      "phase_median_ns": {
+        "commit_with_recovery_ns": 5405553,
+        "decode_ns": 67591,
+        "delivery_ns": 111221,
+        "prepare_ns": 1557304
+      },
+      "phase_p95_ns": {
+        "commit_with_recovery_ns": 5505154,
+        "decode_ns": 86848,
+        "delivery_ns": 112335,
+        "prepare_ns": 1604212
+      },
+      "products": 21,
+      "samples": 2,
+      "samples_over_limit": 0
+    },
+    "03-n256-h8-ext4": {
+      "commit_and_delivery_p95_ns": 75860645,
+      "io_full_millionths": 65762,
+      "observations": 136,
+      "p50_ns": 66707629,
+      "p95_ns": 89265357,
+      "phase_median_ns": {
+        "commit_with_recovery_ns": 45137509,
+        "decode_ns": 56584,
+        "delivery_ns": 5073217,
+        "prepare_ns": 13472285
+      },
+      "phase_p95_ns": {
+        "commit_with_recovery_ns": 66092649,
+        "decode_ns": 70297,
+        "delivery_ns": 23662026,
+        "prepare_ns": 13851902
+      },
+      "products": 692,
+      "samples": 128,
+      "samples_over_limit": 74
+    },
+    "04-n256-h8-tmpfs": {
+      "commit_and_delivery_p95_ns": 25463852,
+      "io_full_millionths": 3511,
+      "observations": 136,
+      "p50_ns": 35307761,
+      "p95_ns": 39260307,
+      "phase_median_ns": {
+        "commit_with_recovery_ns": 22097111,
+        "decode_ns": 49161,
+        "delivery_ns": 586864,
+        "prepare_ns": 12573710
+      },
+      "phase_p95_ns": {
+        "commit_with_recovery_ns": 24803632,
+        "decode_ns": 62573,
+        "delivery_ns": 664400,
+        "prepare_ns": 13825851
+      },
+      "products": 692,
+      "samples": 128,
+      "samples_over_limit": 0
+    },
+    "05-n256-h8-tmpfs": {
+      "commit_and_delivery_p95_ns": 25506939,
+      "io_full_millionths": 83,
+      "observations": 136,
+      "p50_ns": 36197745,
+      "p95_ns": 38464863,
+      "phase_median_ns": {
+        "commit_with_recovery_ns": 22715372,
+        "decode_ns": 52542,
+        "delivery_ns": 632849,
+        "prepare_ns": 12705420
+      },
+      "phase_p95_ns": {
+        "commit_with_recovery_ns": 24799263,
+        "decode_ns": 69721,
+        "delivery_ns": 711807,
+        "prepare_ns": 13082785
+      },
+      "products": 692,
+      "samples": 128,
+      "samples_over_limit": 0
+    },
+    "06-n256-h8-ext4": {
+      "commit_and_delivery_p95_ns": 68177547,
+      "io_full_millionths": 22729,
+      "observations": 136,
+      "p50_ns": 64953007,
+      "p95_ns": 82283199,
+      "phase_median_ns": {
+        "commit_with_recovery_ns": 43389399,
+        "decode_ns": 54696,
+        "delivery_ns": 5134591,
+        "prepare_ns": 13832542
+      },
+      "phase_p95_ns": {
+        "commit_with_recovery_ns": 58134197,
+        "decode_ns": 77057,
+        "delivery_ns": 15822567,
+        "prepare_ns": 14646494
+      },
+      "products": 692,
+      "samples": 128,
+      "samples_over_limit": 63
+    }
+  }
+}

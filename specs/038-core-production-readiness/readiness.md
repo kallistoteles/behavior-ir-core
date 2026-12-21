@@ -29,6 +29,8 @@ The latest result on the diagnostic guest was:
 | 256 objects, 128 events | 86.171 ms | Miss |
 | 256 objects, 8 events again | 86.760 ms | Miss |
 
+[Frozen endpoint storage diagnostic](release-candidate.md#disk-backed-and-memory-backed-diagnostic)
+
 1. Run the five frozen trials on the intended host. If a trial misses,
    use its measured phases to target the work responsible for the miss.
 2. On the intended storage configuration, complete the interruption and
