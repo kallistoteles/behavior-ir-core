@@ -1607,6 +1607,17 @@ another semantic rewrite.
 
 [Recorded calculation and reproduction](evidence/release-corrected-latency-and-test/manifest.json) · [Matched storage evidence](#persistent-storage-and-the-preview-latency-tail)
 
+## Full canonical check of the corrected preview
+
+One invocation of the canonical release check passed all 13
+quality gates and five release stages on the corrected source.
+The workspace check passed 1,799 tests.
+The separate consumer check passed 143
+tests. The test harness ran serially. All four distribution files
+matched the published corrected package byte for byte.
+
+[Full command log and package verification](evidence/release-corrected-canonical-check/manifest.json) · [Earlier CLI timing diagnosis](evidence/release-corrected-latency-and-test/manifest.json)
+
 ## Review the corrected preview and deployment
 
 Download the four archives, manifest, and reviewer in the same evidence

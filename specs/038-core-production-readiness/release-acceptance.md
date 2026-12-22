@@ -34,6 +34,10 @@ gap. The corrected candidate at `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`
 passed the regression and the canonical release check. Its matching
 deployment kit retains the same frozen inputs and checks. [Legacy history reproduction](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation)
 
+A complete canonical check also passed all 13 quality gates and five
+release stages in one invocation. Its four distribution files match
+the published corrected preview. [Canonical release check](release-candidate.md#full-canonical-check-of-the-corrected-preview)
+
 ## Remaining work for release
 
 1. Run the five frozen trials on the intended deployment host and
