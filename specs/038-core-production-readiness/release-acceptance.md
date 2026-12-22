@@ -20,6 +20,11 @@ entries and 119 compiled Session bodies with their documented bindings.
 The changed archive selector has its own native check and a
 kernel-checked model. [Corrected replay source evidence](release-prefix-replay.md#archive-selection-correspondence-on-the-corrected-preview)
 
+The complete Store compiler captures match for 2,425 original
+items and localize the changed existing body to
+`replay_behavior_with`. The complete Core captures match byte for
+byte. [Whole Store compiler capture](release-prefix-replay.md#whole-store-compiler-capture-of-the-correction)
+
 The archived preview has a historical source-relocation compatibility
 gap. The corrected candidate at `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`
 passed the regression and the canonical release check. Its matching

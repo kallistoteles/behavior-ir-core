@@ -1,0 +1,100 @@
+{
+  "archive": {
+    "file": "comparison.tar.xz",
+    "sha256": "9e98a7e9ae46ac0fea6ed698565836bf5f6235b483ac61023720c5544c7ed499",
+    "size": 6664
+  },
+  "comparison": {
+    "complete_core_capture": {
+      "sha256": "0200035416f5174499c4bf4d8798da2ea7e6a2943d024b549a74264e3d2804ac",
+      "size": 50135110
+    },
+    "corrected_store_capture": {
+      "sha256": "3f2ae1d1fe1273b5dcdd7e3286218b4bb5b27f2ebb1ff4a68afa32d4de96a32b",
+      "size": 38186118
+    },
+    "original_store_capture": {
+      "sha256": "5d3aabf67a1d38e92e7240cae3d72f08a0bf3d1fe0f230265d6fd379e9cada75",
+      "size": 38140366
+    },
+    "store": {
+      "allocation_listings_after": 3625,
+      "allocation_listings_before": 3623,
+      "byte_exact_matched_bodies": 2292,
+      "changed_existing_function": "replay_behavior_with",
+      "functions_after": 1769,
+      "functions_before": 1766,
+      "items_after": 2431,
+      "items_before": 2426,
+      "matched_after_span_and_closure_normalization": 133,
+      "matched_items_in_compiler_order": 2425,
+      "new_items": [
+        "const RECORD_PROGRAM_PREFIX",
+        "fn replay_behavior_with::{closure#1}",
+        "fn replay_behavior_with::{closure#4}",
+        "const replay_behavior_with::{closure#4}::promoted[0]",
+        "fn replay_behavior_with::{closure#5}"
+      ],
+      "reindexed_closures": {
+        "1": 2,
+        "2": 3,
+        "3": 6,
+        "4": 7
+      },
+      "textual_allocation_references_compared": [
+        "alloc216"
+      ]
+    }
+  },
+  "controls": [
+    "Rejected changed_body",
+    "Rejected changed_data",
+    "Rejected wrong_closure",
+    "Rejected reordered",
+    "Preserved a quoted source-like string"
+  ],
+  "corrected_source": "a654a15ee016754f1afd7bb98ba1cdd66a923f5b",
+  "corrected_tree": "2e757a4734527cc6aaefed97de7172d145b59fc4",
+  "files": {
+    "README.md": {
+      "sha256": "da172fd25781a49ad30f908a13f8511f4e3dd50de66b32a80e173f772386c018",
+      "size": 2152
+    },
+    "check-controls.py": {
+      "sha256": "855e10747a6080e8f4489f15c7cb5e9b56084fb787d4c7180cc4bfe264c5cd88",
+      "size": 2224
+    },
+    "compare-store-captures.py": {
+      "sha256": "ffc5b6e1cf3674e2e155906a4710b81fccb22917143008b03b313adbf669b116",
+      "size": 5412
+    },
+    "comparison.json": {
+      "sha256": "ff979b01d5e1f7251119e679ec7e047e51c616866be5831fb18a5f0ba5e31110",
+      "size": 1245
+    },
+    "controls.log": {
+      "sha256": "efc90d816d09b3bf855d2e72bfca7cad1217d796cf12b6336df246291c9254c7",
+      "size": 124
+    },
+    "corrected-core-compiler.json": {
+      "sha256": "459835527a628473e2d85ff4579ab98ddf1de74b1aa07e1eebeb29dd35c1c0c6",
+      "size": 9827
+    },
+    "corrected-store-compiler.json": {
+      "sha256": "759d8093f84c33e64c9bde4977ae5f41aa9384827a59c438db525ca0b5ca1b36",
+      "size": 10455
+    },
+    "original-core-compiler.json": {
+      "sha256": "9bcf173b778c9c6ba9d62403efff549fa1208d92dd4a07ac29b37c78f30f50a3",
+      "size": 9217
+    },
+    "original-store-compiler.json": {
+      "sha256": "aa48177f20589fce7b24a9d235a1b1ec12e9a5ef7eb8a3958ed6977c2486d847",
+      "size": 9811
+    }
+  },
+  "full_source_correspondence_closed": false,
+  "original_source": "57a6f053087b26e554daf79c4617479dbc2022bc",
+  "prior_evidence_commit": "9c7e074951612a2b99e3ad7b959b0bd7aee857c6",
+  "schema": "behavior-ir-core.corrected-store-capture.v1"
+}

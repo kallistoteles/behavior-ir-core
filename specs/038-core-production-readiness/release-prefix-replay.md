@@ -796,3 +796,23 @@ and then refused the mixed-source retry on the archived filename
 difference.
 
 [Reproduction archive](evidence/release-corrected-archive-retry/packet.tar.xz) · [Manifest](evidence/release-corrected-archive-retry/manifest.json)
+
+## Whole Store compiler capture of the correction
+
+The two complete Store captures contain 2,426 and 2,431 items.
+The comparison matched 2,425 items in order, together with the
+payloads in their neighbouring allocation listings. It preserved
+2,292 bodies byte for byte and matched another 133 after ignoring
+compiler source coordinates and applying the four documented
+closure ordinal changes. The complete Core captures match byte
+for byte.
+
+The one changed existing Store body is `replay_behavior_with`.
+The five new compiler items are its three archive-selection
+helpers and two constants. Four controls were rejected, covering
+a changed body, changed allocation payload, incorrect closure and
+reordered item. The result localizes the native source changes.
+The full correctness roots still need their separate premises
+and proofs.
+
+[Comparison, capture receipts and controls](evidence/release-corrected-store-capture/manifest.json) · [Changed selector checks](#archive-selection-correspondence-on-the-corrected-preview)
