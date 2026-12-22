@@ -413,3 +413,33 @@ head observations and the complete final comparison. Four changed
 compiled inputs and an incorrect theorem type failed their checks.
 The full P4 and P7 relations remain open across the Store, policy, replay
 and representation premises. [Reproduction archive](evidence/release-read-recovery-session-head/session-head-movement.tar.xz) · [Results](evidence/release-read-recovery-session-head/summary.json)
+
+## Continuation after an uncertain recovery read
+
+Both native builds of the v0.17.0 read-recovery preview reproduced ten
+action and migration schedules. Each recovered the accepted operation
+in a fresh Journal instance, forced an original-response flush failure
+and then delivered the original bytes with the same receipt.
+
+A failed read of the accepted event or the current head preserved the
+accepted event and reply. It withheld continuation. A separate process
+also advanced the Journal during the current-head read while preserving
+state identity. That case preserved both events and withheld continuation
+from the older recovery. A failed head read after successful delivery
+left the Session quarantined even when its acceptance-time receipt had
+observed the then-current head.
+
+Fresh recovery reproduced the original event and response without
+appending. The original operation could continue after fresh checks
+when its full history was still current. The advancing scenarios
+preserved the newer head and withheld continuation for the older event.
+
+The compiler reader tied these checks to ten bodies from the exact
+package capture. Its normal-return projection matched 81 combinations
+of read and delivery outcomes. A fresh Lean kernel checked six statements
+and refused a substituted proof. Three changed compiler passages and
+an altered saved receipt also failed their checks. The retained Store,
+library and transport contracts bound the scope of the projection.
+Complete P4, P6 and P8 correspondence remains open.
+
+[Reproduction archive](evidence/release-read-recovery-continuation/recovered-session-continuation.tar.xz) · [Verification summary](evidence/release-read-recovery-continuation/summary.json) · [Checksums](evidence/release-read-recovery-continuation/SHA256SUMS)
