@@ -11,7 +11,8 @@
 | Quality and compatibility | The corrected source passed all 13 canonical gates, five release stages and the legacy source-relocation regression. [Exact results](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation) | Retain the package and verify the full release evidence independently. |
 | Resident latency and lifecycle | On the corrected preview, two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
 | Storage interruption | The corrected source's collector matched all 11 native recovery rehearsals. [Device kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) | Qualify actual interruption on the intended device and retain the independent receipts. |
-| Independent acceptance | The consolidated audit reproduces the original preview's scoped evidence. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
+| Whole-source correspondence | The corrected source inventory and complete compiler comparison are bound to this tree. [Source inventory](release-conformance.md#source-inventory-of-the-corrected-preview) · [Compiler comparison](release-prefix-replay.md#whole-store-compiler-capture-of-the-correction) | Close the applicable P1–P8 roots on the final shipped tree. [Required relations](contracts/correspondence.md#expected-roots) |
+| Independent acceptance | A fresh download of the published kit reproduced the corrected package and its scoped guest evidence. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
 
 The earlier qualification baseline at `3c5e126609f2c3785505667619fb3a4cffbfa5df`
 retains its own package, latency results and recovery evidence.
@@ -30,22 +31,17 @@ for the intended-host run. Verify the archive using the
 with 20 GiB available. Keep the separately captured host profile beside
 the result directories.
 
-The guest results for the selected predecessor remain available for comparison.
+The corrected preview produced the following guest results.
 
 | Frozen trial | Guest p95 | 65 ms gate |
 | --- | ---: | --- |
-| 2 objects, 8 events | 32.542 ms | Pass |
-| 256 objects, 8 events | 77.055 ms | Miss |
-| 2 objects, 128 events | 23.526 ms | Pass |
-| 256 objects, 128 events | 73.361 ms | Miss |
-| 256 objects, 8 events again | 70.769 ms | Miss |
+| 2 objects, 8 events | 36.581 ms | Pass |
+| 256 objects, 8 events | 100.998 ms | Miss |
+| 2 objects, 128 events | 32.281 ms | Pass |
+| 256 objects, 128 events | 86.200 ms | Miss |
+| 256 objects, 8 events again | 84.130 ms | Miss |
 
-[Selected-candidate guest receipt](evidence/release-backend-predecessor-deployment/report.json) · [Matched staging-sync comparison](release-candidate.md#matched-staged-file-synchronization-comparison)
-
-The selected build also passed all 16 controlled action and migration
-recovery schedules at 256 objects, with faults at the 1, 8, 32 and 128
-operation points. Each fresh process recovered the original reply and
-left the Journal inventory intact. [Selected-source lifecycle matrix](release-deployment-lifecycle.md#composed-failure-runs-on-the-selected-candidate)
+[Corrected guest receipt](release-candidate.md#full-guest-rehearsal-of-the-corrected-preview) · [Earlier selected-candidate receipt](evidence/release-backend-predecessor-deployment/report.json)
 
 1. Run the five frozen trials on the intended host. If a trial misses,
    use its measured phases to target the work responsible for the miss.
@@ -79,6 +75,11 @@ recovery rehearsals against the same guest profile.
 
 The historical comparison below covers the preceding runtime tree. [Earlier guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
 
+The earlier selected build also passed all 16 controlled action and
+migration recovery schedules at 256 objects. Fresh processes
+recovered the original replies and Journal inventory after faults
+at 1, 8, 32 and 128 operations. [Selected-source lifecycle matrix](release-deployment-lifecycle.md#composed-failure-runs-on-the-selected-candidate)
+
 Values are p95 in milliseconds. Each measured trial has eight warmups
 and 128 observations. The two 256-object, eight-event trials are distinct
 positions in the frozen run.
@@ -105,7 +106,7 @@ trials for its own endpoint. [Original guest pass](evidence/release-host-review/
 
 ## Actual-source correspondence
 
-The versioned preview has an additional optimized compiler correspondence check. [Packaged compiler correspondence](release-candidate.md#compiler-correspondence-for-the-packaged-preview)
+The corrected compiler comparison covers the complete Core and Store captures. The source inventory records the files, schemas and entry points that the proofs must cover. [Corrected compiler comparison](release-prefix-replay.md#whole-store-compiler-capture-of-the-correction) · [Corrected source inventory](release-conformance.md#source-inventory-of-the-corrected-preview)
 
 The linked reports identify their checked source and scoped results. Each full
 obligation remains open. [Required relations and premises](contracts/correspondence.md#expected-roots)

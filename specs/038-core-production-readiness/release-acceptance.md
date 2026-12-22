@@ -43,7 +43,7 @@ deployment kit retains the same frozen inputs and checks. [Legacy history reprod
 2. Close P1–P8 on the exact shipped tree, including the remaining
    correspondence and physical storage premises. [Correspondence requirements](contracts/correspondence.md)
 3. Reproduce the final build and qualification independently and record
-   acceptance before merging or tagging the release. [Release review](release-candidate.md#run-the-consolidated-release-review)
+   acceptance before merging or tagging the release. [Corrected release review](release-candidate.md#review-the-corrected-preview-and-deployment)
 
 Run the intended-host campaign with the corrected build to determine
 whether any further performance changes are needed. The guest comparison keeps the
