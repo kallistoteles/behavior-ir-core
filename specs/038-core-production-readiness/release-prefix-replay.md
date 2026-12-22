@@ -701,3 +701,21 @@ native read replay test at that position. The fixture-corrected source passed al
 rejected a substituted proof.
 
 [Position proof and test receipts](evidence/release-read-replay-authority/read-position-binding.tar.xz) · [Artifact manifest](evidence/release-read-replay-authority/read-position-binding.json)
+
+## Session establishment after an archive read failure
+
+The packaged 0.17.0 preview refused Session establishment in all 24
+cases where a committed event read returned a temporary I/O error or
+reported a missing record. The probe covered every position of a
+three-event Journal, both archive reads in data replay, and the 0.5
+and 0.8 wire profiles. The middle event leaves the state identity
+unchanged and advances the history identity.
+
+After the read was available again, each case established the exact
+independently expected origin and head in the same Store and after
+reopening the Journal. All original files kept their complete bytes.
+The first read reports failure to verify the canonical range. The
+second reports the specific event position. Two independent probe
+processes returned identical receipts.
+
+[Reproduction archive](evidence/release-establishment-archive-reads/establishment-archive-reads.tar.xz) · [Manifest](evidence/release-establishment-archive-reads/manifest.json)
