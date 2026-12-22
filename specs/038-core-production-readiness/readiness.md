@@ -25,7 +25,7 @@ Keep the original guest
 measurements with the earlier source. Each of the five intended-host trials
 must meet p95 ≤ 65 ms. The release also requires recovery across interruption
 on the intended device, full P1–P8 correspondence for the shipped tree and
-independent acceptance. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
+independent acceptance. [Rebound deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz)
 [Release acceptance](release-acceptance.md) · [Read replay evidence](release-conformance.md#legacy-read-query-failure-replay)
 
 The device collector was rebuilt against this candidate’s release libraries.
@@ -75,44 +75,27 @@ and controlled guest results. [Earlier package](release-candidate.md#package-wit
 
 ## Release closeout
 
-Use the corrected build's
-[deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
-for the intended-host run. Verify the archive using the
-[manifest](evidence/release-legacy-source-relocation/manifest.json) and follow its
-`DEPLOYMENT.md`. The timing run needs a dedicated ext4 test volume
-with 20 GiB available. Keep the separately captured host profile beside
-the result directories.
+Use the current [qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) on the intended host and
+follow the [deployment commands](evidence/release-read-recovery-deployment/DEPLOYMENT.md). Preserve the separately
+captured host profile with the reviewed results on independent storage. Use the
+[device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) for the physical interruption campaign.
 
-The corrected preview produced the following guest results.
-
-| Frozen trial | Guest p95 | 65 ms gate |
-| --- | ---: | --- |
-| 2 objects, 8 events | 36.581 ms | Pass |
-| 256 objects, 8 events | 100.998 ms | Miss |
-| 2 objects, 128 events | 32.281 ms | Pass |
-| 256 objects, 128 events | 86.200 ms | Miss |
-| 256 objects, 8 events again | 84.130 ms | Miss |
-
-[Corrected guest receipt](release-candidate.md#full-guest-rehearsal-of-the-corrected-preview) · [Earlier selected-candidate receipt](evidence/release-backend-predecessor-deployment/report.json)
-
-1. Run the five frozen trials on the intended host. If a trial misses,
-   use its measured phases to target the work responsible for the miss.
-2. On the intended storage configuration, complete the interruption and
-   recovery checks on the dedicated test volume.
+1. Run the five frozen trials on the intended host and ext4 volume. Each
+   trial must meet 65 ms p95 and reproduce the frozen products and recovery.
+2. Complete the interruption and recovery checks on the intended storage
+   configuration using the dedicated test volume.
 3. Close the remaining actual-source relations and have the exact package,
    correspondence and deployment results independently accepted together.
 4. Qualify the final versioned commit, then use the ordinary main branch
-   and annotated release tag workflow. [Main integration preview](release-candidate.md#main-integration-preview-for-the-next-release) · [Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
-
-[Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz) · [Corrected device capture kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) · [Acceptance matrix](release-acceptance.md)
+   and annotated release tag workflow.
+[Acceptance matrix](release-acceptance.md)
 
 ## Check the deployment host
 
-Download the corrected [deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
-and follow its `DEPLOYMENT.md`. Capture the expected host and mount
-profile separately, then run qualification on the intended ext4 volume.
-The runner checks the endpoint and pinned runtime and starts with the
-21-product smoke case and exact restart.
+Capture the expected host and mount profile separately from the kit and
+result directories before timing. The runner checks the endpoint and
+pinned runtime and starts with the 21-product smoke case and exact restart.
+[Qualification procedure](evidence/release-read-recovery-deployment/DEPLOYMENT.md)
 
 ## Review the corrected build
 
@@ -209,8 +192,8 @@ python3 -B /path/to/canonical-check/review-release-check.py \
 
 [Canonical archive manifest](evidence/release-corrected-canonical-check/manifest.json) · [Canonical archive](evidence/release-corrected-canonical-check/canonical-check.tar.xz)
 
-For a new deployment run, add the saved result directories and the
-profile independently captured before timing.
+The preceding corrected preview's combined reviewer can also read
+its deployment results with the profile independently captured before timing.
 
 ```sh
 python3 -B "$spec/evidence/release-legacy-source-relocation/review-release.py" \

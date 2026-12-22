@@ -1,5 +1,12 @@
 # Offline review of Core deployment evidence
 
+For the current read-recovery preview at
+`955b86227d2c04a648a508381511807786dc9631`, use the reviewer bundled in this
+[qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz). The [deployment commands](evidence/release-read-recovery-deployment/DEPLOYMENT.md) keep the
+expected profile separate and record the reviewer exit status.
+
+## Earlier offline review
+
 For runs made with the portable host kit, use the updated
 [offline reviewer](evidence/release-cold-host-runtime/verify_host_run.py).
 It checks the pinned sandbox paths in each worker receipt and also accepts

@@ -19,7 +19,7 @@ The other 86 read records kept their original bytes.
 The rebuilt endpoint matched 21 original products and two complete observations
 and recovered the exact response after restart without appending an event in
 the guest smoke test. Use the rebound kit for the full intended-host run.
-[Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json). [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
+[Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json). [Rebound deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz)
 [Current release gates](release-acceptance.md#remaining-work-for-release).
 
 The device collector was rebuilt against this candidate’s release libraries.
@@ -1711,21 +1711,20 @@ release requirements.
 
 ## Finish the production release
 
-Run deployment qualification on the corrected source at
-`a654a15ee016754f1afd7bb98ba1cdd66a923f5b`. This source preserves
-historical Decision 0.6 replay across relocation of the original sources.
-The matching kit passed the exact smoke and restart check. It retains
-LegacySync, the original observations and the 65 ms p95 gate.
-[Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz) · [Device capture kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) · [Legacy source correction](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation)
+Run deployment qualification on the read-recovery preview
+`955b86227d2c04a648a508381511807786dc9631`. Its kit passed the exact smoke
+and restart check and retains LegacySync, the original observations and
+the 65 ms p95 gate.
+[Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Legacy source correction](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation)
 
 | Open item | Evidence required to close it |
 | --- | --- |
 | Source correspondence | Close P1–P8 on the same shipped tree with the complete language and compatibility coverage and discriminating controls specified in the contract. The acceptance matrix links directly to the checks already reproduced. [Correspondence requirements](contracts/correspondence.md) · [Acceptance matrix](release-acceptance.md) |
-| Deployment qualification | Run the five frozen trials on the intended host and storage. Each p95 must be at most 65 ms with the original products and recovery results intact. Qualify interrupted publication on that storage and record the independently expected origin and head. [Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
+| Deployment qualification | Run the five frozen trials on the intended host and storage. Each p95 must be at most 65 ms with the original products and recovery results intact. Qualify interrupted publication on that storage and record the independently expected origin and head. [Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
 | Independent acceptance | Reproduce the final shipped tree, exact results, closed proofs and deployment evidence. Record acceptance against that tree. [Acceptance matrix](release-acceptance.md) · [Task ledger](tasks.md) |
 
-Start with the corrected build and the designated host and ext4 test
-volume. Follow the `DEPLOYMENT.md` commands in the corrected kit. Retain the
+Start with the read-recovery preview and the designated host and ext4 test
+volume. Follow the [deployment commands](evidence/release-read-recovery-deployment/DEPLOYMENT.md). Retain the
 captured environment, the complete campaign directory and its exit
 status. Exit 0 means the five latency trials and the original product
 and restart checks passed. Exit 2 retains a valid latency miss for
@@ -1734,10 +1733,10 @@ before using the result. If the campaign meets 65 ms p95 in every
 trial, carry the same build into the storage interruption checks
 and independent review. Use any confirmed miss to choose the smallest
 necessary change and rerun qualification against the resulting tree.
-[Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
+[Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz)
 
-The [release evidence review](readiness.md#reproduce-the-decision-inputs)
-checks the corrected package, canonical run, and deployment results.
+The [release acceptance matrix](release-acceptance.md)
+records the exact package, canonical run and deployment obligations.
 
 The task ledger has 15 complete and 37 open rows. Several rows track the
 same obligation from implementation, proof and acceptance. The locked

@@ -34,7 +34,7 @@ The other 86 read records kept their original bytes.
 The complete P1–P8 correspondence, timing and interruption on the intended
 ext4 device, and independent final acceptance remain open. Prior measurements
 and compiler comparisons retain their original source bindings.
-[Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
+[Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Deployment commands](evidence/release-read-recovery-deployment/DEPLOYMENT.md)
 [Read replay evidence](release-conformance.md#legacy-read-query-failure-replay).
 
 The device collector was rebuilt against this candidate’s release libraries.
@@ -153,7 +153,7 @@ Use the [current review package](evidence/release-legacy-read-recovery/preview-p
 1. Run the five frozen trials on the intended deployment host and
    filesystem. Each trial must meet 65 ms p95. Run the interruption
    procedure on the intended storage device and compare recovered
-   original results. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz)
+   original results. [Rebound deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz)
 2. Close P1–P8 on the exact shipped tree, including the remaining
    correspondence and physical storage premises. [Correspondence requirements](contracts/correspondence.md)
 3. Reproduce the final build and qualification independently and record
