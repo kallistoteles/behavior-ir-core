@@ -345,6 +345,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not correspondence_result["production_qualification"],
             "Packaged compiler correspondence evidence differs")
 
+    replay_counter, replay_counter_manifest = open_packet(
+        evidence, work, "release-integration-preview-replay-counter", "replay-counter.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    replay_counter_result = json_check(replay_counter, "review-counter.py", ".", str(evidence))
+    require(replay_counter_result == replay_counter_manifest["verification"]
+            and replay_counter_result["preview"] == release_preview
+            and replay_counter_result["audited_replay_functions_related"] == 14
+            and replay_counter_result["whole_source_correspondence"] == "open"
+            and not replay_counter_result["production_qualification"],
+            "Packaged replay counter correspondence evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -446,6 +458,13 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
         "versioned_preview_correspondence": correspondence_result,
+        "versioned_preview_replay_counter": {
+            "preview": replay_counter_result["preview"],
+            "audited_replay_functions_related": replay_counter_result["audited_replay_functions_related"],
+            "compiled_replay_reports": replay_counter_result["compiled"]["package"],
+            "lean_roots": len(replay_counter_result["lean"]["roots"]),
+            "whole_source_correspondence": replay_counter_result["whole_source_correspondence"],
+        },
         "versioned_preview_guest": {
             "preview": preview_guest_result["source"],
             "p95_limit_ns": LIMIT,

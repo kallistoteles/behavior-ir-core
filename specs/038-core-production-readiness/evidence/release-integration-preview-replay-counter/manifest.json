@@ -1,0 +1,145 @@
+{
+  "archive": {
+    "bytes": 7232,
+    "sha256": "789b41abdda6b7d2af2fffbfd15581ed28249a80adca09e6d4c06fd274d3be49"
+  },
+  "files": {
+    "ExpectedReplayCounter.lean": {
+      "bytes": 1184,
+      "sha256": "39f1117a19248eeaff195a99bae197f72296590acb07e73e712d315990de1578"
+    },
+    "ReplayCounter.lean": {
+      "bytes": 1778,
+      "sha256": "eb3b79fd6757466f3e776e74a57be49f17bc62f656c42b9e69cdba103a9d7d0d"
+    },
+    "compare.py": {
+      "bytes": 12514,
+      "sha256": "d250dedd5a6e7fd31fcbebe8ae5773fbf7cac9d37da4f4f3c0421acb89d0ea06"
+    },
+    "lean-expected.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lean-proof.log": {
+      "bytes": 476,
+      "sha256": "cdeebbb3e0e8c2f3cb4dd7e48df49094567b1a4c6875783fbf0b3d74fbc49e0d"
+    },
+    "lean-version.txt": {
+      "bytes": 110,
+      "sha256": "955694f512f952d3685473c771c4403ff33ed28867f0377b8e4a2d7b60e6392d"
+    },
+    "replay-source.json": {
+      "bytes": 259,
+      "sha256": "73bfc02f67f9caa96189a7251cbcf478aed63c43f28db483e4c9c47616234d28"
+    },
+    "review-counter.py": {
+      "bytes": 7081,
+      "sha256": "a7a430a6e6acc8a1e9aa96d82457cf1c61a788103d0ce5427445849e476a0a58"
+    }
+  },
+  "preview": {
+    "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+    "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+  },
+  "verification": {
+    "audited_replay_functions_related": 14,
+    "compiled": {
+      "package": {
+        "replay_behavior_with": {
+          "checked_counter_blocks": [
+            "bb45",
+            "bb97"
+          ],
+          "equivalent_reachable_blocks": 397,
+          "iterator_next": "bb16",
+          "iterator_some": [
+            "bb252",
+            "bb17"
+          ],
+          "matched_locals": 738,
+          "states_checked": 362
+        },
+        "replay_data": {
+          "checked_counter_blocks": [
+            "bb109",
+            "bb295"
+          ],
+          "equivalent_reachable_blocks": 1085,
+          "iterator_next": "bb57",
+          "iterator_some": [
+            "bb762",
+            "bb58"
+          ],
+          "matched_locals": 2054,
+          "states_checked": 832
+        }
+      },
+      "release": {
+        "replay_behavior_with": {
+          "checked_counter_blocks": [
+            "bb45",
+            "bb97"
+          ],
+          "equivalent_reachable_blocks": 397,
+          "iterator_next": "bb16",
+          "iterator_some": [
+            "bb252",
+            "bb17"
+          ],
+          "matched_locals": 738,
+          "states_checked": 362
+        },
+        "replay_data": {
+          "checked_counter_blocks": [
+            "bb109",
+            "bb295"
+          ],
+          "equivalent_reachable_blocks": 1085,
+          "iterator_next": "bb57",
+          "iterator_some": [
+            "bb762",
+            "bb58"
+          ],
+          "matched_locals": 2054,
+          "states_checked": 832
+        }
+      }
+    },
+    "controls_rejected": [
+      "counter increment must remain one",
+      "counter must start at zero"
+    ],
+    "lean": {
+      "expected_examples": 4,
+      "proof_inputs": {
+        "ExpectedReplayCounter.lean": {
+          "bytes": 1184,
+          "sha256": "39f1117a19248eeaff195a99bae197f72296590acb07e73e712d315990de1578"
+        },
+        "ReplayCounter.lean": {
+          "bytes": 1778,
+          "sha256": "eb3b79fd6757466f3e776e74a57be49f17bc62f656c42b9e69cdba103a9d7d0d"
+        }
+      },
+      "roots": [
+        "empty_counter",
+        "intervalLength_eq",
+        "interval_bound",
+        "spend_credit",
+        "unchecked_addition_exact",
+        "yield_credit"
+      ],
+      "version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)"
+    },
+    "preview": {
+      "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+      "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+    },
+    "production_qualification": false,
+    "replay_source": {
+      "bytes": 63495,
+      "sha256": "d7800bef7f141ec66d40e249c21f9b9b99b26b01fb83c744ee602eaad1df3d9a"
+    },
+    "whole_source_correspondence": "open"
+  }
+}

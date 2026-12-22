@@ -1225,7 +1225,9 @@ excerpts.
 | Action ordering | 2/2 | 2/2 |
 | History replay and reports | 12/14 | 12/14 |
 
-The packaged capture still differs for `replay_behavior_with`, `replay_data`. Those functions need a direct compiler correspondence check under the package settings.
+The two replay report bodies have a different lowering for the checked
+counter. The [replay counter check](#replay-counter-correspondence) relates
+both compiled bodies to the earlier audited capture.
 
 Fresh Lean checks confirmed ten scoped admission statements and four
 statements about the prefix model. The seven original action-order cases
@@ -1233,6 +1235,32 @@ matched byte for byte with the preview's deployment libraries. Whole-source
 P1–P8, intended-host qualification and independent acceptance remain open.
 
 [Compiler excerpts and verification](evidence/release-integration-preview-correspondence/manifest.json)
+
+## Replay counter correspondence
+
+The release compiler emits ordinary addition at four increments in
+`replay_data` and `replay_behavior_with`. The archived compiler output
+emits a checked addition at those sites. After combining each checked
+addition with its success block, the checker compares every reachable
+instruction and edge, including cleanup targets, under a one-to-one
+renaming of compiler locals and block labels. It matches 1,482 reachable
+blocks across the two report drivers.
+
+The counter starts at zero. Each increment consumes one position from
+the inclusive iterator, and the same position cannot contribute twice.
+The iterator yields at most the difference between the two positions,
+which fits in `u64`. Six Lean statements and four boundary examples check
+this arithmetic. The data-flow check binds that argument to the compiled
+iterator and counter. The interval iterator and its callback match the
+earlier capture exactly. The argument uses the ordinary Rust semantics
+of the range and iterator adapters and the two forms of addition.
+
+All fourteen earlier replay functions are now related to the packaged
+preview within this audited scope. Full P7 still needs the actual backend,
+archive, policy and evaluator premises, and P8 still needs whole-operation
+composition across the remaining obligations.
+
+[Replay counter evidence](evidence/release-integration-preview-replay-counter/manifest.json)
 
 ## Finish the production release
 
