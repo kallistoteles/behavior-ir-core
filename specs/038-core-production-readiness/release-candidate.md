@@ -1378,6 +1378,43 @@ provides no intended-device latency or durability qualification.
 
 [Storage comparison archive and verifier](evidence/release-integration-preview-storage-latency/manifest.json)
 
+## Matched timing of both release builds
+
+The originally selected candidate and the v0.17.0 preview ran the same
+frozen 256-object, eight-event workload on the same guest. Each trial
+used eight warmups, 128 measured operations, worker CPU 4 and controller
+CPUs 6 and 7. Both native endpoints used the same locked runtime and
+qualified measurement driver. The selected candidate bracketed the two
+preview trials on ext4. The preview bracketed the selected candidate on
+tmpfs.
+
+| Trial | Backing | Build | Complete p95 (ms) | Prepare median (ms) | Commit plus delivery p95 (ms) |
+| ---: | --- | --- | ---: | ---: | ---: |
+| 1 | ext4 | Selected candidate | 86.945 | 13.353 | 73.781 |
+| 2 | ext4 | v0.17.0 preview | 73.837 | 13.453 | 59.407 |
+| 3 | ext4 | v0.17.0 preview | 80.116 | 13.409 | 66.667 |
+| 4 | ext4 | Selected candidate | 82.567 | 13.382 | 69.144 |
+| 5 | tmpfs | v0.17.0 preview | 38.662 | 12.413 | 25.672 |
+| 6 | tmpfs | Selected candidate | 39.020 | 12.319 | 25.627 |
+| 7 | tmpfs | Selected candidate | 38.059 | 12.095 | 25.016 |
+| 8 | tmpfs | v0.17.0 preview | 38.401 | 12.166 | 25.262 |
+
+The preview's ext4 p95 was 73.84–80.12 ms. The selected candidate's
+was 82.57–86.95 ms. Both preview trials were faster than their adjacent
+selected-candidate trials on ext4, and all four ext4 trials exceeded
+65 ms. On tmpfs the corresponding ranges were 38.40–38.66 ms and
+38.06–39.02 ms. The storage difference for each build was larger than
+the difference between builds within either backing.
+
+All 5,536 original products, 1,088
+complete observations and 8 fresh-process
+recoveries matched. Use the same preview for the intended-host campaign.
+The comparison covers one representative workload on diagnostic storage.
+Release qualification still requires all five frozen trials and
+interruption recovery on the intended storage.
+
+[Timing rows and reproduction](evidence/release-matched-version-performance/matched-version-performance.tar.xz) · [Manifest](evidence/release-matched-version-performance/manifest.json)
+
 ## Legacy commit profile lookup
 
 A small Store patch reads the immutable semantic profile directly when

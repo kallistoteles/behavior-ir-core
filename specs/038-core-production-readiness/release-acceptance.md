@@ -31,6 +31,10 @@ Run the intended-host campaign with the packaged preview to determine
 whether any further performance changes are needed. The guest comparison keeps the
 same endpoint and observations and locates the latency tail in commit and
 delivery on persistent storage. [Preview storage comparison](release-candidate.md#persistent-storage-and-the-preview-latency-tail)
+The matched build comparison also places both release builds above
+65 ms on the guest ext4 workload and below it on tmpfs. The preview
+was faster in both adjacent ext4 comparisons.
+[Matched build comparison](release-candidate.md#matched-timing-of-both-release-builds)
 
 The packaged preview also refused 24 incomplete archive reads during
 fresh Session establishment and established the original history after
