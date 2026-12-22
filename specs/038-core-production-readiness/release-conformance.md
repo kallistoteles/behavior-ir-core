@@ -1254,3 +1254,25 @@ overflow from a row that was originally excluded. The packet contains the
 full native observations, the model and a runner for independent reproduction.
 This covers the tested P2 read fragment. The general correspondence between
 native Rust and the independent model remains open.
+
+## Shipped source after the legacy read repair
+
+The inventory binds 71 Rust files to the repaired preview. The resident and
+Linux musl compiler inputs bind the same 70 regular files and eight embedded
+fixtures. The remaining catalog entry is the optional validation-work module.
+The 67 unchanged source catalogs, all 19 schemas and 56 linked test inputs
+match the preceding preview. Four source catalogs and their related read
+regression inputs are bound to the current source. The checker rejected an
+old checkout, changed package bytes and a missing read compiler dependency.
+[Current source inventory](evidence/release-read-recovery-correspondence/source-inventory.tar.xz)
+
+An isolated build with captured compiler calls reproduced the four published
+package files byte for byte. The complete comparison retains all 2,430
+original Store items exactly or after source-span normalization and identifies
+five new query-evidence items. The 119 selected Session bodies match exactly.
+Of 108 unique archived replay bodies, 96 match exactly and 12 differ only in
+source locations. The scoped profile check confirms that the module identity
+guard uses the same original fields and that the generated profile,
+prepared-read and reproduced-invocation clones copy the added flag. The Core
+report records each changed compiler body. The complete P1–P8 roots remain
+open. [Compiler correspondence](evidence/release-read-recovery-correspondence/compiler-correspondence.tar.xz) · [Compiler comparison report](evidence/release-read-recovery-correspondence/compiler-comparison.json)

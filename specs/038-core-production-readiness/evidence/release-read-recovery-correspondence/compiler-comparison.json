@@ -1,0 +1,264 @@
+{
+  "archived_replay_bodies": {
+    "behavior_core": {
+      "after": 14,
+      "before": 14,
+      "exact": 14,
+      "source_spans_only": 0
+    },
+    "behavior_store": {
+      "after": 94,
+      "before": 94,
+      "exact": 82,
+      "source_spans_only": 12
+    }
+  },
+  "release_compiler_items": {
+    "behavior_core": {
+      "after": 3627,
+      "before": 3622,
+      "captures": {
+        "current": {
+          "bytes": 50183558,
+          "sha256": "9b9889b4da70462046d22a5a3eb6224e52c92cfe31b96ea23d6e510061e3a9b3"
+        },
+        "previous": {
+          "bytes": 50135110,
+          "sha256": "0200035416f5174499c4bf4d8798da2ea7e6a2943d024b549a74264e3d2804ac"
+        }
+      },
+      "changed_after": [
+        {
+          "bodies": 1,
+          "header": "const read::<impl at crates/behavior-core/src/read.rs:<span>>::fmt::promoted[0]: &[&str; 6] = {",
+          "normalized_sha256": "66f8219bcea984922cfe531318bca9d4aea660537489e14c87fffdbd47c66d0a"
+        },
+        {
+          "bodies": 1,
+          "header": "fn eval::<impl at crates/behavior-core/src/eval.rs:<span>>::new(_1: &module::Module, _2: &dyn facts::EvaluationFacts) -> eval::Evaluator<'_> {",
+          "normalized_sha256": "c136a094ff5639bdd92d3c8750456fbfe3505720dda2810813ac87a035954278"
+        },
+        {
+          "bodies": 1,
+          "header": "fn eval::<impl at crates/behavior-core/src/eval.rs:<span>>::query_replay_universe(_1: &Supplied<'_>, _2: &str) -> std::option::Option<std::collections::BTreeMap<std::string::String, serde_json::Value>> {",
+          "normalized_sha256": "4198ac856dc4952f08ad17278b81790462b65069f4c94f23e99d56d1194dd330"
+        },
+        {
+          "bodies": 1,
+          "header": "fn eval::<impl at crates/behavior-core/src/eval.rs:<span>>::query_s(_1: &mut eval::Evaluator<'_>, _2: &QueryNode, _3: &std::collections::BTreeMap<std::string::String, semantic::value::Value>, _4: Vec<(std::string::String, serde_json::Value)>) -> Result<Vec<std::string::String>, std::string::String> {",
+          "normalized_sha256": "2aec76b7e3c198aba14aa90030e931a047035e4ccdda1dac32a42452e78a0041"
+        },
+        {
+          "bodies": 1,
+          "header": "fn eval::<impl at crates/behavior-core/src/eval.rs:<span>>::record_failed_query_universe(_1: &mut eval::Evaluator<'_>, _2: &QueryRequest<'_>, _3: &facts::FactError) -> () {",
+          "normalized_sha256": "d58a5f8f68ed1a2108be8c3816cf15475fd0589e52ae9aac0953a9d1d36e1501"
+        },
+        {
+          "bodies": 1,
+          "header": "fn evaluate_read_inner(_1: &module::Module, _2: &ReadItem, _3: &str, _4: std::option::Option<&dyn facts::EvaluationFacts>, _5: bool, _6: bool, _7: bool) -> (serde_json::Map<std::string::String, serde_json::Value>, bool) {",
+          "normalized_sha256": "c22b48389b1d064e1c6a23100940a90a495a57697299114338894baaa3c0b026"
+        },
+        {
+          "bodies": 1,
+          "header": "fn execute_prepared_read_replay_with(_1: &module::Module, _2: &PreparedReadReplay, _3: serde_json::Value, _4: &dyn facts::EvaluationFacts) -> Result<ReadExecution, record::ReplayError> {",
+          "normalized_sha256": "9457dcf81c076bbd8ad55514b4aae80a1af862d34656efeab344ef1f1f878c39"
+        },
+        {
+          "bodies": 1,
+          "header": "fn execute_read_replay_with(_1: &module::Module, _2: &ReadSource, _3: &str, _4: &dyn facts::EvaluationFacts, _5: &ReadReplayProfile) -> Result<ReadExecution, record::ReplayError> {",
+          "normalized_sha256": "c3dae394ead499395b26336dc348c41bdd7f41f646369352fdd78e8de0fa627c"
+        },
+        {
+          "bodies": 1,
+          "header": "fn facts::<impl at crates/behavior-core/src/facts.rs:<span>>::query_replay_universe(_1: &facts::Facts, _2: &str) -> std::option::Option<std::collections::BTreeMap<std::string::String, serde_json::Value>> {",
+          "normalized_sha256": "047e7f3fe46817cb05da13091b874de9aa7f80c6559d76389187b8fb9c2c5e95"
+        },
+        {
+          "bodies": 1,
+          "header": "fn facts::EvaluationFacts::query_replay_universe(_1: &Self, _2: &str) -> std::option::Option<std::collections::BTreeMap<std::string::String, serde_json::Value>> {",
+          "normalized_sha256": "0a54352103fc1ffcc78e577e2f3504e0c40f0043e11e74c3ba48883dd715df07"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::check_module(_1: &ReadReplayProfile, _2: &module::Module) -> Result<(), record::ReplayError> {",
+          "normalized_sha256": "7c344f02ef500b05fd57dac0b301e7cc7f09f20bb3163347391067be2842b370"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::clone(_1: &PreparedReadReplay) -> PreparedReadReplay {",
+          "normalized_sha256": "0b07085a5abffe28c5b01c1876f0da9b41afcc5cc7e5cfde9f2eed3b85547d2e"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::clone(_1: &ReadReplayProfile) -> ReadReplayProfile {",
+          "normalized_sha256": "3824765e46f3ee963cf2504a3ffe4f136f157cf26c7cd5ed316545d19e493eef"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::fmt(_1: &ReadReplayProfile, _2: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {",
+          "normalized_sha256": "7674a46d2029ccbfe38cd0fc0066ad2e21e1755c49e2d8d017767e86556f6a84"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::from_record(_1: &module::Module, _2: &serde_json::Value) -> Result<ReadReplayProfile, record::ReplayError> {",
+          "normalized_sha256": "c118537aea85d666d9876e1db2581ef1e734e93fe9e5d5859e92e205f4d917b5"
+        },
+        {
+          "bodies": 1,
+          "header": "fn replay::<impl at crates/behavior-core/src/invocation/replay.rs:<span>>::clone(_1: &ReproducedInvocationReplay) -> ReproducedInvocationReplay {",
+          "normalized_sha256": "361667b8022d152f4c12ecc0e809a8e89b8a2323c28fc2bcd987e0ec47b2d3b6"
+        },
+        {
+          "bodies": 1,
+          "header": "fn reproduce_prepared_read(_1: &module::Module, _2: &PreparedReadReplay) -> Result<ReproducedReadReplay, record::ReplayError> {",
+          "normalized_sha256": "5190451f202c882fab08f7b7b86ee6e5c0591b4b768d32571b5172c6c803c633"
+        },
+        {
+          "bodies": 1,
+          "header": "fn run(_1: &module::Module, _2: &ReadSource, _3: &str, _4: std::option::Option<&dyn facts::EvaluationFacts>) -> ReadExecution {",
+          "normalized_sha256": "8de70c3d3e871d3cc69474630e576287657dabf1bdebc22ced38db8489f5a00f"
+        },
+        {
+          "bodies": 1,
+          "header": "fn run_version(_1: &module::Module, _2: &ReadSource, _3: &str, _4: std::option::Option<&dyn facts::EvaluationFacts>, _5: &str, _6: bool, _7: bool) -> ReadExecution {",
+          "normalized_sha256": "e74f60791a7a4784c2fbb965df68e77c9cb7c003336044075b33625efb72c544"
+        }
+      ],
+      "changed_before": [
+        {
+          "bodies": 1,
+          "header": "fn eval::<impl at crates/behavior-core/src/eval.rs:<span>>::new(_1: &module::Module, _2: &dyn facts::EvaluationFacts) -> eval::Evaluator<'_> {",
+          "normalized_sha256": "c37c6384d25f972fc8bf75f8038a8907de3421b4976f3446e4d38077860bb4bb"
+        },
+        {
+          "bodies": 1,
+          "header": "fn eval::<impl at crates/behavior-core/src/eval.rs:<span>>::query_s(_1: &mut eval::Evaluator<'_>, _2: &QueryNode, _3: &std::collections::BTreeMap<std::string::String, semantic::value::Value>, _4: Vec<(std::string::String, serde_json::Value)>) -> Result<Vec<std::string::String>, std::string::String> {",
+          "normalized_sha256": "0aeb0e52e130836f8cfc0495d4595951068a692fc96110163418ee8c827a64e6"
+        },
+        {
+          "bodies": 1,
+          "header": "fn evaluate_read_inner(_1: &module::Module, _2: &ReadItem, _3: &str, _4: std::option::Option<&dyn facts::EvaluationFacts>, _5: bool, _6: bool) -> (serde_json::Map<std::string::String, serde_json::Value>, bool) {",
+          "normalized_sha256": "085ecb5047b1907d51eb5f71c5d3f1dfaf01530c0f49b0f0b7e90164fe1dc66c"
+        },
+        {
+          "bodies": 1,
+          "header": "fn execute_prepared_read_replay_with(_1: &module::Module, _2: &PreparedReadReplay, _3: serde_json::Value, _4: &dyn facts::EvaluationFacts) -> Result<ReadExecution, record::ReplayError> {",
+          "normalized_sha256": "d121ad3bb460bb1ad567dc2e5264965e8e88d52a9d1fcf11809f3aa410b911fc"
+        },
+        {
+          "bodies": 1,
+          "header": "fn execute_read_replay_with(_1: &module::Module, _2: &ReadSource, _3: &str, _4: &dyn facts::EvaluationFacts, _5: &ReadReplayProfile) -> Result<ReadExecution, record::ReplayError> {",
+          "normalized_sha256": "1cdb22eb1f4cf2fde4dfae83b93ea1e7129ab6a91a5191aca1de96e6a5bb3d03"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::check_module(_1: &ReadReplayProfile, _2: &module::Module) -> Result<(), record::ReplayError> {",
+          "normalized_sha256": "f1fa68b6c9257644a8fbe066692261bffe919c3dc6ec0e9fde31b680df972cdc"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::clone(_1: &PreparedReadReplay) -> PreparedReadReplay {",
+          "normalized_sha256": "5a9be077ba8ab595fa4d84401cf915358b543785511eb868d38ed38ff2e5f2d6"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::clone(_1: &ReadReplayProfile) -> ReadReplayProfile {",
+          "normalized_sha256": "7e85f1b93d46c6377760f1a7c0c04d5fd1dcde599539163409a7696da24b10b9"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::fmt(_1: &ReadReplayProfile, _2: &mut std::fmt::Formatter<'_>) -> Result<(), std::fmt::Error> {",
+          "normalized_sha256": "8a2fb4f1994ac8a15f3c63bbd0f48fd217d72f61e495d2ce9295efdecfa61d40"
+        },
+        {
+          "bodies": 1,
+          "header": "fn read::<impl at crates/behavior-core/src/read.rs:<span>>::from_record(_1: &module::Module, _2: &serde_json::Value) -> Result<ReadReplayProfile, record::ReplayError> {",
+          "normalized_sha256": "553f35301d773b2b075a3288aff46078efe97cf7f02248a6e31e83c071cb8c9b"
+        },
+        {
+          "bodies": 1,
+          "header": "fn replay::<impl at crates/behavior-core/src/invocation/replay.rs:<span>>::clone(_1: &ReproducedInvocationReplay) -> ReproducedInvocationReplay {",
+          "normalized_sha256": "5e6352752e72cb8591e0a95e032bcef28d7875a0504a5c433cc82166a424d38d"
+        },
+        {
+          "bodies": 1,
+          "header": "fn reproduce_prepared_read(_1: &module::Module, _2: &PreparedReadReplay) -> Result<ReproducedReadReplay, record::ReplayError> {",
+          "normalized_sha256": "29baf8709aa1ac76d57aca2d86656d6d6c7056acdd805990604498731ade7b39"
+        },
+        {
+          "bodies": 1,
+          "header": "fn run(_1: &module::Module, _2: &ReadSource, _3: &str, _4: std::option::Option<&dyn facts::EvaluationFacts>) -> ReadExecution {",
+          "normalized_sha256": "3c45e33f91c2d167f0282e536c5a69f59988739e02ee19299bd92c676465a869"
+        },
+        {
+          "bodies": 1,
+          "header": "fn run_version(_1: &module::Module, _2: &ReadSource, _3: &str, _4: std::option::Option<&dyn facts::EvaluationFacts>, _5: &str, _6: bool) -> ReadExecution {",
+          "normalized_sha256": "2bb5eeb80fe343e8eb35db89f12e2f8b9a2657a031ee2c7fc8c6af32064d8432"
+        }
+      ],
+      "exact": 3149,
+      "source_spans_only": 459
+    },
+    "behavior_store": {
+      "after": 2435,
+      "before": 2430,
+      "captures": {
+        "current": {
+          "bytes": 38228209,
+          "sha256": "7cfbae9db214320f125e178da193073de402c16f8cb32cc0d2706a0ceaba6b01"
+        },
+        "previous": {
+          "bytes": 38186118,
+          "sha256": "3f2ae1d1fe1273b5dcdd7e3286218b4bb5b27f2ebb1ff4a68afa32d4de96a32b"
+        }
+      },
+      "changed_after": [
+        {
+          "bodies": 1,
+          "header": "fn store::<impl at crates/behavior-store/src/store.rs:<span>>::query_replay_universe(_1: &SnapshotFacts<'_, B>, _2: &str) -> std::option::Option<std::collections::BTreeMap<std::string::String, serde_json::Value>> {",
+          "normalized_sha256": "1aff5fe78c235e1bfc1c8905fa6b6806d752185ddb83173ed83b03d727dc0f9a"
+        },
+        {
+          "bodies": 1,
+          "header": "fn store::<impl at crates/behavior-store/src/store.rs:<span>>::query_replay_universe(_1: &StoreFacts<'_, B>, _2: &str) -> std::option::Option<std::collections::BTreeMap<std::string::String, serde_json::Value>> {",
+          "normalized_sha256": "a7a6ceca99f0c81d42a71d85ffe05ea74137cb414e4f9f8f626b2e6848fa575a"
+        },
+        {
+          "bodies": 1,
+          "header": "fn store::<impl at crates/behavior-store/src/store.rs:<span>>::query_replay_universe::{closure#0}(_1: &mut {closure@crates/behavior-store/src/store.rs:<span>}, _2: &(&documents::EntityKey, &serde_json::Value)) -> bool {",
+          "normalized_sha256": "48fb51bc0c733f345de11e7e46905198738f1be2182b3084cf92d512923bb6dd"
+        },
+        {
+          "bodies": 1,
+          "header": "fn store::<impl at crates/behavior-store/src/store.rs:<span>>::query_replay_universe::{closure#0}(_1: &mut {closure@crates/behavior-store/src/store.rs:<span>}, _2: documents::EntityKey) -> std::option::Option<(std::string::String, serde_json::Value)> {",
+          "normalized_sha256": "e9ff7f877943335bb8aa5d9a8ba257c83111843c58ebf19beb42f478723a0bf2"
+        },
+        {
+          "bodies": 1,
+          "header": "fn store::<impl at crates/behavior-store/src/store.rs:<span>>::query_replay_universe::{closure#1}(_1: &mut {closure@crates/behavior-store/src/store.rs:<span>}, _2: (&documents::EntityKey, &serde_json::Value)) -> (std::string::String, serde_json::Value) {",
+          "normalized_sha256": "733a092beb9e3da0119c95e2d1d595f25c37eb658d52c3c4ba70b0450f4b4f8e"
+        }
+      ],
+      "changed_before": [],
+      "exact": 2185,
+      "source_spans_only": 245
+    }
+  },
+  "session_bodies": {
+    "after": 119,
+    "before": 119,
+    "exact": 119,
+    "source_spans_only": 0
+  },
+  "source": {
+    "current": {
+      "commit": "955b86227d2c04a648a508381511807786dc9631",
+      "tree": "ff8b5e69251ffc5ff1ff109e066347286261b53f"
+    },
+    "previous": {
+      "commit": "a654a15ee016754f1afd7bb98ba1cdd66a923f5b",
+      "tree": "2e757a4734527cc6aaefed97de7172d145b59fc4"
+    }
+  },
+  "whole_source_correspondence_closed": false
+}
