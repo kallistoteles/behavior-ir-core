@@ -71,6 +71,11 @@ schema migration and a target action. All 15 data ranges and 45
 behavior replays matched, with both original replies reproduced after
 reopening without an append. [Mixed-source migration evidence](release-prefix-replay.md#mixed-source-history-through-a-schema-migration)
 
+The corrected host and package builds recovered the same 16
+replies through a wire 0.4–0.8 Journal and matched every data
+replay, behavior replay and command page across the 55 retained
+intervals. [Profile composition evidence](release-deployment-lifecycle.md#five-wire-versions-on-the-corrected-release-build)
+
 ## Functional requirements
 
 | Requirement | Source-bound evidence | What remains for acceptance |

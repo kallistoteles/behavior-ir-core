@@ -1,0 +1,328 @@
+{
+  "archive": {
+    "file": "packet.tar.xz",
+    "sha256": "ad12d075a79fa942bd5619a56bcf92d9a07293aab114ea441c73e0274e203b7c",
+    "size": 31248
+  },
+  "controls": [
+    "Refused missing_interval",
+    "Refused lost_duplicate_occurrence",
+    "Refused wrong_history_with_same_state"
+  ],
+  "deployment_qualified": false,
+  "earlier_five_profile_receipts_match": true,
+  "extracted_packet_reproduced": true,
+  "files": {
+    "README.md": {
+      "sha256": "ed921b576832f582475656a7c341f77a6e4fd592256507f9445c36aa1b8eb604",
+      "size": 2205
+    },
+    "baseline-results.json": {
+      "sha256": "d3b150f2d17497eb8a7f00ece97f71d25700785f2bb498f25b8b7c179fbf0dfa",
+      "size": 323322
+    },
+    "build.sh": {
+      "sha256": "44f6033eb4d4ce4b135b66e3159c886cefd10ef1ccaba522456757b16a6af17d",
+      "size": 924
+    },
+    "check-composition.py": {
+      "sha256": "938d27e49b9798d568552f49d74e937257a9369414f30666afbd97219fb7b383",
+      "size": 3779
+    },
+    "check-controls.py": {
+      "sha256": "017b648c471b0362f78ed8bbaf52a186daaa1ac6934d5869ae0343dfe9378cec",
+      "size": 1176
+    },
+    "controls.log": {
+      "sha256": "d8ebeca79d898f8a7feefe0dc31b8c5658483d921ca35f8f3eea504a2bca3fb3",
+      "size": 97
+    },
+    "current-results.json": {
+      "sha256": "977454d0ad49ac8daa5280763521bc46a58111f07e333521e915f71285024b1d",
+      "size": 188040
+    },
+    "host-libraries.sha256": {
+      "sha256": "68756c376cd38ff51426beac8038d61ad4f52ef397c4f25a2a750721bbbc59c0",
+      "size": 527
+    },
+    "musl-libraries.sha256": {
+      "sha256": "51b869b21ae5d209b3635093a6a8a3d713f10ca69fb6d44716d5f727ed2afccc",
+      "size": 527
+    },
+    "package-build.json": {
+      "sha256": "6a413a5b5020fcbd09ac8b0c844ac1fb88b1821baba34bfec3477477e8c69d03",
+      "size": 1336
+    },
+    "prior-manifest.json": {
+      "sha256": "ac0d06501e920acd82ff1cee96123fd87a9f52355655572a6d2c3525b73e2953",
+      "size": 2414
+    },
+    "probe.rs": {
+      "sha256": "80cf4275a93afce2229a652e18572f05fbb0e14252b405fbd451811542270f30",
+      "size": 18129
+    },
+    "program.rs": {
+      "sha256": "c60e9b532e28cd36c570bd6f725875f6a5c63e95eb45884aa04713a461ce1b5f",
+      "size": 4711
+    },
+    "reproduce.sh": {
+      "sha256": "515a3824b770f2c44d290148274c6dca4c40d75bef5e70ad8f400dc952966318",
+      "size": 870
+    },
+    "resident-build.json": {
+      "sha256": "8ec1392626d0473377c9f9b47eec0457bbea5a83b283b67ba0291fc2dc48a321",
+      "size": 813
+    },
+    "sink.rs": {
+      "sha256": "a6e18a6d9295cc14d9ce4b57dd9b0cf0a409f6ea6c44c5fb529de579fc90a086",
+      "size": 1246
+    },
+    "verify.py": {
+      "sha256": "9133d305a207123a46f0c155d9029fc9d2f59a5faae0f26f4dfd6e46b82c7e65",
+      "size": 6876
+    }
+  },
+  "host_and_musl_receipts_match": true,
+  "prior_evidence_commit": "235302df3cfee0e2e472c3285bdac36c929bf734",
+  "results": {
+    "five_profile_campaign": {
+      "events": 9,
+      "exact_command_occurrences": 2,
+      "exact_recovered_replies": 16,
+      "flush_failures": 16,
+      "historical_deliveries_without_continuation": 8,
+      "missing_migration_refusal_position": 5,
+      "schema_migrations": 4,
+      "short_write_failures": 16,
+      "unchanged_original_journal_files": 27,
+      "wire_versions": [
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8"
+      ]
+    },
+    "operations": [
+      {
+        "endpoint": 1,
+        "exact_recovery_at_current_head": false,
+        "id": "4-update",
+        "kind": "action",
+        "parent": 0,
+        "reply": {
+          "bytes": 1782,
+          "sha256": "8fc74d73f30f38da93d885ee2f72099b49df07992b47b4952fd813d9e8edec3d"
+        },
+        "state_identity_retained": false,
+        "wire_profile": "0.4"
+      },
+      {
+        "endpoint": 2,
+        "exact_recovery_at_current_head": false,
+        "id": "4-unchanged",
+        "kind": "action",
+        "parent": 1,
+        "reply": {
+          "bytes": 1782,
+          "sha256": "513cc38ec5d3dbba56715baa08f28e2ff61507de7ef4cdecda7ee826a9601b35"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.4"
+      },
+      {
+        "endpoint": 2,
+        "exact_recovery_at_current_head": true,
+        "id": "4-refusal",
+        "kind": "observation",
+        "parent": 2,
+        "reply": {
+          "bytes": 1038,
+          "sha256": "88d5a5facd9ffdba300bc31f4a0cf563bda159b162ab74ea242d35706adf926c"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.4"
+      },
+      {
+        "endpoint": 3,
+        "exact_recovery_at_current_head": false,
+        "id": "migrate-5",
+        "kind": "migration",
+        "parent": 2,
+        "reply": {
+          "bytes": 249,
+          "sha256": "c499b0224faae3fb477e98a7000e433636c3039837bd4f4909c6a7442bd6bb62"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.5"
+      },
+      {
+        "endpoint": 4,
+        "exact_recovery_at_current_head": false,
+        "id": "5-create",
+        "kind": "action",
+        "parent": 3,
+        "reply": {
+          "bytes": 1772,
+          "sha256": "ea40de202fdacc025174ce68b3c21728f0ddc1a0ce1f8269ed0a1be87e3f2566"
+        },
+        "state_identity_retained": false,
+        "wire_profile": "0.5"
+      },
+      {
+        "endpoint": 4,
+        "exact_recovery_at_current_head": true,
+        "id": "5-refusal",
+        "kind": "observation",
+        "parent": 4,
+        "reply": {
+          "bytes": 1038,
+          "sha256": "4da2a76a623bac22c59b980a1da5cfe9f3e765b64345bc216b5ee528a1b84bce"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.5"
+      },
+      {
+        "endpoint": 5,
+        "exact_recovery_at_current_head": false,
+        "id": "migrate-6",
+        "kind": "migration",
+        "parent": 4,
+        "reply": {
+          "bytes": 324,
+          "sha256": "2bb8cc4ee9d9be76cdd4f488716665c9fa2f79fcfc93f66d8333d852ab86d3e4"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.6"
+      },
+      {
+        "endpoint": 6,
+        "exact_recovery_at_current_head": false,
+        "id": "6-query_update",
+        "kind": "action",
+        "parent": 5,
+        "reply": {
+          "bytes": 2192,
+          "sha256": "de0547ebd136bad798723f2eef64aed7c4b7ea33c40aa9763e44766212642777"
+        },
+        "state_identity_retained": false,
+        "wire_profile": "0.6"
+      },
+      {
+        "endpoint": 6,
+        "exact_recovery_at_current_head": true,
+        "id": "6-refusal",
+        "kind": "observation",
+        "parent": 6,
+        "reply": {
+          "bytes": 1038,
+          "sha256": "e170e3c93e2c4b0cc1e571bde6f51959c8dafbec8d396f8b0bd36519b9c9af84"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.6"
+      },
+      {
+        "endpoint": 7,
+        "exact_recovery_at_current_head": false,
+        "id": "migrate-7",
+        "kind": "migration",
+        "parent": 6,
+        "reply": {
+          "bytes": 324,
+          "sha256": "5210ed7edb278d0b7d8e7eac9682be49ae0dae718717b5ce47e8d88ee73a98ba"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.7"
+      },
+      {
+        "endpoint": 7,
+        "exact_recovery_at_current_head": true,
+        "id": "7-read",
+        "kind": "observation",
+        "parent": 7,
+        "reply": {
+          "bytes": 1642,
+          "sha256": "840a9151c077f379385412062d079076601889178f6f02d2128a32ffda64421c"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.7"
+      },
+      {
+        "endpoint": 7,
+        "exact_recovery_at_current_head": true,
+        "id": "7-refusal",
+        "kind": "observation",
+        "parent": 7,
+        "reply": {
+          "bytes": 1038,
+          "sha256": "1476cc59a8bfcc67aa81b424a15697342e445c558b1b1fd193a708013b9fa89e"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.7"
+      },
+      {
+        "endpoint": 8,
+        "exact_recovery_at_current_head": false,
+        "id": "migrate-8",
+        "kind": "migration",
+        "parent": 7,
+        "reply": {
+          "bytes": 324,
+          "sha256": "88342b3b91ee63ad18ed1d09d18ce691b8b84d5dfd18c4e0035f99456ef76514"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.8"
+      },
+      {
+        "endpoint": 9,
+        "exact_recovery_at_current_head": true,
+        "id": "8-duplicate_commands",
+        "kind": "action",
+        "parent": 8,
+        "reply": {
+          "bytes": 3194,
+          "sha256": "24e0ecbeea166766d0bd52a70fea0f3ff397e16f689a030e3fb01bbf55d8e5c7"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.8"
+      },
+      {
+        "endpoint": 9,
+        "exact_recovery_at_current_head": true,
+        "id": "8-read",
+        "kind": "observation",
+        "parent": 9,
+        "reply": {
+          "bytes": 1865,
+          "sha256": "f03b16b7fc90f3df05f353629d13bb894178bff3282b473561065744e5e499a7"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.8"
+      },
+      {
+        "endpoint": 9,
+        "exact_recovery_at_current_head": true,
+        "id": "8-refusal",
+        "kind": "observation",
+        "parent": 9,
+        "reply": {
+          "bytes": 1038,
+          "sha256": "ec1dfd8445e4bc9b1fb992514ff3c86af0776b70b7b013336351a013b6895610"
+        },
+        "state_identity_retained": true,
+        "wire_profile": "0.8"
+      }
+    ],
+    "range_campaign": {
+      "behavior_ranges": 55,
+      "command_pages": 55,
+      "command_ranges_with_two_original_occurrences": 9,
+      "data_ranges": 55,
+      "empty_ranges": 10
+    }
+  },
+  "schema": "behavior-ir-core.corrected-profile-composition.v1",
+  "source": "a654a15ee016754f1afd7bb98ba1cdd66a923f5b",
+  "tree": "2e757a4734527cc6aaefed97de7172d145b59fc4",
+  "whole_P8_closed": false
+}

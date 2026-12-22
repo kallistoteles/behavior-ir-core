@@ -612,6 +612,32 @@ This composition run covers the exercised operations and the v2 none
 policy. The whole-source correspondence and intended-device
 qualification remain release gates.
 
+## Five wire versions on the corrected release build
+
+The corrected resident host build and Linux musl package build
+reproduced the five-wire Journal campaign byte for byte. The
+workflow starts from wire 0.4 under the trusted-none policy and
+advances through wire 0.8. Four schema migrations and five
+actions produced nine events. The new processes recovered 16
+original replies after a short write and a final flush failure
+on each reply. All 27 Journal files remained exact.
+
+Both builds also matched all 55 data reports, 55 behavior
+reports and 55 command pages for the ranges across the ten
+history positions. The nine pages through the command event
+from earlier positions contain both original occurrences.
+The checker refused a missing interval, the loss of one
+occurrence and a substituted history endpoint with the same
+state identity.
+
+The retained operation table records the observed reply and
+continuation for each of the 16 operations. These results cover
+the exercised profile transitions and recovery paths. The
+whole-source P8 composition and intended-device qualification
+remain release requirements.
+
+[Reproduction archive](evidence/release-corrected-profile-composition/packet.tar.xz) · [Manifest and operation evidence](evidence/release-corrected-profile-composition/manifest.json)
+
 ## Quiesced backup and recovery on another ext4 volume
 
 The corrected release restored a nine-event Journal across five wire
