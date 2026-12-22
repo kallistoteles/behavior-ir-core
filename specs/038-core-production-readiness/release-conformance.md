@@ -1310,3 +1310,22 @@ through both prepared replay routes. Five changed compiled branches and
 operands were rejected. The result covers the selected normal paths,
 with Rust library and input-representation premises. Whole-source
 correspondence remains open. [Model, compiled guards and reproduction](evidence/release-read-evidence-correspondence/read-evidence-correspondence.tar.xz)
+
+## Language checks on the read-recovery preview
+
+The shipped CLI reproduced the semantic results and exit status of all
+1,139 frozen language cases. The 550 integer, 306 exact-rounding and 76
+selective-evaluation cases match byte for byte. Of 207 membership cases,
+198 match byte for byte and nine legacy errors add the exact input universe
+and its resulting record identity. All nine recover the original error
+when replayed from the new record. The original error fields and the
+order of failures are preserved in this corpus.
+
+The pinned Lean kernel accepted 99 roots and rejected eight substituted
+proofs from the retained reference packages. The three archived native
+checkers rejected all 31 changed controls. Of 75 archived compiler-body
+occurrences, 39 match the release compiler output exactly and 33 differ
+only in source spans. The three revised bodies match the excerpts already
+checked for query evidence retention and prepared candidate isolation.
+General P1–P8 correspondence remains open.
+[Reproduction packet](evidence/release-read-recovery-language/language-recheck.tar.xz) · [Results](evidence/release-read-recovery-language/summary.json)

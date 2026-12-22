@@ -70,6 +70,13 @@ occurrences. A composed kernel result binds the surviving event to its
 original support under the documented storage premises.
 [Current Journal evidence](release-journal-publication.md#serialized-publication-on-the-read-recovery-preview)
 
+The exact read-recovery CLI passed the semantic and exit-status checks for
+all 1,139 frozen language cases. Nine failure records add the exact query
+universe and reproduce from that evidence. The other 1,130 responses match
+byte for byte. The scoped comparison rebinds the archived compiler excerpts
+to this candidate and identifies the three revised paths.
+[Language checks](release-conformance.md#language-checks-on-the-read-recovery-preview)
+
 ## Earlier preview evidence
 
 The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
@@ -194,7 +201,7 @@ exact theorem, configuration and source-binding requirements.
 | Root | Verified on this candidate | Remaining required result |
 | --- | --- | --- |
 | P1 · Admission | The frozen corpus checked 109 module cases, including ordered admission refusals. [Public compatibility](release-conformance.md#public-compatibility-of-the-read-recovery-preview) | Establish the complete normalization and diagnostic relation for supported JSON, builders, requests, policies and migrations. |
-| P2 · Reference execution | The independent read corpus reproduced 91 cases. The new first-failure and retention laws have compiled guard checks. [Read correspondence](release-conformance.md#exact-retention-rule-for-a-failed-read-query) | Relate native typed inputs and execution to the complete independent result and observations across every advertised construct and profile. |
+| P2 · Reference execution | The independent read corpus reproduced 91 cases. The first-failure and retention laws have compiled guard checks. All 1,139 frozen language cases preserve their semantic result and exit status. [Language checks](release-conformance.md#language-checks-on-the-read-recovery-preview) | Relate native typed inputs and execution to the complete independent result and observations across every advertised construct and profile. |
 | P3 · Preserved work | The exact canonical run passed its prepared-state and incremental-validation gates. Both current builds reproduced the 264-transition fallback campaign and matched 72 compiler excerpts. [Current prepared reuse](release-prepared-views.md#prepared-reuse-on-the-read-recovery-preview) · [Prepared candidate isolation](release-prepared-views.md#isolating-prepared-candidates-on-the-read-recovery-preview) | Establish native dependency completeness and the frame, invalidation and fallback laws for all reused facts and views. |
 | P4 · Session | 119 selected compiled Session bodies match the established preview. The exact candidate recovered original read errors and refused obsolete continuations in its frozen prefix corpus. [Compiled bodies](release-conformance.md#shipped-source-after-the-legacy-read-repair) · [Prefix receipts](release-prefix-replay.md#isolated-prefixes-on-the-read-recovery-preview) · [Head-read interleavings](release-session-restart.md#session-establishment-on-a-moving-head) · [Recovery and continuation](release-session-restart.md#continuation-after-an-uncertain-recovery-read) | Prove complete establishment, preparation, acceptance and recovery composition over the public Session routes. |
 | P5 · Repository | Seven compiled Journal bodies match exactly. Ten competing-writer schedules recovered the original response and command occurrences. The kernel checked the conditional persistence and retry laws. [Journal evidence](release-journal-publication.md#serialized-publication-on-the-read-recovery-preview) · [Kernel capacity checks](release-journal-publication.md#storage-exhaustion-on-the-read-recovery-preview) · [Archived interruption recovery](release-journal-publication.md#archived-interruption-recovery-on-the-read-recovery-preview) | Discharge the native repository and refresh premises for publication and retry. Qualify the actual interruption behavior on the intended device. |
