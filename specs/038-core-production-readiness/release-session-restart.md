@@ -374,3 +374,21 @@ program profiles. The complete native admission, recovery and
 composition relations and deployment-device qualification remain open.
 
 [Reproduction archive](evidence/release-integration-preview-prepare-race/preview-prepare-race.tar.xz) · [Artifact manifest](evidence/release-integration-preview-prepare-race/manifest.json)
+
+## Read query errors across process restart
+
+The repaired release libraries exercised overflow during query membership
+under wire 0.7 and 0.8. The packaged CLI matched the complete original
+Session response and diagnostics in both profiles. The legacy record retains
+the rows that reproduce the same error. The current record retains the
+structured numeric failure. The extracted read record and the invocation
+both replay in the packaged CLI.
+
+Each profile has one uninterrupted retention and one worker exit after the
+original observation was retained and before its reply. Four fresh Session
+recoveries reproduced the original answer. On each recovery a partial write
+and a final flush failure left the exact response available for another
+attempt. The exact retry succeeded. The Journal kept its original genesis and
+head and added no event. Its files matched the uninterrupted run byte for byte.
+The selected checks use a guest process restart. The intended device and the
+full native correspondence remain open. [Reproduction archive](evidence/release-read-recovery-session/session-overflow.tar.xz) · [Receipts](evidence/release-read-recovery-session/results.json)

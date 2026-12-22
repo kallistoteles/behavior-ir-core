@@ -37,6 +37,11 @@ The exact package matched the previous preview in all 433 frozen public
 cases. The external consumer passed 143 tests. The two independent
 histories reproduced all 16 isolated checkpoints and 22 CLI replays. [Exact package comparison and prefix receipts](evidence/release-read-recovery-public-compatibility/public-compatibility.tar.xz)
 
+The repaired overflow records survived four fresh Session recoveries
+through the Journal. Failed writes and final flushes preserved the exact
+response for retry, and the original Journal head did not advance.
+[Session overflow recovery](release-session-restart.md#read-query-errors-across-process-restart)
+
 ## Earlier preview evidence
 
 The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree

@@ -1,0 +1,74 @@
+{
+  "current": {
+    "cold_recoveries": 2,
+    "final_flush_retries": 2,
+    "journal_files": {
+      "journal-00000000000000000000.json": "cab3d7c356e5e857fabce8f5a61729549f08632bb473d30d04f7fa2830cd1b8d",
+      "operation-retained-observation.json": "78e504db7fe6a7fe05d3396ad92244335ac49d9b066b8e5d0d6f66291e2081c3",
+      "writer.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "new_events": 0,
+    "observation_format": "behavior.operation_recovery.v3",
+    "origin": {
+      "format": "behavior.history_ref.v1",
+      "position": 0,
+      "record": "sha256:33d755b79e6697d2f3510bea803ec3c59e9ca4fd4e1b0ce2244312a6e9df5e1f",
+      "state": "sha256:bfbfd76a4f35d999aeb628985c4ca00e5e25aeba06647adb24612ba2a072a465",
+      "store": "sha256:33d755b79e6697d2f3510bea803ec3c59e9ca4fd4e1b0ce2244312a6e9df5e1f"
+    },
+    "original": {
+      "diagnostics": {
+        "derived": [],
+        "reasons": [
+          {
+            "code": "EVALUATION_ERROR",
+            "details": {
+              "code": "NUMERIC_OVERFLOW",
+              "node": "sha256:a042ca11f8f0c0eddf324ee83da7e711982a7c64ab43fbd406bc2005a8062048",
+              "operands": [
+                {
+                  "node": "sha256:18341cbc6c078236fc541b4461372607b80ee92efe8e1cb74666e41b56bd0611",
+                  "value": 9223372036854775807
+                },
+                {
+                  "node": "sha256:1556a7fe6023230019844d8f5b45f727f7d2a87e70c415e51aa58d95ce673e0f",
+                  "value": 2
+                }
+              ]
+            },
+            "loc": {
+              "file": "independent-read.beh",
+              "line": 60
+            },
+            "message": "numeric overflow in $c.x + 2"
+          }
+        ]
+      },
+      "reply": "{\"behavior_version\":\"sha256:63d148bcc4317d5100031d45b2bdfc9a2337bda15ae0e40a539441ed963350be\",\"binding_facts\":[],\"capability\":\"probe\",\"context\":{},\"data_version\":\"store:sha256:33d755b79e6697d2f3510bea803ec3c59e9ca4fd4e1b0ce2244312a6e9df5e1f;state:sha256:bfbfd76a4f35d999aeb628985c4ca00e5e25aeba06647adb24612ba2a072a465;position:0\",\"format\":\"behavior.invocation_record.v1\",\"input\":{},\"kind\":\"read\",\"outcome\":{\"kind\":\"evaluated\",\"record\":{\"behavior_version\":\"sha256:63d148bcc4317d5100031d45b2bdfc9a2337bda15ae0e40a539441ed963350be\",\"context\":{},\"data_version\":\"store:sha256:33d755b79e6697d2f3510bea803ec3c59e9ca4fd4e1b0ce2244312a6e9df5e1f;state:sha256:bfbfd76a4f35d999aeb628985c4ca00e5e25aeba06647adb24612ba2a072a465;position:0\",\"derived\":[],\"facts\":{\"fields\":[{\"entity\":\"E\",\"field\":\"x\",\"id\":\"a\",\"value\":0},{\"entity\":\"E\",\"field\":\"x\",\"id\":\"z\",\"value\":9223372036854775807}],\"universe\":[{\"entity\":\"E\",\"members\":[{\"active\":true,\"id\":\"a\",\"x\":0,\"y\":0},{\"active\":true,\"id\":\"z\",\"x\":9223372036854775807,\"y\":0}]},{\"entity\":\"Other\",\"members\":[]}]},\"format\":\"behavior.read_record.v2\",\"input\":{},\"observed\":[[\"$c\",\"x\"]],\"read\":{\"declared\":true,\"hash\":\"sha256:1ad62f297e5e653cc670ebf74a6ed4c604b445bd7b4aec99aba97938329b1bc2\",\"name\":\"probe\"},\"reasons\":[{\"code\":\"EVALUATION_ERROR\",\"details\":{\"code\":\"NUMERIC_OVERFLOW\",\"node\":\"sha256:a042ca11f8f0c0eddf324ee83da7e711982a7c64ab43fbd406bc2005a8062048\",\"operands\":[{\"node\":\"sha256:18341cbc6c078236fc541b4461372607b80ee92efe8e1cb74666e41b56bd0611\",\"value\":9223372036854775807},{\"node\":\"sha256:1556a7fe6023230019844d8f5b45f727f7d2a87e70c415e51aa58d95ce673e0f\",\"value\":2}]}}],\"record_id\":\"read:sha256:ac4f380a0e2d54946379fb13ddb448d094987bbf7a62d00f84d4c99ca155cfba\",\"result\":\"EVALUATION_ERROR\",\"state\":{}},\"record_id\":\"read:sha256:ac4f380a0e2d54946379fb13ddb448d094987bbf7a62d00f84d4c99ca155cfba\",\"record_kind\":\"read\"},\"record_id\":\"invocation:sha256:d29569740f84f6addb193dc081e91dcb2240524828efb291f95674ef70ae9d39\",\"requested_bindings\":{},\"schema\":\"sha256:4c48f853bcdf59d21a4b635d573a494d4f18b07b010112194359e264a9606962\"}"
+    },
+    "partial_write_retries": 2
+  },
+  "legacy": {
+    "cold_recoveries": 2,
+    "final_flush_retries": 2,
+    "journal_files": {
+      "journal-00000000000000000000.json": "4c5c170087ed40b5cd7e9f8f922ef148e4a22296e4e919a240848d2d823566d9",
+      "operation-retained-observation.json": "fbc0049d6c1a5700698dc95c35d9ff374b2efae7a716f3b0d3937e17e3e72637",
+      "writer.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "new_events": 0,
+    "observation_format": "behavior.operation_recovery.v3",
+    "origin": {
+      "format": "behavior.history_ref.v1",
+      "position": 0,
+      "record": "sha256:95e8c5bdf1971d85720c33e558816e54beaeb69450b161b990f45c6993fe42b6",
+      "state": "sha256:bfbfd76a4f35d999aeb628985c4ca00e5e25aeba06647adb24612ba2a072a465",
+      "store": "sha256:95e8c5bdf1971d85720c33e558816e54beaeb69450b161b990f45c6993fe42b6"
+    },
+    "original": {
+      "diagnostics": null,
+      "reply": "{\"behavior_version\":\"sha256:4f149b1d4cdb10f808701ab651213b8a3393a324b51d81380275232008e3d3b9\",\"binding_facts\":[],\"capability\":\"probe\",\"context\":{},\"data_version\":\"store:sha256:95e8c5bdf1971d85720c33e558816e54beaeb69450b161b990f45c6993fe42b6;state:sha256:bfbfd76a4f35d999aeb628985c4ca00e5e25aeba06647adb24612ba2a072a465;position:0\",\"format\":\"behavior.invocation_record.v1\",\"input\":{},\"kind\":\"read\",\"outcome\":{\"kind\":\"evaluated\",\"record\":{\"behavior_version\":\"sha256:4f149b1d4cdb10f808701ab651213b8a3393a324b51d81380275232008e3d3b9\",\"context\":{},\"data_version\":\"store:sha256:95e8c5bdf1971d85720c33e558816e54beaeb69450b161b990f45c6993fe42b6;state:sha256:bfbfd76a4f35d999aeb628985c4ca00e5e25aeba06647adb24612ba2a072a465;position:0\",\"derived\":[],\"facts\":{\"universe\":[{\"entity\":\"E\",\"members\":[{\"active\":true,\"id\":\"a\",\"x\":0,\"y\":0},{\"active\":true,\"id\":\"z\",\"x\":9223372036854775807,\"y\":0}]}]},\"format\":\"behavior.read_record.v1\",\"input\":{},\"observed\":[],\"read\":{\"declared\":true,\"hash\":\"sha256:1ad62f297e5e653cc670ebf74a6ed4c604b445bd7b4aec99aba97938329b1bc2\",\"name\":\"probe\"},\"reasons\":[{\"code\":\"UNKNOWN_FACT\",\"loc\":{\"file\":\"independent-read.beh\",\"line\":60},\"message\":\"numeric overflow in $c.x + 2: the evaluation needs this fact\"}],\"record_id\":\"read:sha256:9d05f917a21736b4186f41552cab3e0ac97f8e9af31a10e335cd93d105067db5\",\"result\":\"EVALUATION_ERROR\",\"state\":{}},\"record_id\":\"read:sha256:9d05f917a21736b4186f41552cab3e0ac97f8e9af31a10e335cd93d105067db5\",\"record_kind\":\"read\"},\"record_id\":\"invocation:sha256:42432091c13eb82951751c8d6812fcfc413cd94b633834451a85e3a5ca9a6ad9\",\"requested_bindings\":{},\"schema\":\"sha256:4c48f853bcdf59d21a4b635d573a494d4f18b07b010112194359e264a9606962\"}"
+    },
+    "partial_write_retries": 2
+  }
+}
