@@ -124,6 +124,10 @@ Both current native builds reproduced the original recovery results on
 all 280 archived ext4 images, including 144 incomplete-write images.
 [Current archived interruption replay](release-journal-publication.md#archived-interruption-recovery-on-the-read-recovery-preview)
 
+The current endpoint also ran both large frozen workloads on two guest
+ext4 volumes with matched CPU placement and exact original products.
+[Paired diagnostic timings](release-candidate.md#matched-guest-ext4-volumes-on-the-read-recovery-preview)
+
 ## Remaining work for release
 
 Use the [current review package](evidence/release-legacy-read-recovery/preview-package.tar.xz) and attach the intended deployment results.

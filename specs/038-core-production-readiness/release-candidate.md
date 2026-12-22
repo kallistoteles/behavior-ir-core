@@ -1772,3 +1772,46 @@ free-space floor so it could run on the guest. The deployment kit keeps its
 intended deployment qualification and device results remain open.
 
 [Summary](evidence/release-read-recovery-closeout/guest-summary.json) · [Samples and reproduction files](evidence/release-read-recovery-closeout/guest-latency.tar.xz) · [Checksums](evidence/release-read-recovery-closeout/SHA256SUMS)
+
+## Matched guest ext4 volumes on the read-recovery preview
+
+The same release endpoint and worker CPU ran both frozen 256-object
+workloads once on each of two ext4 volumes in the guest. The
+eight-event case used the data volume first. The 128-event case used
+the system volume first. Each run kept its eight warmups, 128 timed
+operations, synchronous publication and delivery. The runs matched
+3,008 original products and recovered the original response in four
+fresh processes without an append.
+
+| Prior events | Guest ext4 mount | p50 | p95 | Operations above 65 ms |
+| ---: | --- | ---: | ---: | ---: |
+| 8 | `/data` | 59.00 ms | 79.91 ms | 36 |
+| 8 | `/` | 96.89 ms | 146.60 ms | 127 |
+| 128 | `/` | 95.91 ms | 139.90 ms | 126 |
+| 128 | `/data` | 58.43 ms | 73.30 ms | 30 |
+
+The following entries are medians of differences between matching
+operation positions. Positive values indicate more elapsed time on the
+system volume. The complete interval contains the measured phases.
+
+| Prior events | Complete | Preparation | Commit plus delivery |
+| ---: | ---: | ---: | ---: |
+| 8 | 35.36 ms | -0.26 ms | 35.13 ms |
+| 128 | 35.45 ms | -0.05 ms | 35.82 ms |
+
+In the earlier full guest campaign, subtracting each operation's entire
+measured preparation interval and recomputing p95 still left the three
+large trials above 65 ms.
+
+| Prior events | Recorded p95 | p95 excluding measured preparation |
+| ---: | ---: | ---: |
+| 8 | 82.57 ms | 69.25 ms |
+| 128 | 83.64 ms | 70.52 ms |
+| 8 | 79.00 ms | 65.58 ms |
+
+These are diagnostic measurements of this guest, with one run for each
+volume and history pair. The comparison leaves open the separate impact
+of filesystem load and underlying device scheduling. The intended-host
+campaign remains the production latency gate.
+
+[Measured summary](evidence/release-read-recovery-ext4-pair/summary.json) · [Raw samples and reproduction archive](evidence/release-read-recovery-ext4-pair/ext4-pair.tar.xz) · [Checksums](evidence/release-read-recovery-ext4-pair/SHA256SUMS)

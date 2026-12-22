@@ -1,0 +1,114 @@
+{
+  "source": {
+    "commit": "955b86227d2c04a648a508381511807786dc9631",
+    "tree": "ff8b5e69251ffc5ff1ff109e066347286261b53f"
+  },
+  "endpoint": {
+    "bytes": 12814976,
+    "sha256": "e7720556aa5da8a9cca5328ffea73df061cc24afbc9337f3b492dadd9acf9d1f"
+  },
+  "mounts": {
+    "data": [
+      "/data",
+      "/dev/vdb",
+      "ext4",
+      "rw,relatime"
+    ],
+    "alternate": [
+      "/",
+      "/dev/vda2",
+      "ext4",
+      "rw,relatime"
+    ]
+  },
+  "deployment_evidence": false,
+  "trials": {
+    "01-n256-h8-data": {
+      "cell": "n256-h8",
+      "volume": "data",
+      "p50_ns": 58998065,
+      "p95_ns": 79907856,
+      "over_65_ms": 36,
+      "hypothetical_p95_without_prepare_ns": 66632746,
+      "tail_median_prepare_ns": 13406227,
+      "tail_median_commit_plus_delivery_ns": 68023486,
+      "compared_products": 692,
+      "compared_operations": 136,
+      "exact_restart_without_append": true
+    },
+    "02-n256-h8-alternate": {
+      "cell": "n256-h8",
+      "volume": "alternate",
+      "p50_ns": 96890322,
+      "p95_ns": 146598606,
+      "over_65_ms": 127,
+      "hypothetical_p95_without_prepare_ns": 133729006,
+      "tail_median_prepare_ns": 13299816,
+      "tail_median_commit_plus_delivery_ns": 142643027,
+      "compared_products": 692,
+      "compared_operations": 136,
+      "exact_restart_without_append": true
+    },
+    "03-n256-h128-alternate": {
+      "cell": "n256-h128",
+      "volume": "alternate",
+      "p50_ns": 95914979,
+      "p95_ns": 139899058,
+      "over_65_ms": 126,
+      "hypothetical_p95_without_prepare_ns": 126550261,
+      "tail_median_prepare_ns": 13238895,
+      "tail_median_commit_plus_delivery_ns": 134554580,
+      "compared_products": 812,
+      "compared_operations": 136,
+      "exact_restart_without_append": true
+    },
+    "04-n256-h128-data": {
+      "cell": "n256-h128",
+      "volume": "data",
+      "p50_ns": 58429035,
+      "p95_ns": 73302093,
+      "over_65_ms": 30,
+      "hypothetical_p95_without_prepare_ns": 59967239,
+      "tail_median_prepare_ns": 13334854,
+      "tail_median_commit_plus_delivery_ns": 63588013,
+      "compared_products": 812,
+      "compared_operations": 136,
+      "exact_restart_without_append": true
+    }
+  },
+  "paired_trial_statistics": {
+    "n256-h8": {
+      "signed_data_minus_alternate_ns": {
+        "complete_median": -35360467.0,
+        "prepare_median": 262032.5,
+        "commit_plus_delivery_median": -35131214.5,
+        "complete_p95_difference": -66690750
+      }
+    },
+    "n256-h128": {
+      "signed_data_minus_alternate_ns": {
+        "complete_median": -35447705.0,
+        "prepare_median": 54712.0,
+        "commit_plus_delivery_median": -35818401.5,
+        "complete_p95_difference": -66596965
+      }
+    }
+  },
+  "original_full_guest_campaign_screen": {
+    "03-n256-h8-candidate": {
+      "complete_p95_ns": 82573406,
+      "hypothetical_p95_without_prepare_ns": 69253000,
+      "uniform_commit_plus_delivery_reduction_needed_percent": 25.46
+    },
+    "05-n256-h128-candidate": {
+      "complete_p95_ns": 83644153,
+      "hypothetical_p95_without_prepare_ns": 70518732,
+      "uniform_commit_plus_delivery_reduction_needed_percent": 26.38
+    },
+    "06-n256-h8-candidate": {
+      "complete_p95_ns": 78996431,
+      "hypothetical_p95_without_prepare_ns": 65581251,
+      "uniform_commit_plus_delivery_reduction_needed_percent": 21.36
+    }
+  }
+}
