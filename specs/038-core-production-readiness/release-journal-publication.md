@@ -702,6 +702,36 @@ from the native delivery sink. All cases passed the existing combined
 release reviewer. It retained the guest timing result of two passing
 trials out of five and classified the recovery cases as a rehearsal.
 
+## Strict JSON reader compatibility on the exact v0.17.0 preview
+
+Core can reuse an owned JSON value when its shape and number
+representations satisfy the conservative strict reader check. The
+compiled check permits at most 64 total enclosing containers.
+The locked serde_json reader permits a nesting depth of 127.
+Values outside the reuse check take the original text reader path
+and retain its result or error.
+
+Store checks the event payload with one enclosing object and the
+surrounding envelope with zero. The model establishes exact reader
+reconstruction after inserting the retained payload beneath the
+original field name. The proof preserves every other field and the
+full key sequence. The source checks also cover the strict reader
+call and typed equality check for retained operation records. The
+native argument relies on the primitive lexical round trips, exact
+representation of JSON values and collection operations.
+
+The native probe linked the exact package libraries, checked
+121,203 shape and enclosing-depth combinations, and round-tripped
+all 44,655 eligible embedded values. It matched the reader results
+and errors at the fallback and parser boundaries, including the
+depth boundary at 127 and 128, empty containers, repeated keys
+and integer limits. A fresh Lean kernel rechecked 12 statements.
+The controls rejected changed depth and duplicate-key branches and
+an invalid proof. The remaining typed codec and whole-source
+relations in P5 and P6 remain open.
+
+[Reproduction evidence and manifest](evidence/release-integration-preview-strict-codec/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and

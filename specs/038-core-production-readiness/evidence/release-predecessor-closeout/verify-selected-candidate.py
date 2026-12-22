@@ -625,6 +625,21 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_device_capture_result["production_qualification"],
             "Versioned preview portable device capture evidence differs")
 
+    preview_strict_codec, preview_strict_codec_manifest = open_packet(
+        evidence, work, "release-integration-preview-strict-codec", "preview-strict-codec.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_strict_codec_result = json_check(preview_strict_codec, "review.py", ".")
+    require(preview_strict_codec_result == preview_strict_codec_manifest["verification"]
+            and preview_strict_codec_result["preview"] == release_preview
+            and preview_strict_codec_result["compiler"]["parser_budget"] == 127
+            and preview_strict_codec_result["compiler"]["store_routes"] == 3
+            and preview_strict_codec_result["kernel"]["checked_roots"] == 12
+            and preview_strict_codec_result["native"]["eligible_embedded_roundtrips"] == 44655
+            and preview_strict_codec_result["whole_source_correspondence"] == "open"
+            and not preview_strict_codec_result["production_qualification"],
+            "Versioned preview strict JSON reader evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -740,6 +755,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_field_locators": preview_field_locators_result,
         "versioned_preview_reference_intervals": preview_reference_intervals_result,
         "versioned_preview_device_capture": preview_device_capture_result,
+        "versioned_preview_strict_codec": preview_strict_codec_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],
