@@ -753,3 +753,24 @@ The rebound device collector reproduced and reviewed
 P1–P8 correspondence and independent acceptance remain open.
 
 [Reviewed source](https://github.com/kallistoteles/behavior-ir-core/tree/a654a15ee016754f1afd7bb98ba1cdd66a923f5b) · [Reproduction archive](evidence/release-legacy-source-relocation/legacy-source-relocation.tar.xz) · [Manifest](evidence/release-legacy-source-relocation/manifest.json)
+
+## Archive selection correspondence on the corrected preview
+
+A fresh release build reproduced all four distribution files byte for
+byte. Its complete Core compiler capture also matched the original
+preview. Of the 117 archived replay dependency entries, 90 were byte
+exact and 23 differed only in compiler source spans. The archived
+evidence policy closure matched after its compiler ordinal moved.
+The three remaining entries all refer to the corrected
+`replay_behavior_with` body. The 119 Session and MigrationSession
+bodies matched as well, 36 byte for byte and 83 after compiler source
+span normalization.
+
+The corrected body check traces the record-specific lookup and the
+behavior-version fallback. It follows the selected module into the
+original decision and evidence checks. It also checks the continuation
+and final success guards. Six mutations were rejected. A separate Lean
+model covers seven selector and acceptance laws which passed fresh
+kernel checking. Full P1–P8 correspondence remains open.
+
+[Reproduction archive](evidence/release-corrected-replay-source/packet.tar.xz) · [Manifest](evidence/release-corrected-replay-source/manifest.json)

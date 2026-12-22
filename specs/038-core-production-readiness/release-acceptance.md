@@ -15,6 +15,11 @@ requirements below retain the source identities of those reports. The
 original v0.17.0 preview has source-bound [language and reuse checks](release-conformance.md#language-correspondence-on-the-packaged-preview)
 and [replay dependency checks](release-candidate.md#replay-dependency-correspondence-for-the-packaged-preview).
 
+The corrected preview carries forward the 117 archived replay dependency
+entries and 119 compiled Session bodies with their documented bindings.
+The changed archive selector has its own native check and a
+kernel-checked model. [Corrected replay source evidence](release-prefix-replay.md#archive-selection-correspondence-on-the-corrected-preview)
+
 The archived preview has a historical source-relocation compatibility
 gap. The corrected candidate at `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`
 passed the regression and the canonical release check. Its matching
