@@ -418,6 +418,19 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_inventory_result["production_qualification"],
             "Versioned preview Journal inventory review differs")
 
+    preview_session, preview_session_manifest = open_packet(
+        evidence, work, "release-integration-preview-session", "preview-session-correspondence.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_session_result = json_check(preview_session, "session-captures.py", ".")
+    require(preview_session_result == preview_session_manifest["verification"]
+            and preview_session_result["preview"] == release_preview
+            and preview_session_result["compiler_bodies_per_profile"] == 119
+            and len(preview_session_result["reproduced_archived_checks"]) == 8
+            and preview_session_result["whole_source_correspondence"] == "open"
+            and not preview_session_result["production_qualification"],
+            "Versioned preview Session correspondence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -520,6 +533,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_full_release": preview_full_result,
         "versioned_preview_correspondence": correspondence_result,
         "versioned_preview_journal_inventory": preview_inventory_result,
+        "versioned_preview_session": preview_session_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

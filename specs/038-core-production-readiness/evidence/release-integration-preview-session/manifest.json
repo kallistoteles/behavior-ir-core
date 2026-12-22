@@ -1,0 +1,138 @@
+{
+  "archive": {
+    "bytes": 112876,
+    "sha256": "bab4fd2831bf87fe436be411dc03b71279d00665a059bc4c36bdbe8a0ab86ca5"
+  },
+  "files": {
+    "archived-shipped-preview.txt": {
+      "bytes": 1820484,
+      "sha256": "acabaa46af9e613ab3e429272543ef364105a9b6963f61574ef8010c692886b7"
+    },
+    "captures.json": {
+      "bytes": 1366,
+      "sha256": "efa496f276bcfc642d1ca1976e31c24b7632f5aef81fe3256613070888ee148b"
+    },
+    "host-preview.txt": {
+      "bytes": 1820484,
+      "sha256": "acabaa46af9e613ab3e429272543ef364105a9b6963f61574ef8010c692886b7"
+    },
+    "host-reference.txt": {
+      "bytes": 1820484,
+      "sha256": "acabaa46af9e613ab3e429272543ef364105a9b6963f61574ef8010c692886b7"
+    },
+    "proofs/acceptance-to-delivery.json": {
+      "bytes": 6618,
+      "sha256": "4206d1744d58337c1cabdd37dde74118f51f6173f6205569488a4ab69bfb81dd"
+    },
+    "proofs/delivery-source-correspondence.json": {
+      "bytes": 8903,
+      "sha256": "3e9a639f8a9987eeca0925ea87566486f8be174df8e9ee64e9b6c73bfedc58e1"
+    },
+    "proofs/frozen-preparation.json": {
+      "bytes": 1120,
+      "sha256": "8b7d729988be03d96244225f3b2b84e7429d0015e03c66580ee33d932108ba33"
+    },
+    "proofs/frozen-restart-correspondence.json": {
+      "bytes": 2926,
+      "sha256": "866c2bc0431d5434f7bbd424621cda550b15799eaec0ca10898adc740f5254f5"
+    },
+    "proofs/frozen-session-admission.json": {
+      "bytes": 5917,
+      "sha256": "669d37eae9e277ede39845f273ad7e723b44026724787b8dfa74190983584736"
+    },
+    "proofs/migration-byte-delivery.json": {
+      "bytes": 1401,
+      "sha256": "c8a9223cb91ff2dae207ed76adfc0c8b89f1c458df1b9649b76e7519f8be07f2"
+    },
+    "proofs/preparation-head.json": {
+      "bytes": 2301,
+      "sha256": "88a867eeddd7cb6f426aba940bafe5ae8eab06fbaf6a73c9cff86a6869a319ef"
+    },
+    "proofs/support-to-delivery.json": {
+      "bytes": 10284,
+      "sha256": "c8e6c31c69b34f75206b5f43efd800dc9a7ed69f3bfab831a7f7aff473320244"
+    },
+    "recapture-preview.json": {
+      "bytes": 3393,
+      "sha256": "52896512364a85ebc2509abc7f0e7a04543edb4e326dc8a03faca78ffdd05f8b"
+    },
+    "recapture-reference.json": {
+      "bytes": 3393,
+      "sha256": "4a96f7ffe9069aff0cb9857f1347c97dd0e76ec4b2287bb821bb33e2a7445d66"
+    },
+    "recapture.py": {
+      "bytes": 3419,
+      "sha256": "289be54a9d833a8a9c14e3d8f067c36862529feb3a4eae1bf3a7291fc3020265"
+    },
+    "recheck.py": {
+      "bytes": 3297,
+      "sha256": "1de27fe241b197cda604772191db749029ae29e50d500cbdd7a6a77b5c3be04d"
+    },
+    "restore-compiler-inputs.log": {
+      "bytes": 2694,
+      "sha256": "03437e08e29c2a1b68ef886ff7d1d8f2ab7c15ca0241440a9a979fa38b40844f"
+    },
+    "retained-compiler-profile.json": {
+      "bytes": 9811,
+      "sha256": "aa48177f20589fce7b24a9d235a1b1ec12e9a5ef7eb8a3958ed6977c2486d847"
+    },
+    "session-captures.py": {
+      "bytes": 6151,
+      "sha256": "e07d28e0b8a1761d9cb0bcb3d51a5d9074ce86dbf44cb939dce20a976b0eae4d"
+    },
+    "shipped-preview.txt": {
+      "bytes": 1820484,
+      "sha256": "acabaa46af9e613ab3e429272543ef364105a9b6963f61574ef8010c692886b7"
+    },
+    "shipped-reference.txt": {
+      "bytes": 1820484,
+      "sha256": "acabaa46af9e613ab3e429272543ef364105a9b6963f61574ef8010c692886b7"
+    }
+  },
+  "preview": {
+    "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+    "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+  },
+  "verification": {
+    "compiler_bodies_per_profile": 119,
+    "fresh_kernel_checks": [
+      "frozen-session-admission",
+      "acceptance-to-delivery",
+      "support-to-delivery",
+      "frozen-restart-correspondence",
+      "delivery-source-correspondence",
+      "migration-byte-delivery"
+    ],
+    "host_and_packaged_comparisons": 2,
+    "independently_rebuilt_packaged_bodies_match_retained_capture": 119,
+    "preview": {
+      "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+      "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+    },
+    "production_qualification": false,
+    "reference": {
+      "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+      "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+    },
+    "reference_guard_delta": {
+      "changes": [
+        "Cargo.lock",
+        "Cargo.toml",
+        "crates/behavior-store/src/memory.rs"
+      ],
+      "compared_git_entries": 353,
+      "guard_added": "|| record.result_state.position != record.position"
+    },
+    "reproduced_archived_checks": [
+      "frozen-session-admission",
+      "frozen-preparation",
+      "preparation-head",
+      "acceptance-to-delivery",
+      "support-to-delivery",
+      "frozen-restart-correspondence",
+      "delivery-source-correspondence",
+      "migration-byte-delivery"
+    ],
+    "whole_source_correspondence": "open"
+  }
+}

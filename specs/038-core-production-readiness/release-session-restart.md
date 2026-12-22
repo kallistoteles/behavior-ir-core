@@ -270,3 +270,27 @@ reconstruction and library contracts. Full P4 and P8 correspondence and
 qualification on the intended filesystem remain open.
 
 [Strict capture, kernel replay and native results](evidence/release-migration-continuation-head/migration-continuation-head.tar.xz) · [Manifest](evidence/release-migration-continuation-head/manifest.json)
+
+## Session lifecycle correspondence on the exact v0.17.0 preview
+
+The runtime source comparison covers 353 entries across the workspace
+manifest, lockfile, Cargo configuration and crates. Alongside the
+version update, the one Rust source change adds the repository check
+that a result-state position equals its event position.
+
+All 119 compiler-emitted bodies from the Session and MigrationSession
+modules matched the audited reference in the deployment build. A second
+comparison used the packaged Linux musl compiler profile and shared
+dependency inputs. All 119 bodies matched there as well, including
+preparation, support retention, commit, restart, delivery and retry.
+The fresh Linux executable reproduced the archived package byte for
+byte, and its Session capture matched the retained package capture.
+
+The archived lifecycle checks were rerun from eight published packets.
+Six included fresh Lean kernel checks. These cover establishment,
+preparation, support and commit, restart authority, delivery and
+migration byte delivery within their original boundary contracts. The
+full P4 relation still requires the Store, history reconstruction,
+semantic execution and library dependencies under those contracts.
+
+[Session comparison and reproduction record](evidence/release-integration-preview-session/manifest.json)
