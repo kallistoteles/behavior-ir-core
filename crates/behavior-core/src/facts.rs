@@ -50,6 +50,12 @@ pub trait EvaluationFacts {
             q.instance
         )))
     }
+    /// Complete canonical rows of this type at the evaluated state, when available.
+    /// Legacy read evaluation requests them only to retain evidence of a failed query.
+    #[doc(hidden)]
+    fn query_replay_universe(&self, _entity: &str) -> Option<BTreeMap<String, Json>> {
+        None
+    }
     /// A field of an entity the action does not bind (feature 007), in its canonical encoding.
     fn field(&self, entity: &str, id: &str, field: &str) -> Result<Json, FactError> {
         Err(FactError(format!(
@@ -110,8 +116,8 @@ pub struct Facts {
     pub queries: BTreeMap<String, QueryFact>,
     /// Fields of entities not bound by the action (feature 007).
     pub fields: BTreeMap<FieldKey, Json>,
-    /// Supplied only (plain evaluation): the complete set of existing entities of a type, with
-    /// their values, by id (feature 007). Never recorded; observations are recorded instead.
+    /// The complete set of existing entities of a type, with their values, by id.
+    /// A replay can use these rows to reproduce query membership or a failed predicate.
     pub universe: BTreeMap<String, BTreeMap<String, Json>>,
 }
 
@@ -181,6 +187,9 @@ impl EvaluationFacts for Facts {
                     q.node.entity()
                 ))
             })
+    }
+    fn query_replay_universe(&self, entity: &str) -> Option<BTreeMap<String, Json>> {
+        self.universe.get(entity).cloned()
     }
     /// A member of a supplied universe (feature 010).
     fn entity(&self, entity: &str, id: &str) -> Result<Json, FactError> {

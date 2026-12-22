@@ -204,3 +204,31 @@ fn every_altered_field_is_reported() {
     assert!(!replay_read(&m, "{\"format\": \"other\"}").matches);
     assert!(!replay_read(&m, "not json").matches);
 }
+
+#[test]
+fn legacy_query_membership_overflow_replays_from_the_recorded_universe() {
+    let module = admit(&common::read(
+        &common::fixtures().join("reads/modules/overflowing_membership.json"),
+    ))
+    .unwrap();
+    let source = ReadSource::Declared("probe".into());
+    let facts = json!({"universe":[
+        universe("E", vec![
+            json!({"id":"a","x":i64::MAX - 1,"y":0,"active":true}),
+            json!({"id":"z","x":i64::MAX,"y":0,"active":true}),
+        ]),
+        universe("Other", vec![]),
+    ]});
+    let received = evaluate_read(
+        &module,
+        &source,
+        &request(json!({}), json!({}), facts.clone()),
+    );
+    let record = received.record.as_json();
+    assert_eq!(record["result"], "EVALUATION_ERROR");
+    assert_eq!(record["reasons"][0]["code"], "UNKNOWN_FACT");
+    let replayed = replay_read(&module, &received.record.to_json_string());
+    assert!(replayed.matches, "{:?}", replayed.diff);
+    assert_eq!(record["facts"]["universe"], json!([facts["universe"][0]]));
+    assert!(record["facts"].get("queries").is_none());
+}

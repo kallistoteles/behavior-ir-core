@@ -375,6 +375,7 @@ struct Evaluator<'a> {
     /// Entity values fetched whole (feature 010), by key: a cache, never recorded. Only the
     /// fields evaluation uses become field facts.
     fetched: BTreeMap<Key, Option<Json>>,
+    retain_failed_query_universe: bool,
 }
 
 /// The capture reads of a query (feature 007): enclosing field and parameter reads in its lambda
@@ -543,7 +544,12 @@ impl Evaluator<'_> {
         } else {
             match self.facts.query(&request) {
                 Ok(m) => m,
-                Err(e) => return Err(self.fact_failed(e)),
+                Err(e) => {
+                    if self.retain_failed_query_universe {
+                        self.record_failed_query_universe(&request, &e);
+                    }
+                    return Err(self.fact_failed(e));
+                }
             }
         };
         members.sort();
@@ -558,6 +564,26 @@ impl Evaluator<'_> {
             },
         );
         Ok(members)
+    }
+
+    fn record_failed_query_universe(
+        &mut self,
+        request: &crate::facts::QueryRequest<'_>,
+        error: &FactError,
+    ) {
+        let entity = request.node.entity();
+        let Some(rows) = self.facts.query_replay_universe(entity) else {
+            return;
+        };
+        let facts = Facts {
+            universe: BTreeMap::from([(entity.to_owned(), rows)]),
+            ..Facts::default()
+        };
+        // A provider can also fail for reasons outside Core. Keep the universe only
+        // when membership evaluated from those rows reproduces the original error.
+        if facts.query(request).as_ref() == Err(error) {
+            self.observed.universe.extend(facts.universe);
+        }
     }
 
     /// The members of a query on the given state, in canonical identity order. On S' they are
@@ -1755,6 +1781,7 @@ impl<'a> Evaluator<'a> {
             candidate: None,
             assume_valid: BTreeSet::new(),
             fetched: BTreeMap::new(),
+            retain_failed_query_universe: false,
         }
     }
 
@@ -2509,6 +2536,9 @@ impl EvaluationFacts for Supplied<'_> {
     }
     fn query(&self, q: &crate::facts::QueryRequest<'_>) -> Result<Vec<String>, FactError> {
         self.facts.query(q)
+    }
+    fn query_replay_universe(&self, entity: &str) -> Option<BTreeMap<String, Json>> {
+        self.facts.query_replay_universe(entity)
     }
     fn field(&self, entity: &str, id: &str, field: &str) -> Result<Json, FactError> {
         self.facts.field(entity, id, field)
@@ -4144,6 +4174,7 @@ pub(crate) fn evaluate_read_inner(
     provider: Option<&dyn EvaluationFacts>,
     current: bool,
     nested_bindings: bool,
+    retain_failed_query_universe: bool,
 ) -> (Map<String, Json>, bool) {
     let mut problems = Vec::new();
     let req = parse_read_request(current, request, &mut problems);
@@ -4333,6 +4364,8 @@ pub(crate) fn evaluate_read_inner(
     );
     if current {
         ev.query_universe = Some(&snapshot.universe);
+    } else {
+        ev.retain_failed_query_universe = retain_failed_query_universe;
     }
     if nested_bindings {
         ev.parent_bindings = Some(&vals);

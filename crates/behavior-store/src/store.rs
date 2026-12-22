@@ -966,6 +966,21 @@ impl<B: Backend + ?Sized> EvaluationFacts for StoreFacts<'_, B> {
         }
         Ok(out)
     }
+    fn query_replay_universe(&self, entity: &str) -> Option<BTreeMap<String, Json>> {
+        self.backend
+            .keys_at(entity, self.position)
+            .ok()?
+            .into_iter()
+            .map(|key| {
+                let row = self
+                    .backend
+                    .version_at(&key, self.position)
+                    .ok()
+                    .flatten()?;
+                Some((key.id, row.value))
+            })
+            .collect()
+    }
     /// One version read for the whole entity (feature 010, research R8).
     fn entity(&self, entity: &str, id: &str) -> Result<Json, FactError> {
         self.backend
@@ -1071,6 +1086,16 @@ impl<B: Backend> EvaluationFacts for SnapshotFacts<'_, B> {
     }
     fn query(&self, q: &QueryRequest<'_>) -> Result<Vec<String>, FactError> {
         self.snapshot.query(q)
+    }
+    fn query_replay_universe(&self, entity: &str) -> Option<BTreeMap<String, Json>> {
+        Some(
+            self.snapshot
+                .values
+                .iter()
+                .filter(|(key, _)| key.entity == entity)
+                .map(|(key, value)| (key.id.clone(), value.clone()))
+                .collect(),
+        )
     }
     fn entity(&self, entity: &str, id: &str) -> Result<Json, FactError> {
         self.snapshot

@@ -153,3 +153,51 @@ fn a_record_of_another_store_or_state_is_reported() {
     r["value"] = json!(9);
     assert!(!s.replay_read(&lab(), &r.to_string()).unwrap().matches);
 }
+
+#[test]
+fn legacy_store_query_membership_overflow_replays_without_the_original_store() {
+    let module = behavior_core::admit(&common::read(
+        &common::fixtures().join("reads/modules/overflowing_membership.json"),
+    ))
+    .unwrap();
+    let store = Store::create(
+        InMemoryBackend::new(),
+        &module,
+        genesis_for(
+            &module,
+            EvidencePolicy::none(),
+            vec![
+                SeedEntity {
+                    entity: "E".into(),
+                    value: json!({"id":"a","x":i64::MAX - 1,"y":0,"active":true}),
+                },
+                SeedEntity {
+                    entity: "E".into(),
+                    value: json!({"id":"z","x":i64::MAX,"y":0,"active":true}),
+                },
+            ],
+        ),
+    )
+    .unwrap();
+    let read = store
+        .read(
+            &module,
+            &ReadSource::Declared("probe".into()),
+            &bind(&[]),
+            &json!({}),
+            &json!({}),
+            None,
+        )
+        .unwrap();
+    let record = read.record.to_json_string();
+    assert_eq!(read.record.as_json()["result"], "EVALUATION_ERROR");
+    let replayed = behavior_core::read::replay_read(&module, &record);
+    assert!(replayed.matches, "{:?}", replayed.diff);
+    assert!(store.replay_read(&module, &record).unwrap().matches);
+
+    let archived = common::read(
+        &common::fixtures().join("reads/archived/overflowing_membership_legacy_store.json"),
+    );
+    let archived_replay = store.replay_read(&module, &archived).unwrap();
+    assert!(archived_replay.matches, "{:?}", archived_replay.diff);
+}

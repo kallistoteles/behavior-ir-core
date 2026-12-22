@@ -87,6 +87,7 @@ pub fn execute_read_replay_with(
         Some(facts),
         profile.format(),
         profile.nested_bindings,
+        profile.retain_failed_query_universe,
     ))
 }
 
@@ -163,6 +164,7 @@ enum RecordedReadKind {
 pub struct ReadReplayProfile {
     kind: RecordedReadKind,
     nested_bindings: bool,
+    retain_failed_query_universe: bool,
     behavior: crate::semantic::types::Hash,
     module_profile: crate::semantic::types::SemanticProfile,
     module_representation: String,
@@ -184,6 +186,9 @@ impl ReadReplayProfile {
         Ok(Self {
             kind,
             nested_bindings: uses_nested_bindings(stored)?,
+            // Earlier legacy records can reproduce against their Store history
+            // while carrying no universe. Replay preserves their evidence shape.
+            retain_failed_query_universe: stored["facts"]["universe"].is_array(),
             behavior: *module.hash(),
             module_profile: module.semantic_profile(),
             module_representation: serialize::to_wire_json(module),
@@ -347,6 +352,7 @@ fn reproduce_prepared_read(
         None,
         prepared.profile.format(),
         prepared.profile.nested_bindings,
+        prepared.profile.retain_failed_query_universe,
     );
     let comparison = compare_prepared_read_replay(prepared, &replayed);
     if !comparison.matches {
@@ -399,6 +405,7 @@ pub fn execute_prepared_read_replay_with(
         Some(facts),
         prepared.profile.format(),
         prepared.profile.nested_bindings,
+        prepared.profile.retain_failed_query_universe,
     ))
 }
 
@@ -658,6 +665,7 @@ fn run(
             READ_RECORD_FORMAT
         },
         true,
+        true,
     )
 }
 
@@ -668,12 +676,20 @@ fn run_version(
     provider: Option<&dyn EvaluationFacts>,
     format: &str,
     nested_bindings: bool,
+    retain_failed_query_universe: bool,
 ) -> ReadExecution {
     let current = format == READ_RECORD_V2;
     let (identity, fields, used_nested_bindings) = match resolve(module, source) {
         Some(r) => {
-            let (fields, used_nested_bindings) =
-                evaluate_read_inner(module, r, request, provider, current, nested_bindings);
+            let (fields, used_nested_bindings) = evaluate_read_inner(
+                module,
+                r,
+                request,
+                provider,
+                current,
+                nested_bindings,
+                retain_failed_query_universe,
+            );
             (read_identity(r), fields, used_nested_bindings)
         }
         None => {
