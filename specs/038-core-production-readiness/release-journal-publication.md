@@ -623,6 +623,41 @@ deployment-device qualification remain open.
 
 [Historical field queries, compiler projection and proofs](evidence/release-integration-preview-field-history/manifest.json)
 
+## Shared field-index buckets on the exact v0.17.0 preview
+
+Rows with the same encoded value share an index bucket for their
+entity type and field. The compiled updater stores the encoded
+value and the offset of the row's open interval. Creation starts
+with empty maps. Appending saves the position of the appended
+entry. Closing updates the saved entry in the matching bucket
+and removes only the original row's locator.
+
+The locator model proves that every saved offset identifies its
+row's open interval and that every open interval has exactly that
+locator. Updates to one row preserve the other rows in its bucket,
+including when a value changes and later returns. For any ordered
+sequence of projected field updates, querying the interval index
+equals directly applying all updates through the requested
+position. This argument uses the ordinary map and vector
+semantics, complete scalar projections and the accepted
+repository's ordered updates.
+
+Both Journal formats repeated a sixteen-event history with rows
+moving into and out of shared buckets, creation, retirement, and
+two migrations. The independent expected snapshots matched the
+resident field and reference answers in 39,780 comparisons.
+Fresh processes matched another 4,420 comparisons and preserved
+the complete saved Journal inventories. The repeats produced the
+same receipts and files.
+
+The fresh kernel rechecked 19 theorem roots. The controls rejected
+using a neighboring compiled offset, replacing the index during
+equivalent creation, saving an incorrect model locator, supplying
+an invalid proof, and losing a neighboring row in a verified
+receipt. Whole-source P5 and physical-device qualification remain open.
+
+[Shared-bucket evidence and verifier](evidence/release-integration-preview-field-locators/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and

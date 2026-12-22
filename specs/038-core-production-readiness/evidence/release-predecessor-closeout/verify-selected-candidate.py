@@ -576,6 +576,26 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_field_history_result["production_qualification"],
             "Versioned preview field history evidence differs")
 
+    preview_field_locators, preview_field_locators_manifest = open_packet(
+        evidence, work, "release-integration-preview-field-locators", "preview-field-locators.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_field_locators_result = json_check(preview_field_locators, "review.py", ".")
+    require(preview_field_locators_result == preview_field_locators_manifest["verification"]
+            and preview_field_locators_result["preview"] == release_preview
+            and all(binding(preview_field_locators / excerpt) == binding(preview_field_history / excerpt)
+                    for excerpt in ("version.mir.txt", "drop.mir.txt", "removal.mir.txt"))
+            and preview_field_locators_result["projection"]["compiler_bodies"] == 5
+            and preview_field_locators_result["kernel"]["checked_roots"] == 19
+            and preview_field_locators_result["control_wrong_compiled_offset_rejected"]
+            and set(preview_field_locators_result["native"]["profiles"]) == {"legacy", "v2"}
+            and all(profile["resident_query_comparisons"] == 19890
+                    and profile["fresh_query_comparisons"] == 2210
+                    for profile in preview_field_locators_result["native"]["profiles"].values())
+            and preview_field_locators_result["whole_source_correspondence"] == "open"
+            and not preview_field_locators_result["production_qualification"],
+            "Versioned preview field locator evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -688,6 +708,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_deployment_review": deployment_rehearsal_result,
         "versioned_preview_execution_coverage": preview_inventory_result,
         "versioned_preview_field_history": preview_field_history_result,
+        "versioned_preview_field_locators": preview_field_locators_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],
