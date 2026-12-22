@@ -537,6 +537,32 @@ and physical device qualification remain open.
 
 [Fresh-publication certificate and native receipts](evidence/release-integration-preview-fresh-publication/manifest.json)
 
+## Serialized Journal publication on the exact v0.17.0 preview
+
+Ten process races used the archived Journal harness and the preview's
+deployment libraries. Both workers prepared against the same parent.
+Each race published one successor. A new process recovered the
+original reply and preserved both command occurrences in each case.
+The complete Journal inventories matched before and after restart.
+
+Each visible successor had one successful rename in its trace.
+The publishing process completed the staging file and directory syncs
+around that rename while holding the exclusive writer lock. The
+reopening process completed the original event's file and directory
+syncs under its writer lock and issued no new successor rename.
+These observations use diagnostic ext4 volumes.
+
+The packaged compiler capture binds the lock, refresh, reader and
+writer order. Lean checked 23 control-flow properties and six serial
+repository laws. Under exclusive access and exact refresh, a visible
+first publication makes a second attempt from the same parent stale.
+This includes an earlier attempt with an uncertain acknowledgement.
+The first visible successor remains authoritative through the second
+attempt under the repository premises. Physical device qualification
+and full P5 correspondence remain open.
+
+[Serialized publication proof and process traces](evidence/release-integration-preview-serialized-publication/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
