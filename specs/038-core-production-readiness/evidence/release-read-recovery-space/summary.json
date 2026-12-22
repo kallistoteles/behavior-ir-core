@@ -1,0 +1,28 @@
+{
+  "controls_refused": [
+    "incorrect syscall error",
+    "incorrect event visibility"
+  ],
+  "deployment_device_evidence": false,
+  "initial_lock_and_genesis_cases": true,
+  "prior_archived_results_matched": true,
+  "profiles": {
+    "host": {
+      "capacity_exhaustion_cases": 14,
+      "exact_retries_and_fresh_recovery": true,
+      "inode_exhaustion_cases": 7,
+      "partial_staging_writes": 5
+    },
+    "musl": {
+      "capacity_exhaustion_cases": 14,
+      "exact_retries_and_fresh_recovery": true,
+      "inode_exhaustion_cases": 7,
+      "partial_staging_writes": 5
+    }
+  },
+  "source": {
+    "commit": "955b86227d2c04a648a508381511807786dc9631",
+    "tree": "ff8b5e69251ffc5ff1ff109e066347286261b53f"
+  },
+  "test_filesystem": "private bounded Linux tmpfs"
+}

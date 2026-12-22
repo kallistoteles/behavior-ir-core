@@ -998,3 +998,32 @@ confirm the writer and reopening barriers under the exclusive lock. This
 binds the scoped proof and these native results to the shipped source.
 Complete native P5 and P8 correspondence and physical interruption on the
 intended device remain open. [Compiler, kernel and native evidence](evidence/release-read-recovery-journal-publication/journal-publication.tar.xz) · [Summary](evidence/release-read-recovery-journal-publication/summary.json)
+
+## Storage exhaustion on the read-recovery preview
+
+On both the host and Linux musl builds of commit
+`955b86227d2c04a648a508381511807786dc9631`, the 14 archived kernel
+ENOSPC cases reproduced the original replies, histories and Journal
+inventories. Five cases per build completed a partial staging write
+before the kernel refused the next write. Three cases per build
+exercised failed delivery after the applicable publication.
+
+Each build also passed seven new cases in a private tmpfs limited to
+64 inodes, with data blocks available at the time of failure. Two
+cases exercised initial writer-lock creation and genesis staging.
+The other five exercised staging recovery support for actions,
+noncommitting observations and migrations, and staging action and
+migration events after support was already retained.
+
+The kernel traces locate the error at the corresponding write or
+file creation. An event-stage failure retained the exact earlier
+support, and no event appeared before retry. After resources became
+available, the same operation completed and a fresh process recovered
+the exact original result without appending. The offline checks refused
+an incorrect syscall error and an incorrect publication status.
+
+This is kernel capacity and process recovery evidence on bounded test
+filesystems. The intended ext4 device still requires its physical
+interruption qualification, and complete native P5 and P8 remain open.
+
+[Reproduction archive](evidence/release-read-recovery-space/storage-exhaustion.tar.xz) · [Verification summary](evidence/release-read-recovery-space/summary.json) · [Checksums](evidence/release-read-recovery-space/SHA256SUMS)
