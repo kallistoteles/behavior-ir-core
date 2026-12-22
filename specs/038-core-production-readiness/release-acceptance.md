@@ -135,6 +135,12 @@ The current endpoint also ran both large frozen workloads on two guest
 ext4 volumes with matched CPU placement and exact original products.
 [Paired diagnostic timings](release-candidate.md#matched-guest-ext4-volumes-on-the-read-recovery-preview)
 
+A dedicated trace of the same endpoint verified six measured sync calls
+per operation. Both Journal and response-file syncs contribute to the
+guest latency tail. The untraced 256-object runs reached 82.31 and
+79.38 ms p95 with exact frozen products and recovery.
+[Current synchronization timing](release-candidate.md#synchronization-on-the-read-recovery-preview)
+
 The current native builds preserved accepted action and migration replies
 through failed reads and final flushes. Continued work required the
 current history checks.

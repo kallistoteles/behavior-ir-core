@@ -1815,3 +1815,38 @@ of filesystem load and underlying device scheduling. The intended-host
 campaign remains the production latency gate.
 
 [Measured summary](evidence/release-read-recovery-ext4-pair/summary.json) · [Raw samples and reproduction archive](evidence/release-read-recovery-ext4-pair/ext4-pair.tar.xz) · [Checksums](evidence/release-read-recovery-ext4-pair/SHA256SUMS)
+
+## Synchronization on the read-recovery preview
+
+The exact release endpoint completed both frozen 256-object workloads
+on guest ext4 with the worker on CPU 4 and the controllers on CPUs 6
+and 7. The four trials matched all 3,008 frozen products, 544 complete
+observations and four fresh-process recoveries without an append.
+
+| Prior events | Untraced p95 (ms) | Traced p95 (ms) | Six syncs median in the other 121 / slowest seven (ms) | Commit outside its syncs median in the other 121 / slowest seven (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 82.31 | 89.88 | 19.71 / 44.23 | 31.36 / 31.74 |
+| 128 | 79.38 | 93.14 | 20.56 / 49.14 | 30.48 / 31.00 |
+
+Within each traced trial the slowest operations waited longer in both the
+four Journal syncs and the two response syncs. The transition file and
+response file syncs accounted for the largest median increases. The
+support, transition and response document sizes each varied by less than
+half a percent across the measured operations. Their separate file and
+directory syncs occurred in the expected order. The audit reread between
+operations had its own two syncs outside the measured interval.
+
+| Observed category subtracted from each traced timing row | Remaining p95 with eight prior events (ms) | With 128 prior events (ms) |
+| --- | ---: | ---: |
+| Support file and directory | 78.53 | 83.44 |
+| Transition file and directory | 75.77 | 81.00 |
+| Response file and directory | 76.05 | 82.23 |
+| All four Journal syncs | 63.39 | 70.79 |
+| All six syncs | 52.12 | 50.13 |
+
+These subtractions rank the measured elapsed times. They do not predict
+the timings or durability of a different write protocol. The elapsed
+sync time includes scheduling and storage delays in this guest. The
+five frozen trials and the interruption run on the intended device
+remain the production gates.
+[Timing and replay packet](evidence/release-read-recovery-sync-timing/sync-timing.tar.xz) · [Measured summary](evidence/release-read-recovery-sync-timing/summary.json)
