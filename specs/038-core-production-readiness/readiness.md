@@ -69,6 +69,10 @@ five timed trials passed 65 ms p95. All original products and recovery
 outcomes matched. Use the kit bound to this exact preview for its
 intended-host run. [Versioned guest rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) · [Versioned kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
 
+The repeat after disk cleanup also passed two of five trials. The
+three 256-object trials measured 76.34–92.99 ms p95. All original
+products and restart checks matched. [Repeat guest rehearsal](release-candidate.md#frozen-guest-rehearsal-after-storage-cleanup)
+
 ## Earlier guest latency comparisons
 
 The historical comparison below covers the preceding runtime tree. [Latest guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)

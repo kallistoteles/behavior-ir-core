@@ -1302,6 +1302,36 @@ storage, including the device interruption checks.
 
 [Guest campaign receipts](evidence/release-integration-preview-guest/manifest.json) · [Versioned kit](#frozen-deployment-workload-for-the-versioned-preview)
 
+## Frozen guest rehearsal after storage cleanup
+
+The exact v0.17.0 endpoint repeated all five trials on the same guest
+ext4 volume and CPU placement after 2.69 GB of incomplete Git downloads
+was removed. The frozen workload and 65 ms p95 target were identical.
+
+| Frozen timed trial | Earlier guest p95 | Repeat guest p95 | Repeat gate |
+| --- | ---: | ---: | --- |
+| 2 objects, 8 events | 36.750 ms | 51.062 ms | Pass |
+| 256 objects, 8 events | 99.702 ms | 92.991 ms | Miss |
+| 2 objects, 128 events | 41.494 ms | 56.063 ms | Pass |
+| 256 objects, 128 events | 90.967 ms | 76.336 ms | Miss |
+| 256 objects, 8 events again | 79.859 ms | 77.099 ms | Miss |
+
+The repeat passed two of five timed trials. It matched 3,721 original
+products and 682 complete observations. Six fresh resident restarts
+and 16 lifecycle prefix recoveries returned the exact reply and left
+the Journal inventory intact. The saved-run review and a separate
+recomputation from the compressed archive agreed.
+
+In the first 256-object, eight-event trial, median preparation was
+13.03 ms for the other 121 operations and 13.25 ms for the slowest
+seven. The per-operation sum of commit with recovery and delivery
+had medians of 52.92 ms and 85.66 ms for those groups. The
+repeat still places most of the tail in publication and delivery on
+this guest. Qualify the exact preview on the intended deployment host
+and storage before choosing a performance change.
+
+[Repeat guest campaign](evidence/release-integration-preview-guest-cleanup/guest-campaign.tar.xz) · [Artifact manifest](evidence/release-integration-preview-guest-cleanup/manifest.json)
+
 ## Persistent storage and the preview latency tail
 
 The exact v0.17.0 resident endpoint repeated the frozen 256-object,
