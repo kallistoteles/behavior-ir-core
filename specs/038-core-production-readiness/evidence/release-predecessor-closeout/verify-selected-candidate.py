@@ -306,6 +306,26 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and load(preview / "selected-release-manifest.json") == release_manifest,
             "Release integration preview differs or was recorded as production qualification")
 
+    preview_kit, preview_kit_manifest = open_packet(
+        evidence, work, "release-integration-deployment-preview", "deployment-preview.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    preview_kit_result = json_check(preview_kit, "verify_preview_kit.py", ".", str(root))
+    release_preview = {key: preview_result["preview"][key] for key in ("commit", "tree")}
+    require(preview_kit_result == preview_kit_manifest["verification"]
+            and preview_kit_result["preview"] == release_preview
+            and not preview_kit_result["production_qualification"],
+            "Versioned deployment preview differs or was recorded as production qualification")
+
+    native_coverage, native_coverage_manifest = open_packet(
+        evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    native_coverage_result = json_check(native_coverage, "verify_published.py", ".")
+    require(native_coverage_result == native_coverage_manifest["verification"] and
+            binding(native_coverage / "catalog.json.gz") == binding(root / "coverage-release-candidate.json.gz"),
+            "Native coverage differs from the selected catalog")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -375,6 +395,11 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "selected_migration_composition": {key: composition_result[key] for key in
                                            ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
         "release_integration_preview": preview_result,
+        "versioned_deployment_preview": {key: preview_kit_result[key] for key in
+                                        ("preview", "endpoint", "p95_limit_ns", "product_comparison",
+                                         "changed_target_refused", "production_qualification")},
+        "selected_native_coverage": {key: native_coverage_result[key] for key in
+                                     ("test_results", "mapped_sources", "catalog_sources", "families")},
         "guest_worker_placement": {
             "p95_ns": [row["p95_ns"] for row in placement["trials"]],
             "placement_screen_met": placement["placement_screen_met"],

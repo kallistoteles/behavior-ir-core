@@ -1,0 +1,169 @@
+{
+  "archive": {
+    "bytes": 323344,
+    "sha256": "dc6c892b414858ec6b72146ea8339a8470a10dfe8009334b6a566780eb87325f"
+  },
+  "files": {
+    "README-native.md": {
+      "bytes": 718,
+      "sha256": "58d1f58d94d7fc425f3900cb3625c05ed5df9ddea4b56d8fd2217686fecdc327"
+    },
+    "cargo.txt": {
+      "bytes": 36,
+      "sha256": "9950bbb2d5c3417b1a068f0e81f6d3cac991a363193bdf2a22d447f5acf8b503"
+    },
+    "catalog.json.gz": {
+      "bytes": 284597,
+      "sha256": "28d748321174751f245001b7b6344e6ff9a0a3d61e6ead630f9103dd8d02349b"
+    },
+    "cli-comparison.json": {
+      "bytes": 457703,
+      "sha256": "da0ecfd64bf606cb041018bcb867ed16377607377d82c781bde6f5dcdd41623e"
+    },
+    "consumer-test-results.txt": {
+      "bytes": 2920,
+      "sha256": "046d7d47d312e6d4067fad916ca08ce0ce21babb4c162ab5ac017f8e1aca99e3"
+    },
+    "consumer.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "consumer.llvm.json": {
+      "bytes": 40501,
+      "sha256": "e23f6687199ddc07f7e9f4781f1315e29d6dc501344285f5294f6be7443060b9"
+    },
+    "core_unit.llvm.json": {
+      "bytes": 19221,
+      "sha256": "4868c20b8ec1b4831d0242851198bada3a3d5ab66a4f41f388733e5dd0055d75"
+    },
+    "coverage.py": {
+      "bytes": 8208,
+      "sha256": "597191b4a710c79e8e5f55e0439b8f5de9be97c617c233b015d876f064764156"
+    },
+    "isolated-core-unit.stdout": {
+      "bytes": 4532,
+      "sha256": "6d16444ec8b21cbe8c375c5094ecae52c8a4faa57c22b6a94e60c2a35130fae9"
+    },
+    "native-verification.json": {
+      "bytes": 2540,
+      "sha256": "7b913f57450553743e23a1f8e4374ed85edd3f3359d0eec5ad97091e75fb7d33"
+    },
+    "public_corpus.llvm.json": {
+      "bytes": 38774,
+      "sha256": "da38e83272a01fc43a2dda2656a494efaae28a71aec2b84b12ca3d1bfaed48a6"
+    },
+    "results.json": {
+      "bytes": 107249,
+      "sha256": "e5f11e8b561c11439e5e7fb7935ac973777875c0bcb0f8615f36b4bdb6385442"
+    },
+    "run-native.sh": {
+      "bytes": 1653,
+      "sha256": "8b10a021d1af619be4dcc79d23b4014480c7682a6ce6e95a53b054334b828680"
+    },
+    "rustc.txt": {
+      "bytes": 196,
+      "sha256": "778fbc643a806f0dd123c056e66201d7e8a56a61928ec0a33171be8d6c2d5a37"
+    },
+    "source-path.txt": {
+      "bytes": 114,
+      "sha256": "a92ce7c4c30f2b210a25c5a125720394487aa16e57eba07c80c5d29f7d677de8"
+    },
+    "source.txt": {
+      "bytes": 82,
+      "sha256": "08983e99efd1c7d5eb7f476891af85d5f0b18a5693c4b6dcf8d74645cf002f44"
+    },
+    "verify_published.py": {
+      "bytes": 3345,
+      "sha256": "5fb137ef01ee8434ae0afef1275ab5d3506e28fbd04e85f996896d52318072cf"
+    },
+    "workspace-test-results.txt": {
+      "bytes": 21319,
+      "sha256": "9eed2bff98582e006a7c5162e11d237506275555ced0b5937761ef7c70a9c987"
+    },
+    "workspace.exit": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "workspace.llvm.json": {
+      "bytes": 40579,
+      "sha256": "efa304e46a0ae6ac48e1211bf208e02a3cf74a083e543e789dbd9acb5b8c409e"
+    }
+  },
+  "source": {
+    "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
+    "tree": "b22a1ce389bca34605a6e798ed94f186453a5ad5"
+  },
+  "verification": {
+    "catalog_sources": 71,
+    "exact_cases": 433,
+    "families": 15,
+    "mapped_sources": {
+      "consumer": 69,
+      "core_unit": 33,
+      "public_corpus": 69,
+      "workspace": 69
+    },
+    "replays": 122,
+    "side_records": 2,
+    "sources_without_executed_regions": {
+      "consumer": [
+        "crates/behavior-core/src/testing.rs",
+        "crates/behavior-store/src/store/incremental/candidate.rs",
+        "crates/behavior-verify/src/reads.rs"
+      ],
+      "core_unit": [
+        "crates/behavior-core/src/intent.rs",
+        "crates/behavior-core/src/lib.rs",
+        "crates/behavior-core/src/migration/admit.rs",
+        "crates/behavior-core/src/migration/apply.rs",
+        "crates/behavior-core/src/migration/mod.rs",
+        "crates/behavior-core/src/migration/wire.rs",
+        "crates/behavior-core/src/testing.rs"
+      ],
+      "public_corpus": [
+        "crates/behavior-core/src/builder.rs",
+        "crates/behavior-core/src/eval/prepared.rs",
+        "crates/behavior-core/src/testing.rs",
+        "crates/behavior-store/src/commands.rs",
+        "crates/behavior-store/src/conformance.rs",
+        "crates/behavior-store/src/conformance/creation.rs",
+        "crates/behavior-store/src/documents.rs",
+        "crates/behavior-store/src/documents/candidate_memo.rs",
+        "crates/behavior-store/src/journal.rs",
+        "crates/behavior-store/src/lib.rs",
+        "crates/behavior-store/src/memory.rs",
+        "crates/behavior-store/src/muhash.rs",
+        "crates/behavior-store/src/recovery.rs",
+        "crates/behavior-store/src/replay.rs",
+        "crates/behavior-store/src/store.rs",
+        "crates/behavior-store/src/store/incremental/candidate.rs",
+        "crates/behavior-store/src/store/incremental/dependency.rs",
+        "crates/behavior-store/src/store/incremental/mod.rs",
+        "crates/behavior-store/src/store/initialization.rs",
+        "crates/behavior-store/src/store/replay_evidence.rs",
+        "crates/behavior-store/src/store/session.rs",
+        "crates/behavior-store/src/store/session/migration.rs",
+        "crates/behavior-verify/src/cache.rs",
+        "crates/behavior-verify/src/governance.rs",
+        "crates/behavior-verify/src/governance/semantic_proof.rs",
+        "crates/behavior-verify/src/governance/trusted.rs",
+        "crates/behavior-verify/src/governance/trusted/bundle_evidence.rs"
+      ],
+      "workspace": []
+    },
+    "test_results": {
+      "consumer": {
+        "failed": 0,
+        "ignored": 0,
+        "passed": 143,
+        "summaries": 31
+      },
+      "workspace": {
+        "failed": 0,
+        "ignored": 29,
+        "passed": 1798,
+        "summaries": 226
+      }
+    }
+  }
+}

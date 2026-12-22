@@ -1140,6 +1140,23 @@ continues to identify the host kit and the recorded readiness decision.
 
 [Preview patch and evidence](evidence/release-main-integration-preview/integration-preview.tar.xz) · [Artifact manifest](evidence/release-main-integration-preview/manifest.json)
 
+## Frozen deployment workload for the versioned preview
+
+The 0.17.0 integration preview has its own release-profile endpoint and
+portable deployment kit. The kit preserves the original 65 ms p95 target,
+the exact LegacySync products, the order of the five measured trials,
+and the 1, 8, 32 and 128 operation restart prefixes. It reuses the same
+frozen expected products and checks the new endpoint and package identities.
+
+The guest comparison ran the smoke fixture and the five resident cells
+for fidelity. It matched 3,721 original products and 682 complete
+observations, and six fresh processes recovered the original responses
+without appending. The production campaign still runs on the intended
+host and dedicated ext4 test volume. The archive includes the host
+capture and run commands.
+
+[Portable preview deployment kit and guest evidence](evidence/release-integration-deployment-preview/deployment-preview.tar.xz) · [Artifact manifest](evidence/release-integration-deployment-preview/manifest.json)
+
 ## Finish the production release
 
 Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree

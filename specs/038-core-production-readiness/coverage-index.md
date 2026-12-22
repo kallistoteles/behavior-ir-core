@@ -49,6 +49,22 @@ applicable source proofs remain open under T016 and T047.
 
 [Callable and case records](evidence/release-selected-execution-coverage/public-coverage.tar.xz) · [Artifact manifest](evidence/release-selected-execution-coverage/manifest.json)
 
+## Native execution coverage on the selected source
+
+The instrumented selected-source workspace suite passed 1,798 tests,
+and its external consumer suite passed 143. The selected coverage
+exports map 69 cataloged source files in the workspace suite, 33 in
+the separately collected Core unit suite, and 69 in the external
+consumer suite. The 433 frozen public cases retain their exact
+output comparison.
+
+The archive retains per-file and per-family metrics for each run,
+with the native and public evidence still bound to the selected source
+and catalog. Complete observable comparisons and corresponding source
+proofs for every construct remain required by T016 and T047.
+
+[Selected native coverage archive](evidence/release-selected-native-coverage/native-coverage.tar.xz) · [Artifact manifest](evidence/release-selected-native-coverage/manifest.json)
+
 ## Execution coverage of the frozen candidate
 
 The instrumented build reproduced all 433 original CLI cases, 122

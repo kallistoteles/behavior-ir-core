@@ -43,7 +43,7 @@ left the Journal inventory intact. [Selected-source lifecycle matrix](release-de
 3. Close the remaining actual-source relations and have the exact package,
    correspondence and deployment results independently accepted together.
 4. Qualify the final versioned commit, then use the ordinary main branch
-   and annotated release tag workflow. [Main integration preview](release-candidate.md#main-integration-preview-for-the-next-release)
+   and annotated release tag workflow. [Main integration preview](release-candidate.md#main-integration-preview-for-the-next-release) · [Versioned deployment kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
 
 [Qualification kit](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
 
@@ -106,7 +106,7 @@ test results, snapshot recovery, the recorded ext4 interruption
 and disk-full results, the controlled lifecycle matrix, the [selected
 public coverage](coverage-index.md#public-callable-coverage-on-the-selected-source),
 the cross-profile and approved migration checks, the main integration
-preview, and the worker placement comparison.
+preview and its deployment kit, and the worker placement comparison.
 
 Pass `--dist /path/to/candidate/dist` to compare an extracted
 distribution. Pass `--lean /path/to/lean` to recheck the 138
