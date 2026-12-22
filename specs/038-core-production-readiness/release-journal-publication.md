@@ -1027,3 +1027,31 @@ filesystems. The intended ext4 device still requires its physical
 interruption qualification, and complete native P5 and P8 remain open.
 
 [Reproduction archive](evidence/release-read-recovery-space/storage-exhaustion.tar.xz) · [Verification summary](evidence/release-read-recovery-space/summary.json) · [Checksums](evidence/release-read-recovery-space/SHA256SUMS)
+
+## Archived interruption recovery on the read-recovery preview
+
+The host and Linux musl builds of commit
+`955b86227d2c04a648a508381511807786dc9631` reproduced the expected recovery
+on all 280 original ext4 images. The controller matched each entire image
+to its archived digest before ext4 journal recovery. Each native build
+then recovered from its own copy of the extracted Journal and matched the
+original result and authoritative file bytes.
+
+| Workload | Complete block prefixes | Incomplete-write images | Parent alone | Support alone | Accepted event |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Action | 34 | 0 | 16 | 16 | 2 |
+| Legacy migration | 34 | 48 | 40 | 40 | 2 |
+| V2 migration | 34 | 48 | 40 | 40 | 2 |
+| Migration with approval | 34 | 48 | 40 | 40 | 2 |
+
+Each support-only case retried once and reached the original result.
+The accepted cases recovered the original response with no append.
+The two builds also matched all 102 results from the separate archived
+guest rehearsal. The offline receipt check refused an incorrect image
+digest and a missing native result.
+
+These results cover the recorded write sequences and the archived
+incomplete-write selections. Physical interruption on the intended
+device and full P5 and P8 correspondence remain open.
+
+[Summary](evidence/release-read-recovery-block-cuts/summary.json) · [Separate guest rehearsal](evidence/release-read-recovery-block-cuts/separate-rehearsal.json) · [Reproduction archive](evidence/release-read-recovery-block-cuts/archived-recovery.tar.xz) · [Checksums](evidence/release-read-recovery-block-cuts/SHA256SUMS)
