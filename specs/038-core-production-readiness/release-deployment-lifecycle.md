@@ -762,3 +762,39 @@ volumes. Intended-device interruption and whole-source correspondence
 remain release requirements.
 
 [Versioned upgrade and restore evidence](evidence/release-integration-preview-upgrade/manifest.json)
+
+## Restart and migration recovery on the read-recovery preview
+
+The endpoint built from `955b86227d2c04a648a508381511807786dc9631` recovered the original
+reply at all 16 checkpoints in the full guest ext4 campaign. The review
+compared the exact history, Journal file inventory and file contents to
+the frozen originals before and after each restart. A separate review
+refused a copied checkpoint with missing recovery support and refused
+the diagnostic profile as deployment evidence.
+
+| Objects | Initial events | After 1 | After 8 | After 32 | After 128 |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 2 | 8 | 0.056 s | 0.084 s | 0.177 s | 0.556 s |
+| 256 | 8 | 1.210 s | 1.595 s | 3.085 s | 9.254 s |
+| 2 | 128 | 0.634 s | 0.566 s | 0.662 s | 1.061 s |
+| 256 | 128 | 8.963 s | 9.263 s | 10.995 s | 19.988 s |
+
+Each duration is one native process recovery at the specified prefix.
+The receipts also retain establishment time, cumulative operation time,
+sampled memory and Journal storage. The five resident latency trials
+retain their original 2-of-5 result at 65 ms p95.
+
+Both the host and Linux musl builds reproduced the complete archived
+migration results byte for byte. Across wire 0.4 through 0.8, each run
+replayed four migrations and recovered 16 original replies. It retained
+both command occurrences and refused missing migration material at
+position five. The approval-required case also retained the original
+approval after an injected support-directory sync error. A new process
+on a separate guest ext4 filesystem recovered it and continued to the
+same tenth event. The fourteen final Journal files matched exactly.
+
+The results cover the tested P4–P8 routes and process recovery on the
+guest. The intended device interruption and the complete native
+correspondence remain open.
+
+[Prefix review](evidence/release-read-recovery-lifecycle/guest-prefixes.json) · [Migration checks](evidence/release-read-recovery-lifecycle/migration-checks.json) · [Reproduction archive](evidence/release-read-recovery-lifecycle/recovery-composition.tar.xz) · [Checksums](evidence/release-read-recovery-lifecycle/SHA256SUMS)

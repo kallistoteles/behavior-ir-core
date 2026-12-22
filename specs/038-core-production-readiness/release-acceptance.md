@@ -109,6 +109,12 @@ A complete canonical check also passed all 13 quality gates and five
 release stages in one invocation. Its four distribution files match
 the published corrected preview. [Canonical release check](release-candidate.md#full-canonical-check-of-the-corrected-preview)
 
+The current endpoint recovered the exact original response and Journal
+at all 16 process checkpoints. Both current builds reproduced the two
+archived migration and continuation campaigns. The deployment verifier
+refused the diagnostic host profile.
+[Current lifecycle and migration evidence](release-deployment-lifecycle.md#restart-and-migration-recovery-on-the-read-recovery-preview)
+
 ## Remaining work for release
 
 Use the [current review package](evidence/release-legacy-read-recovery/preview-package.tar.xz) and attach the intended deployment results.

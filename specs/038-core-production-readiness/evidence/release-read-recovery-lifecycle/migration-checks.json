@@ -1,0 +1,98 @@
+{
+  "baseline_source": {
+    "commit": "5d4e3c5a577e9419ea7337163afbbe7a9889e3ef",
+    "tree": "3071b6b162bee496eb075737a2b9c31be7c64d3d"
+  },
+  "campaigns": {
+    "approved-migration-continuation": {
+      "host": {
+        "checks": {
+          "events_in_final_history": 10,
+          "failed_final_flushes": 8,
+          "fresh_replays_through_new_action": 2,
+          "identical_final_journal_files": 14,
+          "partial_sink_writes": 8,
+          "recovered_migrations_with_original_approval": 4,
+          "refusals_of_stale_expected_head": 2,
+          "support_directory_sync_errors": 1
+        },
+        "result": {
+          "bytes": 8812452,
+          "sha256": "94fe5a556979183bd1b2b7792c0ba9841809654770d7098fd1b28b69b7916114"
+        }
+      },
+      "musl": {
+        "checks": {
+          "events_in_final_history": 10,
+          "failed_final_flushes": 8,
+          "fresh_replays_through_new_action": 2,
+          "identical_final_journal_files": 14,
+          "partial_sink_writes": 8,
+          "recovered_migrations_with_original_approval": 4,
+          "refusals_of_stale_expected_head": 2,
+          "support_directory_sync_errors": 1
+        },
+        "result": {
+          "bytes": 8812452,
+          "sha256": "94fe5a556979183bd1b2b7792c0ba9841809654770d7098fd1b28b69b7916114"
+        }
+      }
+    },
+    "profile-migration-chain": {
+      "host": {
+        "checks": {
+          "events": 9,
+          "exact_command_occurrences": 2,
+          "exact_recovered_replies": 16,
+          "flush_failures": 16,
+          "historical_deliveries_without_continuation": 8,
+          "missing_migration_refusal_position": 5,
+          "schema_migrations": 4,
+          "short_write_failures": 16,
+          "unchanged_original_journal_files": 27,
+          "wire_versions": [
+            "0.4",
+            "0.5",
+            "0.6",
+            "0.7",
+            "0.8"
+          ]
+        },
+        "result": {
+          "bytes": 323322,
+          "sha256": "d3b150f2d17497eb8a7f00ece97f71d25700785f2bb498f25b8b7c179fbf0dfa"
+        }
+      },
+      "musl": {
+        "checks": {
+          "events": 9,
+          "exact_command_occurrences": 2,
+          "exact_recovered_replies": 16,
+          "flush_failures": 16,
+          "historical_deliveries_without_continuation": 8,
+          "missing_migration_refusal_position": 5,
+          "schema_migrations": 4,
+          "short_write_failures": 16,
+          "unchanged_original_journal_files": 27,
+          "wire_versions": [
+            "0.4",
+            "0.5",
+            "0.6",
+            "0.7",
+            "0.8"
+          ]
+        },
+        "result": {
+          "bytes": 323322,
+          "sha256": "d3b150f2d17497eb8a7f00ece97f71d25700785f2bb498f25b8b7c179fbf0dfa"
+        }
+      }
+    }
+  },
+  "guest_only": true,
+  "source": {
+    "commit": "955b86227d2c04a648a508381511807786dc9631",
+    "tree": "ff8b5e69251ffc5ff1ff109e066347286261b53f"
+  },
+  "truncation_refused_in_both_campaigns": true
+}
