@@ -345,3 +345,32 @@ supplied sink. Complete P6 and P8 correspondence, the physical
 storage premises, and production qualification remain open.
 
 [Packaged delivery and subsequent preparation evidence](evidence/release-integration-preview-delivery-composition/manifest.json)
+
+## Journal advancement during Session preparation on the v0.17.0 preview
+
+A second native Journal writer advanced the exact head at the first state
+read of an invocation. The reader had already begun preparation at the
+established parent. The earlier compiled check covers the initial and
+final head comparisons. The native schedule now exercises the window
+between them with a real publication.
+
+The packaged-library probe ran 36 schedules across decoded requests, raw
+documents and capability intents in the legacy and CommandIntents
+profiles. Twelve stable controls preserved the original allowed or
+refused observation. The 24 advancing schedules all returned
+`SESSION_HISTORY_MOVED` and quarantined the old Session with no published
+operation of its own. Twelve of those successors had identical state
+content to the parent. Six of those were v0.8 command-only events with one
+recorded command intent each.
+
+A new process checked the independently expected complete head, then
+reproduced the exact observation and diagnostics for the request at that
+head. Each reopen preserved the entire Journal file inventory. The 36
+schedules reproduced byte for byte. The verifier rejected an incorrect
+refusal receipt.
+
+These schedules cover an interleaving in P4 and P8 for two selected
+program profiles. The complete native admission, recovery and
+composition relations and deployment-device qualification remain open.
+
+[Reproduction archive](evidence/release-integration-preview-prepare-race/preview-prepare-race.tar.xz) · [Artifact manifest](evidence/release-integration-preview-prepare-race/manifest.json)

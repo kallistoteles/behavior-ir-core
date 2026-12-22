@@ -511,6 +511,23 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_delivery_composition_result["production_qualification"],
             "Versioned preview delivery composition evidence differs")
 
+    prepare_race, prepare_race_manifest = open_packet(
+        evidence, work, "release-integration-preview-prepare-race", "preview-prepare-race.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    prepare_race_result = json_check(prepare_race, "review.py", ".")
+    require(prepare_race_result == prepare_race_manifest["verification"]
+            and prepare_race_result["preview"] == release_preview
+            and prepare_race_result["packaged_executable"] == preview_delivery_composition_result["packaged_executable"]
+            and prepare_race_result["native"]["schedules"] == 36
+            and prepare_race_result["native"]["same_state_writer_refusals"] == 12
+            and prepare_race_result["native"]["changed_state_writer_refusals"] == 12
+            and prepare_race_result["native"]["command_only_writer_refusals"] == 6
+            and prepare_race_result["native"]["fresh_process_reestablishments"] == 36
+            and prepare_race_result["whole_source_correspondence"] == "open"
+            and not prepare_race_result["production_qualification"],
+            "Versioned preview concurrent Session preparation evidence differs")
+
     preview_storage_latency, preview_storage_latency_manifest = open_packet(
         evidence, work, "release-integration-preview-storage-latency", "preview-storage-latency.tar.xz",
         "manifest.json", ("preview",), release_preview,
@@ -807,6 +824,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_serialized_publication": preview_serialized_publication_result,
         "versioned_preview_resident_barrier": preview_resident_barrier_result,
         "versioned_preview_delivery_composition": preview_delivery_composition_result,
+        "versioned_preview_prepare_race": prepare_race_result,
         "versioned_preview_storage_latency": preview_storage_latency_result,
         "versioned_preview_deployment_review": deployment_rehearsal_result,
         "versioned_preview_execution_coverage": preview_inventory_result,
