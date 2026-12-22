@@ -923,6 +923,32 @@ the corrected source. Whole-language representation, recursive
 semantics and the remaining verified-reuse correspondence stay open.
 [Reproduction archive](evidence/release-frozen-language-correspondence/frozen-language-correspondence.tar.xz) · [Artifact manifest](evidence/release-frozen-language-correspondence/frozen-language-correspondence.json)
 
+## Language correspondence on the packaged preview
+
+The v0.17.0 package capture accounts for all 75 entries from the earlier
+eleven language and reuse proof packages. Seventy-two excerpts match byte
+for byte and two differ only in compiler source coordinates. The remaining
+record reproducer matches its corrected counterpart. The branch checker
+confirms both prepared and ordinary evaluation paths reach the full
+original-record comparison before returning success.
+
+Fresh Lean kernels checked 99 statements. The native route checkers
+rejected all 31 retained controls. The exact packaged CLI also reproduced
+the complete original output and exit status in all 1,139 public cases.
+
+| Corpus | Exact outcomes |
+| --- | ---: |
+| Checked integer arithmetic and sums | 550 |
+| Exact rounding | 306 |
+| Query membership | 207 |
+| Selective evaluation and observations | 76 |
+
+The compiled evidence covers the selected expressions, numeric operations,
+read paths and reuse decisions under their recorded premises. The full
+language and reuse relations for P1–P3 remain open.
+
+[Packaged language evidence](evidence/release-integration-preview-language/manifest.json)
+
 ## Derived values and their observed reads
 
 The Core evaluator memoizes a derived value and its local reads under

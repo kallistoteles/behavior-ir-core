@@ -369,6 +369,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not replay_dependencies_result["production_qualification"],
             "Packaged replay dependency correspondence evidence differs")
 
+    preview_language, preview_language_manifest = open_packet(
+        evidence, work, "release-integration-preview-language", "preview-language.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_language_result = json_check(preview_language, "review-language.py", ".", str(evidence))
+    require(preview_language_result == preview_language_manifest["verification"]
+            and preview_language_result["preview"] == release_preview
+            and preview_language_result["archived_entries"] == 75
+            and preview_language_result["whole_source_correspondence"] == "open"
+            and not preview_language_result["production_qualification"],
+            "Packaged language correspondence evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -470,6 +482,14 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
         "versioned_preview_correspondence": correspondence_result,
+        "versioned_preview_language": {
+            "preview": preview_language_result["preview"],
+            "archived_entries": preview_language_result["archived_entries"],
+            "comparison_totals": preview_language_result["comparison_totals"],
+            "checked_lean_roots": preview_language_result["checked_lean_roots"],
+            "complete_public_observations": preview_language_result["complete_public_observations"],
+            "whole_source_correspondence": preview_language_result["whole_source_correspondence"],
+        },
         "versioned_preview_replay_dependencies": {
             "preview": replay_dependencies_result["preview"],
             "archived_entries": replay_dependencies_result["archived_entries"],

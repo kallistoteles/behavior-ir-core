@@ -1,19 +1,20 @@
 # Core release acceptance
 
-**Production release remains on hold.** The selected package and kit use
-`3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`. All 13 quality gates
-and five release stages passed. A clean checkout restored the exact source
-and reproduced the four distribution files byte for byte. The rebuilt CLI
-matched 433 frozen comparisons. [Selected package](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) · [Clean rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json)
+**Production release remains on hold.** The v0.17.0 preview is
+`57a6f053087b26e554daf79c4617479dbc2022bc`, tree
+`acf696bfce094e11b2af31ffe2f3fb80326d4efc`. It passed all 13 quality gates
+and five release stages. The exact build reproduced all four distribution
+files. The matching deployment kit passed all original product and
+process recovery checks on the diagnostic ext4 guest. Two of five
+timed trials met the 65 ms p95 target.
+[Exact preview check](release-candidate.md#full-release-check-on-the-versioned-preview) ·
+[Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview)
 
-The selected ext4 guest rehearsal matched all original products and
-recoveries. Two of five trials met the latency limit. [Selected deployment kit and guest report](release-candidate.md#deployment-kit-for-the-exact-predecessor-check-candidate)
-
-The rows below cite source-bound results for the selected candidate and
-the recorded predecessors. The fixture-corrected predecessor
-`02936f349569b0e466331d2ed6f23a57bb824734` has a separately reproduced package and kernel
-storage-full recovery evidence. The earlier runtime tree and archived
-replay evidence retain their recorded identities. [Predecessor release and rebuild](release-candidate.md#rebuild-the-fixture-corrected-candidate) · [Storage-full recovery](release-journal-publication.md#recovery-when-the-filesystem-is-full) · [Earlier replay correction](release-conformance.md#archived-commandintents-uniqueness-replay)
+The earlier selected package at `3c5e126609f2c3785505667619fb3a4cffbfa5df`
+remains the qualification baseline for the archived experiments. The
+requirements below retain the source identities of those reports. The
+v0.17.0 package now has exact-source [language and reuse checks](release-conformance.md#language-correspondence-on-the-packaged-preview)
+and [replay dependency checks](release-candidate.md#replay-dependency-correspondence-for-the-packaged-preview).
 
 ## Functional requirements
 
@@ -39,8 +40,8 @@ replay evidence retain their recorded identities. [Predecessor release and rebui
 | Criterion | Verdict on the frozen candidate | Required evidence |
 |---|---|---|
 | SC-001 Whole supported surface | Open | Per-construct complete comparison and applicable closed P1–P8 roots on the shipped tree. [Inventory](coverage-index.md) · [Root obligations](contracts/correspondence.md) |
-| SC-002 Canonical quality and compatibility | Passed on the selected candidate | All 13 canonical gates passed, including 1,798 workspace tests and 143 external consumer tests. The fresh exact rebuild matched all four distribution files and 433 frozen public CLI cases. [Candidate record](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Independent rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) |
+| SC-002 Canonical quality and compatibility | Passed on the v0.17.0 preview and the selected predecessor | All 13 canonical gates passed, including 1,798 workspace tests and 143 external consumer tests. The fresh exact rebuild matched all four distribution files and 433 frozen public CLI cases. [Candidate record](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Independent rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) |
 | SC-003 Interruption, concurrency and exact retry | Open | Complete declared schedule coverage and device interruption qualification under the advertised storage premises. The competing-process trials each published one event and recovered its original response and command occurrences exactly. Frozen native recovery also matched all 34 archived action block cuts. The migration replay matched 164 archived images across the two Journal formats. The approval-required fixture matched another 82 images. [Required approval](release-journal-publication.md#migration-with-required-approval) · [Approval-required restore and continuation](release-deployment-lifecycle.md#continuing-after-recovery-of-a-migration-that-required-approval) · [Migration images](release-journal-publication.md#archived-migration-images-in-both-journal-formats) · [Block-cut replay](release-journal-publication.md#archived-ext4-block-cuts-on-the-frozen-candidate) [Competing Session processes](release-journal-publication.md#competing-session-processes) · [Shared action and migration recovery ID](release-journal-publication.md#one-recovery-id-across-different-operation-kinds) · [Observation support interruption](release-journal-publication.md#noncommitting-observation-support-across-io-and-process-failures) · [Journal advancement during delivery](release-session-restart.md#journal-advancement-during-delivery) · [Repeated support barriers](release-journal-publication.md#completing-a-retained-support-barrier-on-retry) · [Predecessor barrier before successor publication](release-journal-publication.md#completing-the-predecessor-barrier-before-the-next-write) · [Backup and restore rehearsal](release-deployment-lifecycle.md#quiesced-backup-and-recovery-on-another-ext4-volume) · [Device receipt review](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
 | SC-004 Discriminating controls | Open | Exact-source controls for every required correspondence and composition boundary. The published subsets include changed dependencies, old heads, checked receipts and inconsistent timing. [Dependency controls](release-dependency-closure.md) · [Recovery controls](release-session-restart.md#recovery-through-delivery) · [Corrected-source restart authority](release-session-restart.md#recovery-authority-after-restart-on-the-corrected-candidate) · [Host review controls](release-host-review.md) |
-| SC-005 p95 ≤ 65 ms per frozen resident cell | Two of five selected-candidate guest trials passed. The three 256-object trials measured 70.769 to 77.055 ms p95. [Source-bound guest matrix](readiness.md#release-closeout) · [Paired staging-sync comparison](release-candidate.md#matched-staged-file-synchronization-comparison) | Run all five measured trials on the intended supported host with eight warmups and 128 samples per trial. Preserve earlier guest misses and report establishment and recovery separately. [Frozen inputs](inputs/performance.json) · [Independent review of a saved campaign](release-candidate.md#review-an-existing-campaign) |
+| SC-005 p95 ≤ 65 ms per frozen resident cell | Two of five v0.17.0 guest trials passed. The three 256-object trials measured 79.86 to 99.70 ms p95. [Versioned guest rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Run all five measured trials on the intended supported host with eight warmups and 128 samples per trial. Preserve earlier guest misses and report establishment and recovery separately. [Frozen inputs](inputs/performance.json) · [Independent review of a saved campaign](release-candidate.md#review-an-existing-campaign) |
 | SC-006 Independent reproduction | Open | Fresh native quality and the full locked Nix release check completed. Independent end-to-end validation of the final source, proofs, deployment assumptions and original outcomes remains open. [Candidate restore and package verification](release-candidate.md#reproduce-the-candidate) · [Consolidated release review](release-candidate.md#run-the-consolidated-release-review) · [Latest evidence review](evidence/release-frozen-review/README.md) · [Pinned evidence reproduction](release-candidate.md#reproduce-the-pinned-release-evidence) |
