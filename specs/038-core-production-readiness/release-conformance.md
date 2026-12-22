@@ -265,6 +265,37 @@ P6.
 [Manifest](evidence/release-selective-evaluation/selective-evaluation.json) ·
 [Verifier](evidence/release-selective-evaluation/verify-selective-evaluation.py)
 
+## Independent transition comparison on the corrected package
+
+The exact corrected Linux musl CLI matched the independent
+`Core038.Transitions` evaluator on 60 typed action fixtures across
+wire versions 0.4–0.8. The comparison covers status, resulting rows,
+exact published changes, lifecycle products, command payload
+multiplicity, 124 ordered trace steps and the diagnostic code and
+location at the first refusal. The packaged CLI also replayed all
+60 complete original records successfully.
+
+The native subject probe supplies the admitted command emission
+order and expression identities before evaluation. In two cases
+admission orders emissions differently from the source list.
+The independent evaluator consumes the admitted order and predicts
+the complete selected execution trace. Command results are compared
+as a bag with multiplicity. For all 21 arithmetic failures the
+diagnostic projection checks the actual failing expression's
+location. In ten of those cases the public reason locates the
+enclosing check and the original node identifies the inner failure.
+
+The 32 original independent model checks passed in Lean 4.30.0
+after three proof-only compatibility adjustments. Three changed
+native fixtures independently detect a changed write, a different
+first overflow and an omitted duplicate command. The experiment
+proves finite conformance for the recorded projection, with
+normalized admission and the bound input as premises. Complete
+P2 correspondence, independent admission and exact encoding of the
+other original observations remain open.
+
+[Reproduction archive](evidence/release-corrected-independent-transition/independent-transition.tar.xz) · [Manifest](evidence/release-corrected-independent-transition/manifest.json)
+
 ## Query predicates and resulting-state membership
 
 The frozen evaluator evaluates the left query first and, if it
