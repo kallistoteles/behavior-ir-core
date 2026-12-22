@@ -15,6 +15,7 @@ import tempfile
 
 SCOPE = Path(__file__).resolve().parents[2]
 LIMIT = 65_000_000
+PREVIEW_FULL_PACKET = "release-integration-preview-full-check"
 ASSETS = {"SHA256SUMS", "behavior-0.16.0-x86_64-linux-musl",
           "behavior-conformance-0.16.0.tar.gz", "release-manifest.json"}
 GATES = ("cargo fmt", "clippy", "cargo test", "prepared state work", "incremental validation work",
@@ -53,6 +54,13 @@ def required_status(directory, filename, status):
     require(int((directory / filename).read_text()) == status, f"Unexpected status for {filename}")
 
 
+def check_distribution(dist, expected):
+    names = {item.name for item in expected.iterdir()}
+    require({item.name for item in dist.iterdir()} == names, "Unexpected external distribution inventory")
+    for name in sorted(names):
+        require(binding(dist / name) == binding(expected / name), f"External asset differs: {name}")
+
+
 def check_package(directory, manifest, subject, dist):
     trace = (directory / "release.log").read_text().splitlines()
     original_gates = [line.removeprefix("gates: ") for line in trace if line.startswith("gates: ")]
@@ -76,10 +84,8 @@ def check_package(directory, manifest, subject, dist):
             "Unexpected distribution inventory")
     for path, digest in manifest["asset_hashes"].items():
         require(binding(directory / path)["sha256"] == digest, f"Packaged asset differs: {path}")
-    if dist:
-        require({item.name for item in dist.iterdir()} == ASSETS, "Unexpected external distribution inventory")
-        for name in ASSETS:
-            require(binding(dist / name) == binding(directory / "dist" / name), f"External asset differs: {name}")
+    if dist is not None:
+        check_distribution(dist, directory / "dist")
     release = load(directory / "dist/release-manifest.json")
     require(release["commit"] == subject["commit"], "Packaged executable uses another source")
     return release
@@ -679,7 +685,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             "Preview proof transport differs or overstates its correspondence scope")
 
     preview_full, preview_full_manifest = open_packet(
-        evidence, work, "release-integration-preview-full-check", "full-release-check.tar.xz",
+        evidence, work, PREVIEW_FULL_PACKET, "full-release-check.tar.xz",
         "manifest.json", ("source",), subject,
     )
     preview_full_result = json_check(
@@ -896,7 +902,7 @@ def run(root, dist=None, lean=None, inspect_images=False):
         extract(rebuild_root / rebuild["archive"]["file"], rebuild["archive"], restored)
         guest_manifest = load(root / guest_reference["manifest"])
         extract(root / guest_reference["archive"], guest_manifest["archive"], guest)
-        release_manifest = check_package(pack, published, subject, dist)
+        release_manifest = check_package(pack, published, subject, None)
         require(release_manifest == load(root / selection["release_manifest"]["path"]), "Deployment kit uses another release manifest")
         matches = check_rebuild(restored, rebuild, published, subject)
         replay = check_guest(guest, subject, verified)
@@ -917,6 +923,16 @@ def run(root, dist=None, lean=None, inspect_images=False):
                 published["asset_hashes"]["dist/behavior-0.16.0-x86_64-linux-musl"],
                 "Consumer tested a different distribution executable")
         full_check = check_full_release(evidence, work, subject, published, release_manifest)
+        if dist is not None:
+            preview = supplemental["versioned_preview_full_release"]["preview"]
+            checked_distributions = {
+                subject["commit"]: pack / "dist",
+                preview["commit"]: work / PREVIEW_FULL_PACKET / "dist",
+            }
+            commit = load(dist / "release-manifest.json")["commit"]
+            require(isinstance(commit, str) and commit in checked_distributions,
+                    "External distribution uses an unverified source")
+            check_distribution(dist, checked_distributions[commit])
     return {
         "decision": "hold", "source": subject, "endpoint": verified["endpoint"],
         "canonical_quality_gates": published["canonical_release_gates"],
@@ -937,7 +953,7 @@ def run(root, dist=None, lean=None, inspect_images=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--dist", type=Path, help="optionally compare an extracted candidate distribution")
+    parser.add_argument("--dist", type=Path, help="compare the extracted preview or archived candidate distribution")
     parser.add_argument("--lean", type=Path, help="optionally recheck the scoped proof with Lean 4.30.0")
     parser.add_argument("--inspect-images", action="store_true",
                         help="also replay ext4 journals with e2fsprogs on scratch images")

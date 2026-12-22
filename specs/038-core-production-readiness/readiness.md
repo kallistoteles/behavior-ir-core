@@ -23,8 +23,15 @@ and controlled guest results. [Earlier package](release-candidate.md#package-wit
 ## Release closeout
 
 Use the v0.17.0 preview and its matching kit for the intended-host run.
-The kit measures the complete LegacySync operation, verifies the original
-products and checks recovery. [Versioned kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
+The [downloadable deployment kit](evidence/release-integration-deployment-preview/deployment-preview.tar.xz)
+measures the complete LegacySync operation, verifies the original products
+and checks recovery. Check the [archive digest](evidence/release-integration-deployment-preview/manifest.json)
+before extraction. For a fresh host, the Nix runtime paths are in
+`qualification-kit/nix-runtime-paths.txt` inside the nested
+`qualification-kit.tar.xz` under `staging/`. Realise those paths from the
+approved Nix cache or store, then follow the outer `DEPLOYMENT.md`. The
+timing run needs a dedicated ext4 test volume with 20 GiB available.
+Keep the independently captured host profile beside the run directory.
 
 The guest results for the selected predecessor remain available for comparison.
 
@@ -127,13 +134,20 @@ preview, its deployment kit, its [scoped source proofs](release-candidate.md#sco
 and its [full release check](release-candidate.md#full-release-check-on-the-versioned-preview),
 and the worker placement comparison.
 
-Pass `--dist /path/to/candidate/dist` to compare an extracted
-distribution. Pass `--lean /path/to/lean` to recheck the 138
+Pass `--dist /path/to/dist` to compare all four files in an extracted
+v0.17.0 preview or archived v0.16.0 distribution. The audit uses the
+release manifest's commit to select the matching checked build.
+Pass `--lean /path/to/lean` to recheck the 138
 scoped predecessor, prepared-row, migration and invocation statements with
 Lean 4.30.0. Pass `--inspect-images` to reconstruct the 102
 guest ext4 prefixes with `e2fsck` and inspect their files with
 `debugfs`. The basic audit needs Python 3.11 or later. These
 additional checks use scratch files.
+
+To include new host results in the same review, supply
+`--deployment CAMPAIGN EXPECTED_PROFILE` and
+`--device-evidence DEVICE_EVIDENCE`. Use the separate profile saved before
+the timing run and the output from the device capture kit.
 
 Exit 2 means the evidence verified and the production decision remains on
 hold. Exit 1 means evidence verification failed. Closing the release still
