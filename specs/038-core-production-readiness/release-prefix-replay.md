@@ -719,3 +719,37 @@ second reports the specific event position. Two independent probe
 processes returned identical receipts.
 
 [Reproduction archive](evidence/release-establishment-archive-reads/establishment-archive-reads.tar.xz) · [Manifest](evidence/release-establishment-archive-reads/manifest.json)
+
+## Historical replay after a legacy source relocation
+
+The tagged v0.12.0 Store accepted two actions with the same behavior
+identity. A source rename between actions changed the filename retained
+by the original 0.6 decision records. The v0.17.0 preview replayed the
+data and each single-event interval with its original source. It refused
+the two-event Session prefix with either source under the shared
+behavior-version key.
+
+The correction adds optional exact record entries to the existing
+historical module map. Use the event's `HistoryRef::record` with the
+`record:` prefix. The ordinary behavior-version entry remains the
+default. Each action still goes through data integrity checking, complete
+historical evaluation, and exact comparison of the archived evidence.
+
+The rebuilt candidate established the mixed-source history using either
+version as the default with the other supplied for its exact event. It
+also established using two exact event entries. Four incomplete or
+incorrect source selections were refused. Journal files kept their
+original bytes. The new regression passed on the candidate and failed
+on the packaged preview at the recorded source-location difference.
+Using the corrected Linux musl libraries, a Session then appended a
+new event and reproduced the ordinary Store's exact event and reply.
+A separate process recovered the original response without appending.
+
+The candidate passed all 13 canonical quality gates and all five
+release stages. The script gate was rerun on the same source with the
+pinned ripgrep binary after the first invocation could not locate it.
+The rebound device collector reproduced and reviewed
+11 saved recovery cases using the corrected native libraries. Host latency, physical interruption recovery, whole
+P1–P8 correspondence and independent acceptance remain open.
+
+[Reviewed source](https://github.com/kallistoteles/behavior-ir-core/tree/a654a15ee016754f1afd7bb98ba1cdd66a923f5b) · [Reproduction archive](evidence/release-legacy-source-relocation/legacy-source-relocation.tar.xz) · [Manifest](evidence/release-legacy-source-relocation/manifest.json)

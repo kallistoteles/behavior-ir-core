@@ -1,17 +1,17 @@
 # Current production-readiness assessment
 
-**Production release remains on hold.** The release candidate is the v0.17.0
-preview at `57a6f053087b26e554daf79c4617479dbc2022bc`, tree
-`acf696bfce094e11b2af31ffe2f3fb80326d4efc`. Use the
+**Production release remains on hold.** The corrected v0.17.0 preview is
+`a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
+`2e757a4734527cc6aaefed97de7172d145b59fc4`. Use the
 [release acceptance matrix](release-acceptance.md) and
 [task ledger](tasks.md) for the complete requirements.
 
-| Release gate | Verified on the v0.17.0 preview | Remaining decision evidence |
+| Release gate | Verified evidence | Remaining decision evidence |
 | --- | --- | --- |
-| Quality and compatibility | All 13 canonical gates and five release stages passed. A fresh exact build matched the four distribution files. The published Behavior consumer passed its paired Python and full workflow suites against the preview. [Exact preview build](release-candidate.md#full-release-check-on-the-versioned-preview) · [Downstream consumer](release-conformance.md#consumer-compatibility-on-the-exact-v0170-preview) | Reproduce final quality and correspondence checks for the approved release tree. |
-| Resident latency and lifecycle | Two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
-| Storage interruption | The preview has guest ext4 interruption and disk-full evidence. The portable collector reproduced 11 recovery cases and saved the actual native replies. [Guest interruption checks](release-journal-publication.md#guest-interruption-recovery-on-the-exact-v0170-preview) · [Device capture kit](release-journal-publication.md#capture-recovery-on-the-intended-device) | Qualify interrupted publication and exact recovery on the intended device. |
-| Independent acceptance | The source-bound preview evidence can be reproduced through the consolidated audit. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
+| Quality and compatibility | The corrected source passed all 13 canonical gates, five release stages and the legacy source-relocation regression. [Exact results](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation) | Retain the package and verify the full release evidence independently. |
+| Resident latency and lifecycle | On the original preview, two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
+| Storage interruption | The corrected source's collector matched all 11 native recovery rehearsals. [Device kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) | Qualify actual interruption on the intended device and retain the independent receipts. |
+| Independent acceptance | The consolidated audit reproduces the original preview's scoped evidence. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
 
 The earlier qualification baseline at `3c5e126609f2c3785505667619fb3a4cffbfa5df`
 retains its own package, latency results and recovery evidence.
@@ -22,16 +22,13 @@ and controlled guest results. [Earlier package](release-candidate.md#package-wit
 
 ## Release closeout
 
-Use the v0.17.0 preview and its matching kit for the intended-host run.
-The [downloadable deployment kit](evidence/release-integration-deployment-preview/deployment-preview.tar.xz)
-measures the complete LegacySync operation, verifies the original products
-and checks recovery. Check the [archive digest](evidence/release-integration-deployment-preview/manifest.json)
-before extraction. For a fresh host, the Nix runtime paths are in
-`qualification-kit/nix-runtime-paths.txt` inside the nested
-`qualification-kit.tar.xz` under `staging/`. Realise those paths from the
-approved Nix cache or store, then follow the outer `DEPLOYMENT.md`. The
-timing run needs a dedicated ext4 test volume with 20 GiB available.
-Keep the independently captured host profile beside the run directory.
+Use the corrected build's
+[deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
+for the intended-host run. Verify the archive using the
+[manifest](evidence/release-legacy-source-relocation/manifest.json) and follow its
+`DEPLOYMENT.md`. The timing run needs a dedicated ext4 test volume
+with 20 GiB available. Keep the separately captured host profile beside
+the result directories.
 
 The guest results for the selected predecessor remain available for comparison.
 

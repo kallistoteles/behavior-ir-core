@@ -1,33 +1,37 @@
 # Core release acceptance
 
-**Production release remains on hold.** The v0.17.0 preview is
-`57a6f053087b26e554daf79c4617479dbc2022bc`, tree
-`acf696bfce094e11b2af31ffe2f3fb80326d4efc`. It passed all 13 quality gates
-and five release stages. The exact build reproduced all four distribution
-files. The matching deployment kit passed all original product and
-process recovery checks on the diagnostic ext4 guest. Two of five
-timed trials met the 65 ms p95 target in both guest campaigns.
-[Exact preview check](release-candidate.md#full-release-check-on-the-versioned-preview) ·
-[Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview)
+**Production release remains on hold.** The corrected v0.17.0 preview
+is `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
+`2e757a4734527cc6aaefed97de7172d145b59fc4`. It passed all 13 quality gates
+and five release stages. The rebound kit reproduced the exact smoke
+observations and original restart response. The original preview's
+guest timings remain available for comparison.
+[Corrected source and build](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation) ·
+[Deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
 
 The earlier selected package at `3c5e126609f2c3785505667619fb3a4cffbfa5df`
 remains the qualification baseline for the archived experiments. The
 requirements below retain the source identities of those reports. The
-v0.17.0 package now has exact-source [language and reuse checks](release-conformance.md#language-correspondence-on-the-packaged-preview)
+original v0.17.0 preview has source-bound [language and reuse checks](release-conformance.md#language-correspondence-on-the-packaged-preview)
 and [replay dependency checks](release-candidate.md#replay-dependency-correspondence-for-the-packaged-preview).
+
+The archived preview has a historical source-relocation compatibility
+gap. The corrected candidate at `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`
+passed the regression and the canonical release check. Its matching
+deployment kit retains the same frozen inputs and checks. [Legacy history reproduction](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation)
 
 ## Remaining work for release
 
 1. Run the five frozen trials on the intended deployment host and
    filesystem. Each trial must meet 65 ms p95. Run the interruption
    procedure on the intended storage device and compare recovered
-   original results. [Host campaign](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Portable recovery capture](release-journal-publication.md#capture-recovery-on-the-intended-device)
+   original results. [Host campaign](evidence/release-legacy-source-relocation/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Portable recovery capture](release-journal-publication.md#capture-recovery-on-the-intended-device)
 2. Close P1–P8 on the exact shipped tree, including the remaining
    correspondence and physical storage premises. [Correspondence requirements](contracts/correspondence.md)
 3. Reproduce the final build and qualification independently and record
    acceptance before merging or tagging the release. [Release review](release-candidate.md#run-the-consolidated-release-review)
 
-Run the intended-host campaign with the packaged preview to determine
+Run the intended-host campaign with the corrected build to determine
 whether any further performance changes are needed. The guest comparison keeps the
 same endpoint and observations and locates the latency tail in commit and
 delivery on persistent storage. [Preview storage comparison](release-candidate.md#persistent-storage-and-the-preview-latency-tail)
@@ -64,8 +68,8 @@ each read recovered. [Archive read and retry cases](release-prefix-replay.md#ses
 | Criterion | Verdict on the frozen candidate | Required evidence |
 |---|---|---|
 | SC-001 Whole supported surface | Open | Per-construct complete comparison and applicable closed P1–P8 roots on the shipped tree. [Inventory](coverage-index.md) · [Root obligations](contracts/correspondence.md) |
-| SC-002 Canonical quality and compatibility | Passed on the v0.17.0 preview and the selected predecessor | All 13 canonical gates passed, including 1,798 workspace tests and 143 external consumer tests. The fresh exact rebuild matched all four distribution files and 433 frozen public CLI cases. [Candidate record](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Independent rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) |
+| SC-002 Canonical quality and compatibility | Passed on the corrected candidate | All 13 canonical gates and the new historical replay regression passed on the corrected source. The earlier preview and predecessor also passed their canonical checks. The corrected package's four distribution files matched the preceding build of the same commit byte for byte. [Candidate record](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Independent rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) |
 | SC-003 Interruption, concurrency and exact retry | Open | Complete declared schedule coverage and device interruption qualification under the advertised storage premises. The competing-process trials each published one event and recovered its original response and command occurrences exactly. Frozen native recovery also matched all 34 archived action block cuts. The migration replay matched 164 archived images across the two Journal formats. The approval-required fixture matched another 82 images. [Required approval](release-journal-publication.md#migration-with-required-approval) · [Approval-required restore and continuation](release-deployment-lifecycle.md#continuing-after-recovery-of-a-migration-that-required-approval) · [Migration images](release-journal-publication.md#archived-migration-images-in-both-journal-formats) · [Block-cut replay](release-journal-publication.md#archived-ext4-block-cuts-on-the-frozen-candidate) [Competing Session processes](release-journal-publication.md#competing-session-processes) · [Shared action and migration recovery ID](release-journal-publication.md#one-recovery-id-across-different-operation-kinds) · [Observation support interruption](release-journal-publication.md#noncommitting-observation-support-across-io-and-process-failures) · [Journal advancement during delivery](release-session-restart.md#journal-advancement-during-delivery) · [Repeated support barriers](release-journal-publication.md#completing-a-retained-support-barrier-on-retry) · [Predecessor barrier before successor publication](release-journal-publication.md#completing-the-predecessor-barrier-before-the-next-write) · [Backup and restore on the exact preview](release-deployment-lifecycle.md#upgrade-and-backup-restore-on-the-exact-v0170-preview) · [Device receipt review](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
 | SC-004 Discriminating controls | Open | Exact-source controls for every required correspondence and composition boundary. The published subsets include changed dependencies, old heads, checked receipts and inconsistent timing. [Dependency controls](release-dependency-closure.md) · [Recovery controls](release-session-restart.md#recovery-through-delivery) · [Corrected-source restart authority](release-session-restart.md#recovery-authority-after-restart-on-the-corrected-candidate) · [Host review controls](release-host-review.md) |
-| SC-005 p95 ≤ 65 ms per frozen resident cell | Two of five v0.17.0 guest trials passed in each campaign. In the repeat, the three 256-object trials measured 92.99, 76.34 and 77.10 ms p95. [First guest rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) · [Repeat guest rehearsal](release-candidate.md#frozen-guest-rehearsal-after-storage-cleanup) | Run all five measured trials on the intended supported host with eight warmups and 128 samples per trial. Preserve earlier guest misses and report establishment and recovery separately. [Frozen inputs](inputs/performance.json) · [Independent review of a saved campaign](release-candidate.md#review-an-existing-campaign) |
+| SC-005 p95 ≤ 65 ms per frozen resident cell | On the original v0.17.0 preview, two of five guest trials passed in each campaign. In the repeat, the three 256-object trials measured 92.99, 76.34 and 77.10 ms p95. [First guest rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) · [Repeat guest rehearsal](release-candidate.md#frozen-guest-rehearsal-after-storage-cleanup) | Run all five measured trials on the intended supported host with eight warmups and 128 samples per trial. Preserve earlier guest misses and report establishment and recovery separately. [Frozen inputs](inputs/performance.json) · [Independent review of a saved campaign](release-candidate.md#review-an-existing-campaign) |
 | SC-006 Independent reproduction | Open | Fresh native quality and the full locked Nix release check completed. Independent end-to-end validation of the final source, proofs, deployment assumptions and original outcomes remains open. [Candidate restore and package verification](release-candidate.md#reproduce-the-candidate) · [Consolidated release review](release-candidate.md#run-the-consolidated-release-review) · [Latest evidence review](evidence/release-frozen-review/README.md) · [Pinned evidence reproduction](release-candidate.md#reproduce-the-pinned-release-evidence) |
