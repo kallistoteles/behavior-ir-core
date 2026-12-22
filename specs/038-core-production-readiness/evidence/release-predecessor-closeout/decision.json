@@ -233,6 +233,131 @@
       },
       "production_qualification": false
     },
+    "versioned_preview_correspondence": {
+      "distribution_match": true,
+      "fresh_scoped_lean_roots": {
+        "admission_dispatch": 10,
+        "prefix_model": 4
+      },
+      "instrumented_executable": {
+        "bytes": 6654528,
+        "sha256": "100145a2fc40048be66cd76d1c0c9381e75ee36af0b110c47c3a5700e912032d"
+      },
+      "lean_version": "Lean (version 4.36.0-rc2, x86_64-unknown-linux-gnu, commit b35cb10cf2ced51a2fd1880cfdbf75c71ab7a35a, Release)",
+      "packaged_executable": {
+        "bytes": 7036696,
+        "sha256": "df6763c795df56e1b051cbd25c0db407eb348f0d81adbd4f41fe3a831efe2c86"
+      },
+      "preview": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      },
+      "production_qualification": false,
+      "recompiled_executable": {
+        "bytes": 7036696,
+        "sha256": "df6763c795df56e1b051cbd25c0db407eb348f0d81adbd4f41fe3a831efe2c86"
+      },
+      "scopes": {
+        "actions": {
+          "exact_probe_cases": 7,
+          "package": {
+            "captured": 2,
+            "different": [],
+            "exact": [
+              "run_transition",
+              "run_transition::{closure#0}"
+            ]
+          },
+          "release": {
+            "captured": 2,
+            "different": [],
+            "exact": [
+              "run_transition",
+              "run_transition::{closure#0}"
+            ]
+          }
+        },
+        "admission": {
+          "package": {
+            "captured": 8,
+            "different": [],
+            "exact": [
+              "admit",
+              "admit_wire",
+              "decode_module",
+              "decode_strict_command_module",
+              "features",
+              "find_module_decoder",
+              "finish",
+              "validate_wire_profile"
+            ]
+          },
+          "release": {
+            "captured": 8,
+            "different": [],
+            "exact": [
+              "admit",
+              "admit_wire",
+              "decode_module",
+              "decode_strict_command_module",
+              "features",
+              "find_module_decoder",
+              "finish",
+              "validate_wire_profile"
+            ]
+          }
+        },
+        "prefix": {
+          "legacy_policy_exact": {
+            "package": true,
+            "release": true
+          },
+          "package": {
+            "captured": 14,
+            "different": [
+              "replay_behavior_with",
+              "replay_data"
+            ],
+            "exact": [
+              "audit_legacy",
+              "audit_legacy::{closure#1}",
+              "audit_legacy::{closure#2}",
+              "audit_legacy::{closure#3}",
+              "diverged",
+              "integrity_failure",
+              "ok",
+              "positions",
+              "positions::{closure#0}",
+              "replay_data::{closure#0}",
+              "transitions",
+              "validate_range"
+            ]
+          },
+          "release": {
+            "captured": 14,
+            "different": [
+              "replay_behavior_with",
+              "replay_data"
+            ],
+            "exact": [
+              "audit_legacy",
+              "audit_legacy::{closure#1}",
+              "audit_legacy::{closure#2}",
+              "audit_legacy::{closure#3}",
+              "diverged",
+              "integrity_failure",
+              "ok",
+              "positions",
+              "positions::{closure#0}",
+              "replay_data::{closure#0}",
+              "transitions",
+              "validate_range"
+            ]
+          }
+        }
+      },
+      "whole_source_correspondence": "open"
+    },
     "versioned_preview_full_release": {
       "canonical_gates": 13,
       "exact_distribution_assets": 4,

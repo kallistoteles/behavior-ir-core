@@ -334,6 +334,17 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_guest_manifest["production_qualification"],
             "Versioned preview guest campaign evidence differs")
 
+    correspondence, correspondence_manifest = open_packet(
+        evidence, work, "release-integration-preview-correspondence", "preview-correspondence.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    correspondence_result = json_check(correspondence, "review-captures.py", ".", str(evidence))
+    require(correspondence_result == correspondence_manifest["verification"]
+            and correspondence_result["preview"] == release_preview
+            and correspondence_result["whole_source_correspondence"] == "open"
+            and not correspondence_result["production_qualification"],
+            "Packaged compiler correspondence evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -434,6 +445,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
                                            ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
+        "versioned_preview_correspondence": correspondence_result,
         "versioned_preview_guest": {
             "preview": preview_guest_result["source"],
             "p95_limit_ns": LIMIT,

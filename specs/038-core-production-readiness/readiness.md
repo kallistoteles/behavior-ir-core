@@ -86,6 +86,8 @@ trials for its own endpoint. [Original guest pass](evidence/release-host-review/
 
 ## Actual-source correspondence
 
+The versioned preview has an additional optimized compiler correspondence check. [Packaged compiler correspondence](release-candidate.md#compiler-correspondence-for-the-packaged-preview)
+
 The linked reports identify their checked source and scoped results. Each full
 obligation remains open. [Required relations and premises](contracts/correspondence.md#expected-roots)
 

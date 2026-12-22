@@ -1209,6 +1209,31 @@ storage, including the device interruption checks.
 
 [Guest campaign receipts](evidence/release-integration-preview-guest/manifest.json) · [Versioned kit](#frozen-deployment-workload-for-the-versioned-preview)
 
+## Compiler correspondence for the packaged preview
+
+The ordinary release build reproduced the published v0.17.0 preview executable byte for byte.
+Adding intermediate-representation output to the linking build changed
+the executable in both instrumented attempts. The successful build kept
+the original compiler output flags. Its recorded Core and Store invocations
+were replayed separately to capture the intermediate representations.
+The table counts complete function bodies that match the original audited
+excerpts.
+
+| Checked scope | Host release build | Linux musl package build |
+| --- | ---: | ---: |
+| Module admission | 8/8 | 8/8 |
+| Action ordering | 2/2 | 2/2 |
+| History replay and reports | 12/14 | 12/14 |
+
+The packaged capture still differs for `replay_behavior_with`, `replay_data`. Those functions need a direct compiler correspondence check under the package settings.
+
+Fresh Lean checks confirmed ten scoped admission statements and four
+statements about the prefix model. The seven original action-order cases
+matched byte for byte with the preview's deployment libraries. Whole-source
+P1–P8, intended-host qualification and independent acceptance remain open.
+
+[Compiler excerpts and verification](evidence/release-integration-preview-correspondence/manifest.json)
+
 ## Finish the production release
 
 Run the intended-host deployment checks using the v0.17.0 preview at
