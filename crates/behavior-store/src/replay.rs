@@ -1113,9 +1113,16 @@ pub fn replay_behavior<B: Backend>(
 /// modules (feature 009).
 pub type Migrations = BTreeMap<String, (Migration, Module, Module)>;
 
+const RECORD_PROGRAM_PREFIX: &str = "record:";
+
 /// Behavior replay across schema generations (feature 009, FR-017): actions as in
 /// [`replay_behavior`], and each migration record re-run with its migration (from `migrations`)
 /// on the parent state: its requirement outcomes and new versions must be the recorded ones.
+///
+/// Supply modules by behavior version. For an event that requires a particular
+/// source version, use `record:<record ID>` with the event's `HistoryRef::record`
+/// as the ID. This entry takes precedence. Legacy decisions can retain source
+/// locations even when two versions have the same behavior identity.
 pub fn replay_behavior_with<B: Backend>(
     store: &Store<B>,
     modules: &BTreeMap<String, Module>,
@@ -1143,6 +1150,9 @@ pub fn replay_behavior_with<B: Backend>(
         Ok(h) => h,
         Err(e) => return rep.diverged(from.position, "state", String::new(), e.to_string()),
     };
+    let has_record_programs = modules
+        .keys()
+        .any(|key| key.starts_with(RECORD_PROGRAM_PREFIX));
     for pos in positions(from.position, to.position) {
         let rec = match store.backend().record(pos) {
             Ok(Some(r)) => r,
@@ -1196,7 +1206,14 @@ pub fn replay_behavior_with<B: Backend>(
                 "no commit bundle".into(),
             );
         };
-        let Some(module) = modules.get(&b.behavior_version) else {
+        let record_program = if has_record_programs {
+            rec.hash()
+                .ok()
+                .and_then(|id| modules.get(&format!("{RECORD_PROGRAM_PREFIX}{id}")))
+        } else {
+            None
+        };
+        let Some(module) = record_program.or_else(|| modules.get(&b.behavior_version)) else {
             return rep.diverged(
                 pos,
                 "record",

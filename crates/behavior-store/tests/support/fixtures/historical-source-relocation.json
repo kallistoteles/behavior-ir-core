@@ -1,0 +1,663 @@
+{
+  "endpoint": {
+    "format": "behavior.history_ref.v1",
+    "position": 2,
+    "record": "sha256:d40d3b2b70cade90bb28f6d0af3b6881fd627b5e10682c0f8004ba978e1b67a5",
+    "state": "sha256:ac6f29f005f8c0d1ac8c4e8b2e9c010e21a6fd2987b2e58334b45e70fd2f99c8",
+    "store": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87"
+  },
+  "events": [
+    {
+      "head": {
+        "acc_den": "1",
+        "acc_num": "cb8935dd463ab8b4676da2211b8c8a5ca51a41c5ddfa4ff329643268918bea7385c61025b85fc81b36703a17c3568586fd239dcde05c317635a05325af002759cf964721491c593d996d510582fd632f7e2c560768f518a28dd6abd5a186cb2103f717b52e4e95b31bcacd8f25e08091d5c1218af2ad3de178d809c0b44f22ca808d1c3dcc39d6d1c4af18800f4a6b62c42439446d2cbfa68a9908f9d530eeb406c76f12f65605566d705e0623b3e5809e7a0e559d02553bdb36a78a753c001787ded90c2122264e3a37edf5dceeb4819e422f0feb6776c01053143f1140a6c816b37db553ace091b53e1d017f3d7f106a2df0a9bbd42af46cb1f6da3351bb1c175f0fb48b1cea4850fe52fbb483b36b5053fd0455462bd367dd2041dc13aabfcfb58648e26ca1fc4b4d171aa49369e5b15cfc19b6793645963346af542946463ef646c09b2deb884bc9b8bd0a46d5f5db62a2aef2eab81fa4ba9ec764c72c71f9f01532b052fb09cf4baa1f4972a9e9895d63c1b037e4c84ebfef5717ca47d4",
+        "last_record": "sha256:a7fc1cc042100e9179ccea679449cbf6a7d67a357f066df8cd1c3e397309f42f",
+        "state_ref": {
+          "position": 1,
+          "state": "sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982"
+        }
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 1,
+        "record": "sha256:a7fc1cc042100e9179ccea679449cbf6a7d67a357f066df8cd1c3e397309f42f",
+        "state": "sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982",
+        "store": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87"
+      },
+      "record": {
+        "authorization": null,
+        "bundle": {
+          "behavior_version": "sha256:a9ed7490f762e64188b589c858d70167e28771b781ebc83380d545874312b75e",
+          "commit_time": "2026-10-02T09:00:00Z",
+          "entity_declarations": {
+            "E": "sha256:a80ce2a9661d499d3845ede620b191f97b326865809bd740606cacbd3e6b31ae"
+          },
+          "evaluated_state": {
+            "position": 0,
+            "state": "sha256:1c320f3dd720a8ed5f54e3aa06608dcf618bffa2af2d5e718d6b60c66e77cf4b"
+          },
+          "format": "behavior.commit_bundle.v1",
+          "read_facts": {
+            "queries": [
+              {
+                "captures": [],
+                "definition": "sha256:f99bffd8a42b23830a3f2d1dfa1bfef57d60651dc1c780ba449bdaae6148e846",
+                "entity": "E",
+                "instance": "sha256:5b08979eadd40f7e212737d137782291104532d1f55429d2335cb5c1505b24d3",
+                "members": [],
+                "result_hash": "sha256:21115dbec5bf6bcf7568f7211fb662ea684c79c6f932d4d50922ffdf1cc4e907"
+              }
+            ]
+          },
+          "read_set": [
+            {
+              "entity": "E",
+              "fields": [
+                "x"
+              ],
+              "id": "e2",
+              "revision": 1
+            }
+          ],
+          "record": {
+            "action": {
+              "hash": "sha256:9bd1bf548cf945a09b929bda36cd0ab3a2194f6f20a23f42df6029bf1576ad82",
+              "name": "edit"
+            },
+            "behavior_version": "sha256:a9ed7490f762e64188b589c858d70167e28771b781ebc83380d545874312b75e",
+            "changes": [
+              {
+                "entity": "E",
+                "field": "x",
+                "id": "e2",
+                "new": 4,
+                "old": 2,
+                "param": "row"
+              }
+            ],
+            "context": {},
+            "data_version": "store:sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87;state:sha256:1c320f3dd720a8ed5f54e3aa06608dcf618bffa2af2d5e718d6b60c66e77cf4b;position:0",
+            "derived": [],
+            "facts": {
+              "queries": [
+                {
+                  "captures": [],
+                  "definition": "sha256:f99bffd8a42b23830a3f2d1dfa1bfef57d60651dc1c780ba449bdaae6148e846",
+                  "entity": "E",
+                  "instance": "sha256:5b08979eadd40f7e212737d137782291104532d1f55429d2335cb5c1505b24d3",
+                  "members": []
+                }
+              ]
+            },
+            "input": {
+              "number": 4
+            },
+            "reasons": [],
+            "record_version": "0.6",
+            "result": "ALLOW",
+            "state": {
+              "row": {
+                "id": "e2",
+                "x": 2
+              }
+            },
+            "trace": [
+              {
+                "expr_text": "row.x := number",
+                "hash": "sha256:e21f2aebcab966fd04127f6db78be936a85ad337d98ce4d5ab8d78801f48c4e4",
+                "loc": {
+                  "file": "upgrade-unique.beh",
+                  "line": 1
+                },
+                "outcome": {
+                  "assigned": 4
+                },
+                "phase": "effect",
+                "reads": {
+                  "number": 4
+                }
+              },
+              {
+                "expr_text": "unique(select(E), row, row.x)",
+                "hash": "sha256:d3b5b6bbe2491db226d4e4010d24bf3e55ba9cf179b4b3804d7256e44c482fe1",
+                "loc": {
+                  "file": "upgrade-unique.beh",
+                  "line": 1
+                },
+                "name": "keys",
+                "outcome": true,
+                "phase": "invariant_global",
+                "reads": {
+                  "unique(select(E), row, row.x)": true
+                }
+              }
+            ]
+          },
+          "store": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87",
+          "transition_hash": "sha256:6cef384a3a895d91cc343db9dbb3ea54c0eba2510839612f0028acd521ce64ea",
+          "write_set": [
+            {
+              "entity": "E",
+              "field": "x",
+              "id": "e2",
+              "new": 4,
+              "old": 2
+            }
+          ]
+        },
+        "bundle_hash": "sha256:0d6b3d13802ba5ed430f4f165e6ba9d3765520b8618827873c58211342d1a9ee",
+        "committed_on": {
+          "position": 0,
+          "state": "sha256:1c320f3dd720a8ed5f54e3aa06608dcf618bffa2af2d5e718d6b60c66e77cf4b"
+        },
+        "evaluated_against": {
+          "position": 0,
+          "state": "sha256:1c320f3dd720a8ed5f54e3aa06608dcf618bffa2af2d5e718d6b60c66e77cf4b"
+        },
+        "evidence_policy": "sha256:1dc6d3a753ac32ab3eea766be54a21f57c53b16b31dbeb614f96084e31eb67b0",
+        "format": "behavior.transition_record.v1",
+        "new_versions": [
+          {
+            "content_hash": "sha256:4af357a9b40cb35397dcda49b6e45d8b5d0821299ae4e1df06c9363a2dfa9be7",
+            "created_at": 1,
+            "entity": "E",
+            "id": "e2",
+            "revision": 2,
+            "value": {
+              "id": "e2",
+              "x": 4
+            }
+          }
+        ],
+        "position": 1,
+        "previous_record": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87",
+        "result_state": {
+          "position": 1,
+          "state": "sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982"
+        }
+      }
+    },
+    {
+      "head": {
+        "acc_den": "1",
+        "acc_num": "135c398186ca07a84fa28ef02ec9e7ff6b29bdfda9dad5c2b651886c5f9a842f956cfd4acc64bfa4b94b8cf956a7b0d350d6c06281e6d771548eac6e27048d26cbc3496b5f165914cc38b1c404b991300af74f2c9f332188775c311a8b7ea3a74e67d5f252019436f4ca3a8b0a15a411b701067766e74fd7c248f51d3dde8e92da48bcc7ff79c1ea7410ac35438d455c189dc3a9dfc2d4ceda4b8ffbb70f9aea9a58b9e1a518673ac8bb9bb3d936d4b01fd4b3feedef1c4d386205042ae6decd490d6a96e70ba75996c5edf9e6c024d340a8ac6a493652e92f7fb64262370c42686dfc330221f0d64fb59c1bf50cf410ff8d3d554257c424a44e60d5193e16751788c433aaa09a123d424e653765abf47d11372cfb800b424c79874c63ae1a79f235f65df2eae51ec3e0a34109b11dc8b00a9706c44fe0be3019100948fa08da5cbb468188fbe73369d8ad8e42f67eca7492c1df524359d0ec31a6e4d140b61d992725a0bf81d79183be7ff2c5dd0e1784909eafdcf105a1d68cdbc0e1edf385",
+        "last_record": "sha256:d40d3b2b70cade90bb28f6d0af3b6881fd627b5e10682c0f8004ba978e1b67a5",
+        "state_ref": {
+          "position": 2,
+          "state": "sha256:ac6f29f005f8c0d1ac8c4e8b2e9c010e21a6fd2987b2e58334b45e70fd2f99c8"
+        }
+      },
+      "history": {
+        "format": "behavior.history_ref.v1",
+        "position": 2,
+        "record": "sha256:d40d3b2b70cade90bb28f6d0af3b6881fd627b5e10682c0f8004ba978e1b67a5",
+        "state": "sha256:ac6f29f005f8c0d1ac8c4e8b2e9c010e21a6fd2987b2e58334b45e70fd2f99c8",
+        "store": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87"
+      },
+      "record": {
+        "authorization": null,
+        "bundle": {
+          "behavior_version": "sha256:a9ed7490f762e64188b589c858d70167e28771b781ebc83380d545874312b75e",
+          "commit_time": "2026-10-02T09:00:00Z",
+          "entity_declarations": {
+            "E": "sha256:a80ce2a9661d499d3845ede620b191f97b326865809bd740606cacbd3e6b31ae"
+          },
+          "evaluated_state": {
+            "position": 1,
+            "state": "sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982"
+          },
+          "format": "behavior.commit_bundle.v1",
+          "read_facts": {
+            "queries": [
+              {
+                "captures": [],
+                "definition": "sha256:36067f00d69d1d78216d5a9f0914de9ad0521c3fbe0f2dbf77fd71ffe2af0bdd",
+                "entity": "E",
+                "instance": "sha256:b5c88d8fa87f1735b33ca0eddcca87a252fc7ec79cf869561868decae84e9bc4",
+                "members": [],
+                "result_hash": "sha256:21115dbec5bf6bcf7568f7211fb662ea684c79c6f932d4d50922ffdf1cc4e907"
+              }
+            ]
+          },
+          "read_set": [
+            {
+              "entity": "E",
+              "fields": [
+                "x"
+              ],
+              "id": "e3",
+              "revision": 1
+            }
+          ],
+          "record": {
+            "action": {
+              "hash": "sha256:9bd1bf548cf945a09b929bda36cd0ab3a2194f6f20a23f42df6029bf1576ad82",
+              "name": "edit"
+            },
+            "behavior_version": "sha256:a9ed7490f762e64188b589c858d70167e28771b781ebc83380d545874312b75e",
+            "changes": [
+              {
+                "entity": "E",
+                "field": "x",
+                "id": "e3",
+                "new": 5,
+                "old": 3,
+                "param": "row"
+              }
+            ],
+            "context": {},
+            "data_version": "store:sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87;state:sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982;position:1",
+            "derived": [],
+            "facts": {
+              "queries": [
+                {
+                  "captures": [],
+                  "definition": "sha256:36067f00d69d1d78216d5a9f0914de9ad0521c3fbe0f2dbf77fd71ffe2af0bdd",
+                  "entity": "E",
+                  "instance": "sha256:b5c88d8fa87f1735b33ca0eddcca87a252fc7ec79cf869561868decae84e9bc4",
+                  "members": []
+                }
+              ]
+            },
+            "input": {
+              "number": 5
+            },
+            "reasons": [],
+            "record_version": "0.6",
+            "result": "ALLOW",
+            "state": {
+              "row": {
+                "id": "e3",
+                "x": 3
+              }
+            },
+            "trace": [
+              {
+                "expr_text": "row.x := number",
+                "hash": "sha256:e21f2aebcab966fd04127f6db78be936a85ad337d98ce4d5ab8d78801f48c4e4",
+                "loc": {
+                  "file": "relocated-unique.beh",
+                  "line": 1
+                },
+                "outcome": {
+                  "assigned": 5
+                },
+                "phase": "effect",
+                "reads": {
+                  "number": 5
+                }
+              },
+              {
+                "expr_text": "unique(select(E), row, row.x)",
+                "hash": "sha256:d3b5b6bbe2491db226d4e4010d24bf3e55ba9cf179b4b3804d7256e44c482fe1",
+                "loc": {
+                  "file": "relocated-unique.beh",
+                  "line": 1
+                },
+                "name": "keys",
+                "outcome": true,
+                "phase": "invariant_global",
+                "reads": {
+                  "unique(select(E), row, row.x)": true
+                }
+              }
+            ]
+          },
+          "store": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87",
+          "transition_hash": "sha256:170663822701b5895ccda061d66a7c12173a1544188da8b137d029c2825d783c",
+          "write_set": [
+            {
+              "entity": "E",
+              "field": "x",
+              "id": "e3",
+              "new": 5,
+              "old": 3
+            }
+          ]
+        },
+        "bundle_hash": "sha256:30d97fb6add01a8e0151b789b63196566a9b73c18669141bdf807f7546dcff8d",
+        "committed_on": {
+          "position": 1,
+          "state": "sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982"
+        },
+        "evaluated_against": {
+          "position": 1,
+          "state": "sha256:05cbd2d437edfc7cf9dd76d3ddce7a687234645f75facd8eaa79c7a349303982"
+        },
+        "evidence_policy": "sha256:1dc6d3a753ac32ab3eea766be54a21f57c53b16b31dbeb614f96084e31eb67b0",
+        "format": "behavior.transition_record.v1",
+        "new_versions": [
+          {
+            "content_hash": "sha256:b87775cd07e60cab5d877b046a51ef116af66024454441ea73864a8a0c232054",
+            "created_at": 2,
+            "entity": "E",
+            "id": "e3",
+            "revision": 2,
+            "value": {
+              "id": "e3",
+              "x": 5
+            }
+          }
+        ],
+        "position": 2,
+        "previous_record": "sha256:a7fc1cc042100e9179ccea679449cbf6a7d67a357f066df8cd1c3e397309f42f",
+        "result_state": {
+          "position": 2,
+          "state": "sha256:ac6f29f005f8c0d1ac8c4e8b2e9c010e21a6fd2987b2e58334b45e70fd2f99c8"
+        }
+      }
+    }
+  ],
+  "genesis": {
+    "entity_declarations": {
+      "E": "sha256:a80ce2a9661d499d3845ede620b191f97b326865809bd740606cacbd3e6b31ae"
+    },
+    "evidence_policy": {
+      "format": "behavior.evidence_policy.v1",
+      "require": "none"
+    },
+    "format": "behavior.store_genesis.v1",
+    "seed": [
+      {
+        "entity": "E",
+        "value": {
+          "id": "e1",
+          "x": 1
+        }
+      },
+      {
+        "entity": "E",
+        "value": {
+          "id": "e2",
+          "x": 2
+        }
+      },
+      {
+        "entity": "E",
+        "value": {
+          "id": "e3",
+          "x": 3
+        }
+      }
+    ]
+  },
+  "head": {
+    "acc_den": "1",
+    "acc_num": "1b4c45bea933dcb0b67b743763b63eef7933c2d34a13b8c4cf0f005384fe10e2c18065b1a44605b0a3740cb7315be02c254830069350e6a2e39ad0990fea4c6cc9158c4ed54ae586a7105e42b732f445bfd61ee058dd7074b1134ef8e6f8c2c207f9d92411505fdcb512e2aa424ec8f0bc811ee1494d86fac9815fffd0d5f26cfeddcd0b2a9d4ca1396d4bea26415831943a42184585a7abe0e0cf5c0c4a330ed5025d408655381cf8b6e56ca784e23fe58be4626ebcf3e6dbafb68381a1057b0cc09badaa2d5e7d5adbfe5b4ef5fe55a5919f5bf6647b30cbd8e6b6d6c3bce8ab6e958cfebe9995d439c89d4a88eb80f6019d3221e292ff221905c56e7402346e4f49d13ca1400114a245a24574b550dd85a6ac49752600747b2dbb84188515d889d593b0f49a64c20550775d4bbfbc7d1c0a0390c8cb6b6be7eb336ad169a980993c929fe51bcffbe4d1340c57a06a111e34de27b5853781a6c1ff23320a95452fdc9a7668e3188ea0b72f1b4d41afab1ebbd1164cb859fc0eff113fca3f2c",
+    "last_record": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87",
+    "state_ref": {
+      "position": 0,
+      "state": "sha256:1c320f3dd720a8ed5f54e3aa06608dcf618bffa2af2d5e718d6b60c66e77cf4b"
+    }
+  },
+  "origin": {
+    "format": "behavior.history_ref.v1",
+    "position": 0,
+    "record": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87",
+    "state": "sha256:1c320f3dd720a8ed5f54e3aa06608dcf618bffa2af2d5e718d6b60c66e77cf4b",
+    "store": "sha256:f8f595a1d3ef1942cc72a04beb380a58ff8c8528070a15cafecd9046bc3fed87"
+  },
+  "seed": [
+    {
+      "content_hash": "sha256:e39d353660c84546b058cea200e04f94c25def74347c7988667217c669babb83",
+      "created_at": 0,
+      "entity": "E",
+      "id": "e1",
+      "revision": 1,
+      "value": {
+        "id": "e1",
+        "x": 1
+      }
+    },
+    {
+      "content_hash": "sha256:db356fa83453af0948b10442949353cc8edfcfce1465417737a7edcf54acf35a",
+      "created_at": 0,
+      "entity": "E",
+      "id": "e2",
+      "revision": 1,
+      "value": {
+        "id": "e2",
+        "x": 2
+      }
+    },
+    {
+      "content_hash": "sha256:2df02e9ab37ebded4867442065795e4677cab19285ae0cad45efa7bee4db0159",
+      "created_at": 0,
+      "entity": "E",
+      "id": "e3",
+      "revision": 1,
+      "value": {
+        "id": "e3",
+        "x": 3
+      }
+    }
+  ],
+  "sources": [
+    {
+      "actions": [
+        {
+          "effects": [
+            {
+              "loc": {
+                "file": "upgrade-unique.beh",
+                "line": 1
+              },
+              "target": {
+                "field": "x",
+                "param": "row"
+              },
+              "value": {
+                "loc": {
+                  "file": "upgrade-unique.beh",
+                  "line": 1
+                },
+                "op": "param",
+                "param": "number"
+              }
+            }
+          ],
+          "loc": {
+            "file": "upgrade-unique.beh",
+            "line": 1
+          },
+          "name": "edit",
+          "params": [
+            {
+              "name": "row",
+              "role": "state",
+              "type": {
+                "name": "E",
+                "t": "entity"
+              }
+            },
+            {
+              "name": "number",
+              "role": "input",
+              "type": {
+                "t": "int"
+              }
+            }
+          ],
+          "postconditions": [],
+          "preconditions": []
+        }
+      ],
+      "constraints": [],
+      "derived": [],
+      "entities": [
+        {
+          "fields": [
+            {
+              "loc": {
+                "file": "upgrade-unique.beh",
+                "line": 1
+              },
+              "name": "x",
+              "type": {
+                "t": "int"
+              }
+            }
+          ],
+          "loc": {
+            "file": "upgrade-unique.beh",
+            "line": 1
+          },
+          "name": "E"
+        }
+      ],
+      "enums": [],
+      "invariants": [
+        {
+          "body": {
+            "args": [
+              {
+                "entity": "E",
+                "loc": {
+                  "file": "upgrade-unique.beh",
+                  "line": 1
+                },
+                "op": "select"
+              }
+            ],
+            "body": {
+              "field": "x",
+              "loc": {
+                "file": "upgrade-unique.beh",
+                "line": 1
+              },
+              "op": "field",
+              "param": "row"
+            },
+            "loc": {
+              "file": "upgrade-unique.beh",
+              "line": 1
+            },
+            "op": "unique",
+            "param": "row"
+          },
+          "loc": {
+            "file": "upgrade-unique.beh",
+            "line": 1
+          },
+          "name": "keys"
+        }
+      ],
+      "ir_version": "0.7",
+      "nominals": [],
+      "reads": []
+    },
+    {
+      "actions": [
+        {
+          "effects": [
+            {
+              "loc": {
+                "file": "relocated-unique.beh",
+                "line": 1
+              },
+              "target": {
+                "field": "x",
+                "param": "row"
+              },
+              "value": {
+                "loc": {
+                  "file": "relocated-unique.beh",
+                  "line": 1
+                },
+                "op": "param",
+                "param": "number"
+              }
+            }
+          ],
+          "loc": {
+            "file": "relocated-unique.beh",
+            "line": 1
+          },
+          "name": "edit",
+          "params": [
+            {
+              "name": "row",
+              "role": "state",
+              "type": {
+                "name": "E",
+                "t": "entity"
+              }
+            },
+            {
+              "name": "number",
+              "role": "input",
+              "type": {
+                "t": "int"
+              }
+            }
+          ],
+          "postconditions": [],
+          "preconditions": []
+        }
+      ],
+      "constraints": [],
+      "derived": [],
+      "entities": [
+        {
+          "fields": [
+            {
+              "loc": {
+                "file": "relocated-unique.beh",
+                "line": 1
+              },
+              "name": "x",
+              "type": {
+                "t": "int"
+              }
+            }
+          ],
+          "loc": {
+            "file": "relocated-unique.beh",
+            "line": 1
+          },
+          "name": "E"
+        }
+      ],
+      "enums": [],
+      "invariants": [
+        {
+          "body": {
+            "args": [
+              {
+                "entity": "E",
+                "loc": {
+                  "file": "relocated-unique.beh",
+                  "line": 1
+                },
+                "op": "select"
+              }
+            ],
+            "body": {
+              "field": "x",
+              "loc": {
+                "file": "relocated-unique.beh",
+                "line": 1
+              },
+              "op": "field",
+              "param": "row"
+            },
+            "loc": {
+              "file": "relocated-unique.beh",
+              "line": 1
+            },
+            "op": "unique",
+            "param": "row"
+          },
+          "loc": {
+            "file": "relocated-unique.beh",
+            "line": 1
+          },
+          "name": "keys"
+        }
+      ],
+      "ir_version": "0.7",
+      "nominals": [],
+      "reads": []
+    }
+  ]
+}

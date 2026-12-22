@@ -18,6 +18,8 @@ pub struct Establishment<'a> {
     pub expected_origin: &'a HistoryRef,
     pub expected_head: &'a HistoryRef,
     pub origin_program: &'a Module,
+    /// Modules keyed by behavior version, with optional per-event source
+    /// entries as described by [`crate::replay::replay_behavior_with`].
     pub historical_modules: &'a BTreeMap<String, Module>,
     pub migrations: &'a Migrations,
     /// Legacy migration formats did not retain their complete evidence package.
