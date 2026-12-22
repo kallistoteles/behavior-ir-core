@@ -590,6 +590,39 @@ correspondence and intended-device qualification remain open.
 
 [Resident refresh and predecessor barrier evidence](evidence/release-integration-preview-resident-barrier/manifest.json)
 
+## Historical field queries on the exact v0.17.0 preview
+
+The packaged Store compiler capture connects field lookup to the
+encoded scalar bucket, the historical interval and the entity's
+existence at the queried position. The compiled writer opens the
+new interval at the published position and closes the old interval
+at that same position. An unchanged field preserves its interval.
+A failed publication callback cannot update either index or install
+the proposed head.
+
+The Lean model compares the index with a direct calculation over
+the complete field history. Under the scalar encoding, exact locator
+and refresh premises, a warm reader has the same answers as a rebuild
+from the sealed prefix. Appending a change preserves queries at
+earlier positions. A failed refresh returns no index and a later
+successful cold refresh must complete both original barriers.
+
+Both Journal formats repeated an eight-event history containing a
+scalar change and reversion, row creation and removal, a migration
+that added a field, and a migration that dropped it. Independent
+expected snapshots agreed with InMemory, the writer and the resident
+reader on 10,260 field and reverse-reference queries. Fresh processes
+matched another 2,052 queries and preserved the full Journal
+inventories. Both repeats had identical receipts and files.
+
+A fresh Lean kernel checked 20 compiled control-flow statements and
+16 model statements. The checks rejected a changed publication path,
+an inclusive closing interval, an incorrect proof, and a retained
+value after a schema removed its field. Complete native P5 and
+deployment-device qualification remain open.
+
+[Historical field queries, compiler projection and proofs](evidence/release-integration-preview-field-history/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and

@@ -557,6 +557,25 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_inventory_result["production_qualification"],
             "Versioned preview compiler and execution coverage differs")
 
+    preview_field_history, preview_field_history_manifest = open_packet(
+        evidence, work, "release-integration-preview-field-history", "preview-field-history.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_field_history_result = json_check(preview_field_history, "review.py", ".")
+    require(preview_field_history_result == preview_field_history_manifest["verification"]
+            and preview_field_history_result["preview"] == release_preview
+            and binding(preview_field_history / "ResidentCache.lean")
+                == binding(preview_resident_barrier / "ResidentCache.lean")
+            and preview_field_history_result["projection"]["compiler_bodies"] == 11
+            and preview_field_history_result["kernel"]["checked_roots"] == 36
+            and set(preview_field_history_result["native"]["profiles"]) == {"legacy", "v2"}
+            and all(profile["resident_query_comparisons"] == 5130
+                    and profile["fresh_query_comparisons"] == 1026
+                    for profile in preview_field_history_result["native"]["profiles"].values())
+            and preview_field_history_result["whole_source_correspondence"] == "open"
+            and not preview_field_history_result["production_qualification"],
+            "Versioned preview field history evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -668,6 +687,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_storage_latency": preview_storage_latency_result,
         "versioned_preview_deployment_review": deployment_rehearsal_result,
         "versioned_preview_execution_coverage": preview_inventory_result,
+        "versioned_preview_field_history": preview_field_history_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],
