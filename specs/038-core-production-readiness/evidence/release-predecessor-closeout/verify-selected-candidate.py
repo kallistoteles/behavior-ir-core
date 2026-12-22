@@ -612,6 +612,19 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_reference_intervals_result["production_qualification"],
             "Versioned preview reference interval evidence differs")
 
+    preview_device_capture, preview_device_capture_manifest = open_packet(
+        evidence, work, "release-integration-preview-device-capture", "preview-device-capture.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_device_capture_result = json_check(preview_device_capture, "review-kit.py", ".")
+    require(preview_device_capture_result == preview_device_capture_manifest["verification"]
+            and preview_device_capture_result["preview"] == release_preview
+            and preview_device_capture_result["cases"] == 11
+            and preview_device_capture_result["direct_recovery_responses"] == 6
+            and preview_device_capture_result["combined_guest_latency_passing"] == 2
+            and not preview_device_capture_result["production_qualification"],
+            "Versioned preview portable device capture evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -726,6 +739,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_field_history": preview_field_history_result,
         "versioned_preview_field_locators": preview_field_locators_result,
         "versioned_preview_reference_intervals": preview_reference_intervals_result,
+        "versioned_preview_device_capture": preview_device_capture_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

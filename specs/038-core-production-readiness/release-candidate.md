@@ -199,6 +199,10 @@ python3 -B "$spec/evidence/release-predecessor-closeout/verify-selected-candidat
   --device-evidence /path/to/device-evidence
 ```
 
+Use the [portable recovery capture kit](release-journal-publication.md#capture-recovery-on-the-intended-device)
+to prepare the reference and collect the actual native recovery
+artifacts for each test.
+
 The device evidence directory contains `device.json` and one
 directory per recorded case. The compact manifest uses the format
 `core038.device-review.v1` and the following fields.

@@ -685,6 +685,23 @@ inclusive removal boundary and an invalid proof.
 
 [Evidence and reproduction manifest](evidence/release-integration-preview-reference-intervals/manifest.json)
 
+## Capture recovery on the intended device
+
+Use the [portable device capture kit](evidence/release-integration-preview-device-capture/preview-device-capture.tar.xz)
+with the exact v0.17.0 preview. Verify the archive using its
+[manifest](evidence/release-integration-preview-device-capture/manifest.json),
+then extract it and follow `kit/README.md`. The collector keeps the
+reference and recovery evidence on a separate filesystem. It takes
+snapshots before and after the native recovery and saves the observed
+head and the actual response bytes for independent review.
+
+Both static probes rebuilt byte for byte from the same package
+libraries. The guest rehearsal covered eleven outcomes for creation,
+actions and migrations. Six recoveries wrote response bytes directly
+from the native delivery sink. All cases passed the existing combined
+release reviewer. It retained the guest timing result of two passing
+trials out of five and classified the recovery cases as a rehearsal.
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and

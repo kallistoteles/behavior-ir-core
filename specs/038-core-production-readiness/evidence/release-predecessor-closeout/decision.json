@@ -557,6 +557,32 @@
         "missing_log"
       ]
     },
+    "versioned_preview_device_capture": {
+      "cases": 11,
+      "combined_guest_latency_passing": 2,
+      "controls": [
+        "changed_recovery_bytes_rejected",
+        "lost_ack_rejected",
+        "same_volume_rejected"
+      ],
+      "direct_recovery_responses": 6,
+      "preview": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      },
+      "production_qualification": false,
+      "reproducible_probes": {
+        "action": {
+          "bytes": 10848088,
+          "sha256": "3cc678b8f6fa14b5c656535cb24a9efe0f2608450ce8f490627818714f5de294"
+        },
+        "migration": {
+          "bytes": 10752744,
+          "sha256": "27b9b2972cad42e62ede4bdf1ba1d229b7060107a36b34067986f9673e691c20"
+        }
+      },
+      "scope": "quiesced-snapshot-rehearsal"
+    },
     "versioned_preview_execution_coverage": {
       "catalogue": {
         "bytes": 267896,
