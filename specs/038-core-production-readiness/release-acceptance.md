@@ -151,6 +151,10 @@ current history checks.
 
 ## Remaining work for release
 
+Use the [current combined review](evidence/release-read-recovery-review/README.md) to verify that the
+package, qualification results and device captures concern this candidate
+and the same independently captured host profile.
+
 Use the [current review package](evidence/release-legacy-read-recovery/preview-package.tar.xz) and attach the intended deployment results.
 
 1. Run the five frozen trials on the intended deployment host and

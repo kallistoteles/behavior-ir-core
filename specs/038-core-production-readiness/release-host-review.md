@@ -4,6 +4,8 @@ For the current read-recovery preview at
 `955b86227d2c04a648a508381511807786dc9631`, use the reviewer bundled in this
 [qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz). The [deployment commands](evidence/release-read-recovery-deployment/DEPLOYMENT.md) keep the
 expected profile separate and record the reviewer exit status.
+The [current combined review](evidence/release-read-recovery-review/README.md) also checks these results
+with the exact distribution and the device capture evidence.
 
 ## Earlier offline review
 

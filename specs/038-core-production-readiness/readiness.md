@@ -165,6 +165,15 @@ the tested five-profile cases and the remaining native relations.
 
 ## Reproduce the decision inputs
 
+The [current combined review](evidence/release-read-recovery-review/README.md) checks the exact
+read-recovery package, the 13 canonical gates and four packaging checks,
+and the pinned qualification and device kits. Supply the intended-host
+resident and lifecycle results, the independently captured profile and
+the device captures when available. It keeps release acceptance open
+until the remaining correspondence and independent review are complete.
+
+### Earlier corrected preview review
+
 From the Core evidence checkout, review the corrected preview and
 compare all four distribution files against the corrected package.
 

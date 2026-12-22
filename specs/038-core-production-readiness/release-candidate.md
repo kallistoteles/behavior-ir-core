@@ -1735,8 +1735,10 @@ and independent review. Use any confirmed miss to choose the smallest
 necessary change and rerun qualification against the resulting tree.
 [Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz)
 
-The [release acceptance matrix](release-acceptance.md)
-records the exact package, canonical run and deployment obligations.
+The [current combined review](evidence/release-read-recovery-review/README.md) checks the exact package
+and saved deployment evidence together. The
+[release acceptance matrix](release-acceptance.md) records the remaining
+release obligations.
 
 The task ledger has 15 complete and 37 open rows. Several rows track the
 same obligation from implementation, proof and acceptance. The locked
