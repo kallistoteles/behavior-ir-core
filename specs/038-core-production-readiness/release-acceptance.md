@@ -66,6 +66,11 @@ The corrected preview reproduced those 24 receipts and passed
 36 additional read refusal and exact retry cases on the mixed-source
 legacy Journal. [Corrected mixed-source recovery](release-prefix-replay.md#archive-read-recovery-on-the-corrected-mixed-source-preview)
 
+The corrected mixed-source legacy history also established through a
+schema migration and a target action. All 15 data ranges and 45
+behavior replays matched, with both original replies reproduced after
+reopening without an append. [Mixed-source migration evidence](release-prefix-replay.md#mixed-source-history-through-a-schema-migration)
+
 ## Functional requirements
 
 | Requirement | Source-bound evidence | What remains for acceptance |

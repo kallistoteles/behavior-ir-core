@@ -816,3 +816,29 @@ The full correctness roots still need their separate premises
 and proofs.
 
 [Comparison, capture receipts and controls](evidence/release-corrected-store-capture/manifest.json) · [Changed selector checks](#archive-selection-correspondence-on-the-corrected-preview)
+
+## Mixed-source history through a schema migration
+
+The two original v0.12.0 Decision 0.6 events were followed by a
+current schema migration and a target action on the corrected
+preview. The migration renamed a populated field and preserved the
+values across the schema change. Ordinary Store and checked Session
+publication produced the same complete events and Journal bytes.
+The Session also reproduced both original replies.
+
+A new process checked all 15 contiguous intervals, including the
+five empty intervals. Each of three valid source maps reproduced
+the behavior on every interval, giving 45 behavior reports. The
+first missing historical source, missing migration, or missing
+target module was reported at its own position. Session
+establishment required the exact current endpoint. Fresh recovery
+from the migration checkpoint and the final action returned the
+same bytes without appending.
+
+Both the retained corrected build and an independent rebuild
+produced identical receipts. The predecessor refused the legacy
+prefix before preparing the migration. The evidence binds this
+mixed history and continuation to the corrected source. The full
+P7 proof and intended device qualification remain open.
+
+[Reproduction archive](evidence/release-corrected-mixed-migration/packet.tar.xz) · [Manifest](evidence/release-corrected-mixed-migration/manifest.json)
