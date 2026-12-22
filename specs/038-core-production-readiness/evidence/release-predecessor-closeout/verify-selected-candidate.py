@@ -489,6 +489,22 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_resident_barrier_result["production_qualification"],
             "Versioned preview resident-barrier evidence differs")
 
+    preview_delivery_composition, preview_delivery_composition_manifest = open_packet(
+        evidence, work, "release-integration-preview-delivery-composition", "preview-delivery-composition.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_delivery_composition_result = json_check(preview_delivery_composition, "review.py", ".")
+    require(preview_delivery_composition_result == preview_delivery_composition_manifest["verification"]
+            and preview_delivery_composition_result["preview"] == release_preview
+            and preview_delivery_composition_result["projection"]["compiler_bodies"] == 18
+            and preview_delivery_composition_result["kernel"]["checked_roots"] == 39
+            and preview_delivery_composition_result["native"]["archived_action_and_observation_cases"] == 6
+            and preview_delivery_composition_result["native"]["archived_migration_cases"] == 10
+            and len(preview_delivery_composition_result["native"]["same_state_late_head_cases"]) == 2
+            and preview_delivery_composition_result["whole_source_correspondence"] == "open"
+            and not preview_delivery_composition_result["production_qualification"],
+            "Versioned preview delivery composition evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -596,6 +612,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_fresh_publication": preview_fresh_publication_result,
         "versioned_preview_serialized_publication": preview_serialized_publication_result,
         "versioned_preview_resident_barrier": preview_resident_barrier_result,
+        "versioned_preview_delivery_composition": preview_delivery_composition_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

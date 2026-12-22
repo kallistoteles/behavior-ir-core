@@ -320,3 +320,28 @@ context and command occurrences. The complete P4 and P5 relations,
 including device effects, remain open.
 
 [Store retry certificate and native receipts](evidence/release-integration-preview-store-retry/manifest.json)
+
+## Delivery and next preparation on the exact v0.17.0 preview
+
+Probes linked to the packaged Linux musl release reproduced the
+complete original replies and Journal inventories in six archived
+action and refusal schedules and ten archived migration-byte
+schedules. They cover final flush failures, interrupted or partial
+writes, and another writer advancing the Journal during delivery.
+
+Two additional schedules first completed delivery, then let a
+separate writer append an event that kept the exact state digest and
+changed the history reference. The old Session refused its next
+preparation without appending an event. Fresh recovery reproduced the
+original bytes with the original receipt where present. Both
+schedules repeated with the same results.
+
+The packaged Store compiler capture connects success and failure
+returns to the transport calls, exact history comparison and the
+fresh check at the next preparation. A fresh Lean kernel checked
+31 normal-path graph claims and eight model claims and rechecked the
+six archived byte-loop claims. A successful flush acknowledges the
+supplied sink. Complete P6 and P8 correspondence, the physical
+storage premises, and production qualification remain open.
+
+[Packaged delivery and subsequent preparation evidence](evidence/release-integration-preview-delivery-composition/manifest.json)
