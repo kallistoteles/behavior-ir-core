@@ -17,6 +17,11 @@ the guest smoke test. Use the rebound kit for the full intended-host run.
 [Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json). [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
 [Current release gates](release-acceptance.md#remaining-work-for-release).
 
+The device collector was rebuilt against this candidate’s release libraries.
+It matched all 11 native recovery cases and rejected all three changed
+recovery controls in quiesced snapshots. The actual interruption
+campaign remains open. [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+
 ## Earlier v0.17.0 preview builds
 
 The earlier qualification run used the v0.17.0 preview

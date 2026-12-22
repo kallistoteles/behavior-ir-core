@@ -23,6 +23,11 @@ on the intended device, full P1–P8 correspondence for the shipped tree and
 independent acceptance. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
 [Release acceptance](release-acceptance.md) · [Read replay evidence](release-conformance.md#legacy-read-query-failure-replay)
 
+The device collector was rebuilt against this candidate’s release libraries.
+It matched all 11 native recovery cases and rejected all three changed
+recovery controls in quiesced snapshots. The actual interruption
+campaign remains open. [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+
 ## Earlier qualification runs
 
 The preceding corrected v0.17.0 preview was

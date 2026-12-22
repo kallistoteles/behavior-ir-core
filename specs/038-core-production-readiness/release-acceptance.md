@@ -23,6 +23,11 @@ and compiler comparisons retain their original source bindings.
 [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
 [Read replay evidence](release-conformance.md#legacy-read-query-failure-replay).
 
+The device collector was rebuilt against this candidate’s release libraries.
+It matched all 11 native recovery cases and rejected all three changed
+recovery controls in quiesced snapshots. The actual interruption
+campaign remains open. [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+
 ## Earlier preview evidence
 
 The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
@@ -69,7 +74,7 @@ Use the [current review package](evidence/release-legacy-read-recovery/preview-p
 1. Run the five frozen trials on the intended deployment host and
    filesystem. Each trial must meet 65 ms p95. Run the interruption
    procedure on the intended storage device and compare recovered
-   original results. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Portable recovery capture](release-journal-publication.md#capture-recovery-on-the-intended-device)
+   original results. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz)
 2. Close P1–P8 on the exact shipped tree, including the remaining
    correspondence and physical storage premises. [Correspondence requirements](contracts/correspondence.md)
 3. Reproduce the final build and qualification independently and record
