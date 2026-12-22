@@ -295,3 +295,29 @@ native payload equivalence, dependency completeness, map representation
 and P3 composition remain open.
 
 [Reproduction archive](evidence/release-prepared-template-observations/prepared-template-observations.tar.xz) · [Artifact manifest](evidence/release-prepared-template-observations/manifest.json)
+
+## Prepared reuse on the corrected v0.17.0 preview
+
+All 72 earlier prepared-view, dependency, snapshot and Journal
+compiler excerpts match the complete package captures at
+`a654a15ee016754f1afd7bb98ba1cdd66a923f5b` after removing
+compiler source coordinates. A fresh kernel checked 31 statements
+across the retained overlay, count, carry and composition models.
+The verifier refused both an omitted and an incorrectly paired
+native excerpt.
+
+The corrected host and Linux musl libraries each reproduced the
+existing 264-transition ordered-aggregate campaign byte for byte.
+The warmed prepared Store switches to ordinary evaluation for
+the second behavior under the same schema. The two builds preserve
+the complete observations, the 216 accepted commits and the 48
+first-overflow refusals. In 24 refusals the final sum would have
+been in range, which checks that the original ordered error is
+preserved. The Journals and both replay routes match the recorded
+results.
+
+These checks rebind the scoped reuse and fallback evidence to the
+corrected preview. The full actual-source P3 and P8 relations
+remain release requirements.
+
+[Reproduction archive](evidence/release-corrected-prepared-correspondence/packet.tar.xz) · [Manifest](evidence/release-corrected-prepared-correspondence/manifest.json)

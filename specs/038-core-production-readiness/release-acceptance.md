@@ -82,6 +82,11 @@ methods to the applicable correspondence obligations. It records
 the tested five-profile cases and the remaining native relations.
 [Public operation matrix](release-operation-matrix.md)
 
+The corrected package captures matched 72 earlier reuse and Journal
+compiler excerpts. Both corrected native builds reproduced the
+264-transition prepared-to-fallback campaign and its complete
+observations. [Corrected prepared reuse evidence](release-prepared-views.md#prepared-reuse-on-the-corrected-v0170-preview)
+
 ## Functional requirements
 
 | Requirement | Source-bound evidence | What remains for acceptance |
