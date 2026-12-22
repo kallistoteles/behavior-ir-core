@@ -1411,6 +1411,36 @@ apply to the frozen preview.
 
 [Store patch](evidence/release-legacy-commit-profile/legacy-commit-profile.patch) · [Reproduction archive](evidence/release-legacy-commit-profile/legacy-profile.tar.xz) · [Artifact manifest](evidence/release-legacy-commit-profile/manifest.json)
 
+## Reusing the v2 candidate during commit
+
+The experimental patch keeps the normalized candidate from the initial
+v2 transition check and supplies that exact value to authorization. Both
+sites use the same immutable input bundle. The existing authorization
+and bundle validation steps still run. The patch removes a second
+candidate memo lookup and its exact content comparison.
+
+The two endpoints were rebuilt in one workspace with the locked Rust
+toolchain and runtime. Only the Store and engine library artifact
+digests differ. The frozen smoke and 256-object, eight-event workload
+matched all 2,810 original products, 548 complete observations and six
+fresh-process recoveries. The variant passed 82 existing tests in the
+durable commands, Session protocol, strict bundle compatibility and
+strict bundle evidence suites. One fixture maintenance test was ignored.
+
+| Trial order | Build | Commit median (ms) | Complete p95 (ms) |
+| ---: | --- | ---: | ---: |
+| 3 | baseline | 23.001 | 40.402 |
+| 4 | variant | 22.930 | 39.592 |
+| 5 | variant | 22.790 | 39.750 |
+| 6 | baseline | 27.344 | 49.234 |
+
+The last baseline's commit median rose 4.34 ms. That drift limits the
+precision of this comparison. The runs used tmpfs to expose CPU-side
+work. The frozen preview's 65 ms release criterion remains tied to the
+intended deployment filesystem and device.
+
+[Store patch](evidence/release-v2-commit-candidate/v2-commit-candidate.patch) · [Reproduction archive](evidence/release-v2-commit-candidate/v2-commit-candidate.tar.xz) · [Artifact manifest](evidence/release-v2-commit-candidate/manifest.json)
+
 ## Compiler correspondence for the packaged preview
 
 The ordinary release build reproduced the published v0.17.0 preview executable byte for byte.

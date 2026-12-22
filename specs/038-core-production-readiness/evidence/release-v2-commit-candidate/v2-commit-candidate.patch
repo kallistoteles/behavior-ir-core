@@ -1,0 +1,38 @@
+diff --git a/crates/behavior-store/src/store.rs b/crates/behavior-store/src/store.rs
+index e813e76..d5ca07c 100644
+--- a/crates/behavior-store/src/store.rs
++++ b/crates/behavior-store/src/store.rs
+@@ -2463,13 +2463,16 @@ impl<B: Backend> Store<B> {
+                 bundle.record["result"]
+             )));
+         }
+-        if bundle.transition_hash
+-            != if v2 {
+-                bundle.governance_candidate_shared()?.hash().to_string()
+-            } else {
+-                transition_hash(&bundle.record)?
+-            }
+-        {
++        let candidate = if v2 {
++            Some(bundle.governance_candidate_shared()?)
++        } else {
++            None
++        };
++        let transition_matches = match &candidate {
++            Some(candidate) => bundle.transition_hash == candidate.hash(),
++            None => bundle.transition_hash == transition_hash(&bundle.record)?,
++        };
++        if !transition_matches {
+             return Err(invalid("the transition hash does not match the record"));
+         }
+         // 0. The module must be the exact content-addressed behavior version that produced the
+@@ -2682,8 +2685,7 @@ impl<B: Backend> Store<B> {
+             }
+         }
+         let evidence_policy = genesis.evidence_policy.hash()?;
+-        let authorization = if v2 {
+-            let candidate = bundle.governance_candidate_shared()?;
++        let authorization = if let Some(candidate) = candidate {
+             let identity = check_trusted_evidence(
+                 &behavior_verify::governance::trusted::GovernanceSubject::Module(module),
+                 &candidate,
