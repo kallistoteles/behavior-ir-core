@@ -317,6 +317,23 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_kit_result["production_qualification"],
             "Versioned deployment preview differs or was recorded as production qualification")
 
+    preview_guest, preview_guest_manifest = open_packet(
+        evidence, work, "release-integration-preview-guest", "guest-campaign.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_guest_result = json_check(preview_guest, "recompute.py")
+    # The archived kit preserves its complete original spec path.
+    preview_contract = preview_kit / "staging/specs" / root.name / "inputs/performance.json"
+    require(preview_guest_result == preview_guest_manifest["verification"]
+            and preview_guest_result == load(preview_guest / "results.json")
+            and preview_guest_result["source"] == release_preview
+            and preview_guest_result["endpoint"] == preview_kit_result["endpoint"]
+            and binding(preview_guest / "performance.json") == binding(preview_contract)
+            and binding(preview_guest / "review-only.json") == preview_guest_manifest["review_only_receipt"]
+            and preview_guest_result["diagnostic_guest_only"]
+            and not preview_guest_manifest["production_qualification"],
+            "Versioned preview guest campaign evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -417,6 +434,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
                                            ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
+        "versioned_preview_guest": {
+            "preview": preview_guest_result["source"],
+            "p95_limit_ns": LIMIT,
+            "p95_ns": preview_guest_result["guest"]["p95_ns"],
+            "passing": preview_guest_result["guest"]["passing"],
+            "measured": len(preview_guest_result["guest"]["p95_ns"]),
+            "exact_products": preview_guest_result["products"],
+            "exact_observations": preview_guest_result["original_observations"],
+            "resident_restarts": preview_guest_result["resident_restarts"],
+            "prefix_restarts": preview_guest_result["prefix_restarts"],
+            "guest_only": preview_guest_result["diagnostic_guest_only"],
+        },
         "versioned_preview_proofs": preview_proofs,
         "versioned_deployment_preview": {key: preview_kit_result[key] for key in
                                         ("preview", "endpoint", "p95_limit_ns", "product_comparison",

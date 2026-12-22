@@ -47,6 +47,14 @@ left the Journal inventory intact. [Selected-source lifecycle matrix](release-de
 
 [Qualification kit](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
 
+## Versioned release preview
+
+The v0.17.0 preview passed all 13 canonical quality gates and reproduced all
+four distribution assets. In its full guest campaign, 2 of
+five timed trials passed 65 ms p95. All original products and recovery
+outcomes matched. Use the kit bound to this exact preview for its
+intended-host run. [Versioned guest rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) · [Versioned kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
+
 ## Earlier guest latency comparisons
 
 The historical comparison below covers the preceding runtime tree. [Latest guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)

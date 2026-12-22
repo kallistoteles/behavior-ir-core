@@ -1186,6 +1186,29 @@ interruption checks, and independent acceptance remain open.
 
 [Complete release run](evidence/release-integration-preview-full-check/full-release-check.tar.xz) · [Artifact manifest](evidence/release-integration-preview-full-check/manifest.json)
 
+## Full frozen guest rehearsal of the versioned preview
+
+The v0.17.0 preview at `57a6f053087b26e554daf79c4617479dbc2022bc` completed the full
+LegacySync campaign on the diagnostic guest's ext4 data volume. All
+3,721 original products, 682 complete observations, six no-append cold
+restarts and 16 lifecycle prefix recoveries matched. Two offline reviews
+agreed on the latency result. The workload and 20 GiB storage reserve
+came from the verified deployment kit.
+
+| Frozen timed trial | Guest p95 | 65 ms gate |
+| --- | ---: | --- |
+| 2 objects, 8 events | 36.750 ms | Pass |
+| 256 objects, 8 events | 99.702 ms | Miss |
+| 2 objects, 128 events | 41.494 ms | Pass |
+| 256 objects, 128 events | 90.967 ms | Miss |
+| 256 objects, 8 events again | 79.859 ms | Miss |
+
+The guest met the limit in 2 of five timed trials.
+Production qualification requires a campaign on the intended host and
+storage, including the device interruption checks.
+
+[Guest campaign receipts](evidence/release-integration-preview-guest/manifest.json) · [Versioned kit](#frozen-deployment-workload-for-the-versioned-preview)
+
 ## Finish the production release
 
 Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree

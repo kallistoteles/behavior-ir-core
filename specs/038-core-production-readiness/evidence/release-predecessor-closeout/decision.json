@@ -67,7 +67,7 @@
   },
   "scoped_predecessor_proof": {
     "checked_roots": 33,
-    "review": "fresh-replay"
+    "review": "recorded"
   },
   "source": {
     "commit": "3c5e126609f2c3785505667619fb3a4cffbfa5df",
@@ -87,7 +87,7 @@
     "guest_recovery": {
       "enospc_runs": 2,
       "enospc_scenarios_per_run": 14,
-      "ext4_images_rechecked": true,
+      "ext4_images_rechecked": false,
       "ext4_prefixes": 102,
       "selected_lifecycle": {
         "changed_reply_rejected": true,
@@ -136,7 +136,7 @@
       "invocation_comparison_pairs": 783,
       "migration_claims": 50,
       "prepared_row_claims": 23,
-      "review": "fresh-replay"
+      "review": "recorded"
     },
     "selected_migration_composition": {
       "campaigns": {
@@ -258,6 +258,27 @@
           "passed": 1798
         }
       }
+    },
+    "versioned_preview_guest": {
+      "exact_observations": 682,
+      "exact_products": 3721,
+      "guest_only": true,
+      "measured": 5,
+      "p95_limit_ns": 65000000,
+      "p95_ns": {
+        "02-n2-h8": 36749608,
+        "03-n256-h8": 99702167,
+        "04-n2-h128": 41494004,
+        "05-n256-h128": 90967166,
+        "06-n256-h8": 79858842
+      },
+      "passing": 2,
+      "prefix_restarts": 16,
+      "preview": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      },
+      "resident_restarts": 6
     },
     "versioned_preview_proofs": {
       "exact_compiler_bodies": 52,
