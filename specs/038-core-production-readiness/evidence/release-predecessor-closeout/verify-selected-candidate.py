@@ -690,6 +690,23 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_full_result["production_qualification"],
             "Versioned preview release gate evidence differs")
 
+    preview_hosted, preview_hosted_manifest = open_packet(
+        evidence, work, "release-integration-preview-hosted", "preview-hosted.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_hosted_result = json_check(preview_hosted, "verify_hosted.py", ".", str(Path(__file__).resolve()))
+    require(preview_hosted_result == preview_hosted_manifest["verification"]
+            and preview_hosted_result["preview"] == release_preview
+            and preview_hosted_result["canonical_prior"] == preview_full_result
+            and len(preview_hosted_result["hosted_checkout_checks"]) == 4
+            and len(preview_hosted_result["hosted_package_steps"]) == 4
+            and preview_hosted_result["exact_distribution_assets"] == 4
+            and preview_hosted_result["resolved_consumer_crates"] == 4
+            and binding(preview_hosted / "runbook-link.patch") == binding(
+                evidence / "release-integration-preview-hosted/runbook-link.patch")
+            and not preview_hosted_result["production_qualification"],
+            "Versioned preview hosted source reproduction differs")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -777,6 +794,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_device_capture": preview_device_capture_result,
         "versioned_preview_strict_codec": preview_strict_codec_result,
         "versioned_preview_consumer": preview_consumer_result,
+        "versioned_preview_hosted_checkout": preview_hosted_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

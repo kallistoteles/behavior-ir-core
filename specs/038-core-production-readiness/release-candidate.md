@@ -1182,7 +1182,7 @@ workflow requires an accepted commit on `main`, an annotated tag that
 matches its workspace version, and green gate and consumer checks. The
 merged 038 runtime PRs targeted research branches. [Release workflow](../../.github/workflows/core-release.yml) · [Migration replay PR](https://github.com/kallistoteles/behavior-ir-core/pull/46) · [Journal publication PR](https://github.com/kallistoteles/behavior-ir-core/pull/48)
 
-The local preview starts at public main `6e4602b04884` and applies
+The preview starts at public main `6e4602b04884` and applies
 104 path changes. It preserves the 3,724 historical paths omitted from the
 qualification checkout. The three version manifests are the only
 differences from the 1,687 paths in the selected source. The preview
@@ -1202,6 +1202,36 @@ open. The selected qualification source
 continues to identify the host kit and the recorded readiness decision.
 
 [Preview patch and evidence](evidence/release-main-integration-preview/integration-preview.tar.xz) · [Artifact manifest](evidence/release-main-integration-preview/manifest.json)
+
+## Check out the exact v0.17.0 preview
+
+Fetch the review branch from the public Core repository. The
+preview commit is `57a6f053087b26e554daf79c4617479dbc2022bc`,
+with tree `acf696bfce094e11b2af31ffe2f3fb80326d4efc`.
+The release process continues to use the accepted main commit and
+annotated tag after the remaining gates pass.
+[Exact GitHub tree](https://github.com/kallistoteles/behavior-ir-core/tree/57a6f053087b26e554daf79c4617479dbc2022bc)
+
+```sh
+git clone --branch research/038-v0.17.0-preview --single-branch   https://github.com/kallistoteles/behavior-ir-core.git core-preview
+cd core-preview
+git rev-parse HEAD HEAD^{tree}
+nix develop -c scripts/release-check.sh dist
+```
+
+A direct GitHub fetch by commit resolved the pinned tree.
+The fresh checkout contained all 5,411 tracked paths.
+Boundary, public-surface, workflow and terminology checks passed.
+The hosted checkout rebuilt all four distribution files byte
+for byte and passed the remaining release package stages. The
+existing complete 13-gate record applies to the same commit. A fresh Cargo cache also resolved the four downstream
+Core crates using the hosted preview.
+
+The runbook's readiness link points into the archived specification
+tree. The proposed link patch directs it to the readiness ledger
+on the evidence branch and applies separately to the frozen preview.
+[Hosted checkout and build evidence](evidence/release-integration-preview-hosted/manifest.json) ·
+[Runbook link patch](evidence/release-integration-preview-hosted/runbook-link.patch)
 
 ## Frozen deployment workload for the versioned preview
 
