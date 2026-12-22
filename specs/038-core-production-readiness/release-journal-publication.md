@@ -489,6 +489,24 @@ interruption test and the whole P5 source relation remain open.
 
 [Versioned interruption evidence](evidence/release-integration-preview-journal-interruption/manifest.json)
 
+## Restored Journal inventory on the exact v0.17.0 preview
+
+The recovery harness was rebuilt against the preview's deployment
+libraries and replayed all 512 restored Journal inventories twice.
+Every receipt and original persisted file matched the archived
+expectations across wire versions 0.7 and 0.8. Each run confirmed 352
+gap refusals, 28 refusals of retained operations without genesis, 32
+refusals of an older head with the same state and six exact retries
+that appended once.
+
+The two compiled host opening paths matched the archived compiler
+output after checkout paths were normalized. The packaged Linux musl
+capture separately passed all 22 selected guard checks, and reversing
+the gap decision failed the check. Lean rechecked six scoped inventory
+theorems. Whole-source P5 and physical device qualification remain open.
+
+[Inventory replay and correspondence evidence](evidence/release-integration-preview-journal-inventory/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
