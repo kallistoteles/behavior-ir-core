@@ -33,6 +33,10 @@ inventory now binds the repaired tree to both build profiles. All 119
 selected Session bodies match exactly. The 108 unique archived replay
 bodies match after source-span normalization. [Current source inventory](evidence/release-read-recovery-correspondence/source-inventory.tar.xz) · [Compiler correspondence](evidence/release-read-recovery-correspondence/compiler-correspondence.tar.xz)
 
+The exact package matched the previous preview in all 433 frozen public
+cases. The external consumer passed 143 tests. The two independent
+histories reproduced all 16 isolated checkpoints and 22 CLI replays. [Exact package comparison and prefix receipts](evidence/release-read-recovery-public-compatibility/public-compatibility.tar.xz)
+
 ## Earlier preview evidence
 
 The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree

@@ -881,3 +881,14 @@ mixed history and continuation to the corrected source. The full
 P7 proof and intended device qualification remain open.
 
 [Reproduction archive](evidence/release-corrected-mixed-migration/packet.tar.xz) · [Manifest](evidence/release-corrected-mixed-migration/manifest.json)
+
+## Isolated prefixes on the read recovery preview
+
+The native probe was rebuilt against the exact repaired preview's musl
+libraries. Fresh runs for wire 0.6 and 0.8 reproduced the earlier complete
+receipt byte for byte, including 16 isolated checkpoints with their own
+expected origins and endpoints. All 22 retained original responses replayed
+with the shipped CLI. The controls rejected a removed used identity, a
+removed duplicate command and an altered continuation permission. The
+comparison covers the frozen sequence and exact outputs. The complete P7
+and P8 relations remain open. [Exact package comparison and prefix receipts](evidence/release-read-recovery-public-compatibility/public-compatibility.tar.xz)

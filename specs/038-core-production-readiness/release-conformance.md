@@ -29,7 +29,7 @@ and interface families** to release tree
 `919aa091db78e3a2331f121c0ccd27f77c0e8010`. It includes both invocation
 owners. All 70 source paths from the optimized Core, Store and Verify compiler
 receipts match the inventory. The optional validation-work module is the
-remaining catalog entry. [Release source inventory](coverage-release-candidate.json.gz)
+remaining catalog entry. [Frozen release source inventory](https://github.com/kallistoteles/behavior-ir-core/blob/1121b7768819dcf3404da2bc8d071b3168eeefb8/specs/038-core-production-readiness/coverage-release-candidate.json.gz)
 
 The comparison establishes compatibility for the frozen fixture cases.
 Complete per-construct behavior and Safety comparisons, and whole-source
@@ -1276,3 +1276,15 @@ guard uses the same original fields and that the generated profile,
 prepared-read and reproduced-invocation clones copy the added flag. The Core
 report records each changed compiler body. The complete P1–P8 roots remain
 open. [Compiler correspondence](evidence/release-read-recovery-correspondence/compiler-correspondence.tar.xz) · [Compiler comparison report](evidence/release-read-recovery-correspondence/compiler-comparison.json)
+
+## Public compatibility of the read recovery preview
+
+The exact repaired package matched the previous v0.17.0 preview in all
+433 original cases over 507 retained inputs. The comparison covers complete
+stdout, stderr, statuses, the two side read records and 122 generated replay
+checks. It includes all 106 immutable archive cases. Against the official
+v0.16.0 results, 432 cases match byte for byte. The remaining case reports
+engine version `0.17.0` with the same other fields. All ten independent
+binding records match the official v0.16.0 outputs. The external consumer
+passed 143 tests with the facade from the exact repaired source and its
+packaged CLI. [Exact package comparison and prefix receipts](evidence/release-read-recovery-public-compatibility/public-compatibility.tar.xz) · [Summary](evidence/release-read-recovery-public-compatibility/summary.json)
