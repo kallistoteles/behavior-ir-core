@@ -526,6 +526,19 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_storage_latency_result["production_qualification"],
             "Versioned preview storage latency comparison differs")
 
+    deployment_rehearsal, deployment_rehearsal_manifest = open_packet(
+        evidence, work, "release-integration-preview-deployment-review", "preview-deployment-review.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    deployment_rehearsal_result = json_check(deployment_rehearsal, "check-rehearsal.py", ".", str(root))
+    require(deployment_rehearsal_result == deployment_rehearsal_manifest["verification"]
+            and deployment_rehearsal_result["preview"] == release_preview
+            and deployment_rehearsal_result["host"] == load(preview_guest / "review-only.json")
+            and deployment_rehearsal_result["device_rehearsal_cases"] == 10
+            and len(deployment_rehearsal_result["rejected_controls"]) == 7
+            and not deployment_rehearsal_result["production_qualification"],
+            "Combined deployment review rehearsal differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -635,6 +648,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_resident_barrier": preview_resident_barrier_result,
         "versioned_preview_delivery_composition": preview_delivery_composition_result,
         "versioned_preview_storage_latency": preview_storage_latency_result,
+        "versioned_preview_deployment_review": deployment_rehearsal_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],
@@ -781,10 +795,18 @@ def main():
     parser.add_argument("--lean", type=Path, help="optionally recheck the scoped proof with Lean 4.30.0")
     parser.add_argument("--inspect-images", action="store_true",
                         help="also replay ext4 journals with e2fsprogs on scratch images")
+    parser.add_argument("--deployment", nargs=2, type=Path, metavar=("CAMPAIGN", "EXPECTED_PROFILE"),
+                        help="also review the completed intended-host campaign against its separate profile")
+    parser.add_argument("--device-evidence", type=Path, help="review interruption evidence with --deployment")
     args = parser.parse_args()
     try:
         require(__debug__, "Run Python with assertions enabled")
+        require(args.device_evidence is None or args.deployment is not None,
+                "--device-evidence requires --deployment")
         verdict = run(SCOPE, args.dist, args.lean, args.inspect_images)
+        if args.deployment is not None:
+            deployment = runpy.run_path(str(SCOPE / "inputs/verify-release-deployment.py"))["review"]
+            verdict["deployment_evidence"] = deployment(SCOPE, *args.deployment, args.device_evidence)
     except (OSError, ValueError, KeyError, TypeError, AssertionError, subprocess.SubprocessError) as error:
         parser.exit(1, f"Candidate evidence rejected. {error}\n")
     print(json.dumps(verdict, indent=2, sort_keys=True))

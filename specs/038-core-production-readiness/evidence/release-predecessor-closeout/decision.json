@@ -466,6 +466,97 @@
       },
       "whole_source_correspondence": "open"
     },
+    "versioned_preview_deployment_review": {
+      "case_kinds": [
+        "action",
+        "creation",
+        "migration"
+      ],
+      "device_rehearsal_cases": 10,
+      "host": {
+        "all_eight_compared_operations": 682,
+        "controller_cpus": [
+          6,
+          7
+        ],
+        "coverage": "resident latency and process recovery",
+        "cpu_model": "Intel(R) Xeon(R) CPU           X5670  @ 2.93GHz",
+        "endpoint": {
+          "bytes": 12728960,
+          "sha256": "db32c09bbd8a16395751246c1e77d4c3e6560081f23bba8fe9a4824a93151458"
+        },
+        "expected_deployment": {
+          "matched_fields": [
+            "host_label",
+            "mount",
+            "kernel",
+            "cpu_model",
+            "worker_cpu",
+            "controller_cpus"
+          ],
+          "profile": {
+            "bytes": 325,
+            "sha256": "726a5e291b5669524adc08a4f24ae4e684e079a88a9a436e3ba5335a895f4109"
+          }
+        },
+        "format": "core038.offline-host-review.v1",
+        "host_label": "diagnostic-guest-preview-dec22",
+        "kernel": "6.18.66",
+        "latency": {
+          "limit_ns": 65000000,
+          "measured": 5,
+          "passed": false,
+          "passing": 2
+        },
+        "lifecycle_summary": {
+          "bytes": 19311,
+          "sha256": "a54f79ac6c0addc148988186fb1db8f12686909651191cfa3f6313322fa26aa8"
+        },
+        "mount": [
+          "/data",
+          "ext4",
+          "/dev/vdb",
+          "rw,relatime"
+        ],
+        "p95_ns": [
+          36749608,
+          99702167,
+          41494004,
+          90967166,
+          79858842
+        ],
+        "prefix_restarts": 16,
+        "products": 3721,
+        "resident_admission": {
+          "bytes": 6174,
+          "sha256": "27a81ff7b7d0255938ad409d0f96d8eedd007372f8b255ed6eb963f5569704aa"
+        },
+        "resident_restarts": 6,
+        "resident_summary": {
+          "bytes": 9819,
+          "sha256": "312b43bfe5adf071691054de8f21ffe11f67d3e2a1bb20dc496c3dbcb6d889fa"
+        },
+        "source": {
+          "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+          "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+        },
+        "worker_cpu": 4
+      },
+      "preview": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      },
+      "production_qualification": false,
+      "rejected_controls": [
+        "wrong_mount",
+        "wrong_candidate",
+        "source_changed_only_in_case",
+        "lost_ack",
+        "wrong_history",
+        "wrong_reply",
+        "missing_log"
+      ]
+    },
     "versioned_preview_fresh_publication": {
       "kernel": {
         "checked_roots": 26,

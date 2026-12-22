@@ -185,6 +185,55 @@ Use a new output directory. Compare the package with the
 The build version is `0.16.0`. The existing `v0.16.0` release tag identifies older
 source. Use the full candidate commit above to identify this build.
 
+## Review timing and physical recovery for one deployment
+
+After running the frozen preview campaign on the intended host, use
+its saved output and separately captured deployment profile in the
+consolidated review. Supply an interruption evidence directory when
+the device campaign is available.
+
+```sh
+spec=specs/038-core-production-readiness
+python3 -B "$spec/evidence/release-predecessor-closeout/verify-selected-candidate.py" \
+  --deployment /path/to/campaign /path/to/expected-deployment.json \
+  --device-evidence /path/to/device-evidence
+```
+
+The device evidence directory contains `device.json` and one
+directory per recorded case. The compact manifest uses the format
+`core038.device-review.v1` and the following fields.
+
+- `source` is the tested commit and tree.
+- `deployment` is the profile captured on the interruption host. It
+  must match the independent expected profile, including the host,
+  mount, kernel and CPU placement.
+- `scope` is `physical-interruption` for tested device interruptions
+  or `rehearsal` for a diagnostic exercise.
+- `storage` records `configuration`, `cache` and `interruption_method`
+  as descriptions of the actual setup and procedure.
+- `cases` lists the distinct case directory names. Each contains
+  `expected.json`, `observed.json`, `before-recovery/`,
+  `after-recovery/`, the native `recovery.log`, and
+  `recovered-response.json` when recovery returned a reply. Use the
+  existing [saved snapshots contract](release-journal-publication.md#review-saved-journal-files-directly).
+
+The review reopens the pinned deployment kit, recomputes all five
+timing verdicts and checks the actual saved Journal inventories
+against each independently prepared reference. The deployment
+result reports which operation kinds were captured and links each
+case to its recovery log by digest. Independent acceptance reviews
+the performed interruption procedure and its declared physical
+premises, alongside the full source proof requirements.
+
+In the rehearsal the timing check reproduced two passing trials out
+of five. Ten fresh snapshot cases from the preview's native probes
+passed for creation, actions and migrations in both Journal formats.
+Seven controls rejected mismatched host or source, lost acknowledged
+publication, a changed history or reply, and a missing recovery log.
+The rehearsal preserves the release hold.
+
+[Device snapshot rehearsal and controls](evidence/release-integration-preview-deployment-review/manifest.json)
+
 ## Run the consolidated release review
 
 A single command now covers the downloaded candidate and the accumulated
