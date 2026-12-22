@@ -949,6 +949,27 @@ language and reuse relations for P1–P3 remain open.
 
 [Packaged language evidence](evidence/release-integration-preview-language/manifest.json)
 
+## Source inventory of the corrected preview
+
+The corrected release inventory scans 71 Rust files and 19
+schemas with the same scanner as the packaged preview. Source
+bytes and scanner output match for 69 files. The archive replay
+and Session catalogs were regenerated for the correction. The
+new archive prefix constant accounts for the change from 614
+to 615 declarations. The 2,016 callable entries and 56 prior
+test bindings are preserved. The new regression and its
+legacy journal fixture have their own source bindings.
+
+The corrected resident host build and packaged Linux musl build
+both account for the same 70 regular Rust files and eight
+embedded fixtures. The additional scanner module is compiled
+under the validation work feature. Three controls refused an
+older source tree, a different binary and a missing replay
+dependency. The published catalog retains the obligations for
+whole-source correspondence.
+
+[Corrected source catalog](coverage-release-corrected.json.gz) · [Compiler receipts and inventory reproduction](evidence/release-corrected-source-inventory/manifest.json)
+
 ## Derived values and their observed reads
 
 The Core evaluator memoizes a derived value and its local reads under
