@@ -1,12 +1,37 @@
 # Current production-readiness assessment
 
-**Production release remains on hold.** The corrected v0.17.0 preview is
+**Production release remains on hold.** The repaired v0.17.0 preview is the current review candidate.
+
+The repaired preview is `955b86227d2c04a648a508381511807786dc9631`, tree `ff8b5e69251ffc5ff1ff109e066347286261b53f`.
+The package passed the reproducible build, version, clean-environment
+and conformance stages. The full canonical invocation is still in progress.
+The resulting package passed all 91 independent read and standalone replay cases.
+The previous package had five legacy read records missing a query universe.
+The repair retains the rows needed to recompute the same failure.
+The other 86 read records kept their original bytes.
+[Repaired preview source](https://github.com/kallistoteles/behavior-ir-core/tree/955b86227d2c04a648a508381511807786dc9631) · [Independent read packet](evidence/release-legacy-read-recovery/independent-reads.tar.xz) · [Exact package](evidence/release-legacy-read-recovery/preview-package.tar.xz) · [Artifact checksums](evidence/release-legacy-read-recovery/SHA256SUMS)
+
+The rebuilt endpoint matched 21 original products and two complete observations
+and recovered the exact response after restart without appending an event in
+the guest smoke test. Use the rebound kit for the full intended-host run.
+[Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json).
+
+Keep the original guest
+measurements with the earlier source. Each of the five intended-host trials
+must meet p95 ≤ 65 ms. The release also requires recovery across interruption
+on the intended device, full P1–P8 correspondence for the shipped tree and
+independent acceptance. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
+[Release acceptance](release-acceptance.md) · [Read replay evidence](release-conformance.md#legacy-read-query-failure-replay)
+
+## Earlier qualification runs
+
+The preceding corrected v0.17.0 preview was
 `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
 `2e757a4734527cc6aaefed97de7172d145b59fc4`. Use the
 [release acceptance matrix](release-acceptance.md) and
 [task ledger](tasks.md) for the complete requirements.
 
-The next release run starts by selecting the intended Linux host and a
+That preview’s deployment plan starts by selecting the intended Linux host and a
 dedicated ext4 test volume. Use the same corrected package for timing,
 storage recovery, and independent review. The guest rehearsal passed
 two of five timing trials. The 65 ms p95 gate applies separately to

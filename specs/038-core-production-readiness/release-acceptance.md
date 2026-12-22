@@ -1,7 +1,31 @@
 # Core release acceptance
 
-**Production release remains on hold.** The corrected v0.17.0 preview
-is `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
+**Production release remains on hold.** The current review candidate is the
+repaired v0.17.0 preview.
+
+The rebuilt endpoint matched 21 original products and two complete observations
+and recovered the exact response after restart without appending an event in
+the guest smoke test. Use the rebound kit for the full intended-host run.
+[Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json).
+
+The repaired preview is `955b86227d2c04a648a508381511807786dc9631`, tree `ff8b5e69251ffc5ff1ff109e066347286261b53f`.
+The package passed the reproducible build, version, clean-environment
+and conformance stages. The full canonical invocation is still in progress.
+The resulting package passed all 91 independent read and standalone replay cases.
+The previous package had five legacy read records missing a query universe.
+The repair retains the rows needed to recompute the same failure.
+The other 86 read records kept their original bytes.
+[Repaired preview source](https://github.com/kallistoteles/behavior-ir-core/tree/955b86227d2c04a648a508381511807786dc9631) · [Independent read packet](evidence/release-legacy-read-recovery/independent-reads.tar.xz) · [Exact package](evidence/release-legacy-read-recovery/preview-package.tar.xz) · [Artifact checksums](evidence/release-legacy-read-recovery/SHA256SUMS)
+
+The complete P1–P8 correspondence, timing and interruption on the intended
+ext4 device, and independent final acceptance remain open. Prior measurements
+and compiler comparisons retain their original source bindings.
+[Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
+[Read replay evidence](release-conformance.md#legacy-read-query-failure-replay).
+
+## Earlier preview evidence
+
+The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
 `2e757a4734527cc6aaefed97de7172d145b59fc4`. It passed all 13 quality gates
 and five release stages. The rebound kit reproduced the exact smoke
 observations and original restart response. The original preview's
@@ -40,13 +64,12 @@ the published corrected preview. [Canonical release check](release-candidate.md#
 
 ## Remaining work for release
 
-Use the [corrected package and evidence review](readiness.md#reproduce-the-decision-inputs)
-to check the build and attach the intended deployment results.
+Use the [current review package](evidence/release-legacy-read-recovery/preview-package.tar.xz) and attach the intended deployment results.
 
 1. Run the five frozen trials on the intended deployment host and
    filesystem. Each trial must meet 65 ms p95. Run the interruption
    procedure on the intended storage device and compare recovered
-   original results. [Host campaign](evidence/release-legacy-source-relocation/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Portable recovery capture](release-journal-publication.md#capture-recovery-on-the-intended-device)
+   original results. [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Portable recovery capture](release-journal-publication.md#capture-recovery-on-the-intended-device)
 2. Close P1–P8 on the exact shipped tree, including the remaining
    correspondence and physical storage premises. [Correspondence requirements](contracts/correspondence.md)
 3. Reproduce the final build and qualification independently and record

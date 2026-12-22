@@ -1225,3 +1225,32 @@ Whole-source correspondence, the intended-host deployment campaign
 and independent final acceptance remain open.
 
 [Consumer adoption patch](evidence/release-integration-preview-consumer/consumer-v0170-adoption.patch) · [Test evidence and manifest](evidence/release-integration-preview-consumer/manifest.json)
+
+## Legacy read query failure replay
+
+The repaired preview is `955b86227d2c04a648a508381511807786dc9631`, tree `ff8b5e69251ffc5ff1ff109e066347286261b53f`.
+The package passed the reproducible build, version, clean-environment
+and conformance stages. The full canonical invocation is still in progress.
+The resulting package passed all 91 independent read and standalone replay cases.
+The previous package had five legacy read records missing a query universe.
+The repair retains the rows needed to recompute the same failure.
+The other 86 read records kept their original bytes.
+[Repaired preview source](https://github.com/kallistoteles/behavior-ir-core/tree/955b86227d2c04a648a508381511807786dc9631) · [Independent read packet](evidence/release-legacy-read-recovery/independent-reads.tar.xz) · [Exact package](evidence/release-legacy-read-recovery/preview-package.tar.xz) · [Artifact checksums](evidence/release-legacy-read-recovery/SHA256SUMS)
+
+The independent Lean model checked 13 cases on five standalone profiles
+and two declared-read profiles. The native run retained 56 value records
+and 35 error records. Every original read agreed with v0.16.0 and preview
+`a654a15ee016754f1afd7bb98ba1cdd66a923f5b` on exit status and semantic result.
+All five overflows during membership filtering keep the original diagnostics
+and gain the exact rows needed for replay. Those records carry new identities
+that bind their added evidence. The other 86 records match the original
+stdout and stderr bytes and their original exit status.
+
+The archived Store record was captured from the previous preview libraries.
+Its regression verifies exact replay from the original historical Store rows.
+All 18 original model read claims passed. Four changed-input controls were
+rejected, covering row selection, first row and item failure order and an
+overflow from a row that was originally excluded. The packet contains the
+full native observations, the model and a runner for independent reproduction.
+This covers the tested P2 read fragment. The general correspondence between
+native Rust and the independent model remains open.

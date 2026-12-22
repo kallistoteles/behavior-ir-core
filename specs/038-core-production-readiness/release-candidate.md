@@ -1,6 +1,25 @@
 # Core release decision
 
-**Production release remains on hold.** Qualify the v0.17.0 preview
+**Production release remains on hold.**
+
+The repaired preview is `955b86227d2c04a648a508381511807786dc9631`, tree `ff8b5e69251ffc5ff1ff109e066347286261b53f`.
+The package passed the reproducible build, version, clean-environment
+and conformance stages. The full canonical invocation is still in progress.
+The resulting package passed all 91 independent read and standalone replay cases.
+The previous package had five legacy read records missing a query universe.
+The repair retains the rows needed to recompute the same failure.
+The other 86 read records kept their original bytes.
+[Repaired preview source](https://github.com/kallistoteles/behavior-ir-core/tree/955b86227d2c04a648a508381511807786dc9631) · [Independent read packet](evidence/release-legacy-read-recovery/independent-reads.tar.xz) · [Exact package](evidence/release-legacy-read-recovery/preview-package.tar.xz) · [Artifact checksums](evidence/release-legacy-read-recovery/SHA256SUMS)
+
+The rebuilt endpoint matched 21 original products and two complete observations
+and recovered the exact response after restart without appending an event in
+the guest smoke test. Use the rebound kit for the full intended-host run.
+[Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json). [Rebound deployment kit](evidence/release-legacy-read-recovery/qualification-kit.tar.xz)
+[Current release gates](release-acceptance.md#remaining-work-for-release).
+
+## Earlier v0.17.0 preview builds
+
+The earlier qualification run used the v0.17.0 preview
 at `57a6f053087b26e554daf79c4617479dbc2022bc`, tree
 `acf696bfce094e11b2af31ffe2f3fb80326d4efc`, with its matching
 deployment kit. The guest rehearsal matched every original result
