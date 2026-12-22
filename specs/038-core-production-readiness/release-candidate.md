@@ -1157,6 +1157,21 @@ capture and run commands.
 
 [Portable preview deployment kit and guest evidence](evidence/release-integration-deployment-preview/deployment-preview.tar.xz) · [Artifact manifest](evidence/release-integration-deployment-preview/manifest.json)
 
+## Scoped source proofs on the versioned preview
+
+Fresh Core and Store compiler captures from the 0.17.0 integration
+preview matched all 52 compiler excerpts from the selected source.
+Lean 4.30.0 rechecked the 138 claims for the predecessor guard,
+prepared row observations, invocation observation reuse and migration
+reconciliation. The preview's optimized runtime also reproduced all
+783 ordered JSON comparisons.
+
+Full P1–P8 source correspondence and the intended deployment checks
+remain release requirements. The archived scope and declared premises
+for each checker apply to the preview as recorded.
+
+[Preview proof archive](evidence/release-integration-preview-proofs/preview-proofs.tar.xz) · [Artifact manifest](evidence/release-integration-preview-proofs/manifest.json)
+
 ## Finish the production release
 
 Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree

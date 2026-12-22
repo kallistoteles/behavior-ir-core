@@ -326,6 +326,15 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             binding(native_coverage / "catalog.json.gz") == binding(root / "coverage-release-candidate.json.gz"),
             "Native coverage differs from the selected catalog")
 
+    preview_proof, preview_proof_manifest = open_packet(
+        evidence, work, "release-integration-preview-proofs", "preview-proofs.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    preview_proofs = json_check(preview_proof, "verify_rechecked.py", ".", str(evidence))
+    require(preview_proofs == preview_proof_manifest["verification"] and preview_proofs["preview"] == release_preview
+            and preview_proofs["whole_source_correspondence"] == "open",
+            "Preview proof transport differs or overstates its correspondence scope")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -395,6 +404,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "selected_migration_composition": {key: composition_result[key] for key in
                                            ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
         "release_integration_preview": preview_result,
+        "versioned_preview_proofs": preview_proofs,
         "versioned_deployment_preview": {key: preview_kit_result[key] for key in
                                         ("preview", "endpoint", "p95_limit_ns", "product_comparison",
                                          "changed_target_refused", "production_qualification")},
