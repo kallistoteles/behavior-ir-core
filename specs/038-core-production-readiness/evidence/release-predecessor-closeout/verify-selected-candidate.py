@@ -640,6 +640,26 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_strict_codec_result["production_qualification"],
             "Versioned preview strict JSON reader evidence differs")
 
+    preview_consumer, preview_consumer_manifest = open_packet(
+        evidence, work, "release-integration-preview-consumer", "preview-consumer.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_consumer_result = json_check(preview_consumer, "verify-preview-consumer.py", ".")
+    require(preview_consumer_result == preview_consumer_manifest["verification"]
+            and preview_consumer_result["preview"] == release_preview
+            and preview_consumer_result["ordinary_models"] == 15
+            and preview_consumer_result["safety_models"] == 5
+            and preview_consumer_result["locked_non_core_packages"] == 105
+            and preview_consumer_result["test_suites"] == {
+                "ci": {"passed": 757, "skipped": 5}, "workflow": {"passed": 93, "skipped": 7},
+            }
+            and binding(preview_consumer / "consumer-v0170-adoption.patch") == binding(
+                evidence / "release-integration-preview-consumer/consumer-v0170-adoption.patch")
+            and preview_consumer_result["full_workflow_checks"] == {"506": 39, "507": 61}
+            and preview_consumer_result["wheel_reproduces_tested_binaries"]
+            and not preview_consumer_result["production_qualification"],
+            "Versioned preview downstream consumer evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -756,6 +776,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_reference_intervals": preview_reference_intervals_result,
         "versioned_preview_device_capture": preview_device_capture_result,
         "versioned_preview_strict_codec": preview_strict_codec_result,
+        "versioned_preview_consumer": preview_consumer_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

@@ -1,10 +1,20 @@
 # Core release decision
 
-**Production release remains on hold.** The selected qualification source is
-`3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`. The checked package, fresh rebuild and deployment
-kit are bound to that source. Its diagnostic ext4 rehearsal matched every
-frozen product and restart. Two of five measured cells met 65 ms p95.
-[Checked package](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) · [Fresh rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) · [Selected deployment kit](#run-the-frozen-campaign-on-the-deployment-host)
+**Production release remains on hold.** Qualify the v0.17.0 preview
+at `57a6f053087b26e554daf79c4617479dbc2022bc`, tree
+`acf696bfce094e11b2af31ffe2f3fb80326d4efc`, with its matching
+deployment kit. The guest rehearsal matched every original result
+and recovered exactly after restart. Two of five trials met
+65 ms p95. [Preview kit](#frozen-deployment-workload-for-the-versioned-preview) ·
+[Release checklist](#finish-the-production-release)
+
+The earlier qualification baseline is
+`3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree
+`b22a1ce389bca34605a6e798ed94f186453a5ad5`. Its checked package,
+fresh rebuild and guest deployment kit remain available for the
+archived results. [Earlier package](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) ·
+[Earlier rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) ·
+[Earlier deployment kit](#run-the-frozen-campaign-on-the-deployment-host)
 
 The fixture-corrected predecessor and earlier guest runs retain the source
 identities recorded in their original reports. [Earlier package](#package-with-the-consumer-fixture-correction) · [Earlier guest comparisons](readiness.md#earlier-guest-latency-comparisons) · [Archived CommandIntents replay](release-conformance.md#archived-commandintents-uniqueness-replay)

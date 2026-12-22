@@ -1111,3 +1111,40 @@ passed in the full suite. The two retained patches reproduced the tested
 consumer source changes.
 
 [Selected consumer evidence](evidence/release-selected-consumer/selected-consumer.tar.xz) · [Receipt](evidence/release-selected-consumer/report.json)
+
+## Consumer compatibility on the exact v0.17.0 preview
+
+The isolated adoption of the published Behavior 0.15.0 consumer at
+`8c0849fb82343ddf5a4dd99b5070ee985f8ebff0` rebuilt the native
+extension against all four Core crates from the v0.17.0 preview
+`57a6f053087b26e554daf79c4617479dbc2022bc`. The bundled CLI and
+conformance fixtures matched the preview distribution digests.
+The downstream Core pin check accepted the exact Git dependency.
+The new Journal dependency uses the existing locked libc package.
+All 105 non-Core packages retained their versions and sources.
+
+The published Core 0.16.0 baseline and the preview each passed
+757 Python tests with five identical skips in the previously qualified
+suite. The Purchase Approval and WorkQueue suites each ran against both
+builds after generating their Rust references. Across the two workflows,
+each build passed 93 tests with seven identical skips. Both Rust
+authoring paths reproduced the original workflow receipts exactly.
+Full conformance completed all 39 Purchase Approval and 61 WorkQueue
+checks. The reports differed only in the declared Core version and
+commit fields. A fresh Python environment installed the preview wheel
+and identified the exact tested extension and bundled CLI bytes.
+
+All 15 ordinary models and five Safety runtime cases matched the
+published baseline. The comparison updated the explicit Core version
+and pin and checked the dependent Safety identities by recomputing
+them from the retained inputs. It kept the complete lowered IR,
+observations, diagnostics and runtime validation results in the
+comparison. The five Safety runtime cases used lowering mode.
+
+The isolated downstream patch updates the Core manifests and the
+release-version expectation and applies the previously reviewed
+backend contract correction. It reapplies to the published tree.
+Whole-source correspondence, the intended-host deployment campaign
+and independent final acceptance remain open.
+
+[Consumer adoption patch](evidence/release-integration-preview-consumer/consumer-v0170-adoption.patch) · [Test evidence and manifest](evidence/release-integration-preview-consumer/manifest.json)

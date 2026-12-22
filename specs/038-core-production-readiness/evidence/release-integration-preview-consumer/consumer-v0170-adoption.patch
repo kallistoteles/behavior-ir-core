@@ -1,0 +1,113 @@
+diff --git a/Cargo.lock b/Cargo.lock
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -22,8 +22,8 @@
+
+ [[package]]
+ name = "behavior-core"
+-version = "0.16.0"
+-source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99"
++version = "0.17.0"
++source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=57a6f053087b26e554daf79c4617479dbc2022bc#57a6f053087b26e554daf79c4617479dbc2022bc"
+ dependencies = [
+  "num-bigint",
+  "num-integer",
+@@ -38,8 +38,8 @@
+
+ [[package]]
+ name = "behavior-engine"
+-version = "0.16.0"
+-source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99"
++version = "0.17.0"
++source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=57a6f053087b26e554daf79c4617479dbc2022bc#57a6f053087b26e554daf79c4617479dbc2022bc"
+ dependencies = [
+  "behavior-core",
+  "behavior-store",
+@@ -70,11 +70,12 @@
+
+ [[package]]
+ name = "behavior-store"
+-version = "0.16.0"
+-source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99"
++version = "0.17.0"
++source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=57a6f053087b26e554daf79c4617479dbc2022bc#57a6f053087b26e554daf79c4617479dbc2022bc"
+ dependencies = [
+  "behavior-core",
+  "behavior-verify",
++ "libc",
+  "num-bigint",
+  "num-integer",
+  "num-traits",
+@@ -86,8 +87,8 @@
+
+ [[package]]
+ name = "behavior-verify"
+-version = "0.16.0"
+-source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=63a8c164523275e06ac1d7dc5330db4a899c9d99#63a8c164523275e06ac1d7dc5330db4a899c9d99"
++version = "0.17.0"
++source = "git+https://github.com/kallistoteles/behavior-ir-core?rev=57a6f053087b26e554daf79c4617479dbc2022bc#57a6f053087b26e554daf79c4617479dbc2022bc"
+ dependencies = [
+  "behavior-core",
+  "ed25519-dalek",
+diff --git a/Cargo.toml b/Cargo.toml
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -15,4 +15,4 @@
+ # The only core dependency: the public API of the Core Release declared in core-release.json,
+ # pinned by its exact commit (feature 011, FR-007, FR-017). scripts/check-core-pin.sh keeps the
+ # three in step.
+-behavior-engine = { git = "https://github.com/kallistoteles/behavior-ir-core", rev = "63a8c164523275e06ac1d7dc5330db4a899c9d99" }
++behavior-engine = { git = "https://github.com/kallistoteles/behavior-ir-core", rev = "57a6f053087b26e554daf79c4617479dbc2022bc" }
+diff --git a/core-release.json b/core-release.json
+--- a/core-release.json
++++ b/core-release.json
+@@ -1 +1 @@
+-{"assets":{"cli":{"file":"behavior-0.16.0-x86_64-linux-musl","sha256":"eb029e24c60a9c2f8fc3bc24a7e78d2459a6c0ae42b4c2891f22038930177eb1"},"conformance":{"file":"behavior-conformance-0.16.0.tar.gz","sha256":"2486af782f18d06eb32a85c143211c964bd3a2484b969b1bf9bdeb5c2e2e745f"}},"commit":"63a8c164523275e06ac1d7dc5330db4a899c9d99","format":"behavior.core_pin.v1","repository":"https://github.com/kallistoteles/behavior-ir-core","tag":"v0.16.0","version":"0.16.0"}
++{"assets":{"cli":{"file":"behavior-0.17.0-x86_64-linux-musl","sha256":"df6763c795df56e1b051cbd25c0db407eb348f0d81adbd4f41fe3a831efe2c86"},"conformance":{"file":"behavior-conformance-0.17.0.tar.gz","sha256":"9f1fa224f5a17f5dec2deaa4ce5d37f66d54240e91e68bf3fa55ab9a2d3dda02"}},"commit":"57a6f053087b26e554daf79c4617479dbc2022bc","format":"behavior.core_pin.v1","repository":"https://github.com/kallistoteles/behavior-ir-core","tag":"v0.17.0","version":"0.17.0"}
+diff --git a/python/tests/test_core_alignment.py b/python/tests/test_core_alignment.py
+--- a/python/tests/test_core_alignment.py
++++ b/python/tests/test_core_alignment.py
+@@ -14,7 +14,7 @@
+ import behavior
+
+ ROOT = Path(__file__).resolve().parents[2]
+-CURRENT_CORE = "0.16.0"
++CURRENT_CORE = "0.17.0"
+
+
+ def test_the_declared_core_release_is_current() -> None:
+diff --git a/python/tests/test_public_api.py b/python/tests/test_public_api.py
+--- a/python/tests/test_public_api.py
++++ b/python/tests/test_public_api.py
+@@ -59,8 +59,11 @@
+     guarded = set(re.findall(r'hasattr\("([a-z_]+)"\)', py))
+     trait = (_core_crate("behavior-store") / "src" / "lib.rs").read_text()
+     body = trait.split("pub trait Backend")[1].split("\n}\n")[0]
+-    declared = set(re.findall(r"fn ([a-z_]+)\(", body))
+-    assert called | guarded == declared
++    declarations = dict(re.findall(r"^    fn ([a-z_]+)\([^{};]*?([;{])", body, re.MULTILINE))
++    rust_defaults = {"commit_hashed", "record_for_data_replay", "record_shared"}
++    assert set(declarations) == called | guarded | rust_defaults
++    assert (called | guarded).isdisjoint(rust_defaults)
++    assert all(declarations[name] == "{" for name in rust_defaults)
+     assert set(MANIFEST["backend"]["required"]) == called - guarded
+     assert set(MANIFEST["backend"]["optional"]) == guarded
+
+diff --git a/specs/008-agent-ready-package/contracts/public-api.md b/specs/008-agent-ready-package/contracts/public-api.md
+--- a/specs/008-agent-ready-package/contracts/public-api.md
++++ b/specs/008-agent-ready-package/contracts/public-api.md
+@@ -43,8 +43,13 @@
+ |---|---|
+ | `python` | `set(behavior.__all__) != set(manifest.python.names)` |
+ | `cli` | the CLI's command tree (subcommands and flags) differs from `manifest.cli` |
+-| `backend` | the backend methods the store calls differ from `manifest.backend` |
++| `backend` | the Python adapter callbacks differ from `manifest.backend`, or a Rust-only Backend hook lacks its default |
+ | `skills` | a consumer skill references `behavior.X` or `behavior <cmd>` absent from the manifest |
+
+ A change to the public surface is a reviewed diff of this file. It is classified by the
+ versioning policy (additive = patch, removal/change = minor).
++
++Core's `commit_hashed`, `record_for_data_replay` and `record_shared` have Rust
++defaults that call the existing `commit` or `record` method. The Python host
++manifest lists exactly the required and optional callbacks the adapter
++invokes. Python backends use `commit` and `record` for these operations.

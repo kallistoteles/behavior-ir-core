@@ -1,15 +1,21 @@
 # Current production-readiness assessment
 
-**Production release remains on hold.** The selected qualification source is
-`3c5e126609f2c3785505667619fb3a4cffbfa5df`, tree `b22a1ce389bca34605a6e798ed94f186453a5ad5`. The [release acceptance matrix](release-acceptance.md)
-and [detailed tasks](tasks.md) retain the full requirements.
+**Production release remains on hold.** The release candidate is the v0.17.0
+preview at `57a6f053087b26e554daf79c4617479dbc2022bc`, tree
+`acf696bfce094e11b2af31ffe2f3fb80326d4efc`. Use the
+[release acceptance matrix](release-acceptance.md) and
+[task ledger](tasks.md) for the complete requirements.
 
-| Release gate | Verified on the selected source | Remaining decision evidence |
+| Release gate | Verified on the v0.17.0 preview | Remaining decision evidence |
 | --- | --- | --- |
-| Quality and compatibility | One release check from a clean checkout passed all 13 canonical gates and all five release stages, including 1,798 workspace tests and 143 external consumer tests. Its four distribution files matched the selected package byte for byte. An independent build matched all four files and 433 complete public CLI cases. [Complete release check](evidence/release-selected-full-check/manifest.json) [Package and source check](release-journal-publication.md#exact-predecessor-across-memory-and-journal) · [Fresh rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json) · [Exact downstream consumer run](release-conformance.md#consumer-compatibility-on-the-selected-core-candidate) | Recheck the applicable source correspondence and discriminating controls before final acceptance. |
-| Resident latency and lifecycle | The selected build passed 2 of five frozen trials on guest ext4. The run matched 3,721 original products, 682 complete observations, 6 resident restarts and 16 lifecycle recoveries. [Exact-candidate deployment kit and guest rehearsal](release-candidate.md#deployment-kit-for-the-exact-predecessor-check-candidate) | On the intended host and storage, meet 65 ms p95 in every frozen trial and reproduce the original products and recovery results. |
-| Storage interruption | Selected-candidate process recovery matched the guest workload. Six native snapshot cases on the selected source matched exact recovery. [Selected snapshot review](release-journal-publication.md#snapshot-recovery-on-the-selected-candidate) On the selected libraries, 102 guest ext4 prefix recoveries and both 14-scenario kernel ENOSPC runs passed. [Interruption evidence](release-journal-publication.md#interruption-recovery-on-the-selected-candidate) [Guest rehearsal](evidence/release-backend-predecessor-deployment/report.json) · [Storage-full recovery](release-journal-publication.md#recovery-when-the-filesystem-is-full) | Qualify interrupted publication and exact recovery on the intended storage using the selected source. [Device procedure and archive scope](release-journal-publication.md#evidence-from-the-deployment-device) |
-| Independent acceptance | The selected package reproduced from the two published source archives. [Restore and rebuild evidence](evidence/release-predecessor-closeout/clean-rebuild.tar.xz) | Independently assess the complete shipped source, closed proofs and deployment results together. |
+| Quality and compatibility | All 13 canonical gates and five release stages passed. A fresh exact build matched the four distribution files. The published Behavior consumer passed its paired Python and full workflow suites against the preview. [Exact preview build](release-candidate.md#full-release-check-on-the-versioned-preview) · [Downstream consumer](release-conformance.md#consumer-compatibility-on-the-exact-v0170-preview) | Reproduce final quality and correspondence checks for the approved release tree. |
+| Resident latency and lifecycle | Two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
+| Storage interruption | The preview has guest ext4 interruption and disk-full evidence. The portable collector reproduced 11 recovery cases and saved the actual native replies. [Guest interruption checks](release-journal-publication.md#guest-interruption-recovery-on-the-exact-v0170-preview) · [Device capture kit](release-journal-publication.md#capture-recovery-on-the-intended-device) | Qualify interrupted publication and exact recovery on the intended device. |
+| Independent acceptance | The source-bound preview evidence can be reproduced through the consolidated audit. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
+
+The earlier qualification baseline at `3c5e126609f2c3785505667619fb3a4cffbfa5df`
+retains its own package, latency results and recovery evidence.
+[Earlier package and build](release-candidate.md#review-the-exact-release-source)
 
 The fixture-corrected predecessor `02936f349569b0e466331d2ed6f23a57bb824734` retains its package, clean rebuild
 and controlled guest results. [Earlier package](release-candidate.md#package-with-the-consumer-fixture-correction) · [Earlier guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
@@ -46,7 +52,7 @@ left the Journal inventory intact. [Selected-source lifecycle matrix](release-de
 4. Qualify the final versioned commit, then use the ordinary main branch
    and annotated release tag workflow. [Main integration preview](release-candidate.md#main-integration-preview-for-the-next-release) · [Versioned deployment kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
 
-[Qualification kit](release-candidate.md#run-the-frozen-campaign-on-the-deployment-host) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
+[Preview deployment kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
 
 ## Versioned release preview
 
