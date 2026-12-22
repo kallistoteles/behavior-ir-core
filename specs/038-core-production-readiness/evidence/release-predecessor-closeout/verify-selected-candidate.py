@@ -539,6 +539,24 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not deployment_rehearsal_result["production_qualification"],
             "Combined deployment review rehearsal differs")
 
+    preview_inventory, preview_inventory_manifest = open_packet(
+        evidence, work, "release-integration-preview-execution-coverage", "preview-execution-coverage.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_inventory_result = json_check(preview_inventory, "review.py", ".", str(root))
+    require(preview_inventory_result == preview_inventory_manifest["verification"]
+            and preview_inventory_result["preview"] == release_preview
+            and binding(preview_inventory / "integration-results.json") == binding(preview / "comparison.json")
+            and all(binding(preview_inventory / "language-results" / name) == binding(preview_language / name)
+                    for name in ("integer-evaluation.json", "selective-evaluation.json",
+                                 "query-membership.json", "exact-rounding.json"))
+            and preview_inventory_result["packaged_rust_files"] == 70
+            and preview_inventory_result["native_consumer"]["tests"] == 143
+            and sum(suite["cases"] for suite in preview_inventory_result["suites"].values()) == 1572
+            and preview_inventory_result["whole_source_correspondence"] == "open"
+            and not preview_inventory_result["production_qualification"],
+            "Versioned preview compiler and execution coverage differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -649,6 +667,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_delivery_composition": preview_delivery_composition_result,
         "versioned_preview_storage_latency": preview_storage_latency_result,
         "versioned_preview_deployment_review": deployment_rehearsal_result,
+        "versioned_preview_execution_coverage": preview_inventory_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

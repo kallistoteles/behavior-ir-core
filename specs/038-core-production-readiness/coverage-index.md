@@ -1,5 +1,42 @@
 # Core038 source and schema inventory
 
+## Exact v0.17.0 preview inventory and execution coverage
+
+The preview at `57a6f053087b26e554daf79c4617479dbc2022bc` retains all
+71 cataloged source files, 19 schemas and 56 linked test files byte
+for byte. The pinned source scanner reproduced every catalog entry.
+The default host and reproducible Linux musl builds list the same
+70 Rust sources and eight embedded test fixtures. The remaining
+cataloged Rust file belongs to optional validation instrumentation.
+The 30 historical contract links retain their prior provenance.
+
+An optimized instrumented build of the preview matched 433 public CLI
+cases and 1,139 checked language cases. The CLI comparison retained
+122 follow-up replays and two side records. The engine-information
+response contains the expected v0.17.0 label. Its other bytes
+match the earlier release. For each corpus, separately collected case-entry
+counts sum to the merged LLVM counts.
+
+The public cases reached 997 of
+2016 cataloged callables with unambiguous
+source links, including 48 in
+`invocation.rs` and 9 in
+`invocation/replay.rs`. The archive identifies each of the
+1019 entries with no such public-case
+link. The instrumented downstream suite passed all
+143 tests, mapping 69 source
+files and recording positive function counts in
+66. Coverage was exported separately
+for each native test executable because LLVM reported mismatched
+counters when combining them. Those results complement
+the per-case CLI records for native Session, reuse and Journal paths.
+
+A callable entry identifies execution within a case. T016 and T047 still require complete
+per-construct outcomes, Safety comparisons and source correspondence.
+The historical inventories and 65 ms release criterion remain in force.
+
+[Preview catalog](coverage-release-preview.json.gz) · [Compiler inputs, case links and native verification](evidence/release-integration-preview-execution-coverage/manifest.json)
+
 ## Earlier frozen release candidate
 
 The earlier catalog binds the exact measured release tree to 71 Rust source files,

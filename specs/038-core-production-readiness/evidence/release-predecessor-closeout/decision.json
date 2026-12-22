@@ -557,6 +557,90 @@
         "missing_log"
       ]
     },
+    "versioned_preview_execution_coverage": {
+      "catalogue": {
+        "bytes": 267896,
+        "sha256": "2af08f5739b25afcf5a7550c5440d563955ce31a1d73d1f58f3fd65c6fed09a5"
+      },
+      "catalogue_entries": 2016,
+      "controls_rejected": [
+        "changed_preview_result",
+        "changed_case_entry"
+      ],
+      "embedded_fixtures": 8,
+      "executable": {
+        "bytes": 7036696,
+        "sha256": "df6763c795df56e1b051cbd25c0db407eb348f0d81adbd4f41fe3a831efe2c86"
+      },
+      "invocation_entries": 48,
+      "invocation_replay_entries": 9,
+      "native_consumer": {
+        "clean_objects": 29,
+        "empty_objects": 1,
+        "families_with_entries": [
+          "admission",
+          "typed-values",
+          "numeric",
+          "reference-evaluation",
+          "lifecycle-and-validity",
+          "invocation",
+          "reads",
+          "migrations",
+          "commands",
+          "identities-and-observations",
+          "reuse",
+          "session-and-publication",
+          "history-replay",
+          "governance-and-program-evidence",
+          "public-and-support-interfaces"
+        ],
+        "files_with_entries": 66,
+        "mapped_files": 69,
+        "rejected_objects": [],
+        "tests": 143
+      },
+      "observed_entries": 997,
+      "packaged_rust_files": 70,
+      "preview": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      },
+      "production_qualification": false,
+      "suites": {
+        "cli": {
+          "callables": 997,
+          "cases": 433,
+          "cases_with_mapped_entries": 433,
+          "mapped_symbols": 1036
+        },
+        "exact-rounding": {
+          "callables": 186,
+          "cases": 306,
+          "cases_with_mapped_entries": 306,
+          "mapped_symbols": 196
+        },
+        "integer-evaluation": {
+          "callables": 208,
+          "cases": 550,
+          "cases_with_mapped_entries": 550,
+          "mapped_symbols": 219
+        },
+        "query-membership": {
+          "callables": 327,
+          "cases": 207,
+          "cases_with_mapped_entries": 207,
+          "mapped_symbols": 342
+        },
+        "selective-evaluation": {
+          "callables": 212,
+          "cases": 76,
+          "cases_with_mapped_entries": 76,
+          "mapped_symbols": 223
+        }
+      },
+      "unobserved_entries": 1019,
+      "whole_source_correspondence": "open"
+    },
     "versioned_preview_fresh_publication": {
       "kernel": {
         "checked_roots": 26,
@@ -704,33 +788,87 @@
       "whole_source_correspondence": "open"
     },
     "versioned_preview_journal_inventory": {
-      "changed_shipped_guard_rejected": true,
-      "checked_theorems": 6,
-      "historical_source": {
-        "commit": "02936f349569b0e466331d2ed6f23a57bb824734",
-        "tree": "d4a12eaccdc7dd1d1d3c3466aeb2e36d9050641b"
+      "catalogue": {
+        "bytes": 267896,
+        "sha256": "2af08f5739b25afcf5a7550c5440d563955ce31a1d73d1f58f3fd65c6fed09a5"
       },
-      "host_open_bodies_equal_modulo_checkout_path": 2,
+      "catalogue_entries": 2016,
+      "controls_rejected": [
+        "changed_preview_result",
+        "changed_case_entry"
+      ],
+      "embedded_fixtures": 8,
+      "executable": {
+        "bytes": 7036696,
+        "sha256": "df6763c795df56e1b051cbd25c0db407eb348f0d81adbd4f41fe3a831efe2c86"
+      },
+      "invocation_entries": 48,
+      "invocation_replay_entries": 9,
+      "native_consumer": {
+        "clean_objects": 29,
+        "empty_objects": 1,
+        "families_with_entries": [
+          "admission",
+          "typed-values",
+          "numeric",
+          "reference-evaluation",
+          "lifecycle-and-validity",
+          "invocation",
+          "reads",
+          "migrations",
+          "commands",
+          "identities-and-observations",
+          "reuse",
+          "session-and-publication",
+          "history-replay",
+          "governance-and-program-evidence",
+          "public-and-support-interfaces"
+        ],
+        "files_with_entries": 66,
+        "mapped_files": 69,
+        "rejected_objects": [],
+        "tests": 143
+      },
+      "observed_entries": 997,
+      "packaged_rust_files": 70,
       "preview": {
         "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
         "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
       },
       "production_qualification": false,
-      "repetitions": 2,
-      "restores_per_run": 512,
-      "root_outcomes_per_run": {
-        "ACCEPTED": 96,
-        "RETRY": 48,
-        "SESSION_OPERATION_MISMATCH": 48,
-        "SESSION_OPERATION_MISSING": 192,
-        "empty": 4,
-        "exact_retries": 6,
-        "gap": 352,
-        "opened_prefix": 128,
-        "orphan_support": 28,
-        "same_state_stale_head_refusals": 32
+      "suites": {
+        "cli": {
+          "callables": 997,
+          "cases": 433,
+          "cases_with_mapped_entries": 433,
+          "mapped_symbols": 1036
+        },
+        "exact-rounding": {
+          "callables": 186,
+          "cases": 306,
+          "cases_with_mapped_entries": 306,
+          "mapped_symbols": 196
+        },
+        "integer-evaluation": {
+          "callables": 208,
+          "cases": 550,
+          "cases_with_mapped_entries": 550,
+          "mapped_symbols": 219
+        },
+        "query-membership": {
+          "callables": 327,
+          "cases": 207,
+          "cases_with_mapped_entries": 207,
+          "mapped_symbols": 342
+        },
+        "selective-evaluation": {
+          "callables": 212,
+          "cases": 76,
+          "cases_with_mapped_entries": 76,
+          "mapped_symbols": 223
+        }
       },
-      "shipped_guard_blocks_checked": 22,
+      "unobserved_entries": 1019,
       "whole_source_correspondence": "open"
     },
     "versioned_preview_language": {
