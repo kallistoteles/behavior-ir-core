@@ -16,10 +16,11 @@ and controlled guest results. [Earlier package](release-candidate.md#package-wit
 
 ## Release closeout
 
-Use the selected build and the published qualification kit on the intended
-production host with its storage. The existing kit measures the complete
-LegacySync operation, verifies the original products and checks recovery.
-The latest guest result for the selected build was:
+Use the v0.17.0 preview and its matching kit for the intended-host run.
+The kit measures the complete LegacySync operation, verifies the original
+products and checks recovery. [Versioned kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
+
+The guest results for the selected predecessor remain available for comparison.
 
 | Frozen trial | Guest p95 | 65 ms gate |
 | --- | ---: | --- |

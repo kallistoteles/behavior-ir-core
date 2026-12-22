@@ -1211,10 +1211,11 @@ storage, including the device interruption checks.
 
 ## Finish the production release
 
-Use the selected source `3c5e126609f2c3785505667619fb3a4cffbfa5df` and tree
-`b22a1ce389bca34605a6e798ed94f186453a5ad5` for the next acceptance run. The matching qualification kit
-retains LegacySync, the original observations and the 65 ms p95 gate. Run it on
-the intended deployment host. [Selected deployment kit](evidence/release-backend-predecessor-deployment/qualification-kit.tar.xz) · [Guest rehearsal](#deployment-kit-for-the-exact-predecessor-check-candidate)
+Run the intended-host deployment checks using the v0.17.0 preview at
+`57a6f053087b26e554daf79c4617479dbc2022bc` and its matching kit. The kit
+retains LegacySync, the original observations and the 65 ms p95 gate.
+The archived predecessor remains the reference for the earlier findings.
+[Versioned deployment kit](#frozen-deployment-workload-for-the-versioned-preview) · [Predecessor results](#deployment-kit-for-the-exact-predecessor-check-candidate)
 
 | Open item | Evidence required to close it |
 | --- | --- |
