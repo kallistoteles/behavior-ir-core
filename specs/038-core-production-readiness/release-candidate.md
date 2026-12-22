@@ -25,7 +25,7 @@ the guest smoke test. Use the rebound kit for the full intended-host run.
 The device collector was rebuilt against this candidate’s release libraries.
 It matched all 11 native recovery cases and rejected all three changed
 recovery controls in quiesced snapshots. The actual interruption
-campaign remains open. [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+campaign remains open. [Device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
 
 ## Earlier v0.17.0 preview builds
 
@@ -1715,7 +1715,7 @@ Run deployment qualification on the read-recovery preview
 `955b86227d2c04a648a508381511807786dc9631`. Its kit passed the exact smoke
 and restart check and retains LegacySync, the original observations and
 the 65 ms p95 gate.
-[Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Legacy source correction](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation)
+[Qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz) · [Legacy source correction](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation)
 
 | Open item | Evidence required to close it |
 | --- | --- |

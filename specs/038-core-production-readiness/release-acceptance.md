@@ -40,7 +40,10 @@ and compiler comparisons retain their original source bindings.
 The device collector was rebuilt against this candidate’s release libraries.
 It matched all 11 native recovery cases and rejected all three changed
 recovery controls in quiesced snapshots. The actual interruption
-campaign remains open. [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+campaign remains open. [Device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+The current offline reviewer requires native capture for every listed physical
+case and checks the legacy and v2 migration fixtures separately.
+[Device review procedure](evidence/release-read-recovery-device-review/DEVICE-REVIEW.md) · [Verification](evidence/release-read-recovery-device-review/verification.json)
 
 A fresh compiler build reproduced all four release assets. The source
 inventory now binds the repaired tree to both build profiles. All 119
@@ -153,7 +156,7 @@ Use the [current review package](evidence/release-legacy-read-recovery/preview-p
 1. Run the five frozen trials on the intended deployment host and
    filesystem. Each trial must meet 65 ms p95. Run the interruption
    procedure on the intended storage device and compare recovered
-   original results. [Rebound deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz)
+   original results. [Rebound deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz)
 2. Close P1–P8 on the exact shipped tree, including the remaining
    correspondence and physical storage premises. [Correspondence requirements](contracts/correspondence.md)
 3. Reproduce the final build and qualification independently and record

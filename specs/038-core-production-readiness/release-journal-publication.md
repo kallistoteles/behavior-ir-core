@@ -687,20 +687,26 @@ inclusive removal boundary and an invalid proof.
 
 ## Capture recovery on the intended device
 
-Use the [portable device capture kit](evidence/release-integration-preview-device-capture/preview-device-capture.tar.xz)
-with the exact v0.17.0 preview. Verify the archive using its
-[manifest](evidence/release-integration-preview-device-capture/manifest.json),
-then extract it and follow `kit/README.md`. The collector keeps the
-reference and recovery evidence on a separate filesystem. It takes
-snapshots before and after the native recovery and saves the observed
-head and the actual response bytes for independent review.
+Use the current [device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz) with the read-recovery
+preview `955b86227d2c04a648a508381511807786dc9631`. Its
+[review procedure](evidence/release-read-recovery-device-review/DEVICE-REVIEW.md) keeps the reference and recovery evidence
+on a separate filesystem and uses the deployment profile captured before
+qualification. The two static native probes from the prior kit retain
+their original bytes. The collector saves the Journal before and after
+native recovery, with the observed head and reply bytes.
 
-Both static probes rebuilt byte for byte from the same package
-libraries. The guest rehearsal covered eleven outcomes for creation,
-actions and migrations. Six recoveries wrote response bytes directly
-from the native delivery sink. All cases passed the existing combined
-release reviewer. It retained the guest timing result of two passing
-trials out of five and classified the recovery cases as a rehearsal.
+The physical review requires native evidence for every listed case and
+checks creation, action, legacy migration and v2 migration separately.
+The original review could report complete operation kinds when one
+migration profile was missing. The revised review rejects that input
+and also rejects a missing per-case native receipt even when the four
+fixtures are covered elsewhere in the campaign.
+
+All eleven native quiesced-snapshot rehearsals reproduced the original
+results after extracting the revised kit. Each coverage control
+reproduced its missing check before the corresponding repair.
+Physical interruption qualification on the intended device remains open.
+[Verification](evidence/release-read-recovery-device-review/verification.json) · [Prior device rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
 
 ## Strict JSON reader compatibility on the exact v0.17.0 preview
 

@@ -31,7 +31,7 @@ independent acceptance. [Rebound deployment kit](evidence/release-read-recovery-
 The device collector was rebuilt against this candidate’s release libraries.
 It matched all 11 native recovery cases and rejected all three changed
 recovery controls in quiesced snapshots. The actual interruption
-campaign remains open. [Device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
+campaign remains open. [Device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz) · [Snapshot rehearsal](evidence/release-legacy-read-recovery/device-rehearsal.json)
 
 A fresh compiler build reproduced all four release assets. The source
 inventory now binds the repaired tree to both build profiles. All 119
@@ -78,7 +78,7 @@ and controlled guest results. [Earlier package](release-candidate.md#package-wit
 Use the current [qualification kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz) on the intended host and
 follow the [deployment commands](evidence/release-read-recovery-deployment/DEPLOYMENT.md). Preserve the separately
 captured host profile with the reviewed results on independent storage. Use the
-[device capture kit](evidence/release-legacy-read-recovery/device-capture-kit.tar.xz) for the physical interruption campaign.
+[device capture kit](evidence/release-read-recovery-device-review/device-capture-kit.tar.xz) for the physical interruption campaign.
 
 1. Run the five frozen trials on the intended host and ext4 volume. Each
    trial must meet 65 ms p95 and reproduce the frozen products and recovery.
