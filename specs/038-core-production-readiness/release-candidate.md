@@ -1585,6 +1585,28 @@ remain open.
 
 [Guest timing rows and recovery receipts](evidence/release-legacy-source-relocation/guest-rehearsal.tar.xz) · [Manifest](evidence/release-legacy-source-relocation/manifest.json)
 
+## Latency remaining after decode and preparation
+
+The retained guest rows still miss the 65 ms p95 target in all
+three large trials after subtracting their entire measured decode
+and preparation time. The table applies that subtraction to each
+operation before recomputing p95.
+
+| Guest trial | Complete p95 (ms) | Remaining p95 (ms) |
+| --- | ---: | ---: |
+| 256 objects, 8 events | 100.998 | 85.131 |
+| 256 objects, 128 events | 86.200 | 72.389 |
+| 256 objects, 8 events again | 84.130 | 68.016 |
+
+Holding the other recorded phases fixed, a uniform reduction in
+commit plus delivery would need to be about 41%, 30% and 27%
+respectively in these traces. This measures the size of the gap on
+that guest. Prior matched runs found a materially smaller p95 on
+tmpfs, which gives the intended-host measurement priority over
+another semantic rewrite.
+
+[Recorded calculation and reproduction](evidence/release-corrected-latency-and-test/manifest.json) · [Matched storage evidence](#persistent-storage-and-the-preview-latency-tail)
+
 ## Review the corrected preview and deployment
 
 Download the four archives, manifest, and reviewer in the same evidence

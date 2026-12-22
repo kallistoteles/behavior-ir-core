@@ -1,0 +1,130 @@
+{
+  "archive": {
+    "file": "diagnostics.tar.xz",
+    "sha256": "7268bf76ee31e388eec14bae93452cfb56ba39db251c4ec30661c2f76f6b44ac",
+    "size": 4480
+  },
+  "deployment_qualified": false,
+  "files": {
+    "README.md": {
+      "sha256": "7e7538fc33b5a9b469c8b39c238bd44ca72cf265174c3fa512bbfe21ceba556a",
+      "size": 1671
+    },
+    "delay-baseline.log": {
+      "sha256": "5844e85206af7e3e766f7ce32607d86bf7afc128996936a5434761b33f536baf",
+      "size": 212
+    },
+    "delay-injected.log": {
+      "sha256": "f6f6333921beb14afda4626418359a154ecc4bf62a0d4dda0ad087fe763e9bda",
+      "size": 771
+    },
+    "delay-test-response.py": {
+      "sha256": "822bb0b9ed7b82e5303e1068bde0437230ab0ea198b50ebbc452430bf1dcab8c",
+      "size": 677
+    },
+    "delay-timing-test.log": {
+      "sha256": "de1c400ce22381ff722401f72b2b36ccc5ae8ffbdde94c1684d369dcc992a820",
+      "size": 212
+    },
+    "first-isolated-failure.log": {
+      "sha256": "fff5b19e2c1c9f75bd01e71cd554b789017168fda076bf23100713baad3f76f0",
+      "size": 815
+    },
+    "focused-suite-results.txt": {
+      "sha256": "7b6726aadb1bb395822fd9c6047ab68fbcad4bdb734fd855535c0b9a317da6b4",
+      "size": 940
+    },
+    "focused-test-timing.patch": {
+      "sha256": "6bbec41b1720173a293622830a140ead690a869989c8bd7b9a8a558e130a6649",
+      "size": 2765
+    },
+    "guest-headroom.json": {
+      "sha256": "c7f35c8d40b8c703d988487bfd0aa106a8eb4a9058d132b4acd8439bed588ab2",
+      "size": 2013
+    },
+    "review-guest-headroom.py": {
+      "sha256": "5f203bee3c181f303c19ed8b976e3f441fe4d66b702a2aebc518d127983d362c",
+      "size": 2303
+    },
+    "timing-test-suite.log": {
+      "sha256": "701f6029f1751667b7608d5a7f21430d3ed19ccd53867e178c343dd1850adade",
+      "size": 824
+    }
+  },
+  "latency": {
+    "cases": {
+      "02-n2-h8": {
+        "commit_plus_delivery_p95_ns": 35133922,
+        "complete_p95_ns": 36581049,
+        "uniform_commit_plus_delivery_reduction": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "zero_decode_and_prepare_p95_ns": 35134494,
+        "zero_decode_and_prepare_samples_over_target": 0
+      },
+      "03-n256-h8": {
+        "commit_plus_delivery_p95_ns": 85129874,
+        "complete_p95_ns": 100998162,
+        "uniform_commit_plus_delivery_reduction": {
+          "denominator": 43616888,
+          "numerator": 17999081
+        },
+        "zero_decode_and_prepare_p95_ns": 85131291,
+        "zero_decode_and_prepare_samples_over_target": 36
+      },
+      "04-n2-h128": {
+        "commit_plus_delivery_p95_ns": 30856860,
+        "complete_p95_ns": 32280974,
+        "uniform_commit_plus_delivery_reduction": {
+          "denominator": 1,
+          "numerator": 0
+        },
+        "zero_decode_and_prepare_p95_ns": 30857826,
+        "zero_decode_and_prepare_samples_over_target": 0
+      },
+      "05-n256-h128": {
+        "commit_plus_delivery_p95_ns": 72387613,
+        "complete_p95_ns": 86200192,
+        "uniform_commit_plus_delivery_reduction": {
+          "denominator": 65875879,
+          "numerator": 19509496
+        },
+        "zero_decode_and_prepare_p95_ns": 72388954,
+        "zero_decode_and_prepare_samples_over_target": 17
+      },
+      "06-n256-h8": {
+        "commit_plus_delivery_p95_ns": 68014625,
+        "complete_p95_ns": 84130305,
+        "uniform_commit_plus_delivery_reduction": {
+          "denominator": 70220907,
+          "numerator": 19130305
+        },
+        "zero_decode_and_prepare_p95_ns": 68015732,
+        "zero_decode_and_prepare_samples_over_target": 11
+      }
+    },
+    "endpoint": {
+      "bytes": 12733056,
+      "sha256": "5e5bc4a128fae87d540f89dcc9877dfe2dbb3d24eec3b668d3fb7ebc3d13cbd9"
+    },
+    "p95_target_ns": 65000000,
+    "scope": "arithmetic-on-retained-guest-timings",
+    "source": {
+      "commit": "a654a15ee016754f1afd7bb98ba1cdd66a923f5b",
+      "tree": "2e757a4734527cc6aaefed97de7172d145b59fc4"
+    }
+  },
+  "prior_evidence_commit": "c06f2eed0901457be8d6960ca87d824b93ba0ecb",
+  "schema": "behavior-ir-core.corrected-release-diagnostics.v1",
+  "test_timing": {
+    "delayed_original_assertion_reproduced": true,
+    "diagnostic_response_delay_ms": 250,
+    "original_guard_ms": 100,
+    "preview_source_modified": false,
+    "separate_test_guard_ms": 1000,
+    "separate_test_passed_delay_control": true,
+    "separate_test_patch_passed": 8,
+    "unmodified_focused_runs_passed": 10
+  }
+}
