@@ -40,6 +40,9 @@ the published corrected preview. [Canonical release check](release-candidate.md#
 
 ## Remaining work for release
 
+Use the [corrected package and evidence review](readiness.md#reproduce-the-decision-inputs)
+to check the build and attach the intended deployment results.
+
 1. Run the five frozen trials on the intended deployment host and
    filesystem. Each trial must meet 65 ms p95. Run the interruption
    procedure on the intended storage device and compare recovered

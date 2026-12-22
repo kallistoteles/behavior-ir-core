@@ -6,10 +6,18 @@
 [release acceptance matrix](release-acceptance.md) and
 [task ledger](tasks.md) for the complete requirements.
 
+The next release run starts by selecting the intended Linux host and a
+dedicated ext4 test volume. Use the same corrected package for timing,
+storage recovery, and independent review. The guest rehearsal passed
+two of five timing trials. The 65 ms p95 gate applies separately to
+each intended-host trial. Full P1–P8 correspondence and independent
+final acceptance are still open.
+[Deployment procedure](#check-the-deployment-host) · [Evidence review](#reproduce-the-decision-inputs)
+
 | Release gate | Verified evidence | Remaining decision evidence |
 | --- | --- | --- |
 | Quality and compatibility | One invocation passed all 13 canonical gates and five release stages on the corrected source. Its four output files match the published package. [Canonical release check](release-candidate.md#full-canonical-check-of-the-corrected-preview) · [Legacy recovery](release-prefix-replay.md#archive-read-recovery-on-the-corrected-mixed-source-preview) | Retain the package and verify the full release evidence independently. |
-| Resident latency and lifecycle | On the corrected preview, two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
+| Resident latency and lifecycle | On the corrected preview, two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Corrected deployment rehearsal](release-candidate.md#full-guest-rehearsal-of-the-corrected-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
 | Storage interruption | The corrected source's collector matched all 11 native recovery rehearsals. [Device kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) | Qualify actual interruption on the intended device and retain the independent receipts. |
 | Whole-source correspondence | The corrected source inventory and complete compiler comparison are bound to this tree. [Source inventory](release-conformance.md#source-inventory-of-the-corrected-preview) · [Compiler comparison](release-prefix-replay.md#whole-store-compiler-capture-of-the-correction) | Close the applicable P1–P8 roots on the final shipped tree. [Required relations](contracts/correspondence.md#expected-roots) |
 | Independent acceptance | A fresh download of the published kit reproduced the corrected package and its scoped guest evidence. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
@@ -115,12 +123,12 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 | --- | --- | --- |
 | P1 Admission and normalization | [Migration admission](release-conformance.md#migration-admission-and-ordered-structural-errors) | T039 open. Complete native representation and exact diagnostics across supported wire, read, request and authority inputs. |
 | P2 Exact reference execution | [Compiled action order and first failure](release-conformance.md#action-ordering-and-first-failure) | T040 open. Complete native expression, action, read and migration semantics with all original observations. |
-| P3 Preserved work | [Prepared views and dependency evidence](release-prepared-views.md) · [Ordered aggregate fallback](release-prepared-views.md#ordered-aggregate-and-membership-fallback) · [Selected-source row observation reuse](release-prepared-views.md#prepared-row-observations-on-the-selected-source) | T041 open. Complete reuse and invalidation relation over the actual indexes, dependencies and reference fallback. |
+| P3 Preserved work | [Prepared views and dependency evidence](release-prepared-views.md) · [Ordered aggregate fallback](release-prepared-views.md#ordered-aggregate-and-membership-fallback) · [Corrected snapshot reuse and fallback](release-snapshot-reuse.md) | T041 open. Complete reuse and invalidation relation over the actual indexes, dependencies and reference fallback. |
 | P4 Session | [Recovery authority and Session establishment](release-session-restart.md) · [Migration continuation on the selected source](release-session-restart.md#continuing-after-migration-delivery) · [Migration reconciliation on the selected source](release-migration-restart.md#recognition-and-continuation-on-the-selected-source) | T042 open. Complete native continuation, acceptance and reconciliation authority across supported Session routes. |
 | P5 Repository and durability | [Journal publication and device procedure](release-journal-publication.md) · [Restored inventory](release-journal-publication.md#restored-journal-inventory-and-the-expected-endpoint) · [Exact predecessor check](release-journal-publication.md#exact-predecessor-across-memory-and-journal) | T043 open. Complete backend publication and recovery correspondence under the declared storage premises. |
 | P6 Original observations and delivery | [Delivery checks on the frozen CLI](release-conformance.md#partial-output-and-retry-on-the-frozen-cli) · [Migration byte delivery](release-session-protocol.md#fragmented-migration-delivery-and-interrupted-flush) · [Selected-source invocation observations](release-conformance.md#exact-retained-invocation-observations-on-the-selected-source) | T044 open. Complete native construction and delivery of all eight original observations and their identities. |
 | P7 Origin-to-endpoint replay | [Pinned replay during migration](release-prefix-replay.md#pinned-replay-during-a-concurrent-schema-migration) · [Historical read replay](release-prefix-replay.md#historical-read-replay-authority) · [Replay counter correspondence](release-candidate.md#replay-counter-correspondence) · [Replay dependency correspondence](release-candidate.md#replay-dependency-correspondence-for-the-packaged-preview) | T045 open. Complete native replay of the archived prefix and its dependencies under the required authority. |
-| P8 Whole-operation composition | [Selected migration composition](release-deployment-lifecycle.md#cross-profile-and-approved-migration-recovery-on-the-selected-source) | T046 open. Compose the applicable closed P1–P7 relations across all advertised operations and recovery paths. |
+| P8 Whole-operation composition | [Corrected five-profile composition](release-deployment-lifecycle.md#five-wire-versions-on-the-corrected-release-build) | T046 open. Compose the applicable closed P1–P7 relations across all advertised operations and recovery paths. |
 
 The current public operation matrix binds the corrected package's
 24 CLI commands and 85 inventoried Store, Session and backend
@@ -130,46 +138,55 @@ the tested five-profile cases and the remaining native relations.
 
 ## Reproduce the decision inputs
 
-From the Core evidence checkout, verify the selected candidate with:
+From the Core evidence checkout, review the corrected preview and
+compare all four distribution files against the corrected package.
 
 ```sh
-python3 -B specs/038-core-production-readiness/evidence/release-predecessor-closeout/verify-selected-candidate.py
+spec=specs/038-core-production-readiness
+python3 -B "$spec/evidence/release-legacy-source-relocation/review-release.py" \
+  --dist /path/to/corrected-dist
 ```
 
-The audit verifies the uninterrupted release check and cross-checks its
-four assets against the earlier package and independent rebuild. It
-also rechecks the frozen guest workloads and restarts, downstream
-test results, snapshot recovery, the recorded ext4 interruption
-and disk-full results, the controlled lifecycle matrix, the [selected
-public coverage](coverage-index.md#public-callable-coverage-on-the-selected-source),
-the cross-profile and approved migration checks, the main integration
-preview, its deployment kit, its [scoped source proofs](release-candidate.md#scoped-source-proofs-on-the-versioned-preview)
-and its [full release check](release-candidate.md#full-release-check-on-the-versioned-preview),
-and the worker placement comparison.
+The reviewer needs Python 3.11 or later and the four archives and
+manifest in its evidence directory. Omit `--dist` to check the packaged
+distribution alone. Exit 2 means the evidence was verified and
+production remains on hold. Exit 1 means evidence verification failed.
+[Corrected archive inventory and reviewer](release-candidate.md#review-the-corrected-preview-and-deployment)
 
-Pass `--dist /path/to/dist` to compare all four files in an extracted
-v0.17.0 preview or archived v0.16.0 distribution. The audit uses the
-release manifest's commit to select the matching checked build.
-Pass `--lean /path/to/lean` to recheck the 138
-scoped predecessor, prepared-row, migration and invocation statements with
-Lean 4.30.0. Pass `--inspect-images` to reconstruct the 102
-guest ext4 prefixes with `e2fsck` and inspect their files with
-`debugfs`. The basic audit needs Python 3.11 or later. These
-additional checks use scratch files.
+For the complete canonical run, extract `canonical-check.tar.xz` into
+a fresh directory. Review its original log and compare the same
+distribution. The expected receipt records 13 passing gates, five
+release stages, 1,799 workspace tests and 143 separate consumer tests.
 
-To include new host results in the same review, supply
-`--deployment CAMPAIGN EXPECTED_PROFILE` and
-`--device-evidence DEVICE_EVIDENCE`. Use the separate profile saved before
-the timing run and the output from the device capture kit.
+```sh
+python3 -B /path/to/canonical-check/review-release-check.py \
+  /path/to/canonical-check /path/to/corrected-dist
+```
 
-Exit 2 means the evidence verified and the production decision remains on
-hold. Exit 1 means evidence verification failed. Closing the release still
-requires the intended-host workload and interruption results, the eight
-whole-source relations and independent final acceptance.
+[Canonical archive manifest](evidence/release-corrected-canonical-check/manifest.json) · [Canonical archive](evidence/release-corrected-canonical-check/canonical-check.tar.xz)
 
-[Current decision receipt](evidence/release-predecessor-closeout/decision.json) · [Uninterrupted release check](evidence/release-selected-full-check/full-release-check.tar.xz) · [Independent rebuild](evidence/release-predecessor-closeout/rebuild-manifest.json)
+For a new deployment run, add the saved result directories and the
+profile independently captured before timing.
+
+```sh
+python3 -B "$spec/evidence/release-legacy-source-relocation/review-release.py" \
+  --dist /path/to/corrected-dist \
+  --deployment /path/to/resident /path/to/lifecycle /path/to/expected-deployment.json \
+  --device-evidence /path/to/device-cases
+```
+
+A positive `ready_for_independent_deployment_review` requires all five
+trials at or below 65 ms p95 and complete physical interruption
+evidence from that deployment. Full P1–P8 correspondence and independent
+final acceptance still govern the release decision.
+[Release acceptance](release-acceptance.md#remaining-work-for-release)
 
 ## Qualification history
+
+The earlier selected candidate has a separate
+[consolidated verifier](release-candidate.md#run-the-consolidated-release-review)
+and [decision receipt](evidence/release-predecessor-closeout/decision.json).
+Its deployment options apply to that candidate's archive layout.
 
 The earlier readiness page retains the chronological stages and their
 original measurements. [Archived readiness assessment](https://github.com/kallistoteles/behavior-ir-core/blob/e1afdb84847dbae8aa0c303c5550c97733f5be37/specs/038-core-production-readiness/readiness.md)
