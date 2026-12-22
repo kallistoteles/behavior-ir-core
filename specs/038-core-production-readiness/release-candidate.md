@@ -1607,6 +1607,40 @@ another semantic rewrite.
 
 [Recorded calculation and reproduction](evidence/release-corrected-latency-and-test/manifest.json) · [Matched storage evidence](#persistent-storage-and-the-preview-latency-tail)
 
+## Synchronous storage on the corrected preview
+
+The exact corrected resident endpoint ran the 256-object frozen workload
+with eight and 128 prior events on guest ext4. Each case had an
+untraced and a traced run with the same worker and controller placement.
+The four runs matched 3,008 frozen products, 544 complete observations
+and four fresh-process recoveries without an append.
+
+| Prior events | Untraced complete p95 (ms) | Traced complete p95 (ms) | Six syncs median in the other 121 / slowest seven (ms) | Commit outside its four syncs median in the other 121 / slowest seven (ms) |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 101.835 | 90.471 | 21.859 / 44.422 | 31.059 / 31.394 |
+| 128 | 90.685 | 100.876 | 22.716 / 57.508 | 31.112 / 31.588 |
+
+The traced operation calls synchronize the recovery support, the
+transition and the response. File and directory synchronization
+account for two calls in each of these three paths. The trace
+separately confirms the audit calls between measured operations.
+The median time spent in the six measured sync calls rose by
+22.563 and 34.792 ms among the slowest samples. The corresponding
+median for the rest of the commit interval rose by less than half
+a millisecond in both runs.
+
+Removing the entire measured decode and preparation intervals
+from each untraced row leaves p95 values of
+88.564 and 77.204 ms.
+In the traced 128-event run, decode, preparation and the six recorded
+synchronization calls alone give 66.582 ms p95.
+These calculations describe the recorded rows. The trace supports the
+within-run attribution, while untraced runs measure the complete
+latency. The five-trial threshold and interruption recovery still
+need qualification on the intended device.
+
+[Timing rows, traces and reproduction](evidence/release-corrected-sync-latency/corrected-sync-latency.tar.xz) · [Manifest](evidence/release-corrected-sync-latency/manifest.json)
+
 ## Full canonical check of the corrected preview
 
 One invocation of the canonical release check passed all 13
