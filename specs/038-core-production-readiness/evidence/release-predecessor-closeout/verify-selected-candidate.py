@@ -596,6 +596,22 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_field_locators_result["production_qualification"],
             "Versioned preview field locator evidence differs")
 
+    preview_reference_intervals, preview_reference_intervals_manifest = open_packet(
+        evidence, work, "release-integration-preview-reference-intervals", "preview-reference-intervals.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_reference_intervals_result = json_check(preview_reference_intervals, "review.py", ".")
+    require(preview_reference_intervals_result == preview_reference_intervals_manifest["verification"]
+            and preview_reference_intervals_result["preview"] == release_preview
+            and preview_reference_intervals_result["compiler"]["compiler_bodies"] == 7
+            and preview_reference_intervals_result["compiler"]["exclusive_retirement_control_rejected"]
+            and preview_reference_intervals_result["kernel"]["checked_roots"] == 9
+            and preview_reference_intervals_result["native"]["profile_runs"] == 6
+            and preview_reference_intervals_result["native"]["replay_intervals"] == 156
+            and preview_reference_intervals_result["whole_source_correspondence"] == "open"
+            and not preview_reference_intervals_result["production_qualification"],
+            "Versioned preview reference interval evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -709,6 +725,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_execution_coverage": preview_inventory_result,
         "versioned_preview_field_history": preview_field_history_result,
         "versioned_preview_field_locators": preview_field_locators_result,
+        "versioned_preview_reference_intervals": preview_reference_intervals_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

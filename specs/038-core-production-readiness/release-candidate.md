@@ -1388,6 +1388,18 @@ The archived predecessor remains the reference for the earlier findings.
 | Deployment qualification | Run the five frozen trials on the intended host and storage. Each p95 must be at most 65 ms with the original products and recovery results intact. Qualify interrupted publication on that storage and record the independently expected origin and head. [Preview deployment kit](#frozen-deployment-workload-for-the-versioned-preview) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Deployment runbook](../../docs/production.md) |
 | Independent acceptance | Reproduce the final shipped tree, exact results, closed proofs and deployment evidence. Record acceptance against that tree. [Acceptance matrix](release-acceptance.md) · [Task ledger](tasks.md) |
 
+Start with the exact preview and the designated host and ext4 test
+volume. Use the commands in the kit's `DEPLOYMENT.md`. Retain the
+captured environment, the complete campaign directory and its exit
+status. Exit 0 means the five latency trials and the original product
+and restart checks passed. Exit 2 retains a valid latency miss for
+diagnosis. Exit 1 requires fixing the reported environment or stage
+before using the result. If the campaign meets 65 ms p95 in every
+trial, carry this same preview into the storage interruption checks
+and independent review. Use any confirmed miss to choose the smallest
+necessary change and rerun qualification against the resulting tree.
+[Exact preview deployment kit](#frozen-deployment-workload-for-the-versioned-preview)
+
 The [current verification command](readiness.md#reproduce-the-decision-inputs) checks the selected
 package, qualification kit and retained evidence together.
 

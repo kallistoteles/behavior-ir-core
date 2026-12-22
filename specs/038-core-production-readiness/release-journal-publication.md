@@ -658,6 +658,33 @@ receipt. Whole-source P5 and physical-device qualification remain open.
 
 [Shared-bucket evidence and verifier](evidence/release-integration-preview-field-locators/manifest.json)
 
+## Historical reference intervals on the exact v0.17.0 preview
+
+Core stores intervals in the target row's incoming-reference bucket.
+An add appends an open interval. A removal closes the first still-open
+interval for the exact source row and field. A historical read includes
+the add position and excludes the removal position.
+
+The model derives the unique open interval from an initially empty
+index and legal insertions and removals. Each exact, complete delta
+advances the modeled relation to the intended next relation. For any
+ordered accepted history, the index answers every position with the
+same edge multiplicities as directly applying the edits through that
+position. Changes leave every unrelated target bucket unchanged.
+The source checks cover the compiled update and read paths and
+Journal forwarding. The argument uses the ordinary collection
+operations and the accepted stream's complete deltas and ordering.
+
+Two executions of each recorded fixture linked the unchanged harness
+to the exact preview libraries. Both Journal profiles matched every
+archived output and file byte. Fresh processes preserved the Journal
+inventories. Data, behavior and index replay each matched all
+78 selected intervals per profile, for 468 replay reports. A fresh
+Lean kernel rechecked nine theorem roots. The controls rejected an
+inclusive removal boundary and an invalid proof.
+
+[Evidence and reproduction manifest](evidence/release-integration-preview-reference-intervals/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
