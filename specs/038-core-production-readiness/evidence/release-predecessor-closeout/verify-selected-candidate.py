@@ -475,6 +475,20 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_serialized_publication_result["production_qualification"],
             "Versioned preview serialized publication evidence differs")
 
+    preview_resident_barrier, preview_resident_barrier_manifest = open_packet(
+        evidence, work, "release-integration-preview-resident-barrier", "preview-resident-barrier.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_resident_barrier_result = json_check(preview_resident_barrier, "review.py", ".")
+    require(preview_resident_barrier_result == preview_resident_barrier_manifest["verification"]
+            and preview_resident_barrier_result["preview"] == release_preview
+            and preview_resident_barrier_result["projection"]["compiler_bodies"] == 5
+            and preview_resident_barrier_result["kernel"]["checked_roots"] == 19
+            and preview_resident_barrier_result["packaged_resident_replay"]["resident_failure_schedules"] == 4
+            and preview_resident_barrier_result["whole_source_correspondence"] == "open"
+            and not preview_resident_barrier_result["production_qualification"],
+            "Versioned preview resident-barrier evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -581,6 +595,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_store_retry": preview_store_retry_result,
         "versioned_preview_fresh_publication": preview_fresh_publication_result,
         "versioned_preview_serialized_publication": preview_serialized_publication_result,
+        "versioned_preview_resident_barrier": preview_resident_barrier_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

@@ -563,6 +563,33 @@ and full P5 correspondence remain open.
 
 [Serialized publication proof and process traces](evidence/release-integration-preview-serialized-publication/manifest.json)
 
+## Resident Journal refresh after an uncertain predecessor
+
+The v0.17.0 Linux musl executable rebuilt byte for byte. The two
+predecessor interruption scenarios reproduced the complete archived
+receipts with probes linked to that build. The first event was an
+action in one scenario and a schema migration in the other.
+
+A new probe kept the second reader open at the original genesis.
+It failed either the predecessor file sync or the directory sync
+during refresh, while the first writer held an uncertain result.
+All four action and migration schedules preserved the Journal
+files through the failed read. The same reader retried, reread
+genesis, completed both predecessor barriers and appended the
+following event. The final Journals matched the uninterrupted
+comparisons. Fresh processes recovered both original responses.
+
+The packaged compiler capture connects the refresh error to cache
+replacement before the normal return. The Lean checks relate that
+path to reconstruction of a sealed prefix, including explicit file
+and directory barrier obligations for every newly read entry. A
+fresh kernel checked 19 new claims and replayed the four archived
+predecessor durability claims. Physical persistence still depends
+on the declared filesystem and device premises. Full P5
+correspondence and intended-device qualification remain open.
+
+[Resident refresh and predecessor barrier evidence](evidence/release-integration-preview-resident-barrier/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
