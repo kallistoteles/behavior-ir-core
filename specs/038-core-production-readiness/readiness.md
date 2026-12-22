@@ -61,6 +61,28 @@ left the Journal inventory intact. [Selected-source lifecycle matrix](release-de
 
 [Preview deployment kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
 
+## Check the deployment host
+
+On the intended Linux host, download the [deployment archive](evidence/release-integration-deployment-preview/deployment-preview.tar.xz)
+and [host preflight script](inputs/preflight-release-host.py). Provision
+the pinned Nix runtime using the kit's instructions. Run the preflight
+against an existing directory on the dedicated ext4 test volume.
+
+```sh
+python3 -B preflight-release-host.py deployment-preview.tar.xz \
+  /path/on/dedicated/ext4 --host-label your-host \
+  --worker-cpu 4 --controller-cpus 6 7 > expected-deployment.json
+```
+
+Choose CPU IDs available on the target host. On exit 0, pass
+`expected-deployment.json` to the full runner in the kit's
+`DEPLOYMENT.md`. The preflight checks the archive, mount, CPU placement,
+pinned runtime and available storage, then runs the frozen smoke and
+fresh restart in a temporary directory on the test volume. The smoke
+checks 21 original products and exact recovery without appending.
+The full campaign measures the five resident trials and all lifecycle
+prefixes. The interruption procedure exercises the intended device.
+
 ## Versioned release preview
 
 The v0.17.0 preview passed all 13 canonical quality gates and reproduced all

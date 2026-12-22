@@ -1246,7 +1246,9 @@ for fidelity. It matched 3,721 original products and 682 complete
 observations, and six fresh processes recovered the original responses
 without appending. The production campaign still runs on the intended
 host and dedicated ext4 test volume. The archive includes the host
-capture and run commands.
+capture and run commands. The [host preflight](readiness.md#check-the-deployment-host)
+can write the expected profile after the pinned smoke and fresh restart
+succeed on the selected volume.
 
 [Portable preview deployment kit and guest evidence](evidence/release-integration-deployment-preview/deployment-preview.tar.xz) · [Artifact manifest](evidence/release-integration-deployment-preview/manifest.json)
 
