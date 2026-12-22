@@ -696,6 +696,22 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_full_result["production_qualification"],
             "Versioned preview release gate evidence differs")
 
+    row_history, row_history_manifest = open_packet(
+        evidence, work, "release-integration-preview-row-history", "preview-row-history.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    row_history_result = json_check(row_history, "review.py", ".")
+    require(row_history_result == row_history_manifest["verification"]
+            and row_history_result["preview"] == release_preview
+            and row_history_result["release_binary"] == binding(
+                preview_full / "dist/behavior-0.17.0-x86_64-linux-musl")
+            and row_history_result["checked_kernel_roots"] == 13
+            and row_history_result["compiler_sections"] == 29
+            and row_history_result["native_temporal_row_products"] == 7616
+            and row_history_result["whole_source_correspondence"] == "open"
+            and not row_history_result["production_qualification"],
+            "Versioned preview historical row evidence differs")
+
     preview_hosted, preview_hosted_manifest = open_packet(
         evidence, work, "release-integration-preview-hosted", "preview-hosted.tar.xz",
         "manifest.json", ("preview",), release_preview,
@@ -800,6 +816,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_device_capture": preview_device_capture_result,
         "versioned_preview_strict_codec": preview_strict_codec_result,
         "versioned_preview_consumer": preview_consumer_result,
+        "versioned_preview_row_history": row_history_result,
         "versioned_preview_hosted_checkout": preview_hosted_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],

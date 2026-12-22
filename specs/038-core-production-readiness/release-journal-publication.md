@@ -732,6 +732,38 @@ relations in P5 and P6 remain open.
 
 [Reproduction evidence and manifest](evidence/release-integration-preview-strict-codec/manifest.json)
 
+## Historical row reads on the exact v0.17.0 preview
+
+At a fixed history position, the Store's raw read selects the newest
+version at or before that position. A removal excludes the key from
+the live inventory beginning at the removal position. The removed
+row's versions remain readable by revision for replay. A previously
+used identity retains its original lifetime.
+
+The model equates the reverse version search with a forward replay
+scan. It proves that later appends and removals preserve earlier
+answers, that a selected version has a maximal eligible position in a
+chronological history, and that live enumeration agrees with the
+replayed view. Journal refresh supplies updated versions before creations
+and retains the first removal. The compiled projection covers the
+readers, cache mutation and refresh calls.
+
+The native checks compared 7,616 complete temporal row products from
+17 prefixes in each of two wire profiles, including two schema changes.
+They checked exact revisions, typed key order and removal positions
+in the in-memory Store, the Journal writer, a separate resident reader
+and a fresh process. Fresh reopen preserved the file inventory.
+Thirteen statements passed a fresh Lean kernel check. The controls
+rejected a wrong removal observation, four changed compiler fragments
+and an invalid proof.
+
+The model assumes canonical Store-produced event batches, chronological
+version insertion and the native map and iterator representation laws.
+The full native producer, persistence and replay composition remain
+open under P5 and P7.
+
+[Reproduction archive](evidence/release-integration-preview-row-history/preview-row-history.tar.xz) · [Artifact manifest](evidence/release-integration-preview-row-history/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
