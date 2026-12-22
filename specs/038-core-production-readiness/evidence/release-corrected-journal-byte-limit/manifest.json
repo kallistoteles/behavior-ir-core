@@ -1,0 +1,70 @@
+{
+  "archive": {
+    "bytes": 10612,
+    "sha256": "88f0f4ee072685ca1877d84a55af3e55690234ab9ea2133609f47fe50b6c37ef"
+  },
+  "files": {
+    "README.md": {
+      "bytes": 2070,
+      "sha256": "2f52323ecf252cee0c0eac696edb0a6f18303d264f73a7b64005e9ffcc7b5353"
+    },
+    "build.sh": {
+      "bytes": 932,
+      "sha256": "a09000d3a3f396a54954cc4ecf808d9814a2da12a5bff20512d2cc93e85f5218"
+    },
+    "host-libraries.sha256": {
+      "bytes": 420,
+      "sha256": "75174c49c7911113aa734302111773bfadd62934ed56daea5f89e0584858aa3a"
+    },
+    "musl-libraries.sha256": {
+      "bytes": 420,
+      "sha256": "d0ec5d2c6a343d6fed76603608c24de5e649a8d605dc7aba1f057ab8059c7cf1"
+    },
+    "probe.rs": {
+      "bytes": 13890,
+      "sha256": "ee87469430da61ef3487850148f19b399532aba917eeb7501a05debbc3fd1fac"
+    },
+    "reproduce.sh": {
+      "bytes": 806,
+      "sha256": "d0da1678d9b0123d21a4e382d44fb4d63c91b5eadf2c63390f31ed90319b2622"
+    },
+    "results.json": {
+      "bytes": 21641,
+      "sha256": "a06d291878f13f5c7fd9273981a31f3045af54664271a494ef421f5e574abd97"
+    },
+    "support.rs": {
+      "bytes": 7380,
+      "sha256": "3e93409c47074b11d37deed9ac0034b134ad7df480121e27360a1f38431beb61"
+    }
+  },
+  "filesystem": {
+    "options": "rw,relatime",
+    "type": "ext4"
+  },
+  "full_p5_closed": false,
+  "intended_device_qualified": false,
+  "maximum_encoded_entry_bytes": 33554432,
+  "reader_cases_per_target": 6,
+  "scope": "guest process restart and encoded byte limit",
+  "source": {
+    "commit": "a654a15ee016754f1afd7bb98ba1cdd66a923f5b",
+    "git_blobs": {
+      "crates/behavior-core/src/canonical.rs": "e808ce1b1c0d3d7d150a8dad449a5852e059b6c9",
+      "crates/behavior-store/src/journal.rs": "5b1688a5ee8f88ebfdebc2ab20480f10253c5afe",
+      "crates/behavior-store/src/store.rs": "e813e76948b8f85911ea46e0253f92b0b9680856",
+      "crates/behavior-store/src/store/session.rs": "02f571f488db7f9e51fd8fc3cce527a187d3800a",
+      "docs/production.md": "57c689c6607d25307f91317be85cc44ac763f44e"
+    },
+    "tree": "2e757a4734527cc6aaefed97de7172d145b59fc4"
+  },
+  "target_count": 2,
+  "writer_cases_per_target": 6,
+  "writer_tested_bytes": {
+    "creation-0": 33554431,
+    "creation-1": 33554433,
+    "support-0": 33554432,
+    "support-1": 33554434,
+    "transition-0": 33554428,
+    "transition-1": 33554434
+  }
+}

@@ -764,6 +764,37 @@ open under P5 and P7.
 
 [Reproduction archive](evidence/release-integration-preview-row-history/preview-row-history.tar.xz) · [Artifact manifest](evidence/release-integration-preview-row-history/manifest.json)
 
+## Encoded size limit on the corrected release
+
+The corrected resident host build and Linux musl release build
+produced identical receipts for twelve cases each on guest ext4.
+The Journal limit is 33,554,432 encoded bytes. The writers
+produced the following results on legitimate Store and Session
+operations with multibyte and escaped characters in the input.
+
+| Entry | Accepted size | Refused size | Original result after refusal |
+| --- | ---: | ---: | --- |
+| Store creation | 33,554,431 | 33,554,433 | Genesis remained absent and a smaller creation succeeded. |
+| Store transition | 33,554,428 | 33,554,434 | Resident and fresh Stores retained the same parent and a smaller transition appended once. |
+| Noncommitting Session support | 33,554,432 | 33,554,434 | The support file remained absent and a freshly established Session saved a smaller response under the same ID. |
+
+Accepted creation and transition files matched the complete
+in-memory Store products byte for byte. The Session accepted
+support at the exact limit and redelivered all 33,552,172 original
+response bytes from a fresh process without appending an event.
+The smaller retry also recovered and delivered its complete response.
+
+Six cold-reader cases tested creation and transition documents at
+one byte below, at and one byte above the limit. The admissible
+sizes reconstructed the same history and exact data and behavior
+replay receipts. The above-limit reads refused at the documented
+size check. Reading left the publication bytes intact.
+
+The results cover the byte limit, failure recovery and process
+restart under the observed guest filesystem. Whole P5
+correspondence and interruption qualification on the intended
+device remain open. [Reproduction archive](evidence/release-corrected-journal-byte-limit/journal-byte-limit.tar.xz) · [Manifest](evidence/release-corrected-journal-byte-limit/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
