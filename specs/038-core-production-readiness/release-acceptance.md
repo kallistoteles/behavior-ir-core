@@ -42,6 +42,10 @@ through the Journal. Failed writes and final flushes preserved the exact
 response for retry, and the original Journal head did not advance.
 [Session overflow recovery](release-session-restart.md#read-query-errors-across-process-restart)
 
+The read repair now has kernel-checked retention laws and compiled checks
+for fresh reads and both prepared replay routes.
+[Read evidence correspondence](release-conformance.md#exact-retention-rule-for-a-failed-read-query)
+
 ## Earlier preview evidence
 
 The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree

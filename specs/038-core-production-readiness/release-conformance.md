@@ -1288,3 +1288,20 @@ engine version `0.17.0` with the same other fields. All ten independent
 binding records match the official v0.16.0 outputs. The external consumer
 passed 143 tests with the facade from the exact repaired source and its
 packaged CLI. [Exact package comparison and prefix receipts](evidence/release-read-recovery-public-compatibility/public-compatibility.tar.xz) · [Summary](evidence/release-read-recovery-public-compatibility/summary.json)
+
+## Exact retention rule for a failed read query
+
+Six Lean theorems characterize evidence retention for a failed query,
+standalone reproduction, repeated retention and the absence of new
+failure evidence on historical and successful reads. In the model the
+first failing candidate stops traversal and retains the earlier observed
+prefix. The laws use the same typed query, candidate order and error
+interpretation at capture and replay.
+
+The recorded release compiler output provides corresponding evidence
+for nine selected bodies. The checks trace the original request and error,
+the equality guard for retaining rows, and the historical profile flag
+through both prepared replay routes. Five changed compiled branches and
+operands were rejected. The result covers the selected normal paths,
+with Rust library and input-representation premises. Whole-source
+correspondence remains open. [Model, compiled guards and reproduction](evidence/release-read-evidence-correspondence/read-evidence-correspondence.tar.xz)
