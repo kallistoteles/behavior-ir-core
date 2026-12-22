@@ -1329,3 +1329,23 @@ only in source spans. The three revised bodies match the excerpts already
 checked for query evidence retention and prepared candidate isolation.
 General P1–P8 correspondence remains open.
 [Reproduction packet](evidence/release-read-recovery-language/language-recheck.tar.xz) · [Results](evidence/release-read-recovery-language/summary.json)
+
+## Admission diagnostics on the read-recovery preview
+
+The release CLI reproduced all 572 original calls in the 143-case module
+admission corpus. Both linked native builds matched the complete original
+reports and successful module projections. A new suite exercised all
+120 field orders in each of the five wire profiles. In all 600 module
+cases and 2,400 associated CLI calls the release returned the complete
+expected refusal. Errors sort by file, line and code, and distinct
+messages with equal keys keep their source order.
+
+The exact release-linked compiler capture matched the two earlier public
+report adapters and supplied four diagnostic-ordering bodies. The checks
+trace the stable sort and the error payload through the completed normal
+refusal path. Six fresh Lean roots establish ordering, stability,
+payload preservation and absence of partial success given the stated
+ordering and representation premises. Seven changed compiled projections
+and a substituted theorem proof were rejected. Complete P1 remains open,
+including native decoding and production of the full diagnostic vector.
+[Reproduction packet](evidence/release-read-recovery-admission/admission-recheck.tar.xz) · [Results](evidence/release-read-recovery-admission/summary.json)
