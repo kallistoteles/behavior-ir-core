@@ -83,6 +83,31 @@ native representation of the normalized module remain open under P1.
 [Manifest](evidence/release-admission-dispatch/admission-dispatch.json) ·
 [Verifier](evidence/release-admission-dispatch/verify-admission-dispatch.py)
 
+## Module admission on the corrected release package
+
+The corrected resident host build and Linux musl release build
+agreed on 143 module cases across wire versions 0.4–0.8. Both
+admitted 66, refused 54 at semantic admission, and refused
+23 during decode. Within each build the text and decoded routes
+agreed on the complete typed representation for accepted modules.
+The two builds matched the complete canonical report, schema,
+semantic profile and canonical module wire. Re-admitting the
+canonical wire reproduced those same projections.
+
+The 10 valid fixture schema identities, 40 behavior and item
+identity vectors and 61 ordered-error fixtures matched the
+original expected values. The corrected CLI reproduced the exact
+stdout, stderr and exit status in all 572 calls to the four public
+admission and identity commands.
+
+The complete release compiler bodies bind the public report and
+module-report adapters. One fresh Lean statement checks unchanged
+refusal forwarding and the admitted-module report projection
+given the supplied admission and report-constructor semantics.
+The checker rejected seven changed routes and observations.
+Complete P1 decoding, typed representation and request
+correspondence remain open. [Reproduction archive](evidence/release-corrected-module-admission/module-admission.tar.xz) · [Manifest](evidence/release-corrected-module-admission/manifest.json)
+
 ## Public Session lifecycle across wire versions
 
 The frozen candidate admitted modules through the public Rust facade and
