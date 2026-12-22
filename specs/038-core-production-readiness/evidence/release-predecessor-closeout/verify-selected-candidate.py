@@ -505,6 +505,27 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_delivery_composition_result["production_qualification"],
             "Versioned preview delivery composition evidence differs")
 
+    preview_storage_latency, preview_storage_latency_manifest = open_packet(
+        evidence, work, "release-integration-preview-storage-latency", "preview-storage-latency.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    require(binding(preview_storage_latency / "expected-products.json")
+            == binding(preview_guest / "frozen/n256-h8.json")
+            and all(binding(preview_storage_latency / "previous" / trial / file)
+                    == binding(preview_guest / trial / file)
+                    for trial in ("03-n256-h8", "06-n256-h8")
+                    for file in ("result.json", "products.json")),
+            "Versioned preview storage latency baseline differs")
+    preview_storage_latency_result = json_check(preview_storage_latency, "analyze.py", ".")
+    require(preview_storage_latency_result == preview_storage_latency_manifest["verification"]
+            and preview_storage_latency_result["source"] == release_preview
+            and preview_storage_latency_result["observations_verified"] == 544
+            and preview_storage_latency_result["products_verified"] == 2768
+            and preview_storage_latency_result["limit_ns"] == 65000000
+            and preview_storage_latency_result["fresh_recoveries_without_append"] == 4
+            and not preview_storage_latency_result["production_qualification"],
+            "Versioned preview storage latency comparison differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -613,6 +634,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_serialized_publication": preview_serialized_publication_result,
         "versioned_preview_resident_barrier": preview_resident_barrier_result,
         "versioned_preview_delivery_composition": preview_delivery_composition_result,
+        "versioned_preview_storage_latency": preview_storage_latency_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],

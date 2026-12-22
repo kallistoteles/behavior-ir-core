@@ -28,7 +28,9 @@ and [replay dependency checks](release-candidate.md#replay-dependency-correspond
    acceptance before merging or tagging the release. [Release review](release-candidate.md#run-the-consolidated-release-review)
 
 Run the intended-host campaign with the packaged preview to determine
-whether any further performance changes are needed.
+whether any further performance changes are needed. The guest comparison keeps the
+same endpoint and observations and locates the latency tail in commit and
+delivery on persistent storage. [Preview storage comparison](release-candidate.md#persistent-storage-and-the-preview-latency-tail)
 
 ## Functional requirements
 

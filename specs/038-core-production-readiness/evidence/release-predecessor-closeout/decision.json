@@ -997,6 +997,181 @@
       ],
       "whole_source_correspondence": "open"
     },
+    "versioned_preview_storage_latency": {
+      "archived_ext4": {
+        "03-n256-h8": {
+          "group_medians_ns": {
+            "other_121": {
+              "commit_plus_delivery_ns": 59173773,
+              "commit_with_recovery_ns": 49857912,
+              "complete_ns": 73037323,
+              "delivery_ns": 5377362,
+              "prepare_ns": 13968961,
+              "remainder_ns": 1029
+            },
+            "slowest_7": {
+              "commit_plus_delivery_ns": 94674137,
+              "commit_with_recovery_ns": 80798412,
+              "complete_ns": 108472406,
+              "delivery_ns": 16032016,
+              "prepare_ns": 13717671,
+              "remainder_ns": 984
+            }
+          },
+          "over_65_ms": 110,
+          "p50_ns": 73659019,
+          "p95_ns": 99702167
+        },
+        "06-n256-h8": {
+          "group_medians_ns": {
+            "other_121": {
+              "commit_plus_delivery_ns": 46656225,
+              "commit_with_recovery_ns": 41238079,
+              "complete_ns": 60624132,
+              "delivery_ns": 4947098,
+              "prepare_ns": 13863377,
+              "remainder_ns": 944
+            },
+            "slowest_7": {
+              "commit_plus_delivery_ns": 68974546,
+              "commit_with_recovery_ns": 61644221,
+              "complete_ns": 83081747,
+              "delivery_ns": 5249625,
+              "prepare_ns": 13887298,
+              "remainder_ns": 896
+            }
+          },
+          "over_65_ms": 55,
+          "p50_ns": 60772915,
+          "p95_ns": 79858842
+        }
+      },
+      "cases": {
+        "01-ext4": {
+          "group_medians_ns": {
+            "other_121": {
+              "commit_plus_delivery_ns": 62902056,
+              "commit_with_recovery_ns": 52377747,
+              "complete_ns": 76519549,
+              "delivery_ns": 10139580,
+              "prepare_ns": 13335818,
+              "remainder_ns": 838
+            },
+            "slowest_7": {
+              "commit_plus_delivery_ns": 517555668,
+              "commit_with_recovery_ns": 346122756,
+              "complete_ns": 530903244,
+              "delivery_ns": 84138505,
+              "prepare_ns": 13365588,
+              "remainder_ns": 984
+            }
+          },
+          "over_65_ms": 116,
+          "p50_ns": 77856508,
+          "p95_ns": 443639341
+        },
+        "02-tmpfs": {
+          "group_medians_ns": {
+            "other_121": {
+              "commit_plus_delivery_ns": 23072146,
+              "commit_with_recovery_ns": 22460352,
+              "complete_ns": 35482621,
+              "delivery_ns": 608899,
+              "prepare_ns": 12323253,
+              "remainder_ns": 697
+            },
+            "slowest_7": {
+              "commit_plus_delivery_ns": 26635228,
+              "commit_with_recovery_ns": 25896917,
+              "complete_ns": 40207406,
+              "delivery_ns": 717329,
+              "prepare_ns": 13641831,
+              "remainder_ns": 731
+            }
+          },
+          "over_65_ms": 0,
+          "p50_ns": 35515046,
+          "p95_ns": 39390394
+        },
+        "03-tmpfs": {
+          "group_medians_ns": {
+            "other_121": {
+              "commit_plus_delivery_ns": 23477445,
+              "commit_with_recovery_ns": 22759505,
+              "complete_ns": 35869513,
+              "delivery_ns": 629619,
+              "prepare_ns": 12373555,
+              "remainder_ns": 704
+            },
+            "slowest_7": {
+              "commit_plus_delivery_ns": 28036502,
+              "commit_with_recovery_ns": 27268525,
+              "complete_ns": 41212042,
+              "delivery_ns": 767977,
+              "prepare_ns": 14053148,
+              "remainder_ns": 764
+            }
+          },
+          "over_65_ms": 0,
+          "p50_ns": 35894651,
+          "p95_ns": 40077075
+        },
+        "04-ext4": {
+          "group_medians_ns": {
+            "other_121": {
+              "commit_plus_delivery_ns": 54376634,
+              "commit_with_recovery_ns": 43410098,
+              "complete_ns": 67741667,
+              "delivery_ns": 5167622,
+              "prepare_ns": 13262706,
+              "remainder_ns": 803
+            },
+            "slowest_7": {
+              "commit_plus_delivery_ns": 74869498,
+              "commit_with_recovery_ns": 57958708,
+              "complete_ns": 88164513,
+              "delivery_ns": 16910790,
+              "prepare_ns": 13253036,
+              "remainder_ns": 822
+            }
+          },
+          "over_65_ms": 79,
+          "p50_ns": 67912474,
+          "p95_ns": 87124936
+        }
+      },
+      "endpoint": {
+        "bytes": 12728960,
+        "sha256": "db32c09bbd8a16395751246c1e77d4c3e6560081f23bba8fe9a4824a93151458"
+      },
+      "fresh_recoveries_without_append": 4,
+      "limit_ns": 65000000,
+      "matched_median_ext4_minus_tmpfs_ns": {
+        "01-ext4 vs 02-tmpfs": {
+          "commit_plus_delivery_ns": 41695337.5,
+          "commit_with_recovery_ns": 29961580.0,
+          "complete_ns": 42257247.0,
+          "delivery_ns": 10296598.5,
+          "prepare_ns": 962721.5,
+          "remainder_ns": 156.0
+        },
+        "04-ext4 vs 03-tmpfs": {
+          "commit_plus_delivery_ns": 30885517.5,
+          "commit_with_recovery_ns": 21478923.0,
+          "complete_ns": 31539320.0,
+          "delivery_ns": 4543518.0,
+          "prepare_ns": 842423.0,
+          "remainder_ns": 112.0
+        }
+      },
+      "observations_verified": 544,
+      "production_qualification": false,
+      "products_verified": 2768,
+      "source": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      }
+    },
     "versioned_preview_store_retry": {
       "kernel": {
         "checked_roots": 13,

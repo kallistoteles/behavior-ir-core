@@ -1209,6 +1209,43 @@ storage, including the device interruption checks.
 
 [Guest campaign receipts](evidence/release-integration-preview-guest/manifest.json) · [Versioned kit](#frozen-deployment-workload-for-the-versioned-preview)
 
+## Persistent storage and the preview latency tail
+
+The exact v0.17.0 resident endpoint repeated the frozen 256-object,
+eight-event workload in the order ext4, tmpfs, tmpfs, ext4 on the
+same guest and CPU placement. All four trials matched all 692
+original products, all eight observations at every operation, and
+the original response after a fresh restart with no append.
+
+| Trial | Complete p95 (ms) | Samples over 65 ms | Preparation median (ms), other 121 / slowest 7 | Commit plus delivery median (ms), other 121 / slowest 7 |
+| --- | ---: | ---: | ---: | ---: |
+| 01-ext4 | 443.639 | 116 | 13.336 / 13.366 | 62.902 / 517.556 |
+| 02-tmpfs | 39.390 | 0 | 12.323 / 13.642 | 23.072 / 26.635 |
+| 03-tmpfs | 40.077 | 0 | 12.374 / 14.053 | 23.477 / 28.037 |
+| 04-ext4 | 87.125 | 79 | 13.263 / 13.253 | 54.377 / 74.869 |
+
+The commit and delivery column sums the two elapsed intervals for
+each sample before computing the medians. Delivery includes the
+frozen harness's response file and directory synchronization. The
+first ext4 trial overlapped a filesystem metadata scan on the guest,
+and its severe I/O tail describes that run. It remains in the table
+for transparency. The second ext4 trial and both archived runs on
+the same ext4 volume also missed the original target.
+Between the second ext4 trial and its adjacent tmpfs trial, the
+median per-operation difference was 31.539 ms for the complete
+interval and 30.886 ms for commit plus delivery. Preparation differed
+by 0.842 ms. These are medians of differences between matching
+operation positions.
+
+The memory-backed comparison replaces the backing for the Journal,
+reply and benchmark work files. It retains the same native code,
+calls, and byte comparisons. Tmpfs has no power-loss durability.
+The experiment locates the elapsed difference and leaves individual
+synchronization, queueing and scheduling costs unresolved. It
+provides no intended-device latency or durability qualification.
+
+[Storage comparison archive and verifier](evidence/release-integration-preview-storage-latency/manifest.json)
+
 ## Compiler correspondence for the packaged preview
 
 The ordinary release build reproduced the published v0.17.0 preview executable byte for byte.
