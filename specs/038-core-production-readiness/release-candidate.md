@@ -1133,9 +1133,9 @@ conformance archive members matched the selected package. Applying the
 archived integration patch to the pinned main index reproduced the exact
 preview tree `acf696bfce094e11b2af31ffe2f3fb80326d4efc`.
 
-This is a release integration and packaging preview. The full release
-check on the preview and the production host, proof and independent
-acceptance requirements remain open. The selected qualification source
+The preview also has a [completed canonical release check](#full-release-check-on-the-versioned-preview).
+Production host, proof and independent acceptance requirements remain
+open. The selected qualification source
 continues to identify the host kit and the recorded readiness decision.
 
 [Preview patch and evidence](evidence/release-main-integration-preview/integration-preview.tar.xz) · [Artifact manifest](evidence/release-main-integration-preview/manifest.json)
@@ -1171,6 +1171,20 @@ remain release requirements. The archived scope and declared premises
 for each checker apply to the preview as recorded.
 
 [Preview proof archive](evidence/release-integration-preview-proofs/preview-proofs.tar.xz) · [Artifact manifest](evidence/release-integration-preview-proofs/manifest.json)
+
+## Full release check on the versioned preview
+
+The 0.17.0 integration preview completed all 13 quality gates and all
+five release stages. The workspace passed 1,798 tests and the external
+consumer passed 143. The final package reproduced the four provisional
+release assets byte for byte. The checkout matched the pinned preview
+commit before the run and its tracked files were clean afterward.
+
+This establishes the reproducible package and compatibility gate for
+the preview. Full source correspondence, the intended-host latency and
+interruption checks, and independent acceptance remain open.
+
+[Complete release run](evidence/release-integration-preview-full-check/full-release-check.tar.xz) · [Artifact manifest](evidence/release-integration-preview-full-check/manifest.json)
 
 ## Finish the production release
 

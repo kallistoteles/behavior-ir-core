@@ -335,6 +335,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and preview_proofs["whole_source_correspondence"] == "open",
             "Preview proof transport differs or overstates its correspondence scope")
 
+    preview_full, preview_full_manifest = open_packet(
+        evidence, work, "release-integration-preview-full-check", "full-release-check.tar.xz",
+        "manifest.json", ("source",), subject,
+    )
+    preview_full_result = json_check(
+        preview_full, "verify-preview-full-check.py", ".", str(Path(__file__).resolve()), str(preview),
+    )
+    require(preview_full_result == preview_full_manifest["verification"]
+            and preview_full_result["preview"] == preview_result["preview"]
+            and not preview_full_result["production_qualification"],
+            "Versioned preview release gate evidence differs")
+
     timing, manifest = open_packet(
         evidence, work, "release-worker-placement", "worker-placement.tar.xz",
         "manifest.json", ("result", "source"), subject,
@@ -404,6 +416,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "selected_migration_composition": {key: composition_result[key] for key in
                                            ("campaigns", "separate_ext4_devices", "truncated_result_rejected")},
         "release_integration_preview": preview_result,
+        "versioned_preview_full_release": preview_full_result,
         "versioned_preview_proofs": preview_proofs,
         "versioned_deployment_preview": {key: preview_kit_result[key] for key in
                                         ("preview", "endpoint", "p95_limit_ns", "product_comparison",

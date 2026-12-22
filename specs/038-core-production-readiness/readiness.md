@@ -106,7 +106,8 @@ test results, snapshot recovery, the recorded ext4 interruption
 and disk-full results, the controlled lifecycle matrix, the [selected
 public coverage](coverage-index.md#public-callable-coverage-on-the-selected-source),
 the cross-profile and approved migration checks, the main integration
-preview, its deployment kit and its [scoped source proofs](release-candidate.md#scoped-source-proofs-on-the-versioned-preview),
+preview, its deployment kit, its [scoped source proofs](release-candidate.md#scoped-source-proofs-on-the-versioned-preview)
+and its [full release check](release-candidate.md#full-release-check-on-the-versioned-preview),
 and the worker placement comparison.
 
 Pass `--dist /path/to/candidate/dist` to compare an extracted
