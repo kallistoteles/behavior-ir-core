@@ -76,6 +76,12 @@ replies through a wire 0.4–0.8 Journal and matched every data
 replay, behavior replay and command page across the 55 retained
 intervals. [Profile composition evidence](release-deployment-lifecycle.md#five-wire-versions-on-the-corrected-release-build)
 
+The current public operation matrix binds the corrected package's
+24 CLI commands and 85 inventoried Store, Session and backend
+methods to the applicable correspondence obligations. It records
+the tested five-profile cases and the remaining native relations.
+[Public operation matrix](release-operation-matrix.md)
+
 ## Functional requirements
 
 | Requirement | Source-bound evidence | What remains for acceptance |

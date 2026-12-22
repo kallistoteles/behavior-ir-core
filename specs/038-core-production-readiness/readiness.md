@@ -122,6 +122,12 @@ obligation remains open. [Required relations and premises](contracts/corresponde
 | P7 Origin-to-endpoint replay | [Pinned replay during migration](release-prefix-replay.md#pinned-replay-during-a-concurrent-schema-migration) · [Historical read replay](release-prefix-replay.md#historical-read-replay-authority) · [Replay counter correspondence](release-candidate.md#replay-counter-correspondence) · [Replay dependency correspondence](release-candidate.md#replay-dependency-correspondence-for-the-packaged-preview) | T045 open. Complete native replay of the archived prefix and its dependencies under the required authority. |
 | P8 Whole-operation composition | [Selected migration composition](release-deployment-lifecycle.md#cross-profile-and-approved-migration-recovery-on-the-selected-source) | T046 open. Compose the applicable closed P1–P7 relations across all advertised operations and recovery paths. |
 
+The current public operation matrix binds the corrected package's
+24 CLI commands and 85 inventoried Store, Session and backend
+methods to the applicable correspondence obligations. It records
+the tested five-profile cases and the remaining native relations.
+[Public operation matrix](release-operation-matrix.md)
+
 ## Reproduce the decision inputs
 
 From the Core evidence checkout, verify the selected candidate with:
