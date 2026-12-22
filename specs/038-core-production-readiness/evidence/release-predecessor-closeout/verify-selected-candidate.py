@@ -393,6 +393,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_upgrade_result["production_qualification"],
             "Versioned preview upgrade evidence differs")
 
+    preview_interruption, preview_interruption_manifest = open_packet(
+        evidence, work, "release-integration-preview-journal-interruption", "preview-journal-interruption.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_interruption_result = json_check(preview_interruption, "review-interruption.py", ".", str(evidence))
+    require(preview_interruption_result == preview_interruption_manifest["verification"]
+            and preview_interruption_result["preview"] == release_preview
+            and preview_interruption_result["archived_ext4_prefixes"] == 102
+            and preview_interruption_result["whole_source_correspondence"] == "open"
+            and not preview_interruption_result["production_qualification"],
+            "Versioned preview guest interruption evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -494,6 +506,15 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
         "versioned_preview_correspondence": correspondence_result,
+        "versioned_preview_interruption": {
+            "preview": preview_interruption_result["preview"],
+            "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],
+            "ext4_recoveries": preview_interruption_result["ext4_recoveries"],
+            "enospc_runs": preview_interruption_result["enospc_runs"],
+            "enospc_scenarios_per_run": preview_interruption_result["enospc_scenarios_per_run"],
+            "partial_writes_per_run": preview_interruption_result["partial_writes_per_run"],
+            "whole_source_correspondence": preview_interruption_result["whole_source_correspondence"],
+        },
         "versioned_preview_upgrade": {
             "preview": preview_upgrade_result["preview"],
             "upgrade_checks": preview_upgrade_result["upgrade_checks"],

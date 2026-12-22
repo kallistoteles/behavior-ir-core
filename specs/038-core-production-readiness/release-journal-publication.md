@@ -462,6 +462,33 @@ procedure and the whole P5 relation remain open.
 
 [Inputs, traces and verifiers](evidence/release-selected-journal-interruption/journal-interruption.tar.xz) · [Artifact manifest](evidence/release-selected-journal-interruption/manifest.json)
 
+## Guest interruption recovery on the exact v0.17.0 preview
+
+Recovery probes linked against v0.17.0 at
+`57a6f053087b26e554daf79c4617479dbc2022bc` reopened all 102 archived
+ext4 write prefixes. A fresh InMemory reference reproduced the original
+event, response and history for each workload. The archived
+write prefixes were applied to disposable image files. After ext4
+journal replay, the preview reopened each extracted Journal in a
+fresh process and matched every original recovery receipt.
+
+| Recorded operation | No publication | Support alone, exact retry | Accepted, exact reply |
+| --- | ---: | ---: | ---: |
+| Action | 16 | 16 | 2 |
+| Legacy migration | 16 | 16 | 2 |
+| v2 migration | 16 | 16 | 2 |
+
+The preview also completed two live kernel ENOSPC runs using private
+4 MiB tmpfs mounts. Each run exercised 14 scenarios, including five
+partial staging writes and three delivery failures. Retries and fresh
+process recovery matched the original Journal inventories and replies.
+
+These checks cover the archived guest write order and the defined
+storage-full cases. The intended deployment device's physical
+interruption test and the whole P5 source relation remain open.
+
+[Versioned interruption evidence](evidence/release-integration-preview-journal-interruption/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
