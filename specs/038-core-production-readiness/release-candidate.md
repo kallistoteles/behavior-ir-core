@@ -231,6 +231,13 @@ directory per recorded case. The compact manifest uses the format
   `recovered-response.json` when recovery returned a reply. Use the
   existing [saved snapshots contract](release-journal-publication.md#review-saved-journal-files-directly).
 
+Keep the portable collector's `capture.json`, `recovered-head.json` and
+`result.json` with its snapshots and native recovery log. For a portable
+capture, the reviewer compares the reported fixture, acknowledgement,
+recovery branch, returned head and original response with the snapshot
+review. It also checks the recovery log's status marker and records the
+exact byte bindings of the native receipts.
+
 The review reopens the pinned deployment kit, recomputes all five
 timing verdicts and checks the actual saved Journal inventories
 against each independently prepared reference. The deployment

@@ -553,7 +553,17 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         evidence, work, "release-integration-preview-deployment-review", "preview-deployment-review.tar.xz",
         "manifest.json", ("preview",), release_preview,
     )
-    deployment_rehearsal_result = json_check(deployment_rehearsal, "check-rehearsal.py", ".", str(root))
+    # Reproduce the archived rejection controls with their pinned reviewer.
+    rehearsal_scope = work / "archived-deployment-rehearsal"
+    rehearsal_inputs = rehearsal_scope / "inputs"
+    rehearsal_inputs.mkdir(parents=True)
+    (rehearsal_inputs / "verify-release-deployment.py").write_bytes(
+        (deployment_rehearsal / "verify-release-deployment.py").read_bytes())
+    (rehearsal_inputs / "verify-device-recovery.py").write_bytes(
+        (root / "inputs/verify-device-recovery.py").read_bytes())
+    deployment_rehearsal_result = json_check(
+        deployment_rehearsal, "check-rehearsal.py", ".", str(rehearsal_scope),
+    )
     require(deployment_rehearsal_result == deployment_rehearsal_manifest["verification"]
             and deployment_rehearsal_result["preview"] == release_preview
             and deployment_rehearsal_result["host"] == load(preview_guest / "review-only.json")
@@ -561,6 +571,15 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and len(deployment_rehearsal_result["rejected_controls"]) == 7
             and not deployment_rehearsal_result["production_qualification"],
             "Combined deployment review rehearsal differs")
+    capture_checks = runpy.run_path(str(root / "inputs/verify-device-recovery.py"))
+    review_device = runpy.run_path(str(root / "inputs/verify-release-deployment.py"))["review_device"]
+    live_manual = review_device(
+        deployment_rehearsal / "rehearsal", load(deployment_rehearsal / "expected-deployment.json"),
+        release_preview, capture_checks,
+    )
+    require(live_manual == load(deployment_rehearsal / "combined-review.json")["device"],
+            "Live review of manually recorded device receipts differs")
+
 
     preview_inventory, preview_inventory_manifest = open_packet(
         evidence, work, "release-integration-preview-execution-coverage", "preview-execution-coverage.tar.xz",
@@ -647,6 +666,24 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and preview_device_capture_result["combined_guest_latency_passing"] == 2
             and not preview_device_capture_result["production_qualification"],
             "Versioned preview portable device capture evidence differs")
+
+    # File-only transport omits the empty snapshots of an interrupted creation.
+    device_manifest = preview_device_capture / "device.json"
+    device_profile = load(device_manifest)
+    case_root = preview_device_capture / "cases"
+    (case_root / "device.json").write_bytes(device_manifest.read_bytes())
+    for name in device_profile["cases"]:
+        for snapshot in ("before-recovery", "after-recovery"):
+            (case_root / name / snapshot).mkdir(exist_ok=True)
+    live_device = review_device(case_root, device_profile["deployment"], release_preview, capture_checks)
+    archived_device = load(preview_device_capture / "combined-rehearsal.json")["device"]
+    live_cases = live_device["cases"]
+    require(len(live_cases) == 11 and all("native_capture" in case for case in live_cases.values())
+            and {key: value for key, value in live_device.items() if key != "cases"}
+            == {key: value for key, value in archived_device.items() if key != "cases"}
+            and {name: {key: value for key, value in case.items() if key != "native_capture"}
+                 for name, case in live_cases.items()} == archived_device["cases"],
+            "Live review of the archived native device receipts differs")
 
     preview_strict_codec, preview_strict_codec_manifest = open_packet(
         evidence, work, "release-integration-preview-strict-codec", "preview-strict-codec.tar.xz",
@@ -831,7 +868,10 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_field_history": preview_field_history_result,
         "versioned_preview_field_locators": preview_field_locators_result,
         "versioned_preview_reference_intervals": preview_reference_intervals_result,
-        "versioned_preview_device_capture": preview_device_capture_result,
+        "versioned_preview_device_capture": {
+            **preview_device_capture_result,
+            "live_review_bound_native_cases": len(live_cases),
+        },
         "versioned_preview_strict_codec": preview_strict_codec_result,
         "versioned_preview_consumer": preview_consumer_result,
         "versioned_preview_row_history": row_history_result,

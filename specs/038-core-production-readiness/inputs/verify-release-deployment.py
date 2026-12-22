@@ -15,6 +15,56 @@ def directory(path):
     return path
 
 
+def review_native_capture(case, kind, observed, result, log_size, checks):
+    paths = {
+        'capture': case / 'capture.json',
+        'returned_head': case / 'recovered-head.json',
+        'result': case / 'result.json',
+    }
+    if not any(paths[name].exists() or paths[name].is_symlink()
+               for name in ('capture', 'returned_head')):
+        return None
+
+    require = checks['require']
+    pins = {name: checks['file_binding'](path) for name, path in paths.items()}
+    captured = checks['closed'](checks['load'](paths['capture']),
+                                'fixture acknowledged before_recovery')
+    fixture_kinds = {
+        'creation': 'creation', 'action': 'action',
+        'legacy-migration': 'migration', 'v2-migration': 'migration',
+    }
+    fixture = captured['fixture']
+    require(isinstance(fixture, str) and fixture_kinds.get(fixture) == kind,
+            f'{case.name} native fixture differs from the reference operation')
+    require(type(captured['acknowledged']) is bool and
+            captured['acknowledged'] == observed['acknowledged'],
+            f'{case.name} native acknowledgement differs from the observed acknowledgement')
+    require(captured['before_recovery'] == result['outcome'],
+            f'{case.name} native recovery branch differs from the saved snapshots')
+    if kind == 'migration':
+        initial_entry = checks['load'](case / 'after-recovery/journal-00000000000000000000.json')
+        genesis_format = {'legacy-migration': 'behavior.store_genesis.v1',
+                          'v2-migration': 'behavior.store_genesis.v2'}[fixture]
+        require(initial_entry['genesis']['format'] == genesis_format,
+                f'{case.name} native migration fixture differs from the recovered Journal profile')
+
+    native_head = checks['load'](paths['returned_head'])
+    if native_head is not None:
+        checks['history'](native_head)
+    require(native_head == observed['head'],
+            f'{case.name} native returned head differs from the observed head')
+    native_result = checks['load'](paths['result'])
+    require(json.dumps(native_result, sort_keys=True) == json.dumps(result, sort_keys=True),
+            f'{case.name} native result differs from the reviewed snapshots or reply')
+
+    markers = {'absent': b'ABSENT\n', 'accepted': b'RECOVERED_NO_APPEND\n',
+               'support-only': b'RETRIED_ONCE\n'}
+    marker = markers[result['outcome']]
+    require(log_size == len(marker) and (case / 'recovery.log').read_bytes() == marker,
+            f'{case.name} native recovery marker differs from the reviewed outcome')
+    return {'fixture': fixture, **pins}
+
+
 def review_device(root, deployment, preview, checks):
     manifest_path = root / 'device.json'
     manifest = checks['closed'](checks['load'](manifest_path), 'format source deployment scope storage cases')
@@ -52,6 +102,11 @@ def review_device(root, deployment, preview, checks):
             'observed': checks['file_binding'](observed_file),
             'recovery_log': log_binding, **checked,
         }
+        native_capture = review_native_capture(
+            case, expected['kind'], observed, checked, log_binding['bytes'], checks,
+        )
+        if native_capture is not None:
+            receipts[name]['native_capture'] = native_capture
     kinds = sorted({receipt['kind'] for receipt in receipts.values()})
     return {
         'scope': manifest['scope'], 'reported_storage': storage, 'report': checks['file_binding'](manifest_path),
