@@ -1229,8 +1229,13 @@ and independent final acceptance remain open.
 ## Legacy read query failure replay
 
 The repaired preview is `955b86227d2c04a648a508381511807786dc9631`, tree `ff8b5e69251ffc5ff1ff109e066347286261b53f`.
-The package passed the reproducible build, version, clean-environment
-and conformance stages. The full canonical invocation is still in progress.
+All 13 canonical quality gates and all four packaging checks passed on
+this source. The first run passed the workspace tests and stopped when
+the determinism gate could not find the isolated debug executable. After
+linking that executable at the standard checkout path, the remaining
+gates passed. The receipts cover 1,801 workspace tests and 143 consumer
+tests. A subsequent package build matched all four preview files exactly.
+[Canonical check receipts](evidence/release-read-recovery-canonical-check/canonical-check.tar.xz)
 The resulting package passed all 91 independent read and standalone replay cases.
 The previous package had five legacy read records missing a query universe.
 The repair retains the rows needed to recompute the same failure.
