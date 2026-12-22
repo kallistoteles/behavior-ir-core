@@ -49,6 +49,10 @@ The packaged preview also refused 24 incomplete archive reads during
 fresh Session establishment and established the original history after
 each read recovered. [Archive read and retry cases](release-prefix-replay.md#session-establishment-after-an-archive-read-failure)
 
+The corrected preview reproduced those 24 receipts and passed
+36 additional read refusal and exact retry cases on the mixed-source
+legacy Journal. [Corrected mixed-source recovery](release-prefix-replay.md#archive-read-recovery-on-the-corrected-mixed-source-preview)
+
 ## Functional requirements
 
 | Requirement | Source-bound evidence | What remains for acceptance |

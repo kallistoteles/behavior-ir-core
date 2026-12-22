@@ -774,3 +774,25 @@ model covers seven selector and acceptance laws which passed fresh
 kernel checking. Full P1–P8 correspondence remains open.
 
 [Reproduction archive](evidence/release-corrected-replay-source/packet.tar.xz) · [Manifest](evidence/release-corrected-replay-source/manifest.json)
+
+## Archive read recovery on the corrected mixed-source preview
+
+The corrected release libraries reproduced all 24 original
+establishment receipts for the 0.5 and 0.8 wire profiles. Another
+36 cases used the tagged v0.12.0 Journal with the two Decision 0.6
+events from different source filenames. The probe failed each
+event read during range validation, data replay and behavior replay.
+It exercised both a temporary I/O error and a missing record under
+each of the three valid source selections.
+
+Every case refused establishment and retained the original Journal
+bytes. Once the read recovered, the same Store and a separately
+reopened Journal established the independently expected history and
+prepared the byte-exact ordinary Store response. The late behavior
+read reported the affected event as missing for either failure.
+Two native processes and a separate rebuild produced identical
+receipts. The predecessor package reproduced the first 24 receipts
+and then refused the mixed-source retry on the archived filename
+difference.
+
+[Reproduction archive](evidence/release-corrected-archive-retry/packet.tar.xz) · [Manifest](evidence/release-corrected-archive-retry/manifest.json)
