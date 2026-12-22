@@ -507,6 +507,36 @@ theorems. Whole-source P5 and physical device qualification remain open.
 
 [Inventory replay and correspondence evidence](evidence/release-integration-preview-journal-inventory/manifest.json)
 
+## Fresh Store publication on the exact v0.17.0 preview
+
+The compiled Store path reaches its single backend publication call
+after matching the expected and current parent, constructing the
+event and checking the candidate child. V2 also requires the exact
+historical parent. A backend error cannot install carried child
+validity. When the backend reports that the head moved, Store rereads
+the head and returns a conflict. After an applied result, Store carries
+the checked child before preparing the fresh receipt.
+
+Both native adapters forward the same atomic argument product into
+the shared repository check. The Journal takes its writer lock and
+refreshes before dispatch. The memory path requires successful
+validation and a successful publication callback before appending
+the record and installing the head. A stale parent returns without
+calling the publisher. A callback error preserves the current memory
+head and record inventory. The Journal's durable state still depends
+on where an I/O failure occurred and on the documented device
+premises.
+
+The compiler projection binds twelve bodies and constants to the
+packaged preview. A fresh Lean kernel checked 26 control-flow
+properties. Eight native checks passed, including a successful
+publication, a stale parent, inconsistent atomic arguments on the
+reference and Journal backends, and failed compare-and-set, failed
+write and lost-acknowledgement schedules. Whole P3–P5 correspondence
+and physical device qualification remain open.
+
+[Fresh-publication certificate and native receipts](evidence/release-integration-preview-fresh-publication/manifest.json)
+
 ## Release decision
 
 The in-memory and Store creation checks now cover exact installation and
