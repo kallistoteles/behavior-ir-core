@@ -595,6 +595,72 @@
       ],
       "whole_source_correspondence": "open"
     },
+    "versioned_preview_store_retry": {
+      "kernel": {
+        "checked_roots": 13,
+        "control_changed_graph_rejected": true,
+        "control_wrong_proof_rejected": true,
+        "kernel": [
+          "Declared axiom in closure Quot.sound",
+          "Declared axiom in closure propext",
+          "Fresh default kernel accepted 13 roots and their declaration dependencies",
+          "Selected closure contained 632 declarations"
+        ],
+        "tool": "Lean (version 4.30.0, commit v4.30.0, Release)"
+      },
+      "native_recovery_cases": [
+        "authenticated_recovery_uses_original_archived_context_after_later_commits",
+        "exact_recovery_after_later_commits_returns_the_original_event_without_a_write",
+        "historical_required_store_recovery_remains_read_only_and_structural",
+        "resubmission_and_late_retries_are_idempotent",
+        "signed_support_recovers_the_original_context_and_duplicate_commands",
+        "trusted_original_is_frozen_across_prewrite_and_lost_ack_recovery"
+      ],
+      "preview": {
+        "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+        "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+      },
+      "production_qualification": false,
+      "projection": {
+        "kernel_expected_roots": [
+          "noSecondPublication",
+          "noFreshReceipt",
+          "originalBundleCompared",
+          "expectedParentCompared",
+          "originalBundleDigestMatches",
+          "previousRecordMatches",
+          "eventKindChecked",
+          "originalEventDigestRead",
+          "canonicalEventMatches",
+          "receiptUsesOriginalValues",
+          "legacyParentRead",
+          "v2DecisionReproduced",
+          "v2EvidenceAccepted"
+        ],
+        "normal_blocks": 879,
+        "observed_history_backend_calls": {
+          "history_at": [],
+          "history_with_head": [
+            "record_shared",
+            "version_at"
+          ]
+        },
+        "production_qualification": false,
+        "publication_blocks": [
+          1063
+        ],
+        "recognized_event_blocks": 163,
+        "recognized_success_assignments": [
+          812
+        ],
+        "success_assignments": [
+          812,
+          1069
+        ],
+        "whole_source_correspondence": "open"
+      },
+      "whole_source_correspondence": "open"
+    },
     "versioned_preview_upgrade": {
       "preview": {
         "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",

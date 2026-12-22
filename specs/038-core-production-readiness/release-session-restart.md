@@ -294,3 +294,29 @@ full P4 relation still requires the Store, history reconstruction,
 semantic execution and library dependencies under those contracts.
 
 [Session comparison and reproduction record](evidence/release-integration-preview-session/manifest.json)
+
+## Recognizing an accepted Store event on the exact v0.17.0 preview
+
+Session delegates action recovery to Store and requires an already
+accepted result before installing receipt information. The packaged
+Store compiler capture has 879 normal control-flow blocks. The 163
+reachable after matching the existing event exclude the backend
+publication call and the success assignment for a fresh commit.
+
+The only successful assignment in that region carries the existing
+event's record identity and result state. A fresh Lean kernel checked
+13 graph properties, including the required comparisons of the
+original bundle and parent, the stored bundle digest, the previous
+record and the independently read canonical history. The v2 route
+requires historical decision reproduction and an accepted evidence
+check before reaching that receipt. The graph follows normal compiler
+successors. The backend, history, library and verification callbacks
+retain their documented contracts.
+
+Six existing native recovery cases passed against the preview
+deployment libraries. They include late retry after a newer commit,
+a backend write-counter check, lost acknowledgement and retained
+context and command occurrences. The complete P4 and P5 relations,
+including device effects, remain open.
+
+[Store retry certificate and native receipts](evidence/release-integration-preview-store-retry/manifest.json)

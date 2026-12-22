@@ -431,6 +431,20 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_session_result["production_qualification"],
             "Versioned preview Session correspondence differs")
 
+    preview_store_retry, preview_store_retry_manifest = open_packet(
+        evidence, work, "release-integration-preview-store-retry", "preview-store-retry.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_store_retry_result = json_check(preview_store_retry, "review.py", ".")
+    require(preview_store_retry_result == preview_store_retry_manifest["verification"]
+            and preview_store_retry_result["preview"] == release_preview
+            and preview_store_retry_result["projection"]["recognized_event_blocks"] == 163
+            and preview_store_retry_result["kernel"]["checked_roots"] == 13
+            and len(preview_store_retry_result["native_recovery_cases"]) == 6
+            and preview_store_retry_result["whole_source_correspondence"] == "open"
+            and not preview_store_retry_result["production_qualification"],
+            "Versioned preview Store retry certificate differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -534,6 +548,7 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "versioned_preview_correspondence": correspondence_result,
         "versioned_preview_journal_inventory": preview_inventory_result,
         "versioned_preview_session": preview_session_result,
+        "versioned_preview_store_retry": preview_store_retry_result,
         "versioned_preview_interruption": {
             "preview": preview_interruption_result["preview"],
             "archived_ext4_prefixes": preview_interruption_result["archived_ext4_prefixes"],
