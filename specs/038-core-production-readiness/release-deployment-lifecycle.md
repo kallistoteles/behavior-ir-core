@@ -711,3 +711,28 @@ was created. This rehearsal covers the exercised operations and
 policy. The production acceptance matrix retains the deployment
 and whole-source requirements.
 [Reproduction archive](evidence/release-published-016-upgrade/published-016-upgrade.tar.xz) · [Artifact manifest](evidence/release-published-016-upgrade/published-016-upgrade.json)
+
+## Upgrade and backup restore on the exact v0.17.0 preview
+
+The v0.17.0 preview at `57a6f053087b26e554daf79c4617479dbc2022bc`
+rehearsed the published v0.16.0 upgrade using the official v0.16.0
+CLI, the tagged native probe, and the original Store export. It
+reproduced nine events, four schema migrations, 16 original observations
+and both command occurrences across wire versions 0.4 through 0.8.
+Both packaged CLIs replayed all 12 original invocations. The continued
+Journal reached event ten with the original reply and event bytes and
+retained all eleven historical files.
+
+After closing the Journal, the rehearsal copied its 13 files to a
+separate guest ext4 volume and verified their bytes, ownership and
+permissions. A new process recovered the event-ten reply against the
+independently expected head without appending. The original and restored
+Journal inventories matched before and after the recovery. A separate
+event-nine backup was refused against the event-ten head and both copies
+retained their files. The prepublication wrong-head control also passed.
+
+The run exercised upgrade, quiesced backup and recovery on the two guest
+volumes. Intended-device interruption and whole-source correspondence
+remain release requirements.
+
+[Versioned upgrade and restore evidence](evidence/release-integration-preview-upgrade/manifest.json)

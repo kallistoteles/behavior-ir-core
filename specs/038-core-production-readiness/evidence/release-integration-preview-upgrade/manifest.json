@@ -1,0 +1,78 @@
+{
+  "archive": {
+    "bytes": 20520,
+    "sha256": "c452f5f83f0fddde815eb5e4332e61d0b17de32d406c852204043edbe728f278"
+  },
+  "files": {
+    "build.json": {
+      "bytes": 4081,
+      "sha256": "d4f0f602f31cf2846cd5f976806e7008a7ff94821c837e73321168626be4c810"
+    },
+    "relocated.json": {
+      "bytes": 19601,
+      "sha256": "ace8495aa378f726e5e9ed2ffe83f6ac8951929be560c999e180831c6ef03f9e"
+    },
+    "restore_journal.py": {
+      "bytes": 4038,
+      "sha256": "a76078503dc21ebea83542949b143c35e346f73c3e97e65e819d5e21d32e9575"
+    },
+    "review-upgrade.py": {
+      "bytes": 6943,
+      "sha256": "5de125ffdf23b79f8106b8625dd8bd46ce2070e1b99b68bf21d6e8da5e745d52"
+    },
+    "stale-backup.json": {
+      "bytes": 5795,
+      "sha256": "09799f2c9bef89b6bae70baf3cd1069561f05f3908881cd12a78d9409ec52358"
+    },
+    "upgrade.json": {
+      "bytes": 309450,
+      "sha256": "cdc71dfc451fdb0c8db1a9ee46b55f6540c0cd09e031af0914cd67bd5039b317"
+    }
+  },
+  "preview": {
+    "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+    "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+  },
+  "verification": {
+    "guest_volumes": [
+      {
+        "device": 64784,
+        "filesystem": "ext4",
+        "options": "rw,relatime",
+        "source": "/dev/vdb",
+        "target": "/data"
+      },
+      {
+        "device": 64770,
+        "filesystem": "ext4",
+        "options": "rw,relatime",
+        "source": "/dev/vda2",
+        "target": "/"
+      }
+    ],
+    "preview": {
+      "commit": "57a6f053087b26e554daf79c4617479dbc2022bc",
+      "tree": "acf696bfce094e11b2af31ffe2f3fb80326d4efc"
+    },
+    "production_qualification": false,
+    "published_source": {
+      "commit": "63a8c164523275e06ac1d7dc5330db4a899c9d99",
+      "tree": "8068586ab3084e9ca96d1eb091344d99adca4e60"
+    },
+    "restored_event_position": 10,
+    "restored_files": 13,
+    "stale_backup_files": 11,
+    "stale_backup_refused": true,
+    "upgrade_checks": {
+      "archived_command_occurrences": 2,
+      "archived_events": 9,
+      "last_event_position": 10,
+      "migrations": 4,
+      "old_journal_files_preserved": 11,
+      "original_observations": 16,
+      "tagged_and_candidate_cli_replays": 12,
+      "wrong_expected_head_refused_before_journal_creation": true
+    },
+    "whole_source_correspondence": "open"
+  }
+}

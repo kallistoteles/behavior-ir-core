@@ -381,6 +381,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not preview_language_result["production_qualification"],
             "Packaged language correspondence evidence differs")
 
+    preview_upgrade, preview_upgrade_manifest = open_packet(
+        evidence, work, "release-integration-preview-upgrade", "preview-upgrade.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    preview_upgrade_result = json_check(preview_upgrade, "review-upgrade.py", ".", str(evidence))
+    require(preview_upgrade_result == preview_upgrade_manifest["verification"]
+            and preview_upgrade_result["preview"] == release_preview
+            and preview_upgrade_result["restored_event_position"] == 10
+            and preview_upgrade_result["whole_source_correspondence"] == "open"
+            and not preview_upgrade_result["production_qualification"],
+            "Versioned preview upgrade evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -482,6 +494,14 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
         "versioned_preview_correspondence": correspondence_result,
+        "versioned_preview_upgrade": {
+            "preview": preview_upgrade_result["preview"],
+            "upgrade_checks": preview_upgrade_result["upgrade_checks"],
+            "restored_event_position": preview_upgrade_result["restored_event_position"],
+            "restored_files": preview_upgrade_result["restored_files"],
+            "stale_backup_refused": preview_upgrade_result["stale_backup_refused"],
+            "whole_source_correspondence": preview_upgrade_result["whole_source_correspondence"],
+        },
         "versioned_preview_language": {
             "preview": preview_language_result["preview"],
             "archived_entries": preview_language_result["archived_entries"],
