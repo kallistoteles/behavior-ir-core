@@ -1378,6 +1378,39 @@ provides no intended-device latency or durability qualification.
 
 [Storage comparison archive and verifier](evidence/release-integration-preview-storage-latency/manifest.json)
 
+## Legacy commit profile lookup
+
+A small Store patch reads the immutable semantic profile directly when
+checking compatibility with a legacy genesis. The serializer emits
+wire 0.8 exactly for the CommandIntents profile. The direct check
+preserves the guard and its error order while removing construction of
+the full module wire JSON.
+
+Four matched in-memory runs exercised actual legacy commits with 256
+seed entities. Each had eight warmups and 128 measured commits. All
+544 operations produced byte-identical observations, bundles and
+complete committed records. The variant passed all 38 tests in the
+durable commands and strict bundle compatibility suites, including the
+wire 0.8 refusal before publication in a legacy store.
+
+| Run | Commit median (ms) | Commit p95 (ms) |
+| --- | ---: | ---: |
+| 01 baseline | 35.013 | 37.070 |
+| 02 variant | 34.438 | 38.618 |
+| 03 variant | 35.328 | 38.802 |
+| 04 baseline | 36.423 | 40.333 |
+
+The median fell 0.575 and 1.096 ms in the two run orders. The p95
+rose 1.548 ms in one order and fell 1.531 ms in the other.
+
+The frozen resident deployment workload uses a v2 genesis and bypasses
+this guard. In the matched tmpfs control all 2,810 original products,
+548 complete observations and six fresh no-append restarts matched.
+The intended-host 65 ms timing and physical recovery checks still
+apply to the frozen preview.
+
+[Store patch](evidence/release-legacy-commit-profile/legacy-commit-profile.patch) · [Reproduction archive](evidence/release-legacy-commit-profile/legacy-profile.tar.xz) · [Artifact manifest](evidence/release-legacy-commit-profile/manifest.json)
+
 ## Compiler correspondence for the packaged preview
 
 The ordinary release build reproduced the published v0.17.0 preview executable byte for byte.

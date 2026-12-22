@@ -1,0 +1,22 @@
+diff --git a/crates/behavior-store/src/store.rs b/crates/behavior-store/src/store.rs
+index e813e76..5745322 100644
+--- a/crates/behavior-store/src/store.rs
++++ b/crates/behavior-store/src/store.rs
+@@ -23,7 +23,7 @@ use behavior_core::read::{
+ };
+ use behavior_core::record::ReplayResult;
+ use behavior_core::semantic::module::{Module, ParamRole};
+-use behavior_core::semantic::types::Type;
++use behavior_core::semantic::types::{SemanticProfile, Type};
+ use behavior_core::{
+     EvaluationFacts, FactError, IndexPlan, QueryRequest, RefEdge, StoreSchema, decode_entity,
+     evaluate_with, index_hint, schema,
+@@ -2592,7 +2592,7 @@ impl<B: Backend> Store<B> {
+                     .into(),
+             });
+         }
+-        if !v2 && behavior_core::serialize::to_wire_value(module)["ir_version"] == "0.8" {
++        if !v2 && module.semantic_profile() == SemanticProfile::CommandIntents {
+             return Err(StoreError::Contract {
+                 code: "HISTORY_FORMAT_UPGRADE_REQUIRED",
+                 message: "Wire 0.8 requires a v2 genesis".into(),
