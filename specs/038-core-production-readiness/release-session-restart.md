@@ -392,3 +392,24 @@ attempt. The exact retry succeeded. The Journal kept its original genesis and
 head and added no event. Its files matched the uninterrupted run byte for byte.
 The selected checks use a guest process restart. The intended device and the
 full native correspondence remain open. [Reproduction archive](evidence/release-read-recovery-session/session-overflow.tar.xz) · [Receipts](evidence/release-read-recovery-session/results.json)
+
+## Session establishment on a moving head
+
+The repaired release libraries exercised each of nine normal head-read
+positions at both an empty prefix and a two-event prefix. A separate
+Journal writer advanced the exact history before the selected read,
+while preserving the content-state digest. All 18 in-flight opens
+refused the earlier head. In each case a fresh Session at the exact new
+head prepared the next invocation with the same bytes as the in-memory
+reference. The Journal gained only the competing writer's event and
+preserved every prior file. Both full runs reproduced their receipts
+byte for byte. The earlier sibling check also refused a different event
+identity at the same state and position.
+
+Five compiled bodies bind the complete history comparison, selected
+establishment gates and next preparation to the same exact packaged
+source. The kernel checked six laws using nondecreasing authoritative
+head observations and the complete final comparison. Four changed
+compiled inputs and an incorrect theorem type failed their checks.
+The full P4 and P7 relations remain open across the Store, policy, replay
+and representation premises. [Reproduction archive](evidence/release-read-recovery-session-head/session-head-movement.tar.xz) · [Results](evidence/release-read-recovery-session-head/summary.json)
