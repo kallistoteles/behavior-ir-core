@@ -357,6 +357,18 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
             and not replay_counter_result["production_qualification"],
             "Packaged replay counter correspondence evidence differs")
 
+    replay_dependencies, replay_dependencies_manifest = open_packet(
+        evidence, work, "release-integration-preview-replay-dependencies", "replay-dependencies.tar.xz",
+        "manifest.json", ("preview",), release_preview,
+    )
+    replay_dependencies_result = json_check(replay_dependencies, "review-dependencies.py", ".", str(evidence))
+    require(replay_dependencies_result == replay_dependencies_manifest["verification"]
+            and replay_dependencies_result["preview"] == release_preview
+            and replay_dependencies_result["archived_entries"] == 117
+            and replay_dependencies_result["whole_source_correspondence"] == "open"
+            and not replay_dependencies_result["production_qualification"],
+            "Packaged replay dependency correspondence evidence differs")
+
     native_coverage, native_coverage_manifest = open_packet(
         evidence, work, "release-selected-native-coverage", "native-coverage.tar.xz",
         "manifest.json", ("source",), subject,
@@ -458,6 +470,13 @@ def check_supplemental(root, work, subject, endpoint, release_manifest, lean, in
         "release_integration_preview": preview_result,
         "versioned_preview_full_release": preview_full_result,
         "versioned_preview_correspondence": correspondence_result,
+        "versioned_preview_replay_dependencies": {
+            "preview": replay_dependencies_result["preview"],
+            "archived_entries": replay_dependencies_result["archived_entries"],
+            "comparison_totals": replay_dependencies_result["comparison_totals"],
+            "arithmetic_roots": len(replay_dependencies_result["arithmetic_proof"]["roots"]),
+            "whole_source_correspondence": replay_dependencies_result["whole_source_correspondence"],
+        },
         "versioned_preview_replay_counter": {
             "preview": replay_counter_result["preview"],
             "audited_replay_functions_related": replay_counter_result["audited_replay_functions_related"],

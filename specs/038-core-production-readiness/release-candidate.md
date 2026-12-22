@@ -1262,6 +1262,32 @@ composition across the remaining obligations.
 
 [Replay counter evidence](evidence/release-integration-preview-replay-counter/manifest.json)
 
+## Replay dependency correspondence for the packaged preview
+
+The v0.17.0 capture accounts for all 117 entries across the twelve
+previously checked replay evidence packages. Of these, 102 match
+byte for byte and one differs only in compiler source coordinates.
+Nine entries reuse the proved replay counter correspondence. Four
+entries use the bounded-arithmetic comparison below, and the remaining
+action-record entry matches the separately checked corrected route.
+
+The compiled command-page subtraction is reached only once the requested
+positions are ordered and the two reconstructed endpoints compare equal
+to the request. The compiler check includes the position comparison in
+the actual history-reference equality routine. The compiled historical
+state lookup reaches its successor calculation only when the requested
+position is strictly below the captured head, including the missing-record
+diagnostic. Lean checked the subtraction and successor bounds. Reference
+index replay uses the same finite-iterator argument as the replay
+counter proof. The checker relates every reachable block in the three
+compiled routines under these arithmetic rules.
+
+This validates the twelve archived packages against the packaged preview
+within their stated scope. Full P7 still needs the whole-source relation
+for backend reads, semantic evaluation and the remaining model premises.
+
+[Replay dependency evidence](evidence/release-integration-preview-replay-dependencies/manifest.json)
+
 ## Finish the production release
 
 Run the intended-host deployment checks using the v0.17.0 preview at
