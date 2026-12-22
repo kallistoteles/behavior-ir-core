@@ -339,3 +339,38 @@ This rebinds the scoped evidence to the current package. Complete P3 and P8
 correspondence remains open.
 
 [Reproduction archive](evidence/release-read-recovery-closeout/prepared-reuse.tar.xz) · [Compiler matches](evidence/release-read-recovery-closeout/compiler-matches.json) · [Native receipt](evidence/release-read-recovery-closeout/fallback-receipt.json)
+
+## Isolating prepared candidates on the read-recovery preview
+
+On both native builds of the v0.17.0 read-recovery preview, the wire 0.7
+and 0.8 fixtures checked requests interleaved at the same parent. The
+two prepared programs had the same schema and different invariants.
+The same input was allowed by one and refused by the other. Evaluating
+the other program before commit preserved the retained candidate's
+original decisions, facts and journal event. A second schedule changed
+only the input to the same action and also preserved the original
+candidate's intent.
+
+Moving a rule's source location preserved the behavior identity and
+the canonical refusal bytes. It changed the original diagnostic from
+line 10 to line 300, exactly matching ordinary evaluation in each
+program. A publication that kept state identity advanced the history.
+The earlier candidate was refused as stale. Fresh evaluation at the
+new exact parent committed the intended operation once. In both profiles
+all five committed events matched the cold reference and survived reopen
+with exact data and behavior replay.
+
+Fourteen bodies from the exact package captures bind the snapshot to
+its full history, schema, wire source and validation profile. They
+also check ownership of the resident facts and the checked evaluation's
+source, epoch and complete decoded request. The reproducer also checks the normal path
+through complete decision comparison. The projected gates matched
+16 snapshot and 128 checked-result combinations. A fresh Lean kernel
+checked six statements. Three changed compiler passages and a
+substituted proof were refused.
+
+The checks establish the projected guard behavior under the named
+source, equality, evaluation and library premises. Complete native P3
+and P8 correspondence remains open.
+
+[Reproduction archive](evidence/release-read-recovery-reuse-isolation/candidate-isolation.tar.xz) · [Verification summary](evidence/release-read-recovery-reuse-isolation/summary.json) · [Checksums](evidence/release-read-recovery-reuse-isolation/SHA256SUMS)
