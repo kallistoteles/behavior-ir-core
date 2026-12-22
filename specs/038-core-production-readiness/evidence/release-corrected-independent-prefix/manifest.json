@@ -1,0 +1,94 @@
+{
+  "archive": {
+    "bytes": 27040,
+    "sha256": "16f3171371fe916a21bc38dec40f1dfc4ee6ea3841e7013100fb7638c595207a"
+  },
+  "cases": {
+    "0.6": {
+      "accepted": 7,
+      "attempts": 11,
+      "command_occurrences": 0,
+      "data_and_behavior_prefix_pairs": 8,
+      "original_responses_recovered": 11,
+      "packaged_invocation_replays": 11,
+      "retained_noncommitting": 4,
+      "separate_checkpoint_processes": 8
+    },
+    "0.8": {
+      "accepted": 7,
+      "attempts": 11,
+      "command_occurrences": 6,
+      "data_and_behavior_prefix_pairs": 8,
+      "original_responses_recovered": 11,
+      "packaged_invocation_replays": 11,
+      "retained_noncommitting": 4,
+      "separate_checkpoint_processes": 8
+    }
+  },
+  "cli_sha256": "df6763c795df56e1b051cbd25c0db407eb348f0d81adbd4f41fe3a831efe2c86",
+  "files": {
+    "README.md": {
+      "bytes": 2962,
+      "sha256": "c37ca31bebb4f065c7686ec65768fd8a9e1dfeff54e822c491e9680b998870e2"
+    },
+    "Sequence.lean": {
+      "bytes": 4019,
+      "sha256": "89efbb77809946f970dd5785a858c7ff327b002882a39d31a6943cda318d2602"
+    },
+    "build.sh": {
+      "bytes": 932,
+      "sha256": "a09000d3a3f396a54954cc4ecf808d9814a2da12a5bff20512d2cc93e85f5218"
+    },
+    "compare.py": {
+      "bytes": 12865,
+      "sha256": "6db42e1baea0b47ab83e746bd0f8aca266847daea85b5b5ede7dde62841d175f"
+    },
+    "comparison.json": {
+      "bytes": 588499,
+      "sha256": "4cf1247342d6614f3102a948b0793957ba5feb2331481be4b1103623cd0211df"
+    },
+    "musl-libraries.sha256": {
+      "bytes": 420,
+      "sha256": "d0ec5d2c6a343d6fed76603608c24de5e649a8d605dc7aba1f057ab8059c7cf1"
+    },
+    "probe.rs": {
+      "bytes": 13642,
+      "sha256": "41fae8cd09376a6716bdc5cab627505f04a82b402cf085c4eb17562650d7c7d2"
+    },
+    "program.py": {
+      "bytes": 4025,
+      "sha256": "6e7cbdfedd4adb49f6b3dc3a9c1d45261efcd850509194c29dfe034c381c2edf"
+    },
+    "release-cli.sha256": {
+      "bytes": 100,
+      "sha256": "dd5551b12310a4fbd1b837de156c9584c5cfd12a35a3f00874b200b202577e44"
+    },
+    "reproduce.sh": {
+      "bytes": 1537,
+      "sha256": "67e2530f686865345f9e5de859330ea4662a05f958ce784ff8b4e3f5c3012818"
+    }
+  },
+  "filesystem": {
+    "options": "rw,relatime",
+    "type": "ext4"
+  },
+  "full_p7_closed": false,
+  "full_p8_closed": false,
+  "intended_device_qualified": false,
+  "reference_archive": {
+    "evidence_commit": "73d40dffdc3c1d0ff9421fe1178d2fba669bab85",
+    "sha256": "dac1bc86fee40fd90f6768ce4cad94f7cc30e17eb7f53f58431a7726294a8857"
+  },
+  "rejected_controls": 3,
+  "scope": "guest ext4, independently modeled selected action prefix and native restart",
+  "source": {
+    "commit": "a654a15ee016754f1afd7bb98ba1cdd66a923f5b",
+    "git_blobs": {
+      "crates/behavior-store/src/commands.rs": "b3aa1b475a544aef08c152d79c77cb6bf46f9318",
+      "crates/behavior-store/src/journal.rs": "5b1688a5ee8f88ebfdebc2ab20480f10253c5afe",
+      "crates/behavior-store/src/replay.rs": "165a3182b4d3821f657cd6887231876edb545230",
+      "crates/behavior-store/src/store/session.rs": "02f571f488db7f9e51fd8fc3cce527a187d3800a"
+    },
+    "tree": "2e757a4734527cc6aaefed97de7172d145b59fc4"
+  }
+}

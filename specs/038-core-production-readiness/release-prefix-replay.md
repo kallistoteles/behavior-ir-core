@@ -817,6 +817,45 @@ and proofs.
 
 [Comparison, capture receipts and controls](evidence/release-corrected-store-capture/manifest.json) · [Changed selector checks](#archive-selection-correspondence-on-the-corrected-preview)
 
+## Independent state reconstruction at isolated prefixes
+
+The corrected release's Linux musl Store and Session paths
+reproduced the independent Lean sequence for wire 0.6 and 0.8.
+Each path accepted seven transitions and retained four responses
+without a transition. The reference model computes outcome, live
+rows, used identities and the command bag across the complete
+sequence. A create refused by a population limit leaves its
+identity available. Removing a previously accepted row leaves its
+identity used, and a later attempt to reuse it is refused.
+
+The two final accepted operations keep the same state and
+produce distinct history records. The wire 0.8 history retains
+six command occurrences across those records. The packaged CLI
+replayed all 22 complete invocation records. Fresh Journal
+processes recovered all 22 original responses and diagnostics
+with no append. The old accepted response cannot authorize
+continuation from the current head. An older valid history
+reference carrying the same state identity also fails Session
+establishment against the current Journal.
+
+Sixteen fresh Session processes each acquired an isolated
+checkpoint, including genesis in both profiles. Each copy was
+captured before the later writes and carried the exact inventory
+at that position. The process received the expected origin and
+its own endpoint, verified the prefix and reproduced its
+independent state and exact command stream. The entire retained
+file inventory matched before and after the fresh reads.
+
+The independent model supplies the selected semantic projection.
+The in-memory Store route supplies the full original record and
+history identities used for native comparison. Three controls
+reject a lost used identity, a lost command occurrence and
+continuation granted by an older acceptance. Whole P7 and P8
+correspondence and interruption qualification on the intended
+device remain open.
+
+[Reproduction archive](evidence/release-corrected-independent-prefix/independent-prefix.tar.xz) · [Manifest](evidence/release-corrected-independent-prefix/manifest.json)
+
 ## Mixed-source history through a schema migration
 
 The two original v0.12.0 Decision 0.6 events were followed by a
