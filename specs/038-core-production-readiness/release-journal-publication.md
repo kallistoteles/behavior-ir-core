@@ -979,3 +979,22 @@ and immutable record ownership. P5 durability and P7 complete semantic replay
 remain open, and deployment performance and interruption are still required.
 
 [Checked package, source bundle and proof receipts](evidence/release-backend-predecessor/backend-predecessor-candidate.tar.xz) · [One-line source change](evidence/release-backend-predecessor/backend-predecessor.patch) · [Artifact manifest](evidence/release-backend-predecessor/manifest.json)
+
+## Serialized publication on the read recovery preview
+
+Seven compiled Journal bodies match the previously checked lock, refresh,
+read and write bodies byte for byte. The current capture comes from the
+compiler invocation that linked the exact published package. Lean rechecked
+29 existing obligations and six new laws connecting recovery and writer
+serialization. Under the stated persistence and reopening premises, a
+surviving event retains its original content and support. A second writer
+from the same old parent is stale after exact reopening. An absent event
+leaves the old parent eligible for a complete retry.
+
+Ten process races linked against the current candidate's deployment libraries
+on guest ext4. Each published one successor. The ten original replies and
+20 command occurrences survived restart with identical Journal files. Traces
+confirm the writer and reopening barriers under the exclusive lock. This
+binds the scoped proof and these native results to the shipped source.
+Complete native P5 and P8 correspondence and physical interruption on the
+intended device remain open. [Compiler, kernel and native evidence](evidence/release-read-recovery-journal-publication/journal-publication.tar.xz) · [Summary](evidence/release-read-recovery-journal-publication/summary.json)

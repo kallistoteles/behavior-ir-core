@@ -51,6 +51,12 @@ The read repair now has kernel-checked retention laws and compiled checks
 for fresh reads and both prepared replay routes.
 [Read evidence correspondence](release-conformance.md#exact-retention-rule-for-a-failed-read-query)
 
+The exact candidate preserved the selected Journal compiler bodies and
+completed ten competing-writer and restart cases with all 20 command
+occurrences. A composed kernel result binds the surviving event to its
+original support under the documented storage premises.
+[Current Journal evidence](release-journal-publication.md#serialized-publication-on-the-read-recovery-preview)
+
 ## Earlier preview evidence
 
 The preceding corrected v0.17.0 preview was `a654a15ee016754f1afd7bb98ba1cdd66a923f5b`, tree
@@ -140,6 +146,24 @@ The corrected package captures matched 72 earlier reuse and Journal
 compiler excerpts. Both corrected native builds reproduced the
 264-transition prepared-to-fallback campaign and its complete
 observations. [Corrected prepared reuse evidence](release-prepared-views.md#prepared-reuse-on-the-corrected-v0170-preview)
+
+## Correspondence remaining on the shipped preview
+
+The release candidate is `955b86227d2c04a648a508381511807786dc9631`.
+Every root remains open at release scope. Use the root obligations for
+exact theorem, configuration and source-binding requirements.
+[Correspondence contract](contracts/correspondence.md#expected-roots).
+
+| Root | Verified on this candidate | Remaining required result |
+| --- | --- | --- |
+| P1 · Admission | The frozen corpus checked 109 module cases, including ordered admission refusals. [Public compatibility](release-conformance.md#public-compatibility-of-the-read-recovery-preview) | Establish the complete normalization and diagnostic relation for supported JSON, builders, requests, policies and migrations. |
+| P2 · Reference execution | The independent read corpus reproduced 91 cases. The new first-failure and retention laws have compiled guard checks. [Read correspondence](release-conformance.md#exact-retention-rule-for-a-failed-read-query) | Relate native typed inputs and execution to the complete independent result and observations across every advertised construct and profile. |
+| P3 · Preserved work | The exact canonical run passed its prepared-state and incremental-validation gates. [Canonical receipts](evidence/release-read-recovery-canonical-check/canonical-check.tar.xz) | Establish native dependency completeness and the frame, invalidation and fallback laws for all reused facts and views. |
+| P4 · Session | 119 selected compiled Session bodies match the established preview. The exact candidate recovered original read errors and refused obsolete continuations in its frozen prefix corpus. [Compiled bodies](release-conformance.md#shipped-source-after-the-legacy-read-repair) · [Prefix receipts](release-prefix-replay.md#isolated-prefixes-on-the-read-recovery-preview) | Prove complete establishment, preparation, acceptance and recovery composition over the public Session routes. |
+| P5 · Repository | Seven compiled Journal bodies match exactly. Ten competing-writer schedules recovered the original response and command occurrences. The kernel checked the conditional persistence and retry laws. [Journal evidence](release-journal-publication.md#serialized-publication-on-the-read-recovery-preview) | Discharge the native repository and refresh premises for publication and retry. Qualify the actual interruption behavior on the intended device. |
+| P6 · Observations and delivery | Four fresh recoveries delivered the same diagnostic response after partial write and flush failures. [Exact read delivery](release-session-restart.md#read-query-errors-across-process-restart) | Establish complete original-byte and delivery correspondence for every observation and applicable failure path. |
+| P7 · Prefix replay | The shipped CLI passed 106 immutable archive cases. The independent two-profile sequence passed 16 isolated checkpoints and 22 response replays. [Public corpus](release-conformance.md#public-compatibility-of-the-read-recovery-preview) · [Isolated checkpoints](release-prefix-replay.md#isolated-prefixes-on-the-read-recovery-preview) | Prove exact origin-to-endpoint reconstruction, authority, archival profile recognition and evidence checks across the full supported histories. |
+| P8 · Composition | The exact package and paired compiler captures establish the common shipped source. The checked compositions cover selected recovery and preparation paths. [Compiler correspondence](release-conformance.md#shipped-source-after-the-legacy-read-repair) · [Restart laws](release-journal-publication.md#serialized-publication-on-the-read-recovery-preview) | Compose the closed P1–P7 relations across every supported entrypoint, continuation and delivery path. |
 
 ## Functional requirements
 
