@@ -16,6 +16,46 @@
     "test_executions": 2012,
     "workspace_tests": 1799
   },
+  "corrected_release_review": {
+    "device_cases_bound_to_guest_profile": 11,
+    "exact_original_observations": 682,
+    "exact_products": 3721,
+    "guest": {
+      "host_label": "diagnostic-corrected-preview-ext4",
+      "kernel": "6.18.66",
+      "mount": [
+        "/data",
+        "ext4",
+        "/dev/vdb",
+        "rw,relatime"
+      ],
+      "p95_ns": {
+        "02-n2-h8": 36581049,
+        "03-n256-h8": 100998162,
+        "04-n2-h128": 32280974,
+        "05-n256-h128": 86200192,
+        "06-n256-h8": 84130305
+      },
+      "passing": 2,
+      "worker_cpu": 4
+    },
+    "guest_archive": {
+      "bytes": 223928,
+      "sha256": "372294cbd83f28ca6a58f81ceed22fced389525ac811431a2b14add7afdf3427"
+    },
+    "prefix_restarts": 16,
+    "production_qualification": false,
+    "rejected_controls": [
+      "different_device_profile",
+      "original_preview_distribution",
+      "wrong_expected_worker"
+    ],
+    "resident_restarts": 6,
+    "script": {
+      "bytes": 13011,
+      "sha256": "ba2783596a2dced6e54ef778d6e085afb80560a859534ae4471d1bd12cd67b3e"
+    }
+  },
   "device_capture_kit": {
     "bytes": 4974760,
     "sha256": "f62d2854d9116ad31d5ddc56814cc7bc696a4b690d5951814eba168bf63f47c4"

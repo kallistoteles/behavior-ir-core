@@ -1559,6 +1559,60 @@ for backend reads, semantic evaluation and the remaining model premises.
 
 [Replay dependency evidence](evidence/release-integration-preview-replay-dependencies/manifest.json)
 
+## Full guest rehearsal of the corrected preview
+
+The corrected endpoint ran the five frozen LegacySync trials on guest
+ext4, with eight warmups and 128 measured operations per trial. The
+complete offline review checked 3,721 original
+products, 682 full observations,
+6 resident restarts and
+16 lifecycle prefix restarts.
+
+| Frozen trial | Guest p95 (ms) | 65 ms gate |
+| --- | ---: | --- |
+| 2 objects, 8 events | 36.581 | Pass |
+| 256 objects, 8 events | 100.998 | Miss |
+| 2 objects, 128 events | 32.281 | Pass |
+| 256 objects, 128 events | 86.200 | Miss |
+| 256 objects, 8 events again | 84.130 | Miss |
+
+The saved timing and device review checked 11 native recovery
+rehearsals against the same captured guest profile. It rejected the
+original preview package, a different expected worker CPU, and device
+evidence from a different recorded deployment. The result is a release
+hold. The intended-host campaign and physical interruption review
+remain open.
+
+[Guest timing rows and recovery receipts](evidence/release-legacy-source-relocation/guest-rehearsal.tar.xz) · [Manifest](evidence/release-legacy-source-relocation/manifest.json)
+
+## Review the corrected preview and deployment
+
+Download the four archives, manifest, and reviewer in the same evidence
+directory. Start the offline review with Python 3.11 or later.
+
+```sh
+python3 -B review-release.py
+```
+
+Supply `--dist` to compare a separately built or extracted package.
+For a completed qualification, add the saved resident, lifecycle and
+separately captured deployment profile, plus the saved interruption
+cases when available.
+
+```sh
+python3 -B review-release.py --dist /path/to/dist \
+  --deployment /path/to/resident /path/to/lifecycle /path/to/expected-deployment.json \
+  --device-evidence /path/to/device-cases
+```
+
+Exit 2 returns verified evidence with the release on hold. Exit 1
+identifies a failed evidence check. The review reports whether the
+latency and interruption results are ready for independent deployment
+review. Full source correspondence and independent sign-off remain
+release requirements.
+
+[Offline reviewer](evidence/release-legacy-source-relocation/review-release.py) · [Release evidence](evidence/release-legacy-source-relocation/manifest.json)
+
 ## Finish the production release
 
 Run deployment qualification on the corrected source at

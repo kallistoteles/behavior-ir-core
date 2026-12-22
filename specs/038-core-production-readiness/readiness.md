@@ -9,7 +9,7 @@
 | Release gate | Verified evidence | Remaining decision evidence |
 | --- | --- | --- |
 | Quality and compatibility | The corrected source passed all 13 canonical gates, five release stages and the legacy source-relocation regression. [Exact results](release-prefix-replay.md#historical-replay-after-a-legacy-source-relocation) | Retain the package and verify the full release evidence independently. |
-| Resident latency and lifecycle | On the original preview, two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
+| Resident latency and lifecycle | On the corrected preview, two of five frozen trials met 65 ms p95 on guest ext4. The campaign matched 3,721 original products, 682 complete observations, six no-append cold restarts and 16 lifecycle prefix recoveries. [Preview deployment rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) | Meet 65 ms p95 in every frozen trial on the intended host and storage and reproduce the original products and recovery results. |
 | Storage interruption | The corrected source's collector matched all 11 native recovery rehearsals. [Device kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) | Qualify actual interruption on the intended device and retain the independent receipts. |
 | Independent acceptance | The consolidated audit reproduces the original preview's scoped evidence. [Audit command](#reproduce-the-decision-inputs) | Independently assess the full P1–P8 correspondence and deployment qualification, then record acceptance for the exact shipped tree. |
 
@@ -54,47 +54,30 @@ left the Journal inventory intact. [Selected-source lifecycle matrix](release-de
 3. Close the remaining actual-source relations and have the exact package,
    correspondence and deployment results independently accepted together.
 4. Qualify the final versioned commit, then use the ordinary main branch
-   and annotated release tag workflow. [Main integration preview](release-candidate.md#main-integration-preview-for-the-next-release) · [Versioned deployment kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
+   and annotated release tag workflow. [Main integration preview](release-candidate.md#main-integration-preview-for-the-next-release) · [Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
 
-[Preview deployment kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview) · [Device procedure](release-journal-publication.md#evidence-from-the-deployment-device) · [Acceptance matrix](release-acceptance.md)
+[Corrected deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz) · [Corrected device capture kit](evidence/release-legacy-source-relocation/device-capture-kit.tar.xz) · [Acceptance matrix](release-acceptance.md)
 
 ## Check the deployment host
 
-On the intended Linux host, download the [deployment archive](evidence/release-integration-deployment-preview/deployment-preview.tar.xz)
-and [host preflight script](inputs/preflight-release-host.py). Provision
-the pinned Nix runtime using the kit's instructions. Run the preflight
-against an existing directory on the dedicated ext4 test volume.
+Download the corrected [deployment kit](evidence/release-legacy-source-relocation/qualification-kit.tar.xz)
+and follow its `DEPLOYMENT.md`. Capture the expected host and mount
+profile separately, then run qualification on the intended ext4 volume.
+The runner checks the endpoint and pinned runtime and starts with the
+21-product smoke case and exact restart.
 
-```sh
-python3 -B preflight-release-host.py deployment-preview.tar.xz \
-  /path/on/dedicated/ext4 --host-label your-host \
-  --worker-cpu 4 --controller-cpus 6 7 > expected-deployment.json
-```
+## Review the corrected build
 
-Choose CPU IDs available on the target host. On exit 0, pass
-`expected-deployment.json` to the full runner in the kit's
-`DEPLOYMENT.md`. The preflight checks the archive, mount, CPU placement,
-pinned runtime and available storage, then runs the frozen smoke and
-fresh restart in a temporary directory on the test volume. The smoke
-checks 21 original products and exact recovery without appending.
-The full campaign measures the five resident trials and all lifecycle
-prefixes. The interruption procedure exercises the intended device.
-
-## Versioned release preview
-
-The v0.17.0 preview passed all 13 canonical quality gates and reproduced all
-four distribution assets. In its full guest campaign, 2 of
-five timed trials passed 65 ms p95. All original products and recovery
-outcomes matched. Use the kit bound to this exact preview for its
-intended-host run. [Versioned guest rehearsal](release-candidate.md#full-frozen-guest-rehearsal-of-the-versioned-preview) · [Versioned kit](release-candidate.md#frozen-deployment-workload-for-the-versioned-preview)
-
-The repeat after disk cleanup also passed two of five trials. The
-three 256-object trials measured 76.34–92.99 ms p95. All original
-products and restart checks matched. [Repeat guest rehearsal](release-candidate.md#frozen-guest-rehearsal-after-storage-cleanup)
+The full corrected guest campaign reproduced every original product
+and all 22 process restarts. Two of five timed trials met the 65 ms
+p95 target. The three 256-object trials measured 101.00, 86.20 and
+84.13 ms. The combined reviewer checked these results and 11 native
+recovery rehearsals against the same guest profile.
+[Corrected guest results](release-candidate.md#full-guest-rehearsal-of-the-corrected-preview) · [Deployment review instructions](release-candidate.md#review-the-corrected-preview-and-deployment)
 
 ## Earlier guest latency comparisons
 
-The historical comparison below covers the preceding runtime tree. [Latest guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
+The historical comparison below covers the preceding runtime tree. [Earlier guest matrix](release-candidate.md#guest-rehearsal-for-the-fixture-corrected-kit)
 
 Values are p95 in milliseconds. Each measured trial has eight warmups
 and 128 observations. The two 256-object, eight-event trials are distinct
