@@ -1,0 +1,122 @@
+{
+  "source": {
+    "commit": "955b86227d2c04a648a508381511807786dc9631",
+    "tree": "ff8b5e69251ffc5ff1ff109e066347286261b53f"
+  },
+  "endpoint": {
+    "bytes": 12814976,
+    "sha256": "e7720556aa5da8a9cca5328ffea73df061cc24afbc9337f3b492dadd9acf9d1f"
+  },
+  "scope": {
+    "deployment_evidence": false,
+    "original_disk_reserve_bytes": 21474836480,
+    "diagnostic_disk_reserve_bytes": 10737418240
+  },
+  "trials": [
+    {
+      "case": "01-smoke-candidate",
+      "population": 2,
+      "initial_history": 8,
+      "warmup": 0,
+      "timed_samples": 2,
+      "frozen_manifest": {
+        "bytes": 3133,
+        "sha256": "87e64544ec191592a4989e104120c809c36ca5f6e1f803e5511f64f5206555f1"
+      },
+      "p50_ns": 22781161,
+      "p95_ns": 25545465,
+      "original_products": 21,
+      "original_observations": 2,
+      "recovered_without_append": true
+    },
+    {
+      "case": "02-n2-h8-candidate",
+      "population": 2,
+      "initial_history": 8,
+      "warmup": 8,
+      "timed_samples": 128,
+      "frozen_manifest": {
+        "bytes": 102292,
+        "sha256": "d648dc189825327caee5d088d13901f7ce381b7ec204ade8459e6fd9738ac6ea"
+      },
+      "p50_ns": 23086089,
+      "p95_ns": 44550351,
+      "original_products": 692,
+      "original_observations": 136,
+      "recovered_without_append": true
+    },
+    {
+      "case": "03-n256-h8-candidate",
+      "population": 256,
+      "initial_history": 8,
+      "warmup": 8,
+      "timed_samples": 128,
+      "frozen_manifest": {
+        "bytes": 103263,
+        "sha256": "590dc3bf3ea5c180cff95bff9f626660ef53175be727111bc753c1d8b8cc9230"
+      },
+      "p50_ns": 62308829,
+      "p95_ns": 82573406,
+      "original_products": 692,
+      "original_observations": 136,
+      "recovered_without_append": true
+    },
+    {
+      "case": "04-n2-h128-candidate",
+      "population": 2,
+      "initial_history": 128,
+      "warmup": 8,
+      "timed_samples": 128,
+      "frozen_manifest": {
+        "bytes": 120772,
+        "sha256": "85eae0834c25722811374b2916d3e20a32a1eb197275d4c4a60f5fb34e24e38c"
+      },
+      "p50_ns": 21942636,
+      "p95_ns": 34681434,
+      "original_products": 812,
+      "original_observations": 136,
+      "recovered_without_append": true
+    },
+    {
+      "case": "05-n256-h128-candidate",
+      "population": 256,
+      "initial_history": 128,
+      "warmup": 8,
+      "timed_samples": 128,
+      "frozen_manifest": {
+        "bytes": 121983,
+        "sha256": "475b12e769e9e89ca19011d9760f7179341a2f9b08f461ee91d1034728acad6f"
+      },
+      "p50_ns": 62107340,
+      "p95_ns": 83644153,
+      "original_products": 812,
+      "original_observations": 136,
+      "recovered_without_append": true
+    },
+    {
+      "case": "06-n256-h8-candidate",
+      "population": 256,
+      "initial_history": 8,
+      "warmup": 8,
+      "timed_samples": 128,
+      "frozen_manifest": {
+        "bytes": 103263,
+        "sha256": "590dc3bf3ea5c180cff95bff9f626660ef53175be727111bc753c1d8b8cc9230"
+      },
+      "p50_ns": 58890171,
+      "p95_ns": 78996431,
+      "original_products": 692,
+      "original_observations": 136,
+      "recovered_without_append": true
+    }
+  ],
+  "latency": {
+    "limit_ns": 65000000,
+    "passing": 2,
+    "measured": 5,
+    "passed": false
+  },
+  "original_products": 3721,
+  "original_observations": 682,
+  "recovered_without_append": 6
+}

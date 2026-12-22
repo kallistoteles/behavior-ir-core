@@ -1747,3 +1747,28 @@ The [machine-readable summary](evidence/release-candidate-reproduction/measureme
 and [offline verifier](evidence/release-candidate-reproduction/verify_packet.py)
 retain the original and new latency results and bind the frozen products,
 package identity and recovery receipts to this candidate.
+
+## Full guest rehearsal of the read-recovery preview
+
+The exact endpoint for `955b86227d2c04a648a508381511807786dc9631` ran the five frozen
+LegacySync trials on the same guest ext4 mount, `/data`. Each trial
+kept the eight warmups, 128 timed operations, file and directory
+synchronization and original delivery. A second receipt pass checked all
+3,721 frozen products and 682
+complete observations. All 6 fresh-process
+recoveries, including smoke, preserved the original response and Journal.
+
+| Objects | Prior events | p50 | p95 |
+| ---: | ---: | ---: | ---: |
+| 2 | 8 | 23.09 ms | 44.55 ms |
+| 256 | 8 | 62.31 ms | 82.57 ms |
+| 2 | 128 | 21.94 ms | 34.68 ms |
+| 256 | 128 | 62.11 ms | 83.64 ms |
+| 256 | 8 | 58.89 ms | 79.00 ms |
+
+**2 of 5 trials met 65 ms p95.** This diagnostic used a 10 GiB
+free-space floor so it could run on the guest. The deployment kit keeps its
+20 GiB floor. The campaign did not interrupt the storage device. The
+intended deployment qualification and device results remain open.
+
+[Summary](evidence/release-read-recovery-closeout/guest-summary.json) · [Samples and reproduction files](evidence/release-read-recovery-closeout/guest-latency.tar.xz) · [Checksums](evidence/release-read-recovery-closeout/SHA256SUMS)

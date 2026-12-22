@@ -321,3 +321,21 @@ corrected preview. The full actual-source P3 and P8 relations
 remain release requirements.
 
 [Reproduction archive](evidence/release-corrected-prepared-correspondence/packet.tar.xz) · [Manifest](evidence/release-corrected-prepared-correspondence/manifest.json)
+
+## Prepared reuse on the read-recovery preview
+
+The package captures at `955b86227d2c04a648a508381511807786dc9631` match all 72
+selected prepared-view, dependency, snapshot and Journal bodies after
+source-coordinate normalization. A fresh Lean 4.30.0 kernel checked 31
+statements from the scoped models. The excerpt checks refused both
+omission and incorrect pairing.
+
+The host and Linux musl builds both reproduced the same 264-transition
+prepared-to-ordinary fallback campaign byte for byte. Each run retained
+216 commits, 48 ordered overflow refusals and 40 accepted operations that
+kept state identity while advancing history. The 24 refusals whose final
+sum would fit still preserved the first overflow and the original Journal.
+This rebinds the scoped evidence to the current package. Complete P3 and P8
+correspondence remains open.
+
+[Reproduction archive](evidence/release-read-recovery-closeout/prepared-reuse.tar.xz) · [Compiler matches](evidence/release-read-recovery-closeout/compiler-matches.json) · [Native receipt](evidence/release-read-recovery-closeout/fallback-receipt.json)
