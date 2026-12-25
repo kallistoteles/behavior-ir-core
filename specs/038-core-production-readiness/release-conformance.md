@@ -1349,3 +1349,26 @@ ordering and representation premises. Seven changed compiled projections
 and a substituted theorem proof were rejected. Complete P1 remains open,
 including native decoding and production of the full diagnostic vector.
 [Reproduction packet](evidence/release-read-recovery-admission/admission-recheck.tar.xz) · [Results](evidence/release-read-recovery-admission/summary.json)
+
+## Invocation observations on the read-recovery preview
+
+The exact packaged CLI regenerated 150 frozen current envelopes byte for byte
+and replayed all 150 archived and 150 current envelopes. Both native release
+builds restored all 300 original rendered envelopes and their stored identities
+through `InvocationRecord::from_replay`. Their complete returned bytes and
+detached diagnostics agreed. Both builds also reproduced the original 783
+ordered JSON comparison cases.
+
+The archived model recheck passed its 25 route claims and seven model statements.
+The current release-linked compiler capture supports 27 checked normal-path
+claims over 15 selected bodies. These cover ordered comparison, retention of
+original bytes, mismatch handling and reconstruction. Four changed compiled
+projections and an added graph edge were rejected. The isolated local packet
+reproduction completed successfully, including both native builds.
+
+The stated compiler, comparison, representation and library premises remain.
+Complete original-observation construction under P6 and whole-prefix replay
+correspondence under P7 remain open. This local reproduction does not discharge
+independent final release acceptance.
+[Evidence and reproduction](evidence/release-read-recovery-observations/README.md) ·
+[Results](evidence/release-read-recovery-observations/summary.json)
