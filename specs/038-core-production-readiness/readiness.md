@@ -21,11 +21,8 @@ and recovered the exact response after restart without appending an event in
 the guest smoke test. Use the rebound kit for the full intended-host run.
 [Smoke receipt](evidence/release-legacy-read-recovery/guest-smoke.json).
 
-Keep the original guest
-measurements with the earlier source. Each of the five intended-host trials
-must meet p95 ≤ 65 ms. The release also requires recovery across interruption
-on the intended device, full P1–P8 correspondence for the shipped tree and
-independent acceptance. [Rebound deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz)
+The five frozen trials must each meet p95 ≤ 65 ms on the intended host.
+[Deployment kit](evidence/release-read-recovery-deployment/qualification-kit.tar.xz)
 [Release acceptance](release-acceptance.md) · [Read replay evidence](release-conformance.md#legacy-read-query-failure-replay)
 
 The device collector was rebuilt against this candidate’s release libraries.
@@ -41,6 +38,29 @@ bodies match after source-span normalization. [Current source inventory](evidenc
 The exact package matched the previous preview in all 433 frozen public
 cases. The external consumer passed 143 tests. The two independent
 histories reproduced all 16 isolated checkpoints and 22 CLI replays. [Exact package comparison and prefix receipts](evidence/release-read-recovery-public-compatibility/public-compatibility.tar.xz)
+
+## Acceptance status on the current candidate
+
+The reviewed Python wheel is built from Behavior revision
+`5b71b57fa0a4e1c56ed6dbe8f430d3f27abc40f5`. The complete Behavior release check passed.
+The installed CLI matches the reviewed Core binary byte for byte, and both
+GitHub drafts provide the same frozen qualification kit. The offline Core
+review returned `hold`.
+[DH preview](https://github.com/kallistoteles/behavior-ir/releases/tag/untagged-f5fcdde12a39cd8d0baa) ·
+[Behavior release receipt](evidence/release-read-recovery-safety-coverage/behavior-release-check.json) ·
+[Cross-package verification](evidence/release-read-recovery-review/published-preview-chain.json).
+
+| Criterion | Current evidence | Outstanding evidence |
+| --- | --- | --- |
+| SC-001 Whole supported surface | The [current correspondence table](release-acceptance.md#correspondence-remaining-on-the-shipped-preview) binds the scoped results to the shipped source. | All eight complete native correspondence roots remain open. |
+| SC-002 Quality and compatibility | Core passed 13 canonical gates and four packaging checks. The exact rebuild matched all four preview files, and the full Behavior gate passed for the wheel above. | This criterion has passing evidence for the frozen preview. |
+| SC-003 Interruption, concurrency and retry | The candidate reproduced the archived native recovery and competing-writer outcomes. [Recovery evidence](release-acceptance.md#success-criteria). | Run the authorized physical storage interruption campaign on the intended device. |
+| SC-004 Discriminating controls | The published controls cover selected dependency, history, proof and timing cases. [Control coverage](release-acceptance.md#success-criteria). | Qualify the controls for every remaining source correspondence and composition boundary. |
+| SC-005 Resident latency | Two of five trials met 65 ms p95 on guest ext4. The three misses were 82.57, 83.64 and 79.00 ms p95. [Exact guest results](release-candidate.md#full-guest-rehearsal-of-the-read-recovery-preview). | Run all five frozen trials on the intended host, with eight warmups and 128 samples per trial. Each trial must meet 65 ms p95. |
+| SC-006 Independent reproduction | A separate build reproduced the distribution, and the offline reviewer verified the exact package and qualification kit. | Independently reproduce and accept the shipped source, full correspondence and intended-host evidence together. |
+
+[Full functional requirements and decision evidence](release-acceptance.md) ·
+[Operational handoff](release-handoff.md).
 
 ## Earlier qualification runs
 
