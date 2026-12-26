@@ -1,7 +1,7 @@
 # Core release handoff
 
-The production goal remains paused. This maintenance pass records completed
-verification and prepares the next work. Production acceptance remains **hold**.
+Production acceptance remains **hold**. The qualification preview is
+available as a GitHub draft for testing through the Python binding.
 The target remains **p95 ≤ 65 ms in each of the five frozen trials**.
 
 ## Exact release subject
@@ -26,6 +26,29 @@ comparisons per build and 27 current compiler-path claims with their premises.
 The acceptance page now links these results without closing P6 or P7.
 No product source, release target or final acceptance requirement changed.
 
+## Python package for the deployment handoff
+
+The Behavior `0.16.0rc1` qualification draft contains the installable
+CPython 3.13+ wheel for x86-64 Linux, `DH-QUALIFICATION.md`, and the existing
+frozen Core qualification kit. The wheel is built from Behavior source
+`6de18f37d270b06f0b83bbe0ef2540d2d35bc145` with the exact Core revision listed above. Its SHA-256 is
+`01429ef1ac9e6d1148ff8db852e7585462fd4c67bdc6d7a5c5a23b40fc4421e1`.
+[Behavior qualification draft](https://github.com/kallistoteles/behavior-ir/releases/tag/untagged-437d78012762d7d125a1) ·
+[Binding source](https://github.com/kallistoteles/behavior-ir/commit/6de18f37d270b06f0b83bbe0ef2540d2d35bc145)
+
+A separate GitHub checkout using the downloaded, checked Core assets
+reproduced the wheel and build manifests byte for byte. The installed
+wheel passed 616 Python tests outside the Safety selection, with five
+release-script tests skipped in that run. Ordinary Safety execution and
+Core replay passed. The smoke scenario returned 13 byte-identical result
+lines compared with Behavior 0.15.0. The draft's `preview-verification.json`
+records the scope of the checks.
+
+The host project can use this package to measure the complete operation
+through the binding. Use the attached ext4 kit for the separate frozen
+Core acceptance trials on the same intended host. Both campaigns remain
+pending.
+
 ## Remaining work and its prerequisites
 
 | Work | Prerequisite | Completion evidence |
@@ -41,7 +64,7 @@ acceptance. The latest storage measurements locate much of the guest latency
 tail in persistent commit and delivery. A new performance change should follow
 measurement on the intended host. [Current acceptance and timing evidence](release-acceptance.md#remaining-work-for-release).
 
-## Small tasks suitable while implementation is paused
+## Deployment and review preparation
 
 1. Gather the intended host, filesystem and device details, retaining them
    separately from the qualification kit as the deployment procedure requires.
