@@ -49,6 +49,20 @@ through the binding. Use the attached ext4 kit for the separate frozen
 Core acceptance trials on the same intended host. Both campaigns remain
 pending.
 
+The Core kit's 29 Nix store paths were fetched from the public Nix cache
+into an empty local store. All seven native runtime files and the pinned
+audit Python matched the frozen digests. The endpoint loader resolved
+all six expected dependencies using only that copy, and its audit Python
+started. [Runtime setup verification](evidence/release-read-recovery-deployment/runtime-cache-verification.json).
+
+On the test host, run the runtime setup commands in `DEPLOYMENT.md`. To
+check the endpoint and pinned runtime without starting the timing
+campaign, run the following from the extracted kit.
+
+```bash
+python3 -B -c 'from qualify import verify_endpoint; verify_endpoint()'
+```
+
 ## Remaining work and its prerequisites
 
 | Work | Prerequisite | Completion evidence |
