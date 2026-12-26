@@ -29,20 +29,22 @@ No product source, release target or final acceptance requirement changed.
 ## Python package for the deployment handoff
 
 The Behavior `0.16.0rc1` qualification draft contains the installable
-CPython 3.13+ wheel for x86-64 Linux, `DH-QUALIFICATION.md`, and the existing
-frozen Core qualification kit. The wheel is built from Behavior source
-`6de18f37d270b06f0b83bbe0ef2540d2d35bc145` with the exact Core revision listed above. Its SHA-256 is
-`01429ef1ac9e6d1148ff8db852e7585462fd4c67bdc6d7a5c5a23b40fc4421e1`.
-[Behavior qualification draft](https://github.com/kallistoteles/behavior-ir/releases/tag/untagged-437d78012762d7d125a1) ·
-[Binding source](https://github.com/kallistoteles/behavior-ir/commit/6de18f37d270b06f0b83bbe0ef2540d2d35bc145)
+CPython 3.13+ wheel for x86-64 Linux, `DH-QUALIFICATION.md`, and the frozen
+Core qualification kit. The wheel is built from Behavior revision
+`5b71b57fa0a4e1c56ed6dbe8f430d3f27abc40f5` with the exact Core revision listed above.
+Its SHA-256 is `b9f1cb672845e47d40c820ea89f71358108d8bb1cc5237606cd74bd7f471db0b`.
+[Behavior qualification draft](https://github.com/kallistoteles/behavior-ir/releases/tag/untagged-f5fcdde12a39cd8d0baa) ·
+[Binding source](https://github.com/kallistoteles/behavior-ir/commit/5b71b57fa0a4e1c56ed6dbe8f430d3f27abc40f5).
 
-A separate GitHub checkout using the downloaded, checked Core assets
-reproduced the wheel and build manifests byte for byte. The installed
-wheel passed 616 Python tests outside the Safety selection, with five
-release-script tests skipped in that run. Ordinary Safety execution and
-Core replay passed. The smoke scenario returned 13 byte-identical result
-lines compared with Behavior 0.15.0. The draft's `preview-verification.json`
-records the scope of the checks.
+The complete Behavior release check passed on this revision. It ran 329
+Rust tests, 763 Python tests, 39 Purchase Approval conformance checks, and
+61 full WorkQueue checks. The WorkQueue quick gate passed in 13.11 seconds
+against its 35-second budget. The installed package passed 49 equivalence
+tests, and a fresh consumer reverified the Safety bundle. Two builds of
+the same revision matched, and a separate GitHub checkout using the
+downloaded Core assets reproduced the wheel. All seven draft files were
+downloaded and matched their expected bytes.
+[Complete release receipt](evidence/release-read-recovery-safety-coverage/behavior-release-check.json).
 
 The host project can use this package to measure the complete operation
 through the binding. Use the attached ext4 kit for the separate frozen
@@ -86,9 +88,7 @@ and proof obligations match the archived case inventory. All 16 release
 script tests passed, including the 506 report comparison after
 normalizing its four specified release metadata fields.
 [Membership and script verification](evidence/release-read-recovery-safety-coverage/membership-proof-verification.json).
-The full Behavior release check
-and the complete Core correspondence and deployment acceptance remain
-open.
+The complete Core correspondence and deployment acceptance remain open.
 
 ## Remaining work and its prerequisites
 

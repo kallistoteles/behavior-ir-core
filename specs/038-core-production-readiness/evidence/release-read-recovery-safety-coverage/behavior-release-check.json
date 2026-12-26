@@ -1,0 +1,124 @@
+{
+  "binding_source": "5b71b57fa0a4e1c56ed6dbe8f430d3f27abc40f5",
+  "bundled_cli_matches_checked_core_package": true,
+  "canonical_release_check": {
+    "command": "nix develop -c scripts/release-check.sh <dist>",
+    "completed_at_utc": "2026-12-26T20:12:55+00:00",
+    "exit": 0,
+    "installed_equivalence_tests_passed": 49,
+    "installed_safety_smoke": [
+      {
+        "behavior_hash": "sha256:d52b8efe792b2f2dbf39356bfa1af4358c2f16c7e8e2222493a3c6166644fb5c",
+        "certified": false,
+        "core_only_replay": "Passed",
+        "ordinary_execution": "Passed"
+      },
+      {
+        "behavior_hash": "sha256:d52b8efe792b2f2dbf39356bfa1af4358c2f16c7e8e2222493a3c6166644fb5c",
+        "certified": true,
+        "core_only_replay": "Passed",
+        "ordinary_execution": "Passed"
+      }
+    ],
+    "log_sha256": "8b4f150d16327b16bb16ce390f08cf92ce9b491adf25b421ee3179464104f427",
+    "mypy_source_files": 24,
+    "purchase_approval_checks_passed": 39,
+    "python_tests_passed": 763,
+    "reference_safety_certificates_under_assumptions": [
+      "fo_field",
+      "fo_state_machine",
+      "ld_parent_child",
+      "ld_shared_parent",
+      "ld_vm_resource"
+    ],
+    "reproducible_build_check": "passed",
+    "rust_tests_passed": 329,
+    "source_gates_passed": 19,
+    "source_tree": "7de85b87aab714b60634833a3f81dd4e3a219a3d",
+    "status": "passed",
+    "work_queue": {
+      "full_passed": 61,
+      "quick_budget_seconds": 35.0,
+      "quick_passed": 56,
+      "quick_skipped": 5,
+      "quick_wall_seconds": 13.11
+    }
+  },
+  "core_source": "955b86227d2c04a648a508381511807786dc9631",
+  "deployment_timing": "pending",
+  "package_preflight": {
+    "clean_safety_certification_and_reverification": "passed",
+    "command": "scripts/release-check.sh --skip-gates <dist>",
+    "exit": 0,
+    "installed_equivalence_tests_passed": 49,
+    "log_sha256": "03542c7974772e84d3618184248c2b780b07d0c433bf146a7642493b5fbc1a69"
+  },
+  "physical_interruption": "pending",
+  "previous_preview": {
+    "binding_source": "6de18f37d270b06f0b83bbe0ef2540d2d35bc145",
+    "verification_sha256": "3b0dc43edadb4513017125db96e15e49c972b231738a038d4229338f36912ed1",
+    "wheel_sha256": "01429ef1ac9e6d1148ff8db852e7585462fd4c67bdc6d7a5c5a23b40fc4421e1"
+  },
+  "purchase_approval_preflight": {
+    "checks": {
+      "blocked": 0,
+      "failed": 0,
+      "inconclusive": 0,
+      "passed": 39,
+      "unsupported": 0,
+      "unverifiable": 0
+    },
+    "complete": true,
+    "report_sha256": "67225b965136ceb3e0f532b6b353e130c6127464500d0d343b2f3f9f605f6ac5"
+  },
+  "qualification_runtime_verification": {
+    "fetchable_paths": 29,
+    "isolated_public_cache_store": true,
+    "pinned_runtime_files_verified": 8,
+    "report_url": "https://github.com/kallistoteles/behavior-ir-core/blob/0bbb1cc964aacc770515006283a4956e1d105f70/specs/038-core-production-readiness/evidence/release-read-recovery-deployment/runtime-cache-verification.json"
+  },
+  "reproduced_package_files_before_draft_metadata": [
+    "SHA256SUMS",
+    "behavior-0.16.0rc1-cp313-abi3-manylinux_2_28_x86_64.whl",
+    "release-manifest.json"
+  ],
+  "same_installed_payload_as_previous_draft": true,
+  "stable_binding_comparison": {
+    "baseline": "0.15.0",
+    "byte_identical_output_lines": 13,
+    "comparison_package_binding_source": "6de18f37d270b06f0b83bbe0ef2540d2d35bc145",
+    "distinct_result_keys": 12,
+    "identical_member_payloads_and_modes": 32
+  },
+  "status": "qualification_preview",
+  "wheel": {
+    "file": "behavior-0.16.0rc1-cp313-abi3-manylinux_2_28_x86_64.whl",
+    "sha256": "b9f1cb672845e47d40c820ea89f71358108d8bb1cc5237606cd74bd7f471db0b"
+  },
+  "work_queue_preflights": {
+    "full": {
+      "checks": {
+        "blocked": 0,
+        "failed": 0,
+        "inconclusive": 0,
+        "passed": 61,
+        "unsupported": 0,
+        "unverifiable": 0
+      },
+      "complete": true
+    },
+    "quick": {
+      "budget_seconds": 35.0,
+      "checks": {
+        "blocked": 0,
+        "failed": 0,
+        "inconclusive": 0,
+        "passed": 56,
+        "unsupported": 5,
+        "unverifiable": 0
+      },
+      "complete": false,
+      "wall_seconds": 13.59
+    }
+  }
+}
