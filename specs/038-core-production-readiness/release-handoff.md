@@ -80,6 +80,12 @@ passed the mandatory Safety proof gate with 24 Rust preflight tests,
 five reference certificates under their documented assumptions and six
 Core/Safety comparison cases.
 [Installed Safety gate receipt](evidence/release-read-recovery-safety-coverage/installed-safety-gate.json).
+The same revision completed 82 exact-model membership proofs with
+1,312 audited theorem roots. The complete model identities, policies
+and proof obligations match the archived case inventory. All 16 release
+script tests passed, including the 506 report comparison after
+normalizing its four specified release metadata fields.
+[Membership and script verification](evidence/release-read-recovery-safety-coverage/membership-proof-verification.json).
 The full Behavior release check
 and the complete Core correspondence and deployment acceptance remain
 open.
