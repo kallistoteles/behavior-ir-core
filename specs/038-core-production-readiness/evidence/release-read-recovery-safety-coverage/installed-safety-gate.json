@@ -1,0 +1,164 @@
+{
+  "binding_source": "5b71b57fa0a4e1c56ed6dbe8f430d3f27abc40f5",
+  "command": "scripts/check-safety-proofs.sh",
+  "core": {
+    "commit": "955b86227d2c04a648a508381511807786dc9631",
+    "version": "0.17.0"
+  },
+  "exit": 0,
+  "format": "behavior.read_recovery_installed_safety_gate.v1",
+  "guard_cases": {
+    "canonical": {
+      "certificate_present": true,
+      "core_outcome": "verified",
+      "passed": true,
+      "safety_outcome": "Certified under assumptions"
+    },
+    "equivalent_unsupported": {
+      "certificate_present": false,
+      "core_outcome": "not_verified",
+      "passed": true,
+      "safety_outcome": "Unsupported"
+    },
+    "insufficient_or": {
+      "certificate_present": false,
+      "core_outcome": "not_verified",
+      "passed": true,
+      "safety_outcome": "Unsupported"
+    },
+    "missing": {
+      "certificate_present": false,
+      "core_outcome": "not_verified",
+      "passed": true,
+      "safety_outcome": "Unsupported"
+    },
+    "permuted": {
+      "certificate_present": true,
+      "core_outcome": "not_verified",
+      "passed": true,
+      "safety_outcome": "Certified under assumptions"
+    },
+    "wrong_parent": {
+      "certificate_present": false,
+      "core_outcome": "not_verified",
+      "passed": true,
+      "safety_outcome": "Unsupported"
+    }
+  },
+  "raw_summary_sha256": "f97d06a05add1292149357b9a7f295d2831b8ac51a299187124dbd2ee9a24f14",
+  "reference_cases": {
+    "fo_field": {
+      "assumptions": [
+        "Core semantic and backend contracts",
+        "Rust extraction/probe/encoding correspondence",
+        "Pinned kernel/toolchain/build integrity",
+        "Valid initial property and host-enforced approved deployment segment"
+      ],
+      "behavior_hash": "sha256:1d0a2bbbc66d1f05d68a4a004e6a18f60c6b3f2ec4dffbaa688bd7165f3dac79",
+      "evidence_hash": "sha256:8b9a55afb26926cf7112f8b4936673d75f8b47bc5e113aacc677dc6f472a50f6",
+      "obligations": {
+        "axiom_audit": "Passed",
+        "concrete_proof": "Passed",
+        "fresh_replay": "Passed",
+        "generic_proof": "Passed",
+        "inventory_comparison": "Passed",
+        "theorem_types": "Passed"
+      },
+      "scope": "OrdinaryTransitions",
+      "status": "Certified under assumptions"
+    },
+    "fo_state_machine": {
+      "assumptions": [
+        "Core semantic and backend contracts",
+        "Rust extraction/probe/encoding correspondence",
+        "Pinned kernel/toolchain/build integrity",
+        "Valid initial property and host-enforced approved deployment segment"
+      ],
+      "behavior_hash": "sha256:3b9196c9afc84ee6a347e8f7f38b3cece6fb8e8081060f6557be27abb0b8e608",
+      "evidence_hash": "sha256:33f8656f59b22809fb634e0469e80540a82ea1b4baf00798b5acb6faf3d84ee0",
+      "obligations": {
+        "axiom_audit": "Passed",
+        "concrete_proof": "Passed",
+        "fresh_replay": "Passed",
+        "generic_proof": "Passed",
+        "inventory_comparison": "Passed",
+        "theorem_types": "Passed"
+      },
+      "scope": "OrdinaryTransitions",
+      "status": "Certified under assumptions"
+    },
+    "ld_parent_child": {
+      "assumptions": [
+        "Core semantic and backend contracts",
+        "Rust extraction/probe/encoding correspondence",
+        "Pinned kernel/toolchain/build integrity",
+        "Valid initial property and host-enforced approved deployment segment"
+      ],
+      "behavior_hash": "sha256:70f28d632a7f8c5cb9d7f6b33b311175c04de81c165b1371708b0fcc1a572849",
+      "evidence_hash": "sha256:31b6518b62efe7655fd5565b08c0c0a39f961bc8e6cfb6239b6040f23156669b",
+      "obligations": {
+        "axiom_audit": "Passed",
+        "concrete_proof": "Passed",
+        "fresh_replay": "Passed",
+        "generic_proof": "Passed",
+        "inventory_comparison": "Passed",
+        "lifecycle_preservation": "Passed",
+        "theorem_types": "Passed"
+      },
+      "scope": "OrdinaryTransitions",
+      "status": "Certified under assumptions"
+    },
+    "ld_shared_parent": {
+      "assumptions": [
+        "Core semantic and backend contracts",
+        "Rust extraction/probe/encoding correspondence",
+        "Pinned kernel/toolchain/build integrity",
+        "Valid initial property and host-enforced approved deployment segment"
+      ],
+      "behavior_hash": "sha256:1cbb8f97977975bd37ef946d2760d38c9d96e9ea2d3708161a60d20b7be26f36",
+      "evidence_hash": "sha256:393250c8baeb2728591e1a906a96439c8613c1cfc7e84e64c3b4bd2d595d6ef0",
+      "obligations": {
+        "axiom_audit": "Passed",
+        "concrete_proof": "Passed",
+        "fresh_replay": "Passed",
+        "generic_proof": "Passed",
+        "inventory_comparison": "Passed",
+        "lifecycle_preservation": "Passed",
+        "theorem_types": "Passed"
+      },
+      "scope": "OrdinaryTransitions",
+      "status": "Certified under assumptions"
+    },
+    "ld_vm_resource": {
+      "assumptions": [
+        "Core semantic and backend contracts",
+        "Rust extraction/probe/encoding correspondence",
+        "Pinned kernel/toolchain/build integrity",
+        "Valid initial property and host-enforced approved deployment segment"
+      ],
+      "behavior_hash": "sha256:379842b4722478d3c19d4cd87d5e7d8c7138a348616361c69d2eaf0eda186f46",
+      "evidence_hash": "sha256:c4a637398a05623b91dfa0f733471922d2f945b1042c0e18131021199cc2b56f",
+      "obligations": {
+        "axiom_audit": "Passed",
+        "concrete_proof": "Passed",
+        "fresh_replay": "Passed",
+        "generic_proof": "Passed",
+        "inventory_comparison": "Passed",
+        "lifecycle_preservation": "Passed",
+        "theorem_types": "Passed"
+      },
+      "scope": "OrdinaryTransitions",
+      "status": "Certified under assumptions"
+    }
+  },
+  "rust_preflight": {
+    "batches": 4,
+    "passed": 24
+  },
+  "scope": "Installed-wheel Safety certification under the stated assumptions; no claim of full Core correspondence or deployment acceptance.",
+  "source_checkout": "clean candidate",
+  "wheel": {
+    "file": "behavior-0.16.0rc1-cp313-abi3-manylinux_2_28_x86_64.whl",
+    "sha256": "b9f1cb672845e47d40c820ea89f71358108d8bb1cc5237606cd74bd7f471db0b"
+  }
+}

@@ -75,7 +75,12 @@ twelve per-action commit counts.
 [Coverage and checkers](evidence/release-read-recovery-safety-coverage/README.md).
 
 The same Behavior revision passed the separate wheel packaging steps
-from an isolated Python environment. The full Behavior release check
+from an isolated Python environment. The exact installed wheel also
+passed the mandatory Safety proof gate with 24 Rust preflight tests,
+five reference certificates under their documented assumptions and six
+Core/Safety comparison cases.
+[Installed Safety gate receipt](evidence/release-read-recovery-safety-coverage/installed-safety-gate.json).
+The full Behavior release check
 and the complete Core correspondence and deployment acceptance remain
 open.
 
