@@ -63,6 +63,22 @@ campaign, run the following from the extracted kit.
 python3 -B -c 'from qualify import verify_endpoint; verify_endpoint()'
 ```
 
+## Bounded Safety transition coverage on the pinned Core
+
+Behavior revision `5b71b57fa0a4e1c56ed6dbe8f430d3f27abc40f5` ran the complete finite lifecycle
+test against this Core preview. It enumerated 3,924 typed states, found
+1,904 sources satisfying the modeled property, attempted 38,006
+transitions and committed 30,218. No accepted transition violated the
+checked property. The coverage file matches the archived stable result
+byte for byte. An independent counting model matched the totals and all
+twelve per-action commit counts.
+[Coverage and checkers](evidence/release-read-recovery-safety-coverage/README.md).
+
+The same Behavior revision passed the separate wheel packaging steps
+from an isolated Python environment. The full Behavior release check
+and the complete Core correspondence and deployment acceptance remain
+open.
+
 ## Remaining work and its prerequisites
 
 | Work | Prerequisite | Completion evidence |
