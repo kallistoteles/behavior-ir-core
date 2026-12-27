@@ -382,7 +382,7 @@ fn stale_whole_state_candidate_cannot_replace_the_committed_child_certificate() 
 }
 
 #[test]
-fn removal_rebuilds_validity_without_forgetting_historical_identity_use() {
+fn removal_reuses_rows_without_forgetting_historical_identity_use() {
     for version in ["0.7", "0.8"] {
         let m = module(version);
         let mut s = seeded(&m);
@@ -404,11 +404,12 @@ fn removal_rebuilds_validity_without_forgetting_historical_identity_use() {
             .unwrap();
         s.commit(&m, &b.evaluated_state, &b).unwrap();
         s.backend().reset();
-        read(&s, &m);
-        assert_eq!(
-            (s.backend().keys.get(), s.backend().versions.get()),
-            (1, 10)
-        );
+        #[cfg(feature = "validation-work")]
+        behavior_core::eval::work::reset();
+        let carried = read(&s, &m).record;
+        assert_eq!((s.backend().keys.get(), s.backend().versions.get()), (0, 0));
+        #[cfg(feature = "validation-work")]
+        let checked_rows = behavior_core::eval::work::read().snapshot_rows;
         let current = s.current().unwrap();
         assert_eq!(initial.state, current.state);
         assert_ne!(initial.position, current.position);
@@ -427,6 +428,25 @@ fn removal_rebuilds_validity_without_forgetting_historical_identity_use() {
         assert_eq!(reused.record["result"], "ENTITY_ID_ALREADY_USED");
         assert!(reused.bundle.is_none());
         assert_eq!(authority(&s), before);
+
+        s.backend_mut();
+        s.backend().reset();
+        #[cfg(feature = "validation-work")]
+        behavior_core::eval::work::reset();
+        assert_eq!(carried, read(&s, &m).record);
+        assert_eq!(
+            (s.backend().keys.get(), s.backend().versions.get()),
+            (1, 10)
+        );
+        #[cfg(feature = "validation-work")]
+        {
+            assert!(checked_rows >= 10);
+            assert_eq!(
+                checked_rows,
+                behavior_core::eval::work::read().snapshot_rows
+            );
+        }
+
         let fresh = create(&s, &m, "fresh").bundle.unwrap();
         s.commit(&m, &fresh.evaluated_state, &fresh).unwrap();
         assert!(s.backend().used_at(&key("fresh"), 3).unwrap());

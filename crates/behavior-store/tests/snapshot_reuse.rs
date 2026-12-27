@@ -266,9 +266,26 @@ fn global_rule_models_preserve_existing_full_validation() {
     let b = evaluate(&s, &m, 2).bundle.unwrap();
     s.commit(&m, &b.evaluated_state, &b).unwrap();
     s.backend().reset();
-    read_at(&s, &m, None);
-    // An ineligible global module retains existing full validation after commit.
+    #[cfg(feature = "validation-work")]
+    behavior_core::eval::work::reset();
+    let carried = read_at(&s, &m, None).record;
+    assert_eq!(s.backend().keys.get(), 0);
+    #[cfg(feature = "validation-work")]
+    let checked_rows = behavior_core::eval::work::read().snapshot_rows;
+    s.backend_mut();
+    s.backend().reset();
+    #[cfg(feature = "validation-work")]
+    behavior_core::eval::work::reset();
+    assert_eq!(carried, read_at(&s, &m, None).record);
     assert_eq!(s.backend().keys.get(), 1);
+    #[cfg(feature = "validation-work")]
+    {
+        assert!(checked_rows >= 10);
+        assert_eq!(
+            checked_rows,
+            behavior_core::eval::work::read().snapshot_rows
+        );
+    }
 }
 
 #[test]
@@ -358,12 +375,12 @@ fn same_content_at_different_positions_keeps_distinct_lifetime_facts() {
         .unwrap();
     s.commit(&m, &b.evaluated_state, &b).unwrap();
     s.backend().reset();
+    #[cfg(feature = "validation-work")]
+    behavior_core::eval::work::reset();
     read_at(&s, &m, None);
-    assert_eq!(
-        s.backend().keys.get(),
-        1,
-        "removal requires full validation after commit"
-    );
+    assert_eq!(s.backend().keys.get(), 0);
+    #[cfg(feature = "validation-work")]
+    assert!(behavior_core::eval::work::read().snapshot_rows >= 10);
     let current = s.current().unwrap();
     assert_eq!(initial.state, current.state);
     assert_ne!(initial.position, current.position);
