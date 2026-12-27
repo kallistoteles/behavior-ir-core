@@ -9,10 +9,11 @@ mod global_tests;
 #[cfg(test)]
 mod tests;
 
-/// Stack-local evidence, bound to the exact parent and prospective committed child.
+/// Materialization and any validity already established for a prospective child.
 pub(super) struct Pending {
     parent: SnapshotIdentity,
     child: SnapshotIdentity,
+    needs_validation: bool,
     prepared: Option<behavior_core::eval::prepared::PreparedChild>,
 }
 impl<B: Backend> Store<B> {
@@ -37,10 +38,12 @@ impl<B: Backend> Store<B> {
         // required record hash. These are native results, never bundle claims.
         known_hashes: Option<(&str, &str)>,
     ) -> R<Option<Pending>> {
-        // Unsupported modules receive no carry evidence. Preserve the original
-        // early reference fallback before parsing/hashing or rereading a parent
-        // whose validity cannot be promoted. The union retains 015 locality.
-        if !dependency::local_module(module) && !dependency::supported_module(module) {
+        let local = dependency::local_module(module);
+        let needs_validation =
+            !record.removed.is_empty() || !(local || dependency::supported_module(module));
+        // Only a live, independently reproduced commit can supply the complete
+        // delta and exact head needed to carry a view awaiting validation.
+        if record.migration.is_some() || (needs_validation && known_hashes.is_none()) {
             return Ok(None);
         }
         // An archived or malformed marker cannot authorize a current-profile
@@ -61,10 +64,6 @@ impl<B: Backend> Store<B> {
         if command_module != raw.get("semantic_profile").is_some() {
             return Ok(None);
         }
-        // Removals and migrations retain their ordinary reference boundaries.
-        if !record.removed.is_empty() || record.migration.is_some() {
-            return Ok(None);
-        }
         if record.committed_on != *parent
             || record.evaluated_against != *parent
             || parent.position.checked_add(1) != Some(record.result_state.position)
@@ -77,7 +76,8 @@ impl<B: Backend> Store<B> {
             let cache = self.validation_cache()?;
             if let Some(cached) = cache.as_ref().filter(|cached| {
                 let identity = &cached.identity;
-                identity.history.format == "behavior.history_ref.v1"
+                !cached.needs_validation
+                    && identity.history.format == "behavior.history_ref.v1"
                     && identity.history.store == self.store_id
                     && identity.history.position == parent.position
                     && identity.history.state == parent.state
@@ -85,25 +85,32 @@ impl<B: Backend> Store<B> {
                     && identity.schema == *schema
                     && identity.validation_profile == CURRENT_VALIDATION_PROFILE
                     && identity.behavior == behavior_core::serialize::to_wire_json(module)
-            }) && let Some(prepared) = cached
-                .checked
-                .as_ref()
-                .filter(|checked| checked.record().as_json() == raw)
-                .and_then(|checked| checked.child())
-            {
-                // Reproduction already parsed/checked this exact record at
-                // this exact established parent. Repeating that complete parse,
-                // parent-frame hashing and child-record hashing adds no premise.
-                let mut child = cached.identity.clone();
-                child.history.state = record.result_state.state.clone();
-                child.history.position = record.result_state.position;
-                child.history.record = child_record.to_string();
-                return Ok(Some(Pending {
-                    parent: cached.identity.clone(),
-                    child,
-                    prepared: Some(prepared),
-                }));
+            }) {
+                let prepared = if needs_validation {
+                    None
+                } else {
+                    cached
+                        .checked
+                        .as_ref()
+                        .filter(|checked| checked.record().as_json() == raw)
+                        .and_then(|checked| checked.child())
+                };
+                if needs_validation || prepared.is_some() {
+                    let mut child = cached.identity.clone();
+                    child.history.state = record.result_state.state.clone();
+                    child.history.position = record.result_state.position;
+                    child.history.record = child_record.to_string();
+                    return Ok(Some(Pending {
+                        parent: cached.identity.clone(),
+                        child,
+                        needs_validation,
+                        prepared,
+                    }));
+                }
             }
+        }
+        if needs_validation {
+            return Ok(None);
         }
         if behavior_core::record::DecisionRecord::from_json(&raw.to_string()).is_err() {
             return Ok(None);
@@ -126,10 +133,11 @@ impl<B: Backend> Store<B> {
             return Ok(Some(Pending {
                 parent: identity,
                 child,
+                needs_validation: false,
                 prepared: Some(prepared),
             }));
         }
-        if !dependency::local_module(module) {
+        if !local {
             return Ok(None);
         }
         let candidate = candidate::Candidate::new(&cached.facts, record);
@@ -159,6 +167,7 @@ impl<B: Backend> Store<B> {
         Ok(Some(Pending {
             parent: identity,
             child,
+            needs_validation: false,
             prepared: None,
         }))
     }
@@ -172,7 +181,7 @@ impl<B: Backend> Store<B> {
     ) {
         let cache = self.validated.get_mut().unwrap_or_else(|p| p.into_inner());
         let Some(p) = pending else { return };
-        if !removals.is_empty()
+        if (!removals.is_empty() && !p.needs_validation)
             || p.child.history.state != head.state_ref.state
             || p.child.history.position != head.state_ref.position
             || p.child.history.record != head.last_record
@@ -203,6 +212,12 @@ impl<B: Backend> Store<B> {
             cached.prepared = None;
         }
         cached.checked = None;
+        cached.needs_validation = p.needs_validation;
+        for key in removals {
+            facts.keys.remove(key);
+            facts.values.remove(key);
+            facts.incoming.remove(key);
+        }
         for v in versions {
             facts.keys.insert(v.key());
             facts.values.insert(v.key(), v.value.clone());

@@ -26,6 +26,14 @@ every global obligation remains covered. Physical removals and migrations do not
 this update/create evidence into the next state. Cold open and incompatible contexts
 establish validity through complete validation.
 
+The Store can also carry the materialized facts for an ordinary commit whose
+result still needs semantic validation. After the exact successful compare-and-set,
+it applies the published versions, removals and reference changes to the complete
+parent view. The ordinary snapshot checker validates those facts before the next
+evaluation can use them. A different history, schema or admitted module requires
+establishing the view from the backend again. This lets a replacement retain the
+unaffected rows even when its removal or module rules require the full checker.
+
 ## Evidence and boundaries
 
 Initial validation checks the complete typed state, identities, references, entity rules

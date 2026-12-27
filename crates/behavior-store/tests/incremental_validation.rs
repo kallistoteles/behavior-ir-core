@@ -229,7 +229,7 @@ fn remove(s: &Store<Counted>, m: &Module, id: &str) -> behavior_store::Evaluatio
     .unwrap()
 }
 #[test]
-fn creates_carry_validity_but_removals_rebuild() {
+fn creates_carry_validity_and_removals_revalidate_retained_facts() {
     let m = admit(&lifecycle_wire());
     for n in [10, 100, 1000] {
         let mut s = seeded(&m, n);
@@ -248,12 +248,28 @@ fn creates_carry_validity_but_removals_rebuild() {
             let b = remove(&s, &m, &id).bundle.unwrap();
             s.backend().reset();
             s.commit(&m, &b.evaluated_state, &b).unwrap();
-            read_at(&s, &m, None);
-            assert_eq!(s.backend().keys.get(), 1, "removal must rebuild child");
+            #[cfg(feature = "validation-work")]
+            behavior_core::eval::work::reset();
+            let carried = read_at(&s, &m, None).record;
+            assert_eq!(s.backend().keys.get(), 0, "removal scanned {n} entities");
+            #[cfg(feature = "validation-work")]
+            let checked_rows = behavior_core::eval::work::read().snapshot_rows;
             assert!(
                 create(&s, &m, &id).bundle.is_none(),
                 "deleted identity was reused"
             );
+            s.backend_mut();
+            #[cfg(feature = "validation-work")]
+            behavior_core::eval::work::reset();
+            assert_eq!(carried, read_at(&s, &m, None).record);
+            #[cfg(feature = "validation-work")]
+            {
+                assert!(checked_rows >= n);
+                assert_eq!(
+                    checked_rows,
+                    behavior_core::eval::work::read().snapshot_rows
+                );
+            }
         }
     }
 }
@@ -267,14 +283,21 @@ fn global_obligations_preserve_full_validation_boundary() {
     let b = create(&s, &m, "new").bundle.unwrap();
     s.commit(&m, &b.evaluated_state, &b).unwrap();
     s.backend().reset();
+    #[cfg(feature = "validation-work")]
+    behavior_core::eval::work::reset();
     let actual = read_at(&s, &m, None).record;
-    assert_eq!(
-        s.backend().keys.get(),
-        1,
-        "global obligations must rebuild child"
-    );
+    assert_eq!(s.backend().keys.get(), 0);
+    #[cfg(feature = "validation-work")]
+    {
+        let checked_rows = behavior_core::eval::work::read().snapshot_rows;
+        behavior_core::eval::work::reset();
+        assert_eq!(actual, read_at(&s, &m, None).record);
+        let warm_rows = behavior_core::eval::work::read().snapshot_rows;
+        assert_eq!(checked_rows, warm_rows + 11);
+    }
     s.backend_mut();
     assert_eq!(actual, read_at(&s, &m, None).record);
+    assert_eq!(s.backend().keys.get(), 1);
 }
 #[test]
 fn failed_create_commit_never_publishes_candidate() {
@@ -395,9 +418,10 @@ fn incoming_reference_indexes_survive_create_detach_and_remove() {
     };
     s.backend().reset();
     let actual = run(&s);
-    assert_eq!(s.backend().keys.get(), 1);
+    assert_eq!(s.backend().keys.get(), 0);
     s.backend_mut();
     assert_eq!(actual, run(&s));
+    assert_eq!(s.backend().keys.get(), 1);
 }
 
 #[test]

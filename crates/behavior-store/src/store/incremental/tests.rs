@@ -618,7 +618,7 @@ fn two_created_rows_discharge_synthesized_refs_against_one_child_state() {
 }
 
 #[test]
-fn actual_removal_record_has_no_incremental_carry_forward() {
+fn a_removal_record_alone_cannot_advance_validation() {
     let mut w = wire();
     let l = json!({"file":"no-removal-carry.beh","line":1});
     w["actions"]
@@ -896,4 +896,101 @@ fn unsupported_promotion_does_not_reread_a_parent_it_cannot_reuse() {
             .is_none()
     );
     assert_eq!(behavior_core::eval::work::read().backend_record_reads, 0);
+}
+
+#[test]
+fn replacing_a_row_reuses_the_committed_view_with_exact_results() {
+    let mut wire = super::global_fixtures::wire(super::global_fixtures::Global::Unsupported);
+    let mut replace = wire["actions"][1].clone();
+    replace["name"] = json!("replace");
+    let remove = wire["actions"].as_array().unwrap().last().unwrap();
+    replace["params"]
+        .as_array_mut()
+        .unwrap()
+        .push(remove["params"][0].clone());
+    replace["effects"]
+        .as_array_mut()
+        .unwrap()
+        .push(remove["effects"][0].clone());
+    wire["actions"].as_array_mut().unwrap().push(replace);
+    let module = behavior_core::admit(&wire.to_string()).unwrap();
+    assert!(!super::dependency::supported_module(&module));
+
+    for population in [3, 32] {
+        let run = |reference| {
+            let genesis = genesis_for(
+                &module,
+                crate::documents::EvidencePolicy::none(),
+                super::global_fixtures::seed(population),
+            );
+            let mut store = Store::create(InMemoryBackend::new(), &module, genesis).unwrap();
+            let origin = store.current().unwrap();
+            let mut current_id = "e0".to_string();
+            super::reset_work();
+            let records = super::with_reference(reference, || {
+                let mut records = Vec::new();
+                for index in 0..3 {
+                    let next_id = format!("replacement{index}");
+                    let evaluated = store
+                        .evaluate(
+                            &module,
+                            "replace",
+                            &BTreeMap::from([("alias".into(), current_id.clone())]),
+                            &json!({"id": next_id}),
+                            &json!({}),
+                            "2026-12-27T12:00:00Z",
+                            None,
+                        )
+                        .unwrap();
+                    assert_eq!(evaluated.record["result"], "ALLOW");
+                    let bundle = evaluated.bundle.as_ref().unwrap();
+                    let committed = store
+                        .commit(&module, &bundle.evaluated_state, bundle)
+                        .unwrap();
+                    assert!(!committed.already);
+                    assert_eq!(committed.result_state.position, index + 1);
+                    records.push((evaluated, committed, store.current_history().unwrap()));
+                    current_id = next_id;
+                }
+                records
+            });
+            let work = super::work();
+            let current = store.current().unwrap();
+            let bad = store
+                .evaluate(
+                    &module,
+                    "replace",
+                    &BTreeMap::from([("alias".into(), "e0".into())]),
+                    &json!({"id":"unused"}),
+                    &json!({}),
+                    "2026-12-27T12:00:00Z",
+                    None,
+                )
+                .unwrap_err();
+            assert!(matches!(bad, StoreError::EntityNotFound(_)));
+            assert_eq!(store.current().unwrap(), current);
+            assert_eq!(
+                store
+                    .backend()
+                    .keys_at("E", current.position)
+                    .unwrap()
+                    .len(),
+                population
+            );
+            let history = store.transitions(&origin, &current).unwrap();
+            (records, bad.to_string(), history, work)
+        };
+
+        let (actual, actual_error, actual_history, actual_work) = run(false);
+        let (reference, reference_error, reference_history, reference_work) = run(true);
+        for (lhs, rhs) in actual.iter().zip(&reference) {
+            assert_same_evaluation(&lhs.0, &rhs.0);
+            assert_same_committed(&lhs.1, &rhs.1);
+            assert_eq!(lhs.2, rhs.2);
+        }
+        assert_eq!(actual_error, reference_error);
+        assert_eq!(actual_history, reference_history);
+        assert!(reference_work.full_parent > 0);
+        assert_eq!(actual_work.full_parent, 0, "population {population}");
+    }
 }

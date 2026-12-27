@@ -782,8 +782,8 @@ pub struct Store<B: Backend> {
     store_id: String,
     /// The genesis schema (feature 009), computed once like the store identity.
     genesis_schema: SchemaRef,
-    /// Engine-owned evidence, bounded to one immutable snapshot. Not part of persistence.
-    validated: Mutex<Option<ValidatedSnapshot>>,
+    /// Materialized facts and validation for one immutable snapshot, kept in memory.
+    validated: Mutex<Option<RetainedSnapshot>>,
     /// At most two complete records and their successfully computed pure hashes.
     /// Required reads still execute; no persisted or semantic validity authority.
     history_hashes: Mutex<Vec<(Arc<TransitionRecord>, String)>>,
@@ -804,8 +804,9 @@ struct SnapshotIdentity {
     validation_profile: &'static str,
 }
 
-struct ValidatedSnapshot {
+struct RetainedSnapshot {
     identity: SnapshotIdentity,
+    needs_validation: bool,
     facts: Arc<SeedFacts>,
     prepared: Option<Arc<behavior_core::eval::prepared::PreparedSnapshot>>,
     checked: Option<behavior_core::eval::prepared::CheckedEvaluation>,
@@ -1023,6 +1024,16 @@ impl SeedFacts {
                 .map(|v| (v.key(), v.value.clone()))
                 .collect(),
         }
+    }
+
+    fn validate(&self, module: &Module) -> R<()> {
+        let values = self
+            .values
+            .iter()
+            .map(|(key, value)| ((key.entity.clone(), key.id.clone()), value.clone()))
+            .collect();
+        behavior_core::eval::check_behavior_snapshot(module, &values, self)
+            .map_err(|p| invalid(format!("STATE_INVALID: {}", p.join("; "))))
     }
 }
 
@@ -1258,7 +1269,8 @@ impl<B: Backend> Store<B> {
         if published.head != candidate.head {
             return Ok(());
         }
-        let certificate = ValidatedSnapshot {
+        let certificate = RetainedSnapshot {
+            needs_validation: false,
             identity: SnapshotIdentity {
                 history: crate::documents::HistoryRef {
                     format: "behavior.history_ref.v1".into(),
@@ -1450,7 +1462,7 @@ impl<B: Backend> Store<B> {
         crate::documents::candidate_memo::scope(Some(&self.candidate_memo))
     }
 
-    fn validation_cache(&self) -> R<std::sync::MutexGuard<'_, Option<ValidatedSnapshot>>> {
+    fn validation_cache(&self) -> R<std::sync::MutexGuard<'_, Option<RetainedSnapshot>>> {
         self.validated
             .lock()
             .map_err(|_| StoreError::Backend("snapshot validation cache poisoned".into()))
@@ -1466,24 +1478,34 @@ impl<B: Backend> Store<B> {
         #[cfg(test)]
         if incremental::reference_enabled() {
             let facts = Arc::new(self.validate_snapshot_full(module, at.position)?);
-            *self.validation_cache()? = Some(ValidatedSnapshot {
+            *self.validation_cache()? = Some(RetainedSnapshot {
                 identity,
+                needs_validation: false,
                 facts: Arc::clone(&facts),
                 prepared: None,
                 checked: None,
             });
             return Ok(facts);
         }
-        if let Some(cached) = self
-            .validation_cache()?
-            .as_ref()
-            .filter(|c| c.identity == identity)
-        {
-            return Ok(Arc::clone(&cached.facts));
-        }
-        let facts = Arc::new(self.validate_snapshot_full(module, at.position)?);
-        *self.validation_cache()? = Some(ValidatedSnapshot {
+        let carried = {
+            let cache = self.validation_cache()?;
+            match cache.as_ref().filter(|c| c.identity == identity) {
+                Some(cached) if !cached.needs_validation => return Ok(Arc::clone(&cached.facts)),
+                Some(cached) => Some(Arc::clone(&cached.facts)),
+                None => None,
+            }
+        };
+        let facts = if let Some(facts) = carried {
+            // Atomic publication gives the complete rows at this exact head.
+            // Establish their validity with the same checker as a fresh read.
+            facts.validate(module)?;
+            facts
+        } else {
+            Arc::new(self.validate_snapshot_full(module, at.position)?)
+        };
+        *self.validation_cache()? = Some(RetainedSnapshot {
             identity,
+            needs_validation: false,
             prepared: prepare_snapshot(module, &facts),
             checked: None,
             facts: Arc::clone(&facts),
@@ -1601,14 +1623,9 @@ impl<B: Backend> Store<B> {
             }
         }
         let facts = SeedFacts::new(&versions, &keys, &references);
-        let values = versions
-            .iter()
-            .map(|v| ((v.entity.clone(), v.id.clone()), v.value.clone()))
-            .collect();
         #[cfg(test)]
         incremental::note_full_parent(versions.len());
-        behavior_core::eval::check_behavior_snapshot(module, &values, &facts)
-            .map_err(|p| invalid(format!("STATE_INVALID: {}", p.join("; "))))?;
+        facts.validate(module)?;
         Ok(facts)
     }
 
